@@ -1168,3 +1168,70 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .condivisioni { display: grid; gap: 8px; }
 .condivisioni-voci { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .condivisioni-voci .bottone { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+
+/* ——— IL MIO SKINMATCH (27/11/2026): area, accesso, recensioni. Gli stessi pezzi del sito (carta, chip, campo-filtro),
+   i pallini nei toni della scala dei fototipi. ——— */
+.vista-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.campo-filtro textarea { font: inherit; font-size: 16px; line-height: 1.5; width: 100%; min-height: 120px; padding: 12px 14px; border-radius: var(--raggio-piccolo); border: 1px solid var(--riga); background: var(--foglio); color: var(--testo); resize: vertical; box-sizing: border-box; }
+.ms-entra, .ms .ms-modulo { max-width: 620px; }
+.ms-avviso, .ms-errore { color: var(--attenzione); font-weight: 600; }
+.ms-avviso { background: var(--velo); border-radius: var(--raggio); padding: 12px 16px; }
+.ms-nota { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--grigio); }
+.ms-due { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.ms-scelta { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; min-width: 0; }
+.ms-scelta legend { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--grigio); margin-bottom: 4px; }
+.ms-scelta > label, .ms-spunta { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer; }
+.ms-scelta input, .ms-spunta input { width: 20px; height: 20px; margin: 1px 0 0; flex-shrink: 0; accent-color: var(--testo); }
+.ms-telefono { margin-top: -8px; }
+.ms-riga { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.ms-indice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ms-indice a { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--velo); color: var(--testo); text-decoration: none; }
+.ms-sez { scroll-margin-top: 90px; padding-top: clamp(8px, 2vw, 16px); border-top: 1px solid var(--riga); }
+.ms-test .titolo-3 { display: block; }
+.ms-cambio { font-size: 14.5px; background: var(--velo); border-radius: var(--raggio-piccolo); padding: 10px 12px; }
+.ms-storico summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--terra); }
+.ms-storico ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; color: var(--grigio); }
+.ms-porta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.ms-passi { list-style: none; counter-reset: passo; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ms-passi li { counter-increment: passo; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: start; }
+.ms-passi li::before { content: counter(passo); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--velo); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ms-nome-prodotto { font-weight: 600; line-height: 1.3; color: var(--testo); text-decoration: none; overflow-wrap: anywhere; }
+a.ms-nome-prodotto:hover { text-decoration: underline; }
+.ms-parole { display: flex; flex-wrap: wrap; gap: 8px; }
+.ms-andamento { margin: 0; display: grid; gap: 6px; }
+.ms-andamento svg { width: 100%; max-width: 420px; height: auto; }
+.ms-griglia { stroke: var(--riga); stroke-width: 1; }
+.ms-linea { fill: none; stroke: var(--f4); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ms-punto { fill: var(--f5); stroke: var(--foglio); stroke-width: 2; }
+.ms-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ms-testo-rec { white-space: pre-wrap; font-size: 15px; line-height: 1.55; }
+.ms-stato { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--velo); }
+.ms-pubblicata { background: color-mix(in srgb, var(--bene) 16%, transparent); color: var(--bene); }
+.ms-rifiutata, .ms-tolta { background: color-mix(in srgb, var(--attenzione) 14%, transparent); color: var(--attenzione); }
+.salva-conto { padding-top: 4px; }
+
+/* i pallini: pieni nel tono del fototipo IV, vuoti col solo bordo; il mezzo per le medie */
+.pallini { display: inline-flex; gap: 4px; vertical-align: middle; }
+.pallini i, .pallini label { width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid var(--f4); box-sizing: border-box; display: inline-block; }
+.pallini i.pieno, .pallini label.pieno { background: var(--f4); }
+.pallini i.mezzo { background: linear-gradient(90deg, var(--f4) 50%, transparent 50%); }
+.pallini.grandi { gap: 8px; }
+.pallini.grandi i { width: 18px; height: 18px; }
+.scelta-pallini { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.scelta-pallini .pallini label { width: 36px; height: 36px; border-width: 2px; cursor: pointer; position: relative; transition: background-color 160ms ease, transform 160ms ease; }
+.scelta-pallini .pallini label:hover { transform: scale(1.08); }
+.scelta-pallini input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.scelta-pallini label:focus-within { outline: 2px solid var(--testo); outline-offset: 2px; }
+
+/* le recensioni sulla scheda prodotto */
+.rec-media { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; }
+.rec-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.rec-voce { padding-block: 16px; border-top: 1px solid var(--riga); }
+.rec-voce:first-child { border-top: 0; padding-top: 4px; }
+.rec-testo { white-space: pre-wrap; font-size: 15.5px; line-height: 1.6; max-width: 68ch; }
+.rec-segnala { font-size: 12.5px; color: var(--grigio); }
+.rec-scrivi { max-width: 680px; }
+.contatore { font-size: 13px; color: var(--grigio); font-variant-numeric: tabular-nums; justify-self: end; margin-top: -6px; }
+.contatore.oltre { color: var(--attenzione); font-weight: 700; }
+.sm-nav-conto { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .scelta-pallini .pallini label { transition: none; } }

@@ -35,6 +35,26 @@ Le risposte che dai al test (compresi i dati sulla salute, come una condizione d
 - **Conteggi d'uso, anonimi.** Contiamo quanti test vengono iniziati e finiti, quali biotipi escono e quanti clic portano ai negozi, sommati per giorno. Contiamo anche, sempre sommato per giorno, quante volte viene scelta ogni risposta del test e quante volte ogni prodotto compare nelle routine proposte per ciascun biotipo: dal tuo telefono parte solo l'elenco delle risposte scelte, che diventa un «+1» su dei contatori e non viene salvato. Le risposte sulla salute (condizioni della pelle e del cuoio capelluto, gravidanza, menopausa, farmaci) non vengono mai mandate. All'ingresso contiamo anche da che tipo di fonte arriva la visita (un motore di ricerca, un social, un altro sito, diretto) e la sezione in cui entra, mai l'indirizzo completo della pagina di provenienza: per riconoscere le app (Instagram, TikTok) il browser legge il proprio user agent, che non ci viene mandato. Per non contare due volte la stessa visita il browser tiene un segno nella memoria della scheda (sessionStorage), che si cancella quando la chiudi. Il conteggio non contiene indirizzi IP, identificativi o cookie e non permette di risalire a una persona: non è un dato personale.
 - **Le email che ci scrivi.** Se ci contatti, usiamo il tuo indirizzo e quello che ci scrivi solo per risponderti.
 - **L'area riservata.** Chi gestisce il sito entra nell'area riservata con il proprio indirizzo email, verificato da Cloudflare.
+- **Il mio Skinmatch, se crei un account.** Vedi la sezione qui sotto.
+
+## Se crei un account: Il mio Skinmatch
+
+Creare un account è facoltativo: il test e il resto del sito funzionano anche senza. Se lo crei, trattiamo:
+
+- **i dati dell'account**: email, nome e cognome (non li mostriamo a nessuno) e il nome pubblico che scegli, cioè nome e cognome oppure un nome utente;
+- **un'impronta del tuo numero di telefono**: serve solo a fare in modo che ogni persona abbia un account, così le recensioni sono di persone diverse. Il numero lo trasformiamo in un codice cifrato da cui non si ricava; non ti mandiamo messaggi e non lo usiamo per contattarti;
+- **quello che salvi**: i risultati dei test della pelle e di cute e capelli **senza le risposte sulla salute** (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli, che restano sul tuo telefono), la routine, «Com'è la pelle» (pallini e parole scelte da una lista, niente testo libero) e le recensioni;
+- **i consensi** che dai o togli, con la data, e le sessioni aperte (un cookie tecnico, sm_s, che ti tiene dentro per 60 giorni).
+
+Il test degli integratori non si salva nell'account. Le recensioni sono pubbliche con il tuo nome pubblico, il tipo di pelle e la fascia d'età del tuo profilo.
+
+**Perché e su quale base.** Darti il servizio che hai chiesto creando l'account: esecuzione del contratto (art. 6.1.b GDPR, i [termini d'uso](/termini)). Le email di promemoria per rifare il test: solo con il tuo consenso (art. 6.1.a), che togli quando vuoi. Tenere il servizio sicuro e controllare le recensioni: legittimo interesse e obblighi di legge (art. 6.1.c e 6.1.f).
+
+**Dove.** In un database di Cloudflare con i dati fermi nell'Unione europea. Le email d'accesso partono dal servizio di posta di Cloudflare.
+
+**Per quanto.** Finché tieni l'account. Da Il mio Skinmatch puoi scaricare tutti i tuoi dati in un file e cancellare l'account: la cancellazione è immediata e comprende le recensioni. I link d'accesso valgono 20 minuti; le sessioni 60 giorni.
+
+**Età.** L'account è per chi ha almeno 18 anni.
 
 ## Perché e su quale base
 
@@ -63,7 +83,7 @@ Puoi chiedere di accedere ai tuoi dati, correggerli, cancellarli, limitarne il t
 
 ## Minori
 
-Skinmatch non raccoglie dati di chi fa il test. I contatti via email sono pensati per chi ha almeno 14 anni.
+Skinmatch non raccoglie dati di chi fa il test. I contatti via email sono pensati per chi ha almeno 14 anni; l'account di Il mio Skinmatch per chi ne ha almeno 18.
 
 ## Modifiche
 
@@ -134,4 +154,73 @@ Curiamo i contenuti con attenzione e li aggiorniamo, ma non possiamo garantire c
 ## Legge applicabile
 
 Valgono la legge italiana e, per i consumatori, le tutele del Codice del consumo.
+`;
+
+// ⚠️ I TERMINI D'USO DI IL MIO SKINMATCH (27/11/2026, Federico: «valida quello che serve, poi ne parliamo con l'avvocato
+// in futuro»). Scritti su quello che il sito fa davvero (worker/conto.js) e controllati su: Codice del consumo (recensioni,
+// art. 22 c. 4-bis e art. 23), Digital Services Act (Reg. UE 2022/2065: punto di contatto, regole chiare, segnalazioni,
+// motivazione delle decisioni; da piccola impresa niente rapporti di trasparenza), GDPR. Da rileggere con un avvocato.
+export const TERMINI = () => `
+Questi termini valgono per **Il mio Skinmatch**, l'area per chi crea un account su skinmatch.it, e per le recensioni. Il resto del sito si usa senza account e senza accettare niente.
+
+## Chi offre il servizio
+
+${v(LEGALE.titolare)}${codici()}, ${v(LEGALE.indirizzo)}. Per qualsiasi cosa, anche per segnalare un contenuto o contestare una nostra decisione: ${email()}. Ci puoi scrivere in italiano o in inglese.
+
+## L'account
+
+- È gratuito, per chi ha almeno 18 anni, e uno per persona: per questo all'iscrizione chiediamo un numero di telefono, di cui teniamo solo un'impronta cifrata (vedi l'[informativa privacy](/privacy)).
+- Si entra con un link via email. Tieni al sicuro la tua casella: chi la apre può entrare nel tuo account.
+- Puoi cancellare l'account quando vuoi, da Il mio Skinmatch › Dati e privacy. La cancellazione è immediata.
+
+## Skinmatch non è un consulto medico
+
+Il test, i profili della pelle, le routine e le recensioni sono informazioni cosmetiche: non sono una diagnosi né una cura. Per un problema della pelle, del cuoio capelluto o della salute rivolgiti a un medico.
+
+## Le recensioni
+
+- Si scrivono con l'account completo: pallini da 1 a 5 e un commento fino a 150 parole, una recensione per prodotto. Puoi modificarla o toglierla quando vuoi.
+- Racconta la tua esperienza con il prodotto. **Non sono ammesse**: recensioni false o di prodotti che non hai usato; recensioni scritte per conto di un marchio o di un negozio, o in cambio di soldi, prodotti o sconti non dichiarati; offese, contenuti discriminatori o volgari; dati personali tuoi o di altri; link, indirizzi e numeri di telefono; diagnosi o consigli medici presentati come certi.
+- Come le controlliamo è spiegato in [questa pagina](/recensioni).
+- Scrivendo una recensione ci permetti di mostrarla su skinmatch.it e nei suoi canali, con il tuo nome pubblico, il tipo di pelle e la fascia d'età del tuo profilo, finché non la togli.
+
+## Segnalazioni e decisioni
+
+- Ogni recensione ha il tasto **Segnala**; puoi anche scrivere a ${email()}. Guardiamo le segnalazioni entro un giorno lavorativo.
+- Se togliamo o non pubblichiamo una recensione, te lo diciamo in Il mio Skinmatch con il motivo. Se non sei d'accordo scrivici: rivediamo la decisione e ti rispondiamo.
+- Chi viola più volte queste regole può vedere l'account sospeso o chiuso, dopo un avviso.
+
+## Modifiche e legge
+
+Se questi termini cambiano te lo diciamo in Il mio Skinmatch prima che le modifiche valgano. Valgono la legge italiana e i diritti che ti dà il Codice del consumo.
+`;
+
+// ⚠️ COME CONTROLLIAMO LE RECENSIONI (27/11/2026): il Codice del consumo (art. 22, c. 4-bis) chiede di dire se e come
+// verifichiamo che le recensioni vengano da chi ha usato il prodotto; l'art. 23 vieta di farle passare per verificate
+// senza farlo e le recensioni false. Qui c'è esattamente quello che fanno worker/conto.js e admin › Iscritti.
+export const RECENSIONI = () => `
+Le recensioni di Skinmatch le scrivono persone con un account. Ecco cosa controlliamo e cosa no.
+
+## Cosa controlliamo
+
+- **Una persona, un account.** Per iscriversi serve un numero di telefono, che non può essere legato a due account; serve anche essere maggiorenni.
+- **Una recensione per prodotto.** Chi cambia idea la modifica: non può scriverne una seconda.
+- **Le prime tre di ogni persona le leggiamo noi** prima che escano. Dopo passano da sole, ma un filtro automatico ferma per un controllo quelle con link, contatti o parole offensive.
+- **Le segnalazioni.** Ogni recensione ha il tasto Segnala; le guardiamo entro un giorno lavorativo. Se ne togliamo una, chi l'ha scritta vede il motivo.
+
+## Cosa non controlliamo
+
+**Non verifichiamo l'acquisto**: Skinmatch non vende prodotti e non sa chi ha comprato cosa. Chiediamo di recensire solo prodotti usati davvero.
+
+## Cosa non facciamo mai
+
+- Non paghiamo e non regaliamo niente in cambio di recensioni, e non le scriviamo noi.
+- Non togliamo una recensione perché è negativa: togliamo solo quelle che violano i [termini d'uso](/termini).
+- Non accettiamo recensioni scritte per conto di un marchio o di un negozio.
+
+## Come si leggono
+
+Le recensioni sono in ordine dalla più recente. La media dei pallini tiene conto di tutte quelle pubblicate. Sotto ogni nome trovi il tipo di pelle e la fascia d'età di chi scrive, presi dal suo profilo: puoi leggere solo quelle di chi ha la pelle come la tua.
+
+Per segnalare un problema: ${email()}.
 `;

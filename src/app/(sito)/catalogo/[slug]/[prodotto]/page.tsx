@@ -12,6 +12,7 @@ import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import InfoNegozio from '@/components/InfoNegozio';
 import { Invito, Stendi } from '@/components/Inviti';
 import { LAVORO, percheSimile } from '@/lib/simili';
+import RecensioniProdotto from '@/components/conto/RecensioniProdotto';
 
 // LA PAGINA DI UN PRODOTTO, /catalogo/<categoria>/<oggetto>: la scheda per esteso, come nel prototipo
 // di Skinmatch (passaggio, pelle, attivi, forza, gravidanza, sole, texture, prezzo), con le misure,
@@ -268,6 +269,8 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
         </section>
       )}
 
+      {/* le recensioni di chi usa Il mio Skinmatch (27/11/2026): in prova le vede solo chi è dentro */}
+      <RecensioniProdotto prodotto={p.id} nome={`${p.brand} ${p.name}`} />
       <section className="pila p-sez" aria-labelledby="fonti" style={{ ['--gap' as string]: '10px' }}>
         <h2 id="fonti" className="titolo-3">Come è fatta questa scheda</h2>
         <p className="piccolo" style={{ maxWidth: '68ch' }}>
