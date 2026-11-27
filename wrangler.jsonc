@@ -25,10 +25,17 @@
     "run_worker_first": ["/*", "!/_next/*", "!/immagini/*", "!/images/*", "!/brand/*", "!/social/*", "!/condividi/*", "!/media/*", "!/*.png", "!/*.ico", "!/*.svg", "!/*.webp", "!/*.jpg", "!/*.woff2"]
   },
   "d1_databases": [
-    { "binding": "DB", "database_name": "skinmatch-dati", "database_id": "b261e5c4-e4a2-4961-b573-36d9f8861312" }
+    { "binding": "DB", "database_name": "skinmatch-dati", "database_id": "b261e5c4-e4a2-4961-b573-36d9f8861312" },
+    // Il mio Skinmatch (27/11/2026): le persone iscritte, separate dall'admin, con i dati fermi in Europa (giurisdizione
+    // «eu», scelta alla creazione). Schema in scripts/utenti/schema.sql; le API in worker/conto.js.
+    { "binding": "UTENTI", "database_name": "skinmatch-utenti", "database_id": "f5ff96a5-e8a8-48da-b81f-04ddfff413eb" }
   ],
   // il limite agli eventi di /api/evento (23/11/2026): 30 al minuto per visitatore, contati da Cloudflare
-  "ratelimits": [{ "name": "LIMITE_EVENTI", "namespace_id": "2311", "simple": { "limit": 30, "period": 60 } }],
+  "ratelimits": [
+    { "name": "LIMITE_EVENTI", "namespace_id": "2311", "simple": { "limit": 30, "period": 60 } },
+    // Il mio Skinmatch: 20 richieste che scrivono al minuto per visitatore (link d'accesso, profilo, recensioni)
+    { "name": "LIMITE_CONTO", "namespace_id": "2711", "simple": { "limit": 20, "period": 60 } }
+  ],
   "vars": {
     // chi può aprire l'admin (oltre a passare da Cloudflare Access)
     "ADMIN_EMAILS": "hello@agoranomos.cloud,sofiashcrescenzi@gmail.com",

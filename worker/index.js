@@ -13,6 +13,7 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
+import { conto, adminConto } from './conto.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -78,6 +79,10 @@ async function servi(req, env, ctx) {
   // la chiave pubblica sta nella variabile MCP_REGISTRY_AUTH di wrangler.jsonc, la privata solo sul Mac
   if (p === '/.well-known/mcp-registry-auth' && env.MCP_REGISTRY_AUTH) return new Response(env.MCP_REGISTRY_AUTH, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (p === '/api/evento') return evento(req, env);
+  // Il mio Skinmatch: iscrizione, area riservata, recensioni (worker/conto.js, 27/11/2026)
+  if (p.startsWith('/api/conto/') || p === '/api/recensioni') {
+    try { return await conto(req, env, url); } catch (e) { return json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
+  }
   if (p.startsWith('/api/admin/') || p === '/admin' || p.startsWith('/admin/')) {
     const chi = await accesso(req, env);
     if (!chi.ok) {
@@ -384,6 +389,7 @@ async function admin(req, env, url, email) {
   const tutti = async (sql, ...v) => (await DB.prepare(sql).bind(...v).all()).results;
 
   if (via === 'chi') return json({ email });
+  if (via.startsWith('conto/')) return adminConto(req, env, via.slice('conto/'.length), corpo, email);
 
   if (via === 'google') {
     const periodo = ['24h', '7g', '30g'].includes(q.get('periodo')) ? q.get('periodo') : '7g';
