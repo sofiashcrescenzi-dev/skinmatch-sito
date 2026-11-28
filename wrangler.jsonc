@@ -27,6 +27,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "skinmatch-dati", "database_id": "b261e5c4-e4a2-4961-b573-36d9f8861312" }
   ],
+  // la coda dei social (28/11/2026): un giro al minuto, worker/pubblica.js. I token stanno nella tabella «chiavi» di DB
+  "triggers": { "crons": ["* * * * *"] },
   // il limite agli eventi di /api/evento (23/11/2026): 30 al minuto per visitatore, contati da Cloudflare
   "ratelimits": [{ "name": "LIMITE_EVENTI", "namespace_id": "2311", "simple": { "limit": 30, "period": 60 } }],
   "vars": {
