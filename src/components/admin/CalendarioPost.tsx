@@ -3,7 +3,6 @@
 import { useMemo, useState } from 'react';
 import type { Post } from '@/lib/social';
 import { invia } from './base';
-import SezionePubblica from './PubblicaPost';
 
 // IL CALENDARIO DEI POST (23/11/2026, Federico: «questa sorta di calendario con i post attaccati sul giorno giusto come
 // riassunto fallo pure su elea e skinmatch» e «voglio l'immagine di copertina quadrata in piccolo, un po' più carino»).
@@ -226,7 +225,6 @@ function Barra({ x, stato, reti, salva, chiudi, apri }: {
         {tutte.map((k) => { const r = RETI.find(([kk]) => kk === k)!; return <button key={k} type="button" className="chip" aria-pressed={!!reti[k]} aria-label={`${r[2]}${reti[k] ? ': programmato' : ''}`} onClick={() => salva({ reti: { [k]: !reti[k] } })}>{r[1]}{reti[k] ? ' ✓' : ''}</button>; })}
         <button type="button" className="chip" onClick={apri} style={{ marginLeft: 'auto' }}>Apri nel piano →</button>
       </div>
-      <SezionePubblica p={p} giorno={x.giorno} ora={x.ora} />
     </div>
   );
 }

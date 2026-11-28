@@ -71,13 +71,8 @@
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "skinmatch-dati-integration", "database_id": "79e28206-8553-49ac-915c-996f2a7c0d19" },
-        { "binding": "UTENTI", "database_name": "skinmatch-utenti-integration", "database_id": "545334c8-caaf-4812-bd36-8c4fd2d5e4d4" },
-        // i token dei social in un posto solo (28/11/2026): la tabella «chiavi» del database di produzione, la stessa che
-        // usano gli script del Mac. Così il token di TikTok che si rinnova non si sdoppia (worker/pubblica.js)
-        { "binding": "CHIAVI", "database_name": "skinmatch-dati", "database_id": "b261e5c4-e4a2-4961-b573-36d9f8861312" }
+        { "binding": "UTENTI", "database_name": "skinmatch-utenti-integration", "database_id": "545334c8-caaf-4812-bd36-8c4fd2d5e4d4" }
       ],
-      // la coda dei social: un giro al minuto (worker/pubblica.js)
-      "triggers": { "crons": ["* * * * *"] },
       "ratelimits": [
         { "name": "LIMITE_EVENTI", "namespace_id": "2812", "simple": { "limit": 30, "period": 60 } },
         { "name": "LIMITE_CONTO", "namespace_id": "2813", "simple": { "limit": 20, "period": 60 } }
