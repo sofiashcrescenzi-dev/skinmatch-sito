@@ -38,7 +38,7 @@ from d1 import L, sql  # noqa: E402
 FILE_TOKEN = os.path.expanduser('~/.skinmatch-tiktok.json')
 FILE_SEGRETI = os.path.expanduser('~/.skinmatch-segreti.env')
 RITORNO = 'https://skinmatch.it/'          # lo stesso registrato nel Login Kit dell'app (sandbox)
-PERMESSI = 'user.info.basic,user.info.profile,user.info.stats,video.list,video.upload'
+PERMESSI = 'user.info.basic,user.info.profile,user.info.stats,video.list,video.upload,video.publish'   # video.publish dal 28/11 (Direct Post, pubblicatore)
 API = 'https://open.tiktokapis.com/v2'
 CAMPI_PROFILO = 'open_id,username,display_name,follower_count,following_count,likes_count,video_count'
 CAMPI_VIDEO = 'id,title,create_time,duration,view_count,like_count,comment_count,share_count,share_url'
@@ -242,8 +242,14 @@ def collega():
 
 def codice():
     chiave, segreto = _segreti()
-    c = subprocess.run(['pbpaste'], capture_output=True, text=True).stdout.strip()
-    subprocess.run(['pbcopy'], input='', text=True)
+    # il codice dagli appunti, oppure da un file (28/11: gli appunti del Mac li usano anche altri agenti)
+    f = os.environ.get('TIKTOK_CODICE_FILE')
+    if f and os.path.exists(f):
+        c = open(f).read().strip()
+        os.remove(f)
+    else:
+        c = subprocess.run(['pbpaste'], capture_output=True, text=True).stdout.strip()
+        subprocess.run(['pbcopy'], input='', text=True)
     c = urllib.parse.unquote(c).replace(' ', '+')
     if len(c) < 20:
         raise SystemExit('negli appunti non c\'e un codice di TikTok')

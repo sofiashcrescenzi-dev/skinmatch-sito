@@ -184,7 +184,7 @@ def instagram(p, si=False):
 def _tt():
     sys.path.insert(0, QUI)
     import social_tiktok as T  # il rinnovo del token sta lì (stessa app, stesso file)
-    tutto = json.load(open(os.path.expanduser('~/.skinmatch-tiktok.json')))
+    tutto = T._leggi_token()   # i token stanno su D1 (tabella chiavi), il file è solo la riserva
     env = {}
     for riga in open(os.path.expanduser('~/.skinmatch-segreti.env')):
         if '=' in riga and not riga.startswith('#'):
