@@ -71,12 +71,12 @@ function Testa({ occhiello, titolo, children }: { occhiello: string; titolo: str
 // ——— entrare ———
 function Entra({ aperto }: { aperto: boolean }) {
   const [email, setEmail] = useState('');
-  const [esito, setEsito] = useState<{ ok?: boolean; come?: string; errore?: string } | null>(null);
+  const [esito, setEsito] = useState<{ ok?: boolean; come?: string; link?: string; errore?: string } | null>(null);
   const [invio, setInvio] = useState(false);
   const manda = async (e: React.FormEvent) => {
     e.preventDefault();
     setInvio(true);
-    setEsito(await api<{ ok: boolean; come: string }>('/api/conto/entra', { email }));
+    setEsito(await api<{ ok: boolean; come: string; link?: string }>('/api/conto/entra', { email }));
     setInvio(false);
   };
   return (
@@ -89,7 +89,11 @@ function Entra({ aperto }: { aperto: boolean }) {
         <div className="carta pila" role="status" style={{ ['--gap' as string]: '8px' }}>
           <h2 className="titolo-3">Controlla la posta</h2>
           <p>Ti abbiamo mandato un link a <b>{email}</b>. Vale 20 minuti e si usa una volta: aprilo da questo telefono o da un altro.</p>
-          {esito.come === 'prova' && <p className="piccolo">In prova l&apos;email non parte ancora: il link è in admin › Iscritti.</p>}
+          {esito.come === 'prova' && !esito.link && <p className="piccolo">In prova l&apos;email non parte ancora: il link è in admin › Iscritti.</p>}
+          {/* nell'ambiente integration il link torna qui (worker/conto.js): un tocco ed entri */}
+          {esito.link && esito.link.startsWith(window.location.origin + '/') && (
+            <p><a className="bottone" href={esito.link} onClick={() => setTimeout(() => window.location.reload(), 50)}>Entra adesso (ambiente di prova)</a></p>
+          )}
           <button type="button" className="link-btn" onClick={() => setEsito(null)}>Non è arrivato? Chiedine un altro</button>
         </div>
       ) : (

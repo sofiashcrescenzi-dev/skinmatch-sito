@@ -1235,3 +1235,27 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .contatore.oltre { color: var(--attenzione); font-weight: 700; }
 .sm-nav-conto { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .scelta-pallini .pallini label { transition: none; } }
+
+/* ── L'ICONA DEL PROFILO E LA SUA FINESTRELLA (28/11/2026, Federico: «invece del mio skinmatch andrei tranquillamente di
+   icona del profilo, apre la finestra … con login, registrati») ── stessa pillola in vetro cacao della testata */
+.sm-profilo { position: relative; margin-left: auto; display: flex; align-items: center; }
+.sm-profilo + .sm-nav-cta { margin-left: 6px; }
+.sm-profilo-bottone { position: relative; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; border: 1px solid rgba(250, 246, 244, 0.22);
+  background: rgba(250, 246, 244, 0.06); color: var(--latte); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.sm-profilo-bottone:hover, .sm-profilo-bottone[aria-expanded="true"] { background: rgba(250, 246, 244, 0.16); border-color: rgba(250, 246, 244, 0.4); }
+.sm-profilo-bottone:focus-visible { outline: 3px solid var(--f2); outline-offset: 2px; }
+.sm-profilo-punto { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 999px; background: var(--f2); box-shadow: 0 0 0 2px rgba(46, 28, 21, 0.9); }
+.sm-profilo-finestra { position: absolute; right: 0; top: calc(100% + 12px); width: min(300px, calc(100vw - 32px)); display: grid; gap: 10px; padding: 16px; border-radius: 20px;
+  background: rgba(46, 28, 21, 0.97); color: var(--latte); border: 1px solid rgba(250, 246, 244, 0.14); box-shadow: 0 18px 44px rgba(46, 28, 21, 0.35); z-index: 1001; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sm-profilo-finestra { background: rgba(46, 28, 21, 0.9); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); } }
+.sm-profilo-titolo { margin: 0; font-family: var(--font-titolo); font-size: 19px; line-height: 1.2; color: var(--latte); }
+.sm-profilo-testo { margin: 0; font-size: 13.5px; line-height: 1.5; color: rgba(250, 246, 244, 0.78); }
+.sm-profilo-azioni { display: flex; gap: 8px; flex-wrap: wrap; }
+.sm-profilo-pieno, .sm-profilo-vuoto { flex: 1 1 110px; text-align: center; font-size: 14px; font-weight: 700; padding: 10px 14px; border-radius: 999px; text-decoration: none; }
+.sm-profilo-pieno { background: var(--f2); color: var(--cacao); }
+.sm-profilo-vuoto { color: var(--latte); border: 1px solid rgba(250, 246, 244, 0.32); }
+.sm-profilo-pieno:focus-visible, .sm-profilo-vuoto:focus-visible, .sm-profilo-voci a:focus-visible, .sm-profilo-esci:focus-visible { outline: 3px solid var(--f2); outline-offset: 2px; }
+.sm-profilo-voci { display: grid; gap: 2px; }
+.sm-profilo-voci a { color: var(--latte); text-decoration: none; font-size: 14.5px; padding: 8px 10px; border-radius: 12px; }
+.sm-profilo-voci a:hover { background: rgba(250, 246, 244, 0.1); }
+.sm-profilo-esci { justify-self: start; background: none; border: none; color: rgba(250, 246, 244, 0.7); font: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; padding: 4px 10px; }

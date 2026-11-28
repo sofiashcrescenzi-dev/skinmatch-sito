@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import Logo from '@/components/Logo';
 import VoceConto from '@/components/conto/VoceConto';
+import ProfiloConto from '@/components/conto/ProfiloConto';
 
 // Il menu a pillola (lo stesso schema di sofiacrescenzi.it). La Rivista compare quando ha
 // almeno un articolo: una sezione vuota nel menu sarebbe una promessa non mantenuta.
@@ -38,7 +39,8 @@ export default function Header({ rivista }: { rivista: boolean }) {
           <div className="sm-nav-links">
             {voci.map((v) => <Link key={v.href} href={v.href} className="sm-nav-link" aria-current={attivo(v.href)}>{v.nome}</Link>)}
           </div>
-          <VoceConto classe="sm-nav-link sm-nav-conto" />
+          {/* l'icona del profilo al posto della scritta (28/11/2026): vedi conto/ProfiloConto.tsx */}
+          <ProfiloConto />
           <Link href="/test" className="sm-nav-cta">Fai il test</Link>
           {/* Il segno del menu (19/11/2026, Federico: «le icone degli hamburger menu sono bruttine, trova delle icone più
               coese con i siti»): tre righe nei toni dei fototipi, dalla più chiara alla più scura; aperto, la X. */}

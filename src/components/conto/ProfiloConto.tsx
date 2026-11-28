@@ -1,0 +1,85 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { visibile, api } from '@/lib/conto';
+
+// L'ICONA DEL PROFILO NELLA TESTATA (28/11/2026, Federico: «l'header è più piccolo, invece del mio skinmatch andrei
+// tranquillamente di icona del profilo, apre la finestra dove metti il mio SKMTC con login, registrati etc etc»).
+// Al posto della scritta «Il mio Skinmatch», che allargava la pillola, un'icona che apre una finestrella:
+// - fuori: «Il mio Skinmatch», due righe su cosa ci trovi, «Accedi» e «Registrati» (lo stesso link via email);
+// - dentro: il saluto col nome pubblico, l'area, la routine, il diario, il profilo ed «Esci».
+// In prova si vede solo dove l'area è aperta (visibile() in lib/conto.ts), come la voce di prima.
+type Stato = { aperto?: boolean; io?: { nome_pubblico?: string | null; completo?: boolean } | null };
+
+export default function ProfiloConto() {
+  const [si, setSi] = useState(false);
+  const [aperta, setAperta] = useState(false);
+  const [stato, setStato] = useState<Stato | null>(null);
+  const qui = usePathname();
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => setSi(visibile()), []);
+  useEffect(() => setAperta(false), [qui]);
+  useEffect(() => {
+    if (!aperta || stato) return;
+    api<Stato>('/api/conto/stato').then((s) => setStato(s && !('errore' in s && s.errore) ? s : { io: null }));
+  }, [aperta, stato]);
+  useEffect(() => {
+    if (!aperta) return;
+    const fuori = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setAperta(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setAperta(false); };
+    document.addEventListener('mousedown', fuori);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', fuori); document.removeEventListener('keydown', esc); };
+  }, [aperta]);
+  if (!si) return null;
+  const io = stato?.io;
+  const esci = async () => {
+    await api('/api/conto/esci', {});
+    setStato({ io: null });
+    window.location.href = '/';
+  };
+  return (
+    <div className="sm-profilo" ref={box}>
+      <button type="button" className="sm-profilo-bottone" aria-haspopup="dialog" aria-expanded={aperta} aria-controls="sm-profilo-finestra"
+        aria-label={io ? `Il mio Skinmatch, ${io.nome_pubblico || 'il tuo profilo'}` : 'Il mio Skinmatch: accedi o registrati'} onClick={() => setAperta((x) => !x)}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="8.2" r="3.9" fill="none" stroke="currentColor" strokeWidth="1.9" />
+          <path d="M4.6 20.2c1.3-3.6 4.1-5.4 7.4-5.4s6.1 1.8 7.4 5.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+        </svg>
+        {io && <span className="sm-profilo-punto" aria-hidden="true" />}
+      </button>
+      {aperta && (
+        <div id="sm-profilo-finestra" className="sm-profilo-finestra" role="dialog" aria-label="Il mio Skinmatch">
+          {!stato && <p className="sm-profilo-testo">Un attimo…</p>}
+          {stato && !io && (
+            <>
+              <p className="sm-profilo-titolo">Il mio Skinmatch</p>
+              <p className="sm-profilo-testo">Salva il risultato del test, la tua routine mattina e sera e il diario della pelle. Ti mandiamo un link via email: niente password.</p>
+              <div className="sm-profilo-azioni">
+                <Link href="/il-mio-skinmatch" className="sm-profilo-pieno">Accedi</Link>
+                <Link href="/il-mio-skinmatch#registrati" className="sm-profilo-vuoto">Registrati</Link>
+              </div>
+            </>
+          )}
+          {stato && io && (
+            <>
+              <p className="sm-profilo-titolo">Ciao{io.nome_pubblico ? `, ${io.nome_pubblico}` : ''}</p>
+              {!io.completo && <p className="sm-profilo-testo">Completa il profilo per salvare routine e recensioni.</p>}
+              <nav className="sm-profilo-voci" aria-label="Il mio Skinmatch">
+                <Link href="/il-mio-skinmatch">Il mio Skinmatch</Link>
+                <Link href="/il-mio-skinmatch#routine">La mia routine</Link>
+                <Link href="/il-mio-skinmatch#pelle">Com&apos;è la pelle</Link>
+                <Link href="/il-mio-skinmatch#recensioni">Le mie recensioni</Link>
+                <Link href="/il-mio-skinmatch#profilo">Il mio profilo</Link>
+                <Link href="/il-mio-skinmatch#dati">Dati e privacy</Link>
+              </nav>
+              <button type="button" className="sm-profilo-esci" onClick={esci}>Esci</button>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

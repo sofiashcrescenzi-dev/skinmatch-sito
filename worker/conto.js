@@ -178,6 +178,10 @@ export async function conto(req, env, url) {
     const m = MAIL_ACCESSO(link);
     let come;
     try { come = await manda(env, email, m.oggetto, m.testo, m.html, link, scade); } catch (e) { return json({ errore: 'L\'email non è partita: riprova fra poco.' }, 502); }
+    // ⚠️ SOLO NELL'AMBIENTE INTEGRATION (28/11/2026, Federico: «non riesco ad entrare in area riservata»): finché le email
+    // non partono, il link torna sullo schermo. Lì dentro si entra solo passando da Cloudflare Access (Federico e Sofia,
+    // worker/index.js); sul sito vero AMBIENTE non c'è e il link resta solo nell'email.
+    if (come === 'prova' && env.AMBIENTE === 'integration') return json({ ok: true, come, link });
     return json({ ok: true, come });
   }
 
