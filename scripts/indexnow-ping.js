@@ -12,6 +12,8 @@ const path = require('path');
 const https = require('https');
 
 const HOST = 'skinmatch.it';
+// la build dell'ambiente integration (28/11/2026) non avvisa i motori: è un sito di prova dietro Access
+if (process.env.NEXT_PUBLIC_AMBIENTE === 'integration') { console.log('[indexnow] ambiente integration: niente avviso'); process.exit(0); }
 const OUT_DIR = path.join(__dirname, '..', 'out');
 
 function findIndexNowKey() {
