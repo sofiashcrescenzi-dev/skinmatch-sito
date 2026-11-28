@@ -250,6 +250,9 @@ def codice():
     else:
         c = subprocess.run(['pbpaste'], capture_output=True, text=True).stdout.strip()
         subprocess.run(['pbcopy'], input='', text=True)
+    # va bene anche l'indirizzo intero su cui torna il browser (https://skinmatch.it/?code=…&state=…)
+    if 'code=' in c:
+        c = urllib.parse.parse_qs(urllib.parse.urlparse(c).query).get('code', [''])[0] or c
     c = urllib.parse.unquote(c).replace(' ', '+')
     if len(c) < 20:
         raise SystemExit('negli appunti non c\'e un codice di TikTok')
