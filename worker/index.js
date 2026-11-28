@@ -14,6 +14,7 @@
 
 import { mcp, schedaServer } from './mcp.js';
 import { conto, adminConto } from './conto.js';
+import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial } from './pubblica.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -57,6 +58,8 @@ function sicura(r) {
 }
 
 export default {
+  // la coda dei social: il Cron del Worker ogni minuto (wrangler.jsonc, triggers)
+  async scheduled(evento, env, ctx) { ctx.waitUntil(giroSocial(env)); },
   async fetch(req, env, ctx) {
     // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «sulla area riservata, è necessario creare un ambiente integration
     // di skinmatch. Lì metteteci tutto ciò che riguarda l'area riservata»). integration.skinmatch.it è lo stesso sito col
@@ -117,7 +120,7 @@ async function servi(req, env, ctx) {
         if (origine) { try { if (new URL(origine).host !== url.host) fuori = true; } catch { fuori = true; } }
         if (fuori) return json({ errore: 'Richiesta non ammessa.' }, 403);
       }
-      try { return await admin(req, env, url, chi.email); } catch (e) { return json({ errore: String(e && e.message || e) }, 500); }
+      try { return await admin(req, env, url, chi.email, ctx); } catch (e) { return json({ errore: String(e && e.message || e) }, 500); }
     }
     const r = await env.ASSETS.fetch(req);
     const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex'); h.set('cache-control', 'no-store');
@@ -402,12 +405,16 @@ async function chiamaRedazione(env) {
   } catch { return false; }
 }
 
-async function admin(req, env, url, email) {
+async function admin(req, env, url, email, ctx) {
   const DB = env.DB, q = url.searchParams, via = url.pathname.slice('/api/admin/'.length);
   const corpo = req.method === 'POST' ? await req.json() : null;
   const tutti = async (sql, ...v) => (await DB.prepare(sql).bind(...v).all()).results;
 
   if (via === 'chi') return json({ email });
+  // il pubblicatore dei social (worker/pubblica.js, 28/11/2026)
+  if (via === 'social-reti') return json(await retiSocial(env));
+  if (via === 'social-pubblica' && req.method === 'POST') return pubblicaSocial(env, ctx, corpo, email);
+  if (via === 'social-coda') return codaSocial(env, String(q.get('id') || ''));
   if (via.startsWith('conto/')) return adminConto(req, env, via.slice('conto/'.length), corpo, email);
 
   if (via === 'google') {
