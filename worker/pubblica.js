@@ -202,7 +202,8 @@ async function passoTiktok(env, p, r) {
   if (p.tipo === 'carosello') return { stato: 'errore', esito: 'Su TikTok per ora pubblichiamo i video' };
   const o = JSON.parse(r.opzioni || '{}');
   if (!r.passo) {
-    const v = await fetch(url(p, 'video.mp4'));
+    // il file si legge dai file statici del sito (ASSETS): un Worker che chiama il suo stesso dominio riceve 522
+    const v = env.ASSETS ? await env.ASSETS.fetch(new Request(url(p, 'video.mp4'))) : await fetch(url(p, 'video.mp4'));
     if (!v.ok) return { stato: 'errore', esito: `Il video non si scarica (HTTP ${v.status})` };
     const dati = new Uint8Array(await v.arrayBuffer());
     const init = await tt(env, t.token, '/post/publish/video/init/', {
