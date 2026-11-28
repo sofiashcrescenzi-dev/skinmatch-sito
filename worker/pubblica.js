@@ -127,12 +127,13 @@ export async function pubblica(env, ctx, corpo, email) {
   if (scelte.includes('tiktok')) {
     if (!t.privacy) return json({ errore: 'TikTok: scegli chi può vedere il video' }, 400);
     if (t.commerciale && !t.tuo_marchio && !t.sponsorizzato) return json({ errore: 'TikTok: indica se promuovi il tuo marchio o un contenuto sponsorizzato' }, 400);
+    if (t.sponsorizzato && t.privacy === 'SELF_ONLY') return json({ errore: 'TikTok: un contenuto sponsorizzato non può essere privato' }, 400);
   }
   await tabella(env.DB);
   // l'ora del Cron è UTC: quella scelta nel pannello è l'ora italiana, si converte qui
   const utc = ora ? quando : romaInUtc(quando);
   for (const r of scelte) {
-    const opzioni = r === 'tiktok' ? { privacy: String(t.privacy), commenti: !!t.commenti, duetti: !!t.duetti, stitch: !!t.stitch, tuo_marchio: !!t.tuo_marchio, sponsorizzato: !!t.sponsorizzato } : {};
+    const opzioni = r === 'tiktok' ? { privacy: String(t.privacy), titolo: typeof t.titolo === 'string' ? t.titolo.slice(0, 2200) : undefined, commenti: !!t.commenti, duetti: !!t.duetti, stitch: !!t.stitch, tuo_marchio: !!t.tuo_marchio, sponsorizzato: !!t.sponsorizzato } : {};
     await env.DB.prepare(`INSERT INTO social_coda (post, rete, quando, stato, opzioni, chi, aggiornato_il) VALUES (?1, ?2, ?3, 'in_coda', ?4, ?5, datetime('now'))
       ON CONFLICT (post, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', opzioni = excluded.opzioni, passo = NULL, esito = NULL, link = NULL, chi = excluded.chi, aggiornato_il = excluded.aggiornato_il`)
       .bind(p.id, r, utc, JSON.stringify(opzioni), email || null).run();
@@ -220,7 +221,7 @@ async function passoTiktok(env, p, r) {
     const dati = new Uint8Array(await v.arrayBuffer());
     const init = await tt(env, t.token, '/post/publish/video/init/', {
       post_info: {
-        title: didascalia(p, 'tiktok').slice(0, 2200), privacy_level: o.privacy,
+        title: (o.titolo ?? didascalia(p, 'tiktok')).slice(0, 2200), privacy_level: o.privacy,
         disable_comment: !o.commenti, disable_duet: !o.duetti, disable_stitch: !o.stitch,
         brand_content_toggle: !!o.sponsorizzato, brand_organic_toggle: !!o.tuo_marchio,
       },

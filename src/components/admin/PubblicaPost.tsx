@@ -19,6 +19,13 @@ type Riga = { rete: string; quando: string; stato: string; esito: string | null;
 const NOMI: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
 const PRIVACY: Record<string, string> = { PUBLIC_TO_EVERYONE: 'Tutti', MUTUAL_FOLLOW_FRIENDS: 'Amici (vi seguite a vicenda)', FOLLOWER_OF_CREATOR: 'Chi ti segue', SELF_ONLY: 'Solo io' };
 
+function testoTiktok(p: Post) {
+  const d = p.didascalie || {};
+  const testo = d.tiktok || d.instagram || '';
+  const tags = (p.hashtag || []).join(' ');
+  return !tags || testo.includes(tags.split(' ')[0]) ? testo : `${testo}\n\n${tags}`.trim();
+}
+
 const CSS = `
 .pb-sez { display: grid; gap: 8px; padding-top: 10px; border-top: 1px solid var(--riga); }
 .pb-reti { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -37,6 +44,10 @@ const CSS = `
 .pb-chi { display: flex; align-items: center; gap: 10px; font-size: 14px; }
 .pb-chi img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; background: var(--velo); }
 .pb-campo { display: grid; gap: 6px; font-size: 14px; }
+.pb-anteprima { display: grid; grid-template-columns: 112px minmax(0,1fr); gap: 12px; align-items: start; }
+.pb-anteprima video { width: 112px; aspect-ratio: 9/16; border-radius: 12px; background: #000; object-fit: cover; }
+@media (max-width: 380px) { .pb-anteprima { grid-template-columns: 1fr; } .pb-anteprima video { width: 140px; } }
+.pb-campo textarea { font: inherit; font-size: 15px; line-height: 1.45; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--riga); background: var(--fondo); color: var(--testo); resize: vertical; min-height: 120px; }
 .pb-campo select, .pb-campo input[type=date], .pb-campo input[type=time] { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--riga); background: var(--fondo); color: var(--testo); }
 .pb-spunte { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; }
 .pb-spunte label, .pb-spunta { display: inline-flex; gap: 8px; align-items: flex-start; cursor: pointer; }
@@ -101,7 +112,10 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
   const [modo, setModo] = useState<'ora' | 'programma'>('programma');
   const [g, setG] = useState(giorno);
   const [o, setO] = useState(ora);
-  const [tt, setTt] = useState({ privacy: '', commenti: true, duetti: true, stitch: true, commerciale: false, tuo_marchio: false, sponsorizzato: false });
+  // TikTok (Content Sharing Guidelines): visibilità senza scelta di partenza, interazioni tutte spente finché non le accendi,
+  // testo modificabile prima di pubblicare, anteprima del video, durata entro il massimo dell'account
+  const [tt, setTt] = useState({ privacy: '', commenti: false, duetti: false, stitch: false, commerciale: false, tuo_marchio: false, sponsorizzato: false, titolo: testoTiktok(p) });
+  const [durata, setDurata] = useState<number | null>(null);
   const [invio, setInvio] = useState(false);
   const [errore, setErrore] = useState('');
   const [esito, setEsito] = useState<{ ora: boolean; quando: string | null; reti: string[] } | null>(null);
@@ -109,8 +123,8 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
   const fin = useRef<HTMLDivElement>(null);
   const t = reti.tiktok;
   const conTt = scelte.includes('tiktok');
-  // TikTok: «Contenuto sponsorizzato» non può essere solo per me (Content Sharing Guidelines)
-  const privacy = (t.privacy || []).filter((x) => !(tt.sponsorizzato && x === 'SELF_ONLY'));
+  const privacy = t.privacy || [];
+  const troppoLungo = !!(t.durata_max && durata && durata > t.durata_max);
 
   useEffect(() => {
     fin.current?.focus();
@@ -136,13 +150,13 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
     return () => { fermo = true; };
   }, [esito, p.id]);
 
-  const manca = conTt && (!tt.privacy || (tt.commerciale && !tt.tuo_marchio && !tt.sponsorizzato));
+  const manca = conTt && (!tt.privacy || (tt.commerciale && !tt.tuo_marchio && !tt.sponsorizzato) || troppoLungo);
   const vai = async () => {
     setInvio(true); setErrore('');
     try {
       const r = await invia<{ ok: boolean; ora: boolean; quando: string | null; reti: string[] }>('/api/admin/social-pubblica', {
         id: p.id, reti: scelte, quando: modo === 'ora' ? 'ora' : `${g}T${o}`,
-        tiktok: conTt ? { privacy: tt.privacy, commenti: tt.commenti, duetti: tt.duetti, stitch: tt.stitch, commerciale: tt.commerciale, tuo_marchio: tt.commerciale && tt.tuo_marchio, sponsorizzato: tt.commerciale && tt.sponsorizzato } : undefined,
+        tiktok: conTt ? { privacy: tt.privacy, titolo: tt.titolo, commenti: tt.commenti, duetti: tt.duetti, stitch: tt.stitch, commerciale: tt.commerciale, tuo_marchio: tt.commerciale && tt.tuo_marchio, sponsorizzato: tt.commerciale && tt.sponsorizzato } : undefined,
       });
       setEsito(r);
     } catch (e) { setErrore((e as Error).message); }
@@ -187,11 +201,24 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
             <div className="pb-blocco">
               <div className="pb-chi">{t.foto && /* eslint-disable-next-line @next/next/no-img-element */ <img src={t.foto} alt="" />}<b>TikTok</b><span className="piccolo">{t.nome} · @{t.account}</span></div>
               {t.prova && <p className="pb-avviso">L&apos;app è in attesa dell&apos;approvazione di TikTok: fino ad allora si pubblica solo con l&apos;account TikTok impostato come privato (Impostazioni › Privacy › Account privato) e il video esce visibile solo a te.</p>}
+              <div className="pb-anteprima">
+                <video src={`${p.base}/video.mp4`} poster={`${p.base}/${p.copertina}`} controls muted playsInline preload="metadata"
+                  onLoadedMetadata={(e) => setDurata(Math.round(e.currentTarget.duration))} />
+                <label className="pb-campo">
+                  <span>Testo del post</span>
+                  <textarea value={tt.titolo} maxLength={2200} rows={6} onChange={(e) => setTt({ ...tt, titolo: e.target.value })} />
+                  <small className="piccolo">{tt.titolo.length}/2200{durata ? ` · video di ${durata} s` : ''}</small>
+                </label>
+              </div>
+              {troppoLungo && <p className="pb-avviso" role="alert">Il video dura {durata} secondi: questo account su TikTok ne accetta al massimo {t.durata_max}.</p>}
               <label className="pb-campo">
                 <span>Chi può vedere questo video</span>
                 <select value={tt.privacy} onChange={(e) => setTt({ ...tt, privacy: e.target.value })} required>
                   <option value="" disabled>Scegli…</option>
-                  {privacy.map((x) => <option key={x} value={x}>{PRIVACY[x] || x}</option>)}
+                  {privacy.map((x) => {
+                    const no = tt.sponsorizzato && x === 'SELF_ONLY';
+                    return <option key={x} value={x} disabled={no} title={no ? 'Un contenuto sponsorizzato non può essere privato' : undefined}>{PRIVACY[x] || x}{no ? ' (non con un contenuto sponsorizzato)' : ''}</option>;
+                  })}
                 </select>
               </label>
               <div className="pb-spunte" role="group" aria-label="Interazioni">
@@ -202,8 +229,11 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
               <label className="pb-spunta"><input type="checkbox" checked={tt.commerciale} onChange={(e) => setTt({ ...tt, commerciale: e.target.checked, tuo_marchio: false, sponsorizzato: false })} /><span>Dichiara un contenuto commerciale (promuove un marchio, un prodotto o un servizio)</span></label>
               {tt.commerciale && (
                 <div className="pb-spunte" style={{ display: 'grid', gap: 6 }}>
+                  {!tt.tuo_marchio && !tt.sponsorizzato && <p className="pb-nota" style={{ margin: 0 }}>Indica se il contenuto promuove te, un terzo o entrambi.</p>}
                   <label><input type="checkbox" checked={tt.tuo_marchio} onChange={(e) => setTt({ ...tt, tuo_marchio: e.target.checked })} /><span>Il tuo marchio: promuovi te stesso o la tua attività (etichetta «Contenuto promozionale»)</span></label>
                   <label><input type="checkbox" checked={tt.sponsorizzato} onChange={(e) => setTt({ ...tt, sponsorizzato: e.target.checked, privacy: tt.privacy === 'SELF_ONLY' ? '' : tt.privacy })} /><span>Contenuto sponsorizzato: in collaborazione con un marchio (etichetta «Partnership a pagamento»)</span></label>
+                  {(tt.tuo_marchio || tt.sponsorizzato) && <p className="pb-nota" style={{ margin: 0 }}>Il video avrà l&apos;etichetta «{tt.sponsorizzato ? 'Partnership a pagamento' : 'Contenuto promozionale'}».</p>}
+                  {tt.sponsorizzato && tt.privacy === '' && <p className="pb-nota" style={{ margin: 0 }}>Un contenuto sponsorizzato non può essere privato: scegli Tutti o Amici.</p>}
                 </div>
               )}
               <p className="pb-nota">
