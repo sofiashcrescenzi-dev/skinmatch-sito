@@ -49,5 +49,41 @@
     // /.well-known/mcp-registry-auth. La privata è in ~/.skinmatch-segreti.env (MCP_REGISTRY_KEY), mai qui.
     "MCP_REGISTRY_AUTH": "v=MCPv1; k=ed25519; p=YvKKZL2jCzMv66eFX8WTVqOG6atd3uZ2R+vCvEmLAGo="
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «è necessario creare un ambiente integration di skinmatch. Lì
+  // metteteci tutto ciò che riguarda l'area riservata»). Si pubblica dal ramo claude-area con
+  //   NEXT_PUBLIC_AMBIENTE=integration npm run build && npx wrangler deploy --env integration
+  // Worker a sé (skinmatch-integration), database suoi (mai quelli del sito vero), tutto dietro Cloudflare Access:
+  // applicazione «Skinmatch integration» su integration.skinmatch.it, il suo AUD va in ACCESS_AUD qui sotto. Finché
+  // ACCESS_AUD è vuoto il Worker non apre niente (worker/index.js, AMBIENTE).
+  "env": {
+    "integration": {
+      "name": "skinmatch-integration",
+      "workers_dev": false,
+      "preview_urls": false,
+      "routes": [{ "pattern": "integration.skinmatch.it", "custom_domain": true }],
+      "assets": {
+        "directory": "./out",
+        "binding": "ASSETS",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "none",
+        "run_worker_first": ["/*", "!/_next/*", "!/immagini/*", "!/images/*", "!/brand/*", "!/social/*", "!/condividi/*", "!/media/*", "!/*.png", "!/*.ico", "!/*.svg", "!/*.webp", "!/*.jpg", "!/*.woff2"]
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "skinmatch-dati-integration", "database_id": "79e28206-8553-49ac-915c-996f2a7c0d19" },
+        { "binding": "UTENTI", "database_name": "skinmatch-utenti-integration", "database_id": "545334c8-caaf-4812-bd36-8c4fd2d5e4d4" }
+      ],
+      "ratelimits": [
+        { "name": "LIMITE_EVENTI", "namespace_id": "2812", "simple": { "limit": 30, "period": 60 } },
+        { "name": "LIMITE_CONTO", "namespace_id": "2813", "simple": { "limit": 20, "period": 60 } }
+      ],
+      "vars": {
+        "AMBIENTE": "integration",
+        "ADMIN_EMAILS": "hello@agoranomos.cloud,sofiashcrescenzi@gmail.com",
+        "ACCESS_TEAM": "fragrant-dawn-e18a",
+        "ACCESS_AUD": "5f2651231ba0ac06b5981256089732ec6ffa817e79d440ff925f63ff411c6bb5"
+      },
+      "observability": { "enabled": true }
+    }
+  }
 }

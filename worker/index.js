@@ -58,6 +58,23 @@ function sicura(r) {
 
 export default {
   async fetch(req, env, ctx) {
+    // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «sulla area riservata, è necessario creare un ambiente integration
+    // di skinmatch. Lì metteteci tutto ciò che riguarda l'area riservata»). integration.skinmatch.it è lo stesso sito col
+    // ramo dell'area riservata (claude-area), con database suoi (skinmatch-dati-integration e skinmatch-utenti-integration,
+    // giurisdizione UE) e tutto dietro Cloudflare Access. Il Worker ricontrolla il gettone di Access su ogni richiesta che
+    // passa da lui: se Access non è configurato, o il gettone non torna, non si vede niente (meglio chiuso che aperto).
+    // Nessun robot entra e nessuna pagina va su Google.
+    if (env.AMBIENTE === 'integration') {
+      const p = new URL(req.url).pathname;
+      if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex, nofollow' } });
+      const chi = await accesso(req, env, { tutti: true });
+      if (!chi.ok) {
+        return sicura(new Response(PAGINA_CHIUSA(chi.motivo, 'Skinmatch integration'), { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } }));
+      }
+      const r = sicura(await servi(req, env, ctx));
+      const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');
+      return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+    }
     return sicura(await servi(req, env, ctx));
   },
 };
@@ -228,7 +245,7 @@ async function evento(req, env) {
 // ── 2. l'accesso: il gettone di Cloudflare Access, ricontrollato qui ─────────────
 let CERTI = null, CERTI_IL = 0;
 const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
-async function accesso(req, env) {
+async function accesso(req, env, { tutti = false } = {}) {
   // ⚠️ NIENTE PIÙ INTERRUTTORE «ADMIN APERTO» (23/11/2026, il PO: «sì» ad «admin-interruttore»). Dal 15/10 al 16/10 una
   // variabile apriva lettura e scrittura dell'admin a chiunque: Access funziona dal 16/10, e un interruttore così basta
   // sbagliarlo una volta. Si entra solo con Cloudflare Access (o in prova sul Mac, sotto).
@@ -258,7 +275,9 @@ async function accesso(req, env) {
     const auds = Array.isArray(corpo.aud) ? corpo.aud : [corpo.aud];
     if (!buono || corpo.iss !== emittente || !auds.includes(aud) || corpo.exp * 1000 < Date.now()) return { ok: false, motivo: 'Gettone di accesso non valido o scaduto.' };
     const email = String(corpo.email || '').toLowerCase();
-    if (!ammessi.includes(email)) return { ok: false, motivo: `L'account ${email} non è tra quelli ammessi all'admin.` };
+    // in integration il cancello del sito lascia passare chi ha superato Access (la regola di Access decide chi); l'admin
+    // resta solo per ADMIN_EMAILS
+    if (!tutti && !ammessi.includes(email)) return { ok: false, motivo: `L'account ${email} non è tra quelli ammessi all'admin.` };
     return { ok: true, email };
   } catch {
     return { ok: false, motivo: 'Gettone di accesso illeggibile.' };
@@ -618,6 +637,6 @@ async function admin(req, env, url, email) {
   return json({ errore: 'non trovato' }, 404);
 }
 
-const PAGINA_CHIUSA = (motivo) => `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin di Skinmatch</title>
+const PAGINA_CHIUSA = (motivo, titolo = 'Admin di Skinmatch') => `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titolo}</title>
 <style>body{margin:0;font:16px/1.6 system-ui,sans-serif;background:#fbf8f4;color:#231c16;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:460px;display:grid;gap:12px}h1{font:600 26px/1.2 Georgia,serif;margin:0}p{margin:0;color:#6b6058}a{color:#9a5a3c}</style></head>
-<body><main><h1>Area riservata</h1><p>${String(motivo).replace(/[<>&]/g, '')}</p><p>L'admin di Skinmatch si apre solo con l'accesso di Cloudflare, per gli account di Federico e di Sofia.</p><p><a href="/">Torna al sito</a></p></main></body></html>`;
+<body><main><h1>Area riservata</h1><p>${String(motivo).replace(/[<>&]/g, '')}</p><p>${titolo === 'Admin di Skinmatch' ? "L'admin di Skinmatch si apre solo con l'accesso di Cloudflare, per gli account di Federico e di Sofia." : "L'ambiente di prova di Skinmatch si apre solo con l'accesso di Cloudflare, per chi è nell'elenco delle prove."}</p><p><a href="https://skinmatch.it/">Vai al sito</a></p></main></body></html>`;

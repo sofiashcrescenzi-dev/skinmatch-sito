@@ -6,7 +6,9 @@ type Risposte = Record<string, string | string[]>;
 
 // ⚠️ IN PROVA: finché è false, la voce nel menu, il bottone sul risultato e le recensioni sulle schede compaiono solo a
 // chi è già dentro (il cookie sm_dentro). Il giorno dell'apertura (lo decide Federico in admin › Iscritti) diventa true.
-export const APERTO_A_TUTTI = false;
+// Nell'ambiente integration (integration.skinmatch.it, dietro Cloudflare Access) l'area è aperta a chi entra: la build
+// di prova si fa con NEXT_PUBLIC_AMBIENTE=integration (28/11/2026). Sul sito vero la variabile non c'è e resta false.
+export const APERTO_A_TUTTI = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 
 // le risposte sanitarie restano nel telefono (le stesse di worker/conto.js, SANITARIE)
 export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta']);
