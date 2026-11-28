@@ -407,7 +407,7 @@
    "segmento": "Dermocosmesi da farmacia",
    "proposta": "selezione",
    "decisione": "selezione",
-   "nota": "",
+   "nota": "«Urea» tra le linee dal 28/11/2026 (segnalazione 50, sì del PO): le creme viso all'urea al 5% restavano fuori perché il titolo non diceva il nome della linea.",
    "linee": [
     "Anti-Pigment",
     "Hyaluron-Filler",
@@ -415,7 +415,8 @@
     "AtopiControl",
     "UreaRepair",
     "Aquaphor",
-    "Sun"
+    "Sun",
+    "Urea"
    ]
   },
   {
@@ -576,12 +577,13 @@
    "segmento": "Dermocosmesi da farmacia",
    "proposta": "selezione",
    "decisione": "selezione",
-   "nota": "",
+   "nota": "«Urea» tra le linee dal 28/11/2026 (segnalazione 50, sì del PO): le creme viso all'urea al 5% restavano fuori perché il titolo non diceva il nome della linea.",
    "linee": [
     "Anti-Forfora",
     "Clear Face",
     "Anti-Dry",
-    "pH 5.5"
+    "pH 5.5",
+    "Urea"
    ]
   },
   {

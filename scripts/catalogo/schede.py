@@ -29,7 +29,8 @@ ESCLUSI = [
     ('corpo', r'\bcorpo\b|\bbody\b|mani\b|piedi|gambe|seno|smagliature|cellulite|intim|bagnoschiuma|doccia|deodorant|crema mani|labbra|lip\b|stick labbra|doposole|after ?sun'),
     ('prima infanzia', r'bambin|neonat|baby|b[eéè]b[eéè]|pediatric|lattant|\bkids?\b|pannolin'),
     ('accessori e cofanetti', r'cofanett|cofre|coffret|confezione|set regalo|\bset\b|\bkit\b|\bduo\b|pochette|trousse|spugn|pennell|dischetti|pad\b|applicator|campione|sample|omaggio|in regalo|bi-?pack|\b2\s?x\s?\d|\b2x\b(?!\s*effect)|\b\d+\s?\+\s?\d+\s?(?:compresse|capsule|cpr|cps|bustine)'),
-    ('profumo', r'eau de|profumo\b|fragranza\b|acqua profumata'),
+    # «senza profumo» non è un profumo (28/11/2026, segnalazione 50: la crema viso Sebamed all'urea 5% restava fuori)
+    ('profumo', r'eau de|(?<!senza )profumo\b|(?<!senza )fragranza\b|acqua profumata'),
     ('altro', r'autoabbronzant|depilat|rasoio|smalto|dentifric|collutor|tisana|lenti a contatto|collirio|styling|fissante|\blacca\b|cera per capelli|vetri|pavimenti|superfici|stoviglie|bucato|lavatrice'),
 ]
 
@@ -128,6 +129,18 @@ def scegli(r, dec, negozio=None):
     return True, None, ruolo
 
 
+def correggi(s, corr):
+    """Le correzioni approvate in admin (arricchimenti) che non sono INCI o attivi: zona, sottotitolo, gemello."""
+    if corr.get('zona'):
+        s['zona'] = corr['zona']['valore']
+        if s['zona'] in ('corpo', 'unghie'):
+            s['bisogni'] = [b for b in s['bisogni'] if b in ('idratazione', 'barriera')]
+    if corr.get('sottotitolo'):
+        s['sottotitolo'] = corr['sottotitolo']['valore']
+    if corr.get('gemello'):
+        s['gemello'] = corr['gemello']['valore']  # lo stesso prodotto con un altro codice: una pagina sola (al_sito.py)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('negozio', choices=['liki24', 'farmaself', 'beautycos', 'astonfarma', 'stylevana', 'clubfarma', 'nahrin', 'cocunat', 'kiehls', 'yesstyle', 'cinquantaml'])
@@ -167,6 +180,12 @@ def main():
             s['bisogni'] = [b for b in s['bisogni'] if b not in via]
             if s.get('capelli'):
                 s['capelli']['bisogni'] = [b for b in s['capelli']['bisogni'] if b not in via] or ['mantenimento']
+        # ⚠️ LE CORREZIONI APPROVATE DI ZONA, SOTTOTITOLO E GEMELLO (28/11/2026, segnalazione 49, sì del PO): nove
+        # prodotti all'urea per corpo e unghie entravano come viso perché il titolo del negozio non dice «corpo»
+        # (Ureadin Ultra 20 «antirughe», cioè anti-rugosità, per talloni e gomiti). La zona viene dalla scheda del
+        # produttore (arricchimenti approvati): con «corpo» o «unghie» esce dalla routine del viso (ZONE in motore.ts),
+        # la pagina resta, e i bisogni del viso (segni del tempo, imperfezioni, pori) cadono.
+        correggi(s, approvati.get(s['id'], {}) if a.arricchisci else {})
         s['completezza'] = traduci.completezza(s)
         schede.append(s)
     # lo stesso prodotto in un altro formato: se una confezione ha l'INCI, vale anche per le altre
@@ -181,6 +200,7 @@ def main():
                 r = grezzi[s['id']]
                 n = traduci.scheda(r, {'inci': ', '.join(gemello['inci']), 'fonte': f"stesso prodotto, altro formato ({gemello['id']})"}, segmento=s['segmento'])
                 n['ruolo'], n['segmento'] = s['ruolo'], s['segmento']
+                correggi(n, approvati.get(n['id'], {}) if a.arricchisci else {})  # le correzioni restano (CeraVe SA, 28/11)
                 n['completezza'] = traduci.completezza(n)
                 schede[i] = n
     # ⚠️ LA STESSA CONFEZIONE, PIÙ OFFERTE (1/11/2026, resoconto di ogni risultato: 612 EAN di Liki24 con più schede a

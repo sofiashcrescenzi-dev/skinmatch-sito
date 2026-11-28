@@ -62,6 +62,8 @@ def valore(s):
 def prodotto(s):
     # titolo (la linea o il modello) e sottotitolo (che cos'è e cosa fa), uguali per ogni feed: titoli.py
     tit = titoli.titolo_e_sottotitolo(s['nome'], s | {'lavoro': sorted(lavoro(s))})
+    if s.get('sottotitolo'):  # corretto a mano dalla scheda del produttore (arricchimenti approvati, 28/11/2026)
+        tit = (tit[0], s['sottotitolo'])
     p = s.get('pelle') or {}
     tipi = set()
     for v in p.get('sebo', []):
@@ -616,6 +618,11 @@ def main(candidati=None):
         for s in ss:
             if s is not resta:
                 tolti_ean[s['id']] = resta['id']
+    # i gemelli approvati in admin: lo stesso prodotto con un codice diverso (CeraVe SA 340 g, segnalazione 49)
+    ci_sono = {s['id'] for s in schede}
+    for s in schede:
+        if s.get('gemello') and s['gemello'] in ci_sono and s['gemello'] not in tolti_ean:
+            tolti_ean[s['id']] = s['gemello']
     if tolti_ean:
         print('stesso codice a barre, una pagina sola:', len(tolti_ean), 'schede tolte')
         (R / 'feeds-out' / 'doppi-ean.json').write_text(json.dumps(tolti_ean, ensure_ascii=False, indent=0))
