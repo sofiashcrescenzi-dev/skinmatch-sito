@@ -80,6 +80,50 @@ const ERRORI_TT = {
 const erroreTiktok = (e) => `TikTok: ${ERRORI_TT[e?.code] || e?.message || e?.code || 'invio rifiutato'}${e?.code ? ` (${e.code})` : ''}`;
 const tt = (env, tok, via, corpo) => fetch(`${TT}${via}`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json; charset=UTF-8' }, body: JSON.stringify(corpo || {}) }).then((r) => r.json()).catch((e) => ({ error: { message: String(e) } }));
 
+// ——— collegare TikTok dall'admin (Login Kit, 28/11/2026) ———
+// «Collega TikTok» nell'admin crea uno stato a caso (10 minuti, un uso solo) e apre la pagina dei permessi di TikTok;
+// TikTok torna su https://skinmatch.it/ (l'indirizzo registrato nell'app) con ?code=…&state=…: se lo stato è il nostro,
+// il Worker scambia il codice, salva i token in «chiavi» come lo script del Mac e riporta in admin › Social.
+// Con uno stato che non è nostro la home si serve come sempre.
+const PERMESSI_TT = 'user.info.basic,user.info.profile,user.info.stats,video.list,video.upload,video.publish';
+const RITORNO_TT = 'https://skinmatch.it/';
+
+export async function collegaTiktok(env, email) {
+  if (!env.TIKTOK_CLIENT_KEY || !env.TIKTOK_CLIENT_SECRET) return json({ errore: "Mancano le chiavi dell'app TikTok nel Worker" }, 500);
+  const b = new Uint8Array(24);
+  crypto.getRandomValues(b);
+  const stato = [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  await scriviChiave(env, 'tiktok_collega', { stato, scade: Date.now() + 10 * 60 * 1000, chi: email || null });
+  const q = new URLSearchParams({ client_key: env.TIKTOK_CLIENT_KEY, response_type: 'code', scope: PERMESSI_TT, redirect_uri: RITORNO_TT, state: stato });
+  return json({ url: `https://www.tiktok.com/v2/auth/authorize/?${q}` });
+}
+
+export async function ritornoTiktok(env, u) {
+  const stato = u.searchParams.get('state');
+  if (!stato || stato.length !== 48) return null;
+  const att = await chiave(env, 'tiktok_collega');
+  if (!att?.stato || att.stato !== stato) return null;
+  await (env.CHIAVI || env.DB).prepare("DELETE FROM chiavi WHERE nome = 'tiktok_collega'").run();
+  const vai = (esito) => new Response(null, { status: 302, headers: { location: `/admin/social?tiktok=${esito}`, 'cache-control': 'no-store' } });
+  if ((att.scade || 0) < Date.now()) return vai('scaduto');
+  const code = u.searchParams.get('code');
+  if (u.searchParams.get('error') || !code) return vai('annullato');
+  const r = await fetch(`${TT}/oauth/token/`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_key: env.TIKTOK_CLIENT_KEY, client_secret: env.TIKTOK_CLIENT_SECRET, code, grant_type: 'authorization_code', redirect_uri: RITORNO_TT }) });
+  const t = await r.json().catch(() => ({}));
+  if (!t.access_token) return vai('rifiutato');
+  const io = await fetch(`${TT}/user/info/?fields=open_id,username,display_name`, { headers: { authorization: `Bearer ${t.access_token}` } }).then((x) => x.json()).catch(() => ({}));
+  const nome = io.data?.user?.username || t.open_id;
+  const tutto = (await chiave(env, 'tiktok')) || { app: 'Skinmatch dati', account: {} };
+  tutto.account = tutto.account || {};
+  const ora = Math.floor(Date.now() / 1000);
+  tutto.account[nome] = { ...(tutto.account[nome] || {}), open_id: t.open_id, access_token: t.access_token, scadenza: ora + (t.expires_in || 86400),
+    refresh_token: t.refresh_token, scadenza_refresh: ora + (t.refresh_expires_in || 31536000), scope: t.scope || '',
+    collegato_il: new Date().toISOString().slice(0, 16).replace('T', ' '), collegato_da: att.chi || null };
+  await scriviChiave(env, 'tiktok', tutto);
+  return vai('collegato');
+}
+
 // ——— il post ———
 const lista = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? (() => { try { return JSON.parse(v.replace(/'/g, '"')); } catch { return [v]; } })() : []);
 function didascalia(p, rete) {
@@ -124,7 +168,7 @@ export async function pubblica(env, ctx, corpo, email) {
   const quando = ora ? new Date().toISOString().slice(0, 16) : String(corpo.quando || '');
   if (!ora && !/^20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d$/.test(quando)) return json({ errore: 'Data e ora non valide' }, 400);
   const t = corpo.tiktok || {};
-  if (scelte.includes('tiktok')) {
+  if (scelte.includes('tiktok') && t.modo !== 'bozza') {
     if (!t.privacy) return json({ errore: 'TikTok: scegli chi può vedere il video' }, 400);
     if (t.commerciale && !t.tuo_marchio && !t.sponsorizzato) return json({ errore: 'TikTok: indica se promuovi il tuo marchio o un contenuto sponsorizzato' }, 400);
     if (t.sponsorizzato && t.privacy === 'SELF_ONLY') return json({ errore: 'TikTok: un contenuto sponsorizzato non può essere privato' }, 400);
@@ -133,9 +177,10 @@ export async function pubblica(env, ctx, corpo, email) {
   // l'ora del Cron è UTC: quella scelta nel pannello è l'ora italiana, si converte qui
   const utc = ora ? quando : romaInUtc(quando);
   for (const r of scelte) {
-    const opzioni = r === 'tiktok' ? { privacy: String(t.privacy), titolo: typeof t.titolo === 'string' ? t.titolo.slice(0, 2200) : undefined, commenti: !!t.commenti, duetti: !!t.duetti, stitch: !!t.stitch, tuo_marchio: !!t.tuo_marchio, sponsorizzato: !!t.sponsorizzato } : {};
+    const opzioni = r === 'tiktok' ? t.modo === 'bozza' ? { modo: 'bozza' } : { modo: 'diretto', privacy: String(t.privacy), titolo: typeof t.titolo === 'string' ? t.titolo.slice(0, 2200) : undefined, commenti: !!t.commenti, duetti: !!t.duetti, stitch: !!t.stitch, tuo_marchio: !!t.tuo_marchio, sponsorizzato: !!t.sponsorizzato } : {};
     await env.DB.prepare(`INSERT INTO social_coda (post, rete, quando, stato, opzioni, chi, aggiornato_il) VALUES (?1, ?2, ?3, 'in_coda', ?4, ?5, datetime('now'))
-      ON CONFLICT (post, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', opzioni = excluded.opzioni, passo = NULL, esito = NULL, link = NULL, chi = excluded.chi, aggiornato_il = excluded.aggiornato_il`)
+      ON CONFLICT (post, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', opzioni = excluded.opzioni, passo = NULL, esito = NULL, link = NULL, chi = excluded.chi, aggiornato_il = excluded.aggiornato_il
+      WHERE social_coda.stato NOT IN ('in_lavoro', 'in_corso')`)
       .bind(p.id, r, utc, JSON.stringify(opzioni), email || null).run();
   }
   if (ora) ctx.waitUntil(giro(env));
@@ -159,17 +204,27 @@ function romaInUtc(locale) {
 }
 
 // ——— il giro della coda (Cron ogni minuto, e subito dopo «Pubblica ora») ———
+// ⚠️ UN POST NON ESCE DUE VOLTE (28/11/2026): il giro parte sia da «Pubblica ora» sia dal Cron di ogni minuto. Ogni riga
+// si prende prima di lavorarla (stato «in_lavoro», solo se nessun altro giro l'ha presa nel frattempo); un giro
+// interrotto a metà la lascia in_lavoro: dopo 5 minuti torna in_corso se il passo era salvato (i controlli dello stato
+// si possono ripetere), altrimenti va in errore senza ripartire, perché il file potrebbe essere già arrivato.
 export async function giro(env) {
   await tabella(env.DB);
+  await env.DB.prepare(`UPDATE social_coda SET stato = CASE WHEN passo IS NOT NULL THEN 'in_corso' ELSE 'errore' END,
+    esito = CASE WHEN passo IS NULL THEN 'Invio interrotto a metà: guarda sul social prima di riprovare' ELSE esito END, aggiornato_il = datetime('now')
+    WHERE stato = 'in_lavoro' AND aggiornato_il < datetime('now', '-5 minutes')`).run();
   const ora = new Date().toISOString().slice(0, 16);
   const righe = (await env.DB.prepare("SELECT * FROM social_coda WHERE (stato = 'in_coda' AND quando <= ?1) OR stato = 'in_corso' ORDER BY quando LIMIT 10").bind(ora).all()).results || [];
   for (const r of righe) {
+    const presa = await env.DB.prepare("UPDATE social_coda SET stato = 'in_lavoro', aggiornato_il = datetime('now') WHERE id = ?1 AND stato = ?2 AND aggiornato_il IS ?3")
+      .bind(r.id, r.stato, r.aggiornato_il).run();
+    if (!presa.meta?.changes) continue;
     const p = POST.get(r.post);
     const salva = (campi) => env.DB.prepare(`UPDATE social_coda SET stato = ?2, passo = ?3, esito = ?4, link = ?5, aggiornato_il = datetime('now') WHERE id = ?1`)
       .bind(r.id, campi.stato, campi.passo ?? r.passo ?? null, campi.esito ?? null, campi.link ?? null).run();
     if (!p) { await salva({ stato: 'errore', esito: 'Post non trovato nel piano' }); continue; }
     try {
-      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
+      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : { stato: 'errore', esito: 'Rete non collegata' };
       await salva(x);
     } catch (e) {
       await salva({ stato: 'errore', esito: String(e && e.message || e).slice(0, 400) });
@@ -209,36 +264,57 @@ async function passoInstagram(env, p, r) {
   return { stato: 'fatto', passo: `pubblicato:${pub.id}`, esito: 'Pubblicato su Instagram', link: info.permalink || null };
 }
 
-async function passoTiktok(env, p, r) {
+async function passoTiktok(env, p, r, salva) {
   const t = await tiktok(env);
   if (!t) return { stato: 'errore', esito: 'TikTok non è collegato' };
   if (p.tipo === 'carosello') return { stato: 'errore', esito: 'Su TikTok per ora pubblichiamo i video' };
   const o = JSON.parse(r.opzioni || '{}');
+  const bozza = o.modo === 'bozza';
   if (!r.passo) {
     // il file si legge dai file statici del sito (ASSETS): un Worker che chiama il suo stesso dominio riceve 522
     const v = env.ASSETS ? await env.ASSETS.fetch(new Request(url(p, 'video.mp4'))) : await fetch(url(p, 'video.mp4'));
     if (!v.ok) return { stato: 'errore', esito: `Il video non si scarica (HTTP ${v.status})` };
     const dati = new Uint8Array(await v.arrayBuffer());
-    const init = await tt(env, t.token, '/post/publish/video/init/', {
-      post_info: {
-        title: (o.titolo ?? didascalia(p, 'tiktok')).slice(0, 2200), privacy_level: o.privacy,
-        disable_comment: !o.commenti, disable_duet: !o.duetti, disable_stitch: !o.stitch,
-        brand_content_toggle: !!o.sponsorizzato, brand_organic_toggle: !!o.tuo_marchio,
-      },
-      source_info: { source: 'FILE_UPLOAD', video_size: dati.length, chunk_size: dati.length, total_chunk_count: 1 },
-    });
+    const fonte = { source: 'FILE_UPLOAD', video_size: dati.length, chunk_size: dati.length, total_chunk_count: 1 };
+    // nelle bozze (video.upload): il video arriva nella posta di TikTok e il PO finisce dall'app (audio, testo, pubblica)
+    const init = bozza ? await tt(env, t.token, '/post/publish/inbox/video/init/', { source_info: fonte })
+      : await tt(env, t.token, '/post/publish/video/init/', {
+        post_info: {
+          title: (o.titolo ?? didascalia(p, 'tiktok')).slice(0, 2200), privacy_level: o.privacy,
+          disable_comment: !o.commenti, disable_duet: !o.duetti, disable_stitch: !o.stitch,
+          brand_content_toggle: !!o.sponsorizzato, brand_organic_toggle: !!o.tuo_marchio,
+        },
+        source_info: fonte,
+      });
     if (!init.data?.upload_url) return { stato: 'errore', esito: erroreTiktok(init.error) };
     const su = await fetch(init.data.upload_url, { method: 'PUT', headers: { 'content-type': 'video/mp4', 'content-range': `bytes 0-${dati.length - 1}/${dati.length}` }, body: dati });
     if (!su.ok) return { stato: 'errore', esito: `TikTok: caricamento interrotto (HTTP ${su.status})` };
-    return { stato: 'in_corso', passo: `pubblicazione:${init.data.publish_id}`, esito: 'TikTok sta elaborando il video' };
+    // il passo si salva subito: da qui in poi un giro interrotto riprende dai controlli, non rimanda il file
+    const passo = `${bozza ? 'bozza' : 'pubblicazione'}:${init.data.publish_id}`;
+    await salva({ stato: 'in_lavoro', passo, esito: 'TikTok sta elaborando il video' });
+    // un'attesa breve qui, così «Pubblica ora» finisce in pochi secondi invece di aspettare il Cron del minuto dopo
+    for (let i = 0; i < 4; i++) {
+      await new Promise((ok) => setTimeout(ok, 4000));
+      const x = await statoTiktok(env, t, passo, o);
+      if (x.stato !== 'in_corso') return x;
+    }
+    return { stato: 'in_corso', passo, esito: 'TikTok sta elaborando il video' };
   }
-  const id = r.passo.split(':')[1];
+  return statoTiktok(env, t, r.passo, o);
+}
+
+async function statoTiktok(env, t, passo, o) {
+  const [tipo, id] = passo.split(':');
   const s = await tt(env, t.token, '/post/publish/status/fetch/', { publish_id: id });
   const st = s.data?.status;
-  if (st === 'FAILED') return { stato: 'errore', esito: `TikTok: ${s.data?.fail_reason || 'pubblicazione fallita'}` };
+  if (st === 'FAILED') return { stato: 'errore', passo, esito: `TikTok: ${s.data?.fail_reason || 'pubblicazione fallita'}` };
+  if (st === 'SEND_TO_USER_INBOX' || (tipo === 'bozza' && st === 'PUBLISH_COMPLETE')) {
+    return { stato: 'fatto', passo, esito: "Nelle bozze di TikTok: apri l'app dalla notifica, scegli l'audio e pubblica", link: null };
+  }
   if (st === 'PUBLISH_COMPLETE') {
     const vid = (s.data?.publicaly_available_post_id || [])[0];
-    return { stato: 'fatto', passo: r.passo, esito: o.privacy === 'SELF_ONLY' ? 'Pubblicato su TikTok, visibile solo a te' : 'Pubblicato su TikTok', link: vid ? `https://www.tiktok.com/@skinmatch.it/video/${vid}` : 'https://www.tiktok.com/@skinmatch.it' };
+    return { stato: 'fatto', passo, esito: o.privacy === 'SELF_ONLY' ? 'Pubblicato su TikTok, visibile solo a te: lo trovi nel profilo' : 'Pubblicato su TikTok',
+      link: vid ? `https://www.tiktok.com/@skinmatch.it/video/${vid}` : 'https://www.tiktok.com/@skinmatch.it' };
   }
-  return { stato: 'in_corso', passo: r.passo, esito: 'TikTok sta elaborando il video' };
+  return { stato: 'in_corso', passo, esito: 'TikTok sta elaborando il video' };
 }

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import CalendarioPost, { quandoDi, type Cal } from './CalendarioPost';
+import { Collegamenti } from './PubblicaPost';
 import { SOCIAL, POST, RETI, STILI, LIMITI, candidati, type Social as Doc, type Rete, type Stile, type Bottone, type Post } from '@/lib/social';
 import { ARTICOLI } from '@/lib/dati';
 import { useDocumento, useApi, invia, BarraSalva, Campo, Testo, Titolo, Vuoto, quando } from './base';
@@ -374,6 +375,7 @@ export default function Social() {
   return (
     <div className="pila" style={{ ['--gap' as string]: '20px' }}>
       <Titolo sotto="I profili di Instagram, TikTok, Threads e YouTube, la pagina skinmatch.it/link, il kit delle immagini, la voce e il piano dei post con le didascalie da copiare.">I social</Titolo>
+      <Collegamenti />
       <div className="riga-chip">
         {([['calendario', 'Il calendario'], ['piano', 'Il piano'], ['numeri', 'I numeri'], ['profili', 'I profili'], ['link', 'La pagina dei link'], ['kit', 'Kit e voce']] as const).map(([k, n]) => <button key={k} type="button" className="chip" aria-pressed={parte === k} onClick={() => setParte(k)}>{n}</button>)}
       </div>

@@ -13,7 +13,7 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
-import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial } from './pubblica.js';
+import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, collegaTiktok, ritornoTiktok } from './pubblica.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -81,6 +81,8 @@ async function servi(req, env, ctx) {
   // la chiave pubblica sta nella variabile MCP_REGISTRY_AUTH di wrangler.jsonc, la privata solo sul Mac
   if (p === '/.well-known/mcp-registry-auth' && env.MCP_REGISTRY_AUTH) return new Response(env.MCP_REGISTRY_AUTH, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (p === '/api/evento') return evento(req, env);
+  // il ritorno da TikTok dopo «Collega TikTok» (worker/pubblica.js): solo con uno stato nostro, se no la home normale
+  if (p === '/' && url.searchParams.has('state')) { const r = await ritornoTiktok(env, url); if (r) return r; }
   if (p.startsWith('/api/admin/') || p === '/admin' || p.startsWith('/admin/')) {
     const chi = await accesso(req, env);
     if (!chi.ok) {
@@ -391,6 +393,7 @@ async function admin(req, env, url, email, ctx) {
   if (via === 'social-reti') return json(await retiSocial(env));
   if (via === 'social-pubblica' && req.method === 'POST') return pubblicaSocial(env, ctx, corpo, email);
   if (via === 'social-coda') return codaSocial(env, String(q.get('id') || ''));
+  if (via === 'tiktok-collega' && req.method === 'POST') return collegaTiktok(env, email);
 
   if (via === 'google') {
     const periodo = ['24h', '7g', '30g'].includes(q.get('periodo')) ? q.get('periodo') : '7g';

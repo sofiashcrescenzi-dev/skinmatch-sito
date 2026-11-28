@@ -59,6 +59,9 @@ const CSS = `
 .pb-quando button[aria-pressed=true] { border-color: var(--testo); background: var(--accento-tenue); box-shadow: inset 0 0 0 1px var(--testo); }
 .pb-due { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .pb-piede { display: flex; gap: 10px; justify-content: flex-end; align-items: center; flex-wrap: wrap; }
+.pb-coll { display: grid; gap: 10px; }
+.pb-ok { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--bene-tenue); color: var(--bene); font-weight: 600; font-size: 14.5px; }
+.pb-foto { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 .pb-avanz { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .pb-avanz li { display: grid; grid-template-columns: 28px minmax(0,1fr); gap: 10px; align-items: start; font-size: 14.5px; }
 .pb-segno { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--velo); }
@@ -66,6 +69,53 @@ const CSS = `
 @media (prefers-reduced-motion: no-preference) { .pb-segno.corso { animation: pb-pulsa 1.2s ease-in-out infinite; } }
 @keyframes pb-pulsa { 50% { opacity: .45; } }
 `;
+
+const RITORNI: Record<string, string> = {
+  collegato: 'TikTok collegato', annullato: 'Collegamento annullato su TikTok', scaduto: 'Il collegamento è scaduto: riprova',
+  rifiutato: 'TikTok ha rifiutato il codice: riprova',
+};
+
+// I SOCIAL COLLEGATI (28/11/2026): in cima ad admin › Social. «Collega TikTok» apre la pagina dei permessi di TikTok
+// (worker/pubblica.js, collegaTiktok); al ritorno il Worker salva i token e riporta qui con ?tiktok=collegato.
+export function Collegamenti() {
+  const [reti, setReti] = useState<Reti | null>(null);
+  const [ritorno, setRitorno] = useState<string | null>(null);
+  const [vado, setVado] = useState(false);
+  const [errore, setErrore] = useState('');
+  useEffect(() => {
+    const u = new URL(window.location.href);
+    const q = u.searchParams.get('tiktok');
+    if (q) { setRitorno(q); u.searchParams.delete('tiktok'); window.history.replaceState(null, '', u.toString()); }
+    leggi<Reti>('/api/admin/social-reti').then(setReti).catch((e) => setErrore((e as Error).message));
+  }, []);
+  const collega = async () => {
+    setVado(true); setErrore('');
+    try { const r = await invia<{ url: string }>('/api/admin/tiktok-collega', {}); window.location.href = r.url; } catch (e) { setErrore((e as Error).message); setVado(false); }
+  };
+  const t = reti?.tiktok;
+  return (
+    <div className="pb-coll">
+      <style>{CSS}</style>
+      {ritorno && <p className={ritorno === 'collegato' ? 'pb-ok' : 'pb-avviso'} role="status">{RITORNI[ritorno] || 'Collegamento non riuscito: riprova'}{ritorno === 'collegato' && t?.account ? `: @${t.account}` : ''}</p>}
+      {errore && <p className="pb-avviso" role="alert">{errore}</p>}
+      <div className="pb-reti" aria-label="Social collegati">
+        <span className="piccolo" style={{ alignSelf: 'center' }}>Collegati</span>
+        {(['instagram', 'tiktok', 'youtube'] as const).map((k) => {
+          const r = reti?.[k] as { collegato: boolean; account?: string; foto?: string | null } | undefined;
+          return (
+            <span key={k} className="pb-rete" data-spento={r?.collegato ? undefined : '1'} style={{ cursor: 'default' }}>
+              {r?.foto && /* eslint-disable-next-line @next/next/no-img-element */ <img src={r.foto} alt="" className="pb-foto" />}
+              <span>{NOMI[k]}</span><small>{!reti ? '…' : r?.collegato ? `@${r.account}` : 'da collegare'}</small>
+            </span>
+          );
+        })}
+        {reti && (t?.collegato
+          ? <button type="button" className="link-btn" disabled={vado} onClick={collega}>{vado ? 'Apro TikTok…' : 'Ricollega TikTok'}</button>
+          : <button type="button" className="bottone" disabled={vado} onClick={collega}>{vado ? 'Apro TikTok…' : 'Collega TikTok'}</button>)}
+      </div>
+    </div>
+  );
+}
 
 export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: string; ora: string }) {
   const [reti, setReti] = useState<Reti | null>(null);
@@ -114,7 +164,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
   const [o, setO] = useState(ora);
   // TikTok (Content Sharing Guidelines): visibilità senza scelta di partenza, interazioni tutte spente finché non le accendi,
   // testo modificabile prima di pubblicare, anteprima del video, durata entro il massimo dell'account
-  const [tt, setTt] = useState({ privacy: '', commenti: false, duetti: false, stitch: false, commerciale: false, tuo_marchio: false, sponsorizzato: false, titolo: testoTiktok(p) });
+  const [tt, setTt] = useState({ modo: 'diretto' as 'diretto' | 'bozza', privacy: '', commenti: false, duetti: false, stitch: false, commerciale: false, tuo_marchio: false, sponsorizzato: false, titolo: testoTiktok(p) });
   const [durata, setDurata] = useState<number | null>(null);
   const [invio, setInvio] = useState(false);
   const [errore, setErrore] = useState('');
@@ -150,13 +200,13 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
     return () => { fermo = true; };
   }, [esito, p.id]);
 
-  const manca = conTt && (!tt.privacy || (tt.commerciale && !tt.tuo_marchio && !tt.sponsorizzato) || troppoLungo);
+  const manca = conTt && tt.modo !== 'bozza' && (!tt.privacy || (tt.commerciale && !tt.tuo_marchio && !tt.sponsorizzato) || troppoLungo);
   const vai = async () => {
     setInvio(true); setErrore('');
     try {
       const r = await invia<{ ok: boolean; ora: boolean; quando: string | null; reti: string[] }>('/api/admin/social-pubblica', {
         id: p.id, reti: scelte, quando: modo === 'ora' ? 'ora' : `${g}T${o}`,
-        tiktok: conTt ? { privacy: tt.privacy, titolo: tt.titolo, commenti: tt.commenti, duetti: tt.duetti, stitch: tt.stitch, commerciale: tt.commerciale, tuo_marchio: tt.commerciale && tt.tuo_marchio, sponsorizzato: tt.commerciale && tt.sponsorizzato } : undefined,
+        tiktok: !conTt ? undefined : tt.modo === 'bozza' ? { modo: 'bozza' } : { modo: 'diretto', privacy: tt.privacy, titolo: tt.titolo, commenti: tt.commenti, duetti: tt.duetti, stitch: tt.stitch, commerciale: tt.commerciale, tuo_marchio: tt.commerciale && tt.tuo_marchio, sponsorizzato: tt.commerciale && tt.sponsorizzato },
       });
       setEsito(r);
     } catch (e) { setErrore((e as Error).message); }
@@ -200,6 +250,13 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
           {conTt && (
             <div className="pb-blocco">
               <div className="pb-chi">{t.foto && /* eslint-disable-next-line @next/next/no-img-element */ <img src={t.foto} alt="" />}<b>TikTok</b><span className="piccolo">{t.nome} · @{t.account}</span></div>
+              <div className="pb-quando" role="group" aria-label="Come su TikTok">
+                <button type="button" aria-pressed={tt.modo === 'diretto'} onClick={() => setTt({ ...tt, modo: 'diretto' })}>Pubblica su TikTok</button>
+                <button type="button" aria-pressed={tt.modo === 'bozza'} onClick={() => setTt({ ...tt, modo: 'bozza' })}>Nelle bozze dell&apos;app</button>
+              </div>
+              {tt.modo === 'bozza' ? (
+                <p className="pb-nota">Il video arriva nelle bozze di TikTok con una notifica: dall&apos;app scegli l&apos;audio, scrivi il testo, decidi chi lo vede e pubblichi tu.</p>
+              ) : (<>
               {t.prova && <p className="pb-avviso">L&apos;app è in attesa dell&apos;approvazione di TikTok: fino ad allora si pubblica solo con l&apos;account TikTok impostato come privato (Impostazioni › Privacy › Account privato) e il video esce visibile solo a te.</p>}
               <div className="pb-anteprima">
                 <video src={`${p.base}/video.mp4`} poster={`${p.base}/${p.copertina}`} controls muted playsInline preload="metadata"
@@ -241,6 +298,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
                   : <>Pubblicando accetti la <a className="link" href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noreferrer">Music Usage Confirmation</a> di TikTok.</>}
                 {' '}Dopo la pubblicazione TikTok può metterci qualche minuto a mostrare il video.
               </p>
+              </>)}
             </div>
           )}
 
@@ -248,7 +306,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
           <div className="pb-piede">
             <button type="button" className="link-btn" onClick={chiudi}>Annulla</button>
             <button type="button" className="bottone" disabled={invio || manca || (modo === 'programma' && (!g || !o))} onClick={vai}>
-              {invio ? 'Un attimo…' : modo === 'ora' ? `Pubblica ora su ${nomi(scelte)}` : 'Programma'}
+              {invio ? 'Un attimo…' : modo === 'ora' ? (conTt && tt.modo === 'bozza' && scelte.length === 1 ? 'Manda ora nelle bozze di TikTok' : `Pubblica ora su ${nomi(scelte)}`) : 'Programma'}
             </button>
           </div>
         </>)}
@@ -263,7 +321,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
 
         {esito?.ora && (
           <div className="pb-blocco" role="status" aria-live="polite">
-            <b style={{ fontSize: 17 }}>{finito ? (righe.every((x) => x.stato === 'fatto') ? `Contenuto pubblicato su ${nomi(righe.map((x) => x.rete))}` : 'Pubblicazione finita, con un problema') : 'Sto pubblicando…'}</b>
+            <b style={{ fontSize: 17 }}>{finito ? (righe.every((x) => x.stato === 'fatto') ? (tt.modo === 'bozza' && righe.every((x) => x.rete === 'tiktok') ? 'Video nelle bozze di TikTok' : `Contenuto pubblicato su ${nomi(righe.map((x) => x.rete))}`) : 'Pubblicazione finita, con un problema') : 'Sto pubblicando…'}</b>
             <ul className="pb-avanz">
               {esito.reti.map((k) => {
                 const r = righe.find((x) => x.rete === k);
@@ -271,7 +329,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
                 return (
                   <li key={k}>
                     <span className={`pb-segno ${st === 'fatto' ? 'fatto' : st === 'errore' ? 'errore' : 'corso'}`} aria-hidden="true">{st === 'fatto' ? '✓' : st === 'errore' ? '!' : '…'}</span>
-                    <span><b>{NOMI[k]}</b> · {r?.esito || 'in partenza'}{r?.link && <> · <a className="link" href={r.link} target="_blank" rel="noreferrer">apri il post</a></>}</span>
+                    <span><b>{NOMI[k]}</b> · {r?.esito || 'in partenza'}{r?.link && <> · <a className="link" href={r.link} target="_blank" rel="noreferrer">{k === 'tiktok' ? 'apri su TikTok' : 'apri il post'}</a></>}</span>
                   </li>
                 );
               })}
