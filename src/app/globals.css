@@ -1259,3 +1259,74 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .sm-profilo-voci a { color: var(--latte); text-decoration: none; font-size: 14.5px; padding: 8px 10px; border-radius: 12px; }
 .sm-profilo-voci a:hover { background: rgba(250, 246, 244, 0.1); }
 .sm-profilo-esci { justify-self: start; background: none; border: none; color: rgba(250, 246, 244, 0.7); font: inherit; font-size: 13.5px; text-decoration: underline; cursor: pointer; padding: 4px 10px; }
+
+/* ——— IL MIO SKINMATCH, SECONDA VERSIONE (28/11/2026, Federico: «direi è ora di visualizzarla un po' più aesthetic, e
+   connettere un po' i punti»). La testata col biotipo in foto, la routine a carte con le foto dei prodotti, la finestra
+   per scegliere i prodotti (sr-*), i prodotti da recensire. Telefono prima: tutto a una colonna, le carte si affiancano
+   da sole quando c'è spazio. ——— */
+.ms-esempio { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--raggio); background: var(--attenzione-tenue); color: var(--attenzione); font-weight: 600; font-size: 14.5px; }
+.ms-esempio span { display: inline-flex; gap: 8px; align-items: center; }
+.ms-ciao { display: grid; gap: 0; border-radius: calc(var(--raggio) + 6px); overflow: hidden; background: linear-gradient(160deg, var(--f1) 0%, var(--accento-tenue) 55%, var(--foglio) 100%); box-shadow: 0 18px 40px -28px var(--ombra); }
+@media (min-width: 760px) { .ms-ciao { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; } }
+.ms-ciao-foto { margin: 0; aspect-ratio: 4 / 3; max-width: 100%; min-height: 0; }
+@media (min-width: 760px) { .ms-ciao-foto { aspect-ratio: auto; height: 100%; } }
+.ms-ciao-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ms-ciao-testo { padding: clamp(20px, 4vw, 40px); align-content: center; }
+.ms-ciao-bio { font-size: clamp(16px, 1.6vw, 18px); line-height: 1.45; }
+.ms-ciao-bio .motto { color: var(--terra); }
+.ms-numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; }
+.ms-numeri div { background: color-mix(in srgb, var(--foglio) 72%, transparent); border-radius: var(--raggio-piccolo); padding: 10px 12px; display: grid; gap: 2px; }
+.ms-numeri dt { font-size: 12px; color: var(--grigio); line-height: 1.25; }
+.ms-numeri dd { margin: 0; font-family: var(--font-titolo); font-size: clamp(22px, 3vw, 30px); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ms-indice { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); z-index: 4; padding: 8px 0; background: color-mix(in srgb, var(--fondo) 88%, transparent); backdrop-filter: blur(8px); overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+.ms-indice a { white-space: nowrap; }
+.ms-biotipo { display: grid; gap: 0; border-radius: var(--raggio); overflow: hidden; background: var(--foglio); border: 1px solid var(--riga); }
+@media (min-width: 760px) { .ms-biotipo { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.ms-biotipo-foto { margin: 0; aspect-ratio: 16 / 10; max-width: 100%; }
+@media (min-width: 760px) { .ms-biotipo-foto { aspect-ratio: auto; height: 100%; min-height: 260px; } }
+.ms-biotipo-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ms-biotipo-testo { padding: clamp(18px, 3.5vw, 32px); align-content: center; }
+.ms-routine-testa { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end; justify-content: space-between; }
+.ms-momenti { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.ms-momento-carta { background: var(--foglio); border: 1px solid var(--riga); border-radius: var(--raggio); padding: 16px; display: grid; gap: 12px; align-content: start; }
+.ms-momento-testa { display: flex; gap: 8px; align-items: center; font-family: var(--font-titolo); font-weight: 700; font-size: 17px; }
+.ms-prodotti { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ms-prodotti li { display: grid; grid-template-columns: 22px 64px minmax(0, 1fr); gap: 10px; align-items: center; }
+.ms-n { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--velo); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ms-mini { width: 64px; height: 64px; border-radius: var(--raggio-piccolo); overflow: hidden; background: var(--velo); }
+.ms-mini .fp { width: 100%; height: 100%; }
+.ms-rec-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ms-rec-riga { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--riga); scroll-margin-top: 140px; }
+.ms-rec-riga:first-child { border-top: 0; }
+.ms-rec-modulo { grid-column: 1 / -1; background: var(--velo); border-radius: var(--raggio-piccolo); padding: 14px; }
+
+/* la finestra «Scegli i prodotti della tua routine» */
+.sr-velo { position: fixed; inset: 0; z-index: 1000; background: rgba(46, 28, 21, 0.42); backdrop-filter: blur(4px); display: grid; align-items: end; justify-items: center; }
+@media (min-width: 760px) { .sr-velo { align-items: center; padding: 24px; } }
+.sr-pannello { width: min(100%, 780px); max-height: min(92svh, 920px); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--fondo); border-radius: 24px 24px 0 0; box-shadow: 0 -20px 50px -20px var(--ombra); outline: none; overflow: hidden; }
+@media (min-width: 760px) { .sr-pannello { border-radius: 24px; } }
+@media (prefers-reduced-motion: no-preference) { .sr-pannello { animation: sr-entra 260ms var(--curva) both; } }
+@keyframes sr-entra { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sr-intestazione { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; padding: 18px max(18px, env(safe-area-inset-right, 0px)) 14px max(18px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--riga); background: linear-gradient(180deg, var(--f1), var(--fondo)); }
+.sr-chiudi { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--riga); background: var(--foglio); color: var(--testo); display: grid; place-items: center; cursor: pointer; }
+.sr-corpo { overflow-y: auto; padding: 16px max(18px, env(safe-area-inset-right, 0px)) 20px max(18px, env(safe-area-inset-left, 0px)); display: grid; gap: 22px; overscroll-behavior: contain; }
+.sr-momento { font-family: var(--font-titolo); font-size: 17px; margin: 0; }
+.sr-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.sr-passo { background: var(--foglio); border: 1px solid var(--riga); border-radius: var(--raggio); padding: 14px; display: grid; gap: 12px; }
+.sr-tolto { opacity: 0.55; }
+.sr-tolto .sr-prodotto { filter: grayscale(1); }
+.sr-testa { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; justify-content: space-between; }
+.sr-prodotto { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center; }
+.sr-foto { width: 76px; height: 76px; border-radius: var(--raggio-piccolo); overflow: hidden; background: var(--velo); }
+.sr-foto .fp { width: 100%; height: 100%; }
+.sr-nome { line-height: 1.3; overflow-wrap: anywhere; }
+.sr-perche { font-size: 13px; color: var(--bene); background: var(--bene-tenue); border-radius: 8px; padding: 3px 8px; justify-self: start; line-height: 1.35; }
+.sr-due { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sr-due button { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: var(--raggio-piccolo); border: 1.5px solid var(--riga); background: var(--fondo); color: var(--testo); cursor: pointer; font: inherit; font-size: 13px; min-height: 52px; }
+.sr-due button b { font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.sr-due button[aria-checked="true"] { border-color: var(--testo); background: var(--accento-tenue); box-shadow: inset 0 0 0 1px var(--testo); }
+.sr-due button:focus-visible, .sr-chiudi:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
+.sr-azioni { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.sr-azioni .chip[disabled] { opacity: 0.45; cursor: not-allowed; }
+.sr-piede { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 14px max(18px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(18px, env(safe-area-inset-left, 0px)); border-top: 1px solid var(--riga); background: var(--foglio); }
+.sr-totale { font-family: var(--font-titolo); font-size: 22px; font-variant-numeric: tabular-nums; }

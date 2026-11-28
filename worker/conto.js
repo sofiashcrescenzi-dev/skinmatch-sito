@@ -10,6 +10,7 @@
 //   /api/conto/io           GET  profilo, risultati, routine, diario, recensioni
 //   /api/conto/risultato    POST {percorso, risposte, biotipo}: solo viso e cute, mai le risposte sanitarie
 //   /api/conto/routine      POST {voci}
+//   /api/conto/saltati      POST {voci: [{prodotto, passo, come}], biotipo}: i prodotti cambiati, tolti o lasciati per l'economico
 //   /api/conto/diario       POST {pallini, parole}
 //   /api/conto/recensione   POST {prodotto, pallini, testo} · POST {prodotto, togli: true}
 //   /api/conto/dati         GET  tutto quello che sappiamo, da scaricare (GDPR, art. 15 e 20)
@@ -317,6 +318,22 @@ export async function conto(req, env, url) {
     return json({ ok: true, n: righe.length });
   }
 
+  // ⚠️ I PRODOTTI SALTATI (28/11/2026, Federico: «in questo modo tracciamo anche quali prodotti la gente preferisce
+  // skippare»): dalla scelta della routine, quelli cambiati con «un altro simile», quelli tolti e i consigliati lasciati per
+  // quello che costa meno. Solo prodotto, passo e biotipo (dal catalogo, niente di sanitario); la tabella nasce da sola.
+  if (via === 'conto/saltati' && req.method === 'POST') {
+    const COME = new Set(['cambiato', 'tolto', 'preferito-economico']);
+    const voci = (Array.isArray(corpo.voci) ? corpo.voci : []).slice(0, 60)
+      .filter((v) => v && ID_PRODOTTO.test(String(v.prodotto || '')) && COME.has(v.come));
+    const biotipo = BIOTIPI.has(String(corpo.biotipo || '')) && !MEDICI.has(String(corpo.biotipo)) ? String(corpo.biotipo) : null;
+    if (!voci.length) return json({ ok: true, n: 0 });
+    await DB.prepare(`CREATE TABLE IF NOT EXISTS saltati (id INTEGER PRIMARY KEY AUTOINCREMENT, persona INTEGER NOT NULL, prodotto TEXT NOT NULL,
+      passo TEXT, come TEXT NOT NULL, biotipo TEXT, il TEXT NOT NULL DEFAULT (datetime('now')))`).run();
+    await DB.batch(voci.map((v) => DB.prepare('INSERT INTO saltati (persona, prodotto, passo, come, biotipo) VALUES (?1, ?2, ?3, ?4, ?5)')
+      .bind(io.id, String(v.prodotto), pulito(v.passo, 40) || null, v.come, biotipo)));
+    return json({ ok: true, n: voci.length });
+  }
+
   if (via === 'conto/diario' && req.method === 'POST') {
     const pallini = Math.round(Number(corpo.pallini));
     if (!(pallini >= 1 && pallini <= 5)) return json({ errore: 'Scegli da 1 a 5 pallini.' }, 400);
@@ -360,17 +377,19 @@ export async function conto(req, env, url) {
       tutti('SELECT cosa, valore, versione, il FROM consensi WHERE persona = ?1'),
       tutti('SELECT creata_il, scade FROM sessioni WHERE persona = ?1'),
     ]);
+    const saltati = await tutti('SELECT prodotto, passo, come, biotipo, il FROM saltati WHERE persona = ?1').catch(() => []);
     const dati = {
       scaricato_il: new Date().toISOString(),
       nota: 'Tutto quello che Skinmatch tiene di te. Del telefono teniamo solo un\'impronta cifrata, da cui il numero non si ricava; le risposte sanitarie del test non arrivano mai a noi.',
       persona: { email: io.email, nome: io.nome, cognome: io.cognome, nome_pubblico: io.nome_pubblico, ruolo: io.ruolo, iscritta_il: io.creata_il },
-      risultati, routine, diario, recensioni, consensi, sessioni_aperte: sessioni.length,
+      risultati, routine, diario, recensioni, consensi, prodotti_cambiati: saltati, sessioni_aperte: sessioni.length,
     };
     return new Response(JSON.stringify(dati, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'content-disposition': 'attachment; filename="i-miei-dati-skinmatch.json"' } });
   }
 
   if (via === 'conto/elimina' && req.method === 'POST') {
     if (corpo.conferma !== 'ELIMINA') return json({ errore: 'Scrivi ELIMINA per confermare.' }, 400);
+    await DB.prepare('DELETE FROM saltati WHERE persona = ?1').bind(io.id).run().catch(() => {});   // la tabella può non esserci ancora
     await DB.batch(['risultati', 'routine', 'diario', 'recensioni', 'consensi', 'sessioni', 'accessi'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))
       .concat([DB.prepare('DELETE FROM link_email WHERE email = ?1').bind(io.email), DB.prepare('DELETE FROM persone WHERE id = ?1').bind(io.id)]));
     const h = new Headers({ 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' });

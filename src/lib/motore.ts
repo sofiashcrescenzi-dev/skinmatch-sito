@@ -153,6 +153,11 @@ export type PassaggioScelto = {
   // il budget (7/11/2026, voto d-budget): il prodotto più economico che fa lo stesso lavoro, se costa meno dell'alternativa,
   // e quale dei due entra nella routine dentro il budget
   economico?: { scelto: Scelto; meglio: string[] }; nelBudget?: 'consigliato' | 'alternativa';
+  // ⚠️ I CANDIDATI DEL PASSO (28/11/2026, Federico: «puoi decidere di ricaricare la scelta [...] se in database abbiamo
+  // più prodotti di stessa fascia di prezzo che coprono un biotipo, fai decidere all'utente se vuole ricaricarne un altro
+  // simile»). Tutti quelli che passano i filtri e la soglia, in ordine: la scelta della routine (lib/scelta-routine.ts)
+  // ne prende un altro della stessa fascia e ricalcola l'alternativa che costa meno.
+  candidati?: Scelto[];
 };
 export type Peso = { domanda: string; risposta: string };
 export type RisultatoArea = { area: Area; biotipo: Biotipo | null; tratti: Biotipo[]; passaggi: PassaggioScelto[]; vuoti: Passaggio[]; peso: Peso[] };
@@ -349,6 +354,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     alternativa: alt ? { ...scelto(alt), come: 'costa meno' } : null,
     meglio: alt ? doveMeglio(top.x, alt.x, top.c, alt.c, voluti, chi) : [],
     ...(eco ? { economico: { scelto: scelto(eco), meglio: doveMeglio(top.x, eco.x, top.c, eco.c, voluti, chi) } } : {}),
+    candidati: voti.slice(0, 40).map(scelto),
   };
 }
 

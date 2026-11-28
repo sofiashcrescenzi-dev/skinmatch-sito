@@ -3,14 +3,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import { api, data, PAROLE, type Io, type Stato } from '@/lib/conto';
+import { api, data, PAROLE, APERTO_A_TUTTI, type Io, type Stato } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { codifica, decodifica } from '@/lib/condividi';
 import { prodottoPerId } from '@/lib/catalogo';
-import { euro, negozio } from '@/lib/formato';
 import { indirizzo } from '@/lib/indirizzo';
 import { leggiSalvati } from '@/lib/salvati';
 import { Pallini, SceltaPallini } from '@/components/conto/Pallini';
+import { RoutineVista, DaRecensire, biotipoDellIo } from '@/components/conto/AreaRoutine';
+import Foto from '@/components/Foto';
+import { fotoDi } from '@/lib/dati';
+import { ioEsempio } from '@/lib/conto-esempio';
 
 // IL MIO SKINMATCH (27/11/2026; voti di Federico nella pagina «Area riservata Skinmatch», roadmap per Sofia).
 // Una pagina sola che cambia con chi la apre: chi non è dentro chiede il link via email; chi è appena entrato completa il
@@ -22,6 +25,8 @@ export default function IlMioSkinmatch() {
   const [stato, setStato] = useState<Stato | null>(null);
   const [io, setIo] = useState<Io | null>(null);
   const [avviso, setAvviso] = useState('');
+  // i dati d'esempio, solo in integration (lib/conto-esempio.ts): si guarda l'area piena senza toccare il database
+  const [esempio, setEsempio] = useState(false);
 
   const carica = useCallback(async () => {
     const s = await api<Stato>('/api/conto/stato');
@@ -50,10 +55,11 @@ export default function IlMioSkinmatch() {
   return (
     <main className="contenitore sezione pila ms" style={{ ['--gap' as string]: 'clamp(28px, 4vw, 48px)' }}>
       {avviso && <p className="ms-avviso" role="alert">{avviso}</p>}
-      {!stato.io ? <Entra aperto={stato.aperto} />
+      {esempio ? <Area io={ioEsempio()} ricarica={async () => {}} esempio={() => setEsempio(false)} />
+        : !stato.io ? <Entra aperto={stato.aperto} esempio={APERTO_A_TUTTI ? () => setEsempio(true) : undefined} />
         : !io ? <div style={{ minHeight: '60svh' }} aria-busy="true" />
         : !io.persona.completo ? <Profilo io={io} fatto={carica} />
-        : <Area io={io} ricarica={carica} />}
+        : <Area io={io} ricarica={carica} vediEsempio={APERTO_A_TUTTI ? () => setEsempio(true) : undefined} />}
     </main>
   );
 }
@@ -69,7 +75,7 @@ function Testa({ occhiello, titolo, children }: { occhiello: string; titolo: str
 }
 
 // ——— entrare ———
-function Entra({ aperto }: { aperto: boolean }) {
+function Entra({ aperto, esempio }: { aperto: boolean; esempio?: () => void }) {
   const [email, setEmail] = useState('');
   const [esito, setEsito] = useState<{ ok?: boolean; come?: string; link?: string; errore?: string } | null>(null);
   const [invio, setInvio] = useState(false);
@@ -85,6 +91,7 @@ function Entra({ aperto }: { aperto: boolean }) {
         <p className="intro">Salva la tua routine, rifai il test quando cambia la stagione e guarda com&apos;è cambiata la pelle. Le risposte sulla salute restano sul tuo telefono: a noi non arrivano.</p>
       </Testa>
       {!aperto && <p className="ms-nota"><Icona nome="lucchetto" size={16} /> Il mio Skinmatch è in prova: per ora entrano Sofia, Federico e chi prova con loro. Apre a tutti a gennaio.</p>}
+      {esempio && <p><button type="button" className="chip" onClick={esempio}><Icona nome="occhio" size={14} /> Guarda com&apos;è con dati d&apos;esempio</button></p>}
       {esito?.ok ? (
         <div className="carta pila" role="status" style={{ ['--gap' as string]: '8px' }}>
           <h2 className="titolo-3">Controlla la posta</h2>
@@ -160,26 +167,47 @@ function Profilo({ io, fatto }: { io: Io; fatto: () => void }) {
 
 // ——— l'area ———
 const NOMI_PERCORSO: Record<string, string> = { viso: 'Il test della pelle', cute: 'Il test di cute e capelli' };
-const NOMI_MOMENTO: Record<string, string> = { mattina: 'La mattina', pranzo: 'A pranzo', sera: 'La sera', settimana: 'Durante la settimana' };
 
-function Area({ io, ricarica }: { io: Io; ricarica: () => Promise<void> }) {
-  const esci = async () => { await api('/api/conto/esci', {}); window.location.href = '/'; };
+function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => Promise<void>; esempio?: () => void; vediEsempio?: () => void }) {
+  const esci = async () => { if (esempio) { esempio(); return; } await api('/api/conto/esci', {}); window.location.href = '/'; };
+  const bt = biotipoDellIo(io);
+  const prodotti = new Set(io.routine.map((v) => v.prodotto)).size;
+  const settimane = io.diario.length;
   return (
     <>
-      <Testa occhiello="Il mio Skinmatch" titolo={`Ciao, ${io.persona.nome || io.persona.nome_pubblico}`}>
-        <div className="ms-riga">
-          <span className="chip tenue"><Icona nome="utente" size={14} /> {io.persona.nome_pubblico}</span>
-          <button type="button" className="link-btn" onClick={esci}>Esci</button>
+      {esempio && (
+        <div className="ms-esempio" role="status">
+          <span><Icona nome="occhio" size={16} /> Stai guardando dati d&apos;esempio: una persona inventata, niente si salva.</span>
+          <button type="button" className="chip" onClick={esempio}>Torna ai tuoi dati</button>
         </div>
-        <nav className="ms-indice" aria-label="Sezioni">
-          <a href="#profilo">Il mio profilo</a><a href="#routine">La mia routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#recensioni">Le mie recensioni</a><a href="#dati">Dati e privacy</a>
-        </nav>
-      </Testa>
-      <ProfiloPelle io={io} ricarica={ricarica} />
-      <Routine io={io} ricarica={ricarica} />
+      )}
+      <header className="ms-ciao">
+        {bt && <Foto nome={fotoDi(bt.b)} className="ms-ciao-foto" sizes="(max-width: 760px) 100vw, 50vw" priorita />}
+        <div className="ms-ciao-testo pila" style={{ ['--gap' as string]: '12px' }}>
+          <span className="etichetta">Il mio Skinmatch</span>
+          <h1 className="titolo-2">Ciao, {io.persona.nome || io.persona.nome_pubblico}</h1>
+          {bt && <p className="ms-ciao-bio">{bt.b.titolo} · <span className="motto">{bt.b.motto}</span></p>}
+          <dl className="ms-numeri">
+            <div><dt>Prodotti in routine</dt><dd>{prodotti}</dd></div>
+            <div><dt>Settimane nel diario</dt><dd>{settimane}</dd></div>
+            <div><dt>Recensioni</dt><dd>{io.recensioni.length}</dd></div>
+          </dl>
+          <div className="ms-riga">
+            <span className="chip tenue"><Icona nome="utente" size={14} /> {io.persona.nome_pubblico}</span>
+            {vediEsempio && <button type="button" className="link-btn" onClick={vediEsempio}>Guarda con dati d&apos;esempio</button>}
+            <button type="button" className="link-btn" onClick={esci}>{esempio ? 'Esci dall’esempio' : 'Esci'}</button>
+          </div>
+        </div>
+      </header>
+      <nav className="ms-indice" aria-label="Sezioni">
+        <a href="#routine">La mia routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Le mie recensioni</a><a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
+      </nav>
+      <RoutineVista io={io} ricarica={ricarica} esempio={!!esempio} />
       <Diario io={io} ricarica={ricarica} />
+      <DaRecensire io={io} ricarica={ricarica} esempio={!!esempio} />
       <MieRecensioni io={io} />
-      <Dati io={io} ricarica={ricarica} />
+      <ProfiloPelle io={io} ricarica={ricarica} />
+      {!esempio && <Dati io={io} ricarica={ricarica} />}
     </>
   );
 }
@@ -217,7 +245,7 @@ function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> 
     await ricarica();
   };
   return (
-    <Sezione id="profilo" titolo="Il mio profilo" sotto="Il profilo nell'account è calcolato senza le risposte sulla salute (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli): quelle restano sul telefono dove hai fatto il test.">
+    <Sezione id="profilo" titolo="I miei test" sotto="Il profilo nell'account è calcolato senza le risposte sulla salute (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli): quelle restano sul telefono dove hai fatto il test.">
       <div className="griglia" style={{ ['--min' as string]: '280px' }}>
         {(['viso', 'cute'] as const).map((id) => {
           const lista = perPercorso(id);
@@ -255,54 +283,6 @@ function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> 
         </div>
       )}
       {msg && <p className="piccolo" role="status">{msg}</p>}
-    </Sezione>
-  );
-}
-
-function Routine({ io, ricarica }: { io: Io; ricarica: () => Promise<void> }) {
-  const voci = io.routine.map((v) => ({ ...v, p: prodottoPerId(v.prodotto) })).filter((v) => v.p);
-  const totale = new Map(voci.map((v) => [v.prodotto, v.p!.price]));
-  const somma = [...totale.values()].reduce((t, x) => t + x, 0);
-  const negozi = new Set(voci.map((v) => negozio(v.p!)).filter(Boolean));
-  const togli = async (momento: string, prodotto: string) => {
-    await api('/api/conto/routine', { voci: io.routine.filter((v) => !(v.momento === momento && v.prodotto === prodotto)) });
-    await ricarica();
-  };
-  return (
-    <Sezione id="routine" titolo="La mia routine" sotto={voci.length ? `Tutta la routine costa ${euro(somma)}, in ${negozi.size === 1 ? 'un negozio' : `${negozi.size} negozi`}, coi prezzi di oggi.` : undefined}>
-      {!voci.length ? (
-        <div className="carta pila" style={{ ['--gap' as string]: '8px' }}>
-          <p>Non hai ancora una routine salvata. Apri il tuo risultato e tocca «Usa come mia routine»: qui ritrovi i prodotti in ordine, mattina e sera, coi prezzi aggiornati.</p>
-          <div><Link className="chip" href="/test">Vai al test</Link></div>
-        </div>
-      ) : (
-        <div className="griglia" style={{ ['--min' as string]: '280px' }}>
-          {(['mattina', 'pranzo', 'sera', 'settimana'] as const).map((m) => {
-            const qui = voci.filter((v) => v.momento === m);
-            if (!qui.length) return null;
-            return (
-              <div key={m} className="carta pila ms-momento" style={{ ['--gap' as string]: '10px' }}>
-                <span className="etichetta">{NOMI_MOMENTO[m]}</span>
-                <ol className="ms-passi">
-                  {qui.map((v) => {
-                    const href = indirizzo(v.p!);
-                    return (
-                      <li key={v.prodotto}>
-                        <span className="pila" style={{ ['--gap' as string]: '2px', minWidth: 0 }}>
-                          <span className="piccolo">{v.p!.brand}{v.ogni ? ` · ${v.ogni}` : ''}</span>
-                          {href ? <Link href={href} className="ms-nome-prodotto">{v.p!.name}</Link> : <span className="ms-nome-prodotto">{v.p!.name}</span>}
-                          <span className="piccolo">{euro(v.p!.price)}{negozio(v.p!) ? ` · ${negozio(v.p!)}` : ''}</span>
-                        </span>
-                        <button type="button" className="link-btn" onClick={() => togli(v.momento, v.prodotto)} aria-label={`Togli ${v.p!.name}`}>Togli</button>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            );
-          })}
-        </div>
-      )}
     </Sezione>
   );
 }
@@ -362,8 +342,8 @@ function Andamento({ punti }: { punti: { settimana: string; pallini: number; par
 const STATI: Record<string, string> = { in_attesa: 'In attesa di controllo', pubblicata: 'Pubblicata', rifiutata: 'Non pubblicata', tolta: 'Tolta' };
 function MieRecensioni({ io }: { io: Io }) {
   return (
-    <Sezione id="recensioni" titolo="Le mie recensioni" sotto="Si scrivono dalla pagina di ogni prodotto: pallini da 1 a 5 e fino a 150 parole. Le prime tre le controlliamo noi prima che escano.">
-      {!io.recensioni.length ? <p className="piccolo">Ancora nessuna. Apri un prodotto che usi e racconta com&apos;è andata.</p> : (
+    <Sezione id="recensioni" titolo="Le mie recensioni" sotto="Le prime tre le controlliamo noi prima che escano; poi escono da sole.">
+      {!io.recensioni.length ? <p className="piccolo">Ancora nessuna: scegli un prodotto qui sopra, in «Da recensire».</p> : (
         <ul className="ms-lista">
           {io.recensioni.map((r) => {
             const p = prodottoPerId(r.prodotto), href = p ? indirizzo(p) : null;
