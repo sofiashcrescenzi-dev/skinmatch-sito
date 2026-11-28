@@ -4,7 +4,7 @@ e meta [...] Partiamo con Skinmatch»). Il primo pezzo dello studio dei social (
 «Studio social, accensione»), qui nel repository di Skinmatch perché Skinmatch resta separato: app e token suoi.
 
 ⚠️ NIENTE ESCE SENZA IL TOCCO DEL PO. Ogni comando che manda qualcosa a una rete vuole --si; senza, è una prova che
-controlla e racconta cosa farebbe. La coda (comando «coda») pubblica solo i post che il PO ha messo in coda lui.
+controlla e racconta cosa farebbe. La coda (nel Worker, da admin) pubblica solo i post che il PO ha messo in coda lui.
 
 Le reti:
 - Instagram: app Meta «Skinmatch dati» con token di sistema (~/.skinmatch-instagram.json, già con
@@ -19,8 +19,7 @@ Uso:
   python3 scripts/admin/social_pubblica.py prova <cartella>            # controlla tutto, non manda niente
   python3 scripts/admin/social_pubblica.py instagram <cartella> --si   # pubblica adesso su Instagram
   python3 scripts/admin/social_pubblica.py tiktok <cartella> --si      # manda la bozza nella inbox di TikTok
-  python3 scripts/admin/social_pubblica.py metti <cartella> instagram  # mette in coda per il giorno e l'ora del post
-  python3 scripts/admin/social_pubblica.py coda [--si]                 # pubblica i post in coda arrivati all'ora
+  (la coda per giorno e ora è nel Worker: admin › Social › «Pubblica…»)
 <cartella> è quella in public/social (per esempio 2026-12-07-capelli-al-giorno).
 """
 import json
@@ -247,39 +246,11 @@ def prova(p):
     return righe
 
 
-# ——— la coda: i post messi in coda dal PO, pubblicati all'ora ———
-def _tabella():
-    sql("""CREATE TABLE IF NOT EXISTS social_coda (id INTEGER PRIMARY KEY AUTOINCREMENT, cartella TEXT NOT NULL, rete TEXT NOT NULL,
-           quando TEXT NOT NULL, stato TEXT NOT NULL DEFAULT 'in_coda', esito TEXT, chi TEXT, creato_il TEXT NOT NULL DEFAULT (datetime('now')),
-           fatto_il TEXT, UNIQUE (cartella, rete))""")
-
-
-def metti(cartella, rete):
-    p = post_di(cartella)
-    quando = f"{p.get('data')}T{p.get('ora') or '18:30'}"
-    _tabella()
-    sql("INSERT INTO social_coda (cartella, rete, quando, chi) VALUES (?, ?, ?, 'PO') ON CONFLICT (cartella, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', esito = NULL",
-        cartella, rete, quando)
-    return f'In coda: {cartella} su {rete} il {quando.replace("T", " alle ")}'
-
-
-def coda(si=False):
-    _tabella()
-    ora = datetime.now(ROMA).strftime('%Y-%m-%dT%H:%M')
-    righe = sql("SELECT id, cartella, rete, quando FROM social_coda WHERE stato = 'in_coda' AND quando <= ? ORDER BY quando", ora)
-    out = []
-    for r in righe:
-        p = post_di(r['cartella'])
-        try:
-            esito = (instagram if r['rete'] == 'instagram' else tiktok)(p, si=si)
-            if si:
-                sql("UPDATE social_coda SET stato = 'fatto', esito = ?, fatto_il = datetime('now') WHERE id = ?", json.dumps(esito, ensure_ascii=False), r['id'])
-            out.append(f"✓ {r['cartella']} · {r['rete']}: {esito}")
-        except Exception as e:  # noqa: BLE001
-            if si:
-                sql("UPDATE social_coda SET stato = 'errore', esito = ? WHERE id = ?", str(e)[:500], r['id'])
-            out.append(f"✗ {r['cartella']} · {r['rete']}: {e}")
-    return out or ['Niente in coda per adesso.']
+# ——— la coda ———
+# Dal 28/11/2026 la coda la fa il Worker (worker/pubblica.js, tabella social_coda, un giro al minuto):
+# si mette in coda da admin › Social › «Pubblica…». La prima coda di questo script (colonna «cartella»)
+# è rimasta vuota ed è stata rinominata social_coda_python.
+CODA_NEL_WORKER = 'La coda adesso è nel Worker: apri skinmatch.it/admin › Social, tocca il post e premi «Pubblica…».'
 
 
 def main():
@@ -302,11 +273,8 @@ def main():
         p = post_di(a[1])
         print((instagram if cmd == 'instagram' else tiktok)(p, si=si))
         return 0
-    if cmd == 'metti' and len(a) > 2:
-        print(metti(a[1], a[2]))
-        return 0
-    if cmd == 'coda':
-        print('\n'.join(coda(si=si)))
+    if cmd in ('metti', 'coda'):
+        print(CODA_NEL_WORKER)
         return 0
     print(__doc__)
     return 1
