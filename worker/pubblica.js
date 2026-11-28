@@ -66,6 +66,18 @@ async function tiktok(env) {
   await scriviChiave(env, 'tiktok', tutto);
   return { token: acc.access_token, scope: acc.scope || '' };
 }
+// gli errori di TikTok in italiano (il messaggio loro è quasi sempre il generico «review our integration guidelines»)
+const ERRORI_TT = {
+  unaudited_client_can_only_post_to_private_accounts: "finché l'app non è approvata, si pubblica solo con l'account TikTok privato (Impostazioni › Privacy › Account privato)",
+  privacy_level_option_mismatch: 'la visibilità scelta non è fra quelle che TikTok permette a questo account',
+  spam_risk_too_many_posts: 'troppi post per oggi: riprova domani',
+  spam_risk_user_banned_from_posting: "l'account in questo momento non può pubblicare",
+  reached_active_user_cap: "l'app ha raggiunto il limite di utenti di oggi",
+  access_token_invalid: 'il collegamento è scaduto: ricollega TikTok',
+  scope_not_authorized: 'manca il permesso di pubblicare: ricollega TikTok',
+  rate_limit_exceeded: 'troppe richieste: riprova fra un minuto',
+};
+const erroreTiktok = (e) => `TikTok: ${ERRORI_TT[e?.code] || e?.message || e?.code || 'invio rifiutato'}${e?.code ? ` (${e.code})` : ''}`;
 const tt = (env, tok, via, corpo) => fetch(`${TT}${via}`, { method: 'POST', headers: { authorization: `Bearer ${tok}`, 'content-type': 'application/json; charset=UTF-8' }, body: JSON.stringify(corpo || {}) }).then((r) => r.json()).catch((e) => ({ error: { message: String(e) } }));
 
 // ——— il post ———
@@ -214,7 +226,7 @@ async function passoTiktok(env, p, r) {
       },
       source_info: { source: 'FILE_UPLOAD', video_size: dati.length, chunk_size: dati.length, total_chunk_count: 1 },
     });
-    if (!init.data?.upload_url) return { stato: 'errore', esito: `TikTok: ${init.error?.message || init.error?.code || 'invio rifiutato'}` };
+    if (!init.data?.upload_url) return { stato: 'errore', esito: erroreTiktok(init.error) };
     const su = await fetch(init.data.upload_url, { method: 'PUT', headers: { 'content-type': 'video/mp4', 'content-range': `bytes 0-${dati.length - 1}/${dati.length}` }, body: dati });
     if (!su.ok) return { stato: 'errore', esito: `TikTok: caricamento interrotto (HTTP ${su.status})` };
     return { stato: 'in_corso', passo: `pubblicazione:${init.data.publish_id}`, esito: 'TikTok sta elaborando il video' };

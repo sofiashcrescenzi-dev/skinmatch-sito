@@ -186,7 +186,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
           {conTt && (
             <div className="pb-blocco">
               <div className="pb-chi">{t.foto && /* eslint-disable-next-line @next/next/no-img-element */ <img src={t.foto} alt="" />}<b>TikTok</b><span className="piccolo">{t.nome} · @{t.account}</span></div>
-              {t.prova && <p className="pb-avviso">L&apos;app è in attesa dell&apos;approvazione di TikTok: fino ad allora il video esce visibile solo a te.</p>}
+              {t.prova && <p className="pb-avviso">L&apos;app è in attesa dell&apos;approvazione di TikTok: fino ad allora si pubblica solo con l&apos;account TikTok impostato come privato (Impostazioni › Privacy › Account privato) e il video esce visibile solo a te.</p>}
               <label className="pb-campo">
                 <span>Chi può vedere questo video</span>
                 <select value={tt.privacy} onChange={(e) => setTt({ ...tt, privacy: e.target.value })} required>
