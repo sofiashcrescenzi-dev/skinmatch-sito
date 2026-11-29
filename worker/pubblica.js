@@ -309,7 +309,7 @@ async function statoTiktok(env, t, passo, o) {
   const st = s.data?.status;
   if (st === 'FAILED') return { stato: 'errore', passo, esito: `TikTok: ${s.data?.fail_reason || 'pubblicazione fallita'}` };
   if (st === 'SEND_TO_USER_INBOX' || (tipo === 'bozza' && st === 'PUBLISH_COMPLETE')) {
-    return { stato: 'fatto', passo, esito: "Nelle bozze di TikTok: apri l'app dalla notifica, scegli l'audio e pubblica", link: null };
+    return { stato: 'fatto', passo, esito: "Inviato all'app TikTok: sul telefono apri Posta in arrivo › Notifiche di sistema › «Il tuo contenuto è pronto», scegli l'audio e pubblica", link: null };
   }
   if (st === 'PUBLISH_COMPLETE') {
     const vid = (s.data?.publicaly_available_post_id || [])[0];

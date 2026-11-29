@@ -255,7 +255,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
                 <button type="button" aria-pressed={tt.modo === 'bozza'} onClick={() => setTt({ ...tt, modo: 'bozza' })}>Nelle bozze dell&apos;app</button>
               </div>
               {tt.modo === 'bozza' ? (
-                <p className="pb-nota">Il video arriva nelle bozze di TikTok con una notifica: dall&apos;app scegli l&apos;audio, scrivi il testo, decidi chi lo vede e pubblichi tu.</p>
+                <p className="pb-nota">Il video arriva nell&apos;app TikTok del telefono: Posta in arrivo › Notifiche di sistema › «Il tuo contenuto è pronto». Da lì scegli l&apos;audio, scrivi il testo, decidi chi lo vede e pubblichi tu. Sul sito e sul Mac non compare.</p>
               ) : (<>
               {t.prova && <p className="pb-avviso">L&apos;app è in attesa dell&apos;approvazione di TikTok: fino ad allora si pubblica solo con l&apos;account TikTok impostato come privato (Impostazioni › Privacy › Account privato) e il video esce visibile solo a te.</p>}
               <div className="pb-anteprima">
@@ -321,7 +321,7 @@ function Finestra({ p, reti, scelte, giorno, ora, chiudi }: { p: Post; reti: Ret
 
         {esito?.ora && (
           <div className="pb-blocco" role="status" aria-live="polite">
-            <b style={{ fontSize: 17 }}>{finito ? (righe.every((x) => x.stato === 'fatto') ? (tt.modo === 'bozza' && righe.every((x) => x.rete === 'tiktok') ? 'Video nelle bozze di TikTok' : `Contenuto pubblicato su ${nomi(righe.map((x) => x.rete))}`) : 'Pubblicazione finita, con un problema') : 'Sto pubblicando…'}</b>
+            <b style={{ fontSize: 17 }}>{finito ? (righe.every((x) => x.stato === 'fatto') ? (tt.modo === 'bozza' && righe.every((x) => x.rete === 'tiktok') ? 'Video inviato all\'app TikTok' : `Contenuto pubblicato su ${nomi(righe.map((x) => x.rete))}`) : 'Pubblicazione finita, con un problema') : 'Sto pubblicando…'}</b>
             <ul className="pb-avanz">
               {esito.reti.map((k) => {
                 const r = righe.find((x) => x.rete === k);
