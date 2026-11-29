@@ -12,6 +12,7 @@ import Icona, { type NomeIcona } from '@/components/Icona';
 import { BISOGNI } from '@/lib/integratori';
 import { domandeDi } from '@/lib/motore';
 import { CHI_SIAMO } from '@/lib/dati';
+import { grafo } from '@/lib/jsonld';
 
 // ⚠️ IL NUMERO VERO DI DOMANDE (7/11/2026, audit di Jarvis): «fino a» contava tutte le domande del percorso, anche quelle
 // che nessuno riceve insieme (la barba solo agli uomini, gravidanza e menopausa solo alle donne). Ora è il massimo che
@@ -78,7 +79,7 @@ export default function Home() {
   ];
   return (
     <main>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datiStrutturati) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo(datiStrutturati)).replace(/</g, '\\u003c') }} />
       {/* L'apertura di Fototipi: fondo cacao, la foto tagliata nelle due mezzelune del segno, la scala dei fototipi */}
       <section className="apertura-scura" style={{ marginTop: -84, paddingTop: 84 }}>
         <div className="contenitore" style={{ display: 'grid', gap: 'clamp(28px, 5vw, 64px)', gridTemplateColumns: 'repeat(auto-fit, minmax(min(340px, 100%), 1fr))', alignItems: 'center', paddingBlock: 'clamp(28px, 5vw, 64px) clamp(40px, 6vw, 80px)' }}>

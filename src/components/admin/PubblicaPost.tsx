@@ -27,8 +27,9 @@ export type RigaCoda = { post: string; rete: string; quando: string; stato: stri
 type Preferenze = { video: string[]; carosello: string[]; possibili?: { video: string[]; carosello: string[] } };
 
 export const NOMI: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', threads: 'Threads', tiktok: 'TikTok', youtube: 'YouTube' };
-// le reti per tipo (le stesse di worker/pubblica.js, PER_TIPO): i caroselli vanno su Instagram e Threads
-export const PER_TIPO: Record<'video' | 'carosello', string[]> = { video: ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'], carosello: ['instagram', 'threads'] };
+// le reti per tipo (le stesse di worker/pubblica.js, PER_TIPO): dal 29/11 sera i caroselli anche su Facebook (più foto)
+// e su TikTok (post foto, in bozza)
+export const PER_TIPO: Record<'video' | 'carosello', string[]> = { video: ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'], carosello: ['instagram', 'facebook', 'threads', 'tiktok'] };
 const pronta = (r?: UnaRete) => !!r?.collegato && r.carica !== false;
 const ATTIVI = new Set(['in_lavoro', 'in_corso']);
 // già consegnati a una rete: uscito, o programmato da YouTube col publishAt
@@ -341,7 +342,7 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
       {inCoda.length > 1 && <div className="pb-tasti"><button type="button" className="link-btn" onClick={() => annulla(inCoda)}>Annulla tutta la programmazione di questo post</button></div>}
       {esito && <p className="pb-ok" role="status">{esito}</p>}
       {errore && <p className="pb-avviso" role="alert">{errore}</p>}
-      {possibili.includes('tiktok') && <p className="pb-nota">TikTok arriva sempre nelle bozze dell’app (Posta in arrivo › «Il tuo contenuto è pronto»): scegli l’audio e pubblichi dal telefono.</p>}
+      {possibili.includes('tiktok') && <p className="pb-nota">TikTok arriva sempre nelle bozze dell’app (Posta in arrivo › «Il tuo contenuto è pronto»){p.tipo === 'carosello' ? ', come post foto' : ''}: scegli l’audio e pubblichi dal telefono.</p>}
     </div>
   );
 }

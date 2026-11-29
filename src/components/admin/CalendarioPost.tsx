@@ -24,7 +24,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 const oggiIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const giornoLungo = (g: string) => { const [a, m, d] = g.split('-').map(Number); return `${GIORNI[(new Date(a, m - 1, d).getDay() + 6) % 7]} ${d} ${MESI[m - 1]}`; };
 const STATI: Record<string, string> = { pubblicato: 'uscito', saltato: 'saltato', da_pubblicare: 'da pubblicare' };
-// le reti di un post (29/11/2026): i video su Instagram, Facebook, Threads, TikTok e YouTube; i caroselli su Instagram e Threads
+// le reti di un post (29/11/2026): i video su Instagram, Facebook, Threads, TikTok e YouTube; i caroselli su tutte tranne YouTube
 export const retiDi = (p: Post) => PER_TIPO[p.tipo] || PER_TIPO.video;
 // una rete è «accesa» quando il post è in coda o uscito da qui, oppure segnato a mano (programmato nell'app)
 const accesa = (r?: RigaCoda) => !!r && r.stato !== 'errore';

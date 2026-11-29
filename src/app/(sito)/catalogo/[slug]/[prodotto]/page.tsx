@@ -12,6 +12,7 @@ import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import InfoNegozio from '@/components/InfoNegozio';
 import { Invito, Stendi } from '@/components/Inviti';
 import { LAVORO, percheSimile } from '@/lib/simili';
+import { grafo } from '@/lib/jsonld';
 
 // LA PAGINA DI UN PRODOTTO, /catalogo/<categoria>/<oggetto>: la scheda per esteso, come nel prototipo
 // di Skinmatch (passaggio, pelle, attivi, forza, gravidanza, sole, texture, prezzo), con le misure,
@@ -283,7 +284,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
         <div className="riga-inviti"><Invito href="/test">Fai il test</Invito><Stendi href={`/catalogo/${cat.id}`}>Gli altri della categoria</Stendi></div>
       </section>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([{
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{
         '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, url,
         ...(rm?.prodotto ? { review: { '@type': 'Review', author: { '@type': 'Person', name: 'Sofia Crescenzi', jobTitle: 'Medico estetico', url: 'https://sofiacrescenzi.it' }, reviewBody: rm.prodotto, ...(rm.data ? { datePublished: rm.data } : {}) } } : {}),
         ...(p.image ? { image: p.image } : {}), description: p.description,
@@ -294,7 +295,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
           { '@type': 'ListItem', position: 2, name: cat.nome, item: `https://skinmatch.it/catalogo/${cat.id}` },
           { '@type': 'ListItem', position: 3, name: p.name, item: url },
         ],
-      }]) }} />
+      }])).replace(/</g, '\\u003c') }} />
     </main>
   );
 }

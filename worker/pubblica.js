@@ -388,8 +388,26 @@ async function facebook(env) {
 async function passoFacebook(env, p, r, dovuta = true) {
   const fb = await facebook(env);
   if (!fb) return { stato: 'errore', esito: 'Facebook non è collegato' };
-  if (p.tipo !== 'video') return { stato: 'errore', esito: 'Su Facebook pubblichiamo solo i Reels (i video)' };
   const j = (x) => x.json().catch(() => ({}));
+  // ⚠️ I CAROSELLI COME POST CON PIÙ FOTO (29/11/2026 sera, il PO): ogni slide si carica non pubblicata (published=false,
+  // 45 minuti prima: passo «foto:id,id,…»), all'ora il post sulla Pagina con attached_media e la didascalia nel message.
+  if (p.tipo === 'carosello') {
+    let ids = r.passo?.startsWith('foto:') ? r.passo.slice(5).split(',').filter(Boolean) : [];
+    if (!ids.length) {
+      for (const f of lista(p.file).filter((x) => /\.(png|jpe?g|webp)$/i.test(x)).slice(0, 30)) {
+        const x = await fetch(`${FB}/${fb.id}/photos`, { method: 'POST', body: new URLSearchParams({ url: url(p, f), published: 'false', access_token: fb.token }) }).then(j);
+        if (!x.id) return { stato: 'errore', esito: `Facebook: foto rifiutata (${x.error?.message || f})` };
+        ids.push(x.id);
+      }
+      if (!dovuta) return { stato: 'in_corso', passo: `foto:${ids.join(',')}`, esito: 'Foto caricate su Facebook' };
+    }
+    const corpo = new URLSearchParams({ message: didascalia(p, 'facebook').slice(0, 5000), access_token: fb.token });
+    ids.forEach((id, i) => corpo.append(`attached_media[${i}]`, JSON.stringify({ media_fbid: id })));
+    const post = await fetch(`${FB}/${fb.id}/feed`, { method: 'POST', body: corpo }).then(j);
+    if (!post.id) return { stato: 'errore', passo: `foto:${ids.join(',')}`, esito: `Facebook: ${post.error?.message || 'post rifiutato'}` };
+    const info = await fetch(`${FB}/${post.id}?fields=permalink_url&access_token=${encodeURIComponent(fb.token)}`).then(j);
+    return { stato: 'fatto', passo: `post:${post.id}`, esito: 'Pubblicato su Facebook', link: info.permalink_url || `https://www.facebook.com/${post.id}` };
+  }
   let passo = r.passo;
   if (!passo) {
     const a = await fetch(`${FB}/${fb.id}/video_reels`, { method: 'POST', body: new URLSearchParams({ upload_phase: 'start', access_token: fb.token }) }).then(j);
@@ -471,8 +489,10 @@ export async function reti(env) {
 }
 
 // ——— mettere in coda ———
-// le reti per tipo: i caroselli vanno su Instagram e Threads (Facebook prende i Reels, TikTok qui i video, YouTube gli Shorts)
-export const PER_TIPO = { video: ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'], carosello: ['instagram', 'threads'] };
+// le reti per tipo (29/11/2026 sera, il PO: «i caroselli possono essere messi anche su TikTok [...] Anche lì mettili come
+// immagini anche su Facebook»): i caroselli su Instagram, Facebook (post con più foto), Threads e TikTok (post foto, in
+// bozza); YouTube solo i video
+export const PER_TIPO = { video: ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'], carosello: ['instagram', 'facebook', 'threads', 'tiktok'] };
 // ⚠️ MAI DUE VOLTE (29/11/2026): una rete già uscita, programmata o in lavoro per un post non si rimette in coda da sola; si
 // ripete solo se il PO lo chiede per quella rete (ripeti), per esempio dopo aver cancellato un post di prova.
 const BLOCCATI = new Set(['fatto', 'programmato', 'in_lavoro', 'in_corso']);
@@ -717,8 +737,33 @@ async function passoInstagram(env, p, r) {
 async function passoTiktok(env, p, r, salva, resta = () => 0) {
   const t = await tiktok(env);
   if (!t) return { stato: 'errore', esito: 'TikTok non è collegato' };
-  if (p.tipo === 'carosello') return { stato: 'errore', esito: 'Su TikTok per ora pubblichiamo i video' };
   const o = JSON.parse(r.opzioni || '{}');
+  // ⚠️ I CAROSELLI COME POST FOTO (29/11/2026 sera, il PO): Content Posting API, media_type PHOTO, post_mode MEDIA_UPLOAD
+  // (nelle bozze dell'app, come i video), le foto le prende TikTok da skinmatch.it (PULL_FROM_URL: il dominio deve essere
+  // verificato nell'app TikTok, file public/tiktok….txt). TikTok vuole JPEG o WEBP fino a 1080 px: tiktok-NN.jpg, fatte
+  // da scripts/miniature-social.mjs per ogni slide NN.png. Al massimo 35 foto; titolo dal post, descrizione = didascalia.
+  if (p.tipo === 'carosello') {
+    if (!r.passo) {
+      const foto = lista(p.file).map((f) => String(f).match(/^(\d+)\.(png|jpe?g|webp)$/i)).filter(Boolean).slice(0, 35)
+        .map((m) => url(p, /png/i.test(m[2]) ? `tiktok-${m[1]}.jpg` : m[0]));
+      if (!foto.length) return { stato: 'errore', esito: 'Nessuna slide da mandare a TikTok' };
+      const init = await tt(env, t.token, '/post/publish/content/init/', {
+        post_info: { title: String(p.titolo || '').slice(0, 90), description: didascalia(p, 'tiktok').slice(0, 4000) },
+        source_info: { source: 'PULL_FROM_URL', photo_cover_index: 0, photo_images: foto },
+        post_mode: 'MEDIA_UPLOAD', media_type: 'PHOTO',
+      });
+      if (!init.data?.publish_id) return { stato: 'errore', esito: erroreTiktok(init.error) };
+      const passo = `bozza:${init.data.publish_id}`;
+      await salva({ stato: 'in_lavoro', passo, esito: 'TikTok sta prendendo le foto' });
+      for (let i = 0; i < 3 && resta() > 12000; i++) {
+        await new Promise((ok) => setTimeout(ok, 4000));
+        const x = await statoTiktok(env, t, passo, o, r.quando);
+        if (x.stato !== 'in_corso') return x;
+      }
+      return { stato: 'in_corso', passo, esito: 'TikTok sta prendendo le foto' };
+    }
+    return statoTiktok(env, t, r.passo, o, r.quando);
+  }
   // dal 29/11/2026 sempre nelle bozze (vedi in cima): una riga vecchia «diretto» resta diretta solo se ha già le scelte
   const bozza = o.modo !== 'diretto' || !o.privacy;
   if (!r.passo) {
@@ -751,10 +796,10 @@ async function passoTiktok(env, p, r, salva, resta = () => 0) {
     }
     return { stato: 'in_corso', passo, esito: 'TikTok sta elaborando il video' };
   }
-  return statoTiktok(env, t, r.passo, o);
+  return statoTiktok(env, t, r.passo, o, r.quando);
 }
 
-async function statoTiktok(env, t, passo, o) {
+async function statoTiktok(env, t, passo, o, quando = null) {
   const [tipo, id] = passo.split(':');
   const s = await tt(env, t.token, '/post/publish/status/fetch/', { publish_id: id });
   const st = s.data?.status;
@@ -762,6 +807,9 @@ async function statoTiktok(env, t, passo, o) {
   // ⚠️ 29/11/2026: per le bozze lo stato resta «PROCESSING_UPLOAD» anche col file tutto caricato (prova del PO: 10,5 MB su
   // 10,5 dopo più di 30 minuti). Con dei byte arrivati la bozza è nell'app: la riga si chiude come fatta.
   const arrivata = tipo === 'bozza' && (st === 'PROCESSING_UPLOAD' || st === 'PROCESSING_DOWNLOAD') && Number(s.data?.uploaded_bytes || s.data?.downloaded_bytes || 0) > 0;
+  // e una bozza ancora «in elaborazione» mezz'ora dopo l'ora, senza errori, si chiude: è nell'app o non arriverà più da sé
+  const scaduta = tipo === 'bozza' && /^PROCESSING/.test(st || '') && quando && Date.now() - Date.parse(`${quando}:00Z`) > 30 * 60000;
+  if (scaduta && !arrivata) return { stato: 'fatto', passo, esito: "Mandato all'app TikTok: se non lo trovi nelle bozze (Posta in arrivo › «Il tuo contenuto è pronto»), riprova", link: null };
   if (st === 'SEND_TO_USER_INBOX' || arrivata || (tipo === 'bozza' && st === 'PUBLISH_COMPLETE')) {
     return { stato: 'fatto', passo, esito: "Inviato all'app TikTok: sul telefono apri Posta in arrivo › Notifiche di sistema › «Il tuo contenuto è pronto», scegli l'audio e pubblica", link: null };
   }

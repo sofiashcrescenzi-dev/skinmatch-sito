@@ -21,4 +21,5 @@ export function guasto(messaggio: unknown, sorgente?: string) {
 // pubblicazione sostituisce tutti i file JavaScript. Basta ricaricare: le risposte del test stanno nel telefono e il
 // risultato nell'indirizzo, non si perde niente.
 export const fileSparito = (m: string) =>
-  /ChunkLoadError|Loading (CSS )?chunk|dynamically imported module|Importing a module script failed|Failed to fetch/i.test(m);
+  // «Failed to load chunk» è il testo di Next 16.4.6 (29/11/2026, Friday: la pagina deve ricaricarsi da sola anche lì)
+  /ChunkLoadError|Loading (CSS )?chunk|Failed to load chunk|dynamically imported module|Importing a module script failed|Failed to fetch/i.test(m);

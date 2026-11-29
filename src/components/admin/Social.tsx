@@ -301,7 +301,7 @@ function Piano({ apri, cal }: { apri?: string | null; cal: Record<string, Cal> }
   return (
     <section className="pila" style={{ ['--gap' as string]: '10px' }}>
       <h2 className="titolo-3">Il piano editoriale</h2>
-      <p className="piccolo">Un’uscita ogni tre giorni: un video per Reels, Facebook, Threads, TikTok e Shorts, un carosello per Instagram e Threads. Apri un post per i file, le didascalie da copiare e «Programma».</p>
+      <p className="piccolo">Un’uscita ogni tre giorni: un video per Reels, Facebook, Threads, TikTok e Shorts, un carosello per Instagram, Facebook, Threads e TikTok (come post foto). Apri un post per i file, le didascalie da copiare e «Programma».</p>
       {!prossimi.length && <Vuoto>I post compaiono qui quando il motore dei video li ha preparati.</Vuoto>}
       {prossimi.map(({ p, q }) => <UnPost key={p.id} p={p} quando={q} stato={stati[p.id]} poi={api.ricarica} aperto={apri === p.id} />)}
     </section>
