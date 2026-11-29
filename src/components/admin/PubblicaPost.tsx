@@ -13,11 +13,14 @@ import { invia, leggi } from './base';
 type Reti = {
   instagram: { collegato: boolean; account?: string; foto?: string | null; usati?: number | null; limite?: number; nota?: string };
   tiktok: { collegato: boolean; diretto?: boolean; account?: string; nome?: string; foto?: string; privacy?: string[]; commenti_spenti?: boolean; duetti_spenti?: boolean; stitch_spenti?: boolean; durata_max?: number | null; prova?: boolean; nota?: string };
-  youtube: { collegato: boolean; nota?: string };
+  youtube: { collegato: boolean; carica?: boolean; account?: string; nome?: string; foto?: string | null; iscritti?: number; video?: number; nota?: string };
 };
 type Riga = { rete: string; quando: string; stato: string; esito: string | null; link: string | null };
 const NOMI: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube' };
 const PRIVACY: Record<string, string> = { PUBLIC_TO_EVERYONE: 'Tutti', MUTUAL_FOLLOW_FRIENDS: 'Amici (vi seguite a vicenda)', FOLLOWER_OF_CREATOR: 'Chi ti segue', SELF_ONLY: 'Solo io' };
+
+// una rete si sceglie se è collegata e può caricare (YouTube aspetta la verifica di Google: vedi worker/pubblica.js)
+const pronta = (r?: { collegato: boolean; carica?: boolean }) => !!r?.collegato && r.carica !== false;
 
 function testoTiktok(p: Post) {
   const d = p.didascalie || {};
@@ -70,33 +73,39 @@ const CSS = `
 @keyframes pb-pulsa { 50% { opacity: .45; } }
 `;
 
-const RITORNI: Record<string, string> = {
-  collegato: 'TikTok collegato', annullato: 'Collegamento annullato su TikTok', scaduto: 'Il collegamento è scaduto: riprova',
-  rifiutato: 'TikTok ha rifiutato il codice: riprova',
+const RITORNI: Record<string, Record<string, string>> = {
+  tiktok: { collegato: 'TikTok collegato', annullato: 'Collegamento annullato su TikTok', scaduto: 'Il collegamento è scaduto: riprova',
+    rifiutato: 'TikTok ha rifiutato il codice: riprova' },
+  youtube: { collegato: 'YouTube collegato', annullato: 'Collegamento annullato su Google', scaduto: 'Il collegamento è scaduto: riprova',
+    rifiutato: 'Google ha rifiutato il codice: riprova', 'senza-canale': 'Questo account Google non ha un canale YouTube: scegli quello di Skinmatch' },
 };
+// le reti che si collegano dall'admin: il Worker dà l'indirizzo dei permessi (POST /api/admin/<rete>-collega) e al ritorno torna qui con ?<rete>=esito
+const COLLEGABILI = { tiktok: 'TikTok', youtube: 'YouTube' } as const;
 
 // I SOCIAL COLLEGATI (28/11/2026): in cima ad admin › Social. «Collega TikTok» apre la pagina dei permessi di TikTok
 // (worker/pubblica.js, collegaTiktok); al ritorno il Worker salva i token e riporta qui con ?tiktok=collegato.
 export function Collegamenti() {
   const [reti, setReti] = useState<Reti | null>(null);
-  const [ritorno, setRitorno] = useState<string | null>(null);
-  const [vado, setVado] = useState(false);
+  const [ritorno, setRitorno] = useState<{ rete: string; esito: string } | null>(null);
+  const [vado, setVado] = useState('');
   const [errore, setErrore] = useState('');
   useEffect(() => {
     const u = new URL(window.location.href);
-    const q = u.searchParams.get('tiktok');
-    if (q) { setRitorno(q); u.searchParams.delete('tiktok'); window.history.replaceState(null, '', u.toString()); }
+    for (const rete of Object.keys(COLLEGABILI)) {
+      const q = u.searchParams.get(rete);
+      if (q) { setRitorno({ rete, esito: q }); u.searchParams.delete(rete); window.history.replaceState(null, '', u.toString()); }
+    }
     leggi<Reti>('/api/admin/social-reti').then(setReti).catch((e) => setErrore((e as Error).message));
   }, []);
-  const collega = async () => {
-    setVado(true); setErrore('');
-    try { const r = await invia<{ url: string }>('/api/admin/tiktok-collega', {}); window.location.href = r.url; } catch (e) { setErrore((e as Error).message); setVado(false); }
+  const collega = async (rete: string) => {
+    setVado(rete); setErrore('');
+    try { const r = await invia<{ url: string }>(`/api/admin/${rete}-collega`, {}); window.location.href = r.url; } catch (e) { setErrore((e as Error).message); setVado(''); }
   };
-  const t = reti?.tiktok;
+  const fatto = ritorno ? (reti as Record<string, { account?: string }> | null)?.[ritorno.rete]?.account : undefined;
   return (
     <div className="pb-coll">
       <style>{CSS}</style>
-      {ritorno && <p className={ritorno === 'collegato' ? 'pb-ok' : 'pb-avviso'} role="status">{RITORNI[ritorno] || 'Collegamento non riuscito: riprova'}{ritorno === 'collegato' && t?.account ? `: @${t.account}` : ''}</p>}
+      {ritorno && <p className={ritorno.esito === 'collegato' ? 'pb-ok' : 'pb-avviso'} role="status">{RITORNI[ritorno.rete]?.[ritorno.esito] || 'Collegamento non riuscito: riprova'}{ritorno.esito === 'collegato' && fatto ? `: @${fatto}` : ''}</p>}
       {errore && <p className="pb-avviso" role="alert">{errore}</p>}
       <div className="pb-reti" aria-label="Social collegati">
         <span className="piccolo" style={{ alignSelf: 'center' }}>Collegati</span>
@@ -109,10 +118,11 @@ export function Collegamenti() {
             </span>
           );
         })}
-        {reti && (t?.collegato
-          ? <button type="button" className="link-btn" disabled={vado} onClick={collega}>{vado ? 'Apro TikTok…' : 'Ricollega TikTok'}</button>
-          : <button type="button" className="bottone" disabled={vado} onClick={collega}>{vado ? 'Apro TikTok…' : 'Collega TikTok'}</button>)}
+        {reti && (Object.entries(COLLEGABILI) as [keyof typeof COLLEGABILI, string][]).map(([rete, nome]) => (reti[rete]?.collegato
+          ? <button key={rete} type="button" className="link-btn" disabled={!!vado} onClick={() => collega(rete)}>{vado === rete ? `Apro ${nome}…` : `Ricollega ${nome}`}</button>
+          : <button key={rete} type="button" className="bottone" disabled={!!vado} onClick={() => collega(rete)}>{vado === rete ? `Apro ${nome}…` : `Collega ${nome}`}</button>))}
       </div>
+      {reti?.youtube?.collegato && !reti.youtube.carica && <p className="pb-nota">YouTube è collegato per canale e numeri. I caricamenti si accendono dopo la verifica di Google: prima resterebbero privati per sempre.</p>}
     </div>
   );
 }
@@ -126,7 +136,7 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
   useEffect(() => {
     leggi<Reti>('/api/admin/social-reti').then((r) => {
       setReti(r);
-      setScelte(possibili.filter((k) => (r as Record<string, { collegato: boolean }>)[k]?.collegato));
+      setScelte(possibili.filter((k) => pronta((r as Record<string, { collegato: boolean; carica?: boolean }>)[k])));
     }).catch((e) => setErrore((e as Error).message));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.id]);
@@ -140,13 +150,13 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
       {reti && (
         <div className="pb-reti" role="group" aria-label="Social dove pubblicare">
           {possibili.map((k) => {
-            const r = (reti as Record<string, { collegato: boolean; account?: string; nota?: string }>)[k];
-            const ok = !!r?.collegato;
+            const r = (reti as Record<string, { collegato: boolean; carica?: boolean; account?: string; nota?: string }>)[k];
+            const ok = pronta(r);
             return (
               <label key={k} className="pb-rete" data-spento={ok ? undefined : '1'} title={ok ? `@${r.account || ''}` : r?.nota || 'Da collegare'}>
                 <input type="checkbox" disabled={!ok} checked={ok && scelte.includes(k)} onChange={() => giu(k)} />
                 <span>{NOMI[k]}</span>
-                <small>{ok ? `@${r.account}` : 'da collegare'}</small>
+                <small>{ok ? `@${r.account}` : r?.collegato ? 'in verifica' : 'da collegare'}</small>
               </label>
             );
           })}

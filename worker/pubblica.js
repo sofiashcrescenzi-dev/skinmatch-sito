@@ -124,6 +124,96 @@ export async function ritornoTiktok(env, u) {
   return vai('collegato');
 }
 
+// ——— YouTube (29/11/2026, il PO: «ora colleghiamo google») ———
+// Progetto Google di Skinmatch (account skinmatch123, «My First Project» smart-return-514820-p8), client OAuth «Skinmatch admin»,
+// app in produzione ma non verificata: chi collega vede l'avviso «app non verificata» e va avanti da «Avanzate».
+// ⚠️ I CARICAMENTI ASPETTANO LA VERIFICA: un progetto non verificato carica su YouTube solo video privati, bloccati per sempre
+// anche dopo l'approvazione (developers.google.com/youtube/v3/docs/videos/insert). Finché nel Worker non c'è il segreto
+// YOUTUBE_AUDIT, YouTube si collega (canale e numeri) ma non si sceglie fra i social dove pubblicare.
+const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
+const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
+const YT = 'https://www.googleapis.com/youtube/v3';
+const PERMESSI_YT = ['youtube.upload', 'youtube.readonly', 'yt-analytics.readonly'].map((x) => `https://www.googleapis.com/auth/${x}`).join(' ');
+const RITORNO_YT = 'https://skinmatch.it/api/collega/google';
+const casuale = () => { const b = new Uint8Array(24); crypto.getRandomValues(b); return [...b].map((x) => x.toString(16).padStart(2, '0')).join(''); };
+
+export async function collegaYoutube(env, email) {
+  if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ errore: 'Mancano le chiavi Google nel Worker' }, 500);
+  const stato = casuale();
+  await scriviChiave(env, 'youtube_collega', { stato, scade: Date.now() + 10 * 60 * 1000, chi: email || null });
+  const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: RITORNO_YT, response_type: 'code', scope: PERMESSI_YT,
+    access_type: 'offline', prompt: 'consent', include_granted_scopes: 'true', state: stato });
+  return json({ url: `${GOOGLE_AUTH}?${q}` });
+}
+
+export async function ritornoYoutube(env, u) {
+  const stato = u.searchParams.get('state');
+  if (!stato || stato.length !== 48) return null;
+  const att = await chiave(env, 'youtube_collega');
+  if (!att?.stato || att.stato !== stato) return null;
+  await (env.CHIAVI || env.DB).prepare("DELETE FROM chiavi WHERE nome = 'youtube_collega'").run();
+  const vai = (esito) => new Response(null, { status: 302, headers: { location: `/admin/social?youtube=${esito}`, 'cache-control': 'no-store' } });
+  if ((att.scade || 0) < Date.now()) return vai('scaduto');
+  const code = u.searchParams.get('code');
+  if (u.searchParams.get('error') || !code) return vai('annullato');
+  const t = await fetch(GOOGLE_TOKEN, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: RITORNO_YT, grant_type: 'authorization_code' }) })
+    .then((x) => x.json()).catch(() => ({}));
+  if (!t.access_token) return vai('rifiutato');
+  const c = await fetch(`${YT}/channels?part=snippet&mine=true`, { headers: { authorization: `Bearer ${t.access_token}` } }).then((x) => x.json()).catch(() => ({}));
+  const ch = c.items?.[0];
+  if (!ch) return vai('senza-canale');
+  const tutto = (await chiave(env, 'youtube')) || { app: 'Skinmatch admin (Google)', account: {} };
+  tutto.account = tutto.account || {};
+  const prima = tutto.account[ch.id] || {};
+  tutto.account[ch.id] = { ...prima, canale: ch.id, nome: ch.snippet?.title || '', handle: ch.snippet?.customUrl || '', access_token: t.access_token,
+    scadenza: Math.floor(Date.now() / 1000) + (t.expires_in || 3600), refresh_token: t.refresh_token || prima.refresh_token, scope: t.scope || '',
+    collegato_il: new Date().toISOString().slice(0, 16).replace('T', ' '), collegato_da: att.chi || null };
+  await scriviChiave(env, 'youtube', tutto);
+  return vai('collegato');
+}
+
+async function youtube(env) {
+  const tutto = await chiave(env, 'youtube');
+  const acc = tutto?.account && Object.values(tutto.account)[0];
+  if (!acc?.refresh_token && !acc?.access_token) return null;
+  const ora = Math.floor(Date.now() / 1000);
+  if ((acc.scadenza || 0) - ora > 300) return { token: acc.access_token, canale: acc.canale, handle: acc.handle, scope: acc.scope || '' };
+  if (!acc.refresh_token || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return null;
+  const t = await fetch(GOOGLE_TOKEN, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, refresh_token: acc.refresh_token, grant_type: 'refresh_token' }) })
+    .then((x) => x.json()).catch(() => ({}));
+  if (!t.access_token) return null;
+  Object.assign(acc, { access_token: t.access_token, scadenza: ora + (t.expires_in || 3600), scope: t.scope || acc.scope });
+  await scriviChiave(env, 'youtube', tutto);
+  return { token: acc.access_token, canale: acc.canale, handle: acc.handle, scope: acc.scope || '' };
+}
+
+// Il caricamento (Short verticale): sessione «resumable», poi un solo PUT col file letto dagli asset del sito.
+// «Contenuti alterati o sintetici» sì (i video sono fatti in motion graphics con voce sintetica), mai «per bambini».
+async function passoYoutube(env, p, r) {
+  const y = await youtube(env);
+  if (!y) return { stato: 'errore', esito: 'YouTube non è collegato' };
+  if (!env.YOUTUBE_AUDIT) return { stato: 'errore', esito: 'YouTube: i caricamenti partono dopo la verifica di Google (prima resterebbero privati per sempre)' };
+  const o = (() => { try { return JSON.parse(r.opzioni || '{}'); } catch { return {}; } })();
+  const d = p.didascalie || {};
+  const titolo = String(o.titolo || d.youtube_titolo || p.titolo || '').slice(0, 100);
+  const v = env.ASSETS ? await env.ASSETS.fetch(new Request(url(p, 'video.mp4'))) : await fetch(url(p, 'video.mp4'));
+  if (!v.ok) return { stato: 'errore', esito: `Non trovo il video (${v.status})` };
+  const corpo = await v.arrayBuffer();
+  const meta = { snippet: { title: titolo, description: didascalia(p, 'youtube').slice(0, 5000), categoryId: '26', defaultLanguage: 'it', defaultAudioLanguage: 'it' },
+    status: { privacyStatus: o.privacy || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true } };
+  const avvio = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
+    headers: { authorization: `Bearer ${y.token}`, 'content-type': 'application/json; charset=UTF-8', 'x-upload-content-type': 'video/mp4', 'x-upload-content-length': String(corpo.byteLength) },
+    body: JSON.stringify(meta) });
+  const dove = avvio.headers.get('location');
+  if (!dove) { const e = await avvio.json().catch(() => ({})); return { stato: 'errore', esito: `YouTube: ${e.error?.message || `avvio rifiutato (${avvio.status})`}` }; }
+  const su = await fetch(dove, { method: 'PUT', headers: { 'content-type': 'video/mp4' }, body: corpo });
+  const x = await su.json().catch(() => ({}));
+  if (!x.id) return { stato: 'errore', esito: `YouTube: ${x.error?.message || `caricamento rifiutato (${su.status})`}` };
+  return { stato: 'fatto', passo: `pubblicato:${x.id}`, esito: x.status?.privacyStatus === 'public' ? 'Pubblicato su YouTube' : `Caricato su YouTube (${x.status?.privacyStatus || 'privato'})`, link: `https://www.youtube.com/shorts/${x.id}` };
+}
+
 // ——— il post ———
 const lista = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? (() => { try { return JSON.parse(v.replace(/'/g, '"')); } catch { return [v]; } })() : []);
 function didascalia(p, rete) {
@@ -136,7 +226,7 @@ const url = (p, f) => `${SITO}${p.base}/${f}`;
 
 // ——— le reti collegate ———
 export async function reti(env) {
-  const out = { instagram: { collegato: false }, tiktok: { collegato: false }, youtube: { collegato: false, nota: 'Da collegare: progetto Google e consenso dal canale' } };
+  const out = { instagram: { collegato: false }, tiktok: { collegato: false }, youtube: { collegato: false, nota: 'Da collegare' } };
   const ig = await instagram(env);
   if (ig) {
     const r = await fetch(`${FB}/${ig.id}?fields=username,profile_picture_url&access_token=${encodeURIComponent(ig.token)}`).then((x) => x.json()).catch(() => ({}));
@@ -155,6 +245,15 @@ export async function reti(env) {
         prova: !env.TIKTOK_AUDIT };
     } else out.tiktok = { collegato: false, nota: c.error?.message || 'TikTok non risponde' };
   }
+  const y = await youtube(env);
+  if (y) {
+    const c = await fetch(`${YT}/channels?part=snippet,statistics&mine=true`, { headers: { authorization: `Bearer ${y.token}` } }).then((x) => x.json()).catch(() => ({}));
+    const ch = c.items?.[0];
+    out.youtube = ch ? { collegato: true, carica: !!env.YOUTUBE_AUDIT, account: (ch.snippet?.customUrl || ch.snippet?.title || '').replace(/^@/, ''), nome: ch.snippet?.title,
+      foto: ch.snippet?.thumbnails?.default?.url || null, iscritti: Number(ch.statistics?.subscriberCount || 0), video: Number(ch.statistics?.videoCount || 0),
+      nota: env.YOUTUBE_AUDIT ? undefined : 'Collegato: i caricamenti partono dopo la verifica di Google' }
+      : { collegato: false, nota: c.error?.message || 'YouTube non risponde' };
+  }
   return out;
 }
 
@@ -162,7 +261,7 @@ export async function reti(env) {
 export async function pubblica(env, ctx, corpo, email) {
   const p = POST.get(String(corpo?.id || ''));
   if (!p) return json({ errore: 'Post non trovato' }, 404);
-  const scelte = (Array.isArray(corpo.reti) ? corpo.reti : []).filter((r) => RETI.has(r) && r !== 'youtube');
+  const scelte = (Array.isArray(corpo.reti) ? corpo.reti : []).filter((r) => RETI.has(r) && (r !== 'youtube' || env.YOUTUBE_AUDIT));
   if (!scelte.length) return json({ errore: 'Scegli almeno un social collegato' }, 400);
   const ora = corpo.quando === 'ora';
   const quando = ora ? new Date().toISOString().slice(0, 16) : String(corpo.quando || '');
@@ -224,7 +323,7 @@ export async function giro(env) {
       .bind(r.id, campi.stato, campi.passo ?? r.passo ?? null, campi.esito ?? null, campi.link ?? null).run();
     if (!p) { await salva({ stato: 'errore', esito: 'Post non trovato nel piano' }); continue; }
     try {
-      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : { stato: 'errore', esito: 'Rete non collegata' };
+      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : r.rete === 'youtube' ? await passoYoutube(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
       await salva(x);
     } catch (e) {
       await salva({ stato: 'errore', esito: String(e && e.message || e).slice(0, 400) });
