@@ -104,6 +104,7 @@ const CSS = `
 .pb-voce input { width: 20px; height: 20px; accent-color: var(--testo); margin: 0; }
 .pb-voce .pb-cosa { color: var(--grigio); font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
 .pb-voce .pb-cosa b { color: var(--testo); font-weight: 600; }
+.pb-voce .pb-cosa .link { display: inline; min-height: 0; padding: 0; line-height: inherit; }
 .pb-voce .pb-azione { justify-self: end; }
 .pb-segno { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--velo); color: var(--grigio); }
 .pb-segno.fatto { background: var(--bene-tenue); color: var(--bene); } .pb-segno.errore { background: var(--attenzione-tenue); color: var(--attenzione); } .pb-segno.coda { background: var(--pesca-tenue); color: var(--terra); }

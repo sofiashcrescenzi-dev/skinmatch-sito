@@ -71,7 +71,7 @@ const CSS = `
 .cp-rete.cp-si { background: var(--testo); border-color: var(--testo); color: var(--foglio); }
 .cp-rete.cp-err { border-color: var(--attenzione); color: var(--attenzione); }
 .cp-barra { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20; display: grid; gap: 10px; background: var(--foglio); border: 1px solid var(--accento);
-  border-radius: 14px; padding: 12px 14px; box-shadow: 0 14px 34px -14px var(--ombra); }
+  border-radius: 14px; padding: 12px 14px; box-shadow: 0 14px 34px -14px var(--ombra); max-height: min(80svh, 760px); overflow-y: auto; overscroll-behavior: contain; }
 .cp-barra-titolo { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .cp-barra-aiuto { margin: 0; font-weight: 600; font-size: 14px; }
 .cp-barra input[type=time] { font: inherit; font-size: 16px; min-height: 44px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--riga); background: var(--velo); color: var(--testo); }
@@ -213,15 +213,15 @@ export default function CalendarioPost({ post, statoDi, cal, poi, onApri }: {
         {GIORNI.map((g) => <div key={g} className="cp-intesta">{g}</div>)}
         {celle}
       </div>
-      {sceltoX && <Barra key={sceltoX.p.id} x={sceltoX} stato={statoDi(sceltoX.p)} reti={calVivo[sceltoX.p.id]?.reti || {}} salva={(c) => salva(sceltoX.p, c)} chiudi={() => setScelto(null)} apri={() => onApri(sceltoX.p.id)} />}
+      {sceltoX && <Barra key={sceltoX.p.id} x={sceltoX} inCoda={oraCoda(codaDi[sceltoX.p.id])} stato={statoDi(sceltoX.p)} reti={calVivo[sceltoX.p.id]?.reti || {}} salva={(c) => salva(sceltoX.p, c)} chiudi={() => setScelto(null)} apri={() => onApri(sceltoX.p.id)} />}
     </section>
   );
 }
 
 // LA BARRA DEL POST SCELTO: ferma in fondo allo schermo mentre si scorre il mese (sul telefono il giorno si cerca
 // scorrendo); il giorno, l'ora, le reti già programmate, il post da aprire nel piano
-function Barra({ x, stato, reti, salva, chiudi, apri }: {
-  x: { p: Post; giorno: string; ora: string; spostato: boolean }; stato: string; reti: Record<string, string>;
+function Barra({ x, inCoda, stato, reti, salva, chiudi, apri }: {
+  x: { p: Post; giorno: string; ora: string; spostato: boolean }; inCoda: { giorno: string; ora: string } | null; stato: string; reti: Record<string, string>;
   salva: (c: { giorno?: string | null; ora?: string | null; reti?: Record<string, boolean> }) => void; chiudi: () => void; apri: () => void;
 }) {
   const { p } = x;
@@ -231,16 +231,17 @@ function Barra({ x, stato, reti, salva, chiudi, apri }: {
     <div className="cp-barra" role="region" aria-label="Il post scelto">
       <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', justifyContent: 'space-between' }}>
         <div style={{ minWidth: 0 }}>
-          <div className="piccolo">{giornoLungo(x.giorno)} · {x.ora}{stato !== 'da_pubblicare' ? ` · ${STATI[stato] || stato}` : ''}</div>
+          <div className="piccolo">{giornoLungo(inCoda?.giorno || x.giorno)} · {inCoda?.ora || x.ora}{inCoda ? ' (in coda)' : ''}{stato !== 'da_pubblicare' ? ` · ${STATI[stato] || stato}` : ''}</div>
           <div className="cp-barra-titolo">{p.titolo}</div>
         </div>
         <button type="button" className="chip" onClick={chiudi}>Fatto</button>
       </div>
       <p className="cp-barra-aiuto">Tocca un altro giorno per spostarlo.</p>
       <div className="riga-chip" style={{ alignItems: 'center' }}>
+        {inCoda ? <span className="piccolo">È in coda: le reti escono all’ora scritta sotto. Per cambiarla, «Annulla» e programma di nuovo.</span> : (
         <label className="piccolo" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>Ora
           <input type="time" value={ora} onChange={(e) => setOra(e.target.value)} onBlur={() => ora && ora !== x.ora && salva({ ora: ora === p.ora ? null : ora })} />
-        </label>
+        </label>)}
         {x.spostato && <button type="button" className="chip" onClick={() => { setOra(p.ora); salva({ giorno: null, ora: null }); }}>Rimetti {p.data.slice(8, 10)}/{p.data.slice(5, 7)} {p.ora}</button>}
       </div>
       <div className="riga-chip" style={{ alignItems: 'center' }}>
@@ -248,7 +249,7 @@ function Barra({ x, stato, reti, salva, chiudi, apri }: {
         {tutte.map((k) => { const r = RETI.find(([kk]) => kk === k)!; return <button key={k} type="button" className="chip" aria-pressed={!!reti[k]} aria-label={`${r[2]}${reti[k] ? ': programmato' : ''}`} onClick={() => salva({ reti: { [k]: !reti[k] } })}>{r[1]}{reti[k] ? ' ✓' : ''}</button>; })}
         <button type="button" className="chip" onClick={apri} style={{ marginLeft: 'auto' }}>Apri nel piano editoriale →</button>
       </div>
-      <SezionePubblica p={p} giorno={x.giorno} ora={x.ora} />
+      <SezionePubblica p={p} giorno={inCoda?.giorno || x.giorno} ora={inCoda?.ora || x.ora} />
     </div>
   );
 }
