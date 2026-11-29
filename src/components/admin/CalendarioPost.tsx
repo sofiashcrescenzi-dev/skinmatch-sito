@@ -28,6 +28,13 @@ const STATI: Record<string, string> = { pubblicato: 'uscito', saltato: 'saltato'
 export const retiDi = (p: Post) => PER_TIPO[p.tipo] || PER_TIPO.video;
 // una rete è «accesa» quando il post è in coda o uscito da qui, oppure segnato a mano (programmato nell'app)
 const accesa = (r?: RigaCoda) => !!r && r.stato !== 'errore';
+// l'ora italiana della coda di un post (la prima rete non in errore), se c'è: vale più di quella del piano
+const oraCoda = (righe?: Record<string, RigaCoda>) => {
+  const r = Object.values(righe || {}).filter((x) => x.stato !== 'errore').sort((a, b) => a.quando.localeCompare(b.quando))[0];
+  if (!r) return null;
+  const d = new Date(`${r.quando}:00Z`);
+  return { giorno: d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' }), ora: d.toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' }) };
+};
 export const quandoDi = (p: Post, c?: Cal) => {
   const giorno = c?.giorno || p.data, ora = c?.ora || p.ora;
   return { giorno, ora, spostato: giorno !== p.data || ora !== p.ora };
@@ -167,7 +174,7 @@ export default function CalendarioPost({ post, statoDi, cal, poi, onApri }: {
                   <img className="cp-mini" src={`${p.base}/mini.webp`} alt="" loading="lazy" decoding="async" draggable={false}
                     onError={(e) => { const i = e.currentTarget; if (!i.dataset.ripiego) { i.dataset.ripiego = '1'; i.src = `${p.base}/${p.copertina}`; } }} />
                   <span className="cp-testo">
-                    <span className="cp-riga"><span>{x.ora}</span><span>{p.tipo === 'video' ? '▶ video' : '▦ carosello'}</span>{s !== 'da_pubblicare' && <span>{STATI[s] || s}</span>}{p.sofia && <span>Sofia</span>}</span>
+                    <span className="cp-riga"><span title={oraCoda(codaDi[p.id]) ? 'l’ora della coda' : undefined}>{oraCoda(codaDi[p.id])?.ora || x.ora}</span><span>{p.tipo === 'video' ? '▶ video' : '▦ carosello'}</span>{s !== 'da_pubblicare' && <span>{STATI[s] || s}</span>}{p.sofia && <span>Sofia</span>}</span>
                     <span className="cp-titolo">{p.titolo}</span>
                   </span>
                   <span className="cp-reti">
@@ -275,13 +282,17 @@ function DueSettimane({ conData, codaDi, calVivo }: {
           const c = codaDi[x.p.id]?.[k];
           return pref.includes(k) && r?.collegato && r.carica !== false && (!c || c.stato === 'errore') && !calVivo[x.p.id]?.reti?.[k];
         });
-        return { ...x, reti };
+        // già in coda su qualche rete (programmato apposta): stessa ora della coda, e le reti in più si spuntano a mano
+        const oc = oraCoda(codaDi[x.p.id]);
+        return { ...x, giorno: oc?.giorno || x.giorno, ora: oc?.ora || x.ora, reti, gia: !!oc };
       })
       .filter((x) => x.reti.length);
   }, [dati?.reti, dati?.pref, conData, codaDi, calVivo]);
   if (!dati) return null;
   const chiave = (id: string, k: string) => `${id}|${k}`;
-  const scelte = voci.map((v) => ({ ...v, reti: v.reti.filter((k) => !tolte[chiave(v.p.id, k)]) })).filter((v) => v.reti.length);
+  // per i post già in coda le reti in più partono non spuntate: tolte, finché il PO non le accende
+  const via = (v: { p: Post; gia: boolean }, k: string) => tolte[chiave(v.p.id, k)] ?? v.gia;
+  const scelte = voci.map((v) => ({ ...v, reti: v.reti.filter((k) => !via(v, k)) })).filter((v) => v.reti.length);
   const totale = scelte.reduce((n, v) => n + v.reti.length, 0);
   const vai = async () => {
     setInvio(true); setErrore(''); setEsito('');
@@ -299,7 +310,7 @@ function DueSettimane({ conData, codaDi, calVivo }: {
         <button type="button" className="bottone" disabled={!dati.reti || !dati.pref} onClick={() => setAperto((x) => !x)} aria-expanded={aperto}>
           {aperto ? 'Chiudi il riepilogo' : 'Programma le prossime 2 settimane'}
         </button>
-        {!aperto && dati.reti && <span className="piccolo">{voci.length ? `${voci.length} post da mettere in coda nei prossimi 14 giorni` : 'Nei prossimi 14 giorni è già tutto in coda'}</span>}
+        {!aperto && dati.reti && <span className="piccolo">{voci.filter((v) => !v.gia).length ? `${voci.filter((v) => !v.gia).length} post ancora da mettere in coda nei prossimi 14 giorni` : 'Nei prossimi 14 giorni ogni post è già in coda'}</span>}
       </div>
       {esito && <p className="piccolo" role="status" style={{ color: 'var(--bene)', fontWeight: 600 }}>{esito}</p>}
       {errore && <p className="piccolo" role="alert" style={{ color: 'var(--attenzione)' }}>{errore}</p>}
@@ -311,11 +322,11 @@ function DueSettimane({ conData, codaDi, calVivo }: {
               <ul className="pila" style={{ ['--gap' as string]: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
                 {voci.map((v) => (
                   <li key={v.p.id} style={{ display: 'grid', gap: 6, padding: '8px 10px', borderRadius: 12, border: '1px solid var(--riga)', background: 'var(--foglio)' }}>
-                    <span style={{ fontSize: 14.5 }}><b>{giornoLungo(v.giorno)} · {v.ora}</b> · {v.p.titolo} <span className="piccolo">({v.p.tipo === 'video' ? 'video' : 'carosello'})</span></span>
+                    <span style={{ fontSize: 14.5 }}><b>{giornoLungo(v.giorno)} · {v.ora}</b> · {v.p.titolo} <span className="piccolo">({v.p.tipo === 'video' ? 'video' : 'carosello'}{v.gia ? ', già in coda sulle altre reti: spunta solo se manca davvero' : ''})</span></span>
                     <span className="riga-chip">
                       {v.reti.map((k) => {
-                        const via = !!tolte[chiave(v.p.id, k)];
-                        return <button key={k} type="button" className="chip" aria-pressed={!via} onClick={() => setTolte((s) => ({ ...s, [chiave(v.p.id, k)]: !via }))}>{NOMI[k]}{k === 'tiktok' ? ' (bozza)' : ''}{via ? '' : ' ✓'}</button>;
+                        const fuori = via(v, k);
+                        return <button key={k} type="button" className="chip" aria-pressed={!fuori} onClick={() => setTolte((s) => ({ ...s, [chiave(v.p.id, k)]: !fuori }))}>{NOMI[k]}{k === 'tiktok' ? ' (bozza)' : ''}{fuori ? '' : ' ✓'}</button>;
                       })}
                     </span>
                   </li>

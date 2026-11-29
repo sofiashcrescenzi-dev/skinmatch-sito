@@ -326,6 +326,9 @@ function SocialDentro() {
     const h = window.location.hash.slice(1) as Parte;
     if (Object.keys(COLLEGABILI).some((k) => q.has(k))) setParte('impostazioni');
     else if (PARTI.some(([k]) => k === h)) setParte(h);
+    const cambia = () => { const x = window.location.hash.slice(1) as Parte; if (PARTI.some(([k]) => k === x)) setParte(x); };
+    window.addEventListener('hashchange', cambia);
+    return () => window.removeEventListener('hashchange', cambia);
   }, []);
   const vaiA = (k: Parte) => { setParte(k); window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${k}`); };
   const statiApi = useApi<{ stati: Stato[] }>('/api/admin/social-stato');

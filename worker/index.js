@@ -593,7 +593,8 @@ async function admin(req, env, url, email, ctx) {
       tutti('SELECT * FROM social_video ORDER BY creato DESC LIMIT 300').catch(vuoto),
     ]);
     // i post usciti dalla coda (29/11/2026): per la dashboard, quando e dove è uscito ogni post pubblicato da qui
-    const usciti = await tutti("SELECT post, rete, link, aggiornato_il FROM social_coda WHERE stato = 'fatto' ORDER BY aggiornato_il DESC LIMIT 300").catch(vuoto);
+    // (le bozze di TikTok no: arrivano nell'app, escono quando il PO le pubblica dal telefono)
+    const usciti = await tutti("SELECT post, rete, link, aggiornato_il FROM social_coda WHERE stato = 'fatto' AND NOT (rete = 'tiktok' AND passo LIKE 'bozza:%') ORDER BY aggiornato_il DESC LIMIT 300").catch(vuoto);
     return json({ profili, storico, video, usciti });
   }
 
