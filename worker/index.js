@@ -13,7 +13,7 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
-import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
+import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -400,6 +400,9 @@ async function admin(req, env, url, email, ctx) {
   if (via === 'social-reti') return json(await retiSocial(env));
   if (via === 'social-pubblica' && req.method === 'POST') return pubblicaSocial(env, ctx, corpo, email);
   if (via === 'social-coda') return codaSocial(env, String(q.get('id') || ''));
+  if (via === 'social-annulla' && req.method === 'POST') return annullaSocial(env, corpo);
+  if (via === 'social-programma-tutto' && req.method === 'POST') return programmaTuttoSocial(env, ctx, corpo, email);
+  if (via === 'social-preferenze') return preferenzeSocial(env, req.method === 'POST' ? corpo : null, email);
   if (via === 'tiktok-collega' && req.method === 'POST') return collegaTiktok(env, email);
   if (via === 'youtube-collega' && req.method === 'POST') return collegaYoutube(env, email);
   if (via === 'threads-collega' && req.method === 'POST') return collegaThreads(env, email);
@@ -586,10 +589,12 @@ async function admin(req, env, url, email, ctx) {
     const [profili, storico, video] = await Promise.all([
       tutti(`SELECT * FROM social_profili p WHERE p.giorno = (SELECT MAX(r.giorno) FROM social_profili r
                WHERE r.piattaforma = p.piattaforma AND r.account = p.account)`).catch(vuoto),
-      tutti("SELECT giorno, piattaforma, account, follower, visualizzazioni FROM social_profili WHERE giorno >= date('now', '-90 day') ORDER BY giorno").catch(vuoto),
-      tutti('SELECT * FROM social_video ORDER BY creato DESC LIMIT 60').catch(vuoto),
+      tutti("SELECT giorno, piattaforma, account, follower, visualizzazioni, like_totali, video FROM social_profili WHERE giorno >= date('now', '-120 day') ORDER BY giorno").catch(vuoto),
+      tutti('SELECT * FROM social_video ORDER BY creato DESC LIMIT 300').catch(vuoto),
     ]);
-    return json({ profili, storico, video });
+    // i post usciti dalla coda (29/11/2026): per la dashboard, quando e dove è uscito ogni post pubblicato da qui
+    const usciti = await tutti("SELECT post, rete, link, aggiornato_il FROM social_coda WHERE stato = 'fatto' ORDER BY aggiornato_il DESC LIMIT 300").catch(vuoto);
+    return json({ profili, storico, video, usciti });
   }
 
   if (via === 'revisioni') {

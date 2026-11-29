@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import CalendarioPost, { quandoDi, type Cal } from './CalendarioPost';
-import { Collegamenti } from './PubblicaPost';
+import SezionePubblica, { Collegamenti, COLLEGABILI, DatiPubblica, RetiPredefinite } from './PubblicaPost';
+import NumeriSocial from './NumeriSocial';
 import { SOCIAL, POST, RETI, STILI, LIMITI, candidati, type Social as Doc, type Rete, type Stile, type Bottone, type Post } from '@/lib/social';
 import { ARTICOLI } from '@/lib/dati';
 import { useDocumento, useApi, invia, BarraSalva, Campo, Testo, Titolo, Vuoto, quando } from './base';
@@ -12,6 +13,10 @@ import { useDocumento, useApi, invia, BarraSalva, Campo, Testo, Titolo, Vuoto, q
 // tiktok, thread e youtube»). Quattro parti: i profili (testi pronti da copiare, coi caratteri contati), la pagina dei
 // link (skinmatch.it/link), il kit delle immagini e la voce, il piano dei post con didascalie e file. I profili e la
 // pagina sono il documento «social» (Salva, poi Pubblica); lo stato dei post si salva subito (D1 social_stato).
+// ⚠️ 29/11/2026 sera, Federico: «il punto per sofia non serve nella parte piano (rinominiamolo piano editoriale). La parte
+// Numeri deve essere ben fatta, non sti quadratini deve essere una dashboard ben fatta. Profili e kit e voce da fondere».
+// Le parti: Calendario · Piano editoriale (con «Programma» sotto ogni post) · Numeri (NumeriSocial.tsx) · Profili, kit e
+// voce · Pagina dei link · Impostazioni (social collegati e reti predefinite).
 
 const PAGINE: [string, string][] = [
   ['Il test della pelle', '/test?percorso=viso'], ['Il test del cuoio capelluto', '/test?percorso=cute'], ['Il giro integrativo', '/test?percorso=integrazione'],
@@ -70,8 +75,8 @@ function Profili({ d, metti }: { d: Doc; metti: (r: Rete, k: string, v: string) 
   const p = d.profili[rete], lim = LIMITI[rete];
   const bio = `https://skinmatch.it/link?utm_source=${rete}&utm_medium=bio`;
   return (
-    <section className="carta pila" style={{ ['--gap' as string]: '12px' }}>
-      <h2 className="titolo-3">I profili</h2>
+    <section className="carta pila" id="sm-profili" style={{ ['--gap' as string]: '12px' }}>
+      <h2 className="titolo-3">I testi dei profili</h2>
       <div className="riga-chip">{RETI.map((r) => <button key={r.k} type="button" className="chip" aria-pressed={rete === r.k} onClick={() => setRete(r.k)}>{r.nome}</button>)}</div>
       <div className="adm-due">
         <Campo etichetta="Nome visualizzato"><Testo valore={p.nome} cambia={(v) => metti(rete, 'nome', v)} /></Campo>
@@ -177,7 +182,7 @@ function PaginaLink({ d, cambia }: { d: Doc; cambia: (l: Doc['link']) => void })
 
 function Kit() {
   return (
-    <section className="carta pila" style={{ ['--gap' as string]: '12px' }}>
+    <section className="carta pila" id="sm-kit" style={{ ['--gap' as string]: '12px' }}>
       <h2 className="titolo-3">Il kit delle immagini</h2>
       <p className="piccolo">Dal marchio Fototipi (media/brand/IDENTITA.md). Tocca un’immagine per aprirla e salvarla.</p>
       <div className="griglia" style={{ ['--min' as string]: '170px' }}>
@@ -196,7 +201,7 @@ function Kit() {
 
 function Voce() {
   return (
-    <section className="carta pila" style={{ ['--gap' as string]: '10px' }}>
+    <section className="carta pila" id="sm-voce" style={{ ['--gap' as string]: '10px' }}>
       <h2 className="titolo-3">La voce dei video</h2>
       <p className="piccolo">In uso: Samanta, calda e profonda ma meno sensuale di Aida. Tutti i video sono fatti con lei; le altre si ascoltano qui, con la stessa frase.</p>
       {VOCI.map((v) => (
@@ -240,6 +245,7 @@ function Salva({ p }: { p: Post }) {
   );
 }
 function UnPost({ p, stato, poi, aperto, quando: q }: { p: Post; stato?: Stato; poi: () => void; aperto?: boolean; quando: { giorno: string; ora: string; spostato: boolean } }) {
+  const [aperta, setAperta] = useState(!!aperto);
   const [err, setErr] = useState('');
   const [fatto, setFatto] = useState('');
   // ⚠️ 24/11/2026, Federico: «ci sono pulsanti che non cliccano». «Da pubblicare» su un post già da pubblicare non cambiava
@@ -248,9 +254,9 @@ function UnPost({ p, stato, poi, aperto, quando: q }: { p: Post; stato?: Stato; 
   const ora = stato?.stato || 'da_pubblicare';
   const video = p.file.find((f) => f.endsWith('.mp4'));
   return (
-    <details className="carta" id={`post-${p.id}`} open={aperto || undefined}>
+    <details className="carta" id={`post-${p.id}`} open={aperto || undefined} onToggle={(e) => setAperta((e.currentTarget as HTMLDetailsElement).open)}>
       <summary><span style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span><b>{q.giorno.slice(8, 10)}/{q.giorno.slice(5, 7)} · {p.titolo}</b> <span className="piccolo">· {p.tipo === 'video' ? 'video' : 'carosello'}{p.sofia ? ' · da far rileggere a Sofia' : ''}</span></span>
+        <span><b>{q.giorno.slice(8, 10)}/{q.giorno.slice(5, 7)} · {p.titolo}</b> <span className="piccolo">· {p.tipo === 'video' ? 'video' : 'carosello'}</span></span>
         <span className="chip tenue">{stato?.stato === 'pubblicato' ? `pubblicato ${quando(stato.aggiornato_il)}` : stato?.stato === 'saltato' ? 'saltato' : 'da pubblicare'}</span>
       </span></summary>
       <div className="pila" style={{ ['--gap' as string]: '10px', marginTop: 10 }}>
@@ -261,7 +267,6 @@ function UnPost({ p, stato, poi, aperto, quando: q }: { p: Post; stato?: Stato; 
             : <img src={`${p.base}/${p.copertina}`} alt="" style={{ width: 220, maxWidth: '100%', borderRadius: 12 }} />}
           <div className="pila" style={{ ['--gap' as string]: '6px', flex: '1 1 260px', minWidth: 0 }}>
             <span className="piccolo">Esce il {q.giorno.slice(8, 10)}/{q.giorno.slice(5, 7)} alle {q.ora}{q.spostato ? ' (spostato nel calendario)' : ''} · porta a <a className="link" href={p.pagina} target="_blank" rel="noopener">{p.pagina}</a></span>
-            {p.sofia && <p className="avviso" style={{ fontSize: 14 }}><b>Sofia:</b> {p.sofia}</p>}
             <Salva p={p} />
             <span className="riga-chip">{p.file.map((f) => <a key={f} className="chip" href={`${p.base}/${f}`} download={`${p.slug || p.id}-${f}`}>⬇ {f}</a>)}</span>
             {p.note && <span className="piccolo">{p.note}</span>}
@@ -280,6 +285,7 @@ function UnPost({ p, stato, poi, aperto, quando: q }: { p: Post; stato?: Stato; 
           {fatto && <span className="piccolo" role="status">{fatto}</span>}
         </div>
         {err && <p className="piccolo" style={{ color: 'var(--attenzione)' }}>{err}</p>}
+        {aperta && <SezionePubblica p={p} giorno={q.giorno} ora={q.ora} />}
       </div>
     </details>
   );
@@ -294,76 +300,34 @@ function Piano({ apri, cal }: { apri?: string | null; cal: Record<string, Cal> }
   useEffect(() => { if (apri) document.getElementById(`post-${apri}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, [apri]);
   return (
     <section className="pila" style={{ ['--gap' as string]: '10px' }}>
-      <h2 className="titolo-3">Il piano dei post</h2>
-      <p className="piccolo">Un’uscita ogni tre giorni: un video per Reels, TikTok e Shorts, un carosello per Instagram e TikTok. Prima di pubblicare, Sofia rilegge quelli segnati.</p>
+      <h2 className="titolo-3">Il piano editoriale</h2>
+      <p className="piccolo">Un’uscita ogni tre giorni: un video per Reels, Facebook, Threads, TikTok e Shorts, un carosello per Instagram e Threads. Apri un post per i file, le didascalie da copiare e «Programma».</p>
       {!prossimi.length && <Vuoto>I post compaiono qui quando il motore dei video li ha preparati.</Vuoto>}
       {prossimi.map(({ p, q }) => <UnPost key={p.id} p={p} quando={q} stato={stati[p.id]} poi={api.ricarica} aperto={apri === p.id} />)}
     </section>
   );
 }
 
-// I NUMERI DI TIKTOK (19/11/2026): dall'API ufficiale, scritti dal Mac ogni 6 ore (scripts/admin/social_tiktok.py).
-// Le visualizzazioni del periodo sono la crescita del totale da 30 giorni fa; finché lo storico non ci arriva, quelle dei
-// video usciti negli ultimi 30 giorni.
-type ProfiloSocial = { giorno: string; piattaforma: string; account: string; follower: number; like_totali: number; video: number; visualizzazioni: number; aggiornato: string };
-// le piattaforme lette dall'API (TikTok dal 19/11, Instagram dal 20/11/2026: scripts/admin/social_instagram.py)
-const PIATTAFORMA_API: Record<string, string> = { tiktok: 'TikTok', instagram: 'Instagram' };
-type VideoSocial = { id: string; account: string; titolo: string; creato: string; visualizzazioni: number; mi_piace: number; commenti: number; condivisioni: number; link: string };
-const cifra = (n: number | null | undefined) => (n == null ? '—' : Number(n).toLocaleString('it-IT'));
-
-function Numeri() {
-  const api = useApi<{ profili: ProfiloSocial[]; storico: { giorno: string; piattaforma?: string; account: string; visualizzazioni: number }[]; video: (VideoSocial & { piattaforma?: string })[] }>('/api/admin/social-numeri');
-  if (api.errore) return <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>;
-  if (!api.dati) return <Vuoto>Carico…</Vuoto>;
-  const { profili, storico, video } = api.dati;
-  if (!profili.length) return <Vuoto>Nessun profilo collegato ancora: i numeri arrivano dopo il primo giro del Mac.</Vuoto>;
-  const inizio = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-  return (
-    <section className="pila" style={{ ['--gap' as string]: '14px' }}>
-      {profili.map((p) => {
-        const prima = [...storico].reverse().find((s) => s.account === p.account && (s.piattaforma ?? p.piattaforma) === p.piattaforma && s.giorno <= inizio);
-        const recenti = video.filter((v) => v.account === p.account && (v.piattaforma ?? p.piattaforma) === p.piattaforma && v.creato >= inizio);
-        const nome = PIATTAFORMA_API[p.piattaforma] || p.piattaforma;
-        const pezzi = p.piattaforma === 'instagram' ? 'post' : 'video';
-        const viste30 = prima ? Math.max(0, p.visualizzazioni - prima.visualizzazioni) : recenti.reduce((t, v) => t + (v.visualizzazioni || 0), 0);
-        return (
-          <div key={p.piattaforma + p.account} className="pila" style={{ ['--gap' as string]: '8px' }}>
-            <h2 className="titolo-3">{nome} · @{p.account}</h2>
-            <div className="adm-numeri">
-              <div><span className="piccolo">Follower</span><b>{cifra(p.follower)}</b></div>
-              <div><span className="piccolo">Visualizzazioni, 30 giorni</span><b>{cifra(viste30)}</b><span className="piccolo">{prima ? `crescita di tutti i ${pezzi}` : `${recenti.length} ${pezzi} usciti nel periodo`}</span></div>
-              <div><span className="piccolo">Visualizzazioni in tutto</span><b>{cifra(p.visualizzazioni)}</b></div>
-              <div><span className="piccolo">Mi piace</span><b>{cifra(p.like_totali)}</b></div>
-              <div><span className="piccolo">{pezzi === 'post' ? 'Post' : 'Video'}</span><b>{cifra(p.video)}</b></div>
-            </div>
-            <p className="piccolo">Aggiornato {quando(p.aggiornato)} · dall’API di {nome}, ogni 6 ore.</p>
-          </div>
-        );
-      })}
-      {video.length > 0 && (
-        <div className="pila" style={{ ['--gap' as string]: '6px' }}>
-          <h3 className="titolo-3">I video e i post</h3>
-          <div className="adm-tabella">
-            <table style={{ minWidth: 520 }}>
-              <thead><tr><th>Video</th><th>Uscito</th><th className="num">Viste</th><th className="num">Mi piace</th><th className="num">Commenti</th><th className="num">Condivisioni</th></tr></thead>
-              <tbody>{video.map((v) => (
-                <tr key={v.id}>
-                  <td style={{ maxWidth: 280 }}>{v.link ? <a className="link" href={v.link} target="_blank" rel="noopener noreferrer">{v.titolo || 'senza titolo'}</a> : (v.titolo || 'senza titolo')}</td>
-                  <td>{quando(v.creato)}</td><td className="num">{cifra(v.visualizzazioni)}</td><td className="num">{cifra(v.mi_piace)}</td>
-                  <td className="num">{cifra(v.commenti)}</td><td className="num">{cifra(v.condivisioni)}</td>
-                </tr>))}</tbody>
-            </table>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
+type Parte = 'calendario' | 'piano' | 'numeri' | 'profili' | 'link' | 'impostazioni';
+const PARTI: [Parte, string][] = [['calendario', 'Calendario'], ['piano', 'Piano editoriale'], ['numeri', 'Numeri'], ['profili', 'Profili, kit e voce'], ['link', 'Pagina dei link'], ['impostazioni', 'Impostazioni']];
 
 export default function Social() {
+  return <DatiPubblica><SocialDentro /></DatiPubblica>;
+}
+
+function SocialDentro() {
   const doc = useDocumento<Doc>('social', SOCIAL);
-  const [parte, setParte] = useState<'calendario' | 'profili' | 'link' | 'kit' | 'piano' | 'numeri'>('calendario');
+  const [parte, setParte] = useState<Parte>('calendario');
   const [apri, setApri] = useState<string | null>(null);
+  // la parte si apre anche dall'indirizzo (#numeri, #piano…); tornando da «Collega TikTok» (o un'altra rete) si apre
+  // Impostazioni, dove c'è l'esito
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const h = window.location.hash.slice(1) as Parte;
+    if (Object.keys(COLLEGABILI).some((k) => q.has(k))) setParte('impostazioni');
+    else if (PARTI.some(([k]) => k === h)) setParte(h);
+  }, []);
+  const vaiA = (k: Parte) => { setParte(k); window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${k}`); };
   const statiApi = useApi<{ stati: Stato[] }>('/api/admin/social-stato');
   const statoDi = (p: Post) => (statiApi.dati?.stati || []).find((s) => s.id === p.id)?.stato || 'da_pubblicare';
   const calApi = useApi<{ calendario: (Cal & { id: string })[] }>('/api/admin/social-calendario');
@@ -374,18 +338,36 @@ export default function Social() {
   const metti = (r: Rete, k: string, v: string) => doc.setDati({ ...d, profili: { ...d.profili, [r]: { ...d.profili[r], [k]: v } } });
   return (
     <div className="pila" style={{ ['--gap' as string]: '20px' }}>
-      <Titolo sotto="I profili di Instagram, TikTok, Threads e YouTube, la pagina skinmatch.it/link, il kit delle immagini, la voce e il piano dei post con le didascalie da copiare.">I social</Titolo>
-      <Collegamenti />
-      <div className="riga-chip">
-        {([['calendario', 'Il calendario'], ['piano', 'Il piano'], ['numeri', 'I numeri'], ['profili', 'I profili'], ['link', 'La pagina dei link'], ['kit', 'Kit e voce']] as const).map(([k, n]) => <button key={k} type="button" className="chip" aria-pressed={parte === k} onClick={() => setParte(k)}>{n}</button>)}
+      <Titolo sotto="Il calendario e il piano editoriale con «Programma» su tutte le reti in un clic, i numeri, i profili col kit e la voce, la pagina skinmatch.it/link.">I social</Titolo>
+      <div className="riga-chip" role="tablist" aria-label="Parti dei social">
+        {PARTI.map(([k, n]) => <button key={k} type="button" role="tab" className="chip" aria-selected={parte === k} aria-pressed={parte === k} onClick={() => vaiA(k)}>{n}</button>)}
       </div>
-      {parte === 'calendario' && (calApi.dati || calApi.errore) && <CalendarioPost post={POST} statoDi={statoDi} cal={cal} poi={calApi.ricarica} onApri={(id) => { setApri(id); setParte('piano'); }} />}
+      {parte === 'calendario' && (calApi.dati || calApi.errore) && <CalendarioPost post={POST} statoDi={statoDi} cal={cal} poi={calApi.ricarica} onApri={(id) => { setApri(id); vaiA('piano'); }} />}
       {parte === 'calendario' && calApi.caricando && <Vuoto>Carico il calendario…</Vuoto>}
       {parte === 'piano' && <Piano apri={apri} cal={cal} />}
-      {parte === 'numeri' && <Numeri />}
-      {parte === 'profili' && <Profili d={d} metti={metti} />}
+      {parte === 'numeri' && <NumeriSocial />}
+      {parte === 'profili' && (
+        <>
+          <div className="riga-chip"><a className="chip" href="#sm-profili">I testi dei profili</a><a className="chip" href="#sm-kit">Il kit delle immagini</a><a className="chip" href="#sm-voce">La voce</a></div>
+          <Profili d={d} metti={metti} />
+          <Kit />
+          <Voce />
+        </>
+      )}
       {parte === 'link' && <PaginaLink d={d} cambia={(l) => doc.setDati({ ...d, link: l })} />}
-      {parte === 'kit' && <><Kit /><Voce /></>}
+      {parte === 'impostazioni' && (
+        <>
+          <section className="carta pila" style={{ ['--gap' as string]: '12px' }}>
+            <h2 className="titolo-3">I social collegati</h2>
+            <Collegamenti />
+          </section>
+          <section className="carta pila" style={{ ['--gap' as string]: '12px' }}>
+            <h2 className="titolo-3">Le reti predefinite</h2>
+            <p className="piccolo">Sotto ogni post sono già spuntate queste: con «Programma» il post va su tutte in un clic.</p>
+            <RetiPredefinite />
+          </section>
+        </>
+      )}
       {(parte === 'profili' || parte === 'link') && <BarraSalva doc={doc} cosa="social" />}
     </div>
   );

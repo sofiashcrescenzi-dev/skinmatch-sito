@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import type { Post } from '@/lib/social';
 import { invia } from './base';
-import SezionePubblica from './PubblicaPost';
+import SezionePubblica, { PER_TIPO, NOMI, useDatiPubblica, type RigaCoda } from './PubblicaPost';
 
 // IL CALENDARIO DEI POST (23/11/2026, Federico: «questa sorta di calendario con i post attaccati sul giorno giusto come
 // riassunto fallo pure su elea e skinmatch» e «voglio l'immagine di copertina quadrata in piccolo, un po' più carino»).
@@ -19,13 +19,15 @@ import SezionePubblica from './PubblicaPost';
 export type Cal = { giorno?: string | null; ora?: string | null; reti?: Record<string, string> };
 const GIORNI = ['lun', 'mar', 'mer', 'gio', 'ven', 'sab', 'dom'];
 const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
-const RETI: [string, string, string][] = [['instagram', 'IG', 'Instagram'], ['tiktok', 'TT', 'TikTok'], ['youtube', 'YT', 'YouTube']];
+const RETI: [string, string, string][] = [['instagram', 'IG', 'Instagram'], ['facebook', 'FB', 'Facebook'], ['threads', 'TH', 'Threads'], ['tiktok', 'TT', 'TikTok'], ['youtube', 'YT', 'YouTube']];
 const pad = (n: number) => String(n).padStart(2, '0');
 const oggiIso = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
 const giornoLungo = (g: string) => { const [a, m, d] = g.split('-').map(Number); return `${GIORNI[(new Date(a, m - 1, d).getDay() + 6) % 7]} ${d} ${MESI[m - 1]}`; };
 const STATI: Record<string, string> = { pubblicato: 'uscito', saltato: 'saltato', da_pubblicare: 'da pubblicare' };
-// i video vanno su Instagram, TikTok e YouTube; i caroselli su Instagram e TikTok (19/11: niente Threads)
-export const retiDi = (p: Post) => (p.tipo === 'video' ? ['instagram', 'tiktok', 'youtube'] : ['instagram', 'tiktok']);
+// le reti di un post (29/11/2026): i video su Instagram, Facebook, Threads, TikTok e YouTube; i caroselli su Instagram e Threads
+export const retiDi = (p: Post) => PER_TIPO[p.tipo] || PER_TIPO.video;
+// una rete è «accesa» quando il post è in coda o uscito da qui, oppure segnato a mano (programmato nell'app)
+const accesa = (r?: RigaCoda) => !!r && r.stato !== 'errore';
 export const quandoDi = (p: Post, c?: Cal) => {
   const giorno = c?.giorno || p.data, ora = c?.ora || p.ora;
   return { giorno, ora, spostato: giorno !== p.data || ora !== p.ora };
@@ -60,6 +62,7 @@ const CSS = `
 .cp-reti { grid-column: 2; display: flex; gap: 4px; flex-wrap: wrap; align-items: center; font-size: 10.5px; color: var(--muted); }
 .cp-rete { padding: 1px 6px; border-radius: 999px; border: 1px solid var(--riga); }
 .cp-rete.cp-si { background: var(--testo); border-color: var(--testo); color: var(--foglio); }
+.cp-rete.cp-err { border-color: var(--attenzione); color: var(--attenzione); }
 .cp-barra { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 20; display: grid; gap: 10px; background: var(--foglio); border: 1px solid var(--accento);
   border-radius: 14px; padding: 12px 14px; box-shadow: 0 14px 34px -14px var(--ombra); }
 .cp-barra-titolo { font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -84,6 +87,12 @@ export default function CalendarioPost({ post, statoDi, cal, poi, onApri }: {
   post: Post[]; statoDi: (p: Post) => string; cal: Record<string, Cal>; poi: () => void; onApri: (id: string) => void;
 }) {
   const oggi = oggiIso();
+  const dati = useDatiPubblica();
+  const codaDi = useMemo(() => {
+    const o: Record<string, Record<string, RigaCoda>> = {};
+    for (const r of dati?.coda || []) (o[r.post] = o[r.post] || {})[r.rete] = r;
+    return o;
+  }, [dati?.coda]);
   const [locale, setLocale] = useState<Record<string, Cal>>({});   // gli spostamenti appena fatti, prima che D1 risponda
   const calVivo = useMemo(() => {
     const o: Record<string, Cal> = { ...cal };
@@ -111,7 +120,7 @@ export default function CalendarioPost({ post, statoDi, cal, poi, onApri }: {
     return o;
   }, [conData, mese]);
   const nelMese = Object.values(perGiorno).flat();
-  const programmati = nelMese.filter((x) => retiDi(x.p).every((k) => calVivo[x.p.id]?.reti?.[k])).length;
+  const programmati = nelMese.filter((x) => retiDi(x.p).some((k) => accesa(codaDi[x.p.id]?.[k]) || calVivo[x.p.id]?.reti?.[k])).length;
   const cambia = (d: number) => { const t = new Date(anno, m - 1 + d, 1); setMese(`${t.getFullYear()}-${pad(t.getMonth() + 1)}`); };
   const sceltoX = conData.find((x) => x.p.id === scelto) || null;
 
@@ -162,7 +171,12 @@ export default function CalendarioPost({ post, statoDi, cal, poi, onApri }: {
                     <span className="cp-titolo">{p.titolo}</span>
                   </span>
                   <span className="cp-reti">
-                    {retiDi(p).map((k) => { const r = RETI.find(([kk]) => kk === k)!; return <span key={k} className={`cp-rete${reti[k] ? ' cp-si' : ''}`} title={`${r[2]}${reti[k] ? ': programmato' : ''}`}>{r[1]}</span>; })}
+                    {retiDi(p).map((k) => {
+                      const r = RETI.find(([kk]) => kk === k)!, c = codaDi[p.id]?.[k];
+                      const si = accesa(c) || !!reti[k];
+                      const cosa = c?.stato === 'fatto' ? 'uscito' : c ? 'programmato' : reti[k] ? 'segnato a mano' : '';
+                      return <span key={k} className={`cp-rete${si ? ' cp-si' : ''}${c?.stato === 'errore' ? ' cp-err' : ''}`} title={`${r[2]}${cosa ? `: ${cosa}` : c?.stato === 'errore' ? ': non è uscito' : ''}`}>{r[1]}</span>;
+                    })}
                     {x.spostato && <span>spostato</span>}
                   </span>
                 </button>
@@ -183,9 +197,10 @@ export default function CalendarioPost({ post, statoDi, cal, poi, onApri }: {
           <button type="button" className="chip" onClick={() => cambia(1)} aria-label="Mese dopo">›</button>
           {mese !== oggi.slice(0, 7) && <button type="button" className="chip" onClick={() => setMese(oggi.slice(0, 7))}>Oggi</button>}
         </div>
-        <span className="piccolo">{nelMese.length} post in {MESI[m - 1]} · {programmati} programmati su tutte le reti</span>
+        <span className="piccolo">{nelMese.length} post in {MESI[m - 1]} · {programmati} programmati</span>
       </div>
-      <p className="piccolo">Trascina un post su un altro giorno, oppure toccalo e poi tocca il giorno. IG, TT e YT si accendono quando il post è programmato su quella rete.</p>
+      <DueSettimane conData={conData} codaDi={codaDi} calVivo={calVivo} />
+      <p className="piccolo">Trascina un post su un altro giorno, oppure toccalo e poi tocca il giorno: sotto si programma con un clic. Le sigle delle reti si accendono quando il post è in coda, uscito o segnato a mano.</p>
       {errore && <p className="piccolo" role="alert" style={{ color: 'var(--attenzione)' }}>Non ho salvato: {errore}</p>}
       <div className="cp-griglia">
         {GIORNI.map((g) => <div key={g} className="cp-intesta">{g}</div>)}
@@ -222,11 +237,98 @@ function Barra({ x, stato, reti, salva, chiudi, apri }: {
         {x.spostato && <button type="button" className="chip" onClick={() => { setOra(p.ora); salva({ giorno: null, ora: null }); }}>Rimetti {p.data.slice(8, 10)}/{p.data.slice(5, 7)} {p.ora}</button>}
       </div>
       <div className="riga-chip" style={{ alignItems: 'center' }}>
-        <span className="piccolo">Programmato su</span>
+        <span className="piccolo">Segnato a mano (programmato nell’app)</span>
         {tutte.map((k) => { const r = RETI.find(([kk]) => kk === k)!; return <button key={k} type="button" className="chip" aria-pressed={!!reti[k]} aria-label={`${r[2]}${reti[k] ? ': programmato' : ''}`} onClick={() => salva({ reti: { [k]: !reti[k] } })}>{r[1]}{reti[k] ? ' ✓' : ''}</button>; })}
-        <button type="button" className="chip" onClick={apri} style={{ marginLeft: 'auto' }}>Apri nel piano →</button>
+        <button type="button" className="chip" onClick={apri} style={{ marginLeft: 'auto' }}>Apri nel piano editoriale →</button>
       </div>
       <SezionePubblica p={p} giorno={x.giorno} ora={x.ora} />
+    </div>
+  );
+}
+
+// «PROGRAMMA LE PROSSIME 2 SETTIMANE» (29/11/2026, il PO): tutto il piano editoriale dei prossimi 14 giorni in coda con un
+// clic, col giorno e l'ora del calendario e le reti predefinite. Prima del clic il riepilogo: ogni post con le sue reti
+// già spuntate, da togliere se qualcosa è già programmato in un'app (per esempio Instagram in Business Suite). Le reti già
+// in coda, programmate, uscite o segnate a mano non compaiono.
+function DueSettimane({ conData, codaDi, calVivo }: {
+  conData: { p: Post; giorno: string; ora: string }[]; codaDi: Record<string, Record<string, RigaCoda>>; calVivo: Record<string, Cal>;
+}) {
+  const dati = useDatiPubblica();
+  const [aperto, setAperto] = useState(false);
+  const [tolte, setTolte] = useState<Record<string, boolean>>({});
+  const [invio, setInvio] = useState(false);
+  const [esito, setEsito] = useState('');
+  const [errore, setErrore] = useState('');
+  const voci = useMemo(() => {
+    if (!dati?.reti || !dati.pref) return [];
+    const ora = new Date();
+    const da = ora.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+    const a = new Date(ora.getTime() + 14 * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+    const adesso = `${da} ${ora.toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' })}`;
+    return conData
+      .filter((x) => x.giorno >= da && x.giorno <= a && `${x.giorno} ${x.ora}` > adesso)
+      .sort((x, y) => `${x.giorno} ${x.ora}`.localeCompare(`${y.giorno} ${y.ora}`))
+      .map((x) => {
+        const pref = dati.pref?.[x.p.tipo] || PER_TIPO[x.p.tipo];
+        const reti = retiDi(x.p).filter((k) => {
+          const r = (dati.reti as Record<string, { collegato?: boolean; carica?: boolean }> | null)?.[k];
+          const c = codaDi[x.p.id]?.[k];
+          return pref.includes(k) && r?.collegato && r.carica !== false && (!c || c.stato === 'errore') && !calVivo[x.p.id]?.reti?.[k];
+        });
+        return { ...x, reti };
+      })
+      .filter((x) => x.reti.length);
+  }, [dati?.reti, dati?.pref, conData, codaDi, calVivo]);
+  if (!dati) return null;
+  const chiave = (id: string, k: string) => `${id}|${k}`;
+  const scelte = voci.map((v) => ({ ...v, reti: v.reti.filter((k) => !tolte[chiave(v.p.id, k)]) })).filter((v) => v.reti.length);
+  const totale = scelte.reduce((n, v) => n + v.reti.length, 0);
+  const vai = async () => {
+    setInvio(true); setErrore(''); setEsito('');
+    try {
+      const r = await invia<{ messi: number; saltati: { id: string; perche: string }[] }>('/api/admin/social-programma-tutto', { voci: scelte.map((v) => ({ id: v.p.id, quando: `${v.giorno}T${v.ora}`, reti: v.reti })) });
+      setEsito(`In coda ${r.messi} uscite${r.saltati.length ? `, ${r.saltati.length} saltate` : ''}. Ogni rete esce da sola all’ora del calendario; TikTok arriva in bozza.`);
+      setAperto(false); setTolte({});
+      await dati.ricaricaCoda();
+    } catch (e) { setErrore((e as Error).message); }
+    setInvio(false);
+  };
+  return (
+    <div className="pila" style={{ ['--gap' as string]: '8px' }}>
+      <div className="riga-chip" style={{ alignItems: 'center' }}>
+        <button type="button" className="bottone" disabled={!dati.reti || !dati.pref} onClick={() => setAperto((x) => !x)} aria-expanded={aperto}>
+          {aperto ? 'Chiudi il riepilogo' : 'Programma le prossime 2 settimane'}
+        </button>
+        {!aperto && dati.reti && <span className="piccolo">{voci.length ? `${voci.length} post da mettere in coda nei prossimi 14 giorni` : 'Nei prossimi 14 giorni è già tutto in coda'}</span>}
+      </div>
+      {esito && <p className="piccolo" role="status" style={{ color: 'var(--bene)', fontWeight: 600 }}>{esito}</p>}
+      {errore && <p className="piccolo" role="alert" style={{ color: 'var(--attenzione)' }}>{errore}</p>}
+      {aperto && (
+        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
+          {!voci.length ? <p className="piccolo">Niente da aggiungere: i post dei prossimi 14 giorni sono già in coda, programmati o segnati a mano.</p> : (
+            <>
+              <p className="piccolo">Spuntate le reti predefinite. Se un post l’hai già programmato in un’app (per esempio Instagram in Business Suite), toglilo qui.</p>
+              <ul className="pila" style={{ ['--gap' as string]: '8px', listStyle: 'none', margin: 0, padding: 0 }}>
+                {voci.map((v) => (
+                  <li key={v.p.id} style={{ display: 'grid', gap: 6, padding: '8px 10px', borderRadius: 12, border: '1px solid var(--riga)', background: 'var(--foglio)' }}>
+                    <span style={{ fontSize: 14.5 }}><b>{giornoLungo(v.giorno)} · {v.ora}</b> · {v.p.titolo} <span className="piccolo">({v.p.tipo === 'video' ? 'video' : 'carosello'})</span></span>
+                    <span className="riga-chip">
+                      {v.reti.map((k) => {
+                        const via = !!tolte[chiave(v.p.id, k)];
+                        return <button key={k} type="button" className="chip" aria-pressed={!via} onClick={() => setTolte((s) => ({ ...s, [chiave(v.p.id, k)]: !via }))}>{NOMI[k]}{k === 'tiktok' ? ' (bozza)' : ''}{via ? '' : ' ✓'}</button>;
+                      })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="riga-chip" style={{ alignItems: 'center' }}>
+                <button type="button" className="bottone" disabled={invio || !totale} onClick={vai}>{invio ? 'Metto in coda…' : `Metti in coda ${totale} uscite`}</button>
+                <button type="button" className="link-btn" onClick={() => setAperto(false)}>Annulla</button>
+              </div>
+            </>
+          )}
+        </div>
+      )}
     </div>
   );
 }

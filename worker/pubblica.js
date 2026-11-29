@@ -9,6 +9,27 @@
 //   POST /api/admin/social-pubblica        {id, reti, quando: 'ora' | 'AAAA-MM-GGTHH:MM', tiktok: {...}}: mette in coda
 //   GET  /api/admin/social-coda?id=        lo stato di ogni rete per quel post (la finestra lo legge ogni pochi secondi)
 // La coda (social_coda su D1) la fa girare il Cron del Worker ogni minuto; «Pubblica ora» la fa partire subito.
+//   POST /api/admin/social-annulla         {id, reti?}: toglie dalla coda le reti ancora «in_coda» di quel post
+//   GET|POST /api/admin/social-preferenze  le reti predefinite per i video e per i caroselli
+//
+// ⚠️ UN CLIC PER TUTTE LE RETI (29/11/2026 sera, il PO: «se io faccio programma, deve programmarsi con un click su tutti
+// quei social. Se non riesci a farli programmare al momento, mettili nella bozza in modo che possa poi farlo dall'app sul
+// tel», «le particolarità come per tik tok devono essere sempre standard, senza che debba fare duetti o cose ogni volta»):
+// - Instagram, Facebook e Threads escono dalla coda all'ora scelta (nessuna delle tre programma da sé via API).
+// - TikTok va SEMPRE nelle bozze dell'app (inbox), all'ora scelta: il PO sceglie l'audio e pubblica dal telefono. La
+//   pubblicazione diretta di TikTok obbliga a far scegliere privacy e interazioni a ogni post, senza valori già messi
+//   (Content Sharing Guidelines): per questo è spenta.
+// - YouTube programma da sé: il video si carica in anticipo, privato con publishAt all'ora della riga, e lo pubblica
+//   YouTube (nel suo Studio risulta programmato, stato «programmato» qui); con «Pubblica ora» si carica pubblico. Dal
+//   2/11/2026 i caricamenti dei progetti non verificati non restano più privati (revision history della YouTube Data
+//   API): l'audit serve solo per la quota oltre i 100 caricamenti al giorno.
+// ⚠️ AL MINUTO (29/11/2026: nella prova Instagram e Facebook sono usciti 2 minuti dopo l'ora). Il lavoro lento si fa
+// prima, all'ora resta solo l'ultimo passo:
+// - Instagram e Threads: il contenitore si crea 45 minuti prima (vale 24 ore), all'ora solo il publish;
+// - Facebook: il video si carica 45 minuti prima (avvio e caricamento non pubblicano), all'ora solo il «finish»;
+// - TikTok: la bozza parte 12 minuti prima, così all'ora è già nell'app;
+// - YouTube: caricato in anticipo (fino a 10 giorni prima) con publishAt.
+// Una riga preparata resta «in_coda» col passo salvato e l'esito «Pronto»: il giro la riprende solo quando è l'ora.
 //
 // I token stanno in un posto solo, la tabella «chiavi» del database di produzione (binding CHIAVI; in produzione è lo
 // stesso DB): TikTok ci sta dal 19/11 (scripts/admin/social_tiktok.py, che rinnova anche lui), Instagram dal 28/11.
@@ -127,9 +148,9 @@ export async function ritornoTiktok(env, u) {
 // ——— YouTube (29/11/2026, il PO: «ora colleghiamo google») ———
 // Progetto Google di Skinmatch (account skinmatch123, «My First Project» smart-return-514820-p8), client OAuth «Skinmatch admin»,
 // app in produzione ma non verificata: chi collega vede l'avviso «app non verificata» e va avanti da «Avanzate».
-// ⚠️ I CARICAMENTI ASPETTANO LA VERIFICA: un progetto non verificato carica su YouTube solo video privati, bloccati per sempre
-// anche dopo l'approvazione (developers.google.com/youtube/v3/docs/videos/insert). Finché nel Worker non c'è il segreto
-// YOUTUBE_AUDIT, YouTube si collega (canale e numeri) ma non si sceglie fra i social dove pubblicare.
+// ⚠️ 29/11/2026 sera: i caricamenti NON aspettano più la verifica. Dal 2/11/2026 i video caricati da progetti non verificati
+// non restano privati (revision history della YouTube Data API); l'audit serve solo per la quota oltre i 100 caricamenti
+// al giorno. Il video di prova XJHn299pPCI è privato perché caricato così, a mano: non si tocca.
 const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
 const YT = 'https://www.googleapis.com/youtube/v3';
@@ -196,18 +217,19 @@ async function youtube(env) {
 
 // Il caricamento (Short verticale): sessione «resumable», poi un solo PUT col file letto dagli asset del sito.
 // «Contenuti alterati o sintetici» sì (i video sono fatti in motion graphics con voce sintetica), mai «per bambini».
-async function passoYoutube(env, p, r) {
+async function passoYoutube(env, p, r, publishAt = null) {
   const y = await youtube(env);
   if (!y) return { stato: 'errore', esito: 'YouTube non è collegato' };
-  if (!env.YOUTUBE_AUDIT) return { stato: 'errore', esito: 'YouTube: i caricamenti partono dopo la verifica di Google (prima resterebbero privati per sempre)' };
-  const o = (() => { try { return JSON.parse(r.opzioni || '{}'); } catch { return {}; } })();
+  if (p.tipo !== 'video') return { stato: 'errore', esito: 'Su YouTube vanno solo i video' };
   const d = p.didascalie || {};
-  const titolo = String(o.titolo || d.youtube_titolo || p.titolo || '').slice(0, 100);
+  const titolo = String(d.youtube_titolo || p.titolo || '').slice(0, 100);
   const v = env.ASSETS ? await env.ASSETS.fetch(new Request(url(p, 'video.mp4'))) : await fetch(url(p, 'video.mp4'));
   if (!v.ok) return { stato: 'errore', esito: `Non trovo il video (${v.status})` };
   const corpo = await v.arrayBuffer();
-  const meta = { snippet: { title: titolo, description: didascalia(p, 'youtube').slice(0, 5000), categoryId: '26', defaultLanguage: 'it', defaultAudioLanguage: 'it' },
-    status: { privacyStatus: o.privacy || 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true } };
+  // programmato: privato con publishAt (almeno 2 minuti avanti, se no esce subito pubblico)
+  const programmato = !!publishAt && Date.parse(publishAt) > Date.now() + 120000;
+  const status = { privacyStatus: programmato ? 'private' : 'public', selfDeclaredMadeForKids: false, containsSyntheticMedia: true, ...(programmato ? { publishAt } : {}) };
+  const meta = { snippet: { title: titolo, description: didascalia(p, 'youtube').slice(0, 5000), categoryId: '26', defaultLanguage: 'it', defaultAudioLanguage: 'it' }, status };
   const avvio = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', { method: 'POST',
     headers: { authorization: `Bearer ${y.token}`, 'content-type': 'application/json; charset=UTF-8', 'x-upload-content-type': 'video/mp4', 'x-upload-content-length': String(corpo.byteLength) },
     body: JSON.stringify(meta) });
@@ -216,6 +238,10 @@ async function passoYoutube(env, p, r) {
   const su = await fetch(dove, { method: 'PUT', headers: { 'content-type': 'video/mp4' }, body: corpo });
   const x = await su.json().catch(() => ({}));
   if (!x.id) return { stato: 'errore', esito: `YouTube: ${x.error?.message || `caricamento rifiutato (${su.status})`}` };
+  if (programmato) {
+    const q = r.quando, g = giornoDi(q), oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+    return { stato: 'programmato', passo: `programmato:${x.id}`, esito: `Programmato su YouTube per le ${oraDi(q)}${g !== oggi ? ` del ${Number(g.slice(8, 10))}/${Number(g.slice(5, 7))}` : ''}`, link: `https://studio.youtube.com/video/${x.id}/edit` };
+  }
   return { stato: 'fatto', passo: `pubblicato:${x.id}`, esito: x.status?.privacyStatus === 'public' ? 'Pubblicato su YouTube' : `Caricato su YouTube (${x.status?.privacyStatus || 'privato'})`, link: `https://www.youtube.com/shorts/${x.id}` };
 }
 
@@ -357,32 +383,39 @@ async function facebook(env) {
   return acc?.token && acc?.id ? { token: acc.token, id: acc.id, nome: acc.nome } : null;
 }
 
-// Reel della Pagina: avvio, il file lo scarica Facebook dal nostro indirizzo (file_url), poi «pubblica» con la didascalia
-async function passoFacebook(env, p, r) {
+// Reel della Pagina: avvio, il file lo scarica Facebook dal nostro indirizzo (file_url), poi «pubblica» con la didascalia.
+// Avvio e caricamento non pubblicano niente: si fanno 45 minuti prima (passo «caricato»), all'ora resta solo il «finish».
+async function passoFacebook(env, p, r, dovuta = true) {
   const fb = await facebook(env);
   if (!fb) return { stato: 'errore', esito: 'Facebook non è collegato' };
   if (p.tipo !== 'video') return { stato: 'errore', esito: 'Su Facebook pubblichiamo solo i Reels (i video)' };
   const j = (x) => x.json().catch(() => ({}));
-  if (!r.passo) {
+  let passo = r.passo;
+  if (!passo) {
     const a = await fetch(`${FB}/${fb.id}/video_reels`, { method: 'POST', body: new URLSearchParams({ upload_phase: 'start', access_token: fb.token }) }).then(j);
     if (!a.video_id) return { stato: 'errore', esito: `Facebook: ${a.error?.message || 'avvio del Reel rifiutato'}` };
     const su = await fetch(`https://rupload.facebook.com/video-upload/v22.0/${a.video_id}`, { method: 'POST', headers: { authorization: `OAuth ${fb.token}`, file_url: url(p, 'video.mp4') } }).then(j);
     if (!su.success) return { stato: 'errore', esito: `Facebook: ${su.error?.message || su.debug_info?.message || 'caricamento del video rifiutato'}` };
-    const fine = await fetch(`${FB}/${fb.id}/video_reels`, { method: 'POST',
-      body: new URLSearchParams({ upload_phase: 'finish', video_id: a.video_id, video_state: 'PUBLISHED', description: didascalia(p, 'facebook').slice(0, 2200), access_token: fb.token }) }).then(j);
-    if (!fine.success) return { stato: 'errore', esito: `Facebook: ${fine.error?.message || 'pubblicazione del Reel rifiutata'}` };
-    return { stato: 'in_corso', passo: `reel:${a.video_id}`, esito: 'Facebook sta elaborando il Reel' };
+    passo = `caricato:${a.video_id}`;
+    if (!dovuta) return { stato: 'in_corso', passo, esito: 'Video caricato su Facebook' };
   }
-  const vid = r.passo.split(':')[1];
+  if (passo.startsWith('caricato:')) {
+    const vid = passo.split(':')[1];
+    const fine = await fetch(`${FB}/${fb.id}/video_reels`, { method: 'POST',
+      body: new URLSearchParams({ upload_phase: 'finish', video_id: vid, video_state: 'PUBLISHED', description: didascalia(p, 'facebook').slice(0, 2200), access_token: fb.token }) }).then(j);
+    if (!fine.success) return { stato: 'errore', passo, esito: `Facebook: ${fine.error?.message || 'pubblicazione del Reel rifiutata'}` };
+    return { stato: 'in_corso', passo: `reel:${vid}`, esito: 'Facebook sta elaborando il Reel' };
+  }
+  const vid = passo.split(':')[1];
   const s2 = await fetch(`${FB}/${vid}?fields=status,permalink_url&access_token=${encodeURIComponent(fb.token)}`).then(j);
   const st = s2.status || {};
   const errore = st.video_status === 'error' || st.processing_phase?.status === 'error' || st.publishing_phase?.status === 'error';
   if (errore) return { stato: 'errore', esito: `Facebook ha rifiutato il Reel: ${st.processing_phase?.error?.message || st.publishing_phase?.error?.message || 'errore di elaborazione'}` };
   if (st.video_status === 'ready' || st.publishing_phase?.status === 'complete') {
     const link = s2.permalink_url ? (s2.permalink_url.startsWith('http') ? s2.permalink_url : `https://www.facebook.com${s2.permalink_url}`) : `https://www.facebook.com/reel/${vid}`;
-    return { stato: 'fatto', passo: r.passo, esito: 'Pubblicato su Facebook', link };
+    return { stato: 'fatto', passo, esito: 'Pubblicato su Facebook', link };
   }
-  return { stato: 'in_corso', passo: r.passo, esito: 'Facebook sta elaborando il Reel' };
+  return { stato: 'in_corso', passo, esito: 'Facebook sta elaborando il Reel' };
 }
 
 // ——— il post ———
@@ -420,9 +453,8 @@ export async function reti(env) {
   if (y) {
     const c = await fetch(`${YT}/channels?part=snippet,statistics&mine=true`, { headers: { authorization: `Bearer ${y.token}` } }).then((x) => x.json()).catch(() => ({}));
     const ch = c.items?.[0];
-    out.youtube = ch ? { collegato: true, carica: !!env.YOUTUBE_AUDIT, account: (ch.snippet?.customUrl || ch.snippet?.title || '').replace(/^@/, ''), nome: ch.snippet?.title,
-      foto: ch.snippet?.thumbnails?.default?.url || null, iscritti: Number(ch.statistics?.subscriberCount || 0), video: Number(ch.statistics?.videoCount || 0),
-      nota: env.YOUTUBE_AUDIT ? undefined : 'Collegato: i caricamenti partono dopo la verifica di Google' }
+    out.youtube = ch ? { collegato: true, carica: true, account: (ch.snippet?.customUrl || ch.snippet?.title || '').replace(/^@/, ''), nome: ch.snippet?.title,
+      foto: ch.snippet?.thumbnails?.default?.url || null, iscritti: Number(ch.statistics?.subscriberCount || 0), video: Number(ch.statistics?.videoCount || 0) }
       : { collegato: false, nota: c.error?.message || 'YouTube non risponde' };
   }
   const th = await threads(env);
@@ -439,37 +471,111 @@ export async function reti(env) {
 }
 
 // ——— mettere in coda ———
-export async function pubblica(env, ctx, corpo, email) {
-  const p = POST.get(String(corpo?.id || ''));
-  if (!p) return json({ errore: 'Post non trovato' }, 404);
-  const scelte = (Array.isArray(corpo.reti) ? corpo.reti : []).filter((r) => RETI.has(r) && (r !== 'youtube' || env.YOUTUBE_AUDIT));
-  if (!scelte.length) return json({ errore: 'Scegli almeno un social collegato' }, 400);
-  const ora = corpo.quando === 'ora';
-  const quando = ora ? new Date().toISOString().slice(0, 16) : String(corpo.quando || '');
-  if (!ora && !/^20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d$/.test(quando)) return json({ errore: 'Data e ora non valide' }, 400);
-  const t = corpo.tiktok || {};
-  if (scelte.includes('tiktok') && t.modo !== 'bozza') {
-    if (!t.privacy) return json({ errore: 'TikTok: scegli chi può vedere il video' }, 400);
-    if (t.commerciale && !t.tuo_marchio && !t.sponsorizzato) return json({ errore: 'TikTok: indica se promuovi il tuo marchio o un contenuto sponsorizzato' }, 400);
-    if (t.sponsorizzato && t.privacy === 'SELF_ONLY') return json({ errore: 'TikTok: un contenuto sponsorizzato non può essere privato' }, 400);
-  }
-  await tabella(env.DB);
-  // l'ora del Cron è UTC: quella scelta nel pannello è l'ora italiana, si converte qui
-  const utc = ora ? quando : romaInUtc(quando);
+// le reti per tipo: i caroselli vanno su Instagram e Threads (Facebook prende i Reels, TikTok qui i video, YouTube gli Shorts)
+export const PER_TIPO = { video: ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'], carosello: ['instagram', 'threads'] };
+// ⚠️ MAI DUE VOLTE (29/11/2026): una rete già uscita, programmata o in lavoro per un post non si rimette in coda da sola; si
+// ripete solo se il PO lo chiede per quella rete (ripeti), per esempio dopo aver cancellato un post di prova.
+const BLOCCATI = new Set(['fatto', 'programmato', 'in_lavoro', 'in_corso']);
+
+async function accoda(env, p, reti, { ora, utc, ripeti = new Set(), email, sposta = true }) {
+  const ammesse = PER_TIPO[p.tipo] || PER_TIPO.video;
+  const scelte = [...new Set(reti.filter((r) => RETI.has(r) && ammesse.includes(r)))];
+  const prima = Object.fromEntries(((await env.DB.prepare('SELECT rete, stato FROM social_coda WHERE post = ?1').bind(p.id).all()).results || []).map((x) => [x.rete, x.stato]));
+  const piano = [];
   for (const r of scelte) {
-    const opzioni = r === 'tiktok' ? t.modo === 'bozza' ? { modo: 'bozza' } : { modo: 'diretto', privacy: String(t.privacy), titolo: typeof t.titolo === 'string' ? t.titolo.slice(0, 2200) : undefined, commenti: !!t.commenti, duetti: !!t.duetti, stitch: !!t.stitch, tuo_marchio: !!t.tuo_marchio, sponsorizzato: !!t.sponsorizzato } : {};
+    const st = prima[r];
+    if (BLOCCATI.has(st) && !(ripeti.has(r) && (st === 'fatto' || st === 'programmato'))) { piano.push({ rete: r, cosa: 'gia', stato: st }); continue; }
+    // una riga ancora in coda si sposta all'ora nuova (e si riprepara), tranne che da «le prossime 2 settimane»
+    if (st === 'in_coda' && !sposta) { piano.push({ rete: r, cosa: 'gia', stato: st }); continue; }
+    // TikTok sempre nelle bozze; le altre senza opzioni: l'ora sta in «quando» (UTC), il resto lo decide il giro
+    const opzioni = r === 'tiktok' ? { modo: 'bozza' } : {};
     await env.DB.prepare(`INSERT INTO social_coda (post, rete, quando, stato, opzioni, chi, aggiornato_il) VALUES (?1, ?2, ?3, 'in_coda', ?4, ?5, datetime('now'))
       ON CONFLICT (post, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', opzioni = excluded.opzioni, passo = NULL, esito = NULL, link = NULL, chi = excluded.chi, aggiornato_il = excluded.aggiornato_il
       WHERE social_coda.stato NOT IN ('in_lavoro', 'in_corso')`)
       .bind(p.id, r, utc, JSON.stringify(opzioni), email || null).run();
+    piano.push({ rete: r, cosa: r === 'tiktok' ? 'bozza' : r === 'youtube' && !ora ? 'youtube' : 'esce' });
   }
-  if (ora) ctx.waitUntil(giro(env));
-  return json({ ok: true, ora, quando: ora ? null : quando, reti: scelte });
+  return piano;
+}
+
+const valida = (s) => /^20\d\d-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d$/.test(s);
+
+export async function pubblica(env, ctx, corpo, email) {
+  const p = POST.get(String(corpo?.id || ''));
+  if (!p) return json({ errore: 'Post non trovato' }, 404);
+  const reti = Array.isArray(corpo.reti) ? corpo.reti : [];
+  if (!reti.length) return json({ errore: 'Scegli almeno un social' }, 400);
+  const ora = corpo.quando === 'ora';
+  const locale = ora ? '' : String(corpo.quando || '');
+  if (!ora && !valida(locale)) return json({ errore: 'Data e ora non valide' }, 400);
+  const adesso = new Date().toISOString().slice(0, 16);
+  // l'ora del Cron è UTC: quella scelta nel pannello è l'ora italiana, si converte qui
+  const utc = ora ? adesso : romaInUtc(locale);
+  if (!ora && utc <= adesso) return json({ errore: 'Quell’ora è già passata: scegli un’ora più avanti, oppure «Pubblica ora»' }, 400);
+  await tabella(env.DB);
+  const piano = await accoda(env, p, reti, { ora, utc, ripeti: new Set(Array.isArray(corpo.ripeti) ? corpo.ripeti : []), email });
+  if (!piano.some((x) => x.cosa !== 'gia')) return json({ errore: 'Niente da fare: su queste reti il post è già in coda, programmato o uscito' }, 409);
+  // il giro subito: per «Pubblica ora», per caricare YouTube in anticipo, o se l'ora è vicina (contenitori, bozze)
+  const vicino = Date.parse(`${utc}:00Z`) - Date.now() < 45 * 60000;
+  if (ora || vicino || piano.some((x) => x.cosa === 'youtube')) ctx.waitUntil(giro(env, { budget: 20000 }));
+  return json({ ok: true, ora, quando: ora ? null : locale, reti: piano.filter((x) => x.cosa !== 'gia').map((x) => x.rete), piano });
+}
+
+// «PROGRAMMA LE PROSSIME 2 SETTIMANE» (29/11/2026, il PO): tutto il piano editoriale in un clic, con l'ora di ogni post
+// (quella del calendario, se spostato) e le reti scelte nel riepilogo. Le reti già in coda, programmate o uscite si saltano.
+export async function programmaTutto(env, ctx, corpo, email) {
+  const voci = Array.isArray(corpo?.voci) ? corpo.voci.slice(0, 80) : [];
+  if (!voci.length) return json({ errore: 'Niente da programmare' }, 400);
+  await tabella(env.DB);
+  const adesso = new Date().toISOString().slice(0, 16);
+  const fatti = [], saltati = [];
+  for (const v of voci) {
+    const p = POST.get(String(v?.id || ''));
+    const locale = String(v?.quando || '');
+    if (!p || !valida(locale)) { saltati.push({ id: v?.id, perche: 'post o ora non validi' }); continue; }
+    const utc = romaInUtc(locale);
+    if (utc <= adesso) { saltati.push({ id: p.id, perche: 'ora già passata' }); continue; }
+    const piano = await accoda(env, p, Array.isArray(v.reti) ? v.reti : [], { ora: false, utc, email, sposta: false });
+    fatti.push({ id: p.id, piano });
+  }
+  ctx.waitUntil(giro(env, { budget: 20000 }));
+  const messi = fatti.reduce((n, x) => n + x.piano.filter((y) => y.cosa !== 'gia').length, 0);
+  return json({ ok: true, messi, fatti, saltati });
+}
+
+// toglie dalla coda quello che non è ancora partito (YouTube già caricato e programmato si toglie da YouTube Studio)
+export async function annulla(env, corpo) {
+  const id = String(corpo?.id || '');
+  if (!POST.get(id)) return json({ errore: 'Post non trovato' }, 404);
+  await tabella(env.DB);
+  const reti = (Array.isArray(corpo.reti) ? corpo.reti : [...RETI]).filter((r) => RETI.has(r));
+  const segni = reti.map((_, i) => `?${i + 2}`).join(', ');
+  const r = await env.DB.prepare(`DELETE FROM social_coda WHERE post = ?1 AND stato = 'in_coda' AND rete IN (${segni})`).bind(id, ...reti).run();
+  return json({ ok: true, tolte: r.meta?.changes || 0 });
+}
+
+// le reti predefinite (29/11/2026, il PO: si scelgono una volta per tutte, mai a ogni post)
+const PREFERENZE = { video: PER_TIPO.video, carosello: PER_TIPO.carosello };
+export async function preferenze(env, corpo, email) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS social_impostazioni (nome TEXT PRIMARY KEY, valore TEXT, chi TEXT, aggiornato_il TEXT)').run();
+  if (corpo) {
+    const pulisci = (v, tipo) => [...new Set((Array.isArray(v) ? v : []).filter((r) => PER_TIPO[tipo].includes(r)))];
+    const val = { video: pulisci(corpo.video, 'video'), carosello: pulisci(corpo.carosello, 'carosello') };
+    await env.DB.prepare("INSERT INTO social_impostazioni (nome, valore, chi, aggiornato_il) VALUES ('reti', ?1, ?2, datetime('now')) ON CONFLICT (nome) DO UPDATE SET valore = excluded.valore, chi = excluded.chi, aggiornato_il = excluded.aggiornato_il")
+      .bind(JSON.stringify(val), email || null).run();
+    return json({ ok: true, ...val });
+  }
+  const r = await env.DB.prepare("SELECT valore FROM social_impostazioni WHERE nome = 'reti'").first().catch(() => null);
+  let v = {};
+  try { v = r?.valore ? JSON.parse(r.valore) : {}; } catch { v = {}; }
+  return json({ video: Array.isArray(v.video) ? v.video : PREFERENZE.video, carosello: Array.isArray(v.carosello) ? v.carosello : PREFERENZE.carosello, possibili: PER_TIPO });
 }
 
 export async function coda(env, id) {
   await tabella(env.DB);
-  const r = await env.DB.prepare('SELECT rete, quando, stato, esito, link, aggiornato_il FROM social_coda WHERE post = ?1').bind(id).all();
+  const r = id
+    ? await env.DB.prepare('SELECT post, rete, quando, stato, opzioni, esito, link, aggiornato_il FROM social_coda WHERE post = ?1').bind(id).all()
+    : await env.DB.prepare("SELECT post, rete, quando, stato, opzioni, esito, link, aggiornato_il FROM social_coda WHERE quando >= strftime('%Y-%m-%dT%H:%M', 'now', '-90 day') OR stato NOT IN ('fatto', 'errore', 'programmato') ORDER BY quando").all();
   return json({ righe: r.results || [] });
 }
 
@@ -485,31 +591,95 @@ function romaInUtc(locale) {
 
 // ——— il giro della coda (Cron ogni minuto, e subito dopo «Pubblica ora») ———
 // ⚠️ UN POST NON ESCE DUE VOLTE (28/11/2026): il giro parte sia da «Pubblica ora» sia dal Cron di ogni minuto. Ogni riga
-// si prende prima di lavorarla (stato «in_lavoro», solo se nessun altro giro l'ha presa nel frattempo); un giro
-// interrotto a metà la lascia in_lavoro: dopo 5 minuti torna in_corso se il passo era salvato (i controlli dello stato
-// si possono ripetere), altrimenti va in errore senza ripartire, perché il file potrebbe essere già arrivato.
-export async function giro(env) {
+// si prende prima di lavorarla (stato «in_lavoro», solo se nessun altro giro l'ha presa nel frattempo).
+// ⚠️ IL TETTO DI TEMPO (29/11/2026 sera): nella prova del PO Threads è rimasto a metà. «Pubblica ora» faceva girare tutta
+// la coda dentro il waitUntil della richiesta, che Cloudflare chiude circa 30 secondi dopo la risposta: TikTok (file in
+// memoria, caricamento e 16 secondi di controlli), poi Instagram e Facebook, poi Threads preso e mai salvato. Ora ogni
+// giro ha un tetto (20 s da «Pubblica ora», 45 s dal Cron) e fa al massimo un invio pesante (il primo passo di TikTok o
+// YouTube, che porta il file in memoria): il resto lo prende il minuto dopo.
+// Una riga rimasta «in_lavoro» per più di 2 minuti è di un giro interrotto: se il passo era salvato torna «in_corso»; se
+// no, Instagram e Threads tornano in coda (il primo passo crea solo il contenitore, rifarlo non pubblica niente), le
+// altre reti vanno in errore senza ripartire, perché il file potrebbe essere già arrivato.
+const PESANTI = new Set(['tiktok', 'youtube']);
+const piu = (min) => new Date(Date.now() + min * 60000).toISOString().slice(0, 16);
+// l'ora italiana di una riga (per gli esiti: «esce alle 21:00»)
+const oraDi = (utc) => new Date(`${utc}:00Z`).toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
+const giornoDi = (utc) => new Date(`${utc}:00Z`).toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+const quandoDi = (utc) => {
+  const g = giornoDi(utc), oggi = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
+  return `${g === oggi ? '' : `il ${Number(g.slice(8, 10))}/${Number(g.slice(5, 7))} `}alle ${oraDi(utc)}`;
+};
+
+export async function giro(env, { budget = 45000 } = {}) {
+  const t0 = Date.now();
+  const resta = () => budget - (Date.now() - t0);
   await tabella(env.DB);
-  await env.DB.prepare(`UPDATE social_coda SET stato = CASE WHEN passo IS NOT NULL THEN 'in_corso' ELSE 'errore' END,
-    esito = CASE WHEN passo IS NULL THEN 'Invio interrotto a metà: guarda sul social prima di riprovare' ELSE esito END, aggiornato_il = datetime('now')
-    WHERE stato = 'in_lavoro' AND aggiornato_il < datetime('now', '-5 minutes')`).run();
+  await env.DB.prepare(`UPDATE social_coda SET
+      stato = CASE WHEN passo IS NOT NULL AND quando > strftime('%Y-%m-%dT%H:%M', 'now') THEN 'in_coda' WHEN passo IS NOT NULL THEN 'in_corso'
+                   WHEN rete IN ('instagram', 'threads') THEN 'in_coda' ELSE 'errore' END,
+      esito = CASE WHEN passo IS NOT NULL THEN esito WHEN rete IN ('instagram', 'threads') THEN 'Ripreso: il primo invio si era fermato prima di pubblicare'
+                   ELSE 'Invio interrotto a metà: guarda sul social prima di riprovare' END,
+      aggiornato_il = datetime('now')
+    WHERE stato = 'in_lavoro' AND aggiornato_il < datetime('now', '-2 minutes')`).run();
   const ora = new Date().toISOString().slice(0, 16);
-  const righe = (await env.DB.prepare("SELECT * FROM social_coda WHERE (stato = 'in_coda' AND quando <= ?1) OR stato = 'in_corso' ORDER BY quando LIMIT 10").bind(ora).all()).results || [];
+  // 1) quello che è ora (le righe preparate prima, poi le altre); 2) i controlli in corso; 3) la preparazione in anticipo;
+  // 4) le programmate su YouTube già passate, per prendere il link vero
+  const righe = (await env.DB.prepare(`SELECT * FROM social_coda WHERE
+      (stato = 'in_coda' AND quando <= ?1)
+      OR stato = 'in_corso'
+      OR (stato = 'in_coda' AND passo IS NULL AND quando > ?1 AND (esito IS NULL OR esito NOT LIKE 'Preparazione non riuscita%' OR aggiornato_il < datetime('now', '-10 minutes')) AND (
+            (rete IN ('instagram', 'threads', 'facebook') AND quando <= ?2)
+         OR (rete = 'tiktok' AND quando <= ?3)
+         OR (rete = 'youtube' AND quando <= ?4 AND (esito IS NULL OR esito NOT LIKE 'Quota%' OR aggiornato_il < datetime('now', '-6 hours')))))
+      OR (stato = 'programmato' AND quando <= ?5 AND quando >= ?6 AND aggiornato_il < datetime('now', '-10 minutes'))
+    ORDER BY (stato = 'in_coda' AND quando <= ?1) DESC, (stato = 'in_corso') DESC, (passo IS NULL), quando LIMIT 15`)
+    .bind(ora, piu(45), piu(12), piu(10 * 1440), piu(-5), piu(-3 * 1440)).all()).results || [];
+  let pesanti = 0;
   for (const r of righe) {
+    if (resta() < 8000) break;
+    const dovuta = r.quando <= ora || r.stato === 'in_corso';
+    const pesante = PESANTI.has(r.rete) && !r.passo && r.stato !== 'programmato';
+    if (pesante && (pesanti >= 1 || resta() < 15000)) continue;
     const presa = await env.DB.prepare("UPDATE social_coda SET stato = 'in_lavoro', aggiornato_il = datetime('now') WHERE id = ?1 AND stato = ?2 AND aggiornato_il IS ?3")
       .bind(r.id, r.stato, r.aggiornato_il).run();
     if (!presa.meta?.changes) continue;
+    if (pesante) pesanti++;
     const p = POST.get(r.post);
     const salva = (campi) => env.DB.prepare(`UPDATE social_coda SET stato = ?2, passo = ?3, esito = ?4, link = ?5, aggiornato_il = datetime('now') WHERE id = ?1`)
       .bind(r.id, campi.stato, campi.passo ?? r.passo ?? null, campi.esito ?? null, campi.link ?? null).run();
     if (!p) { await salva({ stato: 'errore', esito: 'Post non trovato nel piano' }); continue; }
     try {
-      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : r.rete === 'youtube' ? await passoYoutube(env, p, r) : r.rete === 'threads' ? await passoThreads(env, p, r) : r.rete === 'facebook' ? await passoFacebook(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
+      let x;
+      if (r.stato === 'programmato') x = await verifica(env, r);
+      else if (r.rete === 'instagram') x = await passoInstagram(env, p, r);
+      else if (r.rete === 'threads') x = await passoThreads(env, p, r);
+      else if (r.rete === 'facebook') x = await passoFacebook(env, p, r, dovuta);
+      else if (r.rete === 'tiktok') x = await passoTiktok(env, p, r, salva, resta);
+      else if (r.rete === 'youtube') x = await passoYoutube(env, p, r, dovuta ? null : `${r.quando}:00Z`);
+      else x = { stato: 'errore', esito: 'Rete non collegata' };
+      // preparata in anticipo: resta in coda col passo, e il giro la riprende all'ora (TikTok e YouTube finiscono qui)
+      if (!dovuta && r.stato !== 'programmato' && x.stato === 'in_corso') x = { ...x, stato: 'in_coda', esito: `Pronto: ${r.rete === 'tiktok' ? 'arriva in bozza' : 'esce'} ${quandoDi(r.quando)}` };
+      // la quota di YouTube finita mentre si caricava in anticipo: si riprova fra qualche ora, non è un errore
+      if (!dovuta && r.rete === 'youtube' && x.stato === 'errore' && /quota/i.test(x.esito || '')) x = { stato: 'in_coda', passo: null, esito: 'Quota di YouTube finita per oggi: riprovo fra qualche ora' };
+      // le altre preparazioni non riuscite non fermano il post: si riprova fra 10 minuti e, all'ora, si fa tutto da capo
+      else if (!dovuta && r.stato !== 'programmato' && x.stato === 'errore') x = { stato: 'in_coda', passo: null, esito: `Preparazione non riuscita (${String(x.esito || '').slice(0, 200)}): riprovo` };
       await salva(x);
     } catch (e) {
-      await salva({ stato: 'errore', esito: String(e && e.message || e).slice(0, 400) });
+      await salva({ stato: dovuta ? 'errore' : 'in_coda', esito: String(e && e.message || e).slice(0, 400) });
     }
   }
+}
+
+// le programmate su YouTube: passata l'ora si controlla che il video sia pubblico e si salva il link vero
+async function verifica(env, r) {
+  const id = String(r.passo || '').split(':')[1];
+  if (r.rete !== 'youtube' || !id) return { stato: 'programmato', esito: r.esito, link: r.link };
+  const y = await youtube(env);
+  if (!y) return { stato: 'programmato', esito: r.esito, link: r.link };
+  const v = await fetch(`${YT}/videos?part=status&id=${encodeURIComponent(id)}`, { headers: { authorization: `Bearer ${y.token}` } }).then((x) => x.json()).catch(() => ({}));
+  const st = v.items?.[0]?.status;
+  if (st?.privacyStatus === 'public') return { stato: 'fatto', esito: 'Pubblicato su YouTube', link: `https://www.youtube.com/shorts/${id}` };
+  return { stato: 'programmato', esito: r.esito, link: r.link };
 }
 
 async function passoInstagram(env, p, r) {
@@ -544,12 +714,13 @@ async function passoInstagram(env, p, r) {
   return { stato: 'fatto', passo: `pubblicato:${pub.id}`, esito: 'Pubblicato su Instagram', link: info.permalink || null };
 }
 
-async function passoTiktok(env, p, r, salva) {
+async function passoTiktok(env, p, r, salva, resta = () => 0) {
   const t = await tiktok(env);
   if (!t) return { stato: 'errore', esito: 'TikTok non è collegato' };
   if (p.tipo === 'carosello') return { stato: 'errore', esito: 'Su TikTok per ora pubblichiamo i video' };
   const o = JSON.parse(r.opzioni || '{}');
-  const bozza = o.modo === 'bozza';
+  // dal 29/11/2026 sempre nelle bozze (vedi in cima): una riga vecchia «diretto» resta diretta solo se ha già le scelte
+  const bozza = o.modo !== 'diretto' || !o.privacy;
   if (!r.passo) {
     // il file si legge dai file statici del sito (ASSETS): un Worker che chiama il suo stesso dominio riceve 522
     const v = env.ASSETS ? await env.ASSETS.fetch(new Request(url(p, 'video.mp4'))) : await fetch(url(p, 'video.mp4'));
@@ -573,7 +744,7 @@ async function passoTiktok(env, p, r, salva) {
     const passo = `${bozza ? 'bozza' : 'pubblicazione'}:${init.data.publish_id}`;
     await salva({ stato: 'in_lavoro', passo, esito: 'TikTok sta elaborando il video' });
     // un'attesa breve qui, così «Pubblica ora» finisce in pochi secondi invece di aspettare il Cron del minuto dopo
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 4 && resta() > 12000; i++) {
       await new Promise((ok) => setTimeout(ok, 4000));
       const x = await statoTiktok(env, t, passo, o);
       if (x.stato !== 'in_corso') return x;
@@ -588,7 +759,10 @@ async function statoTiktok(env, t, passo, o) {
   const s = await tt(env, t.token, '/post/publish/status/fetch/', { publish_id: id });
   const st = s.data?.status;
   if (st === 'FAILED') return { stato: 'errore', passo, esito: `TikTok: ${s.data?.fail_reason || 'pubblicazione fallita'}` };
-  if (st === 'SEND_TO_USER_INBOX' || (tipo === 'bozza' && st === 'PUBLISH_COMPLETE')) {
+  // ⚠️ 29/11/2026: per le bozze lo stato resta «PROCESSING_UPLOAD» anche col file tutto caricato (prova del PO: 10,5 MB su
+  // 10,5 dopo più di 30 minuti). Con dei byte arrivati la bozza è nell'app: la riga si chiude come fatta.
+  const arrivata = tipo === 'bozza' && (st === 'PROCESSING_UPLOAD' || st === 'PROCESSING_DOWNLOAD') && Number(s.data?.uploaded_bytes || s.data?.downloaded_bytes || 0) > 0;
+  if (st === 'SEND_TO_USER_INBOX' || arrivata || (tipo === 'bozza' && st === 'PUBLISH_COMPLETE')) {
     return { stato: 'fatto', passo, esito: "Inviato all'app TikTok: sul telefono apri Posta in arrivo › Notifiche di sistema › «Il tuo contenuto è pronto», scegli l'audio e pubblica", link: null };
   }
   if (st === 'PUBLISH_COMPLETE') {
