@@ -23,7 +23,7 @@ import posts from '../src/data/social-post.json';
 const SITO = 'https://skinmatch.it';
 const FB = 'https://graph.facebook.com/v22.0';
 const TT = 'https://open.tiktokapis.com/v2';
-const RETI = new Set(['instagram', 'tiktok', 'youtube', 'threads']);
+const RETI = new Set(['instagram', 'facebook', 'tiktok', 'youtube', 'threads']);
 const POST = new Map((posts.post || []).map((p) => [p.id, p]));
 
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -308,6 +308,83 @@ async function passoThreads(env, p, r) {
   return { stato: 'fatto', passo: `pubblicato:${pub.id}`, esito: 'Pubblicato su Threads', link: info.permalink || `https://www.threads.com/@${th.username}` };
 }
 
+// ——— Facebook, i Reels della Pagina «Skinmatch» (29/11/2026, il PO: «facebook per reels») ———
+// Pagina creata il 29/11 (id 61596764862658) dal profilo del PO. Si collega da admin › Social con il login di Facebook
+// dell'app «Skinmatch dati»: il token della Pagina preso da un token utente lungo non scade. App in sviluppo: funziona
+// per chi ha un ruolo nell'app (il PO è amministratore), senza revisione di Meta.
+const PERMESSI_FB = 'pages_show_list,pages_read_engagement,pages_manage_posts,read_insights,business_management';
+const RITORNO_FB = 'https://skinmatch.it/api/collega/facebook';
+const APP_META = '3174082916285071';
+
+export async function collegaFacebook(env, email) {
+  if (!env.META_APP_SECRET) return json({ errore: "Manca la chiave segreta dell'app Meta nel Worker" }, 500);
+  const stato = casuale();
+  await scriviChiave(env, 'facebook_collega', { stato, scade: Date.now() + 10 * 60 * 1000, chi: email || null });
+  const q = new URLSearchParams({ client_id: env.META_APP_ID || APP_META, redirect_uri: RITORNO_FB, state: stato, response_type: 'code',
+    ...(env.META_CONFIG_FB ? { config_id: env.META_CONFIG_FB } : { scope: PERMESSI_FB }) });
+  return json({ url: `https://www.facebook.com/v22.0/dialog/oauth?${q}` });
+}
+
+export async function ritornoFacebook(env, u) {
+  const stato = u.searchParams.get('state');
+  if (!stato || stato.length !== 48) return null;
+  const att = await chiave(env, 'facebook_collega');
+  if (!att?.stato || att.stato !== stato) return null;
+  await (env.CHIAVI || env.DB).prepare("DELETE FROM chiavi WHERE nome = 'facebook_collega'").run();
+  const vai = (esito) => new Response(null, { status: 302, headers: { location: `/admin/social?facebook=${esito}`, 'cache-control': 'no-store' } });
+  if ((att.scade || 0) < Date.now()) return vai('scaduto');
+  const code = u.searchParams.get('code');
+  if (u.searchParams.get('error') || !code) return vai('annullato');
+  const app = env.META_APP_ID || APP_META;
+  const corto = await fetch(`${FB}/oauth/access_token?${new URLSearchParams({ client_id: app, redirect_uri: RITORNO_FB, client_secret: env.META_APP_SECRET, code })}`).then((x) => x.json()).catch(() => ({}));
+  if (!corto.access_token) return vai('rifiutato');
+  const lungo = await fetch(`${FB}/oauth/access_token?${new URLSearchParams({ grant_type: 'fb_exchange_token', client_id: app, client_secret: env.META_APP_SECRET, fb_exchange_token: corto.access_token })}`).then((x) => x.json()).catch(() => ({}));
+  const utente = lungo.access_token || corto.access_token;
+  const pagine = await fetch(`${FB}/me/accounts?fields=id,name,access_token,picture{url}&limit=100&access_token=${encodeURIComponent(utente)}`).then((x) => x.json()).catch(() => ({}));
+  const lista = pagine.data || [];
+  const pg = lista.find((x) => /skinmatch/i.test(x.name || '')) || lista[0];
+  if (!pg?.access_token) return vai('senza-pagina');
+  const tutto = (await chiave(env, 'facebook')) || { app: 'Skinmatch dati (Facebook)', account: {} };
+  tutto.account = { [pg.id]: { id: pg.id, nome: pg.name, token: pg.access_token, foto: pg.picture?.data?.url || null,
+    collegato_il: new Date().toISOString().slice(0, 16).replace('T', ' '), collegato_da: att.chi || null } };
+  await scriviChiave(env, 'facebook', tutto);
+  return vai('collegato');
+}
+
+async function facebook(env) {
+  const tutto = await chiave(env, 'facebook');
+  const acc = tutto?.account && Object.values(tutto.account)[0];
+  return acc?.token && acc?.id ? { token: acc.token, id: acc.id, nome: acc.nome } : null;
+}
+
+// Reel della Pagina: avvio, il file lo scarica Facebook dal nostro indirizzo (file_url), poi «pubblica» con la didascalia
+async function passoFacebook(env, p, r) {
+  const fb = await facebook(env);
+  if (!fb) return { stato: 'errore', esito: 'Facebook non è collegato' };
+  if (p.tipo !== 'video') return { stato: 'errore', esito: 'Su Facebook pubblichiamo solo i Reels (i video)' };
+  const j = (x) => x.json().catch(() => ({}));
+  if (!r.passo) {
+    const a = await fetch(`${FB}/${fb.id}/video_reels`, { method: 'POST', body: new URLSearchParams({ upload_phase: 'start', access_token: fb.token }) }).then(j);
+    if (!a.video_id) return { stato: 'errore', esito: `Facebook: ${a.error?.message || 'avvio del Reel rifiutato'}` };
+    const su = await fetch(`https://rupload.facebook.com/video-upload/v22.0/${a.video_id}`, { method: 'POST', headers: { authorization: `OAuth ${fb.token}`, file_url: url(p, 'video.mp4') } }).then(j);
+    if (!su.success) return { stato: 'errore', esito: `Facebook: ${su.error?.message || su.debug_info?.message || 'caricamento del video rifiutato'}` };
+    const fine = await fetch(`${FB}/${fb.id}/video_reels`, { method: 'POST',
+      body: new URLSearchParams({ upload_phase: 'finish', video_id: a.video_id, video_state: 'PUBLISHED', description: didascalia(p, 'facebook').slice(0, 2200), access_token: fb.token }) }).then(j);
+    if (!fine.success) return { stato: 'errore', esito: `Facebook: ${fine.error?.message || 'pubblicazione del Reel rifiutata'}` };
+    return { stato: 'in_corso', passo: `reel:${a.video_id}`, esito: 'Facebook sta elaborando il Reel' };
+  }
+  const vid = r.passo.split(':')[1];
+  const s2 = await fetch(`${FB}/${vid}?fields=status,permalink_url&access_token=${encodeURIComponent(fb.token)}`).then(j);
+  const st = s2.status || {};
+  const errore = st.video_status === 'error' || st.processing_phase?.status === 'error' || st.publishing_phase?.status === 'error';
+  if (errore) return { stato: 'errore', esito: `Facebook ha rifiutato il Reel: ${st.processing_phase?.error?.message || st.publishing_phase?.error?.message || 'errore di elaborazione'}` };
+  if (st.video_status === 'ready' || st.publishing_phase?.status === 'complete') {
+    const link = s2.permalink_url ? (s2.permalink_url.startsWith('http') ? s2.permalink_url : `https://www.facebook.com${s2.permalink_url}`) : `https://www.facebook.com/reel/${vid}`;
+    return { stato: 'fatto', passo: r.passo, esito: 'Pubblicato su Facebook', link };
+  }
+  return { stato: 'in_corso', passo: r.passo, esito: 'Facebook sta elaborando il Reel' };
+}
+
 // ——— il post ———
 const lista = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? (() => { try { return JSON.parse(v.replace(/'/g, '"')); } catch { return [v]; } })() : []);
 function didascalia(p, rete) {
@@ -320,7 +397,7 @@ const url = (p, f) => `${SITO}${p.base}/${f}`;
 
 // ——— le reti collegate ———
 export async function reti(env) {
-  const out = { instagram: { collegato: false }, tiktok: { collegato: false }, youtube: { collegato: false, nota: 'Da collegare' }, threads: { collegato: false, nota: 'Da collegare' } };
+  const out = { instagram: { collegato: false }, tiktok: { collegato: false }, youtube: { collegato: false, nota: 'Da collegare' }, threads: { collegato: false, nota: 'Da collegare' }, facebook: { collegato: false, nota: 'Da collegare' } };
   const ig = await instagram(env);
   if (ig) {
     const r = await fetch(`${FB}/${ig.id}?fields=username,profile_picture_url&access_token=${encodeURIComponent(ig.token)}`).then((x) => x.json()).catch(() => ({}));
@@ -352,6 +429,11 @@ export async function reti(env) {
   if (th) {
     const me = await fetch(`${TH}/me?fields=username,threads_profile_picture_url&access_token=${encodeURIComponent(th.token)}`).then((x) => x.json()).catch(() => ({}));
     out.threads = me.username ? { collegato: true, account: me.username, foto: me.threads_profile_picture_url || null } : { collegato: false, nota: me.error?.message || 'Threads non risponde' };
+  }
+  const fb = await facebook(env);
+  if (fb) {
+    const pg = await fetch(`${FB}/${fb.id}?fields=name,followers_count,picture{url}&access_token=${encodeURIComponent(fb.token)}`).then((x) => x.json()).catch(() => ({}));
+    out.facebook = pg.name ? { collegato: true, account: pg.name, foto: pg.picture?.data?.url || null, follower: pg.followers_count ?? null } : { collegato: false, nota: pg.error?.message || 'Facebook non risponde' };
   }
   return out;
 }
@@ -422,7 +504,7 @@ export async function giro(env) {
       .bind(r.id, campi.stato, campi.passo ?? r.passo ?? null, campi.esito ?? null, campi.link ?? null).run();
     if (!p) { await salva({ stato: 'errore', esito: 'Post non trovato nel piano' }); continue; }
     try {
-      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : r.rete === 'youtube' ? await passoYoutube(env, p, r) : r.rete === 'threads' ? await passoThreads(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
+      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : r.rete === 'youtube' ? await passoYoutube(env, p, r) : r.rete === 'threads' ? await passoThreads(env, p, r) : r.rete === 'facebook' ? await passoFacebook(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
       await salva(x);
     } catch (e) {
       await salva({ stato: 'errore', esito: String(e && e.message || e).slice(0, 400) });

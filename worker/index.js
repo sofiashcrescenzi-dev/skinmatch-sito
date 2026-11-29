@@ -13,7 +13,7 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
-import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads } from './pubblica.js';
+import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -83,6 +83,7 @@ async function servi(req, env, ctx) {
   if (p === '/api/evento') return evento(req, env);
   // il ritorno da TikTok dopo «Collega TikTok» (worker/pubblica.js): solo con uno stato nostro, se no la home normale
   if (p === '/' && url.searchParams.has('state')) { const r = await ritornoTiktok(env, url); if (r) return r; }
+  if (p === '/api/collega/facebook') return (await ritornoFacebook(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   if (p === '/api/collega/threads') return (await ritornoThreads(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   // Meta chiama questi due quando qualcuno toglie l'app da Threads o chiede di cancellare i dati: non teniamo dati di terzi,
   // solo il token del profilo di Skinmatch, che si toglie da admin › Social
@@ -402,6 +403,7 @@ async function admin(req, env, url, email, ctx) {
   if (via === 'tiktok-collega' && req.method === 'POST') return collegaTiktok(env, email);
   if (via === 'youtube-collega' && req.method === 'POST') return collegaYoutube(env, email);
   if (via === 'threads-collega' && req.method === 'POST') return collegaThreads(env, email);
+  if (via === 'facebook-collega' && req.method === 'POST') return collegaFacebook(env, email);
 
   if (via === 'google') {
     const periodo = ['24h', '7g', '30g'].includes(q.get('periodo')) ? q.get('periodo') : '7g';

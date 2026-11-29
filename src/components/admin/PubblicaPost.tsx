@@ -15,9 +15,10 @@ type Reti = {
   tiktok: { collegato: boolean; diretto?: boolean; account?: string; nome?: string; foto?: string; privacy?: string[]; commenti_spenti?: boolean; duetti_spenti?: boolean; stitch_spenti?: boolean; durata_max?: number | null; prova?: boolean; nota?: string };
   youtube: { collegato: boolean; carica?: boolean; account?: string; nome?: string; foto?: string | null; iscritti?: number; video?: number; nota?: string };
   threads: { collegato: boolean; account?: string; foto?: string | null; nota?: string };
+  facebook: { collegato: boolean; account?: string; foto?: string | null; follower?: number | null; nota?: string };
 };
 type Riga = { rete: string; quando: string; stato: string; esito: string | null; link: string | null };
-const NOMI: Record<string, string> = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', threads: 'Threads' };
+const NOMI: Record<string, string> = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', threads: 'Threads' };
 const PRIVACY: Record<string, string> = { PUBLIC_TO_EVERYONE: 'Tutti', MUTUAL_FOLLOW_FRIENDS: 'Amici (vi seguite a vicenda)', FOLLOWER_OF_CREATOR: 'Chi ti segue', SELF_ONLY: 'Solo io' };
 
 // una rete si sceglie se è collegata e può caricare (YouTube aspetta la verifica di Google: vedi worker/pubblica.js)
@@ -82,9 +83,11 @@ const RITORNI: Record<string, Record<string, string>> = {
     permessi: 'Mancano i permessi: ricollega e spunta «Seleziona tutto» nella schermata di Google', errore: 'YouTube non ha risposto: riprova fra qualche minuto' },
   threads: { collegato: 'Threads collegato', annullato: 'Collegamento annullato su Threads', scaduto: 'Il collegamento è scaduto: riprova',
     rifiutato: 'Threads ha rifiutato il collegamento: il profilo deve aver accettato l’invito da tester dell’app' },
+  facebook: { collegato: 'Facebook collegato', annullato: 'Collegamento annullato su Facebook', scaduto: 'Il collegamento è scaduto: riprova',
+    rifiutato: 'Facebook ha rifiutato il codice: riprova', 'senza-pagina': 'Nessuna Pagina condivisa: ricollega e spunta la Pagina Skinmatch' },
 };
 // le reti che si collegano dall'admin: il Worker dà l'indirizzo dei permessi (POST /api/admin/<rete>-collega) e al ritorno torna qui con ?<rete>=esito
-const COLLEGABILI = { tiktok: 'TikTok', youtube: 'YouTube', threads: 'Threads' } as const;
+const COLLEGABILI = { facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', threads: 'Threads' } as const;
 
 // I SOCIAL COLLEGATI (28/11/2026): in cima ad admin › Social. «Collega TikTok» apre la pagina dei permessi di TikTok
 // (worker/pubblica.js, collegaTiktok); al ritorno il Worker salva i token e riporta qui con ?tiktok=collegato.
@@ -113,7 +116,7 @@ export function Collegamenti() {
       {errore && <p className="pb-avviso" role="alert">{errore}</p>}
       <div className="pb-reti" aria-label="Social collegati">
         <span className="piccolo" style={{ alignSelf: 'center' }}>Collegati</span>
-        {(['instagram', 'tiktok', 'youtube', 'threads'] as const).map((k) => {
+        {(['instagram', 'facebook', 'tiktok', 'youtube', 'threads'] as const).map((k) => {
           const r = reti?.[k] as { collegato: boolean; account?: string; foto?: string | null } | undefined;
           return (
             <span key={k} className="pb-rete" data-spento={r?.collegato ? undefined : '1'} style={{ cursor: 'default' }}>
@@ -136,7 +139,7 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
   const [errore, setErrore] = useState('');
   const [scelte, setScelte] = useState<string[]>([]);
   const [aperta, setAperta] = useState(false);
-  const possibili = p.tipo === 'video' ? ['instagram', 'tiktok', 'youtube', 'threads'] : ['instagram', 'tiktok', 'threads'];
+  const possibili = p.tipo === 'video' ? ['instagram', 'facebook', 'tiktok', 'youtube', 'threads'] : ['instagram', 'tiktok', 'threads'];
   useEffect(() => {
     leggi<Reti>('/api/admin/social-reti').then((r) => {
       setReti(r);
