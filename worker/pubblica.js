@@ -23,7 +23,7 @@ import posts from '../src/data/social-post.json';
 const SITO = 'https://skinmatch.it';
 const FB = 'https://graph.facebook.com/v22.0';
 const TT = 'https://open.tiktokapis.com/v2';
-const RETI = new Set(['instagram', 'tiktok', 'youtube']);
+const RETI = new Set(['instagram', 'tiktok', 'youtube', 'threads']);
 const POST = new Map((posts.post || []).map((p) => [p.id, p]));
 
 const json = (d, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
@@ -160,9 +160,14 @@ export async function ritornoYoutube(env, u) {
     body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: RITORNO_YT, grant_type: 'authorization_code' }) })
     .then((x) => x.json()).catch(() => ({}));
   if (!t.access_token) return vai('rifiutato');
-  const c = await fetch(`${YT}/channels?part=snippet&mine=true`, { headers: { authorization: `Bearer ${t.access_token}` } }).then((x) => x.json()).catch(() => ({}));
+  // con il consenso «granulare» Google lascia scegliere i permessi uno per uno: senza youtube.readonly il canale non si legge
+  if (!String(t.scope || '').includes('youtube.readonly')) return vai('permessi');
+  const c = await fetch(`${YT}/channels?part=snippet&mine=true`, { headers: { authorization: `Bearer ${t.access_token}` } }).then((x) => x.json()).catch((e) => ({ error: { message: String(e) } }));
   const ch = c.items?.[0];
-  if (!ch) return vai('senza-canale');
+  if (!ch) {
+    await scriviChiave(env, 'youtube_diagnosi', { quando: new Date().toISOString(), scope: t.scope || '', errore: c.error?.message || null, motivo: c.error?.errors?.[0]?.reason || null, risultati: c.pageInfo?.totalResults ?? null });
+    return vai(c.error ? 'errore' : 'senza-canale');
+  }
   const tutto = (await chiave(env, 'youtube')) || { app: 'Skinmatch admin (Google)', account: {} };
   tutto.account = tutto.account || {};
   const prima = tutto.account[ch.id] || {};
@@ -214,6 +219,95 @@ async function passoYoutube(env, p, r) {
   return { stato: 'fatto', passo: `pubblicato:${x.id}`, esito: x.status?.privacyStatus === 'public' ? 'Pubblicato su YouTube' : `Caricato su YouTube (${x.status?.privacyStatus || 'privato'})`, link: `https://www.youtube.com/shorts/${x.id}` };
 }
 
+// ——— Threads (29/11/2026, il PO: «con instagram attiviamo anche thread») ———
+// Caso d'uso «Accedi all'API Threads» nell'app Meta «Skinmatch dati» (ID app di Threads 2276891409899301), in sviluppo:
+// collega solo chi è «Tester di Threads» nei ruoli dell'app e ha accettato l'invito dall'app Threads. Token lungo da 60 giorni,
+// rinnovato da solo quando mancano meno di 10 giorni.
+const TH = 'https://graph.threads.net/v1.0';
+const PERMESSI_TH = 'threads_basic,threads_content_publish,threads_manage_insights';
+const RITORNO_TH = 'https://skinmatch.it/api/collega/threads';
+
+export async function collegaThreads(env, email) {
+  if (!env.THREADS_APP_ID || !env.THREADS_APP_SECRET) return json({ errore: 'Mancano le chiavi di Threads nel Worker' }, 500);
+  const stato = casuale();
+  await scriviChiave(env, 'threads_collega', { stato, scade: Date.now() + 10 * 60 * 1000, chi: email || null });
+  const q = new URLSearchParams({ client_id: env.THREADS_APP_ID, redirect_uri: RITORNO_TH, scope: PERMESSI_TH, response_type: 'code', state: stato });
+  return json({ url: `https://threads.net/oauth/authorize?${q}` });
+}
+
+export async function ritornoThreads(env, u) {
+  const stato = u.searchParams.get('state');
+  if (!stato || stato.length !== 48) return null;
+  const att = await chiave(env, 'threads_collega');
+  if (!att?.stato || att.stato !== stato) return null;
+  await (env.CHIAVI || env.DB).prepare("DELETE FROM chiavi WHERE nome = 'threads_collega'").run();
+  const vai = (esito) => new Response(null, { status: 302, headers: { location: `/admin/social?threads=${esito}`, 'cache-control': 'no-store' } });
+  if ((att.scade || 0) < Date.now()) return vai('scaduto');
+  const code = (u.searchParams.get('code') || '').replace(/#_$/, '');
+  if (u.searchParams.get('error') || !code) return vai('annullato');
+  const corto = await fetch('https://graph.threads.net/oauth/access_token', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ client_id: env.THREADS_APP_ID, client_secret: env.THREADS_APP_SECRET, grant_type: 'authorization_code', redirect_uri: RITORNO_TH, code }) })
+    .then((x) => x.json()).catch(() => ({}));
+  if (!corto.access_token) return vai('rifiutato');
+  const lungo = await fetch(`https://graph.threads.net/access_token?${new URLSearchParams({ grant_type: 'th_exchange_token', client_secret: env.THREADS_APP_SECRET, access_token: corto.access_token })}`)
+    .then((x) => x.json()).catch(() => ({}));
+  const token = lungo.access_token || corto.access_token;
+  const me = await fetch(`${TH}/me?fields=id,username,name,threads_profile_picture_url&access_token=${encodeURIComponent(token)}`).then((x) => x.json()).catch(() => ({}));
+  if (!me.id) return vai('rifiutato');
+  const tutto = (await chiave(env, 'threads')) || { app: 'Skinmatch dati (Threads)', account: {} };
+  tutto.account = tutto.account || {};
+  const ora = Math.floor(Date.now() / 1000);
+  tutto.account[me.username || me.id] = { id: me.id, username: me.username || '', token, scadenza: ora + (lungo.expires_in || 3600), rinnovato: ora,
+    collegato_il: new Date().toISOString().slice(0, 16).replace('T', ' '), collegato_da: att.chi || null };
+  await scriviChiave(env, 'threads', tutto);
+  return vai('collegato');
+}
+
+async function threads(env) {
+  const tutto = await chiave(env, 'threads');
+  const acc = tutto?.account && Object.values(tutto.account)[0];
+  if (!acc?.token) return null;
+  const ora = Math.floor(Date.now() / 1000);
+  if ((acc.scadenza || 0) - ora < 10 * 86400 && ora - (acc.rinnovato || 0) > 86400 && (acc.scadenza || 0) > ora) {
+    const t = await fetch(`https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=${encodeURIComponent(acc.token)}`).then((x) => x.json()).catch(() => ({}));
+    if (t.access_token) { Object.assign(acc, { token: t.access_token, scadenza: ora + (t.expires_in || 5184000), rinnovato: ora }); await scriviChiave(env, 'threads', tutto); }
+  }
+  return (acc.scadenza || 0) > ora ? { token: acc.token, id: acc.id, username: acc.username } : null;
+}
+
+// Threads: un video o un carosello di immagini, testo entro 500 caratteri (didascalie.threads, se no quella di Instagram)
+async function passoThreads(env, p, r) {
+  const th = await threads(env);
+  if (!th) return { stato: 'errore', esito: 'Threads non è collegato' };
+  const q = (o) => new URLSearchParams({ ...o, access_token: th.token });
+  const d = p.didascalie || {};
+  const testo = String(d.threads || d.instagram || p.didascalia || '').slice(0, 500);
+  if (!r.passo) {
+    let c;
+    if (p.tipo === 'carosello') {
+      const figli = [];
+      for (const f of lista(p.file).filter((x) => /\.(png|jpe?g)$/i.test(x)).slice(0, 20)) {
+        const x = await fetch(`${TH}/${th.id}/threads`, { method: 'POST', body: q({ media_type: 'IMAGE', image_url: url(p, f), is_carousel_item: 'true' }) }).then((y) => y.json());
+        if (!x.id) return { stato: 'errore', esito: `Threads: immagine rifiutata (${x.error?.message || f})` };
+        figli.push(x.id);
+      }
+      c = await fetch(`${TH}/${th.id}/threads`, { method: 'POST', body: q({ media_type: 'CAROUSEL', children: figli.join(','), text: testo }) }).then((y) => y.json());
+    } else {
+      c = await fetch(`${TH}/${th.id}/threads`, { method: 'POST', body: q({ media_type: 'VIDEO', video_url: url(p, 'video.mp4'), text: testo }) }).then((y) => y.json());
+    }
+    if (!c.id) return { stato: 'errore', esito: `Threads: ${c.error?.message || 'contenitore rifiutato'}` };
+    return { stato: 'in_corso', passo: `contenitore:${c.id}`, esito: 'Threads sta elaborando il contenuto' };
+  }
+  const cid = r.passo.split(':')[1];
+  const s2 = await fetch(`${TH}/${cid}?fields=status,error_message&access_token=${encodeURIComponent(th.token)}`).then((y) => y.json()).catch(() => ({}));
+  if (s2.status === 'ERROR' || s2.status === 'EXPIRED') return { stato: 'errore', esito: `Threads ha rifiutato il contenuto: ${s2.error_message || s2.status}` };
+  if (s2.status !== 'FINISHED') return { stato: 'in_corso', passo: r.passo, esito: 'Threads sta elaborando il contenuto' };
+  const pub = await fetch(`${TH}/${th.id}/threads_publish`, { method: 'POST', body: q({ creation_id: cid }) }).then((y) => y.json());
+  if (!pub.id) return { stato: 'errore', esito: `Threads: ${pub.error?.message || 'pubblicazione rifiutata'}` };
+  const info = await fetch(`${TH}/${pub.id}?fields=permalink&access_token=${encodeURIComponent(th.token)}`).then((y) => y.json()).catch(() => ({}));
+  return { stato: 'fatto', passo: `pubblicato:${pub.id}`, esito: 'Pubblicato su Threads', link: info.permalink || `https://www.threads.com/@${th.username}` };
+}
+
 // ——— il post ———
 const lista = (v) => (Array.isArray(v) ? v : typeof v === 'string' ? (() => { try { return JSON.parse(v.replace(/'/g, '"')); } catch { return [v]; } })() : []);
 function didascalia(p, rete) {
@@ -226,7 +320,7 @@ const url = (p, f) => `${SITO}${p.base}/${f}`;
 
 // ——— le reti collegate ———
 export async function reti(env) {
-  const out = { instagram: { collegato: false }, tiktok: { collegato: false }, youtube: { collegato: false, nota: 'Da collegare' } };
+  const out = { instagram: { collegato: false }, tiktok: { collegato: false }, youtube: { collegato: false, nota: 'Da collegare' }, threads: { collegato: false, nota: 'Da collegare' } };
   const ig = await instagram(env);
   if (ig) {
     const r = await fetch(`${FB}/${ig.id}?fields=username,profile_picture_url&access_token=${encodeURIComponent(ig.token)}`).then((x) => x.json()).catch(() => ({}));
@@ -253,6 +347,11 @@ export async function reti(env) {
       foto: ch.snippet?.thumbnails?.default?.url || null, iscritti: Number(ch.statistics?.subscriberCount || 0), video: Number(ch.statistics?.videoCount || 0),
       nota: env.YOUTUBE_AUDIT ? undefined : 'Collegato: i caricamenti partono dopo la verifica di Google' }
       : { collegato: false, nota: c.error?.message || 'YouTube non risponde' };
+  }
+  const th = await threads(env);
+  if (th) {
+    const me = await fetch(`${TH}/me?fields=username,threads_profile_picture_url&access_token=${encodeURIComponent(th.token)}`).then((x) => x.json()).catch(() => ({}));
+    out.threads = me.username ? { collegato: true, account: me.username, foto: me.threads_profile_picture_url || null } : { collegato: false, nota: me.error?.message || 'Threads non risponde' };
   }
   return out;
 }
@@ -323,7 +422,7 @@ export async function giro(env) {
       .bind(r.id, campi.stato, campi.passo ?? r.passo ?? null, campi.esito ?? null, campi.link ?? null).run();
     if (!p) { await salva({ stato: 'errore', esito: 'Post non trovato nel piano' }); continue; }
     try {
-      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : r.rete === 'youtube' ? await passoYoutube(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
+      const x = r.rete === 'instagram' ? await passoInstagram(env, p, r) : r.rete === 'tiktok' ? await passoTiktok(env, p, r, salva) : r.rete === 'youtube' ? await passoYoutube(env, p, r) : r.rete === 'threads' ? await passoThreads(env, p, r) : { stato: 'errore', esito: 'Rete non collegata' };
       await salva(x);
     } catch (e) {
       await salva({ stato: 'errore', esito: String(e && e.message || e).slice(0, 400) });
