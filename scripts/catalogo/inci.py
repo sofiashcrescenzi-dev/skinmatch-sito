@@ -93,6 +93,11 @@ ATTIVI = [
 _RX = [(n, re.compile(r, re.I)) for n, r in ATTIVI]
 # questi si contano solo se sono nell'INCI: nei testi sono quasi sempre promesse («stimola il collagene»)
 SOLO_DA_INCI = {'collagene', 'filtri solari', 'vitamina E', 'allantoina', 'bisabololo', 'squalano'}
+# ⚠️ questi il testo del negozio li nomina spesso senza averli (segnalazioni 51 e 52 di Zeno, 29/11/2026): «da usare con il
+# retinolo», «alternativa al retinolo» davano «da evitare in gravidanza» a sei prodotti senza retinoidi (Skincyclopedia,
+# NeoStrata PHA, Geek & Gorgeous); «pantenolo» nel testo metteva lo shampoo Klorane alla peonia, che nell'INCI non ce l'ha,
+# nella pagina del pantenolo. Quando l'INCI c'è si leggono solo da lì; dal testo solo se l'INCI manca.
+SOLO_DA_INCI_SE_C_E = {'retinolo', 'retinale', 'retinoide estere', 'pantenolo'}
 
 # concentrazioni scritte nei testi: «niacinamide 10%», «10% di niacinamide», «retinolo 0,3%». Ogni
 # percentuale va all'attivo più vicino, prima dopo e poi prima, entro poche parole.
@@ -152,9 +157,12 @@ def attivi(testo, inci=None):
     trovati = {}
     sorgente_inci = ' , '.join(inci or [])
     for nome, rx in _RX:
-        if (sorgente_inci and rx.search(sorgente_inci)) or (testo and nome not in SOLO_DA_INCI and rx.search(testo)):
+        if (sorgente_inci and rx.search(sorgente_inci)) or (testo and nome not in SOLO_DA_INCI
+                                                          and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(testo)):
             trovati.setdefault(nome, None)
     for nome, v in _concentrazioni(testo).items():
+        if sorgente_inci and nome in SOLO_DA_INCI_SE_C_E and nome not in trovati:
+            continue
         trovati[nome] = None if (nome in MASSIMI and v > MASSIMI[nome]) else v
     return [{'nome': n, 'perc': p} for n, p in trovati.items()]
 
