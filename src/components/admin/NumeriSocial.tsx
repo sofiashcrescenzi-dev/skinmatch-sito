@@ -20,12 +20,20 @@ import { POST } from '@/lib/social';
 
 type Profilo = { giorno: string; piattaforma: string; account: string; follower: number; like_totali: number; video: number; visualizzazioni: number; aggiornato?: string };
 type Video = { piattaforma: string; id: string; account: string; titolo: string; creato: string; durata?: number | null; visualizzazioni: number; mi_piace: number; commenti: number; condivisioni: number; link: string };
-type Uscito = { post: string; rete: string; link: string | null; aggiornato_il: string };
+type Uscito = { post: string; rete: string; link: string | null; aggiornato_il: string; quando?: string; fascia?: string | null };
 type Numeri = { profili: Profilo[]; storico: Profilo[]; video: Video[]; usciti: Uscito[] };
 
 export const COLORI: Record<string, string> = { instagram: '#b06a3b', facebook: '#1f77b4', threads: '#6b8f3e', tiktok: '#8a4f9e', youtube: '#c0392b' };
 const ORDINE = ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'];
 const PERIODI = [7, 30, 90] as const;
+// le fasce orarie (30/11/2026, il PO: «gli orari ruotano, così si capisce quando rende di più»), in ora italiana
+const FASCE: [string, string, string, string][] = [['mattina', 'Mattina', '07:45', '08:45'], ['pranzo', 'Pranzo', '12:30', '13:30'], ['pomeriggio', 'Tardo pomeriggio', '17:30', '18:30'], ['sera', 'Sera', '20:30', '21:30']];
+// la fascia di un video dall'ora d'uscita: dentro la fascia, o fino a un'ora dopo (chi pubblica dall'avviso lo fa poco dopo)
+const fasciaDiOra = (d: Date) => {
+  const hm = d.toLocaleTimeString('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit' });
+  const piu = (x: string, m: number) => { const [h, mm] = x.split(':').map(Number); const t = h * 60 + mm + m; return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
+  return (FASCE.find(([, , da, a]) => hm >= da && hm <= piu(a, 60)) || [null])[0];
+};
 const romaGiorno = (d: Date) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
 const MESI = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 const breve = (g: string) => `${Number(g.slice(8, 10))} ${MESI[Number(g.slice(5, 7)) - 1]}`;
@@ -192,7 +200,14 @@ export default function NumeriSocial() {
       const fol = ultimo(k)?.follower ?? extra[k] ?? null;
       return { k, follower: fol, crescita: serie[k] ? crescita(k) : null, uscite: uscitiP.filter((u) => u.rete === k).length + (vs.length && !uscitiP.some((u) => u.rete === k) ? vs.length : 0), viste: vs.length ? vv : null, inter: vs.length ? ii : null, tasso: vv ? ii / vv : null, collegata: !!(r?.[k] as { collegato?: boolean } | undefined)?.collegato || reti.includes(k) };
     }).filter((x) => x.collegata);
-    return { reti, serie, ultimo, crescita, followerTot, crescitaTot, extra, uscitiP, nelPeriodo, viste, inter, vistePerSett, interPerSett, migliori, peggiori, mv, mtasso, mcond, mdur, confronto, aggiornato: profili.map((p) => p.aggiornato || '').sort().pop() };
+    // per fascia e per rete: media di visualizzazioni e interazioni dei video usciti nel periodo
+    const perFascia = FASCE.map(([k, nome, da, a]) => {
+      const vs = nelPeriodo.filter((v) => fasciaDiOra(new Date(v.creato)) === k);
+      const perRete = ORDINE.map((rr) => { const x = vs.filter((v) => v.piattaforma === rr); return { rete: rr, n: x.length, viste: x.length ? x.reduce((t, v) => t + (v.visualizzazioni || 0), 0) / x.length : null, inter: x.length ? x.reduce((t, v) => t + interazioni(v), 0) / x.length : null }; }).filter((x) => x.n);
+      return { k, nome, ore: `${da}-${a}`, n: vs.length, uscite: uscitiP.filter((u) => u.fascia === k).length,
+        viste: vs.length ? vs.reduce((t, v) => t + (v.visualizzazioni || 0), 0) / vs.length : null, inter: vs.length ? vs.reduce((t, v) => t + interazioni(v), 0) / vs.length : null, perRete };
+    });
+    return { perFascia, reti, serie, ultimo, crescita, followerTot, crescitaTot, extra, uscitiP, nelPeriodo, viste, inter, vistePerSett, interPerSett, migliori, peggiori, mv, mtasso, mcond, mdur, confronto, aggiornato: profili.map((p) => p.aggiornato || '').sort().pop() };
   }, [api.dati, dati?.reti, giorni]);
 
   if (api.errore) return <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>;
@@ -295,6 +310,27 @@ export default function NumeriSocial() {
             </ol>
           )}
         </div>
+      </div>
+
+      <div className="nd-sez">
+        <h3>Le fasce orarie</h3>
+        <p className="piccolo">Le uscite ruotano su quattro fasce: dopo qualche settimana qui si vede quale rende di più, rete per rete. Ogni video conta nella fascia dell’ora in cui è uscito (fino a un’ora dopo, per chi pubblica dall’avviso).</p>
+        {!c.nelPeriodo.length ? <p className="nd-vuoto">Ancora nessun video coi numeri nel periodo: il confronto fra mattina, pranzo, tardo pomeriggio e sera comincia coi primi post usciti.</p> : (
+          <div className="adm-tabella">
+            <table style={{ minWidth: 560 }}>
+              <thead><tr><th>Fascia</th><th className="num">Video</th><th className="num">Visualizzazioni medie</th><th className="num">Interazioni medie</th><th>Per rete (media viste)</th></tr></thead>
+              <tbody>{c.perFascia.map((f) => (
+                <tr key={f.k}>
+                  <td><b>{f.nome}</b> <span className="piccolo">{f.ore}</span></td>
+                  <td className="num">{numero(f.n)}</td>
+                  <td className="num">{f.viste == null ? '—' : numero(Math.round(f.viste))}</td>
+                  <td className="num">{f.inter == null ? '—' : numero(Math.round(f.inter))}</td>
+                  <td>{f.perRete.length ? f.perRete.map((x) => <span key={x.rete} className="nd-rete" style={{ marginRight: 10 }}><i style={{ background: COLORI[x.rete] }} aria-hidden="true" />{NOMI[x.rete]} {numero(Math.round(x.viste || 0))} ({x.n})</span>) : <span className="piccolo">—</span>}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       <div className="nd-sez">

@@ -34,6 +34,11 @@ const pronta = (r?: UnaRete) => !!r?.collegato && r.carica !== false;
 const ATTIVI = new Set(['in_lavoro', 'in_corso']);
 // già consegnati a una rete: uscito, o programmato da YouTube col publishAt
 export const CONSEGNATI = new Set(['fatto', 'programmato']);
+// ⚠️ BOZZA E NOTIFICA (30/11/2026 notte, il PO: la musica di tendenza la mette lui dalle app): Instagram, Facebook e
+// Threads non escono da soli, all'ora arriva un messaggio Telegram con la pagina per pubblicare dal telefono; TikTok va in
+// bozza 12 minuti prima; YouTube esce da solo (publishAt). Le stesse regole di worker/avvisi.js (MODALITA).
+export const MODALITA: Record<string, 'avviso' | 'bozza' | 'auto'> = { instagram: 'avviso', facebook: 'avviso', threads: 'avviso', tiktok: 'bozza', youtube: 'auto' };
+const menoDodici = (utc: string) => new Date(Date.parse(`${utc}:00Z`) - 12 * 60000).toISOString().slice(0, 16);
 
 // l'ora della coda è UTC («AAAA-MM-GGTHH:MM»): si mostra in ora italiana
 const romaGiorno = (d: Date) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Rome' });
@@ -219,7 +224,7 @@ export function RetiPredefinite() {
         ))}
       </div>
       <div className="pb-tasti"><button type="button" className="bottone" onClick={salva}>Salva le reti predefinite</button>{msg && <span className="piccolo" role="status">{msg}</span>}</div>
-      <p className="pb-nota">TikTok arriva sempre nelle bozze dell’app: la pubblicazione diretta chiede ogni volta chi vede il video e se accendere commenti e duetti, quindi è spenta. YouTube invece programma da sé: il video si carica subito e lo pubblica YouTube all’ora scelta.</p>
+      <p className="pb-nota">Instagram, Facebook e Threads non escono da soli: all’ora ti arriva un messaggio su Telegram con la pagina per pubblicare dal telefono (video o foto da salvare, didascalia da copiare, le app), così aggiungi tu la musica di tendenza; senza segno entro 3 ore arriva un promemoria. TikTok va in bozza 12 minuti prima. YouTube esce da solo.</p>
     </div>
   );
 }
@@ -231,13 +236,15 @@ export function Stato({ r }: { r: RigaCoda }) {
   if (CONSEGNATI.has(r.stato)) return <>{r.esito || 'Fatto'}{r.link && <> · <a className="link" href={r.link} target="_blank" rel="noreferrer">{r.link.includes('studio.youtube') ? 'apri in Studio' : r.rete === 'tiktok' ? 'apri TikTok' : 'apri il post'}</a></>}{r.stato === 'programmato' && <> · si toglie da YouTube Studio</>}</>;
   if (r.stato === 'errore') return <><b>Non è uscito:</b> {r.esito || 'errore'}</>;
   if (ATTIVI.has(r.stato)) return <>{r.esito || 'In invio…'}</>;
+  if (r.stato === 'avvisato') return <><b>Avvisato su Telegram</b>: segna quando l’hai pubblicato{r.esito?.startsWith('Promemoria') ? ' (promemoria mandato)' : ''}</>;
   if (r.quando <= adesso) return <>In partenza…</>;
   const nota = r.esito && !pronto ? ` · ${r.esito}` : '';
-  if (r.rete === 'tiktok') return <>Arriva in bozza <b>{quandoTesto(r.quando)}</b>{pronto ? ' · pronto' : nota}</>;
-  if (r.rete === 'youtube') return <>Esce <b>{quandoTesto(r.quando)}</b>: si carica prima e la programma YouTube{nota}</>;
+  if (r.rete === 'tiktok') return <>Bozza su TikTok <b>{quandoTesto(menoDodici(r.quando))}</b>{pronto ? ' · pronta' : nota}</>;
+  if (r.rete === 'youtube') return <>Esce da solo su YouTube <b>{quandoTesto(r.quando)}</b>{nota}</>;
+  if (MODALITA[r.rete] === 'avviso') return <>Ti avviso <b>{quandoTesto(r.quando)}</b>{nota}</>;
   return <>Esce <b>{quandoTesto(r.quando)}</b>{pronto ? ' · pronto' : nota}</>;
 }
-const segnoDi = (r?: RigaCoda) => (!r ? '' : CONSEGNATI.has(r.stato) ? 'fatto' : r.stato === 'errore' ? 'errore' : ATTIVI.has(r.stato) ? 'corso' : 'coda');
+const segnoDi = (r?: RigaCoda) => (!r ? '' : CONSEGNATI.has(r.stato) ? 'fatto' : r.stato === 'errore' ? 'errore' : ATTIVI.has(r.stato) || r.stato === 'avvisato' ? 'corso' : 'coda');
 const simbolo: Record<string, string> = { fatto: '✓', errore: '!', corso: '…', coda: '◷' };
 
 export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: string; ora: string }) {
@@ -279,6 +286,11 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
     } catch (e) { setErrore((e as Error).message); }
     setInvio('');
   };
+  const segnaFatto = async (k: string) => {
+    setErrore(''); setEsito('');
+    try { await invia('/api/admin/social-segna', { id: p.id, rete: k }); setEsito(`Segnato: pubblicato su ${NOMI[k]}.`); await dati.ricaricaCoda(); }
+    catch (e) { setErrore((e as Error).message); }
+  };
   const annulla = async (xs: string[]) => {
     setErrore(''); setEsito('');
     try { const r = await invia<{ tolte: number }>('/api/admin/social-annulla', { id: p.id, reti: xs }); setEsito(r.tolte ? `Tolto dalla coda: ${nomi(xs)}.` : 'Niente da togliere: era già partito.'); await dati.ricaricaCoda(); }
@@ -307,12 +319,13 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
                   <span className="pb-cosa" style={{ display: 'block' }}>
                     {!collegata ? 'Da collegare in Impostazioni' : r && !ripeti.includes(k) && r.stato !== 'errore' ? <Stato r={r} />
                       : r?.stato === 'errore' ? <><Stato r={r} /> Spunta per riprovare.</>
-                      : attive.includes(k) ? (k === 'tiktok' ? <>Arriverà in bozza nell’app, {giornoOra(g, o)}</> : k === 'youtube' ? <>Si carica prima, YouTube lo pubblica {giornoOra(g, o)}</> : <>Uscirà {giornoOra(g, o)}</>)
+                      : attive.includes(k) ? (k === 'tiktok' ? <>Bozza su TikTok 12 minuti prima, {giornoOra(g, o)}</> : k === 'youtube' ? <>Esce da solo su YouTube {giornoOra(g, o)}</> : <>Ti avviso {giornoOra(g, o)}: lo pubblichi tu dall’app</>)
                       : 'Non scelto'}
                   </span>
                 </span>
                 <span className="pb-azione">
                   {r?.stato === 'in_coda' && <button type="button" className="chip" onClick={() => annulla([k])}>Annulla</button>}
+                  {r?.stato === 'avvisato' && <button type="button" className="chip" onClick={() => segnaFatto(k)}>Segna pubblicato</button>}
                   {r?.stato === 'fatto' && !ripeti.includes(k) && collegata && <button type="button" className="link-btn" onClick={() => { setRipeti((x) => [...x, k]); setScelte((s) => [...(s || []), k]); }}>Di nuovo</button>}
                 </span>
               </li>
@@ -333,7 +346,7 @@ export default function SezionePubblica({ p, giorno, ora }: { p: Post; giorno: s
             </div>
           ) : (
             <div className="pb-conferma" role="alertdialog" aria-label="Conferma">
-              <span>Esce subito su <b>{nomi(attive)}</b>{attive.includes('tiktok') ? ' (TikTok nelle bozze)' : ''}. Confermi?</span>
+              <span>{attive.some((k) => MODALITA[k] === 'avviso') ? <>Ti avviso subito su Telegram per <b>{nomi(attive.filter((k) => MODALITA[k] === 'avviso'))}</b>. </> : null}{attive.includes('tiktok') ? 'TikTok va subito in bozza. ' : ''}{attive.includes('youtube') ? 'YouTube esce subito. ' : ''}Confermi?</span>
               <div className="pb-tasti"><button type="button" className="bottone" disabled={!!invio} onClick={() => vai(true)}>{invio === 'ora' ? 'Pubblico…' : 'Sì, pubblica ora'}</button><button type="button" className="link-btn" onClick={() => setConferma(false)}>No</button></div>
             </div>
           )}

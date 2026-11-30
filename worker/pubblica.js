@@ -40,6 +40,7 @@
 // ha spenti), la dichiarazione dei contenuti commerciali e la frase sull'uso della musica. Finché l'app non ha l'audit di
 // TikTok, i post diretti escono solo privati (SELF_ONLY): la finestra lo dice.
 import posts from '../src/data/social-post.json';
+import { AVVISO, MODALITA, avvisa, avvisaTiktok, avvisaYoutube, fasciaDi, oraRoma, segna } from './avvisi.js';
 
 const SITO = 'https://skinmatch.it';
 const FB = 'https://graph.facebook.com/v22.0';
@@ -53,6 +54,8 @@ async function tabella(DB) {
   await DB.prepare(`CREATE TABLE IF NOT EXISTS social_coda (id INTEGER PRIMARY KEY AUTOINCREMENT, post TEXT NOT NULL, rete TEXT NOT NULL,
     quando TEXT NOT NULL, stato TEXT NOT NULL DEFAULT 'in_coda', opzioni TEXT, passo TEXT, esito TEXT, link TEXT, chi TEXT,
     creato_il TEXT NOT NULL DEFAULT (datetime('now')), aggiornato_il TEXT, UNIQUE (post, rete))`).run();
+  // la fascia oraria della riga (30/11/2026: mattina, pranzo, pomeriggio, sera), per confrontarle nei Numeri
+  if (!tabella.fascia) { await DB.prepare('ALTER TABLE social_coda ADD COLUMN fascia TEXT').run().catch(() => null); tabella.fascia = true; }
 }
 
 // ——— i token ———
@@ -495,7 +498,7 @@ export async function reti(env) {
 export const PER_TIPO = { video: ['instagram', 'facebook', 'threads', 'tiktok', 'youtube'], carosello: ['instagram', 'facebook', 'threads', 'tiktok'] };
 // ⚠️ MAI DUE VOLTE (29/11/2026): una rete già uscita, programmata o in lavoro per un post non si rimette in coda da sola; si
 // ripete solo se il PO lo chiede per quella rete (ripeti), per esempio dopo aver cancellato un post di prova.
-const BLOCCATI = new Set(['fatto', 'programmato', 'in_lavoro', 'in_corso']);
+const BLOCCATI = new Set(['fatto', 'programmato', 'avvisato', 'in_lavoro', 'in_corso']);
 
 async function accoda(env, p, reti, { ora, utc, ripeti = new Set(), email, sposta = true }) {
   const ammesse = PER_TIPO[p.tipo] || PER_TIPO.video;
@@ -509,11 +512,11 @@ async function accoda(env, p, reti, { ora, utc, ripeti = new Set(), email, spost
     if (st === 'in_coda' && !sposta) { piano.push({ rete: r, cosa: 'gia', stato: st }); continue; }
     // TikTok sempre nelle bozze; le altre senza opzioni: l'ora sta in «quando» (UTC), il resto lo decide il giro
     const opzioni = r === 'tiktok' ? { modo: 'bozza' } : {};
-    await env.DB.prepare(`INSERT INTO social_coda (post, rete, quando, stato, opzioni, chi, aggiornato_il) VALUES (?1, ?2, ?3, 'in_coda', ?4, ?5, datetime('now'))
-      ON CONFLICT (post, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', opzioni = excluded.opzioni, passo = NULL, esito = NULL, link = NULL, chi = excluded.chi, aggiornato_il = excluded.aggiornato_il
+    await env.DB.prepare(`INSERT INTO social_coda (post, rete, quando, stato, opzioni, chi, fascia, aggiornato_il) VALUES (?1, ?2, ?3, 'in_coda', ?4, ?5, ?6, datetime('now'))
+      ON CONFLICT (post, rete) DO UPDATE SET quando = excluded.quando, stato = 'in_coda', opzioni = excluded.opzioni, passo = NULL, esito = NULL, link = NULL, chi = excluded.chi, fascia = excluded.fascia, aggiornato_il = excluded.aggiornato_il
       WHERE social_coda.stato NOT IN ('in_lavoro', 'in_corso')`)
-      .bind(p.id, r, utc, JSON.stringify(opzioni), email || null).run();
-    piano.push({ rete: r, cosa: r === 'tiktok' ? 'bozza' : r === 'youtube' && !ora ? 'youtube' : 'esce' });
+      .bind(p.id, r, utc, JSON.stringify(opzioni), email || null, fasciaDi(oraRoma(utc))).run();
+    piano.push({ rete: r, cosa: MODALITA[r] === 'avviso' ? 'avviso' : r === 'tiktok' ? 'bozza' : r === 'youtube' && !ora ? 'youtube' : 'esce' });
   }
   return piano;
 }
@@ -635,20 +638,24 @@ export async function giro(env, { budget = 45000 } = {}) {
   const resta = () => budget - (Date.now() - t0);
   await tabella(env.DB);
   await env.DB.prepare(`UPDATE social_coda SET
-      stato = CASE WHEN passo IS NOT NULL AND quando > strftime('%Y-%m-%dT%H:%M', 'now') THEN 'in_coda' WHEN passo IS NOT NULL THEN 'in_corso'
+      stato = CASE WHEN rete IN ('instagram', 'facebook', 'threads') AND passo IS NULL THEN 'in_coda'
+                   WHEN rete IN ('instagram', 'facebook', 'threads') AND passo LIKE 'avviso%' THEN 'avvisato'
+                   WHEN passo IS NOT NULL AND quando > strftime('%Y-%m-%dT%H:%M', 'now') THEN 'in_coda' WHEN passo IS NOT NULL THEN 'in_corso'
                    WHEN rete IN ('instagram', 'threads') THEN 'in_coda' ELSE 'errore' END,
-      esito = CASE WHEN passo IS NOT NULL THEN esito WHEN rete IN ('instagram', 'threads') THEN 'Ripreso: il primo invio si era fermato prima di pubblicare'
+      esito = CASE WHEN passo IS NOT NULL OR rete = 'facebook' THEN esito WHEN rete IN ('instagram', 'threads') THEN 'Ripreso: il primo invio si era fermato prima di pubblicare'
                    ELSE 'Invio interrotto a metà: guarda sul social prima di riprovare' END,
       aggiornato_il = datetime('now')
     WHERE stato = 'in_lavoro' AND aggiornato_il < datetime('now', '-2 minutes')`).run();
   const ora = new Date().toISOString().slice(0, 16);
+  // 0) gli avvisi su Telegram (Instagram, Facebook, Threads) e i promemoria
+  await avvisi(env, ora, resta);
   // 1) quello che è ora (le righe preparate prima, poi le altre); 2) i controlli in corso; 3) la preparazione in anticipo;
   // 4) le programmate su YouTube già passate, per prendere il link vero
   const righe = (await env.DB.prepare(`SELECT * FROM social_coda WHERE
-      (stato = 'in_coda' AND quando <= ?1)
-      OR stato = 'in_corso'
+      (stato = 'in_coda' AND quando <= ?1 AND rete NOT IN ('instagram', 'facebook', 'threads'))
+      OR (stato = 'in_corso' AND COALESCE(passo, '') NOT LIKE 'avviso%')
       OR (stato = 'in_coda' AND passo IS NULL AND quando > ?1 AND (esito IS NULL OR esito NOT LIKE 'Preparazione non riuscita%' OR aggiornato_il < datetime('now', '-10 minutes')) AND (
-            (rete IN ('instagram', 'threads', 'facebook') AND quando <= ?2)
+            (rete IN ('instagram', 'threads', 'facebook') AND quando <= ?2 AND 0 /* dal 30/11 «avviso»: niente preparazione */)
          OR (rete = 'tiktok' AND quando <= ?3)
          OR (rete = 'youtube' AND quando <= ?4 AND (esito IS NULL OR esito NOT LIKE 'Quota%' OR aggiornato_il < datetime('now', '-6 hours')))))
       OR (stato = 'programmato' AND quando <= ?5 AND quando >= ?6 AND aggiornato_il < datetime('now', '-10 minutes'))
@@ -684,10 +691,52 @@ export async function giro(env, { budget = 45000 } = {}) {
       // le altre preparazioni non riuscite non fermano il post: si riprova fra 10 minuti e, all'ora, si fa tutto da capo
       else if (!dovuta && r.stato !== 'programmato' && x.stato === 'errore') x = { stato: 'in_coda', passo: null, esito: `Preparazione non riuscita (${String(x.esito || '').slice(0, 200)}): riprovo` };
       await salva(x);
+      // la bozza è nell'app: un messaggio al PO (30/11/2026)
+      if (r.rete === 'tiktok' && x.stato === 'fatto' && String(x.passo || r.passo || '').startsWith('bozza:')) await avvisaTiktok(env, p).catch(() => null);
+      if (r.rete === 'youtube' && r.stato === 'programmato' && x.stato === 'fatto') await avvisaYoutube(env, p, x.link).catch(() => null);
     } catch (e) {
       await salva({ stato: dovuta ? 'errore' : 'in_coda', esito: String(e && e.message || e).slice(0, 400) });
     }
   }
+}
+
+// GLI AVVISI (30/11/2026 notte, vedi worker/avvisi.js): le righe di Instagram, Facebook e Threads arrivate all'ora diventano
+// un messaggio Telegram per post (tutte le reti insieme) e passano ad «avvisato»; senza segno entro 3 ore, un promemoria.
+// Se Telegram non è collegato la riga resta in coda e si riprova ogni 5 minuti.
+const DOVE_AVVISO = AVVISO.map((r) => `'${r}'`).join(', ');
+async function avvisi(env, ora, resta) {
+  const dovute = (await env.DB.prepare(`SELECT * FROM social_coda WHERE stato = 'in_coda' AND quando <= ?1 AND rete IN (${DOVE_AVVISO})
+      AND (esito IS NULL OR esito NOT LIKE 'Telegram%' OR aggiornato_il < datetime('now', '-5 minutes')) ORDER BY quando LIMIT 30`).bind(ora).all()).results || [];
+  const promemoria = (await env.DB.prepare(`SELECT * FROM social_coda WHERE stato = 'avvisato' AND rete IN (${DOVE_AVVISO})
+      AND aggiornato_il < datetime('now', '-3 hours') AND COALESCE(passo, '') NOT LIKE '%promemoria%' LIMIT 30`).all()).results || [];
+  for (const [righe, tipo] of [[dovute, 'avviso'], [promemoria, 'promemoria']]) {
+    const perPost = new Map();
+    for (const r of righe) (perPost.get(r.post) || perPost.set(r.post, []).get(r.post)).push(r);
+    for (const [id, rr] of perPost) {
+      if (resta() < 8000) return;
+      const p = POST.get(id);
+      if (!p) continue;
+      // si prendono tutte insieme, solo se nessun altro giro le ha prese
+      const segni = rr.map((_, i) => `?${i + 2}`).join(', ');
+      const presa = await env.DB.prepare(`UPDATE social_coda SET stato = 'in_lavoro', aggiornato_il = datetime('now') WHERE stato = ?1 AND id IN (${segni})`).bind(tipo === 'avviso' ? 'in_coda' : 'avvisato', ...rr.map((r) => r.id)).run();
+      if ((presa.meta?.changes || 0) !== rr.length) continue;
+      const x = await avvisa(env, p, rr.map((r) => r.rete), tipo === 'promemoria').catch((e) => ({ ok: false, motivo: String(e) }));
+      const adesso = oraRoma(new Date().toISOString().slice(0, 16));
+      for (const r of rr) {
+        const [stato, passo, esito] = x.ok
+          ? ['avvisato', tipo === 'avviso' ? `avviso:${new Date().toISOString()}` : `${r.passo || 'avviso'};promemoria`, tipo === 'avviso' ? `Avvisato alle ${adesso}: da pubblicare dall'app` : `Promemoria mandato alle ${adesso}`]
+          : [tipo === 'avviso' ? 'in_coda' : 'avvisato', r.passo, `${x.motivo}: avviso non mandato, riprovo`];
+        await env.DB.prepare("UPDATE social_coda SET stato = ?2, passo = ?3, esito = ?4, aggiornato_il = datetime('now') WHERE id = ?1").bind(r.id, stato, passo ?? null, esito).run();
+      }
+    }
+  }
+}
+
+// segnare a mano una rete come pubblicata, dall'admin (la pagina del telefono usa la stessa funzione)
+export async function segnaAdmin(env, corpo, email) {
+  await tabella(env.DB);
+  const x = await segna(env, String(corpo?.id || ''), String(corpo?.rete || ''), corpo?.link, email);
+  return json(x, x.ok ? 200 : 409);
 }
 
 // le programmate su YouTube: passata l'ora si controlla che il video sia pubblico e si salva il link vero

@@ -13,7 +13,8 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
-import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
+import { paginaPubblica } from './avvisi.js';
+import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -81,6 +82,8 @@ async function servi(req, env, ctx) {
   // la chiave pubblica sta nella variabile MCP_REGISTRY_AUTH di wrangler.jsonc, la privata solo sul Mac
   if (p === '/.well-known/mcp-registry-auth' && env.MCP_REGISTRY_AUTH) return new Response(env.MCP_REGISTRY_AUTH, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (p === '/api/evento') return evento(req, env);
+  // la pagina per pubblicare dal telefono (worker/avvisi.js, 30/11/2026): protetta dal token firmato del messaggio, niente Access
+  if (p.startsWith('/pubblica/')) return paginaPubblica(req, env);
   // il ritorno da TikTok dopo «Collega TikTok» (worker/pubblica.js): solo con uno stato nostro, se no la home normale
   if (p === '/' && url.searchParams.has('state')) { const r = await ritornoTiktok(env, url); if (r) return r; }
   if (p === '/api/collega/facebook') return (await ritornoFacebook(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
@@ -402,6 +405,7 @@ async function admin(req, env, url, email, ctx) {
   if (via === 'social-coda') return codaSocial(env, String(q.get('id') || ''));
   if (via === 'social-annulla' && req.method === 'POST') return annullaSocial(env, corpo);
   if (via === 'social-programma-tutto' && req.method === 'POST') return programmaTuttoSocial(env, ctx, corpo, email);
+  if (via === 'social-segna' && req.method === 'POST') return segnaSocial(env, corpo, email);
   if (via === 'social-preferenze') return preferenzeSocial(env, req.method === 'POST' ? corpo : null, email);
   if (via === 'tiktok-collega' && req.method === 'POST') return collegaTiktok(env, email);
   if (via === 'youtube-collega' && req.method === 'POST') return collegaYoutube(env, email);
@@ -594,7 +598,8 @@ async function admin(req, env, url, email, ctx) {
     ]);
     // i post usciti dalla coda (29/11/2026): per la dashboard, quando e dove è uscito ogni post pubblicato da qui
     // (le bozze di TikTok no: arrivano nell'app, escono quando il PO le pubblica dal telefono)
-    const usciti = await tutti("SELECT post, rete, link, aggiornato_il FROM social_coda WHERE stato = 'fatto' AND NOT (rete = 'tiktok' AND passo LIKE 'bozza:%') ORDER BY aggiornato_il DESC LIMIT 300").catch(vuoto);
+    const usciti = await tutti("SELECT post, rete, link, aggiornato_il, quando, fascia FROM social_coda WHERE stato = 'fatto' AND NOT (rete = 'tiktok' AND passo LIKE 'bozza:%') ORDER BY aggiornato_il DESC LIMIT 300")
+      .catch(() => tutti("SELECT post, rete, link, aggiornato_il FROM social_coda WHERE stato = 'fatto' ORDER BY aggiornato_il DESC LIMIT 300")).catch(vuoto);
     return json({ profili, storico, video, usciti });
   }
 
