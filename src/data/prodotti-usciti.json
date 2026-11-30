@@ -1,0 +1,53 @@
+{
+ "_nota": "Prodotti usciti dal catalogo: id → marca, nome, indirizzo. Li scrive scripts/catalogo/al_sito.py quando un prodotto esce; servono all'admin per dare un nome ai clic vecchi. Si aggiunge e basta.",
+ "usciti": {
+  "lk-185262": {
+   "brand": "Pharma Nord",
+   "name": "Bio-Selenio +",
+   "slug": "integratore-bio-selenio-zinco",
+   "uscito": "2026-11-30"
+  },
+  "lk-198558": {
+   "brand": "Sesderma",
+   "name": "Sensyses",
+   "slug": "lozione-sensyses",
+   "uscito": "2026-11-30"
+  },
+  "lk-308707": {
+   "brand": "Solgar",
+   "name": "L-cisteina",
+   "slug": "integratore-l-cisteina",
+   "uscito": "2026-11-30"
+  },
+  "lk-326298": {
+   "brand": "La Roche-Posay",
+   "name": "Toleriane",
+   "slug": "detergente-toleriane",
+   "uscito": "2026-11-30"
+  },
+  "lk-466090": {
+   "brand": "Ducray",
+   "name": "Keracnyl Crema",
+   "slug": "crema-keracnyl",
+   "uscito": "2026-11-30"
+  },
+  "lk-747205": {
+   "brand": "Caudalie",
+   "name": "Vinoperfect Crema",
+   "slug": "crema-vinoperfect-ricarica",
+   "uscito": "2026-11-30"
+  },
+  "lk-882429": {
+   "brand": "Filorga",
+   "name": "Age-Purify",
+   "slug": "siero-age-purify",
+   "uscito": "2026-11-30"
+  },
+  "lk-909980": {
+   "brand": "Eucerin",
+   "name": "Epigenetic Hyaluron-Filler",
+   "slug": "crema-solare-epigenetic-hyaluron-filler",
+   "uscito": "2026-11-30"
+  }
+ }
+}

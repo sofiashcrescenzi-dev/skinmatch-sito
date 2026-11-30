@@ -84,7 +84,7 @@ export function Colonne({ titolo, dati, serie, formato = numero, altezza = 120, 
   );
 }
 
-export type Riga = { k: string; nome: string; valore: number; sotto?: string; colore?: string; testo?: string }; // testo: il numero già scritto (es. «≈ 3»)
+export type Riga = { k: string; nome: string; valore: number; sotto?: string; colore?: string; testo?: string; link?: string }; // testo: il numero già scritto (es. «≈ 3»); link: la riga si apre (30/11/2026)
 export function Barre({ titolo, righe, formato = numero, colore = 'var(--f4)', nota, vuoto = 'Ancora niente.' }:
   { titolo?: string; righe: Riga[]; formato?: (x: number) => string; colore?: string; nota?: ReactNode; vuoto?: string }) {
   const { box, mostra, nascondi, riquadro } = useRiquadro();
@@ -98,14 +98,18 @@ export function Barre({ titolo, righe, formato = numero, colore = 'var(--f4)', n
       {titolo && <figcaption><b>{titolo}</b></figcaption>}
       {!righe.length ? <p className="piccolo">{vuoto}</p> : (
         <div ref={box} className="graf-barre" onPointerLeave={nascondi}>
-          {righe.map((r) => (
-            <div key={r.k} tabIndex={0} aria-label={`${r.nome}: ${(r.testo ?? formato(r.valore))}${r.sotto ? `, ${r.sotto}` : ''}`}
-              onPointerEnter={(e) => mostra(e, contenuto(r))} onPointerMove={(e) => mostra(e, contenuto(r))} onPointerDown={(e) => mostra(e, contenuto(r))}
-              onFocus={(e) => mostra(e, contenuto(r))} onBlur={nascondi}>
+          {righe.map((r) => {
+            const etichetta = `${r.nome}: ${(r.testo ?? formato(r.valore))}${r.sotto ? `, ${r.sotto}` : ''}`;
+            const dentro = <>
               <i aria-hidden="true" style={{ width: `${max ? Math.max(1.5, ((r.valore || 0) / max) * 100) : 0}%`, background: r.colore || colore }} />
               <span>{r.nome}</span><b>{(r.testo ?? formato(r.valore))}</b>
-            </div>
-          ))}
+            </>;
+            const ev = { onPointerEnter: (e: PE<HTMLElement>) => mostra(e, contenuto(r)), onPointerMove: (e: PE<HTMLElement>) => mostra(e, contenuto(r)), onFocus: (e: FE<HTMLElement>) => mostra(e, contenuto(r)), onBlur: nascondi };
+            // con il link (30/11/2026, il PO: «se clicco poi rimandasse al link del prodotto») la riga apre la pagina, in un'altra scheda
+            return r.link
+              ? <a key={r.k} href={r.link} target="_blank" rel="noopener" aria-label={`${etichetta} (apre la pagina)`} {...ev}>{dentro}</a>
+              : <div key={r.k} tabIndex={0} aria-label={etichetta} {...ev} onPointerDown={(e) => mostra(e, contenuto(r))}>{dentro}</div>;
+          })}
           {riquadro}
         </div>
       )}

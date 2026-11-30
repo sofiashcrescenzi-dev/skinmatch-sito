@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { TEST, BIOTIPI } from '@/lib/dati';
 import { PRODOTTI, euro } from '@/lib/catalogo';
+import USCITI from '@/data/prodotti-usciti.json';
 import { useApi, Titolo, Vuoto } from './base';
 import { Colonne as Grafico, Barre } from './grafici';
 import Visibilita from './Visibilita';
@@ -36,9 +37,13 @@ function Colonne({ righe, tipo, giorni, da, nome = tipo, colore = 'var(--f4)' }:
 }
 
 // le classifiche a barre (19/11/2026): il numero si legge accanto, e al passaggio anche la quota sul totale
-function Tabella({ titolo, righe, nome, colonna = 'Clic' }: { titolo: string; righe: [string, number][]; nome?: (k: string) => string; colonna?: string }) {
-  return <Barre titolo={titolo} righe={righe.slice(0, 15).map(([k, n]) => ({ k, nome: nome ? nome(k) : k, valore: n, sotto: colonna.toLowerCase() }))} />;
+function Tabella({ titolo, righe, nome, colonna = 'Clic', link }: { titolo: string; righe: [string, number][]; nome?: (k: string) => string; colonna?: string; link?: (k: string) => string | undefined }) {
+  return <Barre titolo={titolo} righe={righe.slice(0, 15).map(([k, n]) => ({ k, nome: nome ? nome(k) : k, valore: n, sotto: colonna.toLowerCase(), link: link?.(k) }))} />;
 }
+// il prodotto di un clic, anche se nel frattempo è uscito dal catalogo (30/11/2026: si vedevano i codici «lk-…»):
+// il nome dal catalogo di oggi o dall'archivio dei prodotti usciti; la pagina è /catalogo/<indirizzo> (le uscite rinviano)
+const USCITI_ID = (USCITI as { usciti: Record<string, { brand?: string; name?: string; slug?: string }> }).usciti;
+const prodottoDi = (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? { nome: `${p.brand} · ${p.name}`, slug: p.slug } : USCITI_ID[id] ? { nome: `${USCITI_ID[id].brand} · ${USCITI_ID[id].name} (non più in catalogo)`, slug: USCITI_ID[id].slug } : null; };
 
 const GIORNI = [7, 30, 90];
 // le famiglie delle fonti (src/components/Arrivi.tsx, worker FONTI)
@@ -55,7 +60,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
   const cruscotto = useApi<{ ultimo: { dati: Cruscotto } | null }>(vista === 'traffico' ? '/api/admin/documento?tipo=cruscotto' : null);
   const r = api.dati?.righe || [];
   const vendite = api.dati?.vendite || [];
-  const nomeProdotto = useMemo(() => (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? `${p.brand} · ${p.name}` : id; }, []);
+  const nomeProdotto = useMemo(() => (id: string) => prodottoDi(id)?.nome || `Prodotto non più in catalogo (${id})`, []);
   const scelta = (
     <div className="riga-chip">{GIORNI.map((g) => <button key={g} type="button" className="chip" aria-pressed={giorni === g} onClick={() => setGiorni(g)}>Ultimi {g} giorni</button>)}</div>
   );
@@ -157,7 +162,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
           <Tabella titolo="Negozi" righe={perChiave(r, 'clic_negozio')} />
           <Tabella titolo="Pagine da cui si clicca" righe={perChiave(r, 'clic_da')} />
         </div>
-        <Tabella titolo="Prodotti più cliccati" righe={perChiave(r, 'clic')} nome={nomeProdotto} />
+        <Tabella titolo="Prodotti più cliccati" righe={perChiave(r, 'clic')} nome={nomeProdotto} link={(id) => { const s = prodottoDi(id)?.slug; return s ? `/catalogo/${s}` : undefined; }} />
       </section>
 
       <section className="pila" style={{ ['--gap' as string]: '12px' }}>

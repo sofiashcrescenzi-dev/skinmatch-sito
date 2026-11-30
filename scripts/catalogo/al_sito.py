@@ -720,6 +720,18 @@ def main(candidati=None):
             'formati': list(misure.values()) if len(misure) > 1 else [], 'confronto': conf.get(s['id'], {}),
         }
     prodotti.sort(key=lambda p: (p['category'], p['brand'], p['name']))
+    # i prodotti che escono dal catalogo restano nell'archivio con nome e indirizzo (30/11/2026: l'admin mostrava i
+    # codici «lk-…» per i clic su prodotti usciti); si aggiunge e basta
+    if vecchio.exists():
+        usciti_f = R / 'src' / 'data' / 'prodotti-usciti.json'
+        archivio = json.loads(usciti_f.read_text()) if usciti_f.exists() else {'_nota': "Prodotti usciti dal catalogo: id → marca, nome, indirizzo. Li scrive scripts/catalogo/al_sito.py quando un prodotto esce; servono all'admin per dare un nome ai clic vecchi. Si aggiunge e basta.", 'usciti': {}}
+        restano = {p['id'] for p in prodotti}
+        oggi = __import__('datetime').date.today().isoformat()
+        for p in json.loads(vecchio.read_text())['prodotti']:
+            if p['id'] not in restano and p['id'] not in archivio['usciti']:
+                archivio['usciti'][p['id']] = {'brand': p.get('brand'), 'name': p.get('name'), 'slug': p.get('slug'), 'uscito': oggi}
+        archivio['usciti'] = dict(sorted(archivio['usciti'].items()))
+        usciti_f.write_text(json.dumps(archivio, ensure_ascii=False, indent=1) + '\n')
     (R / 'src' / 'data' / 'prodotti.json').write_text(json.dumps({'_nota': f'La selezione dalle schede di {neg} (scripts/catalogo/al_sito.py). Non si modifica a mano: si rigenera.', '_aggiornato': __import__('datetime').date.today().isoformat(), 'prodotti': prodotti}, ensure_ascii=False, separators=(',', ':')))
     (R / 'src' / 'data' / 'schede.json').write_text(json.dumps({'_nota': 'Le schede per esteso delle pagine prodotto (scripts/catalogo/al_sito.py), lette solo nella build. Non si modifica a mano.', 'schede': pagine}, ensure_ascii=False, separators=(',', ':')))
     print('confronti: più ricco', sum(1 for c in conf.values() if 'ricco' in c), '· più economico', sum(1 for c in conf.values() if 'economico' in c), '· misure unite', sum(1 for p in pagine.values() if p['formati']))
