@@ -85,6 +85,70 @@ def awin(token, giorni=90):
     return out
 
 
+# ⚠️ I CLIC DELLE RETI (4/12/2026, il PO: «sì, adesso», coi suoi strumenti). Le vendite c'erano, i clic no: senza, non si
+# sa se un negozio non vende perché nessuno clicca o perché chi clicca non compra. Ogni mattina gli ultimi 7 giorni,
+# per giorno, rete e negozio, nella tabella clic_reti di skinmatch-dati. Awin (conto SKINMATCH: report per negozio),
+# TradeTracker (sito 519005: getReportCampaign), Adtraction (canale di Skinmatch: un clic per riga da /v2/partner/clicks/).
+GIORNI_CLIC = 7
+
+
+def clic_reti(s):
+    oggi = dt.date.today()
+    giorni = [(oggi - dt.timedelta(days=k)).isoformat() for k in range(1, GIORNI_CLIC + 1)]
+    righe = {}
+
+    def somma(g, rete, negozio, clic, vendite=None, comm=None):
+        k = (g, rete, negozio or '')
+        x = righe.setdefault(k, [0, 0, 0.0])
+        x[0] += int(clic or 0); x[1] += int(vendite or 0); x[2] += float(comm or 0)
+
+    if s.get('AWIN_API_TOKEN'):
+        try:
+            conti = [str(a['accountId']) for a in _awin('/accounts?type=publisher', s['AWIN_API_TOKEN']).get('accounts', [])
+                     if 'skinmatch' in (a.get('accountName') or '').lower()]
+            for pub in conti:
+                for g in giorni:
+                    for r in _awin(f'/publishers/{pub}/reports/advertiser?startDate={g}&endDate={g}&region=IT&timezone=Europe/Berlin',
+                                   s['AWIN_API_TOKEN']) or []:
+                        somma(g, 'Awin', r.get('advertiserName'), r.get('clicks'), r.get('totalNo'), r.get('totalComm'))
+        except Exception as e:                                  # noqa: BLE001
+            print(f'clic Awin: {type(e).__name__} {getattr(e, "code", "")}')
+    if s.get('TRADETRACKER_CUSTOMER_ID') and s.get('TRADETRACKER_PASSPHRASE'):
+        try:
+            import tradetracker
+            t = tradetracker.Sessione(s['TRADETRACKER_CUSTOMER_ID'], s['TRADETRACKER_PASSPHRASE'])
+            for sito in tradetracker.siti(t):
+                for g in giorni:
+                    for r in t.lista('getReportCampaign', [('affiliateSiteID', sito.get('ID')), ('options', {'dateFrom': g, 'dateTo': g})]):
+                        d = r.get('reportData') or {}
+                        somma(g, 'TradeTracker', (r.get('campaign') or {}).get('name'), tradetracker._num(d.get('uniqueClickCount')),
+                              tradetracker._num(d.get('saleCount')), tradetracker._num(d.get('totalCommission')))
+        except Exception as e:                                  # noqa: BLE001
+            print(f'clic TradeTracker: {type(e).__name__} {str(e)[:100]}')
+    if s.get('ADTRACTION_TOKEN'):
+        try:
+            corpo = json.dumps({'fromDate': giorni[-1] + 'T00:00:00+0100', 'toDate': oggi.isoformat() + 'T23:59:59+0100', 'currency': 'EUR'}).encode()
+            req = urllib.request.Request(f"https://api.adtraction.com/v2/partner/clicks/?token={s['ADTRACTION_TOKEN']}", data=corpo,
+                                         headers={'Content-Type': 'application/json', 'Accept': 'application/json'})
+            risposta = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
+            for c in risposta if isinstance(risposta, list) else []:     # senza clic Adtraction risponde con un messaggio
+                g = str(c.get('clickDate') or '')[:10]
+                if g and g < oggi.isoformat():
+                    somma(g, 'Adtraction', c.get('programName'), 1)
+        except Exception as e:                                  # noqa: BLE001
+            print(f'clic Adtraction: {type(e).__name__} {getattr(e, "code", "")}')
+    sql('CREATE TABLE IF NOT EXISTS clic_reti (giorno TEXT NOT NULL, rete TEXT NOT NULL, negozio TEXT NOT NULL, clic INTEGER, '
+        'vendite INTEGER, commissione REAL, aggiornato TEXT, PRIMARY KEY (giorno, rete, negozio))')
+    for (g, rete, negozio), (c, v, comm) in righe.items():
+        sql(f"INSERT INTO clic_reti (giorno, rete, negozio, clic, vendite, commissione, aggiornato) VALUES ({L(g)}, {L(rete)}, {L(negozio)}, "
+            f"{c}, {v}, {round(comm, 2)}, datetime('now')) ON CONFLICT (giorno, rete, negozio) DO UPDATE SET clic = excluded.clic, "
+            "vendite = excluded.vendite, commissione = excluded.commissione, aggiornato = excluded.aggiornato")
+    tot = {}
+    for (g, rete, _), (c, _v, _x) in righe.items():
+        tot[rete] = tot.get(rete, 0) + c
+    print(f'clic delle reti in {GIORNI_CLIC} giorni: {tot or "nessuno"}')
+
+
 def main():
     s = segreti()
     vendite = []
@@ -110,6 +174,7 @@ def main():
             vendite += vt
         except Exception as e:
             print(f'TradeTracker: {type(e).__name__} {str(e)[:120]}')
+    clic_reti(s)
     for v in vendite:
         sql(f"INSERT INTO vendite (id, rete, negozio, data, importo, commissione, stato, subid) VALUES ({', '.join(L(v[k]) for k in ('id', 'rete', 'negozio', 'data', 'importo', 'commissione', 'stato', 'subid'))}) "
             f"ON CONFLICT (id) DO UPDATE SET stato = excluded.stato, commissione = excluded.commissione, importo = excluded.importo, aggiornato_il = datetime('now')")

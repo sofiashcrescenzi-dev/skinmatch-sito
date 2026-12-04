@@ -84,7 +84,8 @@ case "$AGENTE${COMPITO:+-$COMPITO}" in
   #    alle 8. I launchd com.skinmatch.squadra.pubblica e .pubblica-approvati sono spenti (launchctl disable): se il
   #    flusso si rompe, si riaccendono con launchctl enable + bootstrap e qui si rimette «$SM/pubblica.py --approvati».
   mattina)
-    $SM/vendite.py; python3 "$SM_DIR/scripts/catalogo/aggiorna.py" ;;
+    # dal 4/12/2026 anche i clic delle reti (in vendite.py) e i social fermi da più di 26 ore (segnalazione in admin)
+    $SM/vendite.py; $SM/controllo_social.py; python3 "$SM_DIR/scripts/catalogo/aggiorna.py" ;;
   pubblica)
     echo "turno pubblica: dal 24/11/2026 pubblica GitHub (flusso Redazione), qui non si fa niente" ;;
   zeno-rivista)
