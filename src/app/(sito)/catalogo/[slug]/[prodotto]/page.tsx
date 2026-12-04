@@ -13,6 +13,10 @@ import InfoNegozio from '@/components/InfoNegozio';
 import { Invito, Stendi } from '@/components/Inviti';
 import { LAVORO, percheSimile } from '@/lib/simili';
 import { grafo } from '@/lib/jsonld';
+import { offerteDi } from '@/lib/offerte';
+import ESAURITI from '@/data/esauriti.json';
+import { categoriaDi as categoriaDiEsaurito } from '@/lib/indirizzo';
+import type { Product } from '@/lib/products';
 
 // LA PAGINA DI UN PRODOTTO, /catalogo/<categoria>/<oggetto>: la scheda per esteso, come nel prototipo
 // di Skinmatch (passaggio, pelle, attivi, forza, gravidanza, sole, texture, prezzo), con le misure,
@@ -20,12 +24,34 @@ import { grafo } from '@/lib/jsonld';
 // I dati: src/data/prodotti.json e src/data/schede.json (scripts/catalogo/al_sito.py).
 // Un prodotto che esce dal catalogo non lascia un 404: il Worker rinvia alla sua categoria.
 
+// ⚠️ LE PAGINE ESAURITE (4/12/2026, Federico: «un prodotto che esce dal catalogo resta una pagina "Esaurito" con le
+// alternative, senza prezzo, e torna normale se un negozio lo rivende»): src/data/esauriti.json, scritto da al_sito.py.
+// Stesso indirizzo di prima, niente prezzo né «Acquista»; sotto, almeno cinque prodotti in vendita dello stesso passaggio.
+type Esaurito = Product & { uscito?: string };
+const ESAURITE: Esaurito[] = Object.values((ESAURITI as unknown as { esauriti: Record<string, Esaurito> }).esauriti || {})
+  .map((e) => ({ ...e, price: 0, affiliateUrl: '#' } as Esaurito))
+  .filter((e) => e.slug && categoriaDiEsaurito(e) && !PRODOTTI.some((p) => p.slug === e.slug));
+const esauritaPer = (slug: string, oggetto: string) => ESAURITE.find((e) => e.slug === oggetto && categoriaDiEsaurito(e)?.id === slug);
+
 export function generateStaticParams() {
-  return PRODOTTI.filter((p) => p.slug && categoriaDi(p)).map((p) => ({ slug: categoriaDi(p)!.id, prodotto: p.slug! }));
+  return [
+    ...PRODOTTI.filter((p) => p.slug && categoriaDi(p)).map((p) => ({ slug: categoriaDi(p)!.id, prodotto: p.slug! })),
+    ...ESAURITE.map((e) => ({ slug: categoriaDiEsaurito(e)!.id, prodotto: e.slug! })),
+  ];
 }
 export const dynamicParams = false;
 
 const trova = (slug: string, oggetto: string) => PRODOTTI.find((p) => p.slug === oggetto && categoriaDi(p)?.id === slug);
+
+// le alternative di un esaurito: stessa categoria e stesso passaggio, prima chi lavora sulle stesse cose e ha gli stessi
+// attivi, poi la scheda più ricca; almeno cinque (se il passaggio ne ha meno, si completa con la categoria)
+function alternativeDi(e: Esaurito): Prodotto[] {
+  const att = new Set((e.scheda?.attivi || []).map((a) => a.nome));
+  const lav = new Set(e.scheda?.lavoro || []);
+  const voto = (p: Prodotto) => (p.scheda?.passaggio === e.scheda?.passaggio ? 10 : 0) + (p.brand === e.brand ? 3 : 0)
+    + (p.scheda?.attivi || []).filter((a) => att.has(a.nome)).length * 2 + (p.scheda?.lavoro || []).filter((l) => lav.has(l)).length + (p.scheda?.valore || 0) / 100;
+  return PRODOTTI.filter((p) => p.category === e.category && !p.fuoriTest).map((p) => ({ p, v: voto(p) })).sort((a, b) => b.v - a.v).slice(0, 8).map((x) => x.p);
+}
 
 const PASSAGGIO: Record<string, [string, string]> = {
   detergente: ['Detersione', 'sulla pelle bagnata, poi si risciacqua'],
@@ -87,6 +113,8 @@ const MANCA: Record<string, string> = { inci: 'l’elenco degli ingredienti', pr
 export async function generateMetadata({ params }: { params: Promise<{ slug: string; prodotto: string }> }): Promise<Metadata> {
   const { slug, prodotto } = await params;
   const p = trova(slug, prodotto);
+  const es = p ? undefined : esauritaPer(slug, prodotto);
+  if (es) return { title: `${es.brand} ${es.name}: esaurito`, description: `${es.brand} ${es.name} oggi non lo vende nessuno dei nostri negozi. Le alternative dello stesso passaggio, in vendita.`.slice(0, 158), alternates: { canonical: `/catalogo/${slug}/${prodotto}` }, openGraph: { images: es.image ? [es.image] : undefined } };
   if (!p) return {};
   const x = estesa(p.id);
   const pas = PASSAGGIO[p.scheda?.passaggio || '']?.[0] || categoriaDi(p)?.nome || '';
@@ -112,8 +140,13 @@ const elenca = (v: string[]) => { const t = v.length > 1 ? `${v.slice(0, -1).joi
 export default async function ProdottoPage({ params }: { params: Promise<{ slug: string; prodotto: string }> }) {
   const { slug, prodotto } = await params;
   const p = trova(slug, prodotto);
-  if (!p) notFound();
+  if (!p) {
+    const es = esauritaPer(slug, prodotto);
+    if (es) return <PaginaEsaurita e={es} slug={slug} />;
+    notFound();
+  }
   const x = estesa(p.id);
+  const offerte = offerteDi(p);
   const s = p.scheda;
   const cat = CATALOGO.categorie.find((c) => c.id === slug)!;
   const dove = negozio(p);
@@ -159,6 +192,26 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
           <p className="piccolo" style={{ maxWidth: '52ch' }}>{dove ? `Si compra su ${dove}. ` : ''}Il link è di affiliazione: se compri, Skinmatch riceve una piccola commissione. Il prezzo per te non cambia e non decide cosa consigliamo.</p>
         </div>
       </header>
+
+      {/* ⚠️ TUTTE LE OFFERTE (4/12/2026, Federico: «mostra tutti come alternative dal meno costoso al più costoso nella loro
+          scheda prodotto come avviene anche sugli altri»): l'ordine lo dà al_sito.py (prezzo più la spedizione di un pezzo) */}
+      {offerte.length > 1 && (
+        <section className="pila p-sez" aria-labelledby="offerte">
+          <h2 id="offerte" className="titolo-3">Dove si compra · {offerte.length} negozi</h2>
+          <ol className="misure offerte">
+            {offerte.map((o, i) => (
+              <li key={o.negozio}>
+                <span className="pila" style={{ ['--gap' as string]: '4px' }}>
+                  <span><b>{o.negozio}</b>{i === 0 ? <span className="chip tenue offerta-prima">il più conveniente</span> : null}</span>
+                  <InfoNegozio negozio={o.negozio} prezzo={o.prezzo} breve />
+                </span>
+                <Campione href={o.link} prezzo={o.prezzo} dove={o.negozio} id={p.id} da={`prodotto-${p.slug}-offerta`} />
+              </li>
+            ))}
+          </ol>
+          <p className="piccolo">Dal più conveniente al più caro: il prezzo, più la spedizione di un pezzo quando il negozio la dichiara. Prezzi dei negozi all’ultimo aggiornamento.</p>
+        </section>
+      )}
 
       {rm?.prodotto && sofia && (
         <section className="recensione-medico pila" aria-labelledby="recensione" style={{ ['--gap' as string]: '10px' }}>
@@ -288,7 +341,9 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
         '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, url,
         ...(rm?.prodotto ? { review: { '@type': 'Review', author: { '@type': 'Person', name: 'Sofia Crescenzi', jobTitle: 'Medico estetico', url: 'https://sofiacrescenzi.it' }, reviewBody: rm.prodotto, ...(rm.data ? { datePublished: rm.data } : {}) } } : {}),
         ...(p.image ? { image: p.image } : {}), description: p.description,
-        offers: { '@type': 'Offer', price: minimo.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url },
+        offers: offerte.length > 1
+          ? { '@type': 'AggregateOffer', lowPrice: Math.min(...offerte.map((o) => o.prezzo)).toFixed(2), highPrice: Math.max(...offerte.map((o) => o.prezzo)).toFixed(2), offerCount: offerte.length, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url }
+          : { '@type': 'Offer', price: minimo.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url },
       }, {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Catalogo', item: 'https://skinmatch.it/catalogo' },
@@ -335,5 +390,70 @@ function Confronto({ p, etichetta, questo, rispetto }: { p: Prodotto; etichetta:
         </p>
       )}
     </div>
+  );
+}
+
+// LA PAGINA DI UN ESAURITO (4/12/2026): «Esaurito» grande, nessun prezzo, subito le alternative in vendita, poi la scheda
+// (secondaria). Torna una scheda normale da sola quando un negozio lo rivende (al_sito.py lo toglie da esauriti.json).
+function PaginaEsaurita({ e, slug }: { e: Esaurito; slug: string }) {
+  const cat = CATALOGO.categorie.find((c) => c.id === slug)!;
+  const alt = alternativeDi(e);
+  const pas = PASSAGGIO[e.scheda?.passaggio || ''];
+  const url = `https://skinmatch.it/catalogo/${slug}/${e.slug}`;
+  return (
+    <main className="contenitore sezione pila esaurita" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
+      <nav className="piccolo briciole" aria-label="Dove sei">
+        <Link href="/catalogo">Catalogo</Link><span aria-hidden="true">/</span><Link href={`/catalogo/${cat.id}`}>{cat.nome}</Link>
+      </nav>
+      <header className="p-testa">
+        <div className="p-foto esaurita-foto"><FotoProdotto src={e.image} alt={`${e.brand} ${e.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
+        <div className="pila" style={{ ['--gap' as string]: '14px' }}>
+          <span className="etichetta">{paginaMarca(e.brand) ? <Link href={paginaMarca(e.brand)!}>{e.brand}</Link> : e.brand}{pas ? ` · ${pas[0]}` : ''}</span>
+          <h1 className="titolo-2" style={{ fontSize: 'clamp(28px, 4.4vw, 44px)' }}>{e.name}</h1>
+          {e.subtitle && <p className="p-sottotitolo">{e.subtitle}</p>}
+          <p className="esaurito-scritta">Esaurito</p>
+          <p className="testo" style={{ maxWidth: '52ch' }}>Oggi nessuno dei nostri negozi lo vende. Se torna disponibile, questa pagina torna con il prezzo e il negozio. Qui sotto, prodotti in vendita che fanno lo stesso passaggio.</p>
+        </div>
+      </header>
+      {alt.length > 0 && (
+        <section className="pila p-sez" aria-labelledby="alternative">
+          <h2 id="alternative" className="titolo-3">Le alternative in vendita</h2>
+          <div className="scorri-alternative">
+            {alt.map((q) => (
+              <Link key={q.id} href={indirizzo(q)!} className="carta pila alternativa-esaurito" style={{ ['--gap' as string]: '8px' }}>
+                <FotoProdotto src={q.image} alt="" variante="mini" tono={tonoProdotto(categoriaDi(q)?.id)} />
+                <span className="marca">{q.brand}</span>
+                <span className="nome">{q.name}</span>
+                {q.subtitle && <span className="piccolo">{q.subtitle}</span>}
+                <span className="piccolo"><b>{euro(q.price)}</b> · {negozio(q)}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="pila p-sez" aria-labelledby="scheda-esaurita">
+        <h2 id="scheda-esaurita" className="titolo-3">Com’era fatto</h2>
+        <dl className="voci">
+          {pas && <div><dt>Passaggio</dt><dd>{pas[0]}</dd></div>}
+          {e.scheda?.attivi?.length ? <div><dt>Attivi principali</dt><dd><ConTermini testo={e.scheda.attivi.map((a) => a.nome + perc(a.perc)).join(', ')} /></dd></div> : null}
+          {e.scheda?.misura ? <div><dt>Formato</dt><dd>{`${String(e.scheda.misura.valore).replace('.', ',')} ${e.scheda.misura.unita}`}</dd></div> : null}
+        </dl>
+        {e.description && <p className="testo" style={{ maxWidth: '68ch' }}>{e.description}</p>}
+      </section>
+      <section className="carta pila p-fine" style={{ ['--gap' as string]: '12px' }}>
+        <h2 className="titolo-3">Va bene per la tua pelle?</h2>
+        <p className="piccolo" style={{ maxWidth: '52ch' }}>Il test ti dice che tipo di pelle hai e ti dà una routine con i prodotti in vendita adatti a te.</p>
+        <div className="riga-inviti"><Invito href="/test">Fai il test</Invito><Stendi href={`/catalogo/${cat.id}`}>Gli altri della categoria</Stendi></div>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{
+        '@context': 'https://schema.org', '@type': 'Product', name: e.name, brand: { '@type': 'Brand', name: e.brand }, url, ...(e.image ? { image: e.image } : {}), description: e.description,
+      }, {
+        '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Catalogo', item: 'https://skinmatch.it/catalogo' },
+          { '@type': 'ListItem', position: 2, name: cat.nome, item: `https://skinmatch.it/catalogo/${cat.id}` },
+          { '@type': 'ListItem', position: 3, name: e.name, item: url },
+        ],
+      }])).replace(/</g, '\\u003c') }} />
+    </main>
   );
 }

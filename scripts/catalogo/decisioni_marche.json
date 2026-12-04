@@ -1973,6 +1973,24 @@
     "Atobarrier 365",
     "Atobarrier365"
    ]
+  },
+  {
+   "marca": "CRLAB",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «mettili in catalogo ma per il momento non proporli con i test» (TradeTracker). Tricologia: anticaduta, seboregolatori, antiforfora.",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Laevia",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «mettili in catalogo ma per il momento non proporli con i test» (TradeTracker). Dermatite atopica e seborroica; Sofia la guarda prima dei test.",
+   "linee": [],
+   "fuori_test": true
   }
  ],
  "_nota_segmenti_1611": "16/11/2026 (Federico: «i filtri come alta cosmesi: elimina quelli che non servono e riempi quelli che ne hanno»): le marche capelli da farmacia e Acnemy in «Dermocosmesi da farmacia»; Kérastase e Lazartigue in «Premium e lusso»; Olaplex, Moroccanoil e Nioxin in «Professionale da salone»; Kao, Rohto e Hada Labo (giapponesi) in «J-beauty», non più K-beauty; Annemarie Börlind in «Naturale e clean». «vegana»: la marca dichiara vegana tutta la linea (con la fonte e le eccezioni): vale per ogni suo prodotto (al_sito.py)."

@@ -12,6 +12,11 @@ import { TEST, BIOTIPI, TAG_BIOTIPI, TERMINI, TERMINI_TUTTI, CATALOGO, ARTICOLI,
 import { PRODOTTI, prodottoPerId, indirizzo } from '../src/lib/catalogo';
 import { consiglia, profiloDi, delicato } from '../src/lib/motore';
 import { PRODUCTS } from '../src/lib/products';
+import { NEGOZI, negozioPerNome } from '../src/lib/dati';
+import { offerteDi, scegliNegozi, spedizione, TOLLERANZA } from '../src/lib/offerte';
+import { categoriaDi } from '../src/lib/indirizzo';
+import { FILE } from '../src/lib/sitemap';
+import fs from 'node:fs';
 
 let fermo = false;
 const regola = (nome: string, casi: string[], livello: 'BLOCCA' | 'AVVISA') => {
@@ -64,6 +69,32 @@ regola('prodotti senza immagine', PRODOTTI.filter((p) => !p.image).map((p) => p.
 regola('prodotti senza pagina (manca l\'indirizzo o la categoria)', PRODOTTI.filter((p) => !indirizzo(p)).map((p) => p.id), 'BLOCCA');
 regola('due prodotti con lo stesso indirizzo', Object.entries(PRODOTTI.reduce((m, p) => { const u = indirizzo(p); if (u) m[u] = (m[u] || 0) + 1; return m; }, {} as Record<string, number>)).filter(([, n]) => n > 1).map(([u]) => u), 'BLOCCA');
 
+// ⚠️ OFFERTE, GEMELLI, ESAURITI E INDIRIZZI (4/12/2026, Federico: «il guardiano deve fermare il giro se qualcosa
+// sfugge»). Un prodotto = una scheda (codice a barre mai doppio); le offerte dal più conveniente, solo da negozi attivi
+// dal 3,2%; una pagina esaurita non prende l'indirizzo di un prodotto in vendita; un indirizzo pubblicato non passa mai a
+// un altro prodotto (src/data/indirizzi-registro.json); la sitemap senza doppioni.
+console.log('Offerte, esauriti e indirizzi');
+const leggi = (f: string) => { try { return JSON.parse(fs.readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8')); } catch { return {}; } };
+const gtin = PRODOTTI.filter((p) => p.gtin).map((p) => p.gtin!);
+regola('due prodotti con lo stesso codice a barre (un prodotto = una scheda)', doppi(gtin).map((g) => `${g}: ${PRODOTTI.filter((p) => p.gtin === g).map((p) => p.id).join(' e ')}`), 'BLOCCA');
+regola('prodotti senza offerte', PRODOTTI.filter((p) => !offerteDi(p).length).map((p) => p.id), 'BLOCCA');
+const costoUno = (o: { negozio: string; prezzo: number }) => { const s = spedizione(o.negozio, o.prezzo); return o.prezzo + (s.dichiarata ? s.costo : 0); };
+regola('offerte non in ordine dal più conveniente', PRODOTTI.filter((p) => offerteDi(p).some((o, i, oo) => i > 0 && costoUno(o) + 0.005 < costoUno(oo[i - 1]))).map((p) => p.id), 'BLOCCA');
+regola('offerte da negozi spenti, sconosciuti o sotto il 3,2%', PRODOTTI.flatMap((p) => offerteDi(p).filter((o) => { const n = negozioPerNome(o.negozio); return !n || !n.attivo || (n.commissione != null && n.commissione < 3.2); }).map((o) => `${p.id}: ${o.negozio}`)), 'BLOCCA');
+regola('la scheda non ha il prezzo della sua prima offerta', PRODOTTI.filter((p) => p.offerte?.length && (p.price !== p.offerte[0].prezzo || p.merchant !== p.offerte[0].negozio)).map((p) => p.id), 'BLOCCA');
+const ESAU = Object.values((leggi('esauriti.json').esauriti || {}) as Record<string, { id: string; slug?: string; category: string }>);
+const vivi = new Set(PRODOTTI.map((p) => p.slug));
+regola('pagine esaurite con l\'indirizzo di un prodotto in vendita', ESAU.filter((e) => e.slug && vivi.has(e.slug)).map((e) => `${e.id}: ${e.slug}`), 'AVVISA');
+regola('pagine esaurite con lo stesso indirizzo', doppi(ESAU.map((e) => e.slug || '')).filter(Boolean), 'BLOCCA');
+regola('pagine esaurite senza categoria', ESAU.filter((e) => !categoriaDi({ ...(e as object), price: 0, affiliateUrl: '#' } as never)).map((e) => e.id), 'BLOCCA');
+regola('prodotti in vendita che sono anche esauriti', ESAU.filter((e) => PRODOTTI.some((p) => p.id === e.id)).map((e) => e.id), 'BLOCCA');
+const REG = (leggi('indirizzi-registro.json').indirizzi || {}) as Record<string, { id: string }>;
+const presi = [...PRODOTTI.map((p) => [p.slug, p.id]), ...ESAU.map((e) => [e.slug, e.id])].filter(([s, i]) => s && REG[s!] && REG[s!].id !== i);
+regola('indirizzi pubblicati passati a un altro prodotto (indirizzi congelati)', presi.map(([s, i]) => `${s}: era ${REG[s!].id}, ora ${i}`), 'BLOCCA');
+const mappa = Object.values(FILE).flatMap((f) => f().map((v) => v.url));
+regola('sitemap con indirizzi doppi', doppi(mappa), 'BLOCCA');
+regola('negozi attivi sotto il 3,2% di commissione', NEGOZI.negozi.filter((n) => n.attivo && n.commissione != null && n.commissione < 3.2).map((n) => n.nome), 'BLOCCA');
+
 console.log('Le nozioni');
 regola('identificativi doppi', doppi(NOZIONI.map((n) => n.id)), 'BLOCCA');
 regola('nozioni dopo una domanda che non c\'è', NOZIONI.filter((n) => !TEST.domande.some((d) => d.id === n.dopo)).map((n) => n.id), 'BLOCCA');
@@ -83,6 +114,7 @@ regola('articoli che citano prodotti che non ci sono', ARTICOLI.flatMap((a) => (
 console.log('Le persone tipo');
 const sbagliate: string[] = [];
 const pericoli: string[] = [];
+const carrelli: string[] = [];
 for (const per of TEST.persone) {
   const percorso = TEST.percorsi.find((p) => p.id === per.percorso);
   if (!percorso) { sbagliate.push(`${per.nome}: percorso ${per.percorso}`); continue; }
@@ -100,13 +132,19 @@ for (const per of TEST.persone) {
   for (const a of r.aree) for (const ps of a.passaggi) for (const s of [ps.consigliato, ps.alternativa].filter(Boolean)) {
     if (p.scelte.gravidanza === true && s!.prodotto.pregnancySafe !== true) pericoli.push(`${per.nome}: ${s!.prodotto.id} in gravidanza`);
     if (r.limiti.some((l) => l.area === a.area && l.solo_delicati) && !delicato(s!.prodotto, a.area)) pericoli.push(`${per.nome}: ${s!.prodotto.id} non delicato`);
+    if (s!.prodotto.fuoriTest) pericoli.push(`${per.nome}: ${s!.prodotto.id} è fuori dai test`);
   }
+  // il carrello (lib/offerte.ts): mai oltre il minimo più la tolleranza, e ogni prodotto ha il suo negozio
+  const roba = r.aree.flatMap((a) => a.passaggi.map((ps) => ps.consigliato.prodotto));
+  const c = scegliNegozi(roba);
+  if (roba.length && (!c || c.totale > c.minimo + TOLLERANZA(c.minimo) + 0.01 || roba.some((q) => !c.perProdotto[q.id]))) carrelli.push(per.nome);
 }
 // ⚠️ LE PERSONE TIPO AVVISANO, NON FERMANO (23/10/2026, Federico: «mandare online e poi fate check»). Sono il
 // controllo degli agenti sul metodo: se il test cambia e una persona tipo cambia biotipo, la pubblicazione va
 // online lo stesso e l'avviso resta nell'esito, da guardare dopo. La sicurezza (qui sotto) invece ferma.
 regola('persone tipo con un risultato diverso da quello atteso', sbagliate, 'AVVISA');
 regola('prodotti non sicuri consigliati', pericoli, 'BLOCCA');
+regola('carrelli sbagliati (oltre la tolleranza o senza negozio)', carrelli, 'BLOCCA');
 
 // ogni percorso deve dare almeno un prodotto per area, rispondendo sempre la prima risposta
 const vuoti: string[] = [];

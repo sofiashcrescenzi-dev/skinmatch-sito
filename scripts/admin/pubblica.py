@@ -36,7 +36,9 @@ TIPI = ['test', 'biotipi', 'glossario', 'catalogo', 'negozi', 'nozioni', 'chisia
 # ⚠️ indirizzi-vecchi.json lo scrive anche aggiorna.py (gli alias degli indirizzi dei prodotti
 # rinominati, 16/10): fuori da questo elenco la pubblicazione del catalogo restava «in attesa»
 # per sempre (17/10, dalle 8:41).
-CATALOGO_GENERATO = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json']
+CATALOGO_GENERATO = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json',
+                     # 4/12/2026: le pagine esaurite, il registro degli indirizzi, l'archivio dei prodotti usciti
+                     'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json']
 
 
 def run(*cmd, ok=True, **kw):

@@ -101,7 +101,7 @@
     "nota": "Corriere 5,99 € sotto i 59,90 €, InPost 3,99 €; gratis sopra i 59,90 € (condizioni sul sito, 30/10/2026)."
    },
    "codici": [],
-   "nota": "Awin, programma 113792 (Clubfarma IT), 7% dall'API Awin (30/10/2026). Il feed Awin è fermo al 05/06/2026: i prezzi si leggono sulle pagine del negozio una volta al mese (scripts/catalogo/prezzi_pagine.py, Federico 30/10) e valgono 40 giorni; senza prezzo controllato il prodotto non va sul sito. Entra solo con i prodotti scelti uno per uno; nel confronto con gli altri negozi conta anche la spedizione."
+   "nota": "Awin, programma 113792 (Clubfarma IT), 7%. Dal 4/12/2026 il feed Awin non è più fermo: prezzi uguali a TradeTracker e alle pagine controllate (523 su 523). Entrano Bioclin, Eubos e le marche decise (Federico, 4/12); nel confronto conta anche la spedizione."
   },
   {
    "id": "nahrin",
@@ -177,6 +177,96 @@
    },
    "codici": [],
    "nota": "Awin, programma 62723 (50 ml IT), 6-12% dall'API Awin (14/11/2026); approva solo il 42% delle vendite. Profumeria di nicchia e cosmesi: da qui Institut Esthederm, Bakel e Dermalogica, che avevamo deciso e non trovavamo, più alcune K-beauty. Prodotti scelti uno per uno (FEED_CINQUANTAML)."
+  },
+  {
+   "id": "saninforma",
+   "nome": "Saninforma",
+   "rete": "TradeTracker",
+   "commissione": 5,
+   "attivo": true,
+   "spedizione": {
+    "costo": null,
+    "gratis_da": 39,
+    "tempi": "",
+    "nota": "Gratis sopra i 39 € (pagina Spedizioni del negozio, 4/12/2026); il costo sotto soglia il sito non lo scrive."
+   },
+   "codici": [],
+   "nota": "TradeTracker, campagna 23875, 5%, cookie 60 giorni (4/12/2026). Entrano le marche decise; le marche nuove di qualità vanno al PO come proposta. Link riscritti su tc.tradetracker.net col sito 519005."
+  },
+  {
+   "id": "topfarmacia",
+   "nome": "Top Farmacia",
+   "rete": "Awin",
+   "commissione": 4.62,
+   "attivo": true,
+   "spedizione": {
+    "costo": 4.9,
+    "gratis_da": 19.9,
+    "tempi": "48/72 ore",
+    "nota": "4,90 € sotto i 19,90 €, gratis sopra (feed Awin e profilo del programma, 4/12/2026)."
+   },
+   "codici": [],
+   "nota": "Awin, programma 19342 (Top Farmacia IT), 4,62% su tutti i gruppi, approva il 98,6% (4/12/2026). Federico: «solo i brand che ci sono già o i famosi K-beauty e J-beauty»."
+  },
+  {
+   "id": "ideabellezza",
+   "nome": "Ideabellezza",
+   "rete": "TradeTracker",
+   "commissione": 7,
+   "attivo": true,
+   "spedizione": {
+    "costo": 4.99,
+    "gratis_da": 25,
+    "tempi": "2/3 giorni lavorativi",
+    "nota": "4,99 € sotto i 25 €, gratis sopra (feed del negozio, 4/12/2026)."
+   },
+   "codici": [],
+   "nota": "TradeTracker, campagna 22210, 7% (4/12/2026). Solo le marche di lusso decise: un sostituto più economico o più prodotti della marca (Federico, 4/12/2026)."
+  },
+  {
+   "id": "sabina",
+   "nome": "Sabina Store",
+   "rete": "TradeTracker",
+   "commissione": 3.5,
+   "attivo": true,
+   "spedizione": {
+    "costo": 7.5,
+    "gratis_da": 59,
+    "tempi": "4-8 giorni feriali",
+    "nota": "7,50 € sotto i 59 €, gratis sopra (feed del negozio, 4/12/2026)."
+   },
+   "codici": [],
+   "nota": "TradeTracker, campagna 33938, 3,5% (4/12/2026). «Solo allargamento della linea e alternative e dove costa meno» (Federico, 4/12/2026). Prezzi del feed fino al 5% diversi dalla pagina."
+  },
+  {
+   "id": "crlab",
+   "nome": "CRLAB",
+   "rete": "TradeTracker",
+   "commissione": 10.5,
+   "attivo": true,
+   "spedizione": {
+    "costo": 5.99,
+    "gratis_da": null,
+    "tempi": "",
+    "nota": "5,99 € (feed del negozio, 4/12/2026); la soglia della spedizione gratis non è dichiarata."
+   },
+   "codici": [],
+   "nota": "TradeTracker, campagna 38588, 10,5% (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Il prezzo del feed è il listino meno il 30%, che sulla pagina non si vede: da chiarire col negozio."
+  },
+  {
+   "id": "laevia",
+   "nome": "Laevia",
+   "rete": "TradeTracker",
+   "commissione": 5.6,
+   "attivo": true,
+   "spedizione": {
+    "costo": null,
+    "gratis_da": null,
+    "tempi": "",
+    "nota": "Non dichiarata nel feed (4/12/2026)."
+   },
+   "codici": [],
+   "nota": "TradeTracker, campagna 38172, 5,6%, cookie 15 giorni (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Fuori coprimaterassi e voci di servizio."
   }
  ]
 }

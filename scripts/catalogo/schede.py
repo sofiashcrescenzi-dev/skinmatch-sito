@@ -76,6 +76,20 @@ def dose_fuori(r):
     return None
 
 
+_NEL_SITO = None
+
+
+def marche_nel_sito():
+    """Le marche che hanno almeno un prodotto nel sito di oggi (src/data/prodotti.json), per Top Farmacia."""
+    global _NEL_SITO
+    if _NEL_SITO is None:
+        f = R / 'src' / 'data' / 'prodotti.json'
+        _NEL_SITO = {k(p['brand']) for p in json.loads(f.read_text())['prodotti']} if f.exists() else set()
+        # i nomi come li scrive la marca nel sito (Avène, La Roche-Posay) e come arrivano dai feed (Avene, La Roche Posay)
+        _NEL_SITO |= {x.replace(' ', '') for x in _NEL_SITO}
+    return _NEL_SITO
+
+
 def scegli(r, dec, negozio=None):
     """(tenere?, motivo, ruolo)"""
     # scelto a mano in decisioni_negozi.json: vale anche fuori dalle linee della marca (Arkorelax Melatonyl, 23/10)
@@ -89,6 +103,13 @@ def scegli(r, dec, negozio=None):
     # Yabro di IBSA o i Solgar per le articolazioni
     if negozio == 'astonfarma' and not scelto:
         return False, 'Astonfarma: solo i prodotti scelti uno per uno', None
+    # ⚠️ I NEGOZI NUOVI DEL 4/12/2026 (Federico, scelte sull'analisi dei feed): Ideabellezza solo per le marche di lusso
+    # decise («trovare un sostituto più economico o allargare l'offerta del brand»); Top Farmacia «solo i brand che ci
+    # sono già o i famosi K-beauty e J-beauty»: le marche con prodotti nel sito di oggi, o del segmento K-beauty o J-beauty.
+    if negozio == 'ideabellezza' and x['segmento'] != 'Premium e lusso' and not scelto:
+        return False, 'Ideabellezza: solo le marche di lusso decise', None
+    if negozio == 'topfarmacia' and x['segmento'] not in ('K-beauty', 'J-beauty') and k(r['marca']) not in marche_nel_sito() and k(r['marca']).replace(' ', '') not in marche_nel_sito() and k(x['marca']) not in marche_nel_sito() and not scelto:
+        return False, 'Top Farmacia: solo le marche già nel sito o K-beauty e J-beauty', None
     t = r['titolo'].lower()
     for motivo, rx in ESCLUSI:
         if re.search(rx, t):
@@ -143,7 +164,8 @@ def correggi(s, corr):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('negozio', choices=['liki24', 'farmaself', 'beautycos', 'astonfarma', 'stylevana', 'clubfarma', 'nahrin', 'cocunat', 'kiehls', 'yesstyle', 'cinquantaml'])
+    ap.add_argument('negozio', choices=['liki24', 'farmaself', 'beautycos', 'astonfarma', 'stylevana', 'clubfarma', 'nahrin', 'cocunat', 'kiehls', 'yesstyle', 'cinquantaml',
+                                        'saninforma', 'topfarmacia', 'ideabellezza', 'sabina', 'crlab', 'laevia'])
     ap.add_argument('--file')
     ap.add_argument('--arricchisci', action='store_true')
     a = ap.parse_args()

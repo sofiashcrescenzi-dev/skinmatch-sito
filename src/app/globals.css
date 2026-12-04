@@ -1171,3 +1171,14 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .condivisioni { display: grid; gap: 8px; }
 .condivisioni-voci { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .condivisioni-voci .bottone { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+
+/* LE OFFERTE, IL CARRELLO E LE PAGINE ESAURITE (4/12/2026) */
+.offerte { list-style: none; padding: 0; margin: 0; }
+.offerte > li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--riga); }
+.offerta-prima { margin-left: 8px; vertical-align: middle; }
+.dove-comprare { background: var(--velo); border-color: transparent; max-width: 72ch; }
+.esaurito-scritta { font-size: clamp(30px, 6vw, 52px); font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: var(--terra); margin: 4px 0 0; }
+.esaurita-foto { filter: grayscale(0.6); opacity: 0.85; }
+.scorri-alternative { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(220px, 72vw), 1fr); gap: clamp(10px, 2vw, 16px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
+.scorri-alternative > a { scroll-snap-align: start; text-decoration: none; color: inherit; }
+.alternativa-esaurito .nome { font-weight: 700; }

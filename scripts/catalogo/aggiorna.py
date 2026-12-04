@@ -25,7 +25,9 @@ if url:
         print('feed Liki24 aggiornato')
     except Exception as e:
         print('feed Liki24 non scaricato, uso la copia:', type(e).__name__)
-FILE = [R / 'src/data' / n for n in ('prodotti.json', 'schede.json', 'clic.json')]
+FILE = [R / 'src/data' / n for n in ('prodotti.json', 'schede.json', 'clic.json', 'esauriti.json')]
+# i file che il giro scrive e registra (4/12/2026: anche le pagine esaurite, il registro degli indirizzi e l'archivio degli usciti)
+GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json', 'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json']
 impronta = lambda: hashlib.md5(b''.join(f.read_bytes() for f in FILE if f.exists())).hexdigest()
 prima = impronta()
 subprocess.run([sys.executable, str(Path(__file__).parent / 'clic.py')], cwd=R)
@@ -68,6 +70,25 @@ for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altr
     if r.returncode:
         sys.exit(f'{cmd[0]}: {r.stderr[-800:]}')
 dopo = impronta()
+# ⚠️ IL GUARDIANO FERMA IL GIRO (4/12/2026, Federico: «il guardiano deve fermare il giro se qualcosa sfugge»). Prima di
+# registrare il catalogo nuovo girano i guardiani (scripts/guardiani.ts): se una regola del catalogo blocca (codici a
+# barre doppi, offerte fuori ordine o da negozi sotto il 3,2%, esauriti sull'indirizzo di un prodotto vivo, indirizzi
+# passati a un altro prodotto, sitemap con doppioni, carrelli sbagliati, prodotti fuori dai test nei risultati) i file
+# tornano quelli di ieri, niente si pubblica e resta una segnalazione in admin › Squadra.
+CATALOGO_REGOLE = ('codice a barre', 'offert', 'esaurit', 'indirizz', 'sitemap', 'carrell', 'fuori dai test', 'negozi attivi', 'prodotti senza pagina', 'prodotti non sicuri')
+if prima != dopo:
+    g = subprocess.run(['npx', 'tsx', 'scripts/guardiani.ts'], capture_output=True, text=True, cwd=R)
+    fermi = [l.strip() for l in g.stdout.splitlines() if '✗' in l and any(x in l for x in CATALOGO_REGOLE)]
+    if fermi:
+        subprocess.run(['git', 'checkout', '--', *[f for f in GENERATI if subprocess.run(['git', 'ls-files', '--error-unmatch', f], cwd=R, capture_output=True).returncode == 0]], cwd=R)
+        try:
+            sys.path.insert(0, str(R / 'scripts' / 'admin'))
+            from d1 import sql, L
+            sql(f"INSERT INTO segnalazioni (agente, gravita, titolo, dettaglio, proposta) VALUES ('guardiani', 'alta', "
+                f"{L('Il catalogo del mattino è fermo: ' + fermi[0][:120])}, {L(chr(10).join(fermi)[:3000])}, {L('Il sito resta col catalogo di ieri: correggere e rilanciare il giro.')})")
+        except Exception as e:  # noqa: BLE001
+            print('segnalazione non scritta:', e)
+        sys.exit('guardiani: catalogo fermo · ' + ' | '.join(fermi)[:600])
 if prima != dopo:
     sys.path.insert(0, str(R / 'scripts' / 'admin'))
     from d1 import sql
@@ -75,7 +96,7 @@ if prima != dopo:
     # Mac: il catalogo nuovo si registra e si spinge qui (solo i file che genera il catalogo, più le foto nuove), poi
     # si mette in coda e si chiama il flusso, che pubblica come per «Pubblica» dall'admin.
     git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True)
-    git('add', '--', *[f for f in ('src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json') if (R / f).exists()], 'public/immagini', 'media')
+    git('add', '--', *[f for f in GENERATI if (R / f).exists()], 'public/immagini', 'media')
     if git('diff', '--cached', '--quiet').returncode:
         git('commit', '-q', '-m', 'Catalogo e foto aggiornati\n\nRedazione Skinmatch\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')
         git('pull', '--rebase', '--autostash', '--quiet')

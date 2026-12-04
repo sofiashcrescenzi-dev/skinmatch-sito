@@ -256,7 +256,9 @@ function percheDi(x: Prodotto, area: Area, b: Bisogni, p: Profilo, biotipo: Biot
 function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biotipo | null, delicati: boolean, usati: Set<string>): PassaggioScelto | null {
   const genere = p.scelte.genere;
   const re = p.punti.re || 0;
-  const pool = PRODOTTI.filter((x) => !usati.has(x.id) && rispetta(x, { categoria: ps.categoria, con_bisogno: ps.con_bisogno, senza_bisogno: ps.senza_bisogno }))
+  // ⚠️ IN CATALOGO MA FUORI DAI TEST (4/12/2026, Federico su CRLAB e Laevia: «mettili in catalogo ma per il momento non
+  // proporli con i test»): «fuoriTest» viene da decisioni_marche.json (fuori_test), via al_sito.py
+  const pool = PRODOTTI.filter((x) => !x.fuoriTest && !usati.has(x.id) && rispetta(x, { categoria: ps.categoria, con_bisogno: ps.con_bisogno, senza_bisogno: ps.senza_bisogno }))
     .filter((x) => !zonaDi(x) || !ZONE[area] || ZONE[area]!.includes(zonaDi(x)!))
     // un detergente finito tra le creme o i trattamenti della sera non è una crema
     .filter((x) => !['creme', 'attivi'].includes(ps.categoria) || formaDi(x) !== 'detergente')
