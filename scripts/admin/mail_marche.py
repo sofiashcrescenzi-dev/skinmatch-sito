@@ -5,7 +5,7 @@ Il testo è uno solo, src/data/mail-marche.json (lo stesso dell'admin › Marche
 `marche_studio`. La casella e la password per le app si leggono da ~/.skinmatch-segreti.env, mai stampate:
 
     ZOHO_LOGIN=indirizzo-principale@agoranomos.cloud   # la casella vera: con questo si entra in IMAP/SMTP
-    ZOHO_MAIL=skinmatch@agoranomos.cloud               # il mittente: può essere un alias della casella
+    ZOHO_MAIL=info@skinmatch.it                         # il mittente: può essere un alias della casella
     ZOHO_PASSWORD_APP=...        # Zoho › Account › Sicurezza › Password specifiche per app, dell'account principale
 
     python3 scripts/admin/mail_marche.py prova                  # entra in IMAP e SMTP, non manda niente

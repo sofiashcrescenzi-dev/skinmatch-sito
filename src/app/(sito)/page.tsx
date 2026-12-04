@@ -64,7 +64,7 @@ export default function Home() {
   const datiStrutturati = [
     {
       '@context': 'https://schema.org', '@type': 'Organization', '@id': 'https://skinmatch.it/#organizzazione', name: 'Skinmatch', url: 'https://skinmatch.it',
-      logo: 'https://skinmatch.it/apple-icon.png', email: 'skinmatch@agoranomos.cloud',
+      logo: 'https://skinmatch.it/apple-icon.png', email: 'info@skinmatch.it',
       description: 'Test gratuito per pelle, cuoio capelluto e integrazione: individua il biotipo e propone una routine con prodotti reali, i loro INCI e i prezzi dei negozi.',
       founder: [
         { '@type': 'Person', name: 'Sofia Crescenzi', jobTitle: 'Medico estetico', url: 'https://sofiacrescenzi.it' },
