@@ -565,9 +565,18 @@ def _tradetracker(negozio, prefisso, nome_feed, file=None, titolo=lambda t: t):
         }
 
 
+# le linee che il feed scrive sotto l'azienda (4/12/2026, marche nuove di Saninforma approvate dal PO): Lichtena sotto
+# Giuliani, Cosmetici Magistrali sotto Difa Cooper
+_LINEE_SANINFORMA = [('giuliani', r'lichtena', 'Lichtena'), ('difa cooper', r'magistral', 'Cosmetici Magistrali')]
+
+
 def saninforma(file=None):
     """Saninforma (TradeTracker 23875, 5%, cookie 60 giorni): farmacia con marche scritte bene, EAN e MINSAN."""
-    return _tradetracker('Saninforma', 'sn', 'FEED_SANINFORMA', file)
+    for x in _tradetracker('Saninforma', 'sn', 'FEED_SANINFORMA', file):
+        for azienda, rx, linea in _LINEE_SANINFORMA:
+            if k_marca(x['marca']) == azienda and re.search(rx, x['titolo'], re.I):
+                x['marca'] = linea
+        yield x
 
 
 def ideabellezza(file=None):

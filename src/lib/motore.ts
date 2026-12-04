@@ -340,7 +340,17 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   const candidate = voti.filter((v) => v !== top && v.x.brand + v.x.name !== top.x.brand + top.x.name && menoCaro(v.x, top.x) && inComune(v.x)
     && v.c >= Math.max(50, top.c - 15));
   const piuCompat = (u: { x: Prodotto; c: number }, v: { x: Prodotto; c: number }) => ordine(v) - ordine(u) || u.x.price - v.x.price;
-  const alt = candidate.filter((v) => simili(top.x, v.x)).sort(piuCompat)[0] || candidate.filter((v) => vicina(v.x)).sort(piuCompat)[0];
+  // ⚠️ LA STESSA SCHEDA CHE COSTA MENO È L'ALTERNATIVA (4/12/2026, Federico, sul Sisley Doux Nettoyant scelto al posto del
+  // Bakel B5 Gel con la scheda identica: «l'alternativa nel caso diventa quella dipendentemente dal budget scelto»). La top
+  // resta quella del motore; se fra i candidati c'è un prodotto con la stessa scheda (passaggio, zona e forma, attivi,
+  // lavoro, bisogni, tipi di pelle, forza) che costa meno, l'alternativa è lui: il più economico. Il budget poi decide quale
+  // dei due è «Nel tuo budget», come per ogni alternativa.
+  const firma = (x: Prodotto) => JSON.stringify([x.scheda?.passaggio, zonaDi(x), formaDi(x), [...new Set((x.scheda?.attivi || []).map((a) => a.nome))].sort(),
+    [...(x.scheda?.lavoro || [])].sort(), [...(x.concerns || []), ...(x.hairConcerns || [])].sort(), [...(x.skinTypes || []), ...(x.scalpTypes || [])].sort(), x.scheda?.forza]);
+  // la gemella conta il prezzo che si paga, non quello al ml: il Bakel costa 39 € (50 ml) e il Sisley 63,65 € (120 ml)
+  const gemella = voti.filter((v) => v !== top && v.x.brand + v.x.name !== top.x.brand + top.x.name && !!v.x.scheda && firma(v.x) === firma(top.x)
+    && v.x.price < top.x.price - 0.5 && inComune(v.x) && v.c >= Math.max(50, top.c - 15)).sort((u, v) => u.x.price - v.x.price)[0];
+  const alt = gemella || candidate.filter((v) => simili(top.x, v.x)).sort(piuCompat)[0] || candidate.filter((v) => vicina(v.x)).sort(piuCompat)[0];
   // per il budget: il più economico fra quelli che fanno lo stesso lavoro, se costa meno dell'alternativa
   const eco = [...candidate].filter((v) => v.x.price < (alt ? alt.x.price : top.x.price) - 0.5).sort((u, v) => u.x.price - v.x.price)[0];
   const chi = { gravidanza: p.scelte.gravidanza === true, sensibile: re >= 2 || delicati };

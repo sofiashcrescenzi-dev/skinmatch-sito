@@ -309,6 +309,10 @@
 "id": "sv-51575",
 "primo": "2026-12-04"
 },
+"cerotti-acneclin-spot-anti-imperfezioni": {
+"id": "sn-190028798",
+"primo": "2026-12-04"
+},
 "cerotti-anti-imperfezioni": {
 "id": "lk-879872",
 "primo": "2026-12-04"
@@ -805,6 +809,10 @@
 "id": "lk-414908",
 "primo": "2026-12-04"
 },
+"crema-acneclin-anti-imperfezioni": {
+"id": "sn-190028785",
+"primo": "2026-12-04"
+},
 "crema-acniben": {
 "id": "lk-240149",
 "primo": "2026-12-04"
@@ -937,6 +945,22 @@
 "id": "lk-755943",
 "primo": "2026-12-04"
 },
+"crema-calmilene-clin-atop-emulsione": {
+"id": "sn-190027918",
+"primo": "2026-12-04"
+},
+"crema-calmilene-niacinamide": {
+"id": "sn-190028545",
+"primo": "2026-12-04"
+},
+"crema-calmilene-secca-molto-sensibile": {
+"id": "sn-190013225",
+"primo": "2026-12-04"
+},
+"crema-calmilene-sensicream": {
+"id": "sn-190013400",
+"primo": "2026-12-04"
+},
 "crema-calming": {
 "id": "sv-53344",
 "primo": "2026-12-04"
@@ -1027,6 +1051,10 @@
 },
 "crema-complesso": {
 "id": "lk-521326",
+"primo": "2026-12-04"
+},
+"crema-complesso-octa-bee": {
+"id": "sn-190011531",
 "primo": "2026-12-04"
 },
 "crema-concentrated-ginseng-rejuvenating": {
@@ -1403,6 +1431,10 @@
 },
 "crema-matrixyl-3000": {
 "id": "lk-521006",
+"primo": "2026-12-04"
+},
+"crema-med-ii": {
+"id": "sn-190016808",
 "primo": "2026-12-04"
 },
 "crema-mela": {
@@ -2053,6 +2085,14 @@
 "id": "ib-GM_136691",
 "primo": "2026-12-04"
 },
+"crema-solare-terme-comano": {
+"id": "sn-190028249",
+"primo": "2026-12-04"
+},
+"crema-solare-terme-comano-alta": {
+"id": "sn-190028248",
+"primo": "2026-12-04"
+},
 "crema-solare-trasparente": {
 "id": "lk-446784",
 "primo": "2026-12-04"
@@ -2063,6 +2103,10 @@
 },
 "crema-solare-trattamenti-sunleya-soin": {
 "id": "sb-32296_37310",
+"primo": "2026-12-04"
+},
+"crema-solare-ultra": {
+"id": "sn-190029617",
 "primo": "2026-12-04"
 },
 "crema-solare-ultra-facial-effetto-24": {
@@ -2135,6 +2179,26 @@
 },
 "crema-succo-betulla": {
 "id": "lk-900999",
+"primo": "2026-12-04"
+},
+"crema-terme-comano-cheratoattiva-pso": {
+"id": "sn-190022646",
+"primo": "2026-12-04"
+},
+"crema-terme-comano-nutriente-cheratoattiva": {
+"id": "sn-190022647",
+"primo": "2026-12-04"
+},
+"crema-terme-comano-sollievo-intenso-acqua-termale": {
+"id": "sn-190021746",
+"primo": "2026-12-04"
+},
+"crema-terme-comano-sollievo-intenso-maxi": {
+"id": "sn-190023251",
+"primo": "2026-12-04"
+},
+"crema-terme-comano-sos-comfort": {
+"id": "sn-190020130",
 "primo": "2026-12-04"
 },
 "crema-time-filler-5xp": {
@@ -2415,6 +2479,10 @@
 },
 "detergente-calendula-deep-foaming-face": {
 "id": "kh-3605970630881",
+"primo": "2026-12-04"
+},
+"detergente-calmilene-lenitiva": {
+"id": "sn-190027925",
 "primo": "2026-12-04"
 },
 "detergente-calming-acne": {
@@ -3373,6 +3441,10 @@
 "id": "lk-188976",
 "primo": "2026-12-04"
 },
+"fluido-solare-calmilene": {
+"id": "sn-190028547",
+"primo": "2026-12-04"
+},
 "fluido-solare-cleanance-comedomed": {
 "id": "lk-913236",
 "primo": "2026-12-04"
@@ -3401,6 +3473,10 @@
 "id": "lk-903443",
 "primo": "2026-12-04"
 },
+"fluido-solare-opacizzante": {
+"id": "sn-190029616",
+"primo": "2026-12-04"
+},
 "fluido-solare-protection-antimacchia": {
 "id": "lk-456298",
 "primo": "2026-12-04"
@@ -3411,6 +3487,10 @@
 },
 "fluido-solare-system-water": {
 "id": "lk-678198",
+"primo": "2026-12-04"
+},
+"fluido-solare-ultra-light": {
+"id": "sn-190029615",
 "primo": "2026-12-04"
 },
 "fluido-solare-uv-daily-sunscreen": {
@@ -3451,6 +3531,10 @@
 },
 "gel-biretix-tri-active-anti-imperfezioni": {
 "id": "lk-146614",
+"primo": "2026-12-04"
+},
+"gel-calmilene-aloe-lenitivo": {
+"id": "sn-190027917",
 "primo": "2026-12-04"
 },
 "gel-cicaful-soothing": {
@@ -3519,6 +3603,10 @@
 },
 "gel-ialuronico": {
 "id": "lk-660873",
+"primo": "2026-12-04"
+},
+"gel-jaluronius": {
+"id": "sn-120009762",
 "primo": "2026-12-04"
 },
 "gel-leggero-base": {
@@ -4093,6 +4181,10 @@
 "id": "lk-660198",
 "primo": "2026-12-04"
 },
+"latte-ag": {
+"id": "sn-120006181",
+"primo": "2026-12-04"
+},
 "latte-biology": {
 "id": "lk-462949",
 "primo": "2026-12-04"
@@ -4127,6 +4219,10 @@
 },
 "latte-solare-curel-intensive-moisturizing": {
 "id": "sv-92169",
+"primo": "2026-12-04"
+},
+"latte-solare-hydraxol-protettivo": {
+"id": "sn-190013930",
 "primo": "2026-12-04"
 },
 "latte-solare-vegan-rice-moisturizing-molto": {
@@ -4239,6 +4335,10 @@
 },
 "lozione-jumbo-ceramide-ato": {
 "id": "ys-1137297118",
+"primo": "2026-12-04"
+},
+"lozione-kamilla-viso-occhi": {
+"id": "sn-120004140",
 "primo": "2026-12-04"
 },
 "lozione-lambdapil": {
@@ -4865,6 +4965,10 @@
 "id": "lk-211345",
 "primo": "2026-12-04"
 },
+"maschera-terme-comano-global-age": {
+"id": "sn-190024945",
+"primo": "2026-12-04"
+},
 "maschera-tonucia": {
 "id": "lk-908337",
 "primo": "2026-12-04"
@@ -4969,6 +5073,10 @@
 "id": "lk-727662",
 "primo": "2026-12-04"
 },
+"olio-calmilene": {
+"id": "sn-190027924",
+"primo": "2026-12-04"
+},
 "olio-cuoio-capelluto": {
 "id": "cr-780149-Oil-Non-Oil-Acquisto Singolo",
 "primo": "2026-12-04"
@@ -5023,6 +5131,10 @@
 },
 "olio-solare-shikulime-color-control": {
 "id": "bc-768614178767",
+"primo": "2026-12-04"
+},
+"olio-terme-comano-alta-tollerabilita": {
+"id": "sn-190020053",
 "primo": "2026-12-04"
 },
 "olio-topialyse": {
@@ -5633,6 +5745,10 @@
 "id": "lk-105836",
 "primo": "2026-12-04"
 },
+"shampoo-prurito-lenitivo": {
+"id": "sn-190027628",
+"primo": "2026-12-04"
+},
 "shampoo-psor-control": {
 "id": "lk-506255",
 "primo": "2026-12-04"
@@ -5699,6 +5815,14 @@
 },
 "shampoo-system-4-scalp-hair": {
 "id": "lk-756829",
+"primo": "2026-12-04"
+},
+"shampoo-terme-comano-cheratoattivo-catrame": {
+"id": "sn-190019722",
+"primo": "2026-12-04"
+},
+"shampoo-terme-comano-ultra-delicato": {
+"id": "sn-190020052",
 "primo": "2026-12-04"
 },
 "shampoo-tonucia-rimpolpante-rituale": {
@@ -7159,6 +7283,10 @@
 },
 "stick-solare-pine-calming-cica-airy": {
 "id": "ys-1136315102",
+"primo": "2026-12-04"
+},
+"stick-solare-protettivo": {
+"id": "sn-190013939",
 "primo": "2026-12-04"
 },
 "stick-solare-quick-sunstick-protection-bar": {
