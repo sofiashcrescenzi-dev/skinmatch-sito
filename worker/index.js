@@ -448,7 +448,10 @@ async function admin(req, env, url, email, ctx) {
     const da = new Date(Date.now() - (giorni - 1) * 864e5).toISOString().slice(0, 10);
     const righe = await tutti('SELECT giorno, tipo, chiave, n FROM eventi_giorno WHERE giorno >= ?1 ORDER BY giorno', da);
     const vendite = await tutti('SELECT id, rete, negozio, data, importo, commissione, stato, subid FROM vendite WHERE data >= ?1 ORDER BY data DESC LIMIT 200', da);
-    return json({ da, giorni, righe, vendite });
+    // ⚠️ I CLIC CONTATI DALLE RETI (4/12/2026, il PO: «sì, nell'admin di Skinmatch»): clic_reti, scritta ogni mattina da
+    // scripts/admin/vendite.py (Awin, TradeTracker, Adtraction). Prima del primo giro la tabella può non esserci: [].
+    const clicReti = await tutti('SELECT rete, negozio, SUM(clic) AS clic, SUM(vendite) AS vendite, SUM(commissione) AS commissione FROM clic_reti WHERE giorno >= ?1 GROUP BY rete, negozio ORDER BY clic DESC LIMIT 100', da).catch(() => []);
+    return json({ da, giorni, righe, vendite, clicReti });
   }
 
   if (via === 'documento') {

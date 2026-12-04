@@ -16,7 +16,8 @@ import { fonteDalSubid } from '@/lib/subid';
 // dalle reti di affiliazione (scripts/admin/vendite.py).
 type Riga = { giorno: string; tipo: string; chiave: string; n: number };
 type Vendita = { id: string; rete: string; negozio: string; data: string; importo: number; commissione: number; stato: string; subid: string };
-type Dati = { da: string; giorni: number; righe: Riga[]; vendite: Vendita[] };
+type ClicRete = { rete: string; negozio: string; clic: number; vendite: number; commissione: number };
+type Dati = { da: string; giorni: number; righe: Riga[]; vendite: Vendita[]; clicReti?: ClicRete[] };
 
 const somma = (r: Riga[], tipo: string) => r.filter((x) => x.tipo === tipo).reduce((s, x) => s + x.n, 0);
 const perChiave = (r: Riga[], tipo: string) => {
@@ -163,6 +164,19 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
           <Tabella titolo="Pagine da cui si clicca" righe={perChiave(r, 'clic_da')} />
         </div>
         <Tabella titolo="Prodotti più cliccati" righe={perChiave(r, 'clic')} nome={nomeProdotto} link={(id) => { const s = prodottoDi(id)?.slug; return s ? `/catalogo/${s}` : undefined; }} />
+      </section>
+
+      <section className="pila" style={{ ['--gap' as string]: '12px' }}>
+        <h2 className="titolo-2">Clic contati dalle reti</h2>
+        {/* ⚠️ 4/12/2026: i clic che contano le reti stesse (clic_reti), accanto ai nostri («Negozi» qui sopra). Se le reti
+            ne contano molti di più dei nostri, sono robot che aprono i link; se ne contano meno, link senza tracciamento. */}
+        {!(api.dati?.clicReti || []).length ? <Vuoto>Nessun clic contato dalle reti nel periodo. Si leggono ogni mattina da Awin (conto SKINMATCH), TradeTracker (sito 519005) e Adtraction.</Vuoto> : (
+          <>
+            <div className="adm-numeri">{Object.entries((api.dati?.clicReti || []).reduce((o: Record<string, number>, x) => { o[x.rete] = (o[x.rete] || 0) + (x.clic || 0); return o; }, {})).map(([k, n]) => <div key={k}><span className="piccolo">{k}</span><b>{n}</b><span className="piccolo">clic contati dalla rete</span></div>)}</div>
+            <div className="adm-tabella"><table><thead><tr><th>Rete</th><th>Negozio</th><th className="num">Clic</th><th className="num">Vendite</th><th className="num">Commissione</th></tr></thead>
+              <tbody>{(api.dati?.clicReti || []).map((x) => <tr key={x.rete + x.negozio}><td>{x.rete}</td><td>{x.negozio}</td><td className="num">{x.clic}</td><td className="num">{x.vendite || 0}</td><td className="num">{euro(x.commissione || 0)}</td></tr>)}</tbody></table></div>
+          </>
+        )}
       </section>
 
       <section className="pila" style={{ ['--gap' as string]: '12px' }}>
