@@ -23,6 +23,7 @@ import traduci
 import titoli
 import fonti
 import delicati
+import ingredienti_ue
 
 R = Path(__file__).resolve().parents[2]
 QUANTI = {'si': 5, 'selezione': 4, 'alternativa': 3}
@@ -105,6 +106,13 @@ def prodotto(s):
     # proporli con i test»): «fuori_test» nella decisione della marca; il motore (src/lib/motore.ts) li salta
     if (DEC_MARCHE_TUTTE.get(k(s['marca'])) or {}).get('fuori_test'):
         out['fuoriTest'] = True
+    # ⚠️ UN INGREDIENTE CHE LO SCCS GIUDICA NON SICURO (5/12/2026, segnalazione 58, sì del PO): la scheda resta con la
+    # riga dell'avviso, ma il prodotto esce dai test, dai confronti, dalle liste e dalla ricerca finche non arriva il
+    # parere definitivo (ingredienti-sotto-esame.json, ingredienti_ue.py)
+    esame = ingredienti_ue.sotto_esame(s.get('inci'))
+    if esame:
+        out['fuoriTest'] = True
+        out['sottoEsame'] = {k_: esame[k_] for k_ in ('nome', 'testo', 'fonte')}
     if s['passaggio'] in ('shampoo', 'trattamento cute', 'balsamo e maschera capelli'):
         out['hairConcerns'] = cap.get('bisogni') or ['mantenimento']
         out['scalpTypes'] = cap.get('cute') or ['normale']
@@ -580,7 +588,9 @@ def confronti(scelti):
     out = {}
     for s in scelti:
         v, l = valore(s), lavoro(s)
-        pari = [q for q in scelti if q['id'] != s['id'] and q['nome'] != s['nome'] and q.get('prezzo') and simili(s, q)]
+        # chi ha un ingrediente sotto esame (segnalazione 58) non e mai il prodotto da confrontare
+        pari = [q for q in scelti if q['id'] != s['id'] and q['nome'] != s['nome'] and q.get('prezzo') and simili(s, q)
+                and not ingredienti_ue.sotto_esame(q.get('inci'))]
         ricchi = [q for q in pari if valore(q) >= v + 12]
         economici = [q for q in pari if valore(q) <= v and meno_caro(q, s)]
         c = {}
@@ -680,6 +690,13 @@ def main(candidati=None):
     # ⚠️ GLI ESCLUSI COL LORO MOTIVO (23/10/2026, segnalazioni 11-14): fuori produzione, codici Babor vecchi, solari
     # con la sola etichetta USA, Comodynes segnato come Korff. Vedi esclusi.json.
     esclusi = json.loads((Path(__file__).parent / 'esclusi.json').read_text())['esclusi']
+    # ⚠️ GLI INGREDIENTI VIETATI NELL'UE (5/12/2026, segnalazione 61, sì del PO): un INCI con una voce dell'allegato II
+    # senza condizioni ferma il prodotto (la copia di CosIng del controllo del lunedi, ingredienti_ue.py). Si guarda
+    # l'INCI di questo giro: corretto in admin, il prodotto rientra da solo; se no va messo in esclusi.json.
+    vietati = {s['id']: v for s in schede if (v := ingredienti_ue.vietati(s.get('inci')))}
+    if vietati:
+        print('fermi per un ingrediente vietato:', len(vietati), '·', '; '.join(f'{i}: {", ".join(v)}' for i, v in list(vietati.items())[:5]))
+    esclusi = {**esclusi, **{i: 'ingrediente vietato: ' + ', '.join(v) for i, v in vietati.items()}}
     schede = [s for s in schede if s['id'] not in esclusi]
     # ⚠️ LE RICARICHE FUORI (24/11/2026, il PO: «se sono ricariche toglile e basta, a me serve il prodotto»). Una ricarica
     # è la vaschetta da infilare nel vasetto che hai già: senza marca nella foto (le Vinoperfect di Liki24 sembravano

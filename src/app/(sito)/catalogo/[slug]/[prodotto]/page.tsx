@@ -181,6 +181,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
           <span className="etichetta">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{pas ? ` · ${pas[0]}` : ''}</span>
           <h1 className="titolo-2" style={{ fontSize: 'clamp(28px, 4.4vw, 44px)' }}>{p.name}</h1>
           {p.subtitle && <p className="p-sottotitolo">{p.subtitle}</p>}
+          {p.sottoEsame && <p className="p-avviso" role="note">{p.sottoEsame.testo} <a href={p.sottoEsame.fonte} rel="noopener" target="_blank">Il parere</a></p>}
           {s?.attivi.length ? (
             <div className="riga-chip">{s.attivi.slice(0, 6).map((a) => { const g = ingredienti().find((x) => x.nomi.includes(a.nome)); const dentro = <>{a.nome}{a.perc ? <b>{perc(a.perc)}</b> : null}</>; return g ? <Link key={a.nome} href={`/ingredienti/${g.id}`} className="chip tenue">{dentro}</Link> : <span key={a.nome} className="chip tenue">{dentro}</span>; })}</div>
           ) : null}

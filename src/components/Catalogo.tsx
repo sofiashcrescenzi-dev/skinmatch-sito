@@ -184,7 +184,8 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
   const tranne = (...kk: string[]) => {
     const chiave = kk.join('|');
     let r = giaFiltrati.get(chiave);
-    if (!r) { r = PRODOTTI.filter((p) => Object.entries(regole).every(([n, fn]) => kk.includes(n) || fn(p))); giaFiltrati.set(chiave, r); }
+    // chi ha un ingrediente sotto esame dello SCCS non compare nelle liste né nella ricerca (segnalazione 58, 5/12/2026)
+    if (!r) { r = PRODOTTI.filter((p) => !p.sottoEsame && Object.entries(regole).every(([n, fn]) => kk.includes(n) || fn(p))); giaFiltrati.set(chiave, r); }
     return r;
   };
   // le tipologie si contano senza il prezzo, che riparte quando si cambia tipologia
