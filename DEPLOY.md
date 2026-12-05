@@ -146,7 +146,15 @@ Builds → Connect) rende il deploy automatico a ogni push, senza dipendere dal 
   `v=DMARC1; p=none; rua=mailto:info@skinmatch.it; adkim=r; aspf=r`, TTL Auto.
 - Dopo 2-4 settimane di rapporti puliti (arrivano a info@skinmatch.it), si passa a `p=quarantine`.
 
-### L'admin su admin.skinmatch.it (pronto nel codice, spento finché Access non copre il sottodominio)
+### L'admin su admin.skinmatch.it (acceso il 5/12/2026 sera)
+- Access («Admin Skinmatch», stesso AUD) copre admin.skinmatch.it; il Worker è collegato con una **route**
+  `admin.skinmatch.it/*` (non un Custom Domain: il record DNS c'era già e il Custom Domain non si collega sopra, la prima
+  pubblicazione 7f94e0a si è fermata lì). `ADMIN_HOST = admin.skinmatch.it`: skinmatch.it/admin → 301, /api/admin sul
+  dominio principale → 410. Verificato da fuori senza sessione: ogni percorso del sottodominio porta al login di Access.
+- Se un giorno il token di GitHub (Redazione) non potesse più scrivere le route, la pubblicazione si fermerebbe lì: il
+  token deve avere anche «Workers Routes: Edit» sulla zona skinmatch.it.
+
+#### Com'era la procedura (fatta)
 1. (Federico o Sofia) Zero Trust › Access › Applications › **Admin Skinmatch** › Configure › aggiungere la destinazione
    `admin.skinmatch.it` (dominio intero, percorso vuoto). Stessa policy «Federico e Sofia», stesso AUD.
 2. Poi in `wrangler.jsonc`: la route `{ "pattern": "admin.skinmatch.it", "custom_domain": true }` e la variabile
