@@ -10,7 +10,9 @@ const IA = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User
   'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'Meta-ExternalAgent', 'CCBot', 'cohere-ai', 'MistralAI-User', 'DuckAssistBot'];
 
 export default function robots(): MetadataRoute.Robots {
-  const regola = { allow: '/', disallow: ['/admin', '/api/'] };
+  // ⚠️ l'area della persona (5/12/2026, Federico: «tutte le pagine utente non devono essere arrivabili dall'esterno»): chiusa
+  // anche qui, oltre alla sessione obbligatoria (worker/index.js) e al noindex
+  const regola = { allow: '/', disallow: ['/admin', '/api/', '/il-mio-skinmatch', '/promemoria/'] };
   return {
     rules: [{ userAgent: '*', ...regola }, { userAgent: IA, ...regola }],
     sitemap: 'https://skinmatch.it/sitemap.xml',

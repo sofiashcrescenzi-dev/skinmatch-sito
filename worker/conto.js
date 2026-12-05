@@ -156,8 +156,10 @@ export async function chiE(req, env) {
   const s = await env.UTENTI.prepare('SELECT persona, scade, via, creata_il FROM sessioni WHERE impronta = ?1').bind(imp).first();
   if (!s || s.scade < Date.now()) return null;
   const p = await env.UTENTI.prepare(`SELECT id, email, nome, cognome, nome_pubblico, ruolo, specialita, completata_il, creata_il,
-    password IS NOT NULL AS ha_password, telefono_impronta IS NOT NULL AS ha_telefono FROM persone WHERE id = ?1`).bind(s.persona).first();
-  if (!p) return null;
+    password IS NOT NULL AS ha_password, telefono_impronta IS NOT NULL AS ha_telefono, telegram_chat IS NOT NULL AS ha_telegram, promemoria_canale, stato
+    FROM persone WHERE id = ?1`).bind(s.persona).first();
+  // un account sospeso dall'admin (Salone › moderazione, Utenti iscritti) non entra: la sessione non vale più
+  if (!p || p.stato === 'sospeso') return null;
   const nata = new Date(String(s.creata_il).replace(' ', 'T') + 'Z').getTime();
   return { ...p, sessione: imp, fresca: ['link', 'codice'].includes(s.via) && Date.now() - nata < FRESCA };
 }
@@ -165,6 +167,8 @@ export async function chiE(req, env) {
 // una sessione nuova: la riga in «sessioni» (con da dove si è entrati) e i due cookie
 async function apriSessione(env, persona, via) {
   const DB = env.UTENTI;
+  const st = await DB.prepare('SELECT stato FROM persone WHERE id = ?1').bind(persona).first();
+  if (st?.stato === 'sospeso') { const e = new Error('sospeso'); e.sospeso = true; throw e; }
   const s = casuale();
   await DB.batch([
     DB.prepare('INSERT INTO sessioni (impronta, persona, scade, via) VALUES (?1, ?2, ?3, ?4)').bind(await impronta(s), persona, Date.now() + DURATA_SESSIONE, via),
@@ -280,7 +284,7 @@ export async function conto(req, env, url) {
       DB.prepare('UPDATE link_email SET usato = 1 WHERE email = ?1 AND usato = 0').bind(email),
       DB.prepare('INSERT INTO link_email (impronta, email, scade, scopo, codice) VALUES (?1, ?2, ?3, ?4, ?5)').bind(await impronta(g), email, scade, scopo, await hmac(env.PASSWORD_PEPE, `${email}:${codice}`)),
     ]);
-    const link = `${url.origin}/il-mio-skinmatch#entra=${g}`;
+    const link = `${url.origin}/accedi#entra=${g}`;
     let come;
     try { come = await manda(env, email, MAIL_ACCESSO(link, codice, scopo), link, scade); } catch (e) {
       console.log('conto/entra: posta non partita', String(e && e.message || e).slice(0, 200));
@@ -350,7 +354,7 @@ export async function conto(req, env, url) {
 
   // GOOGLE (5/12/2026): codice con PKCE, stato e nonce in un cookie di 10 minuti; il ritorno è googleRitorno, qui sotto
   if (via === 'conto/google' && req.method === 'GET') {
-    const torna = (motivo) => new Response(null, { status: 302, headers: { location: `/il-mio-skinmatch#errore=${motivo}`, 'cache-control': 'no-store' } });
+    const torna = (motivo) => new Response(null, { status: 302, headers: { location: `/accedi#errore=${motivo}`, 'cache-control': 'no-store' } });
     if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET || url.origin !== new URL(RITORNO_GOOGLE).origin) return torna('google-non-attivo');
     const stato = 'conto.' + casuale(24), verifica = casuale(48), nonce = casuale(16);
     const sfida = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifica)));
@@ -469,6 +473,37 @@ export async function conto(req, env, url) {
     return json({ ok: true });
   }
 
+  // il canale dei promemoria (5/12/2026): email, o Telegram se il bot è collegato
+  if (via === 'conto/canale' && req.method === 'POST') {
+    const canale = corpo.canale === 'telegram' && io.ha_telegram ? 'telegram' : 'email';
+    await DB.prepare('UPDATE persone SET promemoria_canale = ?1 WHERE id = ?2').bind(canale, io.id).run();
+    return json({ ok: true, canale });
+  }
+
+  // ⚠️ TELEGRAM (5/12/2026, Federico: «metti la possibilità di inserire numero di telefono per invii su telegram tramite un
+  // bot»). Telegram non lascia scrivere a un numero: si apre t.me/<bot>?start=<codice di una volta, 15 minuti>, il bot
+  // chiede di condividere il contatto e lo confronta con l'impronta del telefono dell'account. Teniamo solo l'id della
+  // chat, per mandare i promemoria; il numero che arriva da Telegram non si salva.
+  if (via === 'conto/telegram/collega' && req.method === 'POST') {
+    if (!env.TELEGRAM_UTENTI_TOKEN || !env.TELEGRAM_BOT) return json({ errore: 'Il bot Telegram di Skinmatch non è ancora attivo: arriva a giorni.' }, 503);
+    if (!io.ha_telefono) return json({ errore: 'Prima aggiungi il numero di telefono nel profilo: il bot lo usa per riconoscerti.' }, 400);
+    const codice = casuale(18);
+    await DB.batch([
+      DB.prepare('DELETE FROM telegram_codici WHERE persona = ?1 OR scade < ?2').bind(io.id, Date.now()),
+      DB.prepare('INSERT INTO telegram_codici (impronta, persona, scade) VALUES (?1, ?2, ?3)').bind(await impronta(codice), io.id, Date.now() + 15 * 60 * 1000),
+    ]);
+    return json({ ok: true, url: `https://t.me/${env.TELEGRAM_BOT}?start=${codice}` });
+  }
+  if (via === 'conto/telegram/scollega' && req.method === 'POST') {
+    const p = await DB.prepare('SELECT telegram_chat FROM persone WHERE id = ?1').bind(io.id).first();
+    await DB.batch([
+      DB.prepare("UPDATE persone SET telegram_chat = NULL, promemoria_canale = 'email' WHERE id = ?1").bind(io.id),
+      DB.prepare('DELETE FROM telegram_codici WHERE persona = ?1').bind(io.id),
+    ]);
+    if (p?.telegram_chat) await telegram(env, 'sendMessage', { chat_id: p.telegram_chat, text: 'Hai scollegato Skinmatch: da qui non ti scriviamo più.' }).catch(() => {});
+    return json({ ok: true });
+  }
+
   if (via === 'conto/consenso' && req.method === 'POST') {
     const cosa = String(corpo.cosa || '');
     if (!['promemoria', 'foto'].includes(cosa)) return json({ errore: 'consenso sconosciuto' }, 400);
@@ -493,7 +528,8 @@ export async function conto(req, env, url) {
     ]);
     return json({
       persona: { email: io.email, nome: io.nome, cognome: io.cognome, nome_pubblico: io.nome_pubblico, ruolo: io.ruolo, completo: !!io.completata_il, dal: io.creata_il,
-        foto: foto ? foto.il : null, password: !!io.ha_password, google: !!google, telefono: !!io.ha_telefono, fresca: !!io.fresca },
+        foto: foto ? foto.il : null, password: !!io.ha_password, google: !!google, telefono: !!io.ha_telefono, fresca: !!io.fresca,
+        telegram: !!io.ha_telegram, canale: io.promemoria_canale || 'email', telegramPronto: !!(env.TELEGRAM_UTENTI_TOKEN && env.TELEGRAM_BOT) },
       consensi: ultimo,
       risultati: risultati.map((r) => ({ ...r, risposte: JSON.parse(r.risposte), titolo: r.biotipo ? BIOTIPI.get(r.biotipo)?.titolo || null : null })),
       routine, diario: diario.map((d) => ({ ...d, parole: JSON.parse(d.parole || '[]') })), recensioni, settimana: lunedi(),
@@ -622,7 +658,7 @@ export async function conto(req, env, url) {
   if (via === 'conto/elimina' && req.method === 'POST') {
     if (corpo.conferma !== 'ELIMINA') return json({ errore: 'Scrivi ELIMINA per confermare.' }, 400);
     await DB.prepare('DELETE FROM saltati WHERE persona = ?1').bind(io.id).run().catch(() => {});   // la tabella può non esserci ancora
-    await DB.batch(['risultati', 'routine', 'diario', 'recensioni', 'consensi', 'sessioni', 'accessi', 'foto_profilo'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))
+    await DB.batch(['risultati', 'routine', 'diario', 'recensioni', 'consensi', 'sessioni', 'accessi', 'foto_profilo', 'telegram_codici', 'promemoria_inviati', 'note_account'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))
       .concat([DB.prepare('DELETE FROM link_email WHERE email = ?1').bind(io.email), DB.prepare('DELETE FROM tentativi_accesso WHERE email = ?1').bind(io.email),
         DB.prepare('DELETE FROM posta_prova WHERE a = ?1').bind(io.email), DB.prepare('DELETE FROM persone WHERE id = ?1').bind(io.id)]));
     return conCookie({ ok: true }, cookieSessione('', 0));
@@ -674,7 +710,11 @@ export async function adminConto(req, env, via, corpo, email) {
       tutti('SELECT email, aggiunto_da, il FROM tester ORDER BY il DESC'),
       tutti('SELECT id, a, oggetto, link, scade, il FROM posta_prova WHERE scade > ?1 ORDER BY id DESC LIMIT 30', Date.now()),
     ]);
-    return json({ aperto: await aperto(env), invioEmail: postaPronta(env), telefonoPronto: !!env.TELEFONO_SALE, passwordPronta: !!env.PASSWORD_PEPE, googlePronto: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), numeri, stati, coda, segnalate, tester, posta });
+    const extra = await DB.prepare(`SELECT (SELECT COUNT(*) FROM persone WHERE creata_il > datetime('now', '-7 days')) AS nuove_7,
+      (SELECT COUNT(*) FROM accessi WHERE fornitore = 'google') AS con_google, (SELECT COUNT(*) FROM persone WHERE telegram_chat IS NOT NULL) AS con_telegram,
+      (SELECT COUNT(*) FROM promemoria_inviati WHERE il > datetime('now', '-30 days')) AS promemoria_30,
+      (SELECT COUNT(*) FROM persone WHERE stato = 'sospeso') AS sospese`).first().catch(() => ({}));
+    return json({ extra, aperto: await aperto(env), invioEmail: postaPronta(env), telefonoPronto: !!env.TELEFONO_SALE, passwordPronta: !!env.PASSWORD_PEPE, googlePronto: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), numeri, stati, coda, segnalate, tester, posta });
   }
 
   if (via === 'tester' && req.method === 'POST') {
@@ -685,14 +725,85 @@ export async function adminConto(req, env, via, corpo, email) {
     return json({ ok: true });
   }
 
+  // ⚠️ LA MODERAZIONE (5/12/2026, Federico: «Recensioni attive, con la possibilità di eliminarle e segnalare il perché
+  // sull'account»; «la moderazione la faremo noi per adesso»). Eliminare (tolta) o sospendere vuole un motivo: lo vede chi
+  // ha scritto (DSA, art. 17) e resta segnato sull'account (note_account), per riconoscere chi viola più volte le regole.
   if (via === 'recensione' && req.method === 'POST') {
     const id = Number(corpo?.id) || 0, stato = String(corpo?.stato || '');
-    if (!['pubblicata', 'rifiutata', 'tolta'].includes(stato)) return json({ errore: 'stato sconosciuto' }, 400);
+    if (!['pubblicata', 'rifiutata', 'tolta', 'sospesa'].includes(stato)) return json({ errore: 'stato sconosciuto' }, 400);
     const motivo = pulito(corpo?.motivo, 300);
-    if (stato !== 'pubblicata' && motivo.length < 3) return json({ errore: 'Scrivi il motivo: chi ha scritto la recensione lo vede (DSA, art. 17).' }, 400);
+    if (stato !== 'pubblicata' && motivo.length < 3) return json({ errore: 'Scegli o scrivi il motivo: chi ha scritto la recensione lo vede (DSA, art. 17).' }, 400);
+    const r = await DB.prepare('SELECT persona FROM recensioni WHERE id = ?1').bind(id).first();
+    if (!r) return json({ errore: 'recensione non trovata' }, 404);
     await DB.prepare("UPDATE recensioni SET stato = ?1, motivo = ?2, deciso_da = ?3, deciso_il = datetime('now') WHERE id = ?4").bind(stato, stato === 'pubblicata' ? null : motivo, email, id).run();
-    if (stato !== 'pubblicata') await DB.prepare("UPDATE segnalazioni SET stato = 'chiusa' WHERE recensione = ?1").bind(id).run();
+    if (stato !== 'pubblicata') {
+      await DB.batch([
+        DB.prepare("UPDATE segnalazioni SET stato = 'chiusa' WHERE recensione = ?1").bind(id),
+        DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(r.persona, `recensione ${id} ${stato}`, motivo, email),
+      ]);
+    }
     return json({ ok: true });
+  }
+
+  if (via === 'recensioni') {
+    const stato = ['pubblicata', 'sospesa', 'in_attesa', 'tolta'].includes(new URL(req.url).searchParams.get('stato')) ? new URL(req.url).searchParams.get('stato') : 'pubblicata';
+    return json({ recensioni: await tutti(`SELECT r.id, r.prodotto, r.pallini, r.testo, r.stato, r.motivo, r.creata_il, r.modificata_il, p.nome_pubblico, p.id AS persona,
+      (SELECT COUNT(*) FROM segnalazioni s WHERE s.recensione = r.id AND s.stato = 'aperta') AS segnalate,
+      (SELECT COUNT(*) FROM note_account n WHERE n.persona = r.persona) AS note
+      FROM recensioni r JOIN persone p ON p.id = r.persona WHERE r.stato = ?1 ORDER BY COALESCE(r.modificata_il, r.creata_il) DESC LIMIT 300`, stato) });
+  }
+
+  // I POST DEL SALONE: le tabelle nascono con Il Salone (in integration); finché non ci sono, le liste sono vuote
+  if (via === 'post') {
+    const stato = ['pubblicato', 'sospeso', 'in_revisione', 'tolto'].includes(new URL(req.url).searchParams.get('stato')) ? new URL(req.url).searchParams.get('stato') : 'pubblicato';
+    const post = await tutti(`SELECT x.id, x.titolo, x.testo, x.stato, x.motivo, x.creato_il, x.stanza, p.nome_pubblico, p.id AS persona,
+      (SELECT COUNT(*) FROM salone_segnalazioni s WHERE s.post = x.id AND s.stato = 'aperta') AS segnalate
+      FROM salone_post x JOIN persone p ON p.id = x.persona WHERE x.stato = ?1 ORDER BY x.creato_il DESC LIMIT 300`, stato).catch(() => []);
+    return json({ post, salone: post.length > 0 || !!(await DB.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'salone_post'").first()) });
+  }
+  if (via === 'post-stato' && req.method === 'POST') {
+    const id = Number(corpo?.id) || 0, stato = String(corpo?.stato || '');
+    if (!['pubblicato', 'sospeso', 'tolto'].includes(stato)) return json({ errore: 'stato sconosciuto' }, 400);
+    const motivo = pulito(corpo?.motivo, 300);
+    if (stato !== 'pubblicato' && motivo.length < 3) return json({ errore: 'Scegli o scrivi il motivo: chi ha scritto lo vede.' }, 400);
+    const x = await DB.prepare('SELECT persona FROM salone_post WHERE id = ?1').bind(id).first().catch(() => null);
+    if (!x) return json({ errore: 'post non trovato' }, 404);
+    await DB.prepare("UPDATE salone_post SET stato = ?1, motivo = ?2, deciso_da = ?3, deciso_il = datetime('now') WHERE id = ?4").bind(stato, stato === 'pubblicato' ? null : motivo, email, id).run();
+    if (stato !== 'pubblicato') await DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(x.persona, `post ${id} ${stato}`, motivo, email).run();
+    return json({ ok: true });
+  }
+
+  // GLI UTENTI ISCRITTI (5/12/2026): data, stato, come entrano, quanto scrivono, le note di moderazione. Mai dati sanitari:
+  // nemmeno il biotipo salvato compare qui.
+  if (via === 'utenti') {
+    return json({ utenti: await tutti(`SELECT p.id, p.email, p.nome_pubblico, p.creata_il, p.ultimo_accesso, p.completata_il, COALESCE(p.stato, 'attivo') AS stato,
+      p.password IS NOT NULL AS password, p.telegram_chat IS NOT NULL AS telegram,
+      EXISTS (SELECT 1 FROM accessi a WHERE a.persona = p.id AND a.fornitore = 'google') AS google,
+      (SELECT COUNT(*) FROM recensioni r WHERE r.persona = p.id) AS recensioni,
+      (SELECT COUNT(*) FROM note_account n WHERE n.persona = p.id) AS note,
+      (SELECT n.motivo FROM note_account n WHERE n.persona = p.id ORDER BY n.id DESC LIMIT 1) AS ultima_nota
+      FROM persone p ORDER BY p.creata_il DESC LIMIT 500`) });
+  }
+  if (via === 'utente' && req.method === 'POST') {
+    const id = String(corpo?.id || ''), azione = String(corpo?.azione || '');
+    const motivo = pulito(corpo?.motivo, 300);
+    const p = await DB.prepare('SELECT id, email FROM persone WHERE id = ?1').bind(id).first();
+    if (!p) return json({ errore: 'account non trovato' }, 404);
+    if (azione === 'sospendi' || azione === 'riattiva') {
+      if (azione === 'sospendi' && motivo.length < 3) return json({ errore: 'Scrivi il motivo della sospensione.' }, 400);
+      await DB.batch([
+        DB.prepare('UPDATE persone SET stato = ?1 WHERE id = ?2').bind(azione === 'sospendi' ? 'sospeso' : 'attivo', id),
+        ...(azione === 'sospendi' ? [DB.prepare('DELETE FROM sessioni WHERE persona = ?1').bind(id)] : []),
+        DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(id, azione === 'sospendi' ? 'account sospeso' : 'account riattivato', motivo || null, email),
+      ]);
+      return json({ ok: true });
+    }
+    if (azione === 'nota') {
+      if (motivo.length < 3) return json({ errore: 'Scrivi la nota.' }, 400);
+      await DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(id, 'nota', motivo, email).run();
+      return json({ ok: true });
+    }
+    return json({ errore: 'azione sconosciuta' }, 400);
   }
 
   if (via === 'segnalazione' && req.method === 'POST') {
@@ -722,7 +833,7 @@ export async function googleRitorno(req, env, url) {
     for (const c of cookies) h.append('set-cookie', c);
     return new Response(null, { status: 302, headers: h });
   };
-  const errore = (motivo) => via(`/il-mio-skinmatch#errore=${motivo}`);
+  const errore = (motivo) => via(`/accedi#errore=${motivo}`);
   if (!DB || !env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return errore('google-non-attivo');
   const [s0, verifica, nonce] = String(cookie(req, 'sm_g') || '').split('~');
   if (!s0 || s0 !== stato || !verifica || !nonce) return errore('google-scaduto');
@@ -753,4 +864,163 @@ export async function googleRitorno(req, env, url) {
     await DB.prepare("INSERT OR IGNORE INTO accessi (fornitore, soggetto, persona) VALUES ('google', ?1, ?2)").bind(String(id.sub), persona).run();
   }
   return via('/il-mio-skinmatch', await apriSessione(env, persona, 'google'));
+}
+
+// ——— TELEGRAM: il bot dei promemoria ———
+async function telegram(env, metodo, dati) {
+  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_UTENTI_TOKEN}/${metodo}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(dati) });
+  const j = await r.json().catch(() => ({}));
+  if (!j.ok) { const e = new Error(`telegram ${metodo}: ${j.description || r.status}`); e.codice = j.error_code || r.status; throw e; }
+  return j.result;
+}
+
+// Telegram chiama qui (setWebhook con secret_token: scripts/utenti/telegram.py). Si risponde sempre 200, se no Telegram
+// ripete la stessa chiamata.
+export async function telegramWebhook(req, env) {
+  const ok = () => new Response('ok', { headers: { 'cache-control': 'no-store' } });
+  if (req.method !== 'POST' || !env.TELEGRAM_UTENTI_TOKEN || !env.TELEGRAM_UTENTI_SEGRETO) return new Response('non trovato', { status: 404 });
+  if (req.headers.get('x-telegram-bot-api-secret-token') !== env.TELEGRAM_UTENTI_SEGRETO) return new Response('no', { status: 403 });
+  const u = await req.json().catch(() => null);
+  const m = u?.message;
+  if (!m || !m.chat || m.chat.type !== 'private' || !env.UTENTI) return ok();
+  const DB = env.UTENTI;
+  const chat = String(m.chat.id);
+  const scrivi = (text, extra = {}) => telegram(env, 'sendMessage', { chat_id: chat, text, ...extra }).catch((e) => console.log(String(e.message)));
+  try {
+    const testo = String(m.text || '').trim();
+    if (testo.startsWith('/start')) {
+      const codice = testo.split(/\s+/)[1] || '';
+      if (!/^[A-Za-z0-9_-]{10,64}$/.test(codice)) {
+        await scrivi('Ciao! Questo è il bot di Skinmatch per i promemoria. Per collegarlo apri skinmatch.it › Il mio Skinmatch › Telegram e tocca «Collega Telegram».');
+        return ok();
+      }
+      const c = await DB.prepare('SELECT impronta, persona FROM telegram_codici WHERE impronta = ?1 AND scade > ?2').bind(await impronta(codice), Date.now()).first();
+      if (!c) { await scrivi('Questo collegamento è scaduto o è già stato usato: tocca di nuovo «Collega Telegram» in Il mio Skinmatch.'); return ok(); }
+      await DB.prepare('UPDATE telegram_codici SET chat = ?1 WHERE impronta = ?2').bind(chat, c.impronta).run();
+      await scrivi('Per collegare il tuo account conferma il numero di telefono: tocca il bottone qui sotto. Lo confrontiamo con quello di Skinmatch e non lo salviamo.', {
+        reply_markup: { keyboard: [[{ text: 'Condividi il mio numero', request_contact: true }]], resize_keyboard: true, one_time_keyboard: true },
+      });
+      return ok();
+    }
+    if (m.contact) {
+      const c = await DB.prepare('SELECT impronta, persona FROM telegram_codici WHERE chat = ?1 AND scade > ?2 ORDER BY scade DESC LIMIT 1').bind(chat, Date.now()).first();
+      const togli = { reply_markup: { remove_keyboard: true } };
+      if (!c) { await scrivi('Il collegamento è scaduto: tocca di nuovo «Collega Telegram» in Il mio Skinmatch.', togli); return ok(); }
+      if (String(m.contact.user_id || '') !== String(m.from?.id || '')) { await scrivi('Serve il tuo numero, non quello di un altro contatto: usa il bottone «Condividi il mio numero».'); return ok(); }
+      let numero = String(m.contact.phone_number || '').replace(/[\s().-]/g, '');
+      if (/^\d+$/.test(numero)) numero = '+' + numero;
+      const tel = telefonoNormale(numero);
+      const p = await DB.prepare('SELECT telefono_impronta FROM persone WHERE id = ?1').bind(c.persona).first();
+      if (!tel || !env.TELEFONO_SALE || !p?.telefono_impronta || (await hmac(env.TELEFONO_SALE, tel)) !== p.telefono_impronta) {
+        await scrivi('Questo numero non è quello del tuo account Skinmatch. Controlla il telefono nel profilo di Il mio Skinmatch e riprova.', togli);
+        return ok();
+      }
+      await DB.batch([
+        // una chat, un account: se era legata a un altro account, lì si scollega
+        DB.prepare("UPDATE persone SET telegram_chat = NULL, promemoria_canale = 'email' WHERE telegram_chat = ?1 AND id <> ?2").bind(chat, c.persona),
+        DB.prepare("UPDATE persone SET telegram_chat = ?1, promemoria_canale = 'telegram' WHERE id = ?2").bind(chat, c.persona),
+        DB.prepare('DELETE FROM telegram_codici WHERE persona = ?1').bind(c.persona),
+      ]);
+      await scrivi('Fatto: Telegram è collegato. Qui ti scriviamo solo i promemoria per rifare il test, se li hai chiesti. Per scollegarti scrivi /stop.', togli);
+      return ok();
+    }
+    if (/^\/?stop\b/i.test(testo)) {
+      await DB.prepare("UPDATE persone SET telegram_chat = NULL, promemoria_canale = 'email' WHERE telegram_chat = ?1").bind(chat).run();
+      await scrivi('Fatto: Skinmatch non ti scrive più qui. Se vuoi, ricolleghi Telegram da Il mio Skinmatch.');
+      return ok();
+    }
+    await scrivi('Qui ti scriviamo solo i promemoria per rifare il test. Per tutto il resto: skinmatch.it, o info@skinmatch.it.');
+  } catch (e) {
+    console.log('telegram webhook', String(e && e.message || e));
+  }
+  return ok();
+}
+
+// ——— I PROMEMORIA PER RIFARE IL TEST (5/12/2026, Federico: «76 si costruiamo l'invio») ———
+// Li lancia il Cron del Worker (il giro al minuto che c'è già, worker/index.js): niente Mac di mezzo. Solo a chi ha il
+// consenso «promemoria» attivo e un test salvato più vecchio di 90 giorni, al massimo uno ogni 90 giorni; due a giro,
+// dalle 9 alle 12 ora italiana (al massimo 360 al giorno, sotto i limiti della casella Zoho). Nel testo niente biotipo
+// né altro sulla pelle: solo l'invito a rifare il test e la disiscrizione in un tocco.
+const PROMEMORIA_OGNI = 90;
+const firmaPromemoria = async (env, persona) => (await hmac(env.PASSWORD_PEPE, `promemoria:${persona}`)).slice(0, 32);
+const oraItaliana = (ms) => Number(new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: 'numeric', hourCycle: 'h23' }).format(new Date(ms)));
+
+function mailPromemoria(nome, percorso, link, via) {
+  const cosa = percorso === 'cute' ? 'il test di cute e capelli' : 'il test della pelle';
+  const ciao = nome ? `Ciao ${nome},` : 'Ciao,';
+  return {
+    oggetto: percorso === 'cute' ? 'È ora di rifare il test di cute e capelli?' : 'È ora di rifare il test della pelle?',
+    testo: `${ciao}\n\nsono passati più di tre mesi dall'ultima volta che hai fatto ${cosa} su Skinmatch. Con le stagioni la pelle cambia: rifallo in pochi minuti e guarda se la tua routine va ancora bene.\n\nRifai il test: ${link}\n\nTi scriviamo perché hai chiesto questo promemoria. Per non riceverne più: ${via}\n\nSkinmatch · skinmatch.it · info@skinmatch.it`,
+    html: `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.55;color:#2e1c15;max-width:520px">
+<p>${ciao}</p><p>sono passati più di tre mesi dall'ultima volta che hai fatto ${cosa} su Skinmatch. Con le stagioni la pelle cambia: rifallo in pochi minuti e guarda se la tua routine va ancora bene.</p>
+<p><a href="${link}" style="display:inline-block;background:#2e1c15;color:#faf6f4;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Rifai il test</a></p>
+<p style="font-size:13px;color:#66574f">Ti scriviamo perché hai chiesto questo promemoria. <a href="${via}" style="color:#66574f">Non voglio più promemoria</a>.</p>
+<p style="font-size:13px;color:#66574f">Skinmatch · <a href="https://skinmatch.it" style="color:#66574f">skinmatch.it</a> · info@skinmatch.it</p></div>`,
+  };
+}
+
+export async function giroPromemoria(env, quando = Date.now()) {
+  if (!env.UTENTI || !env.PASSWORD_PEPE || env.AMBIENTE === 'integration') return;
+  const ora = oraItaliana(quando);
+  if (ora < 9 || ora >= 12) return;
+  const DB = env.UTENTI;
+  const chi = (await DB.prepare(`SELECT p.id, p.email, p.nome, p.telegram_chat, p.promemoria_canale,
+      (SELECT r.percorso FROM risultati r WHERE r.persona = p.id ORDER BY r.fatto_il DESC, r.id DESC LIMIT 1) AS percorso
+    FROM persone p
+    WHERE p.completata_il IS NOT NULL
+      AND (SELECT c.valore FROM consensi c WHERE c.persona = p.id AND c.cosa = 'promemoria' ORDER BY c.il DESC, c.id DESC LIMIT 1) = 1
+      AND (SELECT MAX(r.fatto_il) FROM risultati r WHERE r.persona = p.id) < datetime('now', ?1)
+      AND (p.promemoria_il IS NULL OR p.promemoria_il < datetime('now', ?1))
+    LIMIT 2`).bind(`-${PROMEMORIA_OGNI} days`).all()).results;
+  for (const p of chi) {
+    // prima si segna, poi si manda: due giri vicini non scrivono due volte alla stessa persona
+    await DB.prepare("UPDATE persone SET promemoria_il = datetime('now') WHERE id = ?1").bind(p.id).run();
+    const percorso = p.percorso === 'cute' ? 'cute' : 'viso';
+    const link = `https://skinmatch.it/test?percorso=${percorso}&nuovo=1`;
+    const via = `https://skinmatch.it/promemoria/via?p=${p.id}&f=${await firmaPromemoria(env, p.id)}`;
+    let canale = 'email', esito = 'inviato';
+    try {
+      if (p.promemoria_canale === 'telegram' && p.telegram_chat && env.TELEGRAM_UTENTI_TOKEN) {
+        canale = 'telegram';
+        try {
+          await telegram(env, 'sendMessage', { chat_id: p.telegram_chat, text: `${p.nome ? `Ciao ${p.nome}, s` : 'S'}ono passati più di tre mesi dal tuo ultimo test su Skinmatch: con le stagioni la pelle cambia. Rifallo in pochi minuti: ${link}\n\nPer non ricevere più promemoria: ${via}` });
+        } catch (e) {
+          // bot bloccato o chat sparita: si scollega e il promemoria va per email
+          if (e.codice === 403 || e.codice === 400) await DB.prepare("UPDATE persone SET telegram_chat = NULL, promemoria_canale = 'email' WHERE id = ?1").bind(p.id).run();
+          canale = 'email';
+        }
+      }
+      if (canale === 'email') {
+        if (!postaPronta(env)) throw new Error('posta non configurata');
+        const m = mailPromemoria(p.nome, percorso, link, via);
+        await inviaPosta(env, { a: p.email, oggetto: m.oggetto, testo: m.testo, html: m.html,
+          intestazioni: { 'List-Unsubscribe': `<${via}>, <mailto:info@skinmatch.it?subject=Niente%20promemoria>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
+      }
+    } catch (e) {
+      esito = `errore: ${String(e && e.message || e).slice(0, 160)}`;
+    }
+    await DB.prepare('INSERT INTO promemoria_inviati (persona, canale, esito) VALUES (?1, ?2, ?3)').bind(p.id, canale, esito).run();
+  }
+}
+
+// la disiscrizione dal link dell'email: un tocco basta. La pagina manda da sola la conferma (i programmi che aprono i
+// link per controllarli non eseguono lo script, quindi non disiscrivono nessuno); senza script c'è il bottone. Gmail e gli
+// altri, col «disiscriviti» in alto, fanno direttamente il POST (List-Unsubscribe-Post, RFC 8058).
+export async function paginaDisiscrizione(req, env, url) {
+  const id = String(url.searchParams.get('p') || '');
+  const firma = String(url.searchParams.get('f') || '');
+  const pagina = (titolo, testo, conBottone = false, stato = 200) => new Response(`<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titolo} · Skinmatch</title>
+<style>body{margin:0;font:17px/1.6 system-ui,sans-serif;background:#faf6f4;color:#2e1c15;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:460px;display:grid;gap:14px}h1{font:600 26px/1.2 system-ui,sans-serif;margin:0}p{margin:0;color:#66574f}button{font:inherit;font-weight:700;background:#2e1c15;color:#faf6f4;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;justify-self:start}a{color:#7b4b33}</style></head>
+<body><main><h1 id="t">${titolo}</h1><p id="d">${testo}</p>${conBottone ? `<form method="post"><button type="submit">Non voglio più promemoria</button></form>
+<script>fetch(location.href,{method:'POST'}).then(function(r){if(r.ok){document.getElementById('t').textContent='Fatto: niente più promemoria';document.getElementById('d').textContent='Non ti scriviamo più per ricordarti il test. Se cambi idea, lo riattivi da Il mio Skinmatch.';var f=document.querySelector('form');if(f)f.remove();}});</script>` : ''}<p><a href="https://skinmatch.it/">Vai a skinmatch.it</a></p></main></body></html>`,
+    { status: stato, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+  if (!env.UTENTI || !env.PASSWORD_PEPE || !/^[0-9a-f]{32}$/.test(id) || firma !== await firmaPromemoria(env, id)) {
+    return pagina('Link non valido', 'Questo link non è completo. Puoi togliere i promemoria da Il mio Skinmatch, o scriverci a info@skinmatch.it.', false, 400);
+  }
+  if (req.method === 'POST') {
+    const c = await env.UTENTI.prepare("SELECT valore FROM consensi WHERE persona = ?1 AND cosa = 'promemoria' ORDER BY il DESC, id DESC LIMIT 1").bind(id).first();
+    if (c && c.valore) await env.UTENTI.prepare("INSERT INTO consensi (persona, cosa, valore, versione) VALUES (?1, 'promemoria', 0, 'disiscrizione dal link')").bind(id).run();
+    return pagina('Fatto: niente più promemoria', 'Non ti scriviamo più per ricordarti il test. Se cambi idea, lo riattivi da Il mio Skinmatch.');
+  }
+  return pagina('Un attimo…', 'Tolgo i promemoria per rifare il test.', true);
 }

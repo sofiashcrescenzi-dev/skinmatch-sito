@@ -1,0 +1,262 @@
+{
+ "_nota": "Testi per la condivisione dei risultati del test (Zeno, 5/12/2026, chiesti da Federico; li usa Jarvis 4). Per ogni biotipo: «card» (titolo dell'immagine 1200×630 e della storia, max ~50 caratteri), «sotto» (riga sotto il titolo), «testo» (WhatsApp e Web Share; {link} = l'indirizzo pubblico del biotipo). Regole: niente dati sanitari né personali, niente promesse. «neutra»: true vuol dire che il biotipo è una condizione da medico o un dato personale (dermatite, psoriasi, rosacea, menopausa, capelli che cadono): il testo non la nomina, e la pagina pubblica condivisa dovrebbe mostrare una scheda generica, non il nome del biotipo. Niente femminile o maschile: i testi valgono per tutti.",
+ "biotipi": {
+  "atopica": {
+   "neutra": true,
+   "card": "La mia pelle chiede gentilezza.",
+   "sotto": "Niente esperimenti: poche cose, delicate.",
+   "testo": "Ho fatto il test di Skinmatch: la mia pelle vuole gentilezza, non esperimenti. La tua cosa chiede? {link}"
+  },
+  "psoriasica": {
+   "neutra": true,
+   "card": "Poche cose, fatte bene.",
+   "sotto": "La mia pelle odia le sorprese.",
+   "testo": "Ho fatto il test di Skinmatch: la mia pelle preferisce poche cose fatte bene. Tu che pelle hai? {link}"
+  },
+  "acneica": {
+   "neutra": false,
+   "card": "Costanza batte forza.",
+   "sotto": "La mia pelle chiede pazienza, non scrub da guerra.",
+   "testo": "Il test di Skinmatch mi ha detto: costanza, non forza. Il mio scrub da guerra è offeso. Tu che pelle hai? {link}"
+  },
+  "seborroica-disidratata": {
+   "neutra": false,
+   "card": "Lucida e assetata insieme.",
+   "sotto": "Sì, si può. La mia pelle ci riesce benissimo.",
+   "testo": "Il test di Skinmatch dice che la mia pelle è lucida e assetata insieme. Contraddittoria, come me. E la tua? {link}"
+  },
+  "seborroica-idratata": {
+   "neutra": false,
+   "card": "Luminosa per natura.",
+   "sotto": "Il lucido è un superpotere, se lo tieni a bada.",
+   "testo": "Skinmatch dice che la mia pelle è luminosa per natura. Tradotto: lucida, ma con stile. Fai il test anche tu: {link}"
+  },
+  "disidratata-sensibile": {
+   "neutra": false,
+   "card": "La mia pelle chiede riparo.",
+   "sotto": "Tipo una coperta, ma in crema.",
+   "testo": "Il test di Skinmatch mi ha detto che la mia pelle chiede riparo. Tipo una coperta, ma in crema. La tua? {link}"
+  },
+  "secca-disidratata": {
+   "neutra": false,
+   "card": "Poco sebo, poca acqua, tanta crema.",
+   "sotto": "Io e la crema facciamo coppia fissa.",
+   "testo": "Skinmatch: pelle secca e disidratata. Io e la crema da oggi facciamo coppia fissa. Tu che pelle hai? {link}"
+  },
+  "secca": {
+   "neutra": false,
+   "card": "Morbidezza da conquistare.",
+   "sotto": "Un passo alla volta, una crema alla volta.",
+   "testo": "Il test di Skinmatch dice: pelle secca. Morbidezza da conquistare, un passo alla volta. Fallo anche tu: {link}"
+  },
+  "normale-disidratata": {
+   "neutra": false,
+   "card": "Sembra a posto. A fine giornata tira.",
+   "sotto": "Il bluff più riuscito della mia pelle.",
+   "testo": "Skinmatch ha smascherato la mia pelle: sembra a posto, ma a fine giornata tira. La tua bluffa? {link}"
+  },
+  "pelle-mista": {
+   "neutra": false,
+   "card": "Due zone, una routine.",
+   "sotto": "La mia faccia è un condominio. Skinmatch fa da amministratore.",
+   "testo": "La mia pelle è mista: zona T lucida, guance in sciopero. Skinmatch le ha messe d'accordo. E la tua? {link}"
+  },
+  "normale": {
+   "neutra": false,
+   "card": "In equilibrio. Da mantenere.",
+   "sotto": "Niente da correggere. Sì, me ne vanto.",
+   "testo": "Il test di Skinmatch dice che la mia pelle è in equilibrio. Lo scrivo qui per ricordarmelo a gennaio. Tu? {link}"
+  },
+  "macchie": {
+   "neutra": false,
+   "card": "Il sole lascia il segno.",
+   "sotto": "Da oggi la protezione solare vive in borsa.",
+   "testo": "Skinmatch mi ha ricordato che il sole lascia il segno. La protezione solare ora vive in borsa. Fai il test: {link}"
+  },
+  "rosacea": {
+   "neutra": true,
+   "card": "Calma, prima di tutto.",
+   "sotto": "La mia pelle ama le cose semplici.",
+   "testo": "Ho fatto il test di Skinmatch: la mia pelle ama la calma. Anch'io, a dire il vero. Tu che pelle hai? {link}"
+  },
+  "matura": {
+   "neutra": false,
+   "card": "Il tempo si vede. E va bene così.",
+   "sotto": "Con gli attivi giusti, e senza fretta.",
+   "testo": "Skinmatch mi ha dato la routine per una pelle che ha vissuto. Con stile. Fai il test anche tu: {link}"
+  },
+  "menopausa": {
+   "neutra": true,
+   "card": "La mia pelle ha cambiato le regole.",
+   "sotto": "E io ho cambiato routine.",
+   "testo": "Il test di Skinmatch: la mia pelle ha cambiato le regole, io ho cambiato routine. E la tua? {link}"
+  },
+  "reattiva": {
+   "neutra": false,
+   "card": "Una novità alla volta.",
+   "sotto": "Le sorprese, la mia pelle le lascia agli altri.",
+   "testo": "Skinmatch dice che la mia pelle è reattiva: una novità alla volta, niente sorprese. Tu che pelle hai? {link}"
+  },
+  "imperfezioni": {
+   "neutra": false,
+   "card": "Sui pori, non contro la pelle.",
+   "sotto": "Punti neri: abbiamo un piano.",
+   "testo": "Il test di Skinmatch ha un piano per i miei punti neri, e non prevede le unghie. Fallo anche tu: {link}"
+  },
+  "psoriasi-cuoio-capelluto": {
+   "neutra": true,
+   "card": "Cuoio capelluto, con delicatezza.",
+   "sotto": "Poche cose, quelle giuste.",
+   "testo": "Ho fatto il test di Skinmatch anche per la cute: delicatezza prima di tutto. Il tuo cuoio capelluto cosa dice? {link}"
+  },
+  "seborroico": {
+   "neutra": false,
+   "card": "Cute da rimettere in equilibrio.",
+   "sotto": "Addio al cappello d'emergenza.",
+   "testo": "Skinmatch ha trovato il mio shampoo: cute da rimettere in equilibrio. Addio al cappello d'emergenza. Fai il test: {link}"
+  },
+  "diradamento": {
+   "neutra": true,
+   "card": "I miei capelli, presi sul serio.",
+   "sotto": "Una routine pensata, nessun miracolo promesso.",
+   "testo": "Ho fatto il test di Skinmatch per i capelli: presi sul serio, senza miracoli promessi. Tu? {link}"
+  },
+  "caduta-reattiva": {
+   "neutra": true,
+   "card": "I miei capelli hanno un piano.",
+   "sotto": "Loro ancora non lo sanno.",
+   "testo": "Il test di Skinmatch ha fatto un piano anche per i miei capelli. Loro ancora non lo sanno. Fallo anche tu: {link}"
+  },
+  "secco-desquamante": {
+   "neutra": false,
+   "card": "Delicatezza, anche sulla cute.",
+   "sotto": "Il mio shampoo nuovo è gentile. Finalmente.",
+   "testo": "Skinmatch mi ha trovato uno shampoo gentile. La mia cute ringrazia. Fai il test anche tu: {link}"
+  },
+  "capelli-secchi": {
+   "neutra": false,
+   "card": "Le lunghezze hanno sete.",
+   "sotto": "La cute sta bene: è il resto che chiede acqua.",
+   "testo": "Il test di Skinmatch: i miei capelli hanno sete. Da oggi il balsamo non è più facoltativo. Tu? {link}"
+  },
+  "cute-grassa": {
+   "neutra": false,
+   "card": "Radici veloci.",
+   "sotto": "Si appesantiscono in fretta. Ora c'è una strategia.",
+   "testo": "Skinmatch ha capito le mie radici: veloci a ungersi, ora con una strategia. E i tuoi capelli? {link}"
+  },
+  "cute-secca": {
+   "neutra": false,
+   "card": "Pulita a lungo, ma tira.",
+   "sotto": "Il mio cuoio capelluto vuole una carezza.",
+   "testo": "Il test di Skinmatch dice che il mio cuoio capelluto è secco: pulito a lungo, ma tira. Fallo anche tu: {link}"
+  },
+  "equilibrato": {
+   "neutra": false,
+   "card": "Cute in equilibrio.",
+   "sotto": "Niente da correggere. Il parrucchiere sarà fiero.",
+   "testo": "Skinmatch dice che la mia cute è in equilibrio. Lo dico al parrucchiere appena lo vedo. Tu? {link}"
+  },
+  "cute-sensibile": {
+   "neutra": false,
+   "card": "Meno prodotti, più delicati.",
+   "sotto": "La mia cute ha gusti difficili.",
+   "testo": "Il test di Skinmatch: cute sensibile, gusti difficili. Pochi prodotti, delicati. Il tuo cuoio capelluto? {link}"
+  },
+  "capelli-trattati": {
+   "neutra": false,
+   "card": "Colore e calore: si ricostruisce.",
+   "sotto": "Le mie lunghezze ne hanno viste tante.",
+   "testo": "Skinmatch ha guardato le mie lunghezze: piastra, colore, estate. Ora c'è un piano per ricostruirle. Tu? {link}"
+  },
+  "sostegno-capelli": {
+   "neutra": false,
+   "card": "Capelli, anche dall'interno.",
+   "sotto": "So cosa guardare. E cosa chiedere al medico.",
+   "testo": "Il test di Skinmatch mi ha detto cosa guardare per i capelli, anche dall'interno. Fallo anche tu: {link}"
+  },
+  "pelle-idratazione": {
+   "neutra": false,
+   "card": "Acqua da fuori, un'occhiata da dentro.",
+   "sotto": "La mia pelle secca ha un piano doppio.",
+   "testo": "Skinmatch: la mia pelle chiede acqua da fuori e un'occhiata anche da dentro. Tu che pelle hai? {link}"
+  },
+  "tono-collagene": {
+   "neutra": false,
+   "card": "Collagene e vitamina C, senza giri di parole.",
+   "sotto": "Finalmente qualcuno me l'ha spiegato.",
+   "testo": "Il test di Skinmatch mi ha spiegato collagene e vitamina C senza giri di parole. Fallo anche tu: {link}"
+  },
+  "preparazione-sole": {
+   "neutra": false,
+   "card": "Pronti per l'estate. A dicembre.",
+   "sotto": "Organizzazione livello agenda.",
+   "testo": "Skinmatch mi prepara al sole con mesi di anticipo. Mai così in anticipo con la pelle. Tu? {link}"
+  },
+  "unghie-fragili": {
+   "neutra": false,
+   "card": "Unghie fragili, piano solido.",
+   "sotto": "Loro non ci credono ancora.",
+   "testo": "Il test di Skinmatch ha pensato anche alle mie unghie. Loro non ci credono ancora. Fallo anche tu: {link}"
+  },
+  "imperfezioni-interno": {
+   "neutra": false,
+   "card": "Brufoli a sorpresa? C'è un piano.",
+   "sotto": "Anche da dentro, finalmente.",
+   "testo": "Skinmatch ha guardato i miei brufoli anche da dentro. Finalmente qualcuno che non mi dice solo «bevi acqua». Fai il test: {link}"
+  },
+  "equilibrio": {
+   "neutra": false,
+   "card": "Nessun integratore, per ora.",
+   "sotto": "Una dieta varia basta. E costa meno.",
+   "testo": "Il test di Skinmatch mi ha detto: nessun integratore, basta mangiare vario. Il mio portafoglio esulta. Tu? {link}"
+  },
+  "vegana": {
+   "neutra": false,
+   "card": "Mangio vegano. La B12 è sotto controllo.",
+   "sotto": "Me l'ha ricordata prima di mia madre.",
+   "testo": "Skinmatch sa che mangio vegano e mi ha ricordato la B12 prima di mia madre. Fallo anche tu: {link}"
+  },
+  "riposo": {
+   "neutra": false,
+   "card": "Le mie sere hanno un piano.",
+   "sotto": "Il telefono non l'ha presa bene.",
+   "testo": "Il test di Skinmatch ha pensato anche alle mie sere troppo lunghe. Il telefono non l'ha presa bene. Tu? {link}"
+  },
+  "energia": {
+   "neutra": false,
+   "card": "Pomeriggi in salita? Ci pensiamo.",
+   "sotto": "Il quarto caffè è preoccupato.",
+   "testo": "Skinmatch ha capito i miei pomeriggi alle tre. Il quarto caffè è preoccupato. Fai il test anche tu: {link}"
+  },
+  "calma": {
+   "neutra": false,
+   "card": "Settimane piene: c'è un piano.",
+   "sotto": "Calma, non una vacanza. Peccato.",
+   "testo": "Il test di Skinmatch ha visto le mie settimane piene. Ha suggerito calma, non una vacanza (peccato). Tu? {link}"
+  },
+  "difese": {
+   "neutra": false,
+   "card": "L'inverno non mi coglie alla sprovvista.",
+   "sotto": "Il fazzoletto in tasca resta, per sicurezza.",
+   "testo": "Skinmatch mi ha preparato all'inverno. Il fazzoletto in tasca resta, per sicurezza. Fallo anche tu: {link}"
+  },
+  "vitamina-d": {
+   "neutra": false,
+   "card": "Poco sole, vitamina D.",
+   "sotto": "Il mio ufficio non ha finestre. Ma ora ho un piano.",
+   "testo": "Il test di Skinmatch sa che vivo al chiuso: la vitamina D me l'ha ricordata lui. Tu quanto sole prendi? {link}"
+  },
+  "omega-3": {
+   "neutra": false,
+   "card": "Poco pesce, omega-3.",
+   "sotto": "Il sushi una volta al mese non conta.",
+   "testo": "Skinmatch ha scoperto che il pesce lo vedo solo al sushi. Ora so cosa guardare. Fai il test: {link}"
+  }
+ },
+ "generica": {
+  "card": "Ho fatto il test di Skinmatch.",
+  "sotto": "La mia routine, scelta per la mia pelle.",
+  "testo": "Ho fatto il test di Skinmatch: una routine scelta per la mia pelle, con l'alternativa che costa meno per ogni prodotto. Fallo anche tu: {link}"
+ }
+}

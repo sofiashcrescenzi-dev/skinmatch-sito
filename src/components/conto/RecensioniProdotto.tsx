@@ -84,7 +84,7 @@ function Scrivi({ prodotto, nome, d, fatto }: { prodotto: string; nome: string; 
   const [testo, setTesto] = useState(d.mia?.testo || '');
   const [msg, setMsg] = useState('');
   const [apri, setApri] = useState(false);
-  if (!d.io) return <p className="carta">Hai usato {nome}? <Link href="/il-mio-skinmatch" className="link">Entra in Il mio Skinmatch</Link> per scrivere una recensione.</p>;
+  if (!d.io) return <p className="carta">Hai usato {nome}? <Link href="/accedi" className="link">Entra in Il mio Skinmatch</Link> per scrivere una recensione.</p>;
   if (!d.io.completo) return <p className="carta">Per recensire completa il profilo in <Link href="/il-mio-skinmatch" className="link">Il mio Skinmatch</Link>: nome, telefono e consensi, una volta sola.</p>;
   const parole = contaParole(testo);
   const manda = async (e: React.FormEvent) => {

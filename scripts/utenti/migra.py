@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[2]
 SCHEMA = REPO / 'scripts/utenti/schema.sql'
 # le colonne arrivate dopo la prima versione (27/11/2026): tabella → [(colonna, definizione)]
 COLONNE = {
-    'persone': [('password', 'TEXT'), ('password_il', 'TEXT')],
+    'persone': [('password', 'TEXT'), ('password_il', 'TEXT'), ('telegram_chat', 'TEXT'), ('promemoria_canale', "TEXT DEFAULT 'email'"), ('promemoria_il', 'TEXT'), ('stato', "TEXT DEFAULT 'attivo'")],
     'link_email': [('scopo', "TEXT NOT NULL DEFAULT 'entra'"), ('codice', 'TEXT'), ('tentativi', 'INTEGER NOT NULL DEFAULT 0')],
     'sessioni': [('via', 'TEXT')],
 }

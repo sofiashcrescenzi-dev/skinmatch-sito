@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useState } from 'react';
 import { useApi, invia, Titolo, Vuoto, quando } from './base';
 import { prodottoPerId } from '@/lib/catalogo';
@@ -35,7 +37,7 @@ export default function Iscritti() {
   const stato = Object.fromEntries(d.stati.map((s) => [s.stato, s.n]));
   return (
     <div className="pila" style={{ ['--gap' as string]: '28px' }}>
-      <Titolo sotto={d.aperto ? 'Il mio Skinmatch è aperto a tutti.' : 'Il mio Skinmatch è in prova: entrano solo Federico, Sofia e le email qui sotto.'}>Iscritti</Titolo>
+      <Titolo sotto={d.aperto ? 'Il mio Skinmatch è aperto a tutti. Qui gli account, con data, stato e azioni; mai dati sanitari, nemmeno il biotipo.' : 'Il mio Skinmatch è in prova: entrano solo Federico, Sofia e le email qui sotto.'}>Utenti iscritti</Titolo>
       {msg && <p className="piccolo" role="status">{msg}</p>}
 
       <section className="adm-numeri">
@@ -57,39 +59,9 @@ export default function Iscritti() {
         </section>
       )}
 
-      <section className="pila" style={{ ['--gap' as string]: '10px' }}>
-        <h2 className="titolo-3">Recensioni da leggere ({d.coda.length})</h2>
-        {!d.coda.length ? <p className="piccolo">Nessuna in coda.</p> : d.coda.map((x) => (
-          <article key={x.id} className="carta pila" style={{ ['--gap' as string]: '8px' }}>
-            <span className="piccolo"><b>{x.nome_pubblico}</b> · {x.pelle || 'pelle non indicata'}{x.eta ? ` · ${x.eta}` : ''} · {quando(x.modificata_il || x.creata_il)} · {x.pubblicate < 3 ? `una delle prime tre (${x.pubblicate} già uscite)` : 'fermata dal filtro'}</span>
-            <b>{nomeProdotto(x.prodotto)} · {x.pallini} su 5</b>
-            <p style={{ whiteSpace: 'pre-wrap' }}>{x.testo}</p>
-            <input className="adm-input" placeholder="Motivo, se non la pubblichi (lo vede chi l'ha scritta)" value={motivi[x.id] || ''} onChange={(e) => setMotivi({ ...motivi, [x.id]: e.target.value })} />
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button type="button" className="bottone" onClick={() => fai('recensione', { id: x.id, stato: 'pubblicata' }, 'Pubblicata.')}>Pubblica</button>
-              <button type="button" className="bottone secondario" disabled={(motivi[x.id] || '').trim().length < 3} onClick={() => fai('recensione', { id: x.id, stato: 'rifiutata', motivo: motivi[x.id] }, 'Non pubblicata.')}>Non pubblicare</button>
-            </div>
-          </article>
-        ))}
-      </section>
+      <p className="piccolo">La coda delle recensioni e le segnalazioni sono in <Link href="/admin/salone/coda" className="link">Salone › Da rivedere</Link>.</p>
 
-      {d.segnalate.length > 0 && (
-        <section className="pila" style={{ ['--gap' as string]: '10px' }}>
-          <h2 className="titolo-3">Segnalazioni ({d.segnalate.length})</h2>
-          {d.segnalate.map((x) => (
-            <article key={x.id} className="carta pila" style={{ ['--gap' as string]: '8px' }}>
-              <span className="piccolo">Segnalata il {quando(x.il)}: «{x.motivo}»</span>
-              <b>{nomeProdotto(x.prodotto)} · {x.pallini} su 5 · {x.nome_pubblico}</b>
-              <p style={{ whiteSpace: 'pre-wrap' }}>{x.testo}</p>
-              <input className="adm-input" placeholder="Motivo, se la togli (lo vede chi l'ha scritta)" value={motivi[x.recensione] || ''} onChange={(e) => setMotivi({ ...motivi, [x.recensione]: e.target.value })} />
-              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                <button type="button" className="bottone secondario" onClick={() => fai('segnalazione', { id: x.id }, 'Segnalazione chiusa, la recensione resta.')}>Resta</button>
-                <button type="button" className="bottone" disabled={(motivi[x.recensione] || '').trim().length < 3} onClick={() => fai('recensione', { id: x.recensione, stato: 'tolta', motivo: motivi[x.recensione] }, 'Tolta.')}>Togli</button>
-              </div>
-            </article>
-          ))}
-        </section>
-      )}
+      <Utenti />
 
       <section className="pila" style={{ ['--gap' as string]: '10px' }}>
         <h2 className="titolo-3">Chi prova</h2>
@@ -132,5 +104,47 @@ export default function Iscritti() {
         )}
       </section>
     </div>
+  );
+}
+
+// ⚠️ GLI ACCOUNT (5/12/2026, Federico: «Utenti iscritti»): data, stato, come entrano, recensioni, note di moderazione.
+// Sospendere chiude le sessioni e impedisce di entrare finché non si riattiva; il motivo resta nelle note.
+type Utente = { id: string; email: string; nome_pubblico: string | null; creata_il: string; ultimo_accesso: string | null; completata_il: string | null; stato: string; password: number; telegram: number; google: number; recensioni: number; note: number; ultima_nota: string | null };
+function Utenti() {
+  const u = useApi<{ utenti: Utente[] }>('/api/admin/conto/utenti');
+  const [q, setQ] = useState('');
+  const [motivo, setMotivo] = useState<Record<string, string>>({});
+  const [msg, setMsg] = useState('');
+  const fai = async (corpo: unknown, ok: string) => {
+    try { await invia('/api/admin/conto/utente', corpo); setMsg(ok); u.ricarica(); } catch (e) { setMsg((e as Error).message); }
+  };
+  const tutti = u.dati?.utenti || [];
+  const t = q.trim().toLowerCase();
+  const lista = t ? tutti.filter((x) => `${x.email} ${x.nome_pubblico || ''}`.toLowerCase().includes(t)) : tutti;
+  return (
+    <section className="pila" style={{ ['--gap' as string]: '10px' }}>
+      <h2 className="titolo-3">Gli account ({tutti.length})</h2>
+      <input className="adm-input" type="search" placeholder="Cerca per email o nome pubblico" value={q} onChange={(e) => setQ(e.target.value)} />
+      {msg && <p className="piccolo" role="status">{msg}</p>}
+      {u.errore && <Vuoto>{u.errore}</Vuoto>}
+      {!u.caricando && !u.errore && !lista.length && <Vuoto>{t ? 'Nessun account con questa ricerca.' : 'Ancora nessun iscritto.'}</Vuoto>}
+      <div className="ut-lista">
+        {lista.map((x) => (
+          <article key={x.id} className={`carta pila ut-voce${x.stato === 'sospeso' ? ' ut-sospeso' : ''}`} style={{ ['--gap' as string]: '6px' }}>
+            <div className="ut-testa"><b>{x.nome_pubblico || 'profilo da completare'}</b><span className={`ms-stato ${x.stato === 'sospeso' ? 'ms-tolta' : x.completata_il ? 'ms-pubblicata' : ''}`}>{x.stato === 'sospeso' ? 'sospeso' : x.completata_il ? 'attivo' : 'da completare'}</span></div>
+            <span className="piccolo ut-email">{x.email}</span>
+            <span className="piccolo">Dal {quando(x.creata_il)} · ultimo accesso {quando(x.ultimo_accesso)} · {[x.google ? 'Google' : '', x.password ? 'password' : '', x.telegram ? 'Telegram' : ''].filter(Boolean).join(' · ') || 'solo link'} · {x.recensioni} {x.recensioni === 1 ? 'recensione' : 'recensioni'}</span>
+            {x.note > 0 && <span className="piccolo">{x.note} {x.note === 1 ? 'nota' : 'note'} di moderazione · ultima: {x.ultima_nota || '—'}</span>}
+            <div className="ms-riga">
+              <input className="adm-input" style={{ flex: '1 1 200px' }} placeholder={x.stato === 'sospeso' ? 'Nota (facoltativa)' : 'Motivo o nota'} value={motivo[x.id] || ''} onChange={(e) => setMotivo({ ...motivo, [x.id]: e.target.value })} />
+              {x.stato === 'sospeso'
+                ? <button type="button" className="bottone secondario" onClick={() => fai({ id: x.id, azione: 'riattiva', motivo: motivo[x.id] }, 'Riattivato.')}>Riattiva</button>
+                : <button type="button" className="bottone secondario" disabled={(motivo[x.id] || '').trim().length < 3} onClick={() => fai({ id: x.id, azione: 'sospendi', motivo: motivo[x.id] }, 'Sospeso.')}>Sospendi</button>}
+              <button type="button" className="link-btn" disabled={(motivo[x.id] || '').trim().length < 3} onClick={() => fai({ id: x.id, azione: 'nota', motivo: motivo[x.id] }, 'Nota salvata.')}>Salva nota</button>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }

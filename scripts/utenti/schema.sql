@@ -29,7 +29,11 @@ CREATE TABLE IF NOT EXISTS persone (
   completata_il TEXT,                        -- quando ha dato nome, telefono, 18 anni e consensi
   ultimo_accesso TEXT,
   password TEXT,                             -- «pbkdf2-sha256$iterazioni$sale$impronta», mai la password (5/12/2026)
-  password_il TEXT
+  password_il TEXT,
+  telegram_chat TEXT,                        -- l'id della chat col bot dei promemoria, dopo la conferma del numero
+  promemoria_canale TEXT DEFAULT 'email',    -- email | telegram
+  promemoria_il TEXT,                        -- l'ultimo promemoria mandato
+  stato TEXT DEFAULT 'attivo'                -- attivo | sospeso (dall'admin, con una nota in note_account)
 );
 
 -- gli accessi da fuori (Google, poi forse Apple): un soggetto di un fornitore porta a una persona
@@ -189,3 +193,31 @@ CREATE TABLE IF NOT EXISTS saltati (
   biotipo TEXT,
   il TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- i codici di una volta per collegare Telegram (t.me/<bot>?start=<codice>): l'impronta, 15 minuti, la chat che l'ha usato
+CREATE TABLE IF NOT EXISTS telegram_codici (
+  impronta TEXT PRIMARY KEY,
+  persona TEXT NOT NULL,
+  scade INTEGER NOT NULL,
+  chat TEXT
+);
+
+-- i promemoria mandati (canale ed esito), per l'admin e per non scrivere due volte
+CREATE TABLE IF NOT EXISTS promemoria_inviati (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  persona TEXT NOT NULL,
+  canale TEXT NOT NULL,
+  esito TEXT,
+  il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- le note di moderazione sull'account: recensioni o post tolti e sospesi col motivo, sospensioni, note dell'admin
+CREATE TABLE IF NOT EXISTS note_account (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  persona TEXT NOT NULL,
+  cosa TEXT NOT NULL,
+  motivo TEXT,
+  da TEXT,
+  il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS note_account_persona ON note_account (persona, il);

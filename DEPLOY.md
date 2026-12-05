@@ -120,3 +120,39 @@ Builds → Connect) rende il deploy automatico a ogni push, senza dipendere dal 
   `TELEFONO_SALE`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
 - **Apertura**: `impostazioni.aperto = 'si'` in `skinmatch-utenti` (admin › Iscritti). Con `no` entrano solo Federico, Sofia e
   la tabella `tester`.
+
+### Promemoria per rifare il test (dal 2026-12-05)
+- Li lancia il **Cron del Worker** (lo stesso giro al minuto dei social, `worker/index.js` → `giroPromemoria` in
+  `worker/conto.js`), non il Mac: dalle 9 alle 12 ora italiana, due a giro. Solo a chi ha il consenso «promemoria» attivo e
+  un test salvato più vecchio di 90 giorni, al massimo uno ogni 90 giorni. Testo senza dati sulla pelle: solo l'invito.
+- Email da info@skinmatch.it (Zoho), con `List-Unsubscribe` e `List-Unsubscribe-Post` (disiscrizione in un tocco anche da
+  Gmail). Il link `https://skinmatch.it/promemoria/via?p=…&f=…` è firmato con `PASSWORD_PEPE`.
+- Chi ha collegato Telegram e lo ha scelto riceve il promemoria dal bot; se il bot è bloccato si torna all'email.
+- Registro: tabella `promemoria_inviati` (canale ed esito), numeri in admin › Dashboard.
+
+### Il bot Telegram dei promemoria (da creare: lo fa Federico)
+1. Telegram › @BotFather › `/newbot` · nome **Skinmatch** · username **SkinmatchItBot** (se preso: `skinmatch_it_bot`).
+2. Il token in un file leggibile solo da te:
+   `printf '%s' 'IL_TOKEN' > ~/.skinmatch-telegram-bot.token && chmod 600 ~/.skinmatch-telegram-bot.token`
+3. `python3 scripts/utenti/telegram.py collega`: carica i segreti `TELEGRAM_UTENTI_TOKEN`, `TELEGRAM_UTENTI_SEGRETO` e
+   `TELEGRAM_BOT`, imposta il webhook `https://skinmatch.it/api/telegram` (col segreto nell'intestazione) e i comandi.
+   Da lì «Collega Telegram» in Il mio Skinmatch si accende. Il bot degli avvisi dell'admin (`TELEGRAM_BOT_TOKEN`) è un altro.
+
+### DMARC (da aggiungere: lo fa Federico o Sofia, i token del Mac non hanno il permesso sul DNS)
+- Controllato il 5/12: SPF `v=spf1 include:zohomail.eu ~all`; DKIM selettore `zmail` (d=skinmatch.it); le email del Worker
+  passano da Zoho con SPF, DKIM e DMARC allineati (`dmarc=pass` negli header). Nessun altro manda posta come @skinmatch.it
+  (i codici di Cloudflare Access partono da un dominio di Cloudflare).
+- Cloudflare › skinmatch.it › DNS › Records › Add record: **TXT**, nome `_dmarc`, contenuto
+  `v=DMARC1; p=none; rua=mailto:info@skinmatch.it; adkim=r; aspf=r`, TTL Auto.
+- Dopo 2-4 settimane di rapporti puliti (arrivano a info@skinmatch.it), si passa a `p=quarantine`.
+
+### L'admin su admin.skinmatch.it (pronto nel codice, spento finché Access non copre il sottodominio)
+1. (Federico o Sofia) Zero Trust › Access › Applications › **Admin Skinmatch** › Configure › aggiungere la destinazione
+   `admin.skinmatch.it` (dominio intero, percorso vuoto). Stessa policy «Federico e Sofia», stesso AUD.
+2. Poi in `wrangler.jsonc`: la route `{ "pattern": "admin.skinmatch.it", "custom_domain": true }` e la variabile
+   `ADMIN_HOST = "admin.skinmatch.it"`. Da quel deploy: skinmatch.it/admin → 301 → admin.skinmatch.it/admin, e sul
+   sottodominio ogni richiesta passa dal gettone di Access anche nel Worker (`adminSulSottodominio` in worker/index.js).
+
+### I numeri dei social da Wavly
+- Admin › Social › Numeri e la Dashboard leggono `https://wavly.dev/api/esterno/numeri` (sola lettura, spazio Skinmatch)
+  dal Worker, con la chiave nel segreto `WAVLY_CHIAVE` (caricato il 5/12). La chiave non passa mai dal browser.

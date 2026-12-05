@@ -44,6 +44,8 @@ Creare un account è facoltativo: il test e il resto del sito funzionano anche s
 
 - **i dati dell'account**: email, nome e cognome (non li mostriamo a nessuno) e il nome pubblico che scegli, cioè nome e cognome oppure un nome utente;
 - **come entri**. Con l'email: la prima volta, e quando chiedi «Password dimenticata», ti mandiamo un link e un codice di sei cifre che valgono 20 minuti; poi entri con la password che scegli. Della password teniamo solo un'impronta cifrata (PBKDF2 con una chiave che sta fuori dal database): non la conosciamo e non si ricava. Per proteggere l'account teniamo per 24 ore l'email e l'ora dei tentativi con la password sbagliata. **Con Google**: Google ci conferma la tua email e ci passa nome, cognome e un codice che identifica il tuo account Google; non riceviamo la tua password di Google, i tuoi contatti né altro. Usiamo questi dati solo per farti entrare e per riempire il profilo, mai per pubblicità;
+- **i promemoria, se li chiedi**: tre mesi dopo l'ultimo test salvato ti ricordiamo di rifarlo, al massimo una volta ogni tre mesi. Il messaggio contiene solo l'invito a rifare il test, niente sulla tua pelle; parte da info@skinmatch.it (Zoho) oppure, se lo colleghi, dal bot Telegram di Skinmatch. Ogni promemoria ha il link per non riceverne più, e li spegni anche da Il mio Skinmatch. Teniamo la data e l'esito di ogni promemoria mandato;
+- **Telegram, se lo colleghi**: per collegare il bot condividi con lui il tuo contatto; il numero lo confrontiamo con l'impronta del tuo telefono e non lo salviamo. Teniamo solo il codice della chat, per scriverti. Telegram tratta i messaggi secondo la sua [informativa](https://telegram.org/privacy); ti scolleghi da Il mio Skinmatch o scrivendo /stop al bot;
 - **la foto del profilo, se la metti**: la vedi solo tu, in Il mio Skinmatch e nell'icona in alto. La riduciamo a un quadrato piccolo prima di salvarla, non la guardiamo e non la usiamo per valutare la pelle; la togli quando vuoi;
 - **un'impronta del tuo numero di telefono**: serve solo a fare in modo che ogni persona abbia un account, così le recensioni sono di persone diverse. Il numero lo trasformiamo in un codice cifrato da cui non si ricava; non ti mandiamo messaggi e non lo usiamo per contattarti;
 - **quello che salvi**: i risultati dei test della pelle e di cute e capelli **senza le risposte sulla salute** (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli, che restano sul tuo telefono), la routine, «Com'è la pelle» (pallini e parole scelte da una lista, niente testo libero) e le recensioni;
@@ -71,6 +73,7 @@ Il test degli integratori non si salva nell'account. Le recensioni sono pubblich
 - **Cloudflare, Inc.**, che ospita il sito, il database dei conteggi e quello degli account (con i dati nell'Unione europea) e protegge l'area riservata, come responsabile del trattamento. Cloudflare può trattare dati anche negli Stati Uniti: il trasferimento avviene nel quadro dell'EU-US Data Privacy Framework e delle clausole contrattuali standard della Commissione europea.
 - **Zoho**, che gestisce la casella email con cui ti rispondiamo e da cui partono le email di accesso a Il mio Skinmatch, come responsabile del trattamento, con i dati nell'Unione europea.
 - **Google**, solo se scegli «Continua con Google»: per confermarci chi sei, come titolare autonomo dei dati del tuo account Google.
+- **Telegram**, solo se colleghi il bot dei promemoria: consegna i messaggi che ti mandiamo, come titolare autonomo dei dati del tuo account Telegram.
 - **I negozi.** Le immagini dei prodotti vengono caricate dai server dei negozi (per esempio Liki24), che ricevono il tuo indirizzo IP come per qualsiasi immagine sul web.
 - Nessuno riceve i tuoi dati per fini di marketing.
 
@@ -192,6 +195,8 @@ ${v(LEGALE.titolare)}${codici()}, ${v(LEGALE.indirizzo)}. Per qualsiasi cosa, an
 - È gratuito, per chi ha almeno 18 anni, e uno per persona: per questo all'iscrizione chiediamo un numero di telefono, di cui teniamo solo un'impronta cifrata (vedi l'[informativa privacy](/privacy)).
 - Si entra con **Google** oppure con la **tua email**: la prima volta, e se dimentichi la password, ti mandiamo da info@skinmatch.it un link e un codice che valgono 20 minuti; poi entri con la password che scegli. Tieni al sicuro la password e la tua casella email: chi le ha può entrare nel tuo account. Se pensi che qualcuno sia entrato, cambia la password da Il mio Skinmatch o scrivici.
 - La foto del profilo la vedi solo tu. Metti una foto tua, non di altre persone.
+- I promemoria per rifare il test arrivano solo se li chiedi, per email o su Telegram, al massimo uno ogni tre mesi, e si tolgono in un tocco.
+- L'email dell'account non si cambia da soli: per cambiarla scrivi a info@skinmatch.it.
 - Puoi cancellare l'account quando vuoi, da Il mio Skinmatch › Dati e privacy. La cancellazione è immediata.
 
 ## Skinmatch non è un consulto medico

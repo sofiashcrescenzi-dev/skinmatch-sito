@@ -127,7 +127,7 @@ const dataIt = (d: string) => new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDat
 // la data del catalogo la scrive la pipeline (scripts/catalogo/al_sito.py) quando rigenera la selezione
 const DATA_CATALOGO = (prodotti as { _aggiornato?: string })._aggiornato || null;
 
-export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string } }) {
+export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } } }) {
   const gravidanza = r.profilo.scelte.gravidanza === true;
   const vegano = ['vegana', 'vegetariana'].includes(String(r.profilo.scelte.dieta));
   // i bisogni del giro integrativo rimasti senza prodotto (il motore li conta nel tetto di tre)

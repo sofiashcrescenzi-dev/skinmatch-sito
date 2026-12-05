@@ -55,10 +55,13 @@ const NOMI_FONTE: Record<string, string> = { chatgpt: 'ChatGPT', perplexity: 'Pe
 // il documento «cruscotto» (D1, documenti): lo scrive ogni mattina lo script di Skinmatch quando Search Console e PostHog
 // sono collegati con account di Skinmatch. Finché non c'è, la Dashboard dice cosa manca.
 type Cruscotto = { aggiornato?: string; search_console?: { clic: number; impressioni: number; posizione: number; indicizzate?: number; ricerche?: [string, number][]; pagine?: [string, number][] }; posthog?: { visitatori: number; pagine_viste: number; tempo_medio?: string } };
-export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
+export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' | 'ricerca' }) {
   const [giorni, setGiorni] = useState(30);
   const api = useApi<Dati>(`/api/admin/traffico?giorni=${giorni}`);
   const cruscotto = useApi<{ ultimo: { dati: Cruscotto } | null }>(vista === 'traffico' ? '/api/admin/documento?tipo=cruscotto' : null);
+  // gli iscritti di Il mio Skinmatch, per la Dashboard (5/12/2026: «dentro più numeri possibili»)
+  const wavly = useApi<{ aggiornato: string; profili: { piattaforma: string; follower: number | null }[]; post: { visualizzazioni: number | null }[] }>(vista === 'traffico' ? '/api/admin/wavly' : null);
+  const conto = useApi<{ numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number }; stati: { stato: string; n: number }[]; extra?: { nuove_7: number; con_google: number; con_telegram: number; promemoria_30: number } }>(vista === 'traffico' ? '/api/admin/conto/riepilogo' : null);
   const r = api.dati?.righe || [];
   const vendite = api.dati?.vendite || [];
   const nomeProdotto = useMemo(() => (id: string) => prodottoDi(id)?.nome || `Prodotto non più in catalogo (${id})`, []);
@@ -88,6 +91,32 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
         <Tabella titolo="Biotipi usciti" righe={perChiave(r, 'biotipo')} nome={(k) => BIOTIPI.find((b) => b.id === k)?.titolo || k} colonna="Volte" />
         {/* gli errori delle pagine, dal 30/10/2026 (src/lib/guasti.ts): pagina · messaggio, senza dati di chi li ha visti */}
         <Tabella titolo="Guasti nelle pagine" righe={perChiave(r, 'guasto')} colonna="Volte" />
+      </div>
+    );
+  }
+  // ⚠️ LE SCHEDE A SÉ (5/12/2026, Federico: «come agoranomos le tab specifiche per IA, Social, Ricerca organica»)
+  if (vista === 'ia' || vista === 'ricerca') {
+    const fontiV = perChiave(r, 'arrivo');
+    const arriviV = somma(r, 'arrivo');
+    const tieni = (k: string) => (vista === 'ia' ? IA.has(k) : MOTORI.has(k));
+    const suoi = fontiV.filter(([k]) => tieni(k));
+    const tot = suoi.reduce((t, [, n]) => t + n, 0);
+    const pagine = perChiave(r.filter((x) => x.tipo === 'arrivo_pagina' && tieni(x.chiave.split(':')[0])).map((x) => ({ ...x, chiave: `${NOMI_FONTE[x.chiave.split(':')[0]] || x.chiave.split(':')[0]} → ${x.chiave.split(':')[1]}` })), 'arrivo_pagina');
+    const perGiorno = r.filter((x) => x.tipo === 'arrivo' && tieni(x.chiave)).map((x) => ({ ...x, tipo: 'scelte' }));
+    return (
+      <div className="pila" style={{ ['--gap' as string]: '24px' }}>
+        <Titolo sotto={vista === 'ia'
+          ? 'Chi arriva dalle risposte degli assistenti (ChatGPT, Perplexity, Gemini, Claude…), le pagine che aprono, e i robot delle IA che leggono il sito e chiamano il server MCP. Conteggi senza dati personali.'
+          : 'Chi arriva dai motori di ricerca e come va Skinmatch su Google: impressioni, clic, posizioni e pagine, in diretta da Search Console.'}>{vista === 'ia' ? 'IA' : 'Ricerca organica'}</Titolo>
+        {scelta}
+        {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
+        <div className="adm-numeri">
+          <div><span className="piccolo">{vista === 'ia' ? 'Visite dalle IA' : 'Visite dai motori'}</span><b>{tot}</b><span className="piccolo">{arriviV ? `${Math.round((tot / arriviV) * 100)}% delle visite` : '—'}</span></div>
+          {suoi.slice(0, 4).map(([k, n]) => <div key={k}><span className="piccolo">{NOMI_FONTE[k] || k}</span><b>{n}</b></div>)}
+        </div>
+        <div className="carta pila"><h2 className="titolo-3">Per giorno</h2><Colonne nome={vista === 'ia' ? 'visite dalle IA' : 'visite dai motori'} righe={perGiorno} tipo="scelte" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
+        <Tabella titolo={vista === 'ia' ? 'Pagine d’arrivo dalle IA' : 'Pagine d’arrivo dai motori'} righe={pagine} colonna="Visite" />
+        {vista === 'ia' ? <AssistentiIA /> : <Visibilita />}
       </div>
     );
   }
@@ -140,10 +169,24 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
         </div>
       </section>
 
-      {/* la visibilità su Google, in diretta da Search Console (15/11/2026): vedi Visibilita.tsx */}
-      <Visibilita />
-      {/* gli assistenti IA e il server MCP (19/11/2026): vedi AssistentiIA.tsx */}
-      <AssistentiIA />
+      {/* Google (Search Console) e gli assistenti IA hanno ora le loro schede: Ricerca organica e IA (5/12/2026) */}
+      {conto.dati?.numeri && (
+        <section className="pila" style={{ ['--gap' as string]: '12px' }}>
+          <h2 className="titolo-2">Il mio Skinmatch</h2>
+          <div className="adm-numeri">
+            <div><span className="piccolo">Iscritti</span><b>{conto.dati.numeri.persone}</b><span className="piccolo">{conto.dati.extra ? `${conto.dati.extra.nuove_7} negli ultimi 7 giorni` : ''}</span></div>
+            <div><span className="piccolo">Profilo completo</span><b>{conto.dati.numeri.complete}</b></div>
+            <div><span className="piccolo">Attivi in 30 giorni</span><b>{conto.dati.numeri.attive}</b></div>
+            <div><span className="piccolo">Con la routine</span><b>{conto.dati.numeri.con_routine}</b></div>
+            <div><span className="piccolo">Col diario</span><b>{conto.dati.numeri.con_diario}</b></div>
+            <div><span className="piccolo">Recensioni pubblicate</span><b>{conto.dati.stati.find((x) => x.stato === 'pubblicata')?.n || 0}</b><span className="piccolo">{conto.dati.stati.find((x) => x.stato === 'in_attesa')?.n || 0} da rivedere</span></div>
+            {conto.dati.extra && <div><span className="piccolo">Entrano con Google</span><b>{conto.dati.extra.con_google}</b><span className="piccolo">{conto.dati.extra.con_telegram} con Telegram</span></div>}
+            {conto.dati.extra && <div><span className="piccolo">Promemoria in 30 giorni</span><b>{conto.dati.extra.promemoria_30}</b></div>}
+            {wavly.dati && <div><span className="piccolo">Follower sui social</span><b>{wavly.dati.profili.reduce((t, p) => t + (p.follower || 0), 0)}</b><span className="piccolo">da Wavly · {wavly.dati.profili.length} reti</span></div>}
+            {wavly.dati && <div><span className="piccolo">Visualizzazioni degli ultimi post</span><b>{wavly.dati.post.reduce((t, p) => t + (p.visualizzazioni || 0), 0)}</b><span className="piccolo">{wavly.dati.post.length} post</span></div>}
+          </div>
+        </section>
+      )}
 
       {/* PostHog: solo quando c'è (24/11/2026, pulizia: il riquadro vuoto «il posto è già pronto» non serviva) */}
       {ph && <section className="pila" style={{ ['--gap' as string]: '12px' }}>
