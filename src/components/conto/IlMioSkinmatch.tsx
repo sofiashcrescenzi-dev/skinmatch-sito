@@ -30,13 +30,14 @@ const ERRORI: Record<string, string> = {
   'google-annullato': 'Accesso con Google annullato.',
   'google-rifiutato': 'Google non ha confermato l’accesso: riprova, o entra con l’email.',
   'in-prova': 'Il mio Skinmatch è in prova: per ora entra solo chi prova con noi.',
+  sospeso: 'Questo account è sospeso. Per sapere perché, o per riattivarlo, scrivi a info@skinmatch.it.',
 };
 
 export default function IlMioSkinmatch() {
   const [stato, setStato] = useState<Stato | null>(null);
   const [io, setIo] = useState<Io | null>(null);
   const [avviso, setAvviso] = useState('');
-  // dopo «Password dimenticata»: entrati dal link, si sceglie la password nuova
+  // dopo «Password dimenticata»: entrati dal link (/accedi), si arriva qui con #password e si sceglie la password nuova
   const [nuovaPassword, setNuovaPassword] = useState(false);
   // i dati d'esempio, solo in integration (lib/conto-esempio.ts): si guarda l'area piena senza toccare il database
   const [esempio, setEsempio] = useState(false);
@@ -44,6 +45,9 @@ export default function IlMioSkinmatch() {
   const carica = useCallback(async () => {
     const s = await api<Stato>('/api/conto/stato');
     if (s.errore) { setAvviso(s.errore); setStato({ aperto: false, io: null }); return; }
+    // ⚠️ SENZA SESSIONE NON SI RESTA QUI (5/12/2026, Federico: «tutte le pagine utente non devono essere arrivabili
+    // dall'esterno»): il Worker rimanda già a /accedi; qui si copre la sessione scaduta a pagina aperta
+    if (!s.io && !(PROVA && window.location.hash === '#esempio')) { window.location.replace('/accedi'); return; }
     setStato(s);
     if (s.io) {
       const d = await api<Io>('/api/conto/io');
@@ -54,35 +58,55 @@ export default function IlMioSkinmatch() {
   }, []);
 
   useEffect(() => {
-    (async () => {
-      const h = window.location.hash;
-      // il link dell'email: il gettone sta dopo il «#», così non passa dai filtri della posta né dai registri del server
-      const m = h.match(/entra=([A-Za-z0-9_-]{20,100})/);
-      const e = h.match(/errore=([a-z-]+)/);
-      if (m || e) window.history.replaceState(null, '', window.location.pathname + (h.includes('registrati') ? '#registrati' : ''));
-      if (e) setAvviso(ERRORI[e[1]] || 'Qualcosa non ha funzionato: riprova.');
-      if (m) {
-        const r = await api<{ ok: boolean; password?: boolean }>('/api/conto/link', { t: m[1] });
-        if (r.errore) setAvviso(r.errore);
-        else if (r.password) setNuovaPassword(true);
-      }
-      await carica();
-    })();
+    const h = window.location.hash;
+    if (h === '#password') { setNuovaPassword(true); window.history.replaceState(null, '', window.location.pathname); }
+    if (PROVA && h === '#esempio') setEsempio(true);
+    carica();
   }, [carica]);
-
-  const entrato = async (password?: boolean) => { setAvviso(''); if (password) setNuovaPassword(true); await carica(); };
 
   if (!stato) return <main className="contenitore sezione" style={{ minHeight: '80svh' }} aria-busy="true" />;
   const serveLaPassword = io && (nuovaPassword || (!io.persona.password && !io.persona.google));
   return (
     <main className="contenitore sezione pila ms" style={{ ['--gap' as string]: 'clamp(24px, 4vw, 44px)' }}>
       {avviso && <p className="ms-avviso" role="alert">{avviso}</p>}
-      {esempio ? <Area io={ioEsempio()} ricarica={async () => {}} esempio={() => setEsempio(false)} />
-        : !stato.io ? <Entra aperto={stato.aperto} entrato={entrato} esempio={PROVA ? () => setEsempio(true) : undefined} />
-        : !io ? <div style={{ minHeight: '60svh' }} aria-busy="true" />
+      {esempio ? <Area io={ioEsempio()} ricarica={async () => {}} esempio={() => { setEsempio(false); if (!stato.io) window.location.replace('/accedi'); }} />
+        : !stato.io || !io ? <div style={{ minHeight: '60svh' }} aria-busy="true" />
         : serveLaPassword ? <CreaPassword io={io} dimenticata={nuovaPassword && io.persona.password} fatto={async () => { setNuovaPassword(false); await carica(); }} />
         : !io.persona.completo ? <Profilo io={io} fatto={carica} />
         : <Area io={io} ricarica={carica} vediEsempio={PROVA ? () => setEsempio(true) : undefined} />}
+    </main>
+  );
+}
+
+// ⚠️ LA PAGINA PER ENTRARE, /accedi (5/12/2026): pubblica, fuori dai motori (noindex dal Worker), separata dall'area.
+// Qui arrivano il link dell'email (#entra=, il gettone dopo il «#» non passa dai server) e gli errori di Google (#errore=);
+// entrati, si va in Il mio Skinmatch (con #password dopo «Password dimenticata»).
+export function PaginaAccedi() {
+  const [pronto, setPronto] = useState<{ aperto: boolean } | null>(null);
+  const [avviso, setAvviso] = useState('');
+  const vai = (password?: boolean) => window.location.replace(`/il-mio-skinmatch${password ? '#password' : ''}`);
+  useEffect(() => {
+    (async () => {
+      const h = window.location.hash;
+      const m = h.match(/entra=([A-Za-z0-9_-]{20,100})/);
+      const e = h.match(/errore=([a-z-]+)/);
+      if (m || e) window.history.replaceState(null, '', window.location.pathname + (h.includes('registrati') ? '#registrati' : ''));
+      if (e) setAvviso(ERRORI[e[1]] || 'Qualcosa non ha funzionato: riprova.');
+      if (m) {
+        const r = await api<{ ok: boolean; password?: boolean }>('/api/conto/link', { t: m[1] });
+        if (!r.errore) { vai(r.password); return; }
+        setAvviso(r.errore);
+      }
+      const s = await api<Stato>('/api/conto/stato');
+      if (s.io) { vai(); return; }
+      setPronto({ aperto: !!s.aperto });
+    })();
+  }, []);
+  if (!pronto) return <main className="contenitore sezione" style={{ minHeight: '80svh' }} aria-busy="true" />;
+  return (
+    <main className="contenitore sezione pila ms" style={{ ['--gap' as string]: 'clamp(24px, 4vw, 44px)' }}>
+      {avviso && <p className="ms-avviso" role="alert">{avviso}</p>}
+      <Entra aperto={pronto.aperto} entrato={async (password) => vai(password)} esempio={PROVA ? () => window.location.assign('/il-mio-skinmatch#esempio') : undefined} />
     </main>
   );
 }
@@ -332,7 +356,7 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
 }
 
 // ——— la testa dell'area: la foto rotonda al centro e i dati del profilo, ognuno col suo velo per cambiarlo ———
-type Campo = 'foto' | 'nome' | 'nome_pubblico' | 'telefono' | 'password' | 'promemoria';
+type Campo = 'foto' | 'nome' | 'nome_pubblico' | 'telefono' | 'password' | 'promemoria' | 'telegram';
 
 function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ricarica: () => Promise<void>; esempio: boolean; esci: () => void; vediEsempio?: () => void }) {
   const [aperto, setAperto] = useState<Campo | null>(null);
@@ -363,7 +387,8 @@ function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ri
         <Dato etichetta="Nome pubblico" valore={p.nome_pubblico || '—'} nota="Compare sotto le recensioni" icona="utente" tocca={tocca('nome_pubblico')} esempio={esempio} />
         <Dato etichetta="Telefono" valore={p.telefono ? 'Impostato' : 'Da aggiungere'} nota="Solo un’impronta cifrata, niente messaggi" icona="telefono" tocca={tocca('telefono')} esempio={esempio} />
         <Dato etichetta="Password" valore={p.password ? '••••••••' : 'Nessuna'} nota={p.google ? 'Entri anche con Google' : 'Per entrare con l’email'} icona="chiave" tocca={tocca('password')} esempio={esempio} />
-        <Dato etichetta="Promemoria" valore={io.consensi.promemoria ? 'Attivo' : 'Spento'} nota="Un’email quando è ora di rifare il test" icona="campanella" tocca={tocca('promemoria')} esempio={esempio} />
+        <Dato etichetta="Promemoria" valore={io.consensi.promemoria ? (p.canale === 'telegram' && p.telegram ? 'Attivo · Telegram' : 'Attivo · email') : 'Spento'} nota="Quando è ora di rifare il test" icona="campanella" tocca={tocca('promemoria')} esempio={esempio} />
+        <Dato etichetta="Telegram" valore={p.telegram ? 'Collegato' : p.telegramPronto ? 'Da collegare' : 'In arrivo'} nota="I promemoria anche dal bot di Skinmatch" icona="messaggio" tocca={tocca('telegram')} esempio={esempio} />
         <Dato etichetta="Il tuo biotipo" valore={bt ? bt.b.titolo : 'Fai il test'} nota={bt ? 'Cambia rifacendo il test' : 'Il profilo nasce dal test'} icona="aggiorna" href={`/test?percorso=${bt?.r.percorso || 'viso'}&nuovo=1`} />
         <div className="ms-dato ms-dato-fermo">
           <span className="ms-dato-icona" aria-hidden="true"><Icona nome="posta" size={18} /></span>
@@ -443,7 +468,7 @@ function Modifica({ campo, io, chiudi, ricarica }: { campo: Campo; io: Io; chiud
     setInvio(false);
     if (r.errore) setErrore(r.errore); else await fatto();
   };
-  const titolo = { foto: 'La foto del profilo', nome: 'Nome e cognome', nome_pubblico: 'Nome pubblico', telefono: 'Telefono', password: p.password ? 'Cambia la password' : 'Aggiungi una password', promemoria: 'Promemoria' }[campo];
+  const titolo = { foto: 'La foto del profilo', nome: 'Nome e cognome', nome_pubblico: 'Nome pubblico', telefono: 'Telefono', password: p.password ? 'Cambia la password' : 'Aggiungi una password', promemoria: 'Promemoria', telegram: 'Telegram' }[campo];
   const salva = (e: React.FormEvent) => {
     e.preventDefault();
     if (campo === 'nome') return prova(async () => { const x = await api('/api/conto/modifica', { campo: 'nome', valore: a }); return x.errore ? x : api('/api/conto/modifica', { campo: 'cognome', valore: b }); });
@@ -459,9 +484,17 @@ function Modifica({ campo, io, chiudi, ricarica }: { campo: Campo; io: Io; chiud
   };
   return (
     <Foglio titolo={titolo} chiudi={chiudi}>
-      {campo === 'promemoria' ? (
+      {campo === 'telegram' ? <CollegaTelegram io={io} ricarica={ricarica} chiudi={chiudi} />
+      : campo === 'promemoria' ? (
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
-          <p>{io.consensi.promemoria ? 'Ti scriviamo quando è il momento di rifare il test. Lo togli quando vuoi.' : 'Un’email quando è il momento di rifare il test, al cambio di stagione. Niente pubblicità.'}</p>
+          <p>{io.consensi.promemoria ? 'Ti scriviamo quando è il momento di rifare il test: tre mesi dopo l’ultimo, non di più. Lo togli quando vuoi, anche dal link in fondo a ogni promemoria.' : 'Un messaggio quando è il momento di rifare il test, tre mesi dopo l’ultimo. Niente pubblicità.'}</p>
+          {io.consensi.promemoria && p.telegram && (
+            <fieldset className="ms-scelta">
+              <legend>Dove</legend>
+              <label><input type="radio" name="mm-canale" checked={p.canale !== 'telegram'} onChange={() => prova(() => api('/api/conto/canale', { canale: 'email' }))} /><span>Per email, a {p.email}</span></label>
+              <label><input type="radio" name="mm-canale" checked={p.canale === 'telegram'} onChange={() => prova(() => api('/api/conto/canale', { canale: 'telegram' }))} /><span>Su Telegram, dal bot di Skinmatch</span></label>
+            </fieldset>
+          )}
           <button type="button" className="bottone" disabled={invio} onClick={() => prova(() => api('/api/conto/consenso', { cosa: 'promemoria', valore: !io.consensi.promemoria }))}>
             <Icona nome="campanella" size={18} />{io.consensi.promemoria ? 'Spegni il promemoria' : 'Attiva il promemoria'}
           </button>
@@ -660,6 +693,61 @@ function MieRecensioni({ io }: { io: Io }) {
         </ul>
       )}
     </Sezione>
+  );
+}
+
+// ⚠️ COLLEGA TELEGRAM (5/12/2026): Telegram non lascia scrivere a un numero. Il bottone apre il bot con un codice di una
+// volta (15 minuti); il bot chiede di condividere il contatto e lo confronta con il telefono dell'account (worker/conto.js).
+// Intanto qui si ricontrolla ogni tre secondi se il collegamento è arrivato.
+function CollegaTelegram({ io, ricarica, chiudi }: { io: Io; ricarica: () => Promise<void>; chiudi: () => void }) {
+  const p = io.persona;
+  const [link, setLink] = useState('');
+  const [errore, setErrore] = useState('');
+  const [invio, setInvio] = useState(false);
+  useEffect(() => {
+    if (!link || p.telegram) return;
+    const t = setInterval(() => { ricarica(); }, 3000);
+    const basta = setTimeout(() => clearInterval(t), 4 * 60 * 1000);
+    return () => { clearInterval(t); clearTimeout(basta); };
+  }, [link, p.telegram, ricarica]);
+  const collega = async () => {
+    setInvio(true); setErrore('');
+    const r = await api<{ ok: boolean; url: string }>('/api/conto/telegram/collega', {});
+    setInvio(false);
+    if (r.errore) { setErrore(r.errore); return; }
+    setLink(r.url);
+    window.open(r.url, '_blank', 'noopener');
+  };
+  const scollega = async () => {
+    setInvio(true);
+    const r = await api('/api/conto/telegram/scollega', {});
+    setInvio(false);
+    if (r.errore) setErrore(r.errore); else { await ricarica(); chiudi(); }
+  };
+  if (p.telegram) return (
+    <div className="pila" style={{ ['--gap' as string]: '14px' }}>
+      <p><Icona nome="spunta" size={16} /> Telegram è collegato. Il bot di Skinmatch ti scrive solo i promemoria per rifare il test, se li hai attivi.</p>
+      <div className="ms-riga"><button type="button" className="bottone secondario" onClick={scollega} disabled={invio}>Scollega Telegram</button><button type="button" className="link-btn" onClick={chiudi}>Chiudi</button></div>
+      {errore && <p className="ms-errore" role="alert">{errore}</p>}
+    </div>
+  );
+  return (
+    <div className="pila" style={{ ['--gap' as string]: '14px' }}>
+      <p>Ricevi i promemoria dal bot di Skinmatch invece che per email. Telegram non ci lascia scriverti dal numero: si collega così.</p>
+      <ol className="ms-passi-tg">
+        <li>Tocca «Collega Telegram»: si apre il bot.</li>
+        <li>Nel bot tocca <b>Avvia</b>, poi <b>Condividi il mio numero</b>.</li>
+        <li>Se il numero è quello del tuo account ({p.telefono ? 'già nel profilo' : 'prima aggiungilo nel profilo'}), qui compare «Collegato».</li>
+      </ol>
+      <p className="piccolo">Il numero che arriva da Telegram lo confrontiamo con l’impronta cifrata del tuo e non lo salviamo; teniamo solo il codice della chat, per scriverti. Ti scolleghi quando vuoi, anche scrivendo /stop al bot.</p>
+      {!link ? (
+        <div><button type="button" className="bottone" onClick={collega} disabled={invio || !p.telefono || !p.telegramPronto}><Icona nome="messaggio" size={18} />{invio ? 'Un attimo…' : 'Collega Telegram'}</button></div>
+      ) : (
+        <p className="ms-riga" role="status"><span className="piccolo">Aspetto la conferma dal bot…</span><a className="link" href={link} target="_blank" rel="noopener">Riapri il bot</a></p>
+      )}
+      {!p.telegramPronto && <p className="piccolo">Il bot è in arrivo: il bottone si accende appena è attivo.</p>}
+      {errore && <p className="ms-errore" role="alert">{errore}</p>}
+    </div>
   );
 }
 

@@ -23,9 +23,14 @@ function useRiquadro() {
     const p = 'clientX' in e ? { x: e.clientX, y: e.clientY } : { x: t.left + t.width / 2, y: t.top };
     setR({ x: p.x - b.left, y: p.y - b.top, w: b.width, c });
   };
+  // ⚠️ IL RIQUADRO NON SI STRINGE (5/12/2026, Federico: «c'è un bug di visualizzazione»): vicino al bordo destro il
+  // riquadro partiva da left = larghezza − 8 e il browser gli lasciava 8 pixel, così il testo andava a capo lettera per
+  // lettera. Ora è largo quanto il suo testo (CSS: width max-content, con un minimo e un massimo) e, nella parte destra
+  // del grafico, si aggancia da destra e si apre verso sinistra.
   const riquadro = r && (
-    <div role="status" className="graf-riquadro" style={{ top: Math.max(0, r.y - 12), left: Math.min(Math.max(8, r.x), r.w - 8),
-      transform: `translate(${r.x > r.w * 0.6 ? '-100%' : r.x < r.w * 0.25 ? '0' : '-50%'}, -100%)` }}>{r.c}</div>
+    <div role="status" className="graf-riquadro" style={r.x > r.w * 0.6
+      ? { top: Math.max(0, r.y - 12), right: Math.max(4, r.w - r.x), transform: 'translateY(-100%)' }
+      : { top: Math.max(0, r.y - 12), left: Math.max(4, r.x), transform: `translate(${r.x < r.w * 0.25 ? '0' : '-50%'}, -100%)` }}>{r.c}</div>
   );
   return { box, mostra, nascondi: () => setR(null), riquadro };
 }

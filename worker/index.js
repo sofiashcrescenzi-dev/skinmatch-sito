@@ -13,7 +13,7 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
-import { conto, adminConto, googleRitorno } from './conto.js';
+import { conto, adminConto, googleRitorno, chiE, telegramWebhook, giroPromemoria, paginaDisiscrizione } from './conto.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
@@ -60,7 +60,8 @@ function sicura(r) {
 
 export default {
   // la coda dei social: il Cron del Worker ogni minuto (wrangler.jsonc, triggers)
-  async scheduled(evento, env, ctx) { ctx.waitUntil(giroSocial(env)); },
+  // e, dal 5/12/2026, i promemoria per rifare il test (worker/conto.js, giroPromemoria): pochi per giro, nella fascia del mattino
+  async scheduled(evento, env, ctx) { ctx.waitUntil(giroSocial(env)); ctx.waitUntil(giroPromemoria(env, evento.scheduledTime).catch((e) => console.log('promemoria', String(e && e.message || e)))); },
   async fetch(req, env, ctx) {
     // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «sulla area riservata, è necessario creare un ambiente integration
     // di skinmatch. Lì metteteci tutto ciò che riguarda l'area riservata»). integration.skinmatch.it è lo stesso sito col
@@ -93,6 +94,35 @@ async function servi(req, env, ctx) {
     return Response.redirect(url.toString(), 301);
   }
   const p = url.pathname;
+  // ⚠️ L'ADMIN SU admin.skinmatch.it (5/12/2026, Federico: «ricordati che ora l'admin deve stare in admin.skinmatch.it»).
+  // Si accende con la variabile ADMIN_HOST, e solo dopo che l'applicazione «Admin Skinmatch» di Cloudflare Access copre
+  // anche admin.skinmatch.it (DEPLOY.md §6): sul sottodominio ogni richiesta passa dal gettone di Access, come in
+  // integration; il sito vero rimanda l'admin di prima lì con un 301.
+  if (env.ADMIN_HOST) {
+    if (url.hostname === env.ADMIN_HOST) return adminSulSottodominio(req, env, ctx, url);
+    if (p === '/admin' || p.startsWith('/admin/')) return Response.redirect(`https://${env.ADMIN_HOST}${p}${url.search}`, 301);
+    if (p.startsWith('/api/admin/')) return json({ errore: `L'admin si è spostato su https://${env.ADMIN_HOST}` }, 410);
+  }
+  // ⚠️ LE PAGINE DELLA PERSONA SI APRONO SOLO CON LA SESSIONE (5/12/2026, Federico: «tutte le pagine utente non devono
+  // essere arrivabili dall'esterno»). Il mio Skinmatch, con i suoi file per la navigazione interna, senza una sessione
+  // valida rimanda a /accedi; mai in cache condivise, mai nei motori.
+  // (in integration tutto è già dietro Access, e lì l'area si guarda anche coi dati d'esempio senza entrare)
+  if (p.includes('il-mio-skinmatch') && env.AMBIENTE !== 'integration') {
+    const io = env.UTENTI ? await chiE(req, env).catch(() => null) : null;
+    if (!io) return new Response(null, { status: 302, headers: { location: '/accedi', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+    const r = await env.ASSETS.fetch(req);
+    const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow'); h.set('cache-control', 'private, no-store');
+    return new Response(r.body, { status: r.status, headers: h });
+  }
+  if (p === '/accedi' || p.startsWith('/accedi/')) {
+    const r = await env.ASSETS.fetch(req);
+    const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, follow');
+    return new Response(r.body, { status: r.status, headers: h });
+  }
+  // il bot Telegram dei promemoria (5/12/2026): Telegram chiama qui col segreto nell'intestazione (worker/conto.js)
+  if (p === '/api/telegram') return telegramWebhook(req, env);
+  // la disiscrizione dai promemoria in un tocco, dal link dell'email (firmato, senza sessione)
+  if (p === '/promemoria/via') return paginaDisiscrizione(req, env, url);
   // il server MCP e la sua descrizione (worker/mcp.js)
   if (p === '/mcp' || p === '/mcp/') return mcp(req, env, ctx);
   if (p === '/.well-known/mcp.json' || p === '/.well-known/mcp/server-card.json') return schedaServer();
@@ -102,7 +132,7 @@ async function servi(req, env, ctx) {
   if (p === '/api/evento') return evento(req, env);
   // Il mio Skinmatch: iscrizione, area riservata, recensioni (worker/conto.js, 27/11/2026)
   if (p.startsWith('/api/conto/') || p === '/api/recensioni') {
-    try { return await conto(req, env, url); } catch (e) { return json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
+    try { return await conto(req, env, url); } catch (e) { return e && e.sospeso ? json({ errore: 'Questo account è sospeso. Per sapere perché, o per riattivarlo, scrivi a info@skinmatch.it.' }, 403) : json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
   }
   // la pagina per pubblicare dal telefono (worker/avvisi.js, 30/11/2026): protetta dal token firmato del messaggio, niente Access
   if (p.startsWith('/pubblica/')) return paginaPubblica(req, env);
@@ -116,7 +146,7 @@ async function servi(req, env, ctx) {
   if (p === '/api/collega/threads-elimina') return json({ url: 'https://skinmatch.it/privacy', confirmation_code: crypto.randomUUID() });
   // lo stesso ritorno di Google serve all'accesso a Il mio Skinmatch (stato «conto.», 5/12/2026) e al canale YouTube
   if (p === '/api/collega/google' && String(url.searchParams.get('state') || '').startsWith('conto.')) {
-    try { return await googleRitorno(req, env, url); } catch (e) { return new Response(null, { status: 302, headers: { location: '/il-mio-skinmatch#errore=google-rifiutato', 'cache-control': 'no-store' } }); }
+    try { return await googleRitorno(req, env, url); } catch (e) { return new Response(null, { status: 302, headers: { location: `/accedi#errore=${e && e.sospeso ? 'sospeso' : 'google-rifiutato'}`, 'cache-control': 'no-store' } }); }
   }
   if (p === '/api/collega/google') return (await ritornoYoutube(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   if (p.startsWith('/api/admin/') || p === '/admin' || p.startsWith('/admin/')) {
@@ -427,6 +457,15 @@ async function admin(req, env, url, email, ctx) {
   const tutti = async (sql, ...v) => (await DB.prepare(sql).bind(...v).all()).results;
 
   if (via === 'chi') return json({ email });
+  // ⚠️ I NUMERI DEI SOCIAL DA WAVLY (5/12/2026, Federico: «da integrare i dati social prendendoli da Wavly»): l'API di sola
+  // lettura dello spazio Skinmatch (https://wavly.dev/api/esterno/numeri), con la chiave nel segreto WAVLY_CHIAVE. La
+  // chiamata la fa il Worker, mai il browser: la chiave non arriva alle pagine.
+  if (via === 'wavly') {
+    if (!env.WAVLY_CHIAVE) return json({ errore: 'Manca la chiave di Wavly nel Worker (WAVLY_CHIAVE).' }, 503);
+    const r = await fetch('https://wavly.dev/api/esterno/numeri', { headers: { authorization: `Bearer ${env.WAVLY_CHIAVE}` }, cf: { cacheTtl: 300 } }).catch(() => null);
+    if (!r || !r.ok) return json({ errore: `Wavly non risponde (${r ? r.status : 'rete'}).` }, 502);
+    return json(await r.json());
+  }
   if (via.startsWith('conto/')) return adminConto(req, env, via.slice('conto/'.length), corpo, email);
   // il pubblicatore dei social (worker/pubblica.js, 28/11/2026)
   if (via === 'social-reti') return json(await retiSocial(env));
@@ -659,7 +698,8 @@ async function admin(req, env, url, email, ctx) {
       }
       // la decisione su una segnalazione: sì (in_lavoro), dopo, no (scartata), vista (presa visione), con una nota
       const { id, stato, nota } = corpo || {};
-      if (!STATI_SEGNALAZIONE.has(stato) || stato === 'fatta') return json({ errore: 'stato sconosciuto' }, 400);
+      // dal 5/12/2026 la To do list chiude la voce con la spunta (fatta) e la riapre togliendola (aperta)
+      if (!STATI_SEGNALAZIONE.has(stato)) return json({ errore: 'stato sconosciuto' }, 400);
       const r = await DB.prepare("UPDATE segnalazioni SET stato = ?2, nota_po = ?3, chi = ?4, aggiornato_il = datetime('now') WHERE id = ?1")
         .bind(id, stato, typeof nota === 'string' && nota.trim() ? nota.trim().slice(0, 2000) : null, email).run();
       if (!r.meta?.changes) return json({ errore: 'segnalazione non trovata' }, 404);
@@ -673,6 +713,25 @@ async function admin(req, env, url, email, ctx) {
   }
 
   return json({ errore: 'non trovato' }, 404);
+}
+
+// l'admin sul sottodominio: tutto dietro Access (anche i file della pagina), solo /admin e /api/admin; la radice porta
+// all'admin, il resto torna al sito
+async function adminSulSottodominio(req, env, ctx, url) {
+  const p = url.pathname;
+  if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain; charset=utf-8', 'x-robots-tag': 'noindex, nofollow' } });
+  const chi = await accesso(req, env);
+  if (!chi.ok) {
+    if (p.startsWith('/api/')) return json({ errore: chi.motivo }, 401);
+    return new Response(PAGINA_CHIUSA(chi.motivo), { status: 403, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+  }
+  if (p === '/' || p === '') return Response.redirect(`https://${url.hostname}/admin`, 302);
+  if (p === '/admin' || p.startsWith('/admin/') || p.startsWith('/api/admin/') || p.startsWith('/_next/') || /\.(?:svg|png|ico|webp|jpg|woff2|txt|json)$/.test(p)) {
+    const r = await servi(new Request(req), { ...env, ADMIN_HOST: '' }, ctx);
+    const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');
+    return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+  }
+  return Response.redirect(`https://skinmatch.it${p}${url.search}`, 302);
 }
 
 const PAGINA_CHIUSA = (motivo, titolo = 'Admin di Skinmatch') => `<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${titolo}</title>

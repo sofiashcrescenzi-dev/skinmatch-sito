@@ -15,6 +15,7 @@
 import { improntaMetodo, type Risposte, type Risultato } from './motore';
 import { giornataDi, MOMENTI } from './giornata';
 import { TEST, type Domanda } from './dati';
+import TESTI_CONDIVISIONE from '@/data/condivisione.json';
 
 const SEGNI = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
 const domandeDel = (percorso: string): Domanda[] | null => {
@@ -157,3 +158,27 @@ export function messaggio(r: Risultato, mio: boolean): { titolo: string; testo: 
   const righe = [`Ehi, guarda: ho fatto il test su skinmatch.it ed è uscito che ${unisci(uscito)}.`, `«${b.motto}»`, routine, invito];
   return { titolo: `Il mio biotipo Skinmatch: ${b.titolo}`, testo: righe.filter(Boolean).join('\n') };
 }
+
+// ⚠️ LA CONDIVISIONE PUBBLICA, SENZA DATI PERSONALI (5/12/2026, Federico: «i test devono essere condivisibili in maniera
+// più social possibile», e nessuna pagina della persona raggiungibile da fuori). Si condivide la pagina del risultato per
+// biotipo, /risultato/<biotipo>, SENZA il codice delle risposte: chi la apre vede il biotipo e arriva al test, non le
+// risposte di chi ha condiviso. I testi sono di Zeno (src/data/condivisione.json). I biotipi «neutri» (atopica, psoriasi,
+// rosacea, menopausa, diradamento, caduta) non compaiono mai: per loro si condivide la scheda generica, /risultato.
+type TestoCarta = { card: string; sotto: string; testo: string; neutra?: boolean };
+const TESTI = TESTI_CONDIVISIONE as unknown as { biotipi: Record<string, TestoCarta>; generica: TestoCarta };
+export const NEUTRI = new Set(Object.entries(TESTI.biotipi).filter(([, v]) => v.neutra).map(([k]) => k));
+export const testoCarta = (id?: string | null): TestoCarta & { id: string | null } => {
+  const t = id && !NEUTRI.has(id) ? TESTI.biotipi[id] : null;
+  return t ? { ...t, id: id! } : { ...TESTI.generica, id: null };
+};
+// il messaggio senza il segnaposto: il link lo aggiunge Condividi in fondo, sulla sua riga (per l'anteprima di WhatsApp)
+const senzaLink = (s: string) => s.replace(/\s*\{link\}\s*/g, ' ').trim();
+export type Pubblica = { indirizzo: string; titolo: string; testo: string; storia: string; carta: string; nome: string };
+export function condivisionePubblica(r: Risultato | null): Pubblica {
+  const b = r ? primoBiotipo(r) : null;
+  const t = testoCarta(b?.id);
+  const quale = t.id || 'generica';
+  return { indirizzo: t.id ? `/risultato/${t.id}` : '/risultato', titolo: t.card, testo: senzaLink(t.testo), storia: `/condividi/storie/${quale}.jpg`, carta: `/condividi/${quale}.jpg`, nome: `skinmatch-${quale}.jpg` };
+}
+// il percorso del test che porta a quel biotipo
+export const percorsoDelBiotipo = (area?: string) => (area === 'cute' ? 'cute' : area === 'integrazione' ? 'integrazione' : 'viso');

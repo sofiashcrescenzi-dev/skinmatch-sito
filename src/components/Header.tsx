@@ -11,11 +11,10 @@ import ProfiloConto from '@/components/conto/ProfiloConto';
 // vuota nel menu sarebbe una promessa non mantenuta.
 //
 // ⚠️ LE VOCI (5/12/2026, Federico): «Catalogo» diventa una tendina con Skincare, Cura del capello e Integrazione; un'area
-// informativa con Tipi di pelle, Glossario e Nozioni (il nome è una scelta aperta per il PO: «Le basi» la consigliata,
-// in NOME_INFO); poi Rivista; in ultimo «Salone», chiuso con «in arrivo» come deciso il 27/11 («Il Salone» per iscritti,
+// informativa con Tipi di pelle, Glossario e Nozioni, «Capire la pelle» (voto del PO del 5/12 sulla scelta 74); poi Rivista; in ultimo «Salone», chiuso con «in arrivo» come deciso il 27/11 («Il Salone» per iscritti,
 // la proposta la sta studiando Zeno). Le tendine sono bottoni che aprono un pannello (non menu ARIA: dentro ci sono link),
 // si chiudono col clic fuori, con Esc e cambiando pagina.
-const NOME_INFO = 'Le basi';
+const NOME_INFO = 'Capire la pelle';
 
 // i link con i filtri del catalogo (?area=) aprono la pagina da capo: il catalogo legge l'indirizzo quando si apre, e da
 // /catalogo a /catalogo?area=capelli la navigazione interna non lo farebbe rileggere

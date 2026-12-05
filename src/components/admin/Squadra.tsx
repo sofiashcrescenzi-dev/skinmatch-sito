@@ -59,8 +59,15 @@ function Segnalazione({ s, poi }: { s: S; poi: () => void }) {
   };
   const grav = (s.gravita || '').toLowerCase();
   const scadenza = new Date(new Date(s.creato_il.replace(' ', 'T') + 'Z').getTime() + TACITO * 864e5);
+  // ⚠️ LA SPUNTA (5/12/2026, Federico: «Avvisi lo chiamerei To do list con la spuntina»): ogni voce si chiude con la
+  // spunta, e la spunta tolta la riapre
+  const fatta = s.stato === 'fatta' || s.stato === 'vista';
+  const spunta = (si: boolean) => decidi(si ? (s.solo_vista ? 'vista' : 'fatta') : 'aperta');
   return (
-    <article className="carta seg">
+    <article className={`carta seg${fatta ? ' seg-fatta' : ''}`}>
+      <label className="seg-spunta" title={fatta ? 'Riapri' : 'Fatta: chiudi'}>
+        <input type="checkbox" checked={fatta} onChange={(e) => spunta(e.target.checked)} aria-label={`${fatta ? 'Riapri' : 'Chiudi'} «${s.titolo}»`} />
+      </label>
       <div className="seg-testa">
         {grav && <span className={`seg-grav seg-grav--${GRAVITA.includes(grav) ? grav : 'medio'}`}>{grav}</span>}
         <span className="piccolo">{s.agente} · {quando(s.creato_il)}</span>
@@ -127,7 +134,7 @@ export default function Squadra() {
   };
   return (
     <div className="pila" style={{ ['--gap' as string]: '24px' }}>
-      <Titolo sotto="Quello che aspetta una vostra risposta e i problemi aperti, ognuno con il link a dove sta. Se è tutto a posto, qui non c'è niente da fare.">Avvisi</Titolo>
+      <Titolo sotto="Quello che aspetta una vostra risposta e i problemi aperti, ognuno con il link a dove sta. Una spunta chiude la voce; tolta, la riapre. Se è tutto a posto, qui non c'è niente da fare.">To do list</Titolo>
       <section className="pila" style={{ ['--gap' as string]: '10px' }}>
         <h2 className="titolo-3">Da decidere{daDecidere.length ? ` · ${daDecidere.length}` : ''}</h2>
         {api.errore && <Vuoto>Non riesco a leggere gli avvisi: {api.errore}</Vuoto>}

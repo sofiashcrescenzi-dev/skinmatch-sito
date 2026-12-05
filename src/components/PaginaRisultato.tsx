@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { percorsoPerId, PERCORSI_SCELTA } from '@/lib/dati';
 import { consiglia } from '@/lib/motore';
-import { codifica, decodifica, indirizzoCondiviso, messaggio } from '@/lib/condividi';
+import { codifica, decodifica, condivisionePubblica } from '@/lib/condividi';
 import Risultato from '@/components/Risultato';
-import Condividi, { Copia } from '@/components/Condividi';
+import Condividi, { Copia, ImmagineStorie } from '@/components/Condividi';
+import RisultatoPubblico from '@/components/RisultatoPubblico';
 import { Invito } from '@/components/Inviti';
 import Icona from '@/components/Icona';
 import { BottoneSalva } from '@/components/RisultatiSalvati';
@@ -19,7 +20,7 @@ const CHIAVE = 'skinmatch-test-2';
 // il nome che il risultato salvato porta nell'elenco: i biotipi delle sue aree («Mista · Cute grassa»)
 const titoloDi = (r: ReturnType<typeof consiglia>) => r.aree.map((a) => a.biotipo?.titolo).filter(Boolean).join(' · ');
 
-export default function PaginaRisultato() {
+export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) {
   const [codice, setCodice] = useState<string | null>(null);
   const [mio, setMio] = useState(false);
   useEffect(() => {
@@ -55,6 +56,8 @@ export default function PaginaRisultato() {
   // ⚠️ ALTO QUANTO LO SCHERMO (7/11/2026, Friday: CLS 0,254 a 390 px): con 60vh il piede compariva a metà schermo e
   // spariva quando arrivava il risultato. Fuori dallo schermo il suo spostamento non conta e non si vede.
   if (codice === null) return <main className="contenitore sezione" style={{ minHeight: '100svh' }} />;
+  // senza codice è il link condiviso (5/12/2026): la pagina pubblica del biotipo, che porta al test
+  if (!codice) return <RisultatoPubblico biotipo={biotipo} />;
   if (!r || !percorso) {
     return (
       <main className="contenitore sezione pila" style={{ ['--gap' as string]: '16px', minHeight: '50vh' }}>
@@ -65,14 +68,18 @@ export default function PaginaRisultato() {
       </main>
     );
   }
-  const m = messaggio(r, mio);
-  const indirizzo = indirizzoCondiviso(r, ricodificato || codice);
+  // si condivide la pagina pubblica del biotipo, mai il codice con le risposte (lib/condividi.ts, condivisionePubblica)
+  const pub = condivisionePubblica(r);
+  const m = { titolo: pub.titolo, testo: pub.testo };
+  const indirizzo = pub.indirizzo;
+  const storia = { src: pub.storia, nome: pub.nome };
   const azioni = (
     <div className="azioni-risultato">
       {mio ? (<>
         <BottoneSalva percorso={percorso.id} codice={ricodificato || codice} titolo={titoloDi(r) || percorso.nome} />
         <Condividi titolo={m.titolo} messaggio={m.testo} indirizzo={indirizzo} />
         <Copia messaggio={m.testo} indirizzo={indirizzo} />
+        <ImmagineStorie src={storia.src} nome={storia.nome} titolo={m.titolo} />
         <Link href={`/test?percorso=${percorso.id}&nuovo=1`} className="bottone secondario"><Icona nome="aggiorna" size={18} />Rifai il test</Link>
       </>) : (<>
         <Invito href={`/test?percorso=${percorso.id}&nuovo=1`}>Scopri il tuo tipo di pelle</Invito>
@@ -88,7 +95,7 @@ export default function PaginaRisultato() {
   const altri = percorso.id === 'completo' ? [] : PERCORSI_SCELTA.filter((x) => x.id !== percorso.id && x.id !== 'completo');
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
-      <Risultato r={r} azioni={azioni} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo }} />
+      <Risultato r={r} azioni={azioni} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo, storia }} />
       {/* Il mio Skinmatch (27/11/2026): per chi è dentro, salvare il profilo e la routine nell'account */}
       {mio && dati && <SalvaNelConto percorso={percorso.id} risposte={dati.risposte} r={r} />}
       {mio && altri.length > 0 && (

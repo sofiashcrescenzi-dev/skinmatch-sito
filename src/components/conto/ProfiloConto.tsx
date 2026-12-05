@@ -69,8 +69,8 @@ export default function ProfiloConto() {
               <p className="sm-profilo-titolo">Il mio Skinmatch</p>
               <p className="sm-profilo-testo">Salva il risultato del test, la tua routine mattina e sera e il diario della pelle. Entri con Google o con la tua email.</p>
               <div className="sm-profilo-azioni">
-                <Link href="/il-mio-skinmatch" className="sm-profilo-pieno">Accedi</Link>
-                <Link href="/il-mio-skinmatch#registrati" className="sm-profilo-vuoto">Registrati</Link>
+                <Link href="/accedi" className="sm-profilo-pieno">Accedi</Link>
+                <Link href="/accedi#registrati" className="sm-profilo-vuoto">Registrati</Link>
               </div>
             </>
           )}

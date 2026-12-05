@@ -22,7 +22,7 @@ const intestazione = (testo) => (/^[\x20-\x7e]*$/.test(testo) ? testo : `=?UTF-8
 
 export const postaPronta = (env) => !!(env.SMTP_UTENTE && env.SMTP_PASSWORD);
 
-function messaggio(env, { a, oggetto, testo, html }) {
+function messaggio(env, { a, oggetto, testo, html, intestazioni = {} }) {
   const mittente = env.MITTENTE || 'info@skinmatch.it';
   const confine = `sm-${crypto.randomUUID()}`;
   return [
@@ -33,6 +33,8 @@ function messaggio(env, { a, oggetto, testo, html }) {
     `Message-ID: <${crypto.randomUUID()}@skinmatch.it>`,
     'MIME-Version: 1.0',
     'Auto-Submitted: auto-generated',
+    // le intestazioni in più (5/12/2026: List-Unsubscribe dei promemoria), senza a capo dentro
+    ...Object.entries(intestazioni).filter(([k, v]) => /^[A-Za-z-]+$/.test(k) && !/[\r\n]/.test(String(v))).map(([k, v]) => `${k}: ${v}`),
     `Content-Type: multipart/alternative; boundary="${confine}"`,
     '',
     `--${confine}`,

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import CalendarioPost, { quandoDi, type Cal } from './CalendarioPost';
 import SezionePubblica, { Collegamenti, COLLEGABILI, DatiPubblica, RetiPredefinite } from './PubblicaPost';
 import NumeriSocial from './NumeriSocial';
+import NumeriWavly from './NumeriWavly';
 import { SOCIAL, POST, RETI, STILI, LIMITI, candidati, type Social as Doc, type Rete, type Stile, type Bottone, type Post } from '@/lib/social';
 import { ARTICOLI } from '@/lib/dati';
 import { useDocumento, useApi, invia, BarraSalva, Campo, Testo, Titolo, Vuoto, quando } from './base';
@@ -317,7 +318,8 @@ export default function Social() {
 
 function SocialDentro() {
   const doc = useDocumento<Doc>('social', SOCIAL);
-  const [parte, setParte] = useState<Parte>('calendario');
+  // si apre sui numeri (5/12/2026: i dati da Wavly), il calendario è a un tocco
+  const [parte, setParte] = useState<Parte>('numeri');
   const [apri, setApri] = useState<string | null>(null);
   // la parte si apre anche dall'indirizzo (#numeri, #piano…); tornando da «Collega TikTok» (o un'altra rete) si apre
   // Impostazioni, dove c'è l'esito
@@ -348,7 +350,8 @@ function SocialDentro() {
       {parte === 'calendario' && (calApi.dati || calApi.errore) && <CalendarioPost post={POST} statoDi={statoDi} cal={cal} poi={calApi.ricarica} onApri={(id) => { setApri(id); vaiA('piano'); }} />}
       {parte === 'calendario' && calApi.caricando && <Vuoto>Carico il calendario…</Vuoto>}
       {parte === 'piano' && <Piano apri={apri} cal={cal} />}
-      {parte === 'numeri' && <NumeriSocial />}
+      {/* i numeri arrivano da Wavly (5/12/2026); sotto, quelli letti dal sito com'erano */}
+      {parte === 'numeri' && <><NumeriWavly /><NumeriSocial /></>}
       {parte === 'profili' && (
         <>
           <div className="riga-chip"><a className="chip" href="#sm-profili">I testi dei profili</a><a className="chip" href="#sm-kit">Il kit delle immagini</a><a className="chip" href="#sm-voce">La voce</a></div>

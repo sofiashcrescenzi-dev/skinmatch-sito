@@ -976,7 +976,10 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .graf-barre i { position: absolute; left: 0; top: 3px; bottom: 3px; opacity: 0.22; border-radius: 4px; }
 .graf-barre span { position: relative; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .graf-barre b { position: relative; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.graf-riquadro { position: absolute; z-index: 5; pointer-events: none; background: var(--cacao); color: var(--latte); border-radius: 10px; padding: 8px 11px; box-shadow: 0 8px 22px -8px var(--ombra); font-size: 12.5px; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; max-width: min(320px, 90vw); }
+.graf-riquadro { position: absolute; z-index: 5; pointer-events: none; background: var(--cacao); color: var(--latte); border-radius: 10px; padding: 8px 11px; box-shadow: 0 8px 22px -8px var(--ombra); font-size: 12.5px; line-height: 1.45;
+  /* largo quanto il testo, mai stretto dal bordo (5/12/2026): un minimo, un massimo, a capo solo fra le parole */
+  width: max-content; min-width: 140px; max-width: min(300px, calc(100vw - 32px)); white-space: normal; overflow-wrap: normal; }
+.graf-riquadro > div { white-space: nowrap; }
 .graf-riquadro b { font-weight: 700; }
 
 /* Le icone social nel piede (19/11/2026, components/Piede.tsx): bersagli da 44 px */
@@ -1482,3 +1485,31 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
   .ms-dato-valore { font-size: 15px; line-height: 1.3; }
   .ms-dato .ms-matita, .ms-lucchetto { width: 24px; height: 24px; }
 }
+
+/* ——— IL RISULTATO CONDIVISO, 5/12/2026: la pagina pubblica del biotipo che porta al test ——— */
+.rp-testa { display: grid; gap: clamp(20px, 4vw, 48px); align-items: center; }
+@media (min-width: 820px) { .rp-testa { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
+.rp-foto { margin: 0; width: min(78%, 420px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; justify-self: center; box-shadow: 0 24px 50px -30px var(--ombra); }
+.rp-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rp-titolo { text-wrap: balance; }
+.rp-biotipo { max-width: 760px; }
+.ms-passi-tg { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 15px; line-height: 1.45; }
+
+/* ——— L'ADMIN RIORDINATO, 5/12/2026: la To do list con la spunta, il menu a gruppi e le schede in orizzontale ——— */
+.seg { position: relative; }
+.seg-spunta { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+.seg-spunta input { width: 22px; height: 22px; margin: 0; accent-color: var(--bene); cursor: pointer; }
+.seg .seg-testa, .seg .seg-tit { padding-right: 44px; }
+.seg-fatta { opacity: 0.72; }
+.seg-fatta .seg-tit { text-decoration: line-through; text-decoration-thickness: 1px; }
+.adm-sottoschede { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; border-bottom: 1px solid var(--riga); margin-bottom: 4px; max-width: 100%; }
+.adm-sottoschede::-webkit-scrollbar { display: none; }
+.adm-sottoschede a { flex: none; white-space: nowrap; font-size: 14px; font-weight: 600; padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; color: var(--grigio); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.adm-sottoschede a[aria-current="page"] { color: var(--testo); border-bottom-color: var(--testo); }
+.adm-principale { min-width: 0; }
+.mod-testo { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; line-height: 1.55; }
+.mod-motivo select { max-width: 100%; }
+.ut-lista { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); }
+.ut-testa { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
+.ut-email { overflow-wrap: anywhere; }
+.ut-sospeso { opacity: 0.8; border-style: dashed; }
