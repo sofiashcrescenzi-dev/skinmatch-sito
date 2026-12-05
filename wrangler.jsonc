@@ -11,8 +11,10 @@
   "preview_urls": false,
   // il dominio, già collegato come Custom Domain: scritto qui perché il deploy non lo tolga senza workers.dev
   // admin.skinmatch.it (5/12/2026, Federico: «l'admin deve stare in admin.skinmatch.it»): coperto dall'applicazione
-  // «Admin Skinmatch» di Cloudflare Access (verificato da fuori prima di collegarlo). ADMIN_HOST qui sotto accende il 301
-  "routes": [{ "pattern": "skinmatch.it", "custom_domain": true }, { "pattern": "admin.skinmatch.it", "custom_domain": true }],
+  // «Admin Skinmatch» di Cloudflare Access (verificato da fuori prima di collegarlo). ADMIN_HOST qui sotto accende il 301.
+  // ⚠️ È una route, non un Custom Domain: il record DNS di admin.skinmatch.it c'è già (l'ha creato il PO con Access) e un
+  // Custom Domain non si collega sopra un record esistente (la prima pubblicazione, 7f94e0a, si è fermata lì)
+  "routes": [{ "pattern": "skinmatch.it", "custom_domain": true }, { "pattern": "admin.skinmatch.it/*", "zone_name": "skinmatch.it" }],
   "account_id": "7fca2fe0c2f889d868a70e712cdcef85",
   "assets": {
     "directory": "./out",
