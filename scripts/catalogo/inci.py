@@ -97,7 +97,9 @@ SOLO_DA_INCI = {'collagene', 'filtri solari', 'vitamina E', 'allantoina', 'bisab
 # retinolo», «alternativa al retinolo» davano «da evitare in gravidanza» a sei prodotti senza retinoidi (Skincyclopedia,
 # NeoStrata PHA, Geek & Gorgeous); «pantenolo» nel testo metteva lo shampoo Klorane alla peonia, che nell'INCI non ce l'ha,
 # nella pagina del pantenolo. Quando l'INCI c'è si leggono solo da lì; dal testo solo se l'INCI manca.
-SOLO_DA_INCI_SE_C_E = {'retinolo', 'retinale', 'retinoide estere', 'pantenolo'}
+# ⚠️ la centella anche (5/12/2026, segnalazione 78): «Cica» nel nome la metteva su Dermalibour+ e Hyseac 3 Regul+, che
+# nell'INCI intero non ce l'hanno.
+SOLO_DA_INCI_SE_C_E = {'retinolo', 'retinale', 'retinoide estere', 'pantenolo', 'centella'}
 
 # concentrazioni scritte nei testi: «niacinamide 10%», «10% di niacinamide», «retinolo 0,3%». Ogni
 # percentuale va all'attivo più vicino, prima dopo e poi prima, entro poche parole.

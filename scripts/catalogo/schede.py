@@ -24,11 +24,18 @@ R = Path(__file__).resolve().parents[2]
 OUT = R / 'feeds-out'
 
 ESCLUSI = [
-    ('trucco', r'fondotinta|foundation|\bmake-?up\b(?!\s*remover)|mascara|rossetto|matita|ombretto|correttore|cipria|blush|bronzer|primer|cushion|\bbb cream\b|\bcc cream\b|skintint|tinted'),  # «Cream Makeup SPF 15 510N» (Beautycos, 16/10)
+    ('trucco', r'fondotinta|foundation|\bmake-?up\b(?!\s*remover)|mascara|rossetto|matita|ombrett|correttore|cipria|blush|bronzer|primer|cushion|\bbb cream\b|\bcc cream\b|skintint|tinted'),  # «Cream Makeup SPF 15 510N» (Beautycos, 16/10)
     ('tinta e decolorazione', r'\btint[ae]\b|colorazione|colorante|decolorant|nutricolor|nutri color|color touch|\bhenné|henna|ritocco radici'),
-    ('corpo', r'\bcorpo\b|\bbody\b|mani\b|piedi|gambe|seno|smagliature|cellulite|intim|bagnoschiuma|doccia|deodorant|crema mani|labbra|lip\b|stick labbra|doposole|after ?sun'),
+    ('corpo', r'\bcorpo\b|\bbody\b|mani\b|piedi|gambe|seno|smagliature|cellulite|intim|vaginal|bagnoschiuma|doccia|deodorant|crema mani|labbra|lip\b|stick labbra|doposole|after ?sun'),
     ('prima infanzia', r'bambin|neonat|baby|b[eéè]b[eéè]|pediatric|lattant|\bkids?\b|pannolin'),
-    ('accessori e cofanetti', r'cofanett|cofre|coffret|confezione|set regalo|\bset\b|\bkit\b|\bduo\b|pochette|trousse|spugn|pennell|dischetti|pad\b|applicator|campione|sample|omaggio|in regalo|bi-?pack|\b2\s?x\s?\d|\b2x\b(?!\s*effect)|\b\d+\s?\+\s?\d+\s?(?:compresse|capsule|cpr|cps|bustine)'),
+    ('accessori e cofanetti', r'cofanett|cofre|coffret|confezione|set regalo|\bset\b|\bkit\b|pochette|trousse|spugn|pennell|dischetti|pad\b|applicator|campione|sample|omaggio|in regalo|bi-?pack|\b2\s?x\s?\d|\b2x\b(?!\s*effect)|\b\d+\s?\+\s?\d+\s?(?:compresse|capsule|cpr|cps|bustine)'),
+    # ⚠️ «DUO» TOGLIE SOLO SE SONO DUE PRODOTTI (5/12/2026, segnalazione 59): da sola la parola toglieva Effaclar Duo+M
+    # (49 offerte in 9 feed), Axis-Y My Type Duo Cream, Hero Mighty Patch Duo. Ora serve anche un «+» fra due prodotti
+    # o una «&» (con gli spazi, e non subito dopo «duo»: «Effaclar Duo + SPF30» e un nome), due formati o «2 pezzi»;
+    # «duo» in fondo al nome o in un'edizione limitata e la confezione; kit, set, cofanetto e 2x sono gia regole a parte.
+    # Prova: prova_esclusi.py.
+    ('accessori e cofanetti', r'\bduo\b.*(?<!duo)\s[+&]\s|(?<!duo)\s[+&]\s.*\bduo\b|\bduo\b.*\d+\s?(?:ml|g)\s?\+\s?\d|\bduo\s?pack\b'
+                              r'|\bduo\b.*\b2\s?(?:pezzi|pz|confezioni|flaconi|tubi)\b|\bduo\s*$|\bduo\b.*limited edition'),
     # «senza profumo» non è un profumo (28/11/2026, segnalazione 50: la crema viso Sebamed all'urea 5% restava fuori)
     ('profumo', r'eau de|(?<!senza )profumo\b|(?<!senza )fragranza\b|acqua profumata'),
     ('altro', r'autoabbronzant|depilat|rasoio|smalto|dentifric|collutor|tisana|lenti a contatto|collirio|styling|fissante|\blacca\b|cera per capelli|vetri|pavimenti|superfici|stoviglie|bucato|lavatrice'),
