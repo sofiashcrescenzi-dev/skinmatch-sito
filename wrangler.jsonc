@@ -10,7 +10,11 @@
   "workers_dev": false,
   "preview_urls": false,
   // il dominio, già collegato come Custom Domain: scritto qui perché il deploy non lo tolga senza workers.dev
-  "routes": [{ "pattern": "skinmatch.it", "custom_domain": true }],
+  // admin.skinmatch.it (5/12/2026, Federico: «l'admin deve stare in admin.skinmatch.it»): coperto dall'applicazione
+  // «Admin Skinmatch» di Cloudflare Access (verificato da fuori prima di collegarlo). ADMIN_HOST qui sotto accende il 301.
+  // ⚠️ È una route, non un Custom Domain: il record DNS di admin.skinmatch.it c'è già (l'ha creato il PO con Access) e un
+  // Custom Domain non si collega sopra un record esistente (la prima pubblicazione, 7f94e0a, si è fermata lì)
+  "routes": [{ "pattern": "skinmatch.it", "custom_domain": true }, { "pattern": "admin.skinmatch.it/*", "zone_name": "skinmatch.it" }],
   "account_id": "7fca2fe0c2f889d868a70e712cdcef85",
   "assets": {
     "directory": "./out",
@@ -53,7 +57,9 @@
     // la posta di Il mio Skinmatch (5/12/2026): Zoho via SMTP, worker/posta.js. Casella e password per le app sono i
     // segreti SMTP_UTENTE e SMTP_PASSWORD; il pepe delle password è il segreto PASSWORD_PEPE (mai qui)
     "SMTP_HOST": "smtppro.zoho.eu",
-    "MITTENTE": "info@skinmatch.it"
+    "MITTENTE": "info@skinmatch.it",
+    // l'admin vive su questo sottodominio: skinmatch.it/admin → 301 (worker/index.js)
+    "ADMIN_HOST": "admin.skinmatch.it"
   },
   "observability": { "enabled": true },
   // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «è necessario creare un ambiente integration di skinmatch. Lì
