@@ -14,6 +14,7 @@
 
 import { mcp, schedaServer } from './mcp.js';
 import { conto, adminConto, googleRitorno, chiE, telegramWebhook, giroPromemoria, paginaDisiscrizione } from './conto.js';
+import { giroAvvisiExtra } from './avvisi-utenti.js';
 import { salone, discussionePubblica, sitemapSalone } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
@@ -62,7 +63,9 @@ function sicura(r) {
 export default {
   // la coda dei social: il Cron del Worker ogni minuto (wrangler.jsonc, triggers)
   // e, dal 5/12/2026, i promemoria per rifare il test (worker/conto.js, giroPromemoria): pochi per giro, nella fascia del mattino
-  async scheduled(evento, env, ctx) { ctx.waitUntil(giroSocial(env)); ctx.waitUntil(giroPromemoria(env, evento.scheduledTime).catch((e) => console.log('promemoria', String(e && e.message || e)))); },
+  async scheduled(evento, env, ctx) { ctx.waitUntil(giroSocial(env)); ctx.waitUntil(giroPromemoria(env, evento.scheduledTime).catch((e) => console.log('promemoria', String(e && e.message || e))));
+    // gli avvisi extra (5/12/2026): spenti finché l'interruttore in admin › Utenti iscritti non è acceso (worker/avvisi-utenti.js)
+    ctx.waitUntil(giroAvvisiExtra(env, evento.scheduledTime).catch((e) => console.log('avvisi extra', String(e && e.message || e)))); },
   async fetch(req, env, ctx) {
     // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «sulla area riservata, è necessario creare un ambiente integration
     // di skinmatch. Lì metteteci tutto ciò che riguarda l'area riservata»). integration.skinmatch.it è lo stesso sito col

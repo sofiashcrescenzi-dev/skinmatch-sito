@@ -356,7 +356,7 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
 }
 
 // ——— la testa dell'area: la foto rotonda al centro e i dati del profilo, ognuno col suo velo per cambiarlo ———
-type Campo = 'foto' | 'nome' | 'nome_pubblico' | 'telefono' | 'password' | 'promemoria' | 'telegram';
+type Campo = 'foto' | 'nome' | 'nome_pubblico' | 'telefono' | 'password' | 'promemoria' | 'telegram' | 'avvisi';
 
 function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ricarica: () => Promise<void>; esempio: boolean; esci: () => void; vediEsempio?: () => void }) {
   const [aperto, setAperto] = useState<Campo | null>(null);
@@ -388,6 +388,7 @@ function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ri
         <Dato etichetta="Telefono" valore={p.telefono ? 'Impostato' : 'Da aggiungere'} nota="Solo un’impronta cifrata, niente messaggi" icona="telefono" tocca={tocca('telefono')} esempio={esempio} />
         <Dato etichetta="Password" valore={p.password ? '••••••••' : 'Nessuna'} nota={p.google ? 'Entri anche con Google' : 'Per entrare con l’email'} icona="chiave" tocca={tocca('password')} esempio={esempio} />
         <Dato etichetta="Promemoria" valore={io.consensi.promemoria ? (p.canale === 'telegram' && p.telegram ? 'Attivo · Telegram' : 'Attivo · email') : 'Spento'} nota="Quando è ora di rifare il test" icona="campanella" tocca={tocca('promemoria')} esempio={esempio} />
+        {p.avvisiExtra && <Dato etichetta="Avvisi" valore={elencoAvvisi(io) || 'Spenti'} nota="Salone, prezzi della routine, Rivista" icona="campanella" tocca={tocca('avvisi')} esempio={esempio} />}
         <Dato etichetta="Telegram" valore={p.telegram ? 'Collegato' : p.telegramPronto ? 'Da collegare' : 'In arrivo'} nota="I promemoria anche dal bot di Skinmatch" icona="messaggio" tocca={tocca('telegram')} esempio={esempio} />
         <Dato etichetta="Il tuo biotipo" valore={bt ? bt.b.titolo : 'Fai il test'} nota={bt ? 'Cambia rifacendo il test' : 'Il profilo nasce dal test'} icona="aggiorna" href={`/test?percorso=${bt?.r.percorso || 'viso'}&nuovo=1`} />
         <div className="ms-dato ms-dato-fermo">
@@ -405,6 +406,17 @@ function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ri
     </header>
   );
 }
+
+// gli avvisi extra (worker/avvisi-utenti.js): compaiono solo con l'interruttore generale acceso in admin › Utenti iscritti
+const AVVISI: [string, string, string][] = [
+  ['avviso_salone', 'Risposte nel Salone', 'Un messaggio quando qualcuno risponde a un tuo post (al massimo uno ogni 3 ore).'],
+  ['avviso_prezzi', 'Cali di prezzo', 'Quando un prodotto della tua routine scende di almeno il 10% e di 2 € (al massimo uno a settimana).'],
+  ['avviso_rivista', 'Articoli nuovi', 'Quando esce un articolo della Rivista per la tua routine (al massimo uno a settimana).'],
+];
+const elencoAvvisi = (io: Io) => {
+  const n = AVVISI.filter(([c]) => io.consensi[c]).length;
+  return n ? `${n} ${n === 1 ? 'acceso' : 'accesi'}${io.persona.telegram ? ' · Telegram' : ' · email'}` : '';
+};
 
 function Dato({ etichetta, valore, nota, icona, tocca, href, esempio }: { etichetta: string; valore: string; nota: string; icona: Parameters<typeof Icona>[0]['nome']; tocca?: () => void; href?: string; esempio?: boolean }) {
   const dentro = (<>
@@ -468,7 +480,7 @@ function Modifica({ campo, io, chiudi, ricarica }: { campo: Campo; io: Io; chiud
     setInvio(false);
     if (r.errore) setErrore(r.errore); else await fatto();
   };
-  const titolo = { foto: 'La foto del profilo', nome: 'Nome e cognome', nome_pubblico: 'Nome pubblico', telefono: 'Telefono', password: p.password ? 'Cambia la password' : 'Aggiungi una password', promemoria: 'Promemoria', telegram: 'Telegram' }[campo];
+  const titolo = { foto: 'La foto del profilo', nome: 'Nome e cognome', nome_pubblico: 'Nome pubblico', telefono: 'Telefono', password: p.password ? 'Cambia la password' : 'Aggiungi una password', promemoria: 'Promemoria', telegram: 'Telegram', avvisi: 'Avvisi' }[campo];
   const salva = (e: React.FormEvent) => {
     e.preventDefault();
     if (campo === 'nome') return prova(async () => { const x = await api('/api/conto/modifica', { campo: 'nome', valore: a }); return x.errore ? x : api('/api/conto/modifica', { campo: 'cognome', valore: b }); });
@@ -485,6 +497,18 @@ function Modifica({ campo, io, chiudi, ricarica }: { campo: Campo; io: Io; chiud
   return (
     <Foglio titolo={titolo} chiudi={chiudi}>
       {campo === 'telegram' ? <CollegaTelegram io={io} ricarica={ricarica} chiudi={chiudi} />
+      : campo === 'avvisi' ? (
+        <div className="pila" style={{ ['--gap' as string]: '14px' }}>
+          <p>Scegli quali avvisi vuoi. Sono tutti spenti finché non li accendi, e li spegni quando vuoi, anche dal link in fondo a ogni messaggio. {p.telegram ? 'Ti arrivano su Telegram, dal bot di Skinmatch.' : `Ti arrivano per email, a ${p.email}.`} Nei messaggi non scriviamo niente sulla tua pelle: solo che c’è una novità e dove guardarla.</p>
+          {AVVISI.map(([cosa, titolo, nota]) => (
+            <label key={cosa} className="ms-spunta">
+              <input type="checkbox" checked={!!io.consensi[cosa]} disabled={invio} onChange={() => prova(() => api('/api/conto/consenso', { cosa, valore: !io.consensi[cosa] }))} />
+              <span><b>{titolo}</b><br />{nota}</span>
+            </label>
+          ))}
+          {errore && <p className="ms-errore" role="alert">{errore}</p>}
+        </div>
+      )
       : campo === 'promemoria' ? (
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
           <p>{io.consensi.promemoria ? 'Ti scriviamo quando è il momento di rifare il test: tre mesi dopo l’ultimo, non di più. Lo togli quando vuoi, anche dal link in fondo a ogni promemoria.' : 'Un messaggio quando è il momento di rifare il test, tre mesi dopo l’ultimo. Niente pubblicità.'}</p>
@@ -726,7 +750,7 @@ function CollegaTelegram({ io, ricarica, chiudi }: { io: Io; ricarica: () => Pro
   };
   if (p.telegram) return (
     <div className="pila" style={{ ['--gap' as string]: '14px' }}>
-      <p><Icona nome="spunta" size={16} /> Telegram è collegato. Il bot di Skinmatch ti scrive solo i promemoria per rifare il test, se li hai attivi.</p>
+      <p><Icona nome="spunta" size={16} /> Telegram è collegato. Il bot di Skinmatch ti scrive solo {p.avvisiExtra ? 'i promemoria per rifare il test e gli avvisi che hai scelto' : 'i promemoria per rifare il test'}, se li hai attivi.</p>
       <div className="ms-riga"><button type="button" className="bottone secondario" onClick={scollega} disabled={invio}>Scollega Telegram</button><button type="button" className="link-btn" onClick={chiudi}>Chiudi</button></div>
       {errore && <p className="ms-errore" role="alert">{errore}</p>}
     </div>

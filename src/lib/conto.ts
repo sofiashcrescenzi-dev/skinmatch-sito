@@ -43,7 +43,7 @@ export type MiaRecensione = { pallini: number; testo: string; stato: 'in_attesa'
 export type Io = {
   persona: { email: string; nome: string | null; cognome: string | null; nome_pubblico: string | null; ruolo: string; completo: boolean; dal: string;
     foto: string | null; password: boolean; google: boolean; telefono: boolean; fresca: boolean;
-    telegram?: boolean; canale?: 'email' | 'telegram'; telegramPronto?: boolean };
+    telegram?: boolean; canale?: 'email' | 'telegram'; telegramPronto?: boolean; avvisiExtra?: boolean };
   consensi: Record<string, boolean>;
   risultati: { id: number; percorso: 'viso' | 'cute'; risposte: Risposte; biotipo: string | null; titolo: string | null; fatto_il: string }[];
   routine: { momento: 'mattina' | 'pranzo' | 'sera' | 'settimana'; ordine: number; prodotto: string; passo: string | null; ogni: string | null }[];

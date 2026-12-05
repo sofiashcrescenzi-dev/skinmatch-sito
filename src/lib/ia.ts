@@ -385,6 +385,8 @@ export function datiIa(): Record<string, () => unknown> {
         biotipi: biotipiPer(p, BIOTIPI).slice(0, 8).map((b) => b.id),
       }];
     }),
+    // i prezzi di oggi, solo id → euro: li legge il Worker per gli avvisi sui cali di prezzo (worker/avvisi-utenti.js)
+    'prezzi.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => (indirizzo(p) && typeof p.price === 'number' ? [[p.id, p.price]] : []))),
     'inci.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => { const i = estesa(p.id)?.inci; return i?.length ? [[p.id, i.join(', ')]] : []; })),
     'termini.json': () => [
       ...ATTIVI.map((a) => ({ id: a.id, nome: a.nome, nomi: a.nomi, tipo: 'attivo', testo: a.cosa, per_chi: a.per_chi || null, attenzione: a.attenzione || null, url: abs('/glossario') })),

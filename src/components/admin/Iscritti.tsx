@@ -11,7 +11,7 @@ import { prodottoPerId } from '@/lib/catalogo';
 // segnalazioni, la posta di prova (i link d'accesso finché l'invio email non è attivo) e l'interruttore per aprire.
 // Le API stanno in worker/conto.js (adminConto).
 type Riepilogo = {
-  aperto: boolean; invioEmail: boolean; telefonoPronto: boolean; passwordPronta?: boolean; googlePronto?: boolean;
+  aperto: boolean; avvisiExtra?: boolean; avvisi?: Record<string, number> | null; invioEmail: boolean; telefonoPronto: boolean; passwordPronta?: boolean; googlePronto?: boolean;
   numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number } | null;
   stati: { stato: string; n: number }[];
   coda: { id: number; prodotto: string; pallini: number; testo: string; pelle: string | null; eta: string | null; creata_il: string; modificata_il: string | null; nome_pubblico: string; pubblicate: number }[];
@@ -28,6 +28,7 @@ export default function Iscritti() {
   const [email, setEmail] = useState('');
   const [motivi, setMotivi] = useState<Record<number, string>>({});
   const [apri, setApri] = useState(false);
+  const [apriAvvisi, setApriAvvisi] = useState(false);
   const fai = async (via: string, corpo: unknown, ok = 'Fatto.') => {
     try { await invia(`/api/admin/conto/${via}`, corpo); setMsg(ok); r.ricarica(); } catch (e) { setMsg((e as Error).message); }
   };
@@ -90,6 +91,20 @@ export default function Iscritti() {
           ))}
         </section>
       )}
+
+      <section className="carta pila" style={{ ['--gap' as string]: '10px' }}>
+        <h2 className="titolo-3">Avvisi extra: {d.avvisiExtra ? 'accesi' : 'spenti'}</h2>
+        <p className="piccolo">Accende tre avvisi che ogni persona sceglie dal suo profilo (risposte nel Salone, cali di prezzo dei prodotti della routine, articoli nuovi della Rivista), su Telegram o per email. Spenti, nel profilo non compaiono e nessun giro manda niente. Prima di accenderli: aggiungere il testo per la privacy (squadra/lavoro/notifiche-extra.md).</p>
+        {d.avvisiExtra && d.avvisi && (
+          <p className="piccolo">Scelti da {d.avvisi.scelte_salone ?? 0} (Salone), {d.avvisi.scelte_prezzi ?? 0} (prezzi), {d.avvisi.scelte_rivista ?? 0} (Rivista) · mandati negli ultimi 30 giorni: {d.avvisi.inviati_salone ?? 0}, {d.avvisi.inviati_prezzi ?? 0}, {d.avvisi.inviati_rivista ?? 0}.</p>
+        )}
+        {!apriAvvisi ? <div><button type="button" className="bottone secondario" onClick={() => setApriAvvisi(true)}>{d.avvisiExtra ? 'Spegni…' : 'Accendi…'}</button></div> : (
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="bottone" onClick={() => { fai('avvisi-extra', { attivi: !d.avvisiExtra }, d.avvisiExtra ? 'Avvisi extra spenti.' : 'Avvisi extra accesi.'); setApriAvvisi(false); }}>{d.avvisiExtra ? 'Sì, spegni' : 'Sì, accendi'}</button>
+            <button type="button" className="link-btn" onClick={() => setApriAvvisi(false)}>Annulla</button>
+          </div>
+        )}
+      </section>
 
       <section className="carta pila" style={{ ['--gap' as string]: '10px' }}>
         <h2 className="titolo-3">{d.aperto ? 'Chiudi Il mio Skinmatch' : 'Apri Il mio Skinmatch a tutti'}</h2>

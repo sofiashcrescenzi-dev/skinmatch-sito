@@ -268,3 +268,42 @@ CREATE TABLE IF NOT EXISTS salone_segnalazioni (
   stato TEXT NOT NULL DEFAULT 'aperta',
   il TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+-- ——— GLI AVVISI EXTRA (5/12/2026, Federico: «si aggiungi, ma per ora spenti poi ci lavoriamo»: worker/avvisi-utenti.js) ———
+-- Tre avvisi scelti dalla persona nel profilo (consensi «avviso_salone», «avviso_prezzi», «avviso_rivista»): risposte nel
+-- Salone, cali di prezzo dei prodotti della routine, articoli nuovi della Rivista. Tutto spento finché in «impostazioni»
+-- la chiave «avvisi_extra» non è 'si' (admin › Utenti iscritti). Nei messaggi mai dati sanitari: solo frasi generiche.
+-- gli avvisi mandati (canale, esito, quante cose dentro): per l'admin e per i limiti (Salone 3 ore, prezzi e Rivista una settimana)
+CREATE TABLE IF NOT EXISTS avvisi_inviati (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  persona TEXT NOT NULL,
+  tipo TEXT NOT NULL,                        -- salone | prezzi | rivista
+  canale TEXT NOT NULL,                      -- telegram | email
+  esito TEXT,                                -- in corso | inviato | errore: …
+  quanti INTEGER NOT NULL DEFAULT 1,         -- risposte, prodotti o articoli raggruppati nel messaggio
+  il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS avvisi_inviati_persona ON avvisi_inviati (persona, tipo, il);
+-- cosa è già stato raccontato (una risposta, un articolo): mai due avvisi per la stessa cosa
+CREATE TABLE IF NOT EXISTS avvisi_fatti (
+  persona TEXT NOT NULL,
+  tipo TEXT NOT NULL,
+  rif TEXT NOT NULL,                         -- id della risposta o slug dell'articolo
+  il TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (persona, tipo, rif)
+);
+-- il prezzo di riferimento dei prodotti della routine: quello del salvataggio, poi quello dell'ultimo avviso
+CREATE TABLE IF NOT EXISTS avvisi_prezzi (
+  persona TEXT NOT NULL,
+  prodotto TEXT NOT NULL,
+  prezzo REAL NOT NULL,
+  il TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (persona, prodotto)
+);
+-- l'ultima volta che si è guardato per una persona (prezzi, Rivista): a turno, senza ripetere sempre le stesse
+CREATE TABLE IF NOT EXISTS avvisi_controlli (
+  persona TEXT NOT NULL,
+  tipo TEXT NOT NULL,
+  il TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (persona, tipo)
+);

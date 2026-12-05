@@ -4,7 +4,7 @@ Documento operativo: com'è ospitato il sito, come si aggiorna e dove sta ogni c
 il sito senza di noi. Chi entra dove e di chi è ogni account sta nel documento delle utenze condiviso fra Sofia e Federico, fuori dal
 repository; le password mai nel repository.
 
-Ultimo aggiornamento: 2026-11-20 (riscritto: la versione di settembre diceva il dominio ancora da collegare).
+Ultimo aggiornamento: 2026-12-05 (avvisi extra spenti; prima: 2026-11-20, riscritto: la versione di settembre diceva il dominio ancora da collegare).
 
 ---
 
@@ -137,6 +137,32 @@ Builds → Connect) rende il deploy automatico a ogni push, senza dipendere dal 
 3. `python3 scripts/utenti/telegram.py collega`: carica i segreti `TELEGRAM_UTENTI_TOKEN`, `TELEGRAM_UTENTI_SEGRETO` e
    `TELEGRAM_BOT`, imposta il webhook `https://skinmatch.it/api/telegram` (col segreto nell'intestazione) e i comandi.
    Da lì «Collega Telegram» in Il mio Skinmatch si accende. Il bot degli avvisi dell'admin (`TELEGRAM_BOT_TOKEN`) è un altro.
+
+### Gli avvisi extra (5/12/2026, costruiti e SPENTI: «si aggiungi, ma per ora spenti poi ci lavoriamo»)
+Tre avvisi in più oltre al promemoria, in `worker/avvisi-utenti.js` (giro dal Cron del Worker, `scheduled` in `worker/index.js`):
+**Salone** (qualcuno risponde a un tuo post, o il medico in «Lo chiedo al medico»: stesso messaggio generico), **prezzi**
+(calo di almeno il 10% e di 2 € rispetto al salvataggio o all'ultimo avviso) e **Rivista** (articoli nuovi sui temi dell'ultimo
+test).
+- **L'interruttore generale**: riga `avvisi_extra` della tabella `impostazioni` di `skinmatch-utenti` ('si' = acceso, altro o
+  niente = spento). Si cambia da admin › Utenti iscritti › «Avvisi extra» (`POST /api/admin/conto/avvisi-extra`). **Oggi è spento.**
+  Spento: nel profilo le tre scelte non compaiono (`persona.avvisiExtra` falso in `/api/conto/io`), `/api/conto/consenso` rifiuta
+  `avviso_*`, il giro esce alla prima riga (una lettura di D1) e il salvataggio della routine non scrive prezzi.
+- **Consenso**: tre righe in `consensi` (`avviso_salone`, `avviso_prezzi`, `avviso_rivista`), spente finché la persona non le accende
+  da Il mio Skinmatch › Avvisi. Canale: Telegram se ha collegato il bot (se il bot è bloccato lo scollega e va per email), altrimenti
+  email da info@skinmatch.it con `List-Unsubscribe`. Disiscrizione: `/promemoria/via?p=…&f=…&t=salone|prezzi|rivista`, un tocco.
+- **Limiti**: Salone un messaggio ogni 3 ore (raggruppa); prezzi e Rivista uno a settimana; solo dalle 9 alle 21 ora italiana;
+  Salone ogni minuto (max 3 persone a giro), prezzi e Rivista ogni 10 minuti (max 5 persone a giro, ognuna riguardata al
+  massimo ogni 20 ore). Prima si segna («in corso», con un'istruzione sola che rispetta il limite), poi si manda.
+- **Niente dati sanitari**: frasi generiche («un articolo nuovo per la tua routine»), mai il tipo di pelle, i nomi dei prodotti, il
+  testo dei post o il titolo/indirizzo degli articoli (il link è l'indice `/rivista`); i biotipi «neutra» di
+  `src/data/condivisione.json` non entrano nel confronto.
+- **Dati**: prezzi e articoli arrivano dai file statici del sito (`/dati-ia/prezzi.json`, nuovo, e `/dati-ia/articoli.json`), letti
+  con `ASSETS`: nessun Mac di mezzo. Tabelle nuove (`avvisi_inviati`, `avvisi_fatti`, `avvisi_prezzi`, `avvisi_controlli`) in
+  `scripts/utenti/schema.sql`: `python3 scripts/utenti/migra.py skinmatch-utenti --remote` (solo aggiunte); nascono comunque da sole
+  quando si accende l'interruttore o gira il giro.
+- **Prova**: `prove/avvisi-extra.test.mjs` (Miniflare 3 sul bundle di `npx wrangler deploy --dry-run --outdir <cartella>`; su questo
+  Mac `wrangler dev` dà «spawn EBADF»). Vedi l'intestazione del file per il comando. Si salta da sola senza `BUNDLE`.
+- **Privacy**: non cambiata. Il testo da aggiungere all'accensione è in `~/Skinmatch/squadra/lavoro/notifiche-extra.md`.
 
 ### DMARC (da aggiungere: lo fa Federico o Sofia, i token del Mac non hanno il permesso sul DNS)
 - Controllato il 5/12: SPF `v=spf1 include:zohomail.eu ~all`; DKIM selettore `zmail` (d=skinmatch.it); le email del Worker
