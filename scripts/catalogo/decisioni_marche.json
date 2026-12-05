@@ -407,7 +407,7 @@
    "segmento": "Dermocosmesi da farmacia",
    "proposta": "selezione",
    "decisione": "selezione",
-   "nota": "",
+   "nota": "«Urea» tra le linee dal 28/11/2026 (segnalazione 50, sì del PO): le creme viso all'urea al 5% restavano fuori perché il titolo non diceva il nome della linea.",
    "linee": [
     "Anti-Pigment",
     "Hyaluron-Filler",
@@ -415,7 +415,8 @@
     "AtopiControl",
     "UreaRepair",
     "Aquaphor",
-    "Sun"
+    "Sun",
+    "Urea"
    ]
   },
   {
@@ -576,12 +577,13 @@
    "segmento": "Dermocosmesi da farmacia",
    "proposta": "selezione",
    "decisione": "selezione",
-   "nota": "",
+   "nota": "«Urea» tra le linee dal 28/11/2026 (segnalazione 50, sì del PO): le creme viso all'urea al 5% restavano fuori perché il titolo non diceva il nome della linea.",
    "linee": [
     "Anti-Forfora",
     "Clear Face",
     "Anti-Dry",
-    "pH 5.5"
+    "pH 5.5",
+    "Urea"
    ]
   },
   {
@@ -1971,6 +1973,69 @@
     "Atobarrier 365",
     "Atobarrier365"
    ]
+  },
+  {
+   "marca": "CRLAB",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «mettili in catalogo ma per il momento non proporli con i test» (TradeTracker). Tricologia: anticaduta, seboregolatori, antiforfora.",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Laevia",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «mettili in catalogo ma per il momento non proporli con i test» (TradeTracker). Dermatite atopica e seborroica; Sofia la guarda prima dei test.",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Lichtena",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «ottimo» (marche nuove di Saninforma, analisi strategia/feed-nuovi-2026-12.md). In catalogo; nei test solo dopo che Sofia le ha guardate (fuori_test finché non dice sì).",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Cosmetici Magistrali",
+   "segmento": "Medicale premium",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «ottimo» (marche nuove di Saninforma, analisi strategia/feed-nuovi-2026-12.md). In catalogo; nei test solo dopo che Sofia le ha guardate (fuori_test finché non dice sì).",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Terme di Comano",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «ottimo» (marche nuove di Saninforma, analisi strategia/feed-nuovi-2026-12.md). In catalogo; nei test solo dopo che Sofia le ha guardate (fuori_test finché non dice sì).",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Dermovitamina",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «ottimo» (marche nuove di Saninforma, analisi strategia/feed-nuovi-2026-12.md). In catalogo; nei test solo dopo che Sofia le ha guardate (fuori_test finché non dice sì).",
+   "linee": [],
+   "fuori_test": true
+  },
+  {
+   "marca": "Angstrom",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "4/12/2026, Federico: «ottimo» (marche nuove di Saninforma, analisi strategia/feed-nuovi-2026-12.md). In catalogo; nei test solo dopo che Sofia le ha guardate (fuori_test finché non dice sì).",
+   "linee": [],
+   "fuori_test": true
   }
  ],
  "_nota_segmenti_1611": "16/11/2026 (Federico: «i filtri come alta cosmesi: elimina quelli che non servono e riempi quelli che ne hanno»): le marche capelli da farmacia e Acnemy in «Dermocosmesi da farmacia»; Kérastase e Lazartigue in «Premium e lusso»; Olaplex, Moroccanoil e Nioxin in «Professionale da salone»; Kao, Rohto e Hada Labo (giapponesi) in «J-beauty», non più K-beauty; Annemarie Börlind in «Naturale e clean». «vegana»: la marca dichiara vegana tutta la linea (con la fonte e le eccezioni): vale per ogni suo prodotto (al_sito.py)."

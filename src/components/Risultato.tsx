@@ -20,6 +20,8 @@ import { giornataDi, MOMENTI, type Passo } from '@/lib/giornata';
 import { negozio, euro } from '@/lib/formato';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
+import { scegliNegozi, type Carrello } from '@/lib/offerte';
+import type { Offerta } from '@/lib/products';
 
 const SOPRA: Record<Area, string> = { pelle: 'Il tuo biotipo', cute: 'Il biotipo della tua cute', integrazione: 'Il tuo profilo' };
 const SOPRA_SUO: Record<Area, string> = { pelle: 'Il suo biotipo', cute: 'Il biotipo della sua cute', integrazione: 'Il suo profilo' };
@@ -29,7 +31,7 @@ const CHIEDI: Record<string, string> = { viso: 'E la tua pelle, che biotipo è?'
 // poi i passaggi una volta sola, raggruppati per momento, ognuno con la scelta top e l'alternativa affiancate e scritto
 // dove la top è migliore (motore.ts, doveMeglio).
 
-function Breve({ p, da }: { p: Prodotto; da: string }) {
+function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
   const href = indirizzo(p);
   const misura = p.scheda?.misura ? `${String(p.scheda.misura.valore).replace('.', ',')} ${p.scheda.misura.unita}` : null;
   const foto = <FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} />;
@@ -43,7 +45,8 @@ function Breve({ p, da }: { p: Prodotto; da: string }) {
           <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a) => a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')).join(' · ')}</span>
         )}
         <div className="riga-compra">
-          <Campione href={p.affiliateUrl} prezzo={p.price} dove={negozio(p)} id={p.id} da={da} />
+          {/* il negozio scelto dal carrello (lib/offerte.ts): il prodotto è lo stesso, cambia solo dove comprarlo */}
+          <Campione href={o?.link || p.affiliateUrl} prezzo={o?.prezzo ?? p.price} dove={o?.negozio || negozio(p)} id={p.id} da={da} />
           {misura && <span className="piccolo">{misura}</span>}
         </div>
       </div>
@@ -51,7 +54,7 @@ function Breve({ p, da }: { p: Prodotto; da: string }) {
   );
 }
 
-function Coppia({ s, da }: { s: PassaggioScelto; da: string }) {
+function Coppia({ s, da, c }: { s: PassaggioScelto; da: string; c: Carrello | null }) {
   const t = s.consigliato, a = s.alternativa;
   const risparmi = a ? t.prodotto.price - a.prodotto.price : 0;
   return (
@@ -59,7 +62,7 @@ function Coppia({ s, da }: { s: PassaggioScelto; da: string }) {
       <article className="carta coppia-top">
         {/* via «compatibilità alta» (7/11/2026, voto l-dossier): compariva su tutto senza dire cosa misura */}
         <div className="testa-carta"><span className="etichetta">La scelta top</span>{s.nelBudget === 'consigliato' && <span className="nel-budget">Nel tuo budget</span>}</div>
-        <Breve p={t.prodotto} da={da} />
+        <Breve p={t.prodotto} da={da} o={c?.perProdotto[t.prodotto.id]} />
         {a && (
           <div className="meglio">
             <b>Dove è migliore</b>
@@ -73,7 +76,7 @@ function Coppia({ s, da }: { s: PassaggioScelto; da: string }) {
       {a ? (
         <article className="carta coppia-alt">
           <div className="testa-carta"><span className="etichetta" style={{ color: 'var(--clinico)' }}>L’alternativa</span>{s.nelBudget === 'alternativa' ? <span className="nel-budget">Nel tuo budget</span> : risparmi > 0.5 && <span className="risparmio">{euro(risparmi)} in meno</span>}</div>
-          <Breve p={a.prodotto} da={`${da}-alternativa`} />
+          <Breve p={a.prodotto} da={`${da}-alternativa`} o={c?.perProdotto[a.prodotto.id]} />
           {percheSimile(t.prodotto, a.prodotto) && <p className="piccolo perche-simile"><strong>Perché è simile:</strong> {percheSimile(t.prodotto, a.prodotto)}</p>}
         </article>
       ) : (
@@ -83,7 +86,7 @@ function Coppia({ s, da }: { s: PassaggioScelto; da: string }) {
   );
 }
 
-function PassoVista({ p, da }: { p: Passo; da: string }) {
+function PassoVista({ p, da, c }: { p: Passo; da: string; c: Carrello | null }) {
   const ps = p.scelta.passaggio;
   const quando = [...p.orario.momenti.map((m) => MOMENTI.find((x) => x.id === m)!.nome.toLowerCase()), ...(p.orario.ogni ? [p.orario.ogni] : [])];
   return (
@@ -93,8 +96,29 @@ function PassoVista({ p, da }: { p: Passo; da: string }) {
         <span className="riga-chip">{quando.map((q) => <span key={q} className="chip tenue">{q}</span>)}</span>
       </div>
       {ps.perche && <p className="testo perche-passo"><strong>Perché questo passaggio.</strong> {ps.perche}</p>}
-      <Coppia s={p.scelta} da={da} />
+      <Coppia s={p.scelta} da={da} c={c} />
     </div>
+  );
+}
+
+// DOVE COMPRARE LA ROUTINE (4/12/2026): i negozi scelti dal carrello, coi prodotti e la spedizione. Una spedizione che il
+// negozio non dichiara non si scrive: si dice di guardarla sul suo sito (la stima serve solo a scegliere).
+function DoveComprare({ c }: { c: Carrello }) {
+  const tutteNote = c.gruppi.every((g) => g.dichiarata);
+  const prodotti = c.gruppi.reduce((t, g) => t + g.subtotale, 0);
+  return (
+    <section className="carta pila dove-comprare" style={{ ['--gap' as string]: '10px' }} aria-labelledby="dove-comprare">
+      <h2 id="dove-comprare" className="titolo-3">{c.gruppi.length === 1 ? `Tutta la routine da ${c.gruppi[0].negozio}` : `La routine da ${c.gruppi.length} negozi`}</h2>
+      <ul className="pila" style={{ ['--gap' as string]: '6px', paddingLeft: 18, listStyle: 'disc' }}>
+        {c.gruppi.map((g) => (
+          <li key={g.negozio}>
+            <b>{g.negozio}</b>: {g.prodotti.length === 1 ? '1 prodotto' : `${g.prodotti.length} prodotti`}, {euro(g.subtotale)}
+            {g.dichiarata ? (g.spedizione ? ` più ${euro(g.spedizione)} di spedizione` : ', spedizione gratuita') : ', la spedizione la dice il negozio'}
+          </li>
+        ))}
+      </ul>
+      <p className="piccolo">{tutteNote ? <>Totale con la spedizione: <strong>{euro(c.totale)}</strong>.</> : <>Totale dei prodotti: <strong>{euro(prodotti)}</strong>, più la spedizione dove il negozio non la dichiara.</>} Per ogni prodotto abbiamo scelto il negozio che fa spendere meno in tutto, spedizione compresa; quando due scelte costano quasi uguale, quella con meno negozi. I prodotti non cambiano e la commissione non conta.</p>
+    </section>
   );
 }
 
@@ -110,6 +134,10 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
   const vuotiGiro = (a: R['aree'][number]) => (a.area === 'integrazione' ? a.vuoti.filter((ps) => ps.con_bisogno) : []);
   const g = giornataDi(r);
   const da = `test-${r.percorso.id}`;
+  // ⚠️ IL CARRELLO (4/12/2026, Federico: «deve esser fatto in modo che un utente debba selezionare meno merchant possibili»):
+  // i prodotti della routine (nel budget, se c'è) restano quelli del motore; qui si sceglie solo il negozio di ognuno
+  const daComprare = r.aree.flatMap((a) => a.passaggi.map((ps) => (ps.nelBudget === 'alternativa' && ps.alternativa ? ps.alternativa : ps.consigliato).prodotto));
+  const carrello = scegliNegozi(daComprare);
   // i gruppi della lista: ogni passaggio una volta, nel primo momento in cui si usa; poi quelli non quotidiani
   const gruppi = [
     ...MOMENTI.map((m) => ({ id: m.id, nome: m.nome, passi: g.passi.filter((p) => p.orario.momenti[0] === m.id) })),
@@ -225,10 +253,11 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
       )}
       {/* come si sceglie (7/11/2026, voto l-prima): una volta, prima dei passaggi */}
       <p className="piccolo" style={{ maxWidth: '72ch' }}>La prima scelta è la più completa fra i prodotti adatti a te. L’alternativa fa lo stesso lavoro e di solito costa meno. La commissione non entra mai nella scelta. <Link className="link" href="/chi-siamo#come-scegliamo">Come scegliamo</Link></p>
+      {carrello && daComprare.length > 1 && <DoveComprare c={carrello} />}
       {gruppi.map((gr) => (
         <section key={gr.id} className="pila" style={{ ['--gap' as string]: '22px' }} aria-labelledby={`gruppo-${gr.id}`}>
           <h2 id={`gruppo-${gr.id}`} className="titolo-3 gruppo-titolo">{gr.nome}</h2>
-          {gr.passi.map((p) => <PassoVista key={p.scelta.passaggio.id} p={p} da={da} />)}
+          {gr.passi.map((p) => <PassoVista key={p.scelta.passaggio.id} p={p} da={da} c={carrello} />)}
         </section>
       ))}
 

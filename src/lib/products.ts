@@ -120,7 +120,13 @@ export type Product = {
   subtitle?: string;
   // l'oggetto dell'indirizzo della sua pagina, /catalogo/<categoria>/<slug>: tipo + modello, mai la marca, stabile
   slug?: string;
+  // ⚠️ LE OFFERTE (4/12/2026, Federico): tutti i negozi che vendono la stessa confezione, dalla più conveniente (spedizione
+  // di un pezzo compresa, quando il negozio la dichiara). price, affiliateUrl e merchant sono quelli della prima.
+  offerte?: Offerta[];
+  gtin?: string; // il codice a barre: due pagine non lo hanno mai uguale (guardiani)
+  fuoriTest?: boolean; // in catalogo ma mai nei risultati del test (CRLAB e Laevia, 4/12/2026)
 };
+export type Offerta = { negozio: string; prezzo: number; prezzo_pieno?: number; link: string };
 
 export type Scheda = {
   passaggio: string;

@@ -486,6 +486,147 @@ def cinquantaml(file=None):
         yield x
 
 
+# ── I NEGOZI NUOVI DEL 4/12/2026 (Federico, sulle scelte dell'analisi strategia/feed-nuovi-2026-12.md) ─────────────────
+# Top Farmacia (Awin) «solo i brand che ci sono già o i famosi K-beauty e J-beauty»; Saninforma, Ideabellezza (solo il
+# lusso deciso), Sabina Store («allargamento della linea, alternative e dove costa meno»), CRLAB e Laevia («in catalogo
+# ma per il momento non proporli con i test») su TradeTracker. Le regole d'ingresso stanno in schede.py (scegli).
+def topfarmacia(file=None):
+    """Il catalogo di Top Farmacia (Awin 19342, feed 98734): farmacia generalista, 4,62% su tutti i gruppi."""
+    return _awin('Top Farmacia', 'tf', 19342, 'FEED_TOPFARMACIA', file)
+
+
+# ⚠️ I LINK DI TRADETRACKER (24/11/2026, memoria «TradeTracker di Skinmatch»): Saninforma usa il link sul dominio del
+# negozio (?tt=campagna_feed_sito_&r=pagina) e Laevia deals.laevia.it/c?…: lì «r» non è sempre il riferimento. Ogni link si
+# riscrive su tc.tradetracker.net con campagna, feed, sito 519005 e la pagina in «u»: così conSubid (src/lib/subid.ts)
+# mette il SubID in «r» e la vendita torna con la fonte.
+SITO_TT = '519005'
+
+
+def _pagina_tt(link):
+    from urllib.parse import urlsplit, parse_qs
+    q = parse_qs(urlsplit(link or '').query)
+    for c in ('u', 'r'):
+        v = (q.get(c) or [''])[0]
+        if v.startswith('http'):
+            return v
+    return None
+
+
+def _ean(e):
+    """Un EAN vero (8, 12, 13 o 14 cifre col controllo giusto), o None: gli ID di Shopify di Laevia sono lunghi 13 cifre."""
+    e = re.sub(r'\D', '', e or '')
+    if len(e) not in (8, 12, 13, 14):
+        return None
+    d = [int(c) for c in e.zfill(14)]
+    s = sum(x * (3 if i % 2 == 0 else 1) for i, x in enumerate(d[:-1]))
+    return e if (10 - s % 10) % 10 == d[-1] else None
+
+
+def _tradetracker(negozio, prefisso, nome_feed, file=None, titolo=lambda t: t):
+    """Il feed xml-v2 di TradeTracker, nella forma unica delle fonti. EAN dal campo EAN o dall'ID quando è un EAN-13
+    (Farmamia, Laevia); MINSAN dove c'è (Saninforma). Fuori le righe dichiarate esaurite e quelle senza prezzo."""
+    import xml.etree.ElementTree as ET
+    from urllib.parse import quote
+    sorgente = file or segreto(nome_feed)
+    if not sorgente:
+        raise SystemExit(f'Manca il feed di {negozio}: {nome_feed} in ~/.skinmatch-segreti.env, oppure --file')
+    fid = (re.search(r'fid=(\d+)', sorgente) or [None, ''])[1] if not Path(str(sorgente)).exists() else ''
+    grezzo = _testo(sorgente) if not Path(str(sorgente)).exists() else Path(sorgente).read_text('utf-8', 'replace')
+    for el in ET.fromstring(grezzo.encode('utf-8')).iter('product'):
+        pr = {}
+        for p in el.iter('property'):
+            vv = [v.text for v in p.findall('value') if v.text]
+            pr[p.get('name')] = (vv[0] if vv else '').strip()
+        disp = (pr.get('availability') or '').lower()
+        if re.search(r'out|esaurit|non disp|agotado', disp) or (pr.get('stock') not in (None, '') and re.fullmatch(r'0+', pr.get('stock') or '')):
+            continue
+        prezzo = _prezzo(el.findtext('price'))
+        pieno = _prezzo(pr.get('fromPrice'))
+        if not prezzo and pieno:
+            prezzo, pieno = pieno, None  # Rush e altri: prezzo 0 quando non c'è sconto
+        if not prezzo:
+            continue
+        pid = el.get('ID') or ''
+        gtin = _ean(pr.get('EAN') or pr.get('ean') or pr.get('GTIN') or pr.get('gtin') or pr.get('ean13') or '') or _ean(pid)
+        link = el.findtext('URL') or ''
+        pagina = _pagina_tt(link)
+        camp = el.findtext('campaignID') or ''
+        m = fid or (re.search(r'[?&]m=(\d+)', link) or re.search(r'tt=\d+_(\d+)_', link) or [None, ''])[1]
+        if pagina and camp and m:
+            link = f'https://tc.tradetracker.net/?c={camp}&m={m}&a={SITO_TT}&r=&u={quote(pagina, safe="")}'
+        imm = next((i.text for i in el.iter('image') if i.text), None)
+        cat = ' > '.join(c.text or '' for c in el.iter('category') if c.text) or pr.get('categoryPath') or ''
+        yield {
+            'negozio': negozio, 'id': pid, 'titolo': corretto(titolo(pulito(el.findtext('name')))), 'marca': (pr.get('brand') or '').strip(),
+            'descrizione': pulito((el.findtext('description') or '') + ' ' + (pr.get('descriptionLong') or '')),
+            'prezzo': prezzo, 'prezzo_pieno': pieno if pieno and pieno > prezzo else None,
+            'gtin': gtin or None, 'minsan': re.sub(r'\D', '', pr.get('MINSAN') or '') or None, 'immagine': imm, 'link': link,
+            'misura_feed': pr.get('size') or None, 'prefisso': prefisso, 'categoria_negozio': cat.strip(), 'url_negozio': pagina,
+        }
+
+
+# le linee che il feed scrive sotto l'azienda (4/12/2026, marche nuove di Saninforma approvate dal PO): Lichtena sotto
+# Giuliani, Cosmetici Magistrali sotto Difa Cooper
+_LINEE_SANINFORMA = [('giuliani', r'lichtena', 'Lichtena'), ('difa cooper', r'magistral', 'Cosmetici Magistrali')]
+
+
+def saninforma(file=None):
+    """Saninforma (TradeTracker 23875, 5%, cookie 60 giorni): farmacia con marche scritte bene, EAN e MINSAN."""
+    for x in _tradetracker('Saninforma', 'sn', 'FEED_SANINFORMA', file):
+        for azienda, rx, linea in _LINEE_SANINFORMA:
+            if k_marca(x['marca']) == azienda and re.search(rx, x['titolo'], re.I):
+                x['marca'] = linea
+        yield x
+
+
+def ideabellezza(file=None):
+    """Ideabellezza (TradeTracker 22210, 7%): profumeria; entrano solo le marche di lusso decise (schede.py)."""
+    # i titoli dicono «Linea - Prodotto 50 ml» senza la marca: la marca va davanti, come la scrivono gli altri negozi
+    for x in _tradetracker('Ideabellezza', 'ib', 'FEED_IDEABELLEZZA', file):
+        if x['marca'] and k_marca(x['marca']) not in k_marca(x['titolo']):
+            x['titolo'] = f"{x['marca']} {x['titolo']}"
+        yield x
+
+
+def sabina(file=None):
+    """Sabina Store (TradeTracker 33938, 3,5%): profumeria con gioielli e occhiali; entrano solo le marche decise."""
+    # «Clinique Idratazione Superdefense SPF40 … - Correttore»: la categoria del negozio sta dopo il trattino finale
+    for x in _tradetracker('Sabina Store', 'sb', 'FEED_SABINA', file):
+        x['titolo'] = re.sub(r'\s+-\s+[^-]{0,60}$', '', x['titolo']) or x['titolo']
+        yield x
+
+
+def crlab(file=None):
+    """CRLAB (TradeTracker 38588, 10,5%): tricologia; in catalogo ma fuori dai test (decisione del PO del 4/12)."""
+    for x in _tradetracker('CRLAB', 'cr', 'FEED_CRLAB', file):
+        if not x['titolo'].lower().startswith('crlab'):
+            x['titolo'] = 'CRLAB ' + x['titolo']
+        x['marca'] = 'CRLAB'
+        # tutto CRLAB è per capelli e cute, ma il titolo non lo dice («Crema Balsamo Nutriente», «Fiala Seboregolatrice»):
+        # senza la parola il prodotto finiva fra le creme e i sieri del viso
+        tl = x['titolo'].lower()
+        if not re.search(r'shampoo|integrator|cerott|capell|cute', tl):
+            dove = ' per capelli' if re.search(r'balsamo|latte|fluido|velvet|nutritiv|ristruttur|olio|districant|mousse|mist', tl) else ' per il cuoio capelluto'
+            testa, _, coda = x['titolo'].partition(' - ')
+            x['titolo'] = testa + dove + (' - ' + coda if coda else '')
+        yield x
+
+
+def laevia(file=None):
+    """Laevia (TradeTracker 38172, 5,6%): dermatite atopica e seborroica; in catalogo ma fuori dai test (4/12)."""
+    for x in _tradetracker('Laevia', 'lv', 'FEED_LAEVIA', file):
+        if x['marca'] != 'Laevia':  # «Il mio negozio»: coprimaterassi e voci di servizio
+            continue
+        if not x['titolo'].lower().startswith('laevia'):
+            x['titolo'] = 'Laevia ' + x['titolo']
+        yield x
+
+
+def k_marca(t):
+    import unicodedata
+    return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', t or '').encode('ascii', 'ignore').decode().lower()).strip()
+
+
 # ── arricchimento ──────────────────────────────────────────────────────────────
 _OBF = None
 

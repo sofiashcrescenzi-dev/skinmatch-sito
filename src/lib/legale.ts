@@ -35,6 +35,7 @@ Le risposte che dai al test (compresi i dati sulla salute, come una condizione d
 - **Conteggi d'uso, anonimi.** Contiamo quanti test vengono iniziati e finiti, quali biotipi escono e quanti clic portano ai negozi, sommati per giorno. Contiamo anche, sempre sommato per giorno, quante volte viene scelta ogni risposta del test e quante volte ogni prodotto compare nelle routine proposte per ciascun biotipo: dal tuo telefono parte solo l'elenco delle risposte scelte, che diventa un «+1» su dei contatori e non viene salvato. Le risposte sulla salute (condizioni della pelle e del cuoio capelluto, gravidanza, menopausa, farmaci) non vengono mai mandate. All'ingresso contiamo anche da che tipo di fonte arriva la visita (un motore di ricerca, un social, un altro sito, diretto) e la sezione in cui entra, mai l'indirizzo completo della pagina di provenienza: per riconoscere le app (Instagram, TikTok) il browser legge il proprio user agent, che non ci viene mandato. Per non contare due volte la stessa visita il browser tiene un segno nella memoria della scheda (sessionStorage), che si cancella quando la chiudi. Il conteggio non contiene indirizzi IP, identificativi o cookie e non permette di risalire a una persona: non è un dato personale.
 - **Le email che ci scrivi.** Se ci contatti, usiamo il tuo indirizzo e quello che ci scrivi solo per risponderti.
 - **L'area riservata.** Chi gestisce il sito entra nell'area riservata con il proprio indirizzo email, verificato da Cloudflare.
+- **I profili social di Skinmatch.** Token e numeri dei nostri profili Instagram, Facebook, Threads, TikTok e YouTube, spiegati più sotto.
 - **Il mio Skinmatch, se crei un account.** Vedi la sezione qui sotto.
 
 ## Se crei un account: Il mio Skinmatch
@@ -61,6 +62,7 @@ Il test degli integratori non si salva nell'account. Le recensioni sono pubblich
 - Far funzionare il sito e tenerlo sicuro: legittimo interesse del titolare (art. 6.1.f GDPR).
 - Rispondere a chi ci scrive: richiesta dell'interessato e legittimo interesse (art. 6.1.b e 6.1.f).
 - Gestire l'area riservata: legittimo interesse e rapporto con chi collabora al sito.
+- Pubblicare i post sui profili di Skinmatch e leggerne i numeri: legittimo interesse del titolare.
 
 ## A chi arrivano i dati
 
@@ -73,9 +75,18 @@ Il test degli integratori non si salva nell'account. Le recensioni sono pubblich
 
 I link verso i prodotti portano al sito del negozio o di una rete di affiliazione (oggi Adtraction e Awin). Da quel momento i tuoi dati li tratta il negozio, con la sua informativa e i suoi cookie, compresi quelli che servono a riconoscere che sei arrivato da Skinmatch. Leggi le informative di quei siti prima di comprare.
 
+## I profili social di Skinmatch e YouTube
+
+Dall'area riservata pubblichiamo i post di Skinmatch sui suoi profili: Instagram, la Pagina Facebook, Threads, TikTok e il canale YouTube. Ogni profilo si collega col login della sua rete, che ci dà un token valido **solo per quel profilo**: serve a pubblicare i nostri post e a leggerne i numeri. Questi collegamenti non toccano i dati di chi visita il sito o fa il test.
+
+- **YouTube.** L'area riservata usa i servizi API di YouTube (YouTube API Services) per caricare i video sul canale di Skinmatch e leggere i dati del canale e dei suoi video, come titoli, visualizzazioni e iscritti. Chi la usa accetta i [Termini di servizio di YouTube](https://www.youtube.com/t/terms). I dati che tratta Google seguono le [norme sulla privacy di Google](http://www.google.com/policies/privacy).
+- **Cosa conserviamo.** Il token di ogni rete e i numeri dei profili e dei post (visualizzazioni, mi piace, follower), nel database del sito su Cloudflare. I token non compaiono nelle pagine e non li passiamo a nessuno. Non salviamo copie dei video di YouTube né dati di canali che non sono nostri.
+- **Come si toglie l'accesso.** Una rete si scollega dall'area riservata o dalle impostazioni della rete stessa; per Google c'è la pagina delle [autorizzazioni di terze parti](https://security.google.com/settings/security/permissions). Quando un accesso viene tolto, cancelliamo il suo token e i numeri letti con quel collegamento entro 30 giorni.
+- **Domande o reclami** su come usiamo questi dati: ${email()}.
+
 ## Per quanto tempo
 
-I dati tecnici restano nei sistemi di Cloudflare per il tempo previsto dalle sue regole di sicurezza; le email per il tempo necessario a risponderti e a gestire la richiesta; i conteggi anonimi senza scadenza, perché non sono dati personali.
+I dati tecnici restano nei sistemi di Cloudflare per il tempo previsto dalle sue regole di sicurezza; le email per il tempo necessario a risponderti e a gestire la richiesta; i token e i numeri dei profili social finché il collegamento resta attivo, e non oltre 30 giorni da quando viene tolto; i conteggi anonimi senza scadenza, perché non sono dati personali.
 
 ## I tuoi diritti
 
@@ -146,6 +157,10 @@ Alcuni link verso i negozi sono di affiliazione: se compri, Skinmatch riceve una
 ## Contenuti, marchi e immagini
 
 Testi, test, biotipi, glossario e grafica di Skinmatch sono protetti dal diritto d'autore: puoi citarli con il link alla pagina, non copiarli per intero. I marchi dei prodotti appartengono ai rispettivi titolari e sono citati solo per descrivere i prodotti. Le fotografie vengono da Pexels, con licenza Pexels, e il nome dell'autore è indicato dove compaiono.
+
+## YouTube e gli altri social
+
+Skinmatch pubblica i suoi video anche su YouTube, Instagram, Facebook, Threads e TikTok. Per caricarli su YouTube l'area riservata del sito usa i servizi API di YouTube: chi la usa accetta i [Termini di servizio di YouTube](https://www.youtube.com/t/terms) e le [norme sulla privacy di Google](http://www.google.com/policies/privacy). Come trattiamo i dati di questi collegamenti lo spiega l'[informativa privacy](/privacy), alla voce «I profili social di Skinmatch e YouTube».
 
 ## Responsabilità
 

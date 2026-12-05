@@ -1989,5 +1989,56 @@
   "larghezza": 1600,
   "altezza": 2400,
   "originale": "media/foto/rivista-centella-asiatica.jpg"
+ },
+ {
+  "nome": "rivista-crema-urea-percentuale",
+  "alt": "Una persona dalla pelle scura, seduta sul bordo di una vasca da bagno bianca, stende con le dita una crema bianca sul collo del piede; sullo sfondo un rubinetto dorato, alla luce del giorno",
+  "autore": "Roman Odintsov",
+  "autore_pagina": "https://www.pexels.com/@roman-odintsov",
+  "pagina": "https://www.pexels.com/photo/close-up-shot-of-a-person-applying-cream-on-her-foot-10157943/",
+  "pexels_id": 10157943,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "rivista: copertina dell'articolo crema-urea-percentuale",
+   "social"
+  ],
+  "fuoco": "50% 70%",
+  "larghezza": 1600,
+  "altezza": 1067,
+  "originale": "media/foto/rivista-crema-urea-percentuale.jpg"
+ },
+ {
+  "nome": "rivista-capelli-dimagranti-macchie-acne-vitamina-k",
+  "alt": "Una donna con i capelli afro e una maglia rossa guarda pensierosa la spazzola che tiene in mano, accanto a una finestra, alla luce del giorno",
+  "autore": "Kampus Production",
+  "autore_pagina": "https://www.pexels.com/@kampus",
+  "pagina": "https://www.pexels.com/photo/a-woman-in-red-long-sleeves-brushing-her-hair-6948129/",
+  "pexels_id": 6948129,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "rivista: copertina dell'articolo capelli-dimagranti-macchie-acne-vitamina-k",
+   "social"
+  ],
+  "fuoco": "60% 40%",
+  "larghezza": 1600,
+  "altezza": 1068,
+  "originale": "media/foto/rivista-capelli-dimagranti-macchie-acne-vitamina-k.jpg"
+ },
+ {
+  "nome": "rivista-pantenolo-a-cosa-serve",
+  "alt": "Una persona dalla pelle scura, seduta a gambe incrociate su un letto in accappatoio bianco, stende una crema bianca sul dorso della mano; accanto, un vasetto rosa aperto, nella luce calda del giorno",
+  "autore": "RDNE Stock project",
+  "autore_pagina": "https://www.pexels.com/@rdne",
+  "pagina": "https://www.pexels.com/photo/a-person-applying-cream-on-hand-6724432/",
+  "pexels_id": 6724432,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "rivista: copertina dell'articolo pantenolo-a-cosa-serve",
+   "social"
+  ],
+  "fuoco": "50% 45%",
+  "larghezza": 1600,
+  "altezza": 1066,
+  "originale": "media/foto/rivista-pantenolo-a-cosa-serve.jpg"
  }
 ]

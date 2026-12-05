@@ -62,6 +62,8 @@ def valore(s):
 def prodotto(s):
     # titolo (la linea o il modello) e sottotitolo (che cos'è e cosa fa), uguali per ogni feed: titoli.py
     tit = titoli.titolo_e_sottotitolo(s['nome'], s | {'lavoro': sorted(lavoro(s))})
+    if s.get('sottotitolo'):  # corretto a mano dalla scheda del produttore (arricchimenti approvati, 28/11/2026)
+        tit = (tit[0], s['sottotitolo'])
     p = s.get('pelle') or {}
     tipi = set()
     for v in p.get('sebo', []):
@@ -90,6 +92,19 @@ def prodotto(s):
                       'con': [k_ for k_ in ('profumo', 'alcol', 'oli_essenziali') if s.get(k_) is True]} if s['passaggio'] != 'integratore' else {}),
         'segment': s['segmento'],
     }
+    # ⚠️ LE OFFERTE (4/12/2026, Federico): tutte, dalla più conveniente; la scheda prende prezzo, link e negozio della
+    # prima. Il codice a barre resta nella scheda: i guardiani controllano che due pagine non abbiano lo stesso.
+    oo = offerte_di(s)
+    if oo:
+        out.update({'price': oo[0]['prezzo'], 'affiliateUrl': oo[0]['link'], 'merchant': oo[0]['negozio']})
+        out['offerte'] = [{k_: v for k_, v in o.items() if k_ != 'id' and v is not None} for o in oo]
+    g = re.sub(r'\D', '', str(s.get('gtin') or '')).lstrip('0')
+    if len(g) >= 7:
+        out['gtin'] = g
+    # ⚠️ IN CATALOGO MA FUORI DAI TEST (4/12/2026, Federico su CRLAB e Laevia: «mettili in catalogo ma per il momento non
+    # proporli con i test»): «fuori_test» nella decisione della marca; il motore (src/lib/motore.ts) li salta
+    if (DEC_MARCHE_TUTTE.get(k(s['marca'])) or {}).get('fuori_test'):
+        out['fuoriTest'] = True
     if s['passaggio'] in ('shampoo', 'trattamento cute', 'balsamo e maschera capelli'):
         out['hairConcerns'] = cap.get('bisogni') or ['mantenimento']
         out['scalpTypes'] = cap.get('cute') or ['normale']
@@ -122,6 +137,7 @@ def prodotto(s):
     return out
 
 
+DEC_MARCHE_TUTTE = {k(x['marca']): x for x in json.loads((Path(__file__).parent / 'decisioni_marche.json').read_text())['marche']}
 MARCHE_VEGANE = {k(x['marca']): x['vegana'] for x in json.loads((Path(__file__).parent / 'decisioni_marche.json').read_text())['marche'] if x.get('vegana')}
 
 
@@ -239,8 +255,9 @@ RICARICA_VERSO = {'crema-vinoperfect-ricarica': 'lk-748915', 'crema-vinoperfect-
                   'shampoo-ma-cherie-ex-refill': 'sv-7482'}
 
 
-def indirizzi(scelti, vecchi):
-    """id → oggetto: stabile (chi aveva già un indirizzo lo tiene), unico, mai la marca."""
+def indirizzi(scelti, vecchi, riservati=frozenset()):
+    """id → oggetto: stabile (chi aveva già un indirizzo lo tiene), unico, mai la marca. Gli indirizzi delle pagine
+    esaurite (riservati) restano loro: nessun prodotto nuovo li prende (4/12/2026)."""
     # stabile, salvo quando il tipo nell'indirizzo è sbagliato (un integratore a «balsamo-…», Friday 16/10): allora si
     # rifà, e il vecchio indirizzo resta come rinvio alla pagina nuova (src/data/indirizzi-vecchi.json, /indirizzi.json)
     # e quando contiene un refuso del feed corretto dopo («olpalex», 16/10: fonti.REFUSI)
@@ -249,7 +266,7 @@ def indirizzi(scelti, vecchi):
     for s in scelti:
         if s['id'] in vecchi and s['id'] not in out:
             ALIAS[vecchi[s['id']]] = s['id']
-    usati = set(out.values())
+    usati = set(out.values()) | set(riservati)
     nuovi = {s['id']: oggetto(s)[:2] for s in scelti if s['id'] not in out}
     freq = defaultdict(int)
     for base, ris in nuovi.values():
@@ -355,6 +372,38 @@ def costo(s):
     return c
 
 
+def offerta(s):
+    """L'offerta di un negozio, come la legge la pagina del prodotto (src/lib/offerte.ts)."""
+    if not s.get('prezzo') or not s.get('link') or not s.get('negozio'):
+        return None
+    return {'negozio': s['negozio'], 'prezzo': s['prezzo'], 'prezzo_pieno': s.get('prezzo_pieno') or None, 'link': s['link'], 'id': s['id']}
+
+
+def aggiungi_offerta(r, s):
+    o = offerta(s)
+    if o and o['negozio'] != r.get('negozio'):
+        r.setdefault('offerte_altre', []).append(o)
+    for o2 in s.get('offerte_altre') or []:  # le offerte che la scheda tolta portava con sé
+        if o2['negozio'] != r.get('negozio'):
+            r.setdefault('offerte_altre', []).append(o2)
+
+
+def offerte_di(s):
+    """Tutte le offerte della scheda, una per negozio attivo (la più economica), dalla più conveniente: prezzo più la
+    spedizione di un pezzo solo quando il negozio la dichiara, poi il prezzo. Un negozio spento o sotto il 3,2% di
+    commissione (regola del PO del 27/11) non entra."""
+    per = {}
+    for o in [offerta(s)] + list(s.get('offerte_altre') or []):
+        if not o:
+            continue
+        n = per_nome(o['negozio'])
+        if not n or not n.get('attivo') or (n.get('commissione') is not None and n['commissione'] < 3.2):
+            continue
+        if o['negozio'] not in per or o['prezzo'] < per[o['negozio']]['prezzo']:
+            per[o['negozio']] = o
+    return sorted(per.values(), key=lambda o: (costo(o), o['prezzo']))
+
+
 # ⚠️ LE PAROLE CHE FANNO UN ALTRO PRODOTTO (24/10/2026): «Norsan Omega 3 capsule» (olio di pesce) risultava lo stesso di
 # «Norsan Omega-3 Vegan capsule» (olio d'alga) e spariva. Se una di queste c'è in un nome solo, non è lo stesso.
 DISTINGUE = {'vegan', 'vegano', 'vegana', 'vegetariano', 'arktis', 'junior', 'kids', 'bambini', 'baby', 'uomo', 'donna',
@@ -415,13 +464,15 @@ def unisci(schede, altri, tutti_si=None):
                 continue
             rec = trova(s, gia)
             if rec is not None:
-                piu_cari = [r for r in stessi_formato(s, gia) if costo(s) <= costo(r) * PIU_CONVENIENTE] if scelto else []
-                for r in piu_cari:
-                    r.update({x: s[x] for x in ('negozio', 'prezzo', 'prezzo_pieno', 'link', 'id_negozio', 'url_negozio') if x in s})
-                if piu_cari:
-                    conti['passati al negozio più conveniente'] += 1
-                else:
-                    conti['già nel catalogo'] += 1
+                # ⚠️ UN PRODOTTO, TUTTE LE SUE OFFERTE (4/12/2026, Federico: «nel catalogo mostra tutti come alternative dal
+                # meno costoso al più costoso nella loro scheda prodotto»). Prima l'offerta passava al negozio nuovo solo
+                # se costava almeno il 10% in meno, e le altre sparivano. Ora ogni negozio attivo che vende la stessa
+                # confezione (stesso EAN, o stessa misura e nome) diventa un'offerta della scheda che c'è già; la più
+                # conveniente, spedizione compresa, fa da prezzo della scheda (prodotto()).
+                stessi = stessi_formato(s, gia)
+                for r in stessi:
+                    aggiungi_offerta(r, s)
+                conti['offerte aggiunte a schede che ci sono' if stessi else 'già nel catalogo, in un altro formato'] += 1
             elif not scelto:
                 conti['da scegliere' if s['id'] not in DEC_NEGOZI.get(nid, {}).get('prodotti', {}) else 'scartati'] += 1
             else:
@@ -542,6 +593,68 @@ def confronti(scelti):
     return out
 
 
+ESAURITI_F = R / 'src' / 'data' / 'esauriti.json'
+REGISTRO_F = R / 'src' / 'data' / 'indirizzi-registro.json'
+# quello che la pagina di un esaurito mostra: tutto tranne prezzo, negozio e link (in pagina non c'è un prezzo)
+CAMPI_ESAURITO = ('id', 'name', 'subtitle', 'brand', 'gender', 'category', 'tier', 'korean', 'description', 'image', 'scheda', 'segment', 'slug',
+                  'skinTypes', 'concerns', 'hairConcerns', 'scalpTypes', 'beardConcerns', 'pregnancySafe', 'sensitiveSafe', 'gtin')
+
+
+def pagine_esaurite(prodotti, prima, esau_prima, tutte, esclusi_ids):
+    """Le pagine dei prodotti usciti dal catalogo (4/12/2026, come sugli altri siti: Agoranomos, esauriti.py).
+    - stesso codice a barre di un prodotto in vendita (un gemello): niente pagina esaurita, 301 al gemello (ALIAS);
+    - escluso apposta (esclusi.json, ricariche, marca tolta): resta il rinvio di prima alla categoria (il Worker);
+    - gli altri: pagina «Esaurito» senza prezzo, con le alternative; chi esce porta la sua scheda di ieri. Chi era
+      uscito prima del 4/12 resta col rinvio alla categoria. Si scrive src/data/esauriti.json."""
+    oggi = __import__('datetime').date.today().isoformat()
+    dentro = {p['id'] for p in prodotti}
+    vivi_slug = {p['slug'] for p in prodotti}
+    vivi_gtin = {p['gtin']: p['id'] for p in prodotti if p.get('gtin')}
+    cand = {}
+    for p in prima:
+        if p['id'] not in dentro:
+            cand[p['id']] = dict(p, uscito=oggi)
+    for i, x in esau_prima.items():
+        if i not in dentro:
+            cand.setdefault(i, x)
+    # ⚠️ CHI ERA USCITO PRIMA DEL 4/12 RESTA COL SUO 301 ALLA CATEGORIA (come sugli altri siti, scelta S2 del PO del 4/12:
+    # «i già rediretti restano 301»): le pagine esaurite nascono solo per chi esce da oggi in poi.
+    out, gemelli, fuori = {}, 0, 0
+    for i, c in sorted(cand.items()):
+        sl = c.get('slug')
+        if not sl or sl in vivi_slug or i in esclusi_ids:
+            fuori += 1
+            continue
+        g = c.get('gtin') or re.sub(r'\D', '', str((tutte.get(i) or {}).get('gtin') or '')).lstrip('0')
+        if g and g in vivi_gtin:
+            ALIAS[sl] = vivi_gtin[g]  # il gemello vivo: 301 (regola del PO del 4/12: un doppione non diventa mai esaurito)
+            gemelli += 1
+            continue
+        if ALIAS.get(sl) in dentro:
+            gemelli += 1
+            continue
+        if (DEC_MARCHE_TUTTE.get(k(c.get('brand') or '')) or {}).get('decisione') == 'no':
+            fuori += 1
+            continue
+        out[i] = {f: c[f] for f in CAMPI_ESAURITO if c.get(f) is not None} | {'uscito': c.get('uscito') or oggi}
+    ESAURITI_F.write_text(json.dumps({'_nota': "Le pagine dei prodotti esauriti (scripts/catalogo/al_sito.py, pagine_esaurite): niente prezzo, le alternative. Si rigenera a ogni giro.",
+                                      'esauriti': out}, ensure_ascii=False, separators=(',', ':')))
+    print('esauriti:', len(out), 'pagine · gemelli in 301:', gemelli, '· senza pagina (esclusi o rifatti altrove):', fuori)
+    return out
+
+
+def registra_indirizzi(prodotti, esauriti):
+    """Il registro degli indirizzi (4/12/2026): ogni oggetto pubblicato, col prodotto e il giorno in cui è comparso. Si
+    aggiunge e basta: i guardiani controllano che un indirizzo non passi mai a un altro prodotto."""
+    oggi = __import__('datetime').date.today().isoformat()
+    reg = json.loads(REGISTRO_F.read_text()) if REGISTRO_F.exists() else {'_nota': "Gli indirizzi dei prodotti pubblicati: oggetto → prodotto e primo giorno (al_sito.py, registra_indirizzi). Si aggiunge e basta.", 'indirizzi': {}}
+    for x in list(prodotti) + list(esauriti.values()):
+        if x.get('slug') and x['slug'] not in reg['indirizzi']:
+            reg['indirizzi'][x['slug']] = {'id': x['id'], 'primo': oggi}
+    reg['indirizzi'] = dict(sorted(reg['indirizzi'].items()))
+    REGISTRO_F.write_text(json.dumps(reg, ensure_ascii=False, indent=0) + '\n')
+
+
 def main(candidati=None):
     neg = sys.argv[1] if len(sys.argv) > 1 else 'liki24'
     schede = json.loads((R / 'feeds-out' / f'schede-{neg}.json').read_text())
@@ -549,6 +662,7 @@ def main(candidati=None):
     # (con --candidati il negozio in prova conta anche se è ancora spento: la proposta serve proprio prima di accenderlo)
     attivi = {n['id']: n for n in NEGOZI if n['id'] != neg and (n['attivo'] or n['id'] == candidati)}
     altri = [json.loads(f.read_text()) for f in (R / 'feeds-out' / f'schede-{i}.json' for i in attivi) if f.exists()]
+    TUTTE = {s['id']: s for ss in [schede] + altri for s in ss}
     schede, conti = unisci(schede, altri, candidati)
     # LE MARCHE APERTE DOPO IL 15/10 (Federico, 16/10: «studiamo bene tutti i prodotti»): non entrano per marca ma
     # prodotto per prodotto, in qualsiasi negozio, anche Liki24; le scelte stanno in decisioni_negozi.json
@@ -592,7 +706,11 @@ def main(candidati=None):
     for g in per_inci.values():
         if len({s.get('negozio') for s in g}) > 1:
             meglio = min(g, key=lambda s: costo(s) or 1e9)
-            doppi |= {id(s) for s in g if s.get('negozio') != meglio.get('negozio')}
+            for s in g:
+                if s.get('negozio') != meglio.get('negozio'):
+                    doppi.add(id(s))
+                    if stesso_formato(s, meglio):  # la stessa confezione resta come offerta (4/12/2026)
+                        aggiungi_offerta(meglio, s)
     if doppi:
         print('stesso INCI in due negozi, tolti i più cari:', len(doppi))
     schede = [s for s in schede if id(s) not in doppi]
@@ -616,6 +734,12 @@ def main(candidati=None):
         for s in ss:
             if s is not resta:
                 tolti_ean[s['id']] = resta['id']
+                aggiungi_offerta(resta, s)  # lo stesso codice in un altro negozio è un'offerta, non una pagina (4/12/2026)
+    # i gemelli approvati in admin: lo stesso prodotto con un codice diverso (CeraVe SA 340 g, segnalazione 49)
+    ci_sono = {s['id'] for s in schede}
+    for s in schede:
+        if s.get('gemello') and s['gemello'] in ci_sono and s['gemello'] not in tolti_ean:
+            tolti_ean[s['id']] = s['gemello']
     if tolti_ean:
         print('stesso codice a barre, una pagina sola:', len(tolti_ean), 'schede tolte')
         (R / 'feeds-out' / 'doppi-ean.json').write_text(json.dumps(tolti_ean, ensure_ascii=False, indent=0))
@@ -679,8 +803,21 @@ def main(candidati=None):
         print(len(lista), 'candidati;', sum(1 for x in lista if x['proposta'] == 'si'), 'entrerebbero nei posti liberi')
         return
     vecchio = R / 'src' / 'data' / 'prodotti.json'
-    vecchi = {p['id']: p['slug'] for p in json.loads(vecchio.read_text())['prodotti'] if p.get('slug')} if vecchio.exists() else {}
-    slug = indirizzi(scelti, vecchi)
+    prima = json.loads(vecchio.read_text())['prodotti'] if vecchio.exists() else []
+    vecchi = {p['id']: p['slug'] for p in prima if p.get('slug')}
+    # ⚠️ LE PAGINE ESAURITE (4/12/2026, Federico: «un prodotto che esce dal catalogo resta una pagina "Esaurito" con le
+    # alternative, senza prezzo, e torna normale se un negozio lo rivende»). Chi torna in vendita riprende il suo
+    # indirizzo; quello di chi resta esaurito non lo prende nessuno.
+    esau_prima = json.loads(ESAURITI_F.read_text())['esauriti'] if ESAURITI_F.exists() else {}
+    for i, x in esau_prima.items():
+        if i not in vecchi and x.get('slug'):
+            vecchi[i] = x['slug']
+    dentro_ids = {s['id'] for s in scelti}
+    riservati = {x['slug'] for i, x in esau_prima.items() if i not in dentro_ids and x.get('slug')}
+    # ⚠️ INDIRIZZI CONGELATI (4/12/2026): un oggetto già pubblicato resta del suo prodotto, anche se è uscito senza pagina
+    reg = (json.loads(REGISTRO_F.read_text()) if REGISTRO_F.exists() else {}).get('indirizzi', {})
+    riservati |= {sl for sl, v in reg.items() if v.get('id') not in dentro_ids}
+    slug = indirizzi(scelti, vecchi, riservati)
     # le pagine dei doppioni per codice a barre rinviano al prodotto che resta (se è nel sito; se no alla categoria)
     dentro, vivi = {s['id'] for s in scelti}, set(slug.values())
     for tolto, resta in tolti_ean.items():
@@ -696,6 +833,8 @@ def main(candidati=None):
         tb = TIPO_BREVE.get(p['scheda']['passaggio'])
         if doppi[(p['brand'], p['name'])] > 1 and tb and tb.lower() not in p['name'].lower():
             p['name'] = f"{p['name']} {tb}"
+    esauriti = pagine_esaurite(prodotti, prima, esau_prima, TUTTE, set(esclusi) | ricariche)
+    registra_indirizzi(prodotti, esauriti)
     if ALIAS:
         ALIAS_F.write_text(json.dumps({'_nota': "Vecchi oggetti degli indirizzi → id del prodotto: il Worker li rinvia alla pagina di oggi (src/app/indirizzi.json). Si aggiunge e basta.", 'vecchi': dict(sorted(ALIAS.items()))}, ensure_ascii=False, indent=1) + '\n')
     conf = confronti(scelti)
@@ -713,6 +852,18 @@ def main(candidati=None):
             'formati': list(misure.values()) if len(misure) > 1 else [], 'confronto': conf.get(s['id'], {}),
         }
     prodotti.sort(key=lambda p: (p['category'], p['brand'], p['name']))
+    # i prodotti che escono dal catalogo restano nell'archivio con nome e indirizzo (30/11/2026: l'admin mostrava i
+    # codici «lk-…» per i clic su prodotti usciti); si aggiunge e basta
+    if vecchio.exists():
+        usciti_f = R / 'src' / 'data' / 'prodotti-usciti.json'
+        archivio = json.loads(usciti_f.read_text()) if usciti_f.exists() else {'_nota': "Prodotti usciti dal catalogo: id → marca, nome, indirizzo. Li scrive scripts/catalogo/al_sito.py quando un prodotto esce; servono all'admin per dare un nome ai clic vecchi. Si aggiunge e basta.", 'usciti': {}}
+        restano = {p['id'] for p in prodotti}
+        oggi = __import__('datetime').date.today().isoformat()
+        for p in json.loads(vecchio.read_text())['prodotti']:
+            if p['id'] not in restano and p['id'] not in archivio['usciti']:
+                archivio['usciti'][p['id']] = {'brand': p.get('brand'), 'name': p.get('name'), 'slug': p.get('slug'), 'uscito': oggi}
+        archivio['usciti'] = dict(sorted(archivio['usciti'].items()))
+        usciti_f.write_text(json.dumps(archivio, ensure_ascii=False, indent=1) + '\n')
     (R / 'src' / 'data' / 'prodotti.json').write_text(json.dumps({'_nota': f'La selezione dalle schede di {neg} (scripts/catalogo/al_sito.py). Non si modifica a mano: si rigenera.', '_aggiornato': __import__('datetime').date.today().isoformat(), 'prodotti': prodotti}, ensure_ascii=False, separators=(',', ':')))
     (R / 'src' / 'data' / 'schede.json').write_text(json.dumps({'_nota': 'Le schede per esteso delle pagine prodotto (scripts/catalogo/al_sito.py), lette solo nella build. Non si modifica a mano.', 'schede': pagine}, ensure_ascii=False, separators=(',', ':')))
     print('confronti: più ricco', sum(1 for c in conf.values() if 'ricco' in c), '· più economico', sum(1 for c in conf.values() if 'economico' in c), '· misure unite', sum(1 for p in pagine.values() if p['formati']))

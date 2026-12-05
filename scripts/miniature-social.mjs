@@ -26,4 +26,20 @@ for (const c of readdirSync(SOCIAL)) {
   await img.extract({ left: Math.round((W - lato) / 2), top, width: lato, height: lato }).resize(192, 192).webp({ quality: 78 }).toFile(mini);
   fatte++;
 }
-console.log(`miniature: ${fatte} fatte`);
+// ⚠️ LE SLIDE PER TIKTOK (29/11/2026, il PO: «i caroselli possono essere messi anche su TikTok»). I post foto di TikTok
+// vogliono JPEG o WEBP fino a 1080 px: per ogni slide NN.png dei caroselli si scrive tiktok-NN.jpg, 1080 di larghezza
+// (worker/pubblica.js le passa a TikTok da skinmatch.it, PULL_FROM_URL). Si rifà solo se la slide è più recente.
+let slide = 0;
+for (const c of readdirSync(SOCIAL)) {
+  const dir = join(SOCIAL, c);
+  if (!statSync(dir).isDirectory()) continue;
+  for (const f of readdirSync(dir)) {
+    const m = f.match(/^(\d+)\.png$/i);
+    if (!m) continue;
+    const jpg = join(dir, `tiktok-${m[1]}.jpg`);
+    if (existsSync(jpg) && statSync(jpg).mtimeMs >= statSync(join(dir, f)).mtimeMs) continue;
+    await sharp(join(dir, f)).resize({ width: 1080, withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 88, mozjpeg: true }).toFile(jpg);
+    slide++;
+  }
+}
+console.log(`miniature: ${fatte} fatte · slide per TikTok: ${slide} fatte`);

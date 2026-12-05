@@ -183,6 +183,11 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
         pas = 'balsamo e maschera capelli' if re.search(r'lunghezz|punte|balsamo|maschera|conditioner|olio|crespo|\bmask|masque|\boil\b|leave[- ]in|frizz|discipline|split ends', _c(tit)) else 'trattamento cute'
         fonti['passaggio'] = 'regola: marca per capelli'
     att = I.attivi(testo, lista)
+    # ⚠️ Negli integratori la «vitamina B5» è il pantotenato, non il pantenolo della pelle, e per la UE (Reg. 432/2012) non
+    # ha indicazioni su pelle e capelli: nella pagina del pantenolo nove integratori sotto «lenisce e aiuta la barriera»
+    # suggerivano un effetto che un alimento non può dichiarare (segnalazione 52 di Zeno, 29/11/2026).
+    if pas == 'integratore':
+        att = [x for x in att if x['nome'] != 'pantenolo']
     # gli attivi con la percentuale dichiarata dal produttore, trovati da Zeno e approvati in admin («niacinamide 10%;
     # acido salicilico 2%»): la percentuale vale più di quella letta nel testo del negozio (16/10)
     if dichiarati:

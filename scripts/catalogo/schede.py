@@ -29,7 +29,8 @@ ESCLUSI = [
     ('corpo', r'\bcorpo\b|\bbody\b|mani\b|piedi|gambe|seno|smagliature|cellulite|intim|bagnoschiuma|doccia|deodorant|crema mani|labbra|lip\b|stick labbra|doposole|after ?sun'),
     ('prima infanzia', r'bambin|neonat|baby|b[eéè]b[eéè]|pediatric|lattant|\bkids?\b|pannolin'),
     ('accessori e cofanetti', r'cofanett|cofre|coffret|confezione|set regalo|\bset\b|\bkit\b|\bduo\b|pochette|trousse|spugn|pennell|dischetti|pad\b|applicator|campione|sample|omaggio|in regalo|bi-?pack|\b2\s?x\s?\d|\b2x\b(?!\s*effect)|\b\d+\s?\+\s?\d+\s?(?:compresse|capsule|cpr|cps|bustine)'),
-    ('profumo', r'eau de|profumo\b|fragranza\b|acqua profumata'),
+    # «senza profumo» non è un profumo (28/11/2026, segnalazione 50: la crema viso Sebamed all'urea 5% restava fuori)
+    ('profumo', r'eau de|(?<!senza )profumo\b|(?<!senza )fragranza\b|acqua profumata'),
     ('altro', r'autoabbronzant|depilat|rasoio|smalto|dentifric|collutor|tisana|lenti a contatto|collirio|styling|fissante|\blacca\b|cera per capelli|vetri|pavimenti|superfici|stoviglie|bucato|lavatrice'),
 ]
 
@@ -75,6 +76,20 @@ def dose_fuori(r):
     return None
 
 
+_NEL_SITO = None
+
+
+def marche_nel_sito():
+    """Le marche che hanno almeno un prodotto nel sito di oggi (src/data/prodotti.json), per Top Farmacia."""
+    global _NEL_SITO
+    if _NEL_SITO is None:
+        f = R / 'src' / 'data' / 'prodotti.json'
+        _NEL_SITO = {k(p['brand']) for p in json.loads(f.read_text())['prodotti']} if f.exists() else set()
+        # i nomi come li scrive la marca nel sito (Avène, La Roche-Posay) e come arrivano dai feed (Avene, La Roche Posay)
+        _NEL_SITO |= {x.replace(' ', '') for x in _NEL_SITO}
+    return _NEL_SITO
+
+
 def scegli(r, dec, negozio=None):
     """(tenere?, motivo, ruolo)"""
     # scelto a mano in decisioni_negozi.json: vale anche fuori dalle linee della marca (Arkorelax Melatonyl, 23/10)
@@ -88,6 +103,13 @@ def scegli(r, dec, negozio=None):
     # Yabro di IBSA o i Solgar per le articolazioni
     if negozio == 'astonfarma' and not scelto:
         return False, 'Astonfarma: solo i prodotti scelti uno per uno', None
+    # ⚠️ I NEGOZI NUOVI DEL 4/12/2026 (Federico, scelte sull'analisi dei feed): Ideabellezza solo per le marche di lusso
+    # decise («trovare un sostituto più economico o allargare l'offerta del brand»); Top Farmacia «solo i brand che ci
+    # sono già o i famosi K-beauty e J-beauty»: le marche con prodotti nel sito di oggi, o del segmento K-beauty o J-beauty.
+    if negozio == 'ideabellezza' and x['segmento'] != 'Premium e lusso' and not scelto:
+        return False, 'Ideabellezza: solo le marche di lusso decise', None
+    if negozio == 'topfarmacia' and x['segmento'] not in ('K-beauty', 'J-beauty') and k(r['marca']) not in marche_nel_sito() and k(r['marca']).replace(' ', '') not in marche_nel_sito() and k(x['marca']) not in marche_nel_sito() and not scelto:
+        return False, 'Top Farmacia: solo le marche già nel sito o K-beauty e J-beauty', None
     t = r['titolo'].lower()
     for motivo, rx in ESCLUSI:
         if re.search(rx, t):
@@ -128,9 +150,22 @@ def scegli(r, dec, negozio=None):
     return True, None, ruolo
 
 
+def correggi(s, corr):
+    """Le correzioni approvate in admin (arricchimenti) che non sono INCI o attivi: zona, sottotitolo, gemello."""
+    if corr.get('zona'):
+        s['zona'] = corr['zona']['valore']
+        if s['zona'] in ('corpo', 'unghie'):
+            s['bisogni'] = [b for b in s['bisogni'] if b in ('idratazione', 'barriera')]
+    if corr.get('sottotitolo'):
+        s['sottotitolo'] = corr['sottotitolo']['valore']
+    if corr.get('gemello'):
+        s['gemello'] = corr['gemello']['valore']  # lo stesso prodotto con un altro codice: una pagina sola (al_sito.py)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('negozio', choices=['liki24', 'farmaself', 'beautycos', 'astonfarma', 'stylevana', 'clubfarma', 'nahrin', 'cocunat', 'kiehls', 'yesstyle', 'cinquantaml'])
+    ap.add_argument('negozio', choices=['liki24', 'farmaself', 'beautycos', 'astonfarma', 'stylevana', 'clubfarma', 'nahrin', 'cocunat', 'kiehls', 'yesstyle', 'cinquantaml',
+                                        'saninforma', 'topfarmacia', 'ideabellezza', 'sabina', 'crlab', 'laevia'])
     ap.add_argument('--file')
     ap.add_argument('--arricchisci', action='store_true')
     a = ap.parse_args()
@@ -167,6 +202,12 @@ def main():
             s['bisogni'] = [b for b in s['bisogni'] if b not in via]
             if s.get('capelli'):
                 s['capelli']['bisogni'] = [b for b in s['capelli']['bisogni'] if b not in via] or ['mantenimento']
+        # ⚠️ LE CORREZIONI APPROVATE DI ZONA, SOTTOTITOLO E GEMELLO (28/11/2026, segnalazione 49, sì del PO): nove
+        # prodotti all'urea per corpo e unghie entravano come viso perché il titolo del negozio non dice «corpo»
+        # (Ureadin Ultra 20 «antirughe», cioè anti-rugosità, per talloni e gomiti). La zona viene dalla scheda del
+        # produttore (arricchimenti approvati): con «corpo» o «unghie» esce dalla routine del viso (ZONE in motore.ts),
+        # la pagina resta, e i bisogni del viso (segni del tempo, imperfezioni, pori) cadono.
+        correggi(s, approvati.get(s['id'], {}) if a.arricchisci else {})
         s['completezza'] = traduci.completezza(s)
         schede.append(s)
     # lo stesso prodotto in un altro formato: se una confezione ha l'INCI, vale anche per le altre
@@ -181,6 +222,7 @@ def main():
                 r = grezzi[s['id']]
                 n = traduci.scheda(r, {'inci': ', '.join(gemello['inci']), 'fonte': f"stesso prodotto, altro formato ({gemello['id']})"}, segmento=s['segmento'])
                 n['ruolo'], n['segmento'] = s['ruolo'], s['segmento']
+                correggi(n, approvati.get(n['id'], {}) if a.arricchisci else {})  # le correzioni restano (CeraVe SA, 28/11)
                 n['completezza'] = traduci.completezza(n)
                 schede[i] = n
     # ⚠️ LA STESSA CONFEZIONE, PIÙ OFFERTE (1/11/2026, resoconto di ogni risultato: 612 EAN di Liki24 con più schede a

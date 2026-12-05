@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { TEST, BIOTIPI } from '@/lib/dati';
 import { PRODOTTI, euro } from '@/lib/catalogo';
+import USCITI from '@/data/prodotti-usciti.json';
 import { useApi, Titolo, Vuoto } from './base';
 import { Colonne as Grafico, Barre } from './grafici';
 import Visibilita from './Visibilita';
@@ -15,7 +16,8 @@ import { fonteDalSubid } from '@/lib/subid';
 // dalle reti di affiliazione (scripts/admin/vendite.py).
 type Riga = { giorno: string; tipo: string; chiave: string; n: number };
 type Vendita = { id: string; rete: string; negozio: string; data: string; importo: number; commissione: number; stato: string; subid: string };
-type Dati = { da: string; giorni: number; righe: Riga[]; vendite: Vendita[] };
+type ClicRete = { rete: string; negozio: string; clic: number; vendite: number; commissione: number };
+type Dati = { da: string; giorni: number; righe: Riga[]; vendite: Vendita[]; clicReti?: ClicRete[] };
 
 const somma = (r: Riga[], tipo: string) => r.filter((x) => x.tipo === tipo).reduce((s, x) => s + x.n, 0);
 const perChiave = (r: Riga[], tipo: string) => {
@@ -36,9 +38,13 @@ function Colonne({ righe, tipo, giorni, da, nome = tipo, colore = 'var(--f4)' }:
 }
 
 // le classifiche a barre (19/11/2026): il numero si legge accanto, e al passaggio anche la quota sul totale
-function Tabella({ titolo, righe, nome, colonna = 'Clic' }: { titolo: string; righe: [string, number][]; nome?: (k: string) => string; colonna?: string }) {
-  return <Barre titolo={titolo} righe={righe.slice(0, 15).map(([k, n]) => ({ k, nome: nome ? nome(k) : k, valore: n, sotto: colonna.toLowerCase() }))} />;
+function Tabella({ titolo, righe, nome, colonna = 'Clic', link }: { titolo: string; righe: [string, number][]; nome?: (k: string) => string; colonna?: string; link?: (k: string) => string | undefined }) {
+  return <Barre titolo={titolo} righe={righe.slice(0, 15).map(([k, n]) => ({ k, nome: nome ? nome(k) : k, valore: n, sotto: colonna.toLowerCase(), link: link?.(k) }))} />;
 }
+// il prodotto di un clic, anche se nel frattempo è uscito dal catalogo (30/11/2026: si vedevano i codici «lk-…»):
+// il nome dal catalogo di oggi o dall'archivio dei prodotti usciti; la pagina è /catalogo/<indirizzo> (le uscite rinviano)
+const USCITI_ID = (USCITI as { usciti: Record<string, { brand?: string; name?: string; slug?: string }> }).usciti;
+const prodottoDi = (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? { nome: `${p.brand} · ${p.name}`, slug: p.slug } : USCITI_ID[id] ? { nome: `${USCITI_ID[id].brand} · ${USCITI_ID[id].name} (non più in catalogo)`, slug: USCITI_ID[id].slug } : null; };
 
 const GIORNI = [7, 30, 90];
 // le famiglie delle fonti (src/components/Arrivi.tsx, worker FONTI)
@@ -55,7 +61,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
   const cruscotto = useApi<{ ultimo: { dati: Cruscotto } | null }>(vista === 'traffico' ? '/api/admin/documento?tipo=cruscotto' : null);
   const r = api.dati?.righe || [];
   const vendite = api.dati?.vendite || [];
-  const nomeProdotto = useMemo(() => (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? `${p.brand} · ${p.name}` : id; }, []);
+  const nomeProdotto = useMemo(() => (id: string) => prodottoDi(id)?.nome || `Prodotto non più in catalogo (${id})`, []);
   const scelta = (
     <div className="riga-chip">{GIORNI.map((g) => <button key={g} type="button" className="chip" aria-pressed={giorni === g} onClick={() => setGiorni(g)}>Ultimi {g} giorni</button>)}</div>
   );
@@ -157,7 +163,20 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' }) {
           <Tabella titolo="Negozi" righe={perChiave(r, 'clic_negozio')} />
           <Tabella titolo="Pagine da cui si clicca" righe={perChiave(r, 'clic_da')} />
         </div>
-        <Tabella titolo="Prodotti più cliccati" righe={perChiave(r, 'clic')} nome={nomeProdotto} />
+        <Tabella titolo="Prodotti più cliccati" righe={perChiave(r, 'clic')} nome={nomeProdotto} link={(id) => { const s = prodottoDi(id)?.slug; return s ? `/catalogo/${s}` : undefined; }} />
+      </section>
+
+      <section className="pila" style={{ ['--gap' as string]: '12px' }}>
+        <h2 className="titolo-2">Clic contati dalle reti</h2>
+        {/* ⚠️ 4/12/2026: i clic che contano le reti stesse (clic_reti), accanto ai nostri («Negozi» qui sopra). Se le reti
+            ne contano molti di più dei nostri, sono robot che aprono i link; se ne contano meno, link senza tracciamento. */}
+        {!(api.dati?.clicReti || []).length ? <Vuoto>Nessun clic contato dalle reti nel periodo. Si leggono ogni mattina da Awin (conto SKINMATCH), TradeTracker (sito 519005) e Adtraction.</Vuoto> : (
+          <>
+            <div className="adm-numeri">{Object.entries((api.dati?.clicReti || []).reduce((o: Record<string, number>, x) => { o[x.rete] = (o[x.rete] || 0) + (x.clic || 0); return o; }, {})).map(([k, n]) => <div key={k}><span className="piccolo">{k}</span><b>{n}</b><span className="piccolo">clic contati dalla rete</span></div>)}</div>
+            <div className="adm-tabella"><table><thead><tr><th>Rete</th><th>Negozio</th><th className="num">Clic</th><th className="num">Vendite</th><th className="num">Commissione</th></tr></thead>
+              <tbody>{(api.dati?.clicReti || []).map((x) => <tr key={x.rete + x.negozio}><td>{x.rete}</td><td>{x.negozio}</td><td className="num">{x.clic}</td><td className="num">{x.vendite || 0}</td><td className="num">{euro(x.commissione || 0)}</td></tr>)}</tbody></table></div>
+          </>
+        )}
       </section>
 
       <section className="pila" style={{ ['--gap' as string]: '12px' }}>

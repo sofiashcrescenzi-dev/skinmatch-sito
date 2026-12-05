@@ -30,6 +30,8 @@
     // «eu», scelta alla creazione). Schema in scripts/utenti/schema.sql; le API in worker/conto.js.
     { "binding": "UTENTI", "database_name": "skinmatch-utenti", "database_id": "f5ff96a5-e8a8-48da-b81f-04ddfff413eb" }
   ],
+  // la coda dei social (28/11/2026): un giro al minuto, worker/pubblica.js. I token stanno nella tabella «chiavi» di DB
+  "triggers": { "crons": ["* * * * *"] },
   // il limite agli eventi di /api/evento (23/11/2026): 30 al minuto per visitatore, contati da Cloudflare
   "ratelimits": [
     { "name": "LIMITE_EVENTI", "namespace_id": "2311", "simple": { "limit": 30, "period": 60 } },
@@ -62,6 +64,8 @@
       "workers_dev": false,
       "preview_urls": false,
       "routes": [{ "pattern": "integration.skinmatch.it", "custom_domain": true }],
+      // niente giro dei social in prova (5/12/2026): la coda dei post la gira solo il sito vero
+      "triggers": { "crons": [] },
       "assets": {
         "directory": "./out",
         "binding": "ASSETS",

@@ -17,7 +17,8 @@ export default function InfoNegozio({ negozio, prezzo, breve }: { negozio?: stri
   const gratis = sp.gratis_da != null && prezzo >= sp.gratis_da;
   const spedizione = sp.costo == null && sp.gratis_da == null ? null
     : gratis ? 'Spedizione gratuita'
-    : `Spedizione ${sp.costo != null ? euro(sp.costo) : ''}${sp.gratis_da != null ? `, gratis da ${euro(sp.gratis_da)}` : ''}`;
+    : sp.costo == null ? `Spedizione gratis da ${euro(sp.gratis_da!)}`
+    : `Spedizione ${euro(sp.costo)}${sp.gratis_da != null ? `, gratis da ${euro(sp.gratis_da)}` : ''}`;
   const codici = n.codici.filter((c) => c.codice && (!c.scade || !oggi || c.scade >= oggi));
   if (breve) return spedizione || codici.length ? (
     <span className="info-negozio breve">{spedizione && <span><Icona nome="spedizione" size={16} /> {spedizione}</span>}{codici.length ? <b><Icona nome="codice" size={16} /> {codici[0].codice}</b> : null}</span>

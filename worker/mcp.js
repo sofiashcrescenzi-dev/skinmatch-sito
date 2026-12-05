@@ -261,6 +261,6 @@ export function schedaServer() {
     remotes: [{ type: 'streamable-http', url: 'https://skinmatch.it/mcp' }],
     authentication: { required: false }, capabilities: { tools: { listChanged: false } },
     tools: STRUMENTI.map(({ name, title, description }) => ({ name, title, description })),
-    documentation: 'https://skinmatch.it/llms.txt', contact: 'skinmatch@agoranomos.cloud',
+    documentation: 'https://skinmatch.it/llms.txt', contact: 'info@skinmatch.it',
   }, null, 1), { headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }

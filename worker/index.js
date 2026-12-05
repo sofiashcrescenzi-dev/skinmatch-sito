@@ -14,6 +14,8 @@
 
 import { mcp, schedaServer } from './mcp.js';
 import { conto, adminConto } from './conto.js';
+import { paginaPubblica } from './avvisi.js';
+import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
@@ -57,6 +59,8 @@ function sicura(r) {
 }
 
 export default {
+  // la coda dei social: il Cron del Worker ogni minuto (wrangler.jsonc, triggers)
+  async scheduled(evento, env, ctx) { ctx.waitUntil(giroSocial(env)); },
   async fetch(req, env, ctx) {
     // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «sulla area riservata, è necessario creare un ambiente integration
     // di skinmatch. Lì metteteci tutto ciò che riguarda l'area riservata»). integration.skinmatch.it è lo stesso sito col
@@ -100,6 +104,17 @@ async function servi(req, env, ctx) {
   if (p.startsWith('/api/conto/') || p === '/api/recensioni') {
     try { return await conto(req, env, url); } catch (e) { return json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
   }
+  // la pagina per pubblicare dal telefono (worker/avvisi.js, 30/11/2026): protetta dal token firmato del messaggio, niente Access
+  if (p.startsWith('/pubblica/')) return paginaPubblica(req, env);
+  // il ritorno da TikTok dopo «Collega TikTok» (worker/pubblica.js): solo con uno stato nostro, se no la home normale
+  if (p === '/' && url.searchParams.has('state')) { const r = await ritornoTiktok(env, url); if (r) return r; }
+  if (p === '/api/collega/facebook') return (await ritornoFacebook(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  if (p === '/api/collega/threads') return (await ritornoThreads(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+  // Meta chiama questi due quando qualcuno toglie l'app da Threads o chiede di cancellare i dati: non teniamo dati di terzi,
+  // solo il token del profilo di Skinmatch, che si toglie da admin › Social
+  if (p === '/api/collega/threads-disinstalla') return json({ ok: true });
+  if (p === '/api/collega/threads-elimina') return json({ url: 'https://skinmatch.it/privacy', confirmation_code: crypto.randomUUID() });
+  if (p === '/api/collega/google') return (await ritornoYoutube(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   if (p.startsWith('/api/admin/') || p === '/admin' || p.startsWith('/admin/')) {
     const chi = await accesso(req, env);
     if (!chi.ok) {
@@ -117,7 +132,7 @@ async function servi(req, env, ctx) {
         if (origine) { try { if (new URL(origine).host !== url.host) fuori = true; } catch { fuori = true; } }
         if (fuori) return json({ errore: 'Richiesta non ammessa.' }, 403);
       }
-      try { return await admin(req, env, url, chi.email); } catch (e) { return json({ errore: String(e && e.message || e) }, 500); }
+      try { return await admin(req, env, url, chi.email, ctx); } catch (e) { return json({ errore: String(e && e.message || e) }, 500); }
     }
     const r = await env.ASSETS.fetch(req);
     const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex'); h.set('cache-control', 'no-store');
@@ -402,13 +417,25 @@ async function chiamaRedazione(env) {
   } catch { return false; }
 }
 
-async function admin(req, env, url, email) {
+async function admin(req, env, url, email, ctx) {
   const DB = env.DB, q = url.searchParams, via = url.pathname.slice('/api/admin/'.length);
   const corpo = req.method === 'POST' ? await req.json() : null;
   const tutti = async (sql, ...v) => (await DB.prepare(sql).bind(...v).all()).results;
 
   if (via === 'chi') return json({ email });
   if (via.startsWith('conto/')) return adminConto(req, env, via.slice('conto/'.length), corpo, email);
+  // il pubblicatore dei social (worker/pubblica.js, 28/11/2026)
+  if (via === 'social-reti') return json(await retiSocial(env));
+  if (via === 'social-pubblica' && req.method === 'POST') return pubblicaSocial(env, ctx, corpo, email);
+  if (via === 'social-coda') return codaSocial(env, String(q.get('id') || ''));
+  if (via === 'social-annulla' && req.method === 'POST') return annullaSocial(env, corpo);
+  if (via === 'social-programma-tutto' && req.method === 'POST') return programmaTuttoSocial(env, ctx, corpo, email);
+  if (via === 'social-segna' && req.method === 'POST') return segnaSocial(env, corpo, email);
+  if (via === 'social-preferenze') return preferenzeSocial(env, req.method === 'POST' ? corpo : null, email);
+  if (via === 'tiktok-collega' && req.method === 'POST') return collegaTiktok(env, email);
+  if (via === 'youtube-collega' && req.method === 'POST') return collegaYoutube(env, email);
+  if (via === 'threads-collega' && req.method === 'POST') return collegaThreads(env, email);
+  if (via === 'facebook-collega' && req.method === 'POST') return collegaFacebook(env, email);
 
   if (via === 'google') {
     const periodo = ['24h', '7g', '30g'].includes(q.get('periodo')) ? q.get('periodo') : '7g';
@@ -446,7 +473,10 @@ async function admin(req, env, url, email) {
     const da = new Date(Date.now() - (giorni - 1) * 864e5).toISOString().slice(0, 10);
     const righe = await tutti('SELECT giorno, tipo, chiave, n FROM eventi_giorno WHERE giorno >= ?1 ORDER BY giorno', da);
     const vendite = await tutti('SELECT id, rete, negozio, data, importo, commissione, stato, subid FROM vendite WHERE data >= ?1 ORDER BY data DESC LIMIT 200', da);
-    return json({ da, giorni, righe, vendite });
+    // ⚠️ I CLIC CONTATI DALLE RETI (4/12/2026, il PO: «sì, nell'admin di Skinmatch»): clic_reti, scritta ogni mattina da
+    // scripts/admin/vendite.py (Awin, TradeTracker, Adtraction). Prima del primo giro la tabella può non esserci: [].
+    const clicReti = await tutti('SELECT rete, negozio, SUM(clic) AS clic, SUM(vendite) AS vendite, SUM(commissione) AS commissione FROM clic_reti WHERE giorno >= ?1 GROUP BY rete, negozio ORDER BY clic DESC LIMIT 100', da).catch(() => []);
+    return json({ da, giorni, righe, vendite, clicReti });
   }
 
   if (via === 'documento') {
@@ -591,10 +621,14 @@ async function admin(req, env, url, email) {
     const [profili, storico, video] = await Promise.all([
       tutti(`SELECT * FROM social_profili p WHERE p.giorno = (SELECT MAX(r.giorno) FROM social_profili r
                WHERE r.piattaforma = p.piattaforma AND r.account = p.account)`).catch(vuoto),
-      tutti("SELECT giorno, piattaforma, account, follower, visualizzazioni FROM social_profili WHERE giorno >= date('now', '-90 day') ORDER BY giorno").catch(vuoto),
-      tutti('SELECT * FROM social_video ORDER BY creato DESC LIMIT 60').catch(vuoto),
+      tutti("SELECT giorno, piattaforma, account, follower, visualizzazioni, like_totali, video FROM social_profili WHERE giorno >= date('now', '-120 day') ORDER BY giorno").catch(vuoto),
+      tutti('SELECT * FROM social_video ORDER BY creato DESC LIMIT 300').catch(vuoto),
     ]);
-    return json({ profili, storico, video });
+    // i post usciti dalla coda (29/11/2026): per la dashboard, quando e dove è uscito ogni post pubblicato da qui
+    // (le bozze di TikTok no: arrivano nell'app, escono quando il PO le pubblica dal telefono)
+    const usciti = await tutti("SELECT post, rete, link, aggiornato_il, quando, fascia FROM social_coda WHERE stato = 'fatto' AND NOT (rete = 'tiktok' AND passo LIKE 'bozza:%') ORDER BY aggiornato_il DESC LIMIT 300")
+      .catch(() => tutti("SELECT post, rete, link, aggiornato_il FROM social_coda WHERE stato = 'fatto' ORDER BY aggiornato_il DESC LIMIT 300")).catch(vuoto);
+    return json({ profili, storico, video, usciti });
   }
 
   if (via === 'revisioni') {

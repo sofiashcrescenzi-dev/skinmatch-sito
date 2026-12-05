@@ -8,6 +8,9 @@ import { BIOTIPI, CATALOGO, ARTICOLI } from '@/lib/dati';
 import { nelGruppo, PRODOTTI, indirizzo } from '@/lib/catalogo';
 import { completo } from '@/lib/legale';
 import { incroci, ingredienti, marche } from '@/lib/percorsi';
+import ESAURITI from '@/data/esauriti.json';
+import { categoriaDi } from '@/lib/indirizzo';
+import type { Product } from '@/lib/products';
 
 export const BASE = 'https://skinmatch.it';
 
@@ -29,16 +32,26 @@ export const FILE: Record<string, () => Voce[]> = {
     { url: `${BASE}/marche` },
     ...marche().map((m) => ({ url: `${BASE}/marche/${m.slug}` })),
   ],
-  'schede.xml': () => PRODOTTI.flatMap((p) => {
-    const u = indirizzo(p);
-    return u ? [{ url: `${BASE}${u}`, immagini: p.image && /^https:\/\//.test(p.image) ? [p.image] : undefined }] : [];
-  }),
+  'schede.xml': () => unici([
+    ...PRODOTTI.flatMap((p) => {
+      const u = indirizzo(p);
+      return u ? [{ url: `${BASE}${u}`, immagini: p.image && /^https:\/\//.test(p.image) ? [p.image] : undefined }] : [];
+    }),
+    // le pagine esaurite restano nell'indice (4/12/2026, come sugli altri siti): la data è il giorno in cui sono uscite
+    ...Object.values((ESAURITI as unknown as { esauriti: Record<string, Product & { uscito?: string }> }).esauriti || {}).flatMap((e) => {
+      const c = categoriaDi({ ...e, price: 0, affiliateUrl: '#' } as Product);
+      return c && e.slug ? [{ url: `${BASE}/catalogo/${c.id}/${e.slug}`, lastmod: e.uscito }] : [];
+    }),
+  ]),
   'rivista.xml': () => [
     ...(ARTICOLI.length ? [{ url: `${BASE}/rivista` }] : []),
     { url: `${BASE}/rivista/lo-sapevi-che` },
     ...ARTICOLI.map((a) => ({ url: `${BASE}/rivista/${a.slug}`, lastmod: a.aggiornato_il || a.pubblicato_il })),
   ],
 };
+
+// un indirizzo una volta sola (4/12/2026): un esaurito che ha lo stesso indirizzo di una scheda in vendita non si ripete
+const unici = (v: Voce[]) => v.filter((x, i) => v.findIndex((y) => y.url === x.url) === i);
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 
