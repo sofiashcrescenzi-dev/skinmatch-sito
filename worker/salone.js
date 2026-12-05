@@ -63,6 +63,14 @@ export async function salone(req, env, url) {
     const { success } = await env.LIMITE_CONTO.limit({ key: `salone:${req.headers.get('cf-connecting-ip') || 'x'}` });
     if (!success) return json({ errore: 'Troppe richieste: riprova fra un minuto.' }, 429);
   }
+  // le discussioni aperte in lettura pubblica (S11), per la homepage: solo titolo, stanza e numero di risposte di quelle che
+  // l'admin ha segnato «pubblica»; niente testo, niente persone. Senza sessione.
+  if (req.method === 'GET' && url.pathname === '/api/salone/aperte') {
+    const righe = (await DB.prepare(`SELECT x.id, x.stanza, x.titolo, x.creato_il,
+        (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato' AND r.sanitario = 0) AS risposte
+      FROM salone_post x WHERE x.stato = 'pubblicato' AND x.pubblico = 1 AND x.sanitario = 0 ORDER BY x.creato_il DESC LIMIT 4`).all()).results;
+    return new Response(JSON.stringify({ discussioni: righe }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+  }
   // il Salone è per gli iscritti (lettura chiusa, voto del 27/11): serve la sessione anche per leggere
   const io = await chiE(req, env);
   if (!io) return json({ errore: 'Entra in Il mio Skinmatch per leggere e scrivere nel Salone.', fuori: true }, 401);
@@ -78,12 +86,26 @@ export async function salone(req, env, url) {
     const stanza = STANZE[url.searchParams.get('stanza')] ? url.searchParams.get('stanza') : 'domande';
     const righe = (await DB.prepare(`SELECT x.id, x.stanza, x.titolo, substr(x.testo, 1, 240) AS estratto, x.stato, x.creato_il, x.scelta, x.persona = ?2 AS mio,
         p.nome_pubblico, p.ruolo, (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato') AS risposte,
+        (SELECT COUNT(*) FROM salone_risposte r JOIN persone q ON q.id = r.persona WHERE r.post = x.id AND r.stato = 'pubblicato' AND (r.medico = 1 OR q.ruolo = 'medico')) AS dal_medico,
         (SELECT COUNT(*) FROM salone_utili u JOIN salone_risposte r ON r.id = u.risposta WHERE r.persona = x.persona) AS utili_autore
       FROM salone_post x JOIN persone p ON p.id = x.persona
       WHERE x.stanza = ?1 AND (x.stato = 'pubblicato' OR (x.persona = ?2 AND x.stato = 'in_revisione'))
       ORDER BY x.creato_il DESC LIMIT 100`).bind(stanza, io.id).all()).results;
     const s = await storia(DB, io.id);
     return json({ stanza, stanze: STANZE, post: righe.map((r) => ({ ...r, mio: !!r.mio, grado: grado(r.utili_autore) })), consenso: !!s?.consenso, medico });
+  }
+
+  // «Le tue discussioni» in Il mio Skinmatch: i post che ho scritto (in qualunque stato) e quelli pubblicati dove ho risposto
+  if (via === 'mie' && req.method === 'GET') {
+    const righe = (await DB.prepare(`SELECT x.id, x.stanza, x.titolo, x.stato, x.creato_il, x.persona = ?1 AS scritto, x.motivo,
+        (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato') AS risposte,
+        (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.persona = ?1) AS mie_risposte,
+        (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.persona = ?1 AND r.stato = 'in_revisione') AS mie_in_revisione,
+        COALESCE((SELECT MAX(r.creato_il) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato'), x.creato_il) AS ultima
+      FROM salone_post x
+      WHERE x.persona = ?1 OR (x.stato = 'pubblicato' AND EXISTS (SELECT 1 FROM salone_risposte r WHERE r.post = x.id AND r.persona = ?1))
+      ORDER BY ultima DESC LIMIT 50`).bind(io.id).all()).results;
+    return json({ discussioni: righe.map((r) => ({ ...r, scritto: !!r.scritto })) });
   }
 
   if (via === 'post' && req.method === 'GET') {

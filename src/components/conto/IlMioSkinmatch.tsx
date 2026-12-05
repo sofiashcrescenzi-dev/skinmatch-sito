@@ -318,9 +318,11 @@ function Profilo({ io, fatto }: { io: Io; fatto: () => void }) {
           <input id="ms-tel" type="tel" autoComplete="tel" inputMode="tel" required value={f.telefono} onChange={cambia('telefono')} placeholder="333 123 4567" />
         </label>
         <p className="piccolo ms-telefono">Serve solo perché ogni persona abbia un account, così le recensioni sono vere. Non ti mandiamo messaggi e non lo useremo mai per contattarti: ne teniamo un&apos;impronta cifrata, da cui il numero non si ricava.</p>
-        <label className="ms-spunta"><input type="checkbox" checked={f.maggiorenne} onChange={cambia('maggiorenne')} /><span>Ho almeno 18 anni</span></label>
-        <label className="ms-spunta"><input type="checkbox" checked={f.termini} onChange={cambia('termini')} /><span>Accetto i <Link href="/termini" className="link" target="_blank">termini d&apos;uso</Link> e ho letto l&apos;<Link href="/privacy" className="link" target="_blank">informativa privacy</Link></span></label>
-        <label className="ms-spunta"><input type="checkbox" checked={f.promemoria} onChange={cambia('promemoria')} /><span>Mandatemi un promemoria per email quando è il momento di rifare il test (facoltativo, si toglie quando vuoi)</span></label>
+        <div className="ms-consensi">
+          <label className="ms-spunta"><input type="checkbox" checked={f.maggiorenne} onChange={cambia('maggiorenne')} /><span>Ho almeno 18 anni</span></label>
+          <label className="ms-spunta"><input type="checkbox" checked={f.termini} onChange={cambia('termini')} /><span>Accetto i <Link href="/termini" className="link" target="_blank">termini d&apos;uso</Link> e l&apos;<Link href="/privacy" className="link" target="_blank">informativa privacy</Link></span></label>
+          <label className="ms-spunta"><input type="checkbox" checked={f.promemoria} onChange={cambia('promemoria')} /><span>Un promemoria per email quando è ora di rifare il test <span className="piccolo">(facoltativo)</span></span></label>
+        </div>
         <button type="submit" className="bottone" disabled={invio || !f.maggiorenne || !f.termini}>{invio ? 'Salvo…' : 'Entra in Il mio Skinmatch'}</button>
         {errore && <p className="ms-errore" role="alert">{errore}</p>}
       </form>
@@ -343,12 +345,13 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
       )}
       <ProfiloTesta io={io} ricarica={ricarica} esempio={!!esempio} esci={esci} vediEsempio={vediEsempio} />
       <nav className="ms-indice" aria-label="Le sezioni di Il mio Skinmatch">
-        <a href="#routine">Routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a><a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
+        <a href="#routine">Routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a>{!esempio && <a href="#discussioni">Discussioni</a>}<a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
       </nav>
       <RoutineVista io={io} ricarica={ricarica} esempio={!!esempio} />
       <Diario io={io} ricarica={ricarica} />
       <DaRecensire io={io} ricarica={ricarica} esempio={!!esempio} />
       <MieRecensioni io={io} />
+      {!esempio && <LeMieDiscussioni />}
       <ProfiloPelle io={io} ricarica={ricarica} />
       {!esempio && <Dati io={io} />}
     </>
@@ -693,6 +696,42 @@ function Andamento({ punti }: { punti: { settimana: string; pallini: number; par
       </svg>
       <figcaption className="piccolo">Dal {data(punti[0].settimana)} a oggi · ultima settimana: {punti[punti.length - 1].pallini} su 5</figcaption>
     </figure>
+  );
+}
+
+// ⚠️ LE TUE DISCUSSIONI (5/12/2026, Federico: «le discussioni devono essere visibili in area riservata se le hai attive o hai
+// partecipato»): i post che hai scritto e quelli pubblicati dove hai risposto, con stato e numero di risposte. Solo con la
+// sessione (/api/salone/mie); se il Salone non risponde, la sezione non compare.
+type MiaDiscussione = { id: number; stanza: string; titolo: string; stato: string; creato_il: string; scritto: boolean; motivo: string | null; risposte: number; mie_risposte: number; mie_in_revisione: number; ultima: string };
+const STATO_POST: Record<string, string> = { pubblicato: 'Pubblicato', in_revisione: 'In revisione' };
+const NOME_STANZA: Record<string, string> = { domande: 'Domande', storie: 'Storie', prodotti: 'Prodotti alla prova', medico: 'Lo chiedo al medico' };
+function LeMieDiscussioni() {
+  const [elenco, setElenco] = useState<MiaDiscussione[] | null>(null);
+  useEffect(() => { api<{ discussioni: MiaDiscussione[] }>('/api/salone/mie').then((r) => { if (!r.errore && r.discussioni) setElenco(r.discussioni); }); }, []);
+  if (!elenco) return null;
+  return (
+    <Sezione id="discussioni" titolo="Le tue discussioni" sotto="I post che hai scritto nel Salone e quelli dove hai risposto.">
+      {!elenco.length ? <p className="piccolo">Non hai ancora scritto nel Salone. <Link className="link" href="/salone">Vai a vedere le stanze</Link>.</p> : (
+        <ul className="ms-lista">
+          {elenco.map((d) => (
+            <li key={d.id} className="carta pila" style={{ ['--gap' as string]: '8px' }}>
+              <span className="ms-riga">
+                <span className="etichetta">{NOME_STANZA[d.stanza] || d.stanza}</span>
+                <span className={`ms-stato ms-${d.stato}`}>{d.scritto ? (STATO_POST[d.stato] || 'Non pubblicato') : 'Hai risposto'}</span>
+                {!d.scritto && d.mie_in_revisione > 0 && <span className="ms-stato">la tua risposta è in revisione</span>}
+              </span>
+              <b className="sa-titolo">{d.titolo}</b>
+              {d.motivo && d.stato !== 'pubblicato' && d.stato !== 'in_revisione' && <p className="piccolo">Perché: {d.motivo}</p>}
+              <span className="ms-riga piccolo">
+                <span>{d.risposte} {d.risposte === 1 ? 'risposta' : 'risposte'}</span>
+                <span>{d.scritto ? 'scritta il' : 'ultima risposta il'} {data(d.scritto ? d.creato_il : d.ultima)}</span>
+                {d.stato === 'pubblicato' || d.scritto ? <Link className="chip" href={`/salone#p=${d.id}`}>Apri la discussione</Link> : null}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Sezione>
   );
 }
 

@@ -13,6 +13,8 @@ import { BISOGNI } from '@/lib/integratori';
 import { domandeDi } from '@/lib/motore';
 import { CHI_SIAMO } from '@/lib/dati';
 import { grafo } from '@/lib/jsonld';
+import { STANZE } from '@/lib/salone';
+import SaloneAperte from '@/components/SaloneHome';
 
 // ⚠️ IL NUMERO VERO DI DOMANDE (7/11/2026, audit di Jarvis): «fino a» contava tutte le domande del percorso, anche quelle
 // che nessuno riceve insieme (la barba solo agli uomini, gravidanza e menopausa solo alle donne). Ora è il massimo che
@@ -144,6 +146,57 @@ export default function Home() {
           <Link href="/catalogo" className="cerca-tutto">Oppure guarda tutto il catalogo →</Link>
           <span className="piccolo">Il catalogo è piccolo di proposito: entra solo quello che sappiamo descrivere bene.</span>
           <ScaffaleVivo />
+        </div>
+      </section>
+
+      {ARTICOLI.length > 0 && (
+        <section id="rivista" className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'end', justifyContent: 'space-between' }}>
+            <div className="pila" style={{ ['--gap' as string]: '8px' }}><span className="etichetta">La Rivista</span><h2 className="titolo-2">Dalla Rivista</h2><p className="intro">Guide brevi su pelle, attivi e routine, scritte con il medico.</p></div>
+            <Link href="/rivista" className="link">Tutti gli articoli</Link>
+          </div>
+          <div className="griglia" style={{ ['--min' as string]: '280px' }}>
+            {ARTICOLI.slice(0, 3).map((a) => (
+              <Link key={a.slug} href={`/rivista/${a.slug}`} className="carta-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
+                <Foto nome={a.immagine?.file || 'rivista'} sizes="(max-width: 760px) 100vw, 33vw" />
+                <span className="corpo"><span className="titolo-3">{a.titolo}</span><span className="piccolo">{a.sommario}</span></span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* IL SALONE E L'ACCOUNT (5/12/2026, Federico: «in homepage sono da mettere sia la rivista che il salone, oltre che il rimando a
+          registrarsi nell'area riservata»). Il Salone si legge solo da iscritti: qui le stanze e l'invito, mai il testo dei post;
+          le discussioni aperte a tutti (S11) arrivano da /api/salone/aperte. */}
+      <section id="salone" className="test-scaffale" aria-labelledby="salone-titolo">
+        <div className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 32px)' }}>
+          <div className="pila" style={{ ['--gap' as string]: '8px' }}>
+            <span className="etichetta">Il Salone</span>
+            <h2 id="salone-titolo" className="titolo-2">Domande, storie e prodotti provati</h2>
+            <p className="intro">Il posto dove chi usa i prodotti si racconta e si risponde. Per leggere e scrivere serve un account gratuito; nella stanza «Lo chiedo al medico» rispondono i medici.</p>
+          </div>
+          <ul className="griglia sa-stanze-home" style={{ ['--min' as string]: '220px', listStyle: 'none', padding: 0, margin: 0 }}>
+            {STANZE.map(([k, nome, desc], i) => (
+              <li key={k} className={`carta pila${k === 'medico' ? ' sa-stanza-medico' : ''}`} style={{ ['--gap' as string]: '6px' }}>
+                <span className="tondo-icona" style={{ ['--tono' as string]: k === 'medico' ? 'var(--bene-tenue)' : `var(--f${i + 1})` }}><Icona nome={(['messaggio', 'modifica', 'flacone', 'barriera'] as NomeIcona[])[i]} size={22} /></span>
+                <b>{nome}</b>
+                <span className="piccolo" style={{ fontSize: 15 }}>{desc}</span>
+              </li>
+            ))}
+          </ul>
+          <SaloneAperte />
+          <div className="carta ms-invito-home">
+            <div className="pila" style={{ ['--gap' as string]: '6px' }}>
+              <span className="etichetta">Il mio Skinmatch</span>
+              <h3 className="titolo-3">Crea il tuo account, è gratis</h3>
+              <p className="piccolo" style={{ fontSize: 15 }}>Entri nel Salone, salvi la routine coi prezzi di oggi, ritrovi i tuoi test e lasci le recensioni. Le risposte sulla salute restano sul tuo telefono.</p>
+            </div>
+            <div className="ms-riga">
+              <Invito href="/accedi#registrati">Registrati</Invito>
+              <Link href="/accedi" className="link">Hai già un account? Entra</Link>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -293,23 +346,6 @@ export default function Home() {
           ))}
         </div>
       </section>
-
-      {ARTICOLI.length > 0 && (
-        <section className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'end', justifyContent: 'space-between' }}>
-            <div className="pila" style={{ ['--gap' as string]: '8px' }}><span className="etichetta">La Rivista</span><h2 className="titolo-2">Dalla Rivista</h2><p className="intro">Guide brevi su pelle, attivi e routine.</p></div>
-            <Link href="/rivista" className="link">Tutti gli articoli</Link>
-          </div>
-          <div className="griglia" style={{ ['--min' as string]: '280px' }}>
-            {ARTICOLI.slice(0, 3).map((a) => (
-              <Link key={a.slug} href={`/rivista/${a.slug}`} className="carta-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
-                <Foto nome={a.immagine?.file || 'rivista'} sizes="(max-width: 760px) 100vw, 33vw" />
-                <span className="corpo"><span className="titolo-3">{a.titolo}</span><span className="piccolo">{a.sommario}</span></span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section className="contenitore sezione pila" style={{ ['--gap' as string]: '16px' }}>
         <span className="etichetta">Il glossario</span>
