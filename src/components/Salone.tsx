@@ -6,15 +6,16 @@ import Icona from '@/components/Icona';
 import { api, data } from '@/lib/conto';
 import { STANZE, SALUTE, REGOLE } from '@/lib/salone';
 
-// IL SALONE (5/12/2026, prima versione in integration; worker/salone.js e strategia/salone-proposta.md). Quattro stanze
+// IL SALONE (5/12/2026, online dal 5/12 sera col sì del PO alla scelta 85; worker/salone.js e strategia/salone-proposta.md). Quattro stanze
 // (S1), le regole (S2), il consenso al primo post e l'avviso sulle parole di salute (S3), «Utile», «Risposta scelta» e i
 // tre gradi (S9). Il biotipo non compare mai accanto al nome (S7); niente foto (S4 aperta).
-type PostBreve = { id: number; stanza: string; titolo: string; estratto: string; stato: string; creato_il: string; scelta: number | null; mio: boolean; nome_pubblico: string; risposte: number; grado: string };
+type PostBreve = { id: number; stanza: string; titolo: string; estratto: string; stato: string; creato_il: string; scelta: number | null; mio: boolean; nome_pubblico: string; risposte: number; grado: string; ruolo?: string };
 type Elenco = { stanza: string; post: PostBreve[]; consenso: boolean; medico: boolean };
-type Risposta = { id: number; testo: string; stato: string; medico: boolean; creato_il: string; mio: boolean; nome_pubblico: string; utili: number; mia_utile: boolean; grado: string };
+type Risposta = { id: number; testo: string; stato: string; medico: boolean; creato_il: string; mio: boolean; nome_pubblico: string; utili: number; mia_utile: boolean; grado: string; ruolo?: string };
 type Discussione = { post: PostBreve & { testo: string; motivo: string | null }; risposte: Risposta[]; medico: boolean };
 
-const Grado = ({ g }: { g: string }) => <span className="sa-grado">{g}</span>;
+// accanto al nome: «medico» per i medici, «Skinmatch» per la redazione e l'admin, altrimenti il grado (S9)
+const Grado = ({ g, ruolo }: { g: string; ruolo?: string }) => <span className="sa-grado">{ruolo === 'medico' ? 'medico' : ruolo === 'admin' || ruolo === 'redazione' ? 'Skinmatch' : g}</span>;
 const Testo = ({ t }: { t: string }) => <>{t.split(/\n{2,}/).map((p, i) => <p key={i} className="sa-testo">{p}</p>)}</>;
 
 export default function Salone() {
@@ -61,7 +62,7 @@ export default function Salone() {
               <button type="button" className="carta sa-voce" onClick={() => apri(x.id)}>
                 <b className="sa-titolo">{x.titolo}</b>
                 <span className="piccolo sa-estratto">{x.estratto}{x.estratto.length >= 240 ? '…' : ''}</span>
-                <span className="sa-meta piccolo"><span>{x.nome_pubblico}</span><Grado g={x.grado} /><span>{data(x.creato_il)}</span><span>{x.risposte} {x.risposte === 1 ? 'risposta' : 'risposte'}</span>{x.scelta ? <span className="sa-scelta">risposta scelta</span> : null}{x.stato === 'in_revisione' ? <span className="ms-stato">in revisione</span> : null}</span>
+                <span className="sa-meta piccolo"><span>{x.nome_pubblico}</span><Grado g={x.grado} ruolo={x.ruolo} /><span>{data(x.creato_il)}</span><span>{x.risposte} {x.risposte === 1 ? 'risposta' : 'risposte'}</span>{x.scelta ? <span className="sa-scelta">risposta scelta</span> : null}{x.stato === 'in_revisione' ? <span className="ms-stato">in revisione</span> : null}</span>
               </button>
             </li>
           ))}
@@ -143,7 +144,7 @@ function Vista({ id, chiudi }: { id: number; chiudi: () => void }) {
       <div><button type="button" className="link-btn" onClick={chiudi}><Icona nome="indietro" size={14} /> Tutte le discussioni</button></div>
       <span className="etichetta">{STANZE.find(([k]) => k === p.stanza)?.[1]}</span>
       <h2 className="titolo-2">{p.titolo}</h2>
-      <span className="sa-meta piccolo"><span>{p.nome_pubblico}</span><Grado g={p.grado} /><span>{data(p.creato_il, true)}</span>{p.stato === 'in_revisione' && <span className="ms-stato">in revisione: lo vedi solo tu</span>}</span>
+      <span className="sa-meta piccolo"><span>{p.nome_pubblico}</span><Grado g={p.grado} ruolo={p.ruolo} /><span>{data(p.creato_il, true)}</span>{p.stato === 'in_revisione' && <span className="ms-stato">in revisione: lo vedi solo tu</span>}</span>
       <Testo t={p.testo} />
       {p.motivo && <p className="piccolo">Nota della redazione: {p.motivo}</p>}
       <div className="ms-riga">
@@ -154,7 +155,7 @@ function Vista({ id, chiudi }: { id: number; chiudi: () => void }) {
       <ul className="sa-risposte">
         {d.risposte.map((r) => (
           <li key={r.id} className={`carta pila${p.scelta === r.id ? ' sa-scelta-carta' : ''}${r.medico ? ' sa-medico' : ''}`} style={{ ['--gap' as string]: '6px' }}>
-            <span className="sa-meta piccolo"><span>{r.nome_pubblico}</span>{r.medico ? <span className="sa-grado">medico</span> : <Grado g={r.grado} />}<span>{data(r.creato_il)}</span>{p.scelta === r.id && <span className="sa-scelta">risposta scelta</span>}{r.stato === 'in_revisione' && <span className="ms-stato">in revisione</span>}</span>
+            <span className="sa-meta piccolo"><span>{r.nome_pubblico}</span><Grado g={r.grado} ruolo={r.medico ? 'medico' : r.ruolo} /><span>{data(r.creato_il)}</span>{p.scelta === r.id && <span className="sa-scelta">risposta scelta</span>}{r.stato === 'in_revisione' && <span className="ms-stato">in revisione</span>}</span>
             <Testo t={r.testo} />
             {r.medico && <p className="piccolo">Una risposta generale: non è una diagnosi né una cura. Per la tua pelle, una visita.</p>}
             <div className="ms-riga">

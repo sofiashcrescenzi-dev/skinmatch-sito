@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import Logo from '@/components/Logo';
 import VoceConto from '@/components/conto/VoceConto';
 import ProfiloConto from '@/components/conto/ProfiloConto';
-import { PROVA } from '@/lib/conto';
 
 // Il menu a pillola (lo stesso schema di sofiacrescenzi.it). La Rivista compare quando ha almeno un articolo: una sezione
 // vuota nel menu sarebbe una promessa non mantenuta.
@@ -98,12 +97,8 @@ export default function Header({ rivista }: { rivista: boolean }) {
               </div>
             ))}
             {rivista && <Link href="/rivista" className="sm-nav-link" aria-current={rivistaQui ? 'page' : undefined}>Rivista</Link>}
-            {/* il Salone c'è solo in integration (5/12/2026): sul sito vero resta «in arrivo» finché il PO non dice sì */}
-            {PROVA ? <Link href="/salone" className="sm-nav-link" aria-current={qui?.startsWith('/salone') ? 'page' : undefined}>Salone</Link> : (
-              <span className="sm-nav-link sm-nav-presto" aria-disabled="true" title="Il Salone apre presto, per chi ha l'account">
-                Salone <small>in arrivo</small>
-              </span>
-            )}
+            {/* il Salone è aperto dal 5/12/2026 (il PO: «85 mettiamo online»): per chi ha l'account */}
+            <Link href="/salone" className="sm-nav-link" aria-current={qui?.startsWith('/salone') ? 'page' : undefined}>Salone</Link>
           </div>
           {/* l'icona del profilo al posto della scritta (28/11/2026): vedi conto/ProfiloConto.tsx */}
           <ProfiloConto />
@@ -129,7 +124,7 @@ export default function Header({ rivista }: { rivista: boolean }) {
               </div>
             ))}
             {rivista && <Link href="/rivista">Rivista</Link>}
-            {PROVA ? <Link href="/salone">Salone</Link> : <span className="sm-nav-menu-presto" aria-disabled="true">Salone <small>in arrivo</small></span>}
+            <Link href="/salone">Salone</Link>
           </div>
         )}
       </div>

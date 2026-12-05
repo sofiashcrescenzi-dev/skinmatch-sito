@@ -14,7 +14,7 @@
 
 import { mcp, schedaServer } from './mcp.js';
 import { conto, adminConto, googleRitorno, chiE, telegramWebhook, giroPromemoria, paginaDisiscrizione } from './conto.js';
-import { salone, discussionePubblica } from './salone.js';
+import { salone, discussionePubblica, sitemapSalone } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
@@ -126,6 +126,7 @@ async function servi(req, env, ctx) {
     try { return await salone(req, env, url); } catch (e) { return json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
   }
   if (p.startsWith('/salone/d/')) return discussionePubblica(req, env, url);
+  if (p === '/sitemaps/salone.xml') return sitemapSalone(env);
   if ((p === '/salone' || p.startsWith('/salone/') || p.startsWith('/__next.') && p.includes('.salone.')) && env.AMBIENTE !== 'integration') {
     const io = env.UTENTI ? await chiE(req, env).catch(() => null) : null;
     if (!io) return new Response(null, { status: 302, headers: { location: '/accedi', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });

@@ -62,7 +62,8 @@ export function urlset(voci: Voce[]): string {
 }
 
 export function indice(): string {
-  const righe = Object.keys(FILE).filter((f) => FILE[f]().length).map((f) => `<sitemap><loc>${BASE}/sitemaps/${f}</loc></sitemap>`);
+  // + le discussioni del Salone aperte in lettura (S11, 5/12/2026): quella la scrive il Worker, dal database
+  const righe = [...Object.keys(FILE).filter((f) => FILE[f]().length), 'salone.xml'].map((f) => `<sitemap><loc>${BASE}/sitemaps/${f}</loc></sitemap>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${righe.join('\n')}\n</sitemapindex>\n`;
 }
 

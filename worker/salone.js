@@ -1,6 +1,6 @@
 // IL SALONE (5/12/2026, proposta in strategia/salone-proposta.md, voti di Federico: S1, S2, S3, S5, S7, S9, S10, S11 sì;
-// S12 no, «la moderazione la faremo noi per adesso»; S4, S6, S8 ancora aperte). Prima versione, SOLO IN INTEGRATION:
-// online va col sì del PO. Tabelle in skinmatch-utenti (giurisdizione UE), scripts/utenti/schema.sql.
+// S12 no, «la moderazione la faremo noi per adesso»; S4, S6, S8 ancora aperte). Prima versione, provata in integration e
+// online dal 5/12 sera (il PO: «85 mettiamo online»). Tabelle in skinmatch-utenti (giurisdizione UE), scripts/utenti/schema.sql.
 //
 //   /api/salone/elenco      GET  ?stanza=: i post pubblicati della stanza (e i propri in revisione)
 //   /api/salone/post        GET  ?id=: un post con le risposte · POST {stanza, titolo, testo, consenso}: un post nuovo
@@ -70,11 +70,14 @@ export async function salone(req, env, url) {
   const via = url.pathname.replace(/^\/api\/salone\//, '');
   const corpo = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
   const medico = io.ruolo === 'medico' || io.ruolo === 'redazione';
+  // l'account di Federico ha il ruolo admin (5/12/2026, «Admin a me»): i suoi post escono subito, ma in «Lo chiedo al
+  // medico» rispondono solo i medici
+  const fidato = medico || io.ruolo === 'admin';
 
   if (via === 'elenco') {
     const stanza = STANZE[url.searchParams.get('stanza')] ? url.searchParams.get('stanza') : 'domande';
     const righe = (await DB.prepare(`SELECT x.id, x.stanza, x.titolo, substr(x.testo, 1, 240) AS estratto, x.stato, x.creato_il, x.scelta, x.persona = ?2 AS mio,
-        p.nome_pubblico, (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato') AS risposte,
+        p.nome_pubblico, p.ruolo, (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato') AS risposte,
         (SELECT COUNT(*) FROM salone_utili u JOIN salone_risposte r ON r.id = u.risposta WHERE r.persona = x.persona) AS utili_autore
       FROM salone_post x JOIN persone p ON p.id = x.persona
       WHERE x.stanza = ?1 AND (x.stato = 'pubblicato' OR (x.persona = ?2 AND x.stato = 'in_revisione'))
@@ -85,11 +88,11 @@ export async function salone(req, env, url) {
 
   if (via === 'post' && req.method === 'GET') {
     const id = Number(url.searchParams.get('id')) || 0;
-    const x = await DB.prepare(`SELECT x.id, x.stanza, x.titolo, x.testo, x.stato, x.motivo, x.creato_il, x.scelta, x.persona = ?2 AS mio, p.nome_pubblico,
+    const x = await DB.prepare(`SELECT x.id, x.stanza, x.titolo, x.testo, x.stato, x.motivo, x.creato_il, x.scelta, x.persona = ?2 AS mio, p.nome_pubblico, p.ruolo,
         (SELECT COUNT(*) FROM salone_utili u JOIN salone_risposte r ON r.id = u.risposta WHERE r.persona = x.persona) AS utili_autore
       FROM salone_post x JOIN persone p ON p.id = x.persona WHERE x.id = ?1 AND (x.stato = 'pubblicato' OR x.persona = ?2)`).bind(id, io.id).first();
     if (!x) return json({ errore: 'Questa discussione non c\'è più, o non è ancora pubblicata.' }, 404);
-    const risposte = (await DB.prepare(`SELECT r.id, r.testo, r.stato, r.medico, r.creato_il, r.persona = ?2 AS mio, p.nome_pubblico,
+    const risposte = (await DB.prepare(`SELECT r.id, r.testo, r.stato, r.medico, r.creato_il, r.persona = ?2 AS mio, p.nome_pubblico, p.ruolo,
         (SELECT COUNT(*) FROM salone_utili u WHERE u.risposta = r.id) AS utili,
         EXISTS (SELECT 1 FROM salone_utili u WHERE u.risposta = r.id AND u.persona = ?2) AS mia_utile,
         (SELECT COUNT(*) FROM salone_utili u JOIN salone_risposte q ON q.id = u.risposta WHERE q.persona = r.persona) AS utili_autore
@@ -104,7 +107,7 @@ export async function salone(req, env, url) {
     if (VIETATE.test(testo)) return { errore: 'Nel testo c\'è una parola che nel Salone non usiamo: riscrivilo.' };
     if (conLink && (s?.giorni || 0) < 7) return { errore: 'Nei primi 7 giorni nel Salone non si mettono link: toglilo e riprova.' };
     const sanitario = SALUTE.test(testo);
-    const revisione = sanitario || (s?.pubblicati || 0) < 3;
+    const revisione = !fidato && (sanitario || (s?.pubblicati || 0) < 3);
     return { s, sanitario, revisione };
   };
 
@@ -124,7 +127,7 @@ export async function salone(req, env, url) {
       await DB.prepare("INSERT INTO consensi (persona, cosa, valore, versione) VALUES (?1, 'salone', 1, '2026-12-05')").bind(io.id).run();
     }
     // «Lo chiedo al medico»: sempre in revisione, il medico sceglie a quali domande rispondere
-    const stato = stanza === 'medico' || r.revisione ? 'in_revisione' : 'pubblicato';
+    const stato = (stanza === 'medico' && !fidato) || r.revisione ? 'in_revisione' : 'pubblicato';
     const n = await DB.prepare('INSERT INTO salone_post (persona, stanza, titolo, testo, stato, sanitario) VALUES (?1, ?2, ?3, ?4, ?5, ?6) RETURNING id')
       .bind(io.id, stanza, titolo, testo, stato, r.sanitario ? 1 : 0).first();
     return json({ ok: true, id: n.id, stato, sanitario: r.sanitario });
@@ -139,8 +142,8 @@ export async function salone(req, env, url) {
     if (x.stanza === 'medico' && !medico) return json({ errore: 'In «Lo chiedo al medico» rispondono solo i medici.' }, 403);
     const r = await regole(testo, LINK.test(testo));
     if (r.errore) return json({ errore: r.errore }, 400);
-    const stato = medico ? 'pubblicato' : r.revisione ? 'in_revisione' : 'pubblicato';
-    if (!r.s?.consenso && !medico) {
+    const stato = fidato || !r.revisione ? 'pubblicato' : 'in_revisione';
+    if (!r.s?.consenso && !fidato) {
       if (corpo.consenso !== true) return json({ errore: 'Per scrivere nel Salone serve il consenso qui sotto.', consenso: true }, 400);
       await DB.prepare("INSERT INTO consensi (persona, cosa, valore, versione) VALUES (?1, 'salone', 1, '2026-12-05')").bind(io.id).run();
     }
@@ -225,4 +228,12 @@ h1{font:600 clamp(26px,5vw,38px)/1.15 system-ui,sans-serif;margin:0}.e{font-size
 <p class="n">Le esperienze degli iscritti non sono consigli medici. Per partecipare al Salone serve un account.</p>
 <p><a class="cta" href="https://skinmatch.it/test">Fai il test della pelle</a></p></main></body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+}
+
+// S11: le discussioni aperte in lettura, per i motori (l'indice delle sitemap la elenca: src/lib/sitemap.ts)
+export async function sitemapSalone(env) {
+  const DB = env.UTENTI;
+  const righe = DB && (await tabelle(DB)) ? (await DB.prepare("SELECT id, creato_il FROM salone_post WHERE stato = 'pubblicato' AND pubblico = 1 AND sanitario = 0 ORDER BY id DESC LIMIT 5000").all()).results : [];
+  const voci = righe.map((r) => `<url><loc>https://skinmatch.it/salone/d/${r.id}</loc><lastmod>${String(r.creato_il).slice(0, 10)}</lastmod></url>`);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${voci.join('\n')}\n</urlset>\n`, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
 }
