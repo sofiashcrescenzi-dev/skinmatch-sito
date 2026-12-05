@@ -43,17 +43,19 @@ Le risposte che dai al test (compresi i dati sulla salute, come una condizione d
 Creare un account è facoltativo: il test e il resto del sito funzionano anche senza. Se lo crei, trattiamo:
 
 - **i dati dell'account**: email, nome e cognome (non li mostriamo a nessuno) e il nome pubblico che scegli, cioè nome e cognome oppure un nome utente;
+- **come entri**. Con l'email: la prima volta, e quando chiedi «Password dimenticata», ti mandiamo un link e un codice di sei cifre che valgono 20 minuti; poi entri con la password che scegli. Della password teniamo solo un'impronta cifrata (PBKDF2 con una chiave che sta fuori dal database): non la conosciamo e non si ricava. Per proteggere l'account teniamo per 24 ore l'email e l'ora dei tentativi con la password sbagliata. **Con Google**: Google ci conferma la tua email e ci passa nome, cognome e un codice che identifica il tuo account Google; non riceviamo la tua password di Google, i tuoi contatti né altro. Usiamo questi dati solo per farti entrare e per riempire il profilo, mai per pubblicità;
+- **la foto del profilo, se la metti**: la vedi solo tu, in Il mio Skinmatch e nell'icona in alto. La riduciamo a un quadrato piccolo prima di salvarla, non la guardiamo e non la usiamo per valutare la pelle; la togli quando vuoi;
 - **un'impronta del tuo numero di telefono**: serve solo a fare in modo che ogni persona abbia un account, così le recensioni sono di persone diverse. Il numero lo trasformiamo in un codice cifrato da cui non si ricava; non ti mandiamo messaggi e non lo usiamo per contattarti;
 - **quello che salvi**: i risultati dei test della pelle e di cute e capelli **senza le risposte sulla salute** (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli, che restano sul tuo telefono), la routine, «Com'è la pelle» (pallini e parole scelte da una lista, niente testo libero) e le recensioni;
-- **i consensi** che dai o togli, con la data, e le sessioni aperte (un cookie tecnico, sm_s, che ti tiene dentro per 60 giorni).
+- **i consensi** che dai o togli, con la data, e le sessioni aperte (i cookie tecnici sono spiegati nella pagina [Cookie](/cookie)).
 
 Il test degli integratori non si salva nell'account. Le recensioni sono pubbliche con il tuo nome pubblico, il tipo di pelle e la fascia d'età del tuo profilo.
 
-**Perché e su quale base.** Darti il servizio che hai chiesto creando l'account: esecuzione del contratto (art. 6.1.b GDPR, i [termini d'uso](/termini)). Le email di promemoria per rifare il test: solo con il tuo consenso (art. 6.1.a), che togli quando vuoi. Tenere il servizio sicuro e controllare le recensioni: legittimo interesse e obblighi di legge (art. 6.1.c e 6.1.f).
+**Perché e su quale base.** Darti il servizio che hai chiesto creando l'account, compreso l'accesso con email o con Google: esecuzione del contratto (art. 6.1.b GDPR, i [termini d'uso](/termini)). Le email di promemoria per rifare il test: solo con il tuo consenso (art. 6.1.a), che togli quando vuoi. Tenere il servizio sicuro (i tentativi di accesso) e controllare le recensioni: legittimo interesse e obblighi di legge (art. 6.1.c e 6.1.f).
 
-**Dove.** In un database di Cloudflare con i dati fermi nell'Unione europea. Le email d'accesso partono dal servizio di posta di Cloudflare.
+**Dove e chi ci aiuta.** I dati dell'account stanno in un database di Cloudflare con i dati fermi nell'Unione europea. Le email con il link e il codice partono da info@skinmatch.it attraverso **Zoho**, con i dati nell'Unione europea. Se entri con Google, **Google** tratta i dati del tuo account Google con la sua [informativa](https://policies.google.com/privacy); l'accesso che ci hai dato lo togli anche dalla pagina delle [autorizzazioni di terze parti](https://myaccount.google.com/connections).
 
-**Per quanto.** Finché tieni l'account. Da Il mio Skinmatch puoi scaricare tutti i tuoi dati in un file e cancellare l'account: la cancellazione è immediata e comprende le recensioni. I link d'accesso valgono 20 minuti; le sessioni 60 giorni.
+**Per quanto.** Finché tieni l'account. Da Il mio Skinmatch › Dati e privacy puoi scaricare tutti i tuoi dati in un file e cancellare l'account: la cancellazione è immediata e comprende foto, routine, diario, recensioni e il collegamento con Google. I link e i codici valgono 20 minuti; le sessioni 60 giorni; i tentativi di accesso 24 ore. Per cambiare l'email dell'account, o per qualsiasi richiesta sui tuoi dati, scrivi a ${email()}.
 
 **Età.** L'account è per chi ha almeno 18 anni.
 
@@ -66,8 +68,9 @@ Il test degli integratori non si salva nell'account. Le recensioni sono pubblich
 
 ## A chi arrivano i dati
 
-- **Cloudflare, Inc.**, che ospita il sito, il database dei conteggi e protegge l'area riservata, come responsabile del trattamento. Cloudflare può trattare dati anche negli Stati Uniti: il trasferimento avviene nel quadro dell'EU-US Data Privacy Framework e delle clausole contrattuali standard della Commissione europea.
-- **Zoho**, che gestisce la casella email con cui ti rispondiamo, come responsabile del trattamento, con i dati nell'Unione europea.
+- **Cloudflare, Inc.**, che ospita il sito, il database dei conteggi e quello degli account (con i dati nell'Unione europea) e protegge l'area riservata, come responsabile del trattamento. Cloudflare può trattare dati anche negli Stati Uniti: il trasferimento avviene nel quadro dell'EU-US Data Privacy Framework e delle clausole contrattuali standard della Commissione europea.
+- **Zoho**, che gestisce la casella email con cui ti rispondiamo e da cui partono le email di accesso a Il mio Skinmatch, come responsabile del trattamento, con i dati nell'Unione europea.
+- **Google**, solo se scegli «Continua con Google»: per confermarci chi sei, come titolare autonomo dei dati del tuo account Google.
 - **I negozi.** Le immagini dei prodotti vengono caricate dai server dei negozi (per esempio Liki24), che ricevono il tuo indirizzo IP come per qualsiasi immagine sul web.
 - Nessuno riceve i tuoi dati per fini di marketing.
 
@@ -86,7 +89,7 @@ Dall'area riservata pubblichiamo i post di Skinmatch sui suoi profili: Instagram
 
 ## Per quanto tempo
 
-I dati tecnici restano nei sistemi di Cloudflare per il tempo previsto dalle sue regole di sicurezza; le email per il tempo necessario a risponderti e a gestire la richiesta; i token e i numeri dei profili social finché il collegamento resta attivo, e non oltre 30 giorni da quando viene tolto; i conteggi anonimi senza scadenza, perché non sono dati personali.
+I dati tecnici restano nei sistemi di Cloudflare per il tempo previsto dalle sue regole di sicurezza; i dati dell'account finché non lo cancelli (vedi sopra); le email per il tempo necessario a risponderti e a gestire la richiesta; i token e i numeri dei profili social finché il collegamento resta attivo, e non oltre 30 giorni da quando viene tolto; i conteggi anonimi senza scadenza, perché non sono dati personali.
 
 ## I tuoi diritti
 
@@ -119,7 +122,9 @@ Al sito arrivano solo dei conteggi: test iniziati e finiti, quante volte è stat
 ## Cookie tecnici
 
 - **Cloudflare**, che ospita e protegge il sito, può usare cookie tecnici di breve durata per distinguere le persone dai programmi automatici.
-- **Nell'area riservata**, un cookie di accesso per chi gestisce il sito.
+- **Il mio Skinmatch, se hai un account.** «sm_s» ti tiene dentro dopo che sei entrato: contiene un codice a caso, non leggibile dalla pagina (HttpOnly), e dura 60 giorni o finché tocchi «Esci». «sm_dentro» dice solo che c'è qualcuno dentro, senza dati, perché l'icona in alto mostri la tua foto; dura quanto «sm_s». «sm_g» esiste per 10 minuti solo mentre entri con Google: serve a controllare che il ritorno da Google sia proprio il tuo.
+- **Google**, se scegli «Continua con Google»: per quei pochi secondi sei sulle pagine di Google, che usano i loro cookie secondo la loro [informativa](https://policies.google.com/technologies/cookies).
+- **Nell'area di chi gestisce il sito**, un cookie di accesso di Cloudflare Access.
 - **I caratteri tipografici** sono serviti dal sito stesso: il tuo browser non contatta Google per caricarli.
 
 ## Cookie dei negozi
@@ -185,7 +190,8 @@ ${v(LEGALE.titolare)}${codici()}, ${v(LEGALE.indirizzo)}. Per qualsiasi cosa, an
 ## L'account
 
 - È gratuito, per chi ha almeno 18 anni, e uno per persona: per questo all'iscrizione chiediamo un numero di telefono, di cui teniamo solo un'impronta cifrata (vedi l'[informativa privacy](/privacy)).
-- Si entra con un link via email. Tieni al sicuro la tua casella: chi la apre può entrare nel tuo account.
+- Si entra con **Google** oppure con la **tua email**: la prima volta, e se dimentichi la password, ti mandiamo da info@skinmatch.it un link e un codice che valgono 20 minuti; poi entri con la password che scegli. Tieni al sicuro la password e la tua casella email: chi le ha può entrare nel tuo account. Se pensi che qualcuno sia entrato, cambia la password da Il mio Skinmatch o scrivici.
+- La foto del profilo la vedi solo tu. Metti una foto tua, non di altre persone.
 - Puoi cancellare l'account quando vuoi, da Il mio Skinmatch › Dati e privacy. La cancellazione è immediata.
 
 ## Skinmatch non è un consulto medico

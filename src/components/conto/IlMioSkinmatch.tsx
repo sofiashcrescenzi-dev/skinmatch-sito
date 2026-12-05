@@ -1,9 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import { api, data, PAROLE, APERTO_A_TUTTI, type Io, type Stato } from '@/lib/conto';
+import { api, data, PAROLE, PROVA, fotoProfilo, iniziali, type Io, type Stato } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { codifica, decodifica } from '@/lib/condividi';
 import { prodottoPerId } from '@/lib/catalogo';
@@ -11,20 +11,33 @@ import { indirizzo } from '@/lib/indirizzo';
 import { leggiSalvati } from '@/lib/salvati';
 import { Pallini, SceltaPallini } from '@/components/conto/Pallini';
 import { RoutineVista, DaRecensire, biotipoDellIo } from '@/components/conto/AreaRoutine';
-import Foto from '@/components/Foto';
-import { fotoDi } from '@/lib/dati';
 import { ioEsempio } from '@/lib/conto-esempio';
 
 // IL MIO SKINMATCH (27/11/2026; voti di Federico nella pagina «Area riservata Skinmatch», roadmap per Sofia).
-// Una pagina sola che cambia con chi la apre: chi non è dentro chiede il link via email; chi è appena entrato completa il
-// profilo (nome, nome pubblico, telefono per avere un account a persona, 18 anni, consensi); chi è dentro trova il
-// profilo della pelle, lo storico dei test, la routine, «Com'è la pelle» e le sue recensioni. Le risposte sanitarie del
-// test non arrivano mai qui: restano nel telefono (lib/conto-risultato.ts).
+// Una pagina sola che cambia con chi la apre:
+// - fuori: Google, oppure l'email (5/12/2026, Federico: «Gestiamo il login solo con auth google e il resto invece sempre
+//   con l'invio della mail, e poi creazione password»). Accedi = email e password; Registrati e Password dimenticata =
+//   un'email con link e codice di sei cifre;
+// - appena entrati con l'email: la password; poi, la prima volta, il profilo (nome, nome pubblico, telefono, 18 anni);
+// - dentro (5/12/2026, Federico: «foto rotonda nel centro, sotto parte il tutto [...] metti ovviamente gli overlay su tutte
+//   le info che l'utente può modificare»): la foto del profilo al centro, i dati del profilo che si toccano per
+//   cambiarli, poi routine, «Com'è la pelle», recensioni, test e privacy. La foto del biotipo resta una volta sola, nella
+//   routine. Le risposte sanitarie del test non arrivano mai qui: restano nel telefono (lib/conto-risultato.ts).
+
+const ERRORI: Record<string, string> = {
+  'google-non-attivo': 'L’accesso con Google non è attivo qui: entra con l’email.',
+  'google-scaduto': 'L’accesso con Google è scaduto o è partito da un’altra scheda: riprova.',
+  'google-annullato': 'Accesso con Google annullato.',
+  'google-rifiutato': 'Google non ha confermato l’accesso: riprova, o entra con l’email.',
+  'in-prova': 'Il mio Skinmatch è in prova: per ora entra solo chi prova con noi.',
+};
 
 export default function IlMioSkinmatch() {
   const [stato, setStato] = useState<Stato | null>(null);
   const [io, setIo] = useState<Io | null>(null);
   const [avviso, setAvviso] = useState('');
+  // dopo «Password dimenticata»: entrati dal link, si sceglie la password nuova
+  const [nuovaPassword, setNuovaPassword] = useState(false);
   // i dati d'esempio, solo in integration (lib/conto-esempio.ts): si guarda l'area piena senza toccare il database
   const [esempio, setEsempio] = useState(false);
 
@@ -36,30 +49,40 @@ export default function IlMioSkinmatch() {
       const d = await api<Io>('/api/conto/io');
       if (!d.errore) setIo(d);
     } else setIo(null);
+    // l'icona in alto (ProfiloConto) si aggiorna: entrati, uscita, foto nuova
+    window.dispatchEvent(new Event('sm-conto'));
   }, []);
 
   useEffect(() => {
     (async () => {
+      const h = window.location.hash;
       // il link dell'email: il gettone sta dopo il «#», così non passa dai filtri della posta né dai registri del server
-      const m = window.location.hash.match(/entra=([A-Za-z0-9_-]{20,100})/);
+      const m = h.match(/entra=([A-Za-z0-9_-]{20,100})/);
+      const e = h.match(/errore=([a-z-]+)/);
+      if (m || e) window.history.replaceState(null, '', window.location.pathname + (h.includes('registrati') ? '#registrati' : ''));
+      if (e) setAvviso(ERRORI[e[1]] || 'Qualcosa non ha funzionato: riprova.');
       if (m) {
-        window.history.replaceState(null, '', window.location.pathname);
-        const r = await api<{ ok: boolean }>('/api/conto/link', { t: m[1] });
+        const r = await api<{ ok: boolean; password?: boolean }>('/api/conto/link', { t: m[1] });
         if (r.errore) setAvviso(r.errore);
+        else if (r.password) setNuovaPassword(true);
       }
       await carica();
     })();
   }, [carica]);
 
+  const entrato = async (password?: boolean) => { setAvviso(''); if (password) setNuovaPassword(true); await carica(); };
+
   if (!stato) return <main className="contenitore sezione" style={{ minHeight: '80svh' }} aria-busy="true" />;
+  const serveLaPassword = io && (nuovaPassword || (!io.persona.password && !io.persona.google));
   return (
-    <main className="contenitore sezione pila ms" style={{ ['--gap' as string]: 'clamp(28px, 4vw, 48px)' }}>
+    <main className="contenitore sezione pila ms" style={{ ['--gap' as string]: 'clamp(24px, 4vw, 44px)' }}>
       {avviso && <p className="ms-avviso" role="alert">{avviso}</p>}
       {esempio ? <Area io={ioEsempio()} ricarica={async () => {}} esempio={() => setEsempio(false)} />
-        : !stato.io ? <Entra aperto={stato.aperto} esempio={APERTO_A_TUTTI ? () => setEsempio(true) : undefined} />
+        : !stato.io ? <Entra aperto={stato.aperto} entrato={entrato} esempio={PROVA ? () => setEsempio(true) : undefined} />
         : !io ? <div style={{ minHeight: '60svh' }} aria-busy="true" />
+        : serveLaPassword ? <CreaPassword io={io} dimenticata={nuovaPassword && io.persona.password} fatto={async () => { setNuovaPassword(false); await carica(); }} />
         : !io.persona.completo ? <Profilo io={io} fatto={carica} />
-        : <Area io={io} ricarica={carica} vediEsempio={APERTO_A_TUTTI ? () => setEsempio(true) : undefined} />}
+        : <Area io={io} ricarica={carica} vediEsempio={PROVA ? () => setEsempio(true) : undefined} />}
     </main>
   );
 }
@@ -74,46 +97,162 @@ function Testa({ occhiello, titolo, children }: { occhiello: string; titolo: str
   );
 }
 
+// il segno di Google come lo chiede Google (le quattro forme colorate), sul bottone chiaro
+const SegnoGoogle = () => (
+  <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
+    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
+  </svg>
+);
+
+function CampoPassword({ id, etichetta, valore, cambia, nuova = false }: { id: string; etichetta: string; valore: string; cambia: (v: string) => void; nuova?: boolean }) {
+  const [vedi, setVedi] = useState(false);
+  return (
+    <label className="campo-filtro ms-campo-pw" htmlFor={id}>
+      <span>{etichetta}</span>
+      <span className="ms-pw">
+        <input id={id} type={vedi ? 'text' : 'password'} autoComplete={nuova ? 'new-password' : 'current-password'} required minLength={nuova ? 8 : 1} maxLength={128}
+          value={valore} onChange={(e) => cambia(e.target.value)} />
+        <button type="button" className="ms-pw-vedi" onClick={() => setVedi((x) => !x)} aria-pressed={vedi} aria-label={vedi ? 'Nascondi la password' : 'Mostra la password'}>
+          <Icona nome="occhio" size={18} />
+        </button>
+      </span>
+    </label>
+  );
+}
+
 // ——— entrare ———
-function Entra({ aperto, esempio }: { aperto: boolean; esempio?: () => void }) {
+type Modo = 'accedi' | 'registrati';
+function Entra({ aperto, entrato, esempio }: { aperto: boolean; entrato: (password?: boolean) => Promise<void>; esempio?: () => void }) {
+  const [modo, setModo] = useState<Modo>('accedi');
   const [email, setEmail] = useState('');
-  const [esito, setEsito] = useState<{ ok?: boolean; come?: string; link?: string; errore?: string } | null>(null);
+  const [password, setPassword] = useState('');
+  const [inviata, setInviata] = useState<{ scopo: 'entra' | 'password'; link?: string; codice?: string; come?: string } | null>(null);
+  const [codice, setCodice] = useState('');
+  const [errore, setErrore] = useState('');
   const [invio, setInvio] = useState(false);
-  const manda = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setInvio(true);
-    setEsito(await api<{ ok: boolean; come: string; link?: string }>('/api/conto/entra', { email }));
+  useEffect(() => { if (window.location.hash.includes('registrati')) setModo('registrati'); }, []);
+
+  const mandaEmail = async (scopo: 'entra' | 'password') => {
+    if (!email.includes('@')) { setErrore(scopo === 'password' ? 'Scrivi la tua email qui sopra: ti mandiamo il link per la password nuova.' : 'Scrivi la tua email.'); document.getElementById('ms-email')?.focus(); return; }
+    setInvio(true); setErrore('');
+    const r = await api<{ ok: boolean; come: string; link?: string; codice?: string }>('/api/conto/entra', { email, scopo });
     setInvio(false);
+    if (r.errore) setErrore(r.errore); else { setInviata({ scopo, link: r.link, codice: r.codice, come: r.come }); setCodice(''); }
+  };
+  const accedi = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (modo === 'registrati') return mandaEmail('entra');
+    setInvio(true); setErrore('');
+    const r = await api<{ ok: boolean }>('/api/conto/accedi', { email, password });
+    setInvio(false);
+    if (r.errore) setErrore(r.errore); else await entrato();
+  };
+  const conCodice = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setInvio(true); setErrore('');
+    const r = await api<{ ok: boolean; password?: boolean }>('/api/conto/codice', { email, codice });
+    setInvio(false);
+    if (r.errore) setErrore(r.errore); else await entrato(r.password);
+  };
+
+  return (
+    <div className="ms-entra">
+      <div className="ms-entra-testo pila" style={{ ['--gap' as string]: '20px' }}>
+        <Testa occhiello="Il mio Skinmatch" titolo="La tua pelle, nel tempo">
+          <p className="intro">Salva la tua routine, rifai il test quando cambia la stagione e guarda com&apos;è cambiata la pelle. Le risposte sulla salute restano sul tuo telefono: a noi non arrivano.</p>
+        </Testa>
+        <ul className="ms-vantaggi">
+          <li><Icona nome="calendario" size={20} /><span><b>La routine salvata</b> mattina e sera, coi prezzi di oggi</span></li>
+          <li><Icona nome="aggiorna" size={20} /><span><b>Lo storico dei test</b>: com&apos;era la pelle e com&apos;è adesso</span></li>
+          <li><Icona nome="scala" size={20} /><span><b>Com&apos;è la pelle</b>, una volta a settimana, in un grafico</span></li>
+          <li><Icona nome="stella" size={20} /><span><b>Le recensioni</b> dei prodotti che usi, firmate col tuo nome pubblico</span></li>
+        </ul>
+        {!aperto && <p className="ms-nota"><Icona nome="lucchetto" size={16} /> Il mio Skinmatch è in prova: per ora entra solo chi prova con noi.</p>}
+        {esempio && <p><button type="button" className="chip" onClick={esempio}><Icona nome="occhio" size={14} /> Guarda com&apos;è con dati d&apos;esempio</button></p>}
+      </div>
+
+      <div className="carta ms-entra-carta pila" style={{ ['--gap' as string]: '18px' }}>
+        {inviata ? (
+          <form className="pila" onSubmit={conCodice} style={{ ['--gap' as string]: '14px' }}>
+            <h2 className="titolo-3">Controlla la posta</h2>
+            <p>Ti abbiamo scritto a <b>{email}</b> da info@skinmatch.it. Tocca il bottone nell&apos;email, oppure scrivi qui il codice di sei cifre. Valgono 20 minuti.</p>
+            <label className="campo-filtro" htmlFor="ms-codice">
+              <span>Il codice dell&apos;email</span>
+              <input id="ms-codice" className="ms-codice" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" maxLength={7} required value={codice}
+                onChange={(e) => setCodice(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))} placeholder="000000" />
+            </label>
+            <button type="submit" className="bottone" disabled={invio || codice.length !== 6}>{invio ? 'Controllo…' : 'Entra con il codice'}</button>
+            {/* nell'ambiente integration, se la posta non parte, link e codice tornano qui (worker/conto.js) */}
+            {inviata.link && inviata.link.startsWith(window.location.origin + '/') && (
+              <p className="piccolo">Ambiente di prova: <a className="link" href={inviata.link} onClick={() => setTimeout(() => window.location.reload(), 50)}>entra col link</a>{inviata.codice ? ` · codice ${inviata.codice}` : ''}</p>
+            )}
+            {errore && <p className="ms-errore" role="alert">{errore}</p>}
+            <p className="ms-riga piccolo">
+              <span>Non è arrivata? Guarda anche nello spam.</span>
+              <button type="button" className="link-btn" onClick={() => mandaEmail(inviata.scopo)} disabled={invio}>Mandala di nuovo</button>
+              <button type="button" className="link-btn" onClick={() => { setInviata(null); setErrore(''); }}>Cambia email</button>
+            </p>
+          </form>
+        ) : (<>
+          <div className="ms-schede" role="tablist" aria-label="Accedi o registrati">
+            {(['accedi', 'registrati'] as Modo[]).map((m) => (
+              <button key={m} type="button" role="tab" aria-selected={modo === m} className="ms-scheda" onClick={() => { setModo(m); setErrore(''); }}>
+                {m === 'accedi' ? 'Accedi' : 'Registrati'}
+              </button>
+            ))}
+          </div>
+          {!PROVA && (
+            <a className="ms-google" href="/api/conto/google" rel="nofollow"><SegnoGoogle /><span>Continua con Google</span></a>
+          )}
+          {!PROVA && <p className="ms-oppure"><span>oppure con l&apos;email</span></p>}
+          <form className="pila ms-modulo" onSubmit={accedi} style={{ ['--gap' as string]: '14px' }}>
+            <label className="campo-filtro" htmlFor="ms-email">
+              <span>La tua email</span>
+              <input id="ms-email" type="email" autoComplete={modo === 'accedi' ? 'username' : 'email'} inputMode="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@esempio.it" />
+            </label>
+            {modo === 'accedi' && <CampoPassword id="ms-password" etichetta="Password" valore={password} cambia={setPassword} />}
+            <button type="submit" className="bottone" disabled={invio || !email || (modo === 'accedi' && !password)}>
+              {modo === 'accedi' ? (invio ? 'Entro…' : 'Entra') : (<><Icona nome="posta" size={18} />{invio ? 'Invio…' : 'Mandami il link'}</>)}
+            </button>
+            {errore && <p className="ms-errore" role="alert">{errore}</p>}
+            {modo === 'accedi'
+              ? <p className="ms-riga piccolo"><button type="button" className="link-btn" onClick={() => mandaEmail('password')} disabled={invio}>Password dimenticata?</button><span>Ti mandiamo un link per sceglierne una nuova.</span></p>
+              : <p className="piccolo">Ti mandiamo un link e un codice. Appena entri scegli la tua password: le volte dopo entri con email e password.</p>}
+          </form>
+          <p className="piccolo ms-legale">Entrando accetti i <Link href="/termini" className="link">termini d&apos;uso</Link>. Come trattiamo i dati: <Link href="/privacy" className="link">informativa privacy</Link>.</p>
+        </>)}
+      </div>
+    </div>
+  );
+}
+
+// ——— la password, dopo il primo link (o dopo «Password dimenticata») ———
+function CreaPassword({ io, dimenticata, fatto }: { io: Io; dimenticata: boolean; fatto: () => Promise<void> }) {
+  const [pw, setPw] = useState('');
+  const [errore, setErrore] = useState('');
+  const [invio, setInvio] = useState(false);
+  const salva = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setInvio(true); setErrore('');
+    const r = await api<{ ok: boolean }>('/api/conto/password', { nuova: pw });
+    setInvio(false);
+    if (r.errore) setErrore(r.errore); else await fatto();
   };
   return (
-    <div className="ms-entra pila" style={{ ['--gap' as string]: '28px' }}>
-      <Testa occhiello="Il mio Skinmatch" titolo="La tua pelle, nel tempo">
-        <p className="intro">Salva la tua routine, rifai il test quando cambia la stagione e guarda com&apos;è cambiata la pelle. Le risposte sulla salute restano sul tuo telefono: a noi non arrivano.</p>
+    <div className="pila ms-stretto" style={{ ['--gap' as string]: '24px' }}>
+      <Testa occhiello="Il mio Skinmatch" titolo={dimenticata ? 'La nuova password' : 'Scegli la tua password'}>
+        <p className="intro">Sei dentro con {io.persona.email}. {dimenticata ? 'Scegli la password nuova: le altre sessioni aperte si chiudono.' : 'Con questa password le prossime volte entri subito, senza aspettare l’email.'}</p>
       </Testa>
-      {!aperto && <p className="ms-nota"><Icona nome="lucchetto" size={16} /> Il mio Skinmatch è in prova: per ora entrano Sofia, Federico e chi prova con loro. Apre a tutti a gennaio.</p>}
-      {esempio && <p><button type="button" className="chip" onClick={esempio}><Icona nome="occhio" size={14} /> Guarda com&apos;è con dati d&apos;esempio</button></p>}
-      {esito?.ok ? (
-        <div className="carta pila" role="status" style={{ ['--gap' as string]: '8px' }}>
-          <h2 className="titolo-3">Controlla la posta</h2>
-          <p>Ti abbiamo mandato un link a <b>{email}</b>. Vale 20 minuti e si usa una volta: aprilo da questo telefono o da un altro.</p>
-          {esito.come === 'prova' && !esito.link && <p className="piccolo">In prova l&apos;email non parte ancora: il link è in admin › Iscritti.</p>}
-          {/* nell'ambiente integration il link torna qui (worker/conto.js): un tocco ed entri */}
-          {esito.link && esito.link.startsWith(window.location.origin + '/') && (
-            <p><a className="bottone" href={esito.link} onClick={() => setTimeout(() => window.location.reload(), 50)}>Entra adesso (ambiente di prova)</a></p>
-          )}
-          <button type="button" className="link-btn" onClick={() => setEsito(null)}>Non è arrivato? Chiedine un altro</button>
-        </div>
-      ) : (
-        <form className="carta pila ms-modulo" onSubmit={manda} style={{ ['--gap' as string]: '14px' }}>
-          <label className="campo-filtro" htmlFor="ms-email">
-            <span>La tua email</span>
-            <input id="ms-email" type="email" autoComplete="email" inputMode="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="nome@esempio.it" />
-          </label>
-          <button type="submit" className="bottone" disabled={invio || !email}><Icona nome="posta" size={18} />{invio ? 'Invio…' : 'Mandami il link per entrare'}</button>
-          <p className="piccolo">Niente password: ti mandiamo un link che vale 20 minuti. Se è la prima volta, l&apos;account nasce lì.</p>
-          {esito?.errore && <p className="ms-errore" role="alert">{esito.errore}</p>}
-        </form>
-      )}
+      <form className="carta pila ms-modulo" onSubmit={salva} style={{ ['--gap' as string]: '14px' }}>
+        <input type="email" autoComplete="username" value={io.persona.email} readOnly hidden />
+        <CampoPassword id="ms-nuova" etichetta="Password" valore={pw} cambia={setPw} nuova />
+        <p className="piccolo">Almeno 8 caratteri. Meglio una frase che ricordi tu, anche con spazi.</p>
+        <button type="submit" className="bottone" disabled={invio || pw.length < 8}><Icona nome="lucchetto" size={18} />{invio ? 'Salvo…' : 'Salva la password'}</button>
+        {errore && <p className="ms-errore" role="alert">{errore}</p>}
+      </form>
     </div>
   );
 }
@@ -133,7 +272,7 @@ function Profilo({ io, fatto }: { io: Io; fatto: () => void }) {
     if (r.errore) setErrore(r.errore); else fatto();
   };
   return (
-    <div className="pila" style={{ ['--gap' as string]: '28px' }}>
+    <div className="pila ms-stretto" style={{ ['--gap' as string]: '24px' }}>
       <Testa occhiello="Il mio Skinmatch" titolo="Ancora un passo">
         <p className="intro">Sei dentro con {io.persona.email}. Prima di cominciare ci servono poche cose, una volta sola.</p>
       </Testa>
@@ -154,7 +293,7 @@ function Profilo({ io, fatto }: { io: Io; fatto: () => void }) {
           <span>Numero di telefono</span>
           <input id="ms-tel" type="tel" autoComplete="tel" inputMode="tel" required value={f.telefono} onChange={cambia('telefono')} placeholder="333 123 4567" />
         </label>
-        <p className="piccolo ms-telefono">Serve solo perché ogni persona abbia un account, così le recensioni sono vere. Non ti mandiamo messaggi e non lo useremo mai per contattarti senza il tuo consenso: ne teniamo un&apos;impronta cifrata, da cui il numero non si ricava.</p>
+        <p className="piccolo ms-telefono">Serve solo perché ogni persona abbia un account, così le recensioni sono vere. Non ti mandiamo messaggi e non lo useremo mai per contattarti: ne teniamo un&apos;impronta cifrata, da cui il numero non si ricava.</p>
         <label className="ms-spunta"><input type="checkbox" checked={f.maggiorenne} onChange={cambia('maggiorenne')} /><span>Ho almeno 18 anni</span></label>
         <label className="ms-spunta"><input type="checkbox" checked={f.termini} onChange={cambia('termini')} /><span>Accetto i <Link href="/termini" className="link" target="_blank">termini d&apos;uso</Link> e ho letto l&apos;<Link href="/privacy" className="link" target="_blank">informativa privacy</Link></span></label>
         <label className="ms-spunta"><input type="checkbox" checked={f.promemoria} onChange={cambia('promemoria')} /><span>Mandatemi un promemoria per email quando è il momento di rifare il test (facoltativo, si toglie quando vuoi)</span></label>
@@ -170,9 +309,6 @@ const NOMI_PERCORSO: Record<string, string> = { viso: 'Il test della pelle', cut
 
 function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => Promise<void>; esempio?: () => void; vediEsempio?: () => void }) {
   const esci = async () => { if (esempio) { esempio(); return; } await api('/api/conto/esci', {}); window.location.href = '/'; };
-  const bt = biotipoDellIo(io);
-  const prodotti = new Set(io.routine.map((v) => v.prodotto)).size;
-  const settimane = io.diario.length;
   return (
     <>
       {esempio && (
@@ -181,34 +317,198 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
           <button type="button" className="chip" onClick={esempio}>Torna ai tuoi dati</button>
         </div>
       )}
-      <header className="ms-ciao">
-        {bt && <Foto nome={fotoDi(bt.b)} className="ms-ciao-foto" sizes="(max-width: 760px) 100vw, 50vw" priorita />}
-        <div className="ms-ciao-testo pila" style={{ ['--gap' as string]: '12px' }}>
-          <span className="etichetta">Il mio Skinmatch</span>
-          <h1 className="titolo-2">Ciao, {io.persona.nome || io.persona.nome_pubblico}</h1>
-          {bt && <p className="ms-ciao-bio">{bt.b.titolo} · <span className="motto">{bt.b.motto}</span></p>}
-          <dl className="ms-numeri">
-            <div><dt>Prodotti in routine</dt><dd>{prodotti}</dd></div>
-            <div><dt>Settimane nel diario</dt><dd>{settimane}</dd></div>
-            <div><dt>Recensioni</dt><dd>{io.recensioni.length}</dd></div>
-          </dl>
-          <div className="ms-riga">
-            <span className="chip tenue"><Icona nome="utente" size={14} /> {io.persona.nome_pubblico}</span>
-            {vediEsempio && <button type="button" className="link-btn" onClick={vediEsempio}>Guarda con dati d&apos;esempio</button>}
-            <button type="button" className="link-btn" onClick={esci}>{esempio ? 'Esci dall’esempio' : 'Esci'}</button>
-          </div>
-        </div>
-      </header>
-      <nav className="ms-indice" aria-label="Sezioni">
-        <a href="#routine">La mia routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Le mie recensioni</a><a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
+      <ProfiloTesta io={io} ricarica={ricarica} esempio={!!esempio} esci={esci} vediEsempio={vediEsempio} />
+      <nav className="ms-indice" aria-label="Le sezioni di Il mio Skinmatch">
+        <a href="#routine">Routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a><a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
       </nav>
       <RoutineVista io={io} ricarica={ricarica} esempio={!!esempio} />
       <Diario io={io} ricarica={ricarica} />
       <DaRecensire io={io} ricarica={ricarica} esempio={!!esempio} />
       <MieRecensioni io={io} />
       <ProfiloPelle io={io} ricarica={ricarica} />
-      {!esempio && <Dati io={io} ricarica={ricarica} />}
+      {!esempio && <Dati io={io} />}
     </>
+  );
+}
+
+// ——— la testa dell'area: la foto rotonda al centro e i dati del profilo, ognuno col suo velo per cambiarlo ———
+type Campo = 'foto' | 'nome' | 'nome_pubblico' | 'telefono' | 'password' | 'promemoria';
+
+function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ricarica: () => Promise<void>; esempio: boolean; esci: () => void; vediEsempio?: () => void }) {
+  const [aperto, setAperto] = useState<Campo | null>(null);
+  const bt = biotipoDellIo(io);
+  const p = io.persona;
+  const prodotti = new Set(io.routine.map((v) => v.prodotto)).size;
+  const tocca = (c: Campo) => () => { if (!esempio) setAperto(c); };
+  const src = fotoProfilo(p.foto);
+  return (
+    <header className="ms-testa" aria-labelledby="ms-ciao">
+      <button type="button" className="ms-foto ms-velo" onClick={tocca('foto')} aria-label={src ? 'Cambia la foto del profilo' : 'Aggiungi la foto del profilo'}>
+        {src ? <img src={src} alt="" width={160} height={160} /> : <span className="ms-iniziali" aria-hidden="true">{iniziali(p.nome, p.cognome, p.nome_pubblico)}</span>}
+        <span className="ms-foto-segno" aria-hidden="true"><Icona nome="fotocamera" size={18} /></span>
+      </button>
+      <span className="etichetta">Il mio Skinmatch</span>
+      <button type="button" className="ms-nome ms-velo" onClick={tocca('nome')} aria-label={`Nome e cognome: ${[p.nome, p.cognome].filter(Boolean).join(' ')}. Tocca per cambiarli`}>
+        <span id="ms-ciao" className="titolo-2">Ciao, {p.nome || p.nome_pubblico}</span>
+        <span className="ms-matita" aria-hidden="true"><Icona nome="modifica" size={14} /></span>
+      </button>
+      {bt && <p className="ms-testa-bio">{bt.b.titolo} · <span className="motto">{bt.b.motto}</span></p>}
+      <dl className="ms-numeri">
+        <div><dt>Prodotti in routine</dt><dd>{prodotti}</dd></div>
+        <div><dt>Settimane nel diario</dt><dd>{io.diario.length}</dd></div>
+        <div><dt>Recensioni</dt><dd>{io.recensioni.length}</dd></div>
+      </dl>
+
+      <section className="ms-dati" aria-label="I dati del profilo">
+        <Dato etichetta="Nome pubblico" valore={p.nome_pubblico || '—'} nota="Compare sotto le recensioni" icona="utente" tocca={tocca('nome_pubblico')} esempio={esempio} />
+        <Dato etichetta="Telefono" valore={p.telefono ? 'Impostato' : 'Da aggiungere'} nota="Solo un’impronta cifrata, niente messaggi" icona="telefono" tocca={tocca('telefono')} esempio={esempio} />
+        <Dato etichetta="Password" valore={p.password ? '••••••••' : 'Nessuna'} nota={p.google ? 'Entri anche con Google' : 'Per entrare con l’email'} icona="chiave" tocca={tocca('password')} esempio={esempio} />
+        <Dato etichetta="Promemoria" valore={io.consensi.promemoria ? 'Attivo' : 'Spento'} nota="Un’email quando è ora di rifare il test" icona="campanella" tocca={tocca('promemoria')} esempio={esempio} />
+        <Dato etichetta="Il tuo biotipo" valore={bt ? bt.b.titolo : 'Fai il test'} nota={bt ? 'Cambia rifacendo il test' : 'Il profilo nasce dal test'} icona="aggiorna" href={`/test?percorso=${bt?.r.percorso || 'viso'}&nuovo=1`} />
+        <div className="ms-dato ms-dato-fermo">
+          <span className="ms-dato-icona" aria-hidden="true"><Icona nome="posta" size={18} /></span>
+          <span className="ms-dato-testo"><span className="ms-dato-etichetta">Email</span><b className="ms-dato-valore">{p.email.split('@')[0]}@<wbr />{p.email.split('@').slice(1).join('@')}</b><span className="ms-dato-nota">Per cambiarla scrivi a info@skinmatch.it</span></span>
+          <span className="ms-lucchetto" aria-hidden="true"><Icona nome="lucchetto" size={14} /></span>
+        </div>
+      </section>
+
+      <div className="ms-riga ms-testa-azioni">
+        {vediEsempio && <button type="button" className="link-btn" onClick={vediEsempio}>Guarda con dati d&apos;esempio</button>}
+        <button type="button" className="link-btn" onClick={esci}>{esempio ? 'Esci dall’esempio' : 'Esci'}</button>
+      </div>
+      {aperto && <Modifica campo={aperto} io={io} chiudi={() => setAperto(null)} ricarica={ricarica} />}
+    </header>
+  );
+}
+
+function Dato({ etichetta, valore, nota, icona, tocca, href, esempio }: { etichetta: string; valore: string; nota: string; icona: Parameters<typeof Icona>[0]['nome']; tocca?: () => void; href?: string; esempio?: boolean }) {
+  const dentro = (<>
+    <span className="ms-dato-icona" aria-hidden="true"><Icona nome={icona} size={18} /></span>
+    <span className="ms-dato-testo"><span className="ms-dato-etichetta">{etichetta}</span><b className="ms-dato-valore">{valore}</b><span className="ms-dato-nota">{nota}</span></span>
+    <span className="ms-matita" aria-hidden="true"><Icona nome="modifica" size={14} /></span>
+  </>);
+  if (href) return <Link href={href} className="ms-dato ms-velo" aria-label={`${etichetta}: ${valore}. ${nota}`}>{dentro}</Link>;
+  return <button type="button" className="ms-dato ms-velo" onClick={tocca} disabled={esempio} aria-label={`${etichetta}: ${valore}. Tocca per cambiare`}>{dentro}</button>;
+}
+
+// il foglio che si apre toccando un dato: dal basso al telefono, al centro sul computer (dialog nativo, Esc chiude)
+function Foglio({ titolo, chiudi, children }: { titolo: string; chiudi: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal();
+    const chiusa = () => chiudi();
+    d?.addEventListener('close', chiusa);
+    return () => d?.removeEventListener('close', chiusa);
+  }, [chiudi]);
+  return (
+    <dialog ref={ref} className="ms-foglio" aria-labelledby="ms-foglio-t" onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}>
+      <div className="ms-foglio-dentro pila" style={{ ['--gap' as string]: '16px' }}>
+        <div className="ms-foglio-testa">
+          <h2 id="ms-foglio-t" className="titolo-3">{titolo}</h2>
+          <button type="button" className="ms-foglio-chiudi" onClick={() => ref.current?.close()} aria-label="Chiudi"><Icona nome="chiudi" size={20} /></button>
+        </div>
+        {children}
+      </div>
+    </dialog>
+  );
+}
+
+// la foto: tagliata quadrata al centro e ridotta a 320 px nel telefono, prima di partire (JPEG: lo leggono tutti)
+async function riduci(file: File): Promise<string> {
+  const img = await createImageBitmap(file);
+  const lato = Math.min(img.width, img.height);
+  const c = document.createElement('canvas');
+  c.width = c.height = 320;
+  const g = c.getContext('2d')!;
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(img, (img.width - lato) / 2, (img.height - lato) / 2, lato, lato, 0, 0, 320, 320);
+  img.close?.();
+  return c.toDataURL('image/jpeg', 0.86);
+}
+
+function Modifica({ campo, io, chiudi, ricarica }: { campo: Campo; io: Io; chiudi: () => void; ricarica: () => Promise<void> }) {
+  const p = io.persona;
+  const [a, setA] = useState(campo === 'nome' ? p.nome || '' : campo === 'nome_pubblico' ? p.nome_pubblico || '' : '');
+  const [b, setB] = useState(campo === 'nome' ? p.cognome || '' : '');
+  const [attuale, setAttuale] = useState('');
+  const [errore, setErrore] = useState('');
+  const [invio, setInvio] = useState(false);
+  const [anteprima, setAnteprima] = useState<string | null>(null);
+  const file = useRef<HTMLInputElement>(null);
+  const fatto = async () => { await ricarica(); chiudi(); };
+  const prova = async (lavoro: () => Promise<{ errore?: string } & object>) => {
+    setInvio(true); setErrore('');
+    const r = await lavoro();
+    setInvio(false);
+    if (r.errore) setErrore(r.errore); else await fatto();
+  };
+  const titolo = { foto: 'La foto del profilo', nome: 'Nome e cognome', nome_pubblico: 'Nome pubblico', telefono: 'Telefono', password: p.password ? 'Cambia la password' : 'Aggiungi una password', promemoria: 'Promemoria' }[campo];
+  const salva = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (campo === 'nome') return prova(async () => { const x = await api('/api/conto/modifica', { campo: 'nome', valore: a }); return x.errore ? x : api('/api/conto/modifica', { campo: 'cognome', valore: b }); });
+    if (campo === 'nome_pubblico') return prova(() => api('/api/conto/modifica', { campo, valore: a }));
+    if (campo === 'telefono') return prova(() => api('/api/conto/modifica', { campo, valore: a }));
+    if (campo === 'password') return prova(() => api('/api/conto/password', { nuova: a, attuale }));
+    if (campo === 'foto' && anteprima) return prova(() => api('/api/conto/foto', { dati: anteprima }));
+  };
+  const scegliFoto = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try { setAnteprima(await riduci(f)); setErrore(''); } catch { setErrore('Questa foto non si apre: provane un’altra (JPEG, PNG, HEIC dal telefono).'); }
+  };
+  return (
+    <Foglio titolo={titolo} chiudi={chiudi}>
+      {campo === 'promemoria' ? (
+        <div className="pila" style={{ ['--gap' as string]: '14px' }}>
+          <p>{io.consensi.promemoria ? 'Ti scriviamo quando è il momento di rifare il test. Lo togli quando vuoi.' : 'Un’email quando è il momento di rifare il test, al cambio di stagione. Niente pubblicità.'}</p>
+          <button type="button" className="bottone" disabled={invio} onClick={() => prova(() => api('/api/conto/consenso', { cosa: 'promemoria', valore: !io.consensi.promemoria }))}>
+            <Icona nome="campanella" size={18} />{io.consensi.promemoria ? 'Spegni il promemoria' : 'Attiva il promemoria'}
+          </button>
+          {errore && <p className="ms-errore" role="alert">{errore}</p>}
+        </div>
+      ) : (
+        <form className="pila ms-modulo" onSubmit={salva} style={{ ['--gap' as string]: '14px' }}>
+          {campo === 'foto' && (<>
+            <div className="ms-foto-anteprima">
+              {anteprima || fotoProfilo(p.foto) ? <img src={anteprima || fotoProfilo(p.foto)!} alt="L'anteprima della foto del profilo" width={160} height={160} /> : <span className="ms-iniziali" aria-hidden="true">{iniziali(p.nome, p.cognome, p.nome_pubblico)}</span>}
+            </div>
+            <input ref={file} type="file" accept="image/*" className="vista-sr" onChange={scegliFoto} tabIndex={-1} aria-hidden="true" />
+            <div className="ms-riga">
+              <button type="button" className="bottone secondario" onClick={() => file.current?.click()}><Icona nome="fotocamera" size={18} />{p.foto || anteprima ? 'Scegli un’altra foto' : 'Scegli una foto'}</button>
+              {p.foto && !anteprima && <button type="button" className="link-btn" disabled={invio} onClick={() => prova(() => api('/api/conto/foto', { togli: true }))}>Togli la foto</button>}
+            </div>
+            <p className="piccolo">La vedi solo tu, qui e nell&apos;icona in alto. Non la guardiamo e non la usiamo per valutare la pelle; la tagliamo quadrata e piccola prima di salvarla. Togliendola, o cancellando l&apos;account, sparisce.</p>
+          </>)}
+          {campo === 'nome' && (
+            <div className="ms-due">
+              <label className="campo-filtro" htmlFor="mm-nome"><span>Nome</span><input id="mm-nome" autoComplete="given-name" required value={a} onChange={(e) => setA(e.target.value)} /></label>
+              <label className="campo-filtro" htmlFor="mm-cognome"><span>Cognome</span><input id="mm-cognome" autoComplete="family-name" required value={b} onChange={(e) => setB(e.target.value)} /></label>
+            </div>
+          )}
+          {campo === 'nome' && <p className="piccolo">Nome e cognome non li vede nessuno, a meno che tu non li scelga come nome pubblico.</p>}
+          {campo === 'nome_pubblico' && (<>
+            <label className="campo-filtro" htmlFor="mm-pubblico"><span>Nome pubblico</span><input id="mm-pubblico" required minLength={3} maxLength={40} value={a} onChange={(e) => setA(e.target.value)} /></label>
+            <p className="piccolo">Nome e cognome oppure un nome utente, da 3 a 40 caratteri. Cambia anche sotto le recensioni che hai già scritto.</p>
+          </>)}
+          {campo === 'telefono' && (<>
+            <label className="campo-filtro" htmlFor="mm-tel"><span>Nuovo numero</span><input id="mm-tel" type="tel" autoComplete="tel" inputMode="tel" required value={a} onChange={(e) => setA(e.target.value)} placeholder="333 123 4567" /></label>
+            <p className="piccolo">Il numero non lo vediamo: ne teniamo un&apos;impronta cifrata, solo per avere un account a persona. Non ti mandiamo messaggi.</p>
+          </>)}
+          {campo === 'password' && (<>
+            <input type="email" autoComplete="username" value={p.email} readOnly hidden />
+            {p.password && !p.fresca && <CampoPassword id="mm-attuale" etichetta="Password attuale" valore={attuale} cambia={setAttuale} />}
+            <CampoPassword id="mm-nuova" etichetta="Nuova password" valore={a} cambia={setA} nuova />
+            <p className="piccolo">Almeno 8 caratteri. Le altre sessioni aperte si chiudono.{p.google ? ' Con Google entri lo stesso.' : ''}</p>
+          </>)}
+          {errore && <p className="ms-errore" role="alert">{errore}</p>}
+          <div className="ms-riga">
+            <button type="submit" className="bottone" disabled={invio || (campo === 'foto' && !anteprima) || (campo === 'password' && a.length < 8)}>{invio ? 'Salvo…' : 'Salva'}</button>
+            <button type="button" className="link-btn" onClick={chiudi}>Annulla</button>
+          </div>
+        </form>
+      )}
+    </Foglio>
   );
 }
 
@@ -363,28 +663,28 @@ function MieRecensioni({ io }: { io: Io }) {
   );
 }
 
-function Dati({ io, ricarica }: { io: Io; ricarica: () => Promise<void> }) {
+function Dati({ io }: { io: Io }) {
   const [conferma, setConferma] = useState('');
   const [msg, setMsg] = useState('');
-  const promemoria = !!io.consensi.promemoria;
-  const cambiaPromemoria = async () => { await api('/api/conto/consenso', { cosa: 'promemoria', valore: !promemoria }); await ricarica(); };
   const elimina = async () => {
     const r = await api('/api/conto/elimina', { conferma });
     if (r.errore) setMsg(r.errore); else window.location.href = '/';
   };
+  const accesso = [io.persona.google && 'Google', io.persona.password && 'email e password'].filter(Boolean).join(' oppure ');
   return (
-    <Sezione id="dati" titolo="Dati e privacy" sotto={`Account aperto il ${data(io.persona.dal, true)} con ${io.persona.email}.`}>
+    <Sezione id="dati" titolo="Dati e privacy" sotto={`Account aperto il ${data(io.persona.dal, true)} con ${io.persona.email}${accesso ? `; entri con ${accesso}` : ''}.`}>
       <div className="griglia" style={{ ['--min' as string]: '280px' }}>
         <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <span className="etichetta">Promemoria</span>
-          <label className="ms-spunta"><input type="checkbox" checked={promemoria} onChange={cambiaPromemoria} /><span>Un&apos;email quando è il momento di rifare il test</span></label>
           <span className="etichetta">I tuoi dati</span>
-          <p className="piccolo">Tutto quello che teniamo di te in un file: profilo, risultati, routine, diario, recensioni e consensi.</p>
-          <div><a className="chip" href="/api/conto/dati" download><Icona nome="scarica" size={14} /> Scarica i miei dati</a></div>
+          <p className="piccolo">Tutto quello che teniamo di te in un file: profilo, risultati, routine, diario, recensioni e consensi. Le risposte sulla salute non ci sono: non arrivano mai a noi.</p>
+          <div className="ms-riga">
+            <a className="chip" href="/api/conto/dati" download><Icona nome="scarica" size={14} /> Scarica i miei dati</a>
+            <Link className="chip" href="/privacy">Informativa privacy</Link>
+          </div>
         </div>
         <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
           <span className="etichetta">Elimina l&apos;account</span>
-          <p className="piccolo">Cancella subito l&apos;account e tutto quello che c&apos;è dentro, recensioni comprese. Non si torna indietro.</p>
+          <p className="piccolo">Cancella subito l&apos;account e tutto quello che c&apos;è dentro: foto, routine, diario, recensioni. Non si torna indietro.</p>
           <label className="campo-filtro" htmlFor="ms-elimina"><span>Scrivi ELIMINA per confermare</span><input id="ms-elimina" value={conferma} onChange={(e) => setConferma(e.target.value)} autoComplete="off" /></label>
           <div><button type="button" className="bottone secondario" disabled={conferma !== 'ELIMINA'} onClick={elimina}><Icona nome="elimina" size={16} /> Elimina l&apos;account</button></div>
           {msg && <p className="ms-errore" role="alert">{msg}</p>}

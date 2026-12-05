@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { visibile, api } from '@/lib/conto';
+import { visibile, api, fotoProfilo, iniziali } from '@/lib/conto';
 
 // L'ICONA DEL PROFILO NELLA TESTATA (28/11/2026, Federico: «l'header è più piccolo, invece del mio skinmatch andrei
 // tranquillamente di icona del profilo, apre la finestra dove metti il mio SKMTC con login, registrati etc etc»).
@@ -11,7 +11,7 @@ import { visibile, api } from '@/lib/conto';
 // - fuori: «Il mio Skinmatch», due righe su cosa ci trovi, «Accedi» e «Registrati» (lo stesso link via email);
 // - dentro: il saluto col nome pubblico, l'area, la routine, il diario, il profilo ed «Esci».
 // In prova si vede solo dove l'area è aperta (visibile() in lib/conto.ts), come la voce di prima.
-type Stato = { aperto?: boolean; io?: { nome_pubblico?: string | null; completo?: boolean } | null };
+type Stato = { aperto?: boolean; io?: { nome_pubblico?: string | null; nome?: string | null; completo?: boolean; foto?: string | null } | null };
 
 export default function ProfiloConto() {
   const [si, setSi] = useState(false);
@@ -21,8 +21,16 @@ export default function ProfiloConto() {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => setSi(visibile()), []);
   useEffect(() => setAperta(false), [qui]);
+  // Il mio Skinmatch avvisa quando cambia qualcosa (entrati, foto nuova): lo stato si richiede
   useEffect(() => {
-    if (!aperta || stato) return;
+    const cambia = () => setStato(null);
+    window.addEventListener('sm-conto', cambia);
+    return () => window.removeEventListener('sm-conto', cambia);
+  }, []);
+  // chi è dentro (il segno sm_dentro) vede subito la sua foto nell'icona: lo stato si chiede appena la pagina si apre
+  useEffect(() => {
+    const dentro = /(?:^|;\s*)sm_dentro=1/.test(document.cookie);
+    if ((!aperta && !dentro) || stato) return;
     api<Stato>('/api/conto/stato').then((s) => setStato(s && !('errore' in s && s.errore) ? s : { io: null }));
   }, [aperta, stato]);
   useEffect(() => {
@@ -44,11 +52,14 @@ export default function ProfiloConto() {
     <div className="sm-profilo" ref={box}>
       <button type="button" className="sm-profilo-bottone" aria-haspopup="dialog" aria-expanded={aperta} aria-controls="sm-profilo-finestra"
         aria-label={io ? `Il mio Skinmatch, ${io.nome_pubblico || 'il tuo profilo'}` : 'Il mio Skinmatch: accedi o registrati'} onClick={() => setAperta((x) => !x)}>
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-          <circle cx="12" cy="8.2" r="3.9" fill="none" stroke="currentColor" strokeWidth="1.9" />
-          <path d="M4.6 20.2c1.3-3.6 4.1-5.4 7.4-5.4s6.1 1.8 7.4 5.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
-        </svg>
-        {io && <span className="sm-profilo-punto" aria-hidden="true" />}
+        {io?.foto ? <img className="sm-profilo-foto" src={fotoProfilo(io.foto)!} alt="" width={40} height={40} />
+          : io ? <span className="sm-profilo-iniziali" aria-hidden="true">{iniziali(io.nome, null, io.nome_pubblico)}</span>
+          : (
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="8.2" r="3.9" fill="none" stroke="currentColor" strokeWidth="1.9" />
+            <path d="M4.6 20.2c1.3-3.6 4.1-5.4 7.4-5.4s6.1 1.8 7.4 5.4" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" />
+          </svg>
+        )}
       </button>
       {aperta && (
         <div id="sm-profilo-finestra" className="sm-profilo-finestra" role="dialog" aria-label="Il mio Skinmatch">
@@ -56,7 +67,7 @@ export default function ProfiloConto() {
           {stato && !io && (
             <>
               <p className="sm-profilo-titolo">Il mio Skinmatch</p>
-              <p className="sm-profilo-testo">Salva il risultato del test, la tua routine mattina e sera e il diario della pelle. Ti mandiamo un link via email: niente password.</p>
+              <p className="sm-profilo-testo">Salva il risultato del test, la tua routine mattina e sera e il diario della pelle. Entri con Google o con la tua email.</p>
               <div className="sm-profilo-azioni">
                 <Link href="/il-mio-skinmatch" className="sm-profilo-pieno">Accedi</Link>
                 <Link href="/il-mio-skinmatch#registrati" className="sm-profilo-vuoto">Registrati</Link>

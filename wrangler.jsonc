@@ -49,7 +49,11 @@
     "ACCESS_AUD": "f21555928e4812dd6b7791cc40a9bc23949ff25ea86e1859ea6e2d47f28b0d19",
     // Chiave pubblica per il registro MCP ufficiale (registry.modelcontextprotocol.io), servita su
     // /.well-known/mcp-registry-auth. La privata è in ~/.skinmatch-segreti.env (MCP_REGISTRY_KEY), mai qui.
-    "MCP_REGISTRY_AUTH": "v=MCPv1; k=ed25519; p=YvKKZL2jCzMv66eFX8WTVqOG6atd3uZ2R+vCvEmLAGo="
+    "MCP_REGISTRY_AUTH": "v=MCPv1; k=ed25519; p=YvKKZL2jCzMv66eFX8WTVqOG6atd3uZ2R+vCvEmLAGo=",
+    // la posta di Il mio Skinmatch (5/12/2026): Zoho via SMTP, worker/posta.js. Casella e password per le app sono i
+    // segreti SMTP_UTENTE e SMTP_PASSWORD; il pepe delle password è il segreto PASSWORD_PEPE (mai qui)
+    "SMTP_HOST": "smtppro.zoho.eu",
+    "MITTENTE": "info@skinmatch.it"
   },
   "observability": { "enabled": true },
   // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «è necessario creare un ambiente integration di skinmatch. Lì
@@ -85,7 +89,9 @@
         "AMBIENTE": "integration",
         "ADMIN_EMAILS": "hello@agoranomos.cloud,sofiashcrescenzi@gmail.com",
         "ACCESS_TEAM": "fragrant-dawn-e18a",
-        "ACCESS_AUD": "5f2651231ba0ac06b5981256089732ec6ffa817e79d440ff925f63ff411c6bb5"
+        "ACCESS_AUD": "5f2651231ba0ac06b5981256089732ec6ffa817e79d440ff925f63ff411c6bb5",
+        "SMTP_HOST": "smtppro.zoho.eu",
+        "MITTENTE": "info@skinmatch.it"
       },
       "observability": { "enabled": true }
     }

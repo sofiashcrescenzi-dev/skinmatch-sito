@@ -7,7 +7,11 @@
 --    integratori: restano nel telefono (voto a2 e decisione del 25/11). «risultati» tiene solo le altre risposte;
 --  · il numero di telefono: solo la sua impronta (HMAC con il segreto TELEFONO_SALE). Serve a un account per persona,
 --    non a contattare nessuno, e non si manda nessun messaggio (voto a4, 27/11);
---  · password: si entra con il link via email (e con Google quando ci sarà il client OAuth).
+--  · la password in chiaro: solo la sua impronta PBKDF2 con pepe (worker/conto.js). Dal 5/12/2026 si entra con Google
+--    oppure con l'email: la prima volta link o codice, poi la password.
+--
+-- ⚠️ I DATABASE CHE ESISTONO GIÀ non si rifanno: le colonne e le tabelle nuove si aggiungono con
+--    python3 scripts/utenti/migra.py skinmatch-utenti --remote   (solo aggiunte, mai DROP)
 --
 -- Si applica con: npx wrangler d1 execute skinmatch-utenti --remote --file scripts/utenti/schema.sql
 -- (in locale: --local). Ogni istruzione è «IF NOT EXISTS»: si può rilanciare.
@@ -23,7 +27,9 @@ CREATE TABLE IF NOT EXISTS persone (
   specialita TEXT,                           -- per i medici verificati
   creata_il TEXT NOT NULL DEFAULT (datetime('now')),
   completata_il TEXT,                        -- quando ha dato nome, telefono, 18 anni e consensi
-  ultimo_accesso TEXT
+  ultimo_accesso TEXT,
+  password TEXT,                             -- «pbkdf2-sha256$iterazioni$sale$impronta», mai la password (5/12/2026)
+  password_il TEXT
 );
 
 -- gli accessi da fuori (Google, poi forse Apple): un soggetto di un fornitore porta a una persona
@@ -41,7 +47,10 @@ CREATE TABLE IF NOT EXISTS link_email (
   email TEXT NOT NULL,
   scade INTEGER NOT NULL,                    -- millisecondi
   usato INTEGER NOT NULL DEFAULT 0,
-  creato_il TEXT NOT NULL DEFAULT (datetime('now'))
+  creato_il TEXT NOT NULL DEFAULT (datetime('now')),
+  scopo TEXT NOT NULL DEFAULT 'entra',       -- entra | password (password dimenticata)
+  codice TEXT,                               -- HMAC del codice di sei cifre dell'email
+  tentativi INTEGER NOT NULL DEFAULT 0       -- codici sbagliati: al quinto il link non vale più
 );
 CREATE INDEX IF NOT EXISTS link_email_email ON link_email (email, creato_il);
 
@@ -50,7 +59,8 @@ CREATE TABLE IF NOT EXISTS sessioni (
   impronta TEXT PRIMARY KEY,
   persona TEXT NOT NULL,
   scade INTEGER NOT NULL,
-  creata_il TEXT NOT NULL DEFAULT (datetime('now'))
+  creata_il TEXT NOT NULL DEFAULT (datetime('now')),
+  via TEXT                                   -- link | codice | password | google
 );
 CREATE INDEX IF NOT EXISTS sessioni_persona ON sessioni (persona);
 
@@ -149,5 +159,33 @@ CREATE TABLE IF NOT EXISTS posta_prova (
   oggetto TEXT NOT NULL,
   link TEXT NOT NULL,
   scade INTEGER NOT NULL,
+  il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- ——— dal 5/12/2026 ———
+
+-- la foto del profilo: la vede solo chi la mette (worker/conto.js, /api/conto/foto); lato 320, al massimo 220 kB
+CREATE TABLE IF NOT EXISTS foto_profilo (
+  persona TEXT PRIMARY KEY,
+  tipo TEXT NOT NULL,                        -- image/jpeg | image/png | image/webp
+  dati BLOB NOT NULL,
+  il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+-- le password sbagliate, per email: dopo 8 in un quarto d'ora si entra solo col link
+CREATE TABLE IF NOT EXISTS tentativi_accesso (
+  email TEXT NOT NULL,
+  il INTEGER NOT NULL                        -- millisecondi
+);
+CREATE INDEX IF NOT EXISTS tentativi_accesso_email ON tentativi_accesso (email, il);
+
+-- i prodotti cambiati, tolti o lasciati per l'economico nella scelta della routine (28/11/2026)
+CREATE TABLE IF NOT EXISTS saltati (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  persona TEXT NOT NULL,
+  prodotto TEXT NOT NULL,
+  passo TEXT,
+  come TEXT NOT NULL,
+  biotipo TEXT,
   il TEXT NOT NULL DEFAULT (datetime('now'))
 );

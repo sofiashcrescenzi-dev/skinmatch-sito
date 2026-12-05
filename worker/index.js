@@ -13,7 +13,7 @@
 // Audience tag») vanno in wrangler.jsonc, vars. Istruzioni in DEPLOY.md.
 
 import { mcp, schedaServer } from './mcp.js';
-import { conto, adminConto } from './conto.js';
+import { conto, adminConto, googleRitorno } from './conto.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
@@ -114,6 +114,10 @@ async function servi(req, env, ctx) {
   // solo il token del profilo di Skinmatch, che si toglie da admin › Social
   if (p === '/api/collega/threads-disinstalla') return json({ ok: true });
   if (p === '/api/collega/threads-elimina') return json({ url: 'https://skinmatch.it/privacy', confirmation_code: crypto.randomUUID() });
+  // lo stesso ritorno di Google serve all'accesso a Il mio Skinmatch (stato «conto.», 5/12/2026) e al canale YouTube
+  if (p === '/api/collega/google' && String(url.searchParams.get('state') || '').startsWith('conto.')) {
+    try { return await googleRitorno(req, env, url); } catch (e) { return new Response(null, { status: 302, headers: { location: '/il-mio-skinmatch#errore=google-rifiutato', 'cache-control': 'no-store' } }); }
+  }
   if (p === '/api/collega/google') return (await ritornoYoutube(env, url)) || new Response('Collegamento non valido o scaduto: riprova da admin › Social', { status: 400, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
   if (p.startsWith('/api/admin/') || p === '/admin' || p.startsWith('/admin/')) {
     const chi = await accesso(req, env);

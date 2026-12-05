@@ -1176,7 +1176,7 @@ details.carta > summary::-webkit-details-marker { display: none; }
    i pallini nei toni della scala dei fototipi. ——— */
 .vista-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .campo-filtro textarea { font: inherit; font-size: 16px; line-height: 1.5; width: 100%; min-height: 120px; padding: 12px 14px; border-radius: var(--raggio-piccolo); border: 1px solid var(--riga); background: var(--foglio); color: var(--testo); resize: vertical; box-sizing: border-box; }
-.ms-entra, .ms .ms-modulo { max-width: 620px; }
+.ms .ms-modulo { max-width: 620px; }
 .ms-avviso, .ms-errore { color: var(--attenzione); font-weight: 600; }
 .ms-avviso { background: var(--velo); border-radius: var(--raggio); padding: 12px 16px; }
 .ms-nota { display: flex; gap: 8px; align-items: center; font-size: 14px; color: var(--grigio); }
@@ -1269,19 +1269,11 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
    da sole quando c'è spazio. ——— */
 .ms-esempio { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; padding: 12px 16px; border-radius: var(--raggio); background: var(--attenzione-tenue); color: var(--attenzione); font-weight: 600; font-size: 14.5px; }
 .ms-esempio span { display: inline-flex; gap: 8px; align-items: center; }
-.ms-ciao { display: grid; gap: 0; border-radius: calc(var(--raggio) + 6px); overflow: hidden; background: linear-gradient(160deg, var(--f1) 0%, var(--accento-tenue) 55%, var(--foglio) 100%); box-shadow: 0 18px 40px -28px var(--ombra); }
-@media (min-width: 760px) { .ms-ciao { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: stretch; } }
-.ms-ciao-foto { margin: 0; aspect-ratio: 4 / 3; max-width: 100%; min-height: 0; }
-@media (min-width: 760px) { .ms-ciao-foto { aspect-ratio: auto; height: 100%; } }
-.ms-ciao-foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ms-ciao-testo { padding: clamp(20px, 4vw, 40px); align-content: center; }
-.ms-ciao-bio { font-size: clamp(16px, 1.6vw, 18px); line-height: 1.45; }
-.ms-ciao-bio .motto { color: var(--terra); }
-.ms-numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 4px 0 0; }
-.ms-numeri div { background: color-mix(in srgb, var(--foglio) 72%, transparent); border-radius: var(--raggio-piccolo); padding: 10px 12px; display: grid; gap: 2px; }
+.ms-numeri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 1.6vw, 10px); margin: 0; width: min(100%, 520px); }
+.ms-numeri div { background: color-mix(in srgb, var(--foglio) 78%, transparent); border-radius: var(--raggio-piccolo); padding: 10px clamp(8px, 2vw, 12px); display: grid; gap: 2px; text-align: center; }
 .ms-numeri dt { font-size: 12px; color: var(--grigio); line-height: 1.25; }
 .ms-numeri dd { margin: 0; font-family: var(--font-titolo); font-size: clamp(22px, 3vw, 30px); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ms-indice { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); z-index: 4; padding: 8px 0; background: color-mix(in srgb, var(--fondo) 88%, transparent); backdrop-filter: blur(8px); overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+.ms-indice { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 78px); z-index: 4; padding: 8px 0; background: color-mix(in srgb, var(--fondo) 88%, transparent); backdrop-filter: blur(8px); overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
 .ms-indice a { white-space: nowrap; }
 .ms-biotipo { display: grid; gap: 0; border-radius: var(--raggio); overflow: hidden; background: var(--foglio); border: 1px solid var(--riga); }
 @media (min-width: 760px) { .ms-biotipo { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); } }
@@ -1343,3 +1335,147 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .scorri-alternative { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(min(220px, 72vw), 1fr); gap: clamp(10px, 2vw, 16px); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; }
 .scorri-alternative > a { scroll-snap-align: start; text-decoration: none; color: inherit; }
 .alternativa-esaurito .nome { font-weight: 700; }
+
+
+/* ——— IL MIO SKINMATCH, 5/12/2026: l'accesso (Google o email), la testa con la foto rotonda al centro e i dati del profilo
+   col loro velo («metti ovviamente gli overlay su tutte le info che l'utente può modificare»). Telefono prima: tutto
+   in clamp e auto-fit, provato da 320 a 1440. ——— */
+.ms-stretto { max-width: 640px; }
+.ms-entra { display: grid; gap: clamp(24px, 4vw, 48px); align-items: start; }
+@media (min-width: 900px) { .ms-entra { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); } }
+.ms-vantaggi { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ms-vantaggi li { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15.5px; line-height: 1.45; color: var(--grigio); }
+.ms-vantaggi li b { color: var(--testo); font-weight: 650; }
+.ms-vantaggi li > svg, .ms-vantaggi li > .icona { width: 36px; height: 36px; padding: 8px; border-radius: 50%; background: var(--accento-tenue); color: var(--f5); box-sizing: border-box; }
+.ms-entra-carta { box-shadow: 0 24px 48px -36px var(--ombra); }
+.ms-schede { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--velo); }
+.ms-scheda { font: inherit; font-size: 15px; font-weight: 650; padding: 10px 12px; min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--grigio); cursor: pointer; }
+.ms-scheda[aria-selected="true"] { background: var(--foglio); color: var(--testo); box-shadow: 0 1px 3px rgba(46, 28, 21, 0.14); }
+.ms-scheda:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
+.ms-google { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--riga-forte); background: var(--foglio); color: #1f1f1f; font-size: 15.5px; font-weight: 600; text-decoration: none; transition: background-color .16s ease; }
+.ms-google:hover { background: #f7f4f2; }
+.ms-google:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
+.ms-oppure { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 13px; color: var(--grigio); }
+.ms-oppure::before, .ms-oppure::after { content: ''; flex: 1; height: 1px; background: var(--riga); }
+.ms-pw { position: relative; display: block; }
+.ms-pw input { padding-right: 52px; }
+.ms-pw-vedi { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; color: var(--grigio); cursor: pointer; border-radius: 10px; }
+.ms-pw-vedi[aria-pressed="true"] { color: var(--testo); }
+.ms-pw-vedi:focus-visible { outline: 2px solid var(--testo); }
+.ms-codice { font-size: 26px !important; letter-spacing: 0.32em; font-variant-numeric: tabular-nums; text-align: center; }
+.ms-legale { border-top: 1px solid var(--riga); padding-top: 14px; }
+
+/* la testa: foto rotonda al centro, sotto il saluto, i numeri e i dati */
+.ms-testa { display: grid; justify-items: center; text-align: center; gap: clamp(10px, 1.8vw, 14px); padding: clamp(28px, 5vw, 48px) clamp(14px, 3vw, 32px) clamp(20px, 3vw, 28px);
+  border-radius: calc(var(--raggio) + 8px); background: radial-gradient(120% 90% at 50% 0%, var(--f1) 0%, var(--accento-tenue) 46%, var(--foglio) 100%); box-shadow: 0 18px 40px -30px var(--ombra); }
+.ms-velo { position: relative; isolation: isolate; cursor: pointer; }
+.ms-velo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: rgba(46, 28, 21, 0.06); opacity: 0; transition: opacity .16s ease; pointer-events: none; }
+@media (hover: hover) { .ms-velo:hover::after { opacity: 1; } }
+.ms-velo:focus-visible { outline: 2px solid var(--testo); outline-offset: 3px; }
+.ms-foto { width: clamp(112px, 26vw, 156px); aspect-ratio: 1; border-radius: 50%; padding: 0; border: 4px solid var(--foglio); background: linear-gradient(140deg, var(--f2), var(--f4)); box-shadow: 0 14px 30px -14px rgba(46, 28, 21, 0.45); display: grid; place-items: center; overflow: visible; }
+.ms-foto img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.ms-foto::after { background: rgba(46, 28, 21, 0.28); }
+.ms-iniziali { font-family: var(--font-titolo); font-weight: 700; font-size: clamp(38px, 9vw, 54px); color: var(--latte); letter-spacing: 0.02em; }
+.ms-foto-segno { position: absolute; right: 2px; bottom: 4px; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--cacao); color: var(--latte); border: 3px solid var(--foglio); z-index: 1; }
+.ms-nome { display: inline-flex; align-items: center; gap: 10px; border: 0; background: none; font: inherit; color: inherit; padding: 4px 12px; border-radius: 14px; max-width: 100%; }
+.ms-nome .titolo-2 { overflow-wrap: anywhere; }
+.ms-matita { flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--foglio); color: var(--f5); box-shadow: 0 1px 3px rgba(46, 28, 21, 0.18); }
+.ms-testa-bio { margin: 0; font-size: clamp(15.5px, 1.6vw, 18px); line-height: 1.45; max-width: 52ch; }
+.ms-testa-bio .motto { color: var(--terra); }
+.ms-dati { width: 100%; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); margin-top: clamp(6px, 1.5vw, 12px); text-align: left; }
+.ms-dato { display: grid; grid-template-columns: 40px minmax(0, 1fr) 26px; gap: 12px; align-items: center; padding: 12px 12px 12px 14px; min-height: 72px; border-radius: var(--raggio-piccolo);
+  border: 1px solid var(--riga); background: color-mix(in srgb, var(--foglio) 88%, transparent); color: var(--testo); font: inherit; text-align: left; text-decoration: none; width: 100%; }
+.ms-dato:disabled { cursor: default; }
+.ms-dato-icona { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accento-tenue); color: var(--f5); }
+.ms-dato-testo { display: grid; gap: 1px; min-width: 0; }
+.ms-dato-etichetta { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grigio); }
+.ms-dato-valore { font-size: 16px; font-weight: 650; overflow-wrap: anywhere; }
+.ms-dato-nota { font-size: 12.5px; color: var(--grigio); line-height: 1.35; }
+.ms-dato-fermo { background: transparent; border-style: dashed; }
+.ms-lucchetto { color: var(--grigio); justify-self: center; }
+.ms-testa-azioni { justify-content: center; }
+
+/* il foglio per cambiare un dato: dal basso al telefono, al centro sul computer */
+.ms-foglio { border: 0; padding: 0; margin: auto auto 0; width: 100%; max-width: 100%; max-height: 92svh; border-radius: 22px 22px 0 0; background: var(--foglio); color: var(--testo); box-shadow: 0 -12px 40px rgba(46, 28, 21, 0.25); }
+.ms-foglio::backdrop { background: rgba(46, 28, 21, 0.42); }
+@media (min-width: 640px) { .ms-foglio { margin: auto; width: min(520px, calc(100vw - 48px)); border-radius: 22px; box-shadow: 0 24px 60px rgba(46, 28, 21, 0.3); } }
+.ms-foglio[open] { animation: ms-sale .22s cubic-bezier(.2, .7, .3, 1); }
+@keyframes ms-sale { from { transform: translateY(24px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ms-foglio[open] { animation: none; } }
+.ms-foglio-dentro { padding: clamp(18px, 4vw, 26px) clamp(16px, 4vw, 26px) calc(clamp(18px, 4vw, 26px) + env(safe-area-inset-bottom, 0px)); }
+.ms-foglio-testa { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ms-foglio-chiudi { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--velo); color: var(--testo); display: grid; place-items: center; cursor: pointer; flex: none; }
+.ms-foglio-chiudi:focus-visible { outline: 2px solid var(--testo); outline-offset: 2px; }
+.ms-foto-anteprima { width: 148px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-inline: auto; display: grid; place-items: center; background: linear-gradient(140deg, var(--f2), var(--f4)); border: 4px solid var(--velo); }
+.ms-foto-anteprima img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* la foto (o le iniziali) nell'icona del profilo in alto */
+.sm-profilo-foto { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.sm-profilo-iniziali { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; color: var(--cacao); background: var(--f2); width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; }
+.sm-profilo-bottone:has(.sm-profilo-foto), .sm-profilo-bottone:has(.sm-profilo-iniziali) { padding: 2px; }
+
+/* ——— LA TESTATA, 5/12/2026: le tendine di Catalogo e de «Le basi», Salone in arrivo, il menu del telefono a gruppi ——— */
+.sm-tendina { position: relative; }
+.sm-tendina-bottone { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.sm-tendina-bottone[data-qui], .sm-tendina-bottone[aria-expanded="true"] { background: rgba(250, 246, 244, 0.12); }
+.sm-freccia { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.sm-tendina-bottone[aria-expanded="true"] .sm-freccia { transform: rotate(180deg); }
+.sm-tendina-bottone:focus-visible, .sm-nav-presto:focus-visible { outline: 3px solid var(--f2); outline-offset: 2px; }
+.sm-tendina-pannello { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); width: 280px; display: grid; gap: 2px; padding: 8px; border-radius: 20px;
+  background: rgba(46, 28, 21, 0.96); border: 1px solid rgba(250, 246, 244, 0.14); box-shadow: 0 18px 40px rgba(46, 28, 21, 0.35); animation: sm-apri .18s ease; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sm-tendina-pannello { background: rgba(46, 28, 21, 0.9); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); } }
+@keyframes sm-apri { from { opacity: 0; transform: translate(-50%, -4px); } }
+@media (prefers-reduced-motion: reduce) { .sm-tendina-pannello { animation: none; } }
+.sm-tendina-voce { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; color: var(--latte); text-decoration: none; }
+.sm-tendina-voce b { font-size: 15px; font-weight: 650; }
+.sm-tendina-voce span { font-size: 12.5px; color: rgba(250, 246, 244, 0.7); line-height: 1.35; }
+.sm-tendina-voce:hover, .sm-tendina-voce:focus-visible { background: rgba(250, 246, 244, 0.1); outline: none; }
+.sm-tendina-tutto { margin-top: 4px; padding: 10px 12px; border-top: 1px solid rgba(250, 246, 244, 0.14); font-size: 13.5px; font-weight: 700; color: var(--f2); text-decoration: none; border-radius: 0 0 14px 14px; }
+.sm-tendina-tutto:hover, .sm-tendina-tutto:focus-visible { background: rgba(250, 246, 244, 0.08); outline: none; }
+.sm-nav-presto { display: inline-flex; align-items: center; gap: 6px; cursor: default; color: rgba(250, 246, 244, 0.62); }
+.sm-nav-presto:hover { background: none; }
+.sm-nav-presto small, .sm-nav-menu-presto small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: rgba(235, 195, 166, 0.2); color: var(--f2); }
+@media (min-width: 761px) and (max-width: 900px) { .sm-nav-link { padding: 7px 9px; font-size: 13.5px; } .sm-nav-presto small { display: none; } }
+.sm-nav-menu { max-height: calc(100svh - 96px); overflow-y: auto; overscroll-behavior: contain; }
+.sm-nav-gruppo { display: grid; padding: 6px 0 4px; border-top: 1px solid var(--riga); }
+.sm-nav-gruppo-nome { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); padding: 8px 18px 2px; }
+.sm-nav-menu .sm-nav-gruppo a { font-size: 17px; padding: 10px 18px; }
+.sm-nav-menu .sm-nav-gruppo a.sm-nav-tutto { font-size: 14px; font-weight: 700; color: var(--terra); }
+.sm-nav-menu-presto { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 500; color: var(--grigio); padding: 12px 18px; border-top: 1px solid var(--riga); }
+.sm-nav-menu-presto small { background: var(--accento-tenue); color: var(--f5); }
+/* l'hamburger al telefono (5/12/2026, Federico: «vedo da mobile l'hamburger un po' troppo laterale»): la pillola gli lascia
+   lo stesso respiro del logo a sinistra, e il segno sta al centro di un bersaglio di 44 px */
+@media (max-width: 760px) {
+  .sm-nav-pill { padding: 6px 8px 6px 16px; gap: 6px; }
+  .sm-nav-burger { margin: 0 0 0 2px; padding: 0; width: 44px; min-width: 44px; height: 44px; border-radius: 999px; }
+  .sm-nav-burger:hover { background: rgba(250, 246, 244, 0.1); }
+  .sm-profilo + .sm-nav-cta { margin-left: 4px; }
+}
+@media (max-width: 340px) { .sm-nav-pill { padding-left: 12px; padding-right: 6px; gap: 2px; } }
+/* con l'icona del profilo sempre in testata (5/12/2026) al telefono c'è meno posto: logo, profilo, «Fai il test» e menu
+   stanno nella pillola da 320 in su, senza che l'hamburger esca dal bordo */
+@media (max-width: 420px) {
+  .sm-nav-pill { padding: 6px 6px 6px 14px; gap: 4px; }
+  .sm-nav-logo { margin-right: 0; }
+  .sm-nav-logo .logo-segno { height: 19px; width: auto; }
+  .sm-nav-cta { padding: 8px 12px; font-size: 13px; }
+  .sm-profilo-bottone { width: 38px; height: 38px; }
+  .sm-nav-burger { width: 42px; min-width: 42px; }
+}
+@media (max-width: 360px) {
+  .sm-nav-pill { padding-left: 12px; gap: 3px; }
+  .sm-nav-logo .logo-segno { height: 16px; }
+  .sm-nav-cta { padding: 7px 10px; font-size: 12px; }
+  .sm-profilo-bottone { width: 36px; height: 36px; }
+  .sm-nav-burger { width: 40px; min-width: 40px; }
+}
+/* il foglio si apre dentro la testa centrata: il testo torna a sinistra */
+.ms-foglio { text-align: left; }
+/* al telefono i dati del profilo stanno in due colonne strette: etichetta, valore e matita; la nota resta nel foglio */
+@media (max-width: 560px) {
+  .ms-dati { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .ms-dato { grid-template-columns: minmax(0, 1fr) 24px; gap: 6px; padding: 12px 8px 12px 12px; min-height: 64px; align-items: start; }
+  .ms-dato-icona, .ms-dato-nota { display: none; }
+  .ms-dato-valore { font-size: 15px; line-height: 1.3; }
+  .ms-dato .ms-matita, .ms-lucchetto { width: 24px; height: 24px; }
+}

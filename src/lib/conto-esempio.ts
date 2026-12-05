@@ -40,7 +40,8 @@ export function ioEsempio(): Io {
   ];
   const STATI = ['pubblicata', 'pubblicata', 'in_attesa'] as const;
   return {
-    persona: { email: 'giulia@esempio.it', nome: 'Giulia', cognome: 'Esempio', nome_pubblico: 'Giulia R.', ruolo: 'tester', completo: true, dal: '2026-09-02 09:14:00' },
+    persona: { email: 'giulia@esempio.it', nome: 'Giulia', cognome: 'Esempio', nome_pubblico: 'Giulia R.', ruolo: 'tester', completo: true, dal: '2026-09-02 09:14:00',
+      foto: null, password: true, google: false, telefono: true, fresca: false },
     consensi: { promemoria: true },
     risultati: [
       { id: 3, percorso: 'viso', risposte: {}, biotipo: bio.id, titolo: bio.titolo, fatto_il: `${settimane[7]} 08:40:00` },

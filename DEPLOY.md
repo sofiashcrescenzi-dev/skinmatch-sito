@@ -103,3 +103,20 @@ squadra i suoi rapporti. `scripts/admin/vendite.py` scarica ogni mattina le vend
 
 Consiglio: collegare il repository a **Workers Builds** (Cloudflare → Workers → skinmatch-sito → Settings →
 Builds → Connect) rende il deploy automatico a ogni push, senza dipendere dal Mac.
+
+## 7. Il mio Skinmatch: account, accesso e posta (dal 2026-12-05)
+
+- Database **D1 `skinmatch-utenti`** (binding `UTENTI`, giurisdizione UE), schema in `scripts/utenti/schema.sql`.
+  Sui database che esistono già le colonne nuove si aggiungono con `python3 scripts/utenti/migra.py skinmatch-utenti --remote`
+  (solo aggiunte, mai DROP; si può rilanciare). Integration: `skinmatch-utenti-integration --remote --env integration`.
+- **Accesso**: Google (client OAuth di Skinmatch, lo stesso di YouTube: il ritorno è `https://skinmatch.it/api/collega/google`,
+  lo stato `conto.` lo distingue dal canale) oppure email: link e codice di sei cifre la prima volta e per «Password dimenticata»,
+  poi email e password. API in `worker/conto.js`.
+- **Posta**: da `info@skinmatch.it` via **Zoho SMTP** (`worker/posta.js`, `smtppro.zoho.eu:465`). skinmatch.it ha MX, SPF e
+  DKIM di Zoho.
+- **Segreti del Worker** (mai nel repository): `SMTP_UTENTE` e `SMTP_PASSWORD` (gli stessi `ZOHO_LOGIN` e `ZOHO_PASSWORD_APP`
+  di `~/.skinmatch-segreti.env`: se la password per le app di Zoho cambia, va ricaricata anche qui con `npx wrangler secret put`),
+  `PASSWORD_PEPE` (il «pepe» delle password: **mai cambiarlo**, le password salvate smetterebbero di valere),
+  `TELEFONO_SALE`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`.
+- **Apertura**: `impostazioni.aperto = 'si'` in `skinmatch-utenti` (admin › Iscritti). Con `no` entrano solo Federico, Sofia e
+  la tabella `tester`.

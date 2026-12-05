@@ -9,7 +9,7 @@ import { prodottoPerId } from '@/lib/catalogo';
 // segnalazioni, la posta di prova (i link d'accesso finché l'invio email non è attivo) e l'interruttore per aprire.
 // Le API stanno in worker/conto.js (adminConto).
 type Riepilogo = {
-  aperto: boolean; invioEmail: boolean; telefonoPronto: boolean;
+  aperto: boolean; invioEmail: boolean; telefonoPronto: boolean; passwordPronta?: boolean; googlePronto?: boolean;
   numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number } | null;
   stati: { stato: string; n: number }[];
   coda: { id: number; prodotto: string; pallini: number; testo: string; pelle: string | null; eta: string | null; creata_il: string; modificata_il: string | null; nome_pubblico: string; pubblicate: number }[];
@@ -47,10 +47,12 @@ export default function Iscritti() {
         <div><b>{stato.pubblicata || 0}</b><span>recensioni pubblicate</span></div>
       </section>
 
-      {(!d.invioEmail || !d.telefonoPronto) && (
+      {(!d.invioEmail || !d.telefonoPronto || d.passwordPronta === false || d.googlePronto === false) && (
         <section className="carta pila" style={{ ['--gap' as string]: '6px' }}>
           <b>Cosa manca prima dell&apos;apertura</b>
-          {!d.invioEmail && <p className="piccolo">L&apos;invio email non è attivo: i link d&apos;accesso finiscono nella posta di prova qui sotto. Serve il dominio skinmatch.it abilitato all&apos;invio di Cloudflare (piano a pagamento, 5 $ al mese).</p>}
+          {!d.invioEmail && <p className="piccolo">L&apos;invio email non è attivo: mancano i segreti SMTP_UTENTE e SMTP_PASSWORD del Worker (la casella Zoho di info@skinmatch.it). In prova i link finiscono nella posta di prova qui sotto; ad area aperta l&apos;iscrizione con l&apos;email si ferma.</p>}
+          {d.passwordPronta === false && <p className="piccolo">Manca il segreto PASSWORD_PEPE del Worker: senza, nessuno crea la password né entra con l&apos;email.</p>}
+          {d.googlePronto === false && <p className="piccolo">Mancano GOOGLE_CLIENT_ID e GOOGLE_CLIENT_SECRET: «Continua con Google» rimanda all&apos;email.</p>}
           {!d.telefonoPronto && <p className="piccolo">Manca il segreto TELEFONO_SALE del Worker: senza, il profilo non si completa.</p>}
         </section>
       )}
@@ -121,7 +123,7 @@ export default function Iscritti() {
         <h2 className="titolo-3">{d.aperto ? 'Chiudi Il mio Skinmatch' : 'Apri Il mio Skinmatch a tutti'}</h2>
         <p className="piccolo">{d.aperto
           ? 'Chiudendo, entrano di nuovo solo Federico, Sofia e chi prova; gli account restano.'
-          : 'Aprendo, chiunque può iscriversi e le recensioni si vedono anche da fuori (per la voce nel menu serve anche il cambio APERTO_A_TUTTI nel codice). Prima: invio email attivo, termini e privacy letti.'}</p>
+          : 'Aprendo, chiunque può iscriversi con Google o con l\'email e le recensioni si vedono anche da fuori. Prima: invio email attivo, termini e privacy letti.'}</p>
         {!apri ? <div><button type="button" className="bottone secondario" onClick={() => setApri(true)}>{d.aperto ? 'Chiudi…' : 'Apri…'}</button></div> : (
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="bottone" onClick={() => { fai('aperto', { aperto: !d.aperto }, d.aperto ? 'Chiuso.' : 'Aperto.'); setApri(false); }}>{d.aperto ? 'Sì, chiudi' : 'Sì, apri a tutti'}</button>

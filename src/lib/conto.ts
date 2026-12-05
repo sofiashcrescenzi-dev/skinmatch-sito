@@ -4,11 +4,14 @@
 // l'account sta in conto-risultato.ts.
 type Risposte = Record<string, string | string[]>;
 
-// ⚠️ IN PROVA: finché è false, la voce nel menu, il bottone sul risultato e le recensioni sulle schede compaiono solo a
-// chi è già dentro (il cookie sm_dentro). Il giorno dell'apertura (lo decide Federico in admin › Iscritti) diventa true.
-// Nell'ambiente integration (integration.skinmatch.it, dietro Cloudflare Access) l'area è aperta a chi entra: la build
-// di prova si fa con NEXT_PUBLIC_AMBIENTE=integration (28/11/2026). Sul sito vero la variabile non c'è e resta false.
-export const APERTO_A_TUTTI = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
+// ⚠️ APERTO (5/12/2026, Federico: «dobbiamo portare online ciò che c'è in integration, contando che va attivato il
+// database per gli account degli utenti»): l'icona del profilo, il bottone sul risultato e le recensioni sulle schede si
+// vedono da tutti. Chi può entrare lo decide ancora il server (impostazioni.aperto in skinmatch-utenti, admin › Iscritti).
+export const APERTO_A_TUTTI = true;
+// l'ambiente di prova (integration.skinmatch.it, dietro Cloudflare Access, build con NEXT_PUBLIC_AMBIENTE=integration):
+// lì si vedono i dati d'esempio e, se la posta non parte, link e codice sullo schermo. Google lì non c'è: il ritorno
+// registrato nel client OAuth è skinmatch.it.
+export const PROVA = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 
 // le risposte sanitarie restano nel telefono (le stesse di worker/conto.js, SANITARIE)
 export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta']);
@@ -34,11 +37,12 @@ export async function api<T>(via: string, corpo?: unknown): Promise<T & Partial<
   }
 }
 
-export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; completo: boolean; ruolo: string } | null };
+export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; nome?: string | null; completo: boolean; ruolo: string; foto?: string | null } | null };
 export type Recensione = { id: number; pallini: number; testo: string; pelle: string | null; eta: string | null; creata_il: string; modificata_il: string | null; nome_pubblico: string };
 export type MiaRecensione = { pallini: number; testo: string; stato: 'in_attesa' | 'pubblicata' | 'rifiutata' | 'tolta'; motivo: string | null };
 export type Io = {
-  persona: { email: string; nome: string | null; cognome: string | null; nome_pubblico: string | null; ruolo: string; completo: boolean; dal: string };
+  persona: { email: string; nome: string | null; cognome: string | null; nome_pubblico: string | null; ruolo: string; completo: boolean; dal: string;
+    foto: string | null; password: boolean; google: boolean; telefono: boolean; fresca: boolean };
   consensi: Record<string, boolean>;
   risultati: { id: number; percorso: 'viso' | 'cute'; risposte: Risposte; biotipo: string | null; titolo: string | null; fatto_il: string }[];
   routine: { momento: 'mattina' | 'pranzo' | 'sera' | 'settimana'; ordine: number; prodotto: string; passo: string | null; ogni: string | null }[];
@@ -52,4 +56,13 @@ export const data = (s: string | null | undefined, conAnno = false) => {
   if (!s) return '';
   const d = new Date(s.includes('T') ? s : s.replace(' ', 'T') + 'Z');
   return d.toLocaleDateString('it-IT', conAnno ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long' });
+};
+
+// la foto del profilo: l'indirizzo cambia quando cambia la foto (la risposta si tiene in cache a lungo)
+export const fotoProfilo = (il: string | null | undefined) => (il ? `/api/conto/foto?v=${encodeURIComponent(il)}` : null);
+// le iniziali per il cerchio, quando la foto non c'è
+export const iniziali = (nome?: string | null, cognome?: string | null, pubblico?: string | null) => {
+  const parti = [nome, cognome].filter(Boolean) as string[];
+  const base = parti.length ? parti : String(pubblico || '').split(/[\s._-]+/).filter(Boolean);
+  return base.slice(0, 2).map((x) => x[0]?.toUpperCase() || '').join('') || 'S';
 };

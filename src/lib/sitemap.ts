@@ -18,7 +18,7 @@ type Voce = { url: string; lastmod?: string; immagini?: string[] };
 
 export const FILE: Record<string, () => Voce[]> = {
   'pagine.xml': () => [
-    ...['', '/test', '/biotipi', '/integratori', '/glossario', '/chi-siamo', ...(completo() ? ['/privacy', '/cookie', '/note-legali'] : [])]
+    ...['', '/test', '/biotipi', '/integratori', '/glossario', '/chi-siamo', ...(completo() ? ['/privacy', '/cookie', '/note-legali', '/termini', '/recensioni'] : [])]
       .map((p) => ({ url: `${BASE}${p}` })),
     ...BIOTIPI.map((b) => ({ url: `${BASE}/biotipi/${b.id}` })),
     // dal 19/11/2026: le pagine che rispondono alle ricerche (lib/percorsi.ts)
