@@ -55,6 +55,12 @@ prendi_lucchetto() {   # aspetta il turno di Agoranomos o un altro di Skinmatch 
   return 1
 }
 
+# MODELLO E IMPEGNO DEI TURNI (5/12/2026, il PO: «si va bene riorganizziamo così», dopo «possibile che finisca il max
+# praticamente domenica?»): i turni sono routine (controlli, feed, contenuti, verifiche) e vanno su Sonnet 5.5 a impegno medio;
+# la ricerca di mercato a impegno alto. Opus resta per i lavori difficili, che lancia il coordinatore. MODELLO=… e SFORZO=…
+# davanti al comando vincono su tutto.
+modello_di() { echo claude-sonnet-5-5; }
+sforzo_di() { case "$1:${COMPITO:-}" in zeno:ricerca) echo high ;; *) echo medium ;; esac; }
 lancia() {   # lancia <agente> <brief>
   [ -x "$CLAUDE" ] || { echo "Claude Code non trovato"; return 1; }
   local ag="$1" brief="$2"
@@ -67,7 +73,7 @@ lancia() {   # lancia <agente> <brief>
   [ -n "${DENTRO_SETTIMANA:-}" ] || prendi_lucchetto 36 || { salta "lucchetto occupato da 3 ore"; return 3; }
   local t; for t in 1 2 3 4 5 6 7; do curl -s -m 8 -o /dev/null https://api.anthropic.com && break; [ "$t" = 7 ] && { salta "niente rete"; return 3; }; sleep 300; done
   local out="$Q/.turno-$$.out"
-  cd "$HOME" && "$CLAUDE" -p "$brief" --agent "$ag" --model "${MODELLO:-claude-opus-5-5}" --effort "${SFORZO:-xhigh}" --permission-mode auto \
+  cd "$HOME" && "$CLAUDE" -p "$brief" --agent "$ag" --model "${MODELLO:-$(modello_di "$ag")}" --effort "${SFORZO:-$(sforzo_di "$ag")}" --permission-mode auto \
     --add-dir "$SM_DIR" 2>&1 | tee "$out"
   local codice=${PIPESTATUS[0]}
   if grep -qE "hit your [a-z0-9-]+ limit|Can't reach the API|ENOTFOUND|rate_limit" "$out"; then
