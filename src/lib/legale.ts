@@ -59,6 +59,8 @@ Il test degli integratori non si salva nell'account. Le recensioni sono pubblich
 
 **Per quanto.** Finché tieni l'account. Da Il mio Skinmatch › Dati e privacy puoi scaricare tutti i tuoi dati in un file e cancellare l'account: la cancellazione è immediata e comprende foto, routine, diario, recensioni e il collegamento con Google. I link e i codici valgono 20 minuti; le sessioni 60 giorni; i tentativi di accesso 24 ore. Per cambiare l'email dell'account, o per qualsiasi richiesta sui tuoi dati, scrivi a ${email()}.
 
+**Il Salone.** Se scrivi nel Salone, i tuoi post e le tue risposte li leggono gli altri iscritti, con il tuo nome pubblico; alcune discussioni scelte da noi (con una risposta scelta e senza dati di salute) si possono leggere anche senza account. Ti chiediamo di non scrivere dati di salute; se lo fai, al primo post ci dai il consenso esplicito a conservarli finché non li cancelli (art. 9.2.a GDPR), e i testi con parole di salute li leggiamo prima di pubblicarli. Teniamo anche le segnalazioni e le decisioni di moderazione, con il motivo. Togli quello che hai scritto quando vuoi; cancellando l'account sparisce tutto.
+
 **Età.** L'account è per chi ha almeno 18 anni.
 
 ## Perché e su quale base
@@ -209,6 +211,13 @@ Il test, i profili della pelle, le routine e le recensioni sono informazioni cos
 - Racconta la tua esperienza con il prodotto. **Non sono ammesse**: recensioni false o di prodotti che non hai usato; recensioni scritte per conto di un marchio o di un negozio, o in cambio di soldi, prodotti o sconti non dichiarati; offese, contenuti discriminatori o volgari; dati personali tuoi o di altri; link, indirizzi e numeri di telefono; diagnosi o consigli medici presentati come certi.
 - Come le controlliamo è spiegato in [questa pagina](/recensioni).
 - Scrivendo una recensione ci permetti di mostrarla su skinmatch.it e nei suoi canali, con il tuo nome pubblico, il tipo di pelle e la fascia d'età del tuo profilo, finché non la togli.
+
+## Il Salone
+
+- È lo spazio degli iscritti: Domande, Storie, Prodotti alla prova e Lo chiedo al medico. Valgono le sue regole, che trovi in cima al Salone: niente diagnosi né cure, niente farmaci con ricetta, niente pubblicità, rispetto per la pelle degli altri.
+- I primi post di ogni iscritto, e quelli con parole di salute, li leggiamo prima di pubblicarli.
+- Le risposte dei medici sono informazioni generali: non sono una diagnosi, una cura o un consulto, e non sostituiscono una visita.
+- Scrivendo ci permetti di mostrare il tuo testo agli iscritti con il tuo nome pubblico e, per le discussioni che scegliamo di aprire, a chiunque, finché non lo togli.
 
 ## Segnalazioni e decisioni
 

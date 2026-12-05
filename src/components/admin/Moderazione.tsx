@@ -23,7 +23,8 @@ export const MOTIVI = [
 const nomeProdotto = (id: string) => { const p = prodottoPerId(id); return p ? `${p.brand} · ${p.name}` : id; };
 
 type Rec = { id: number; prodotto: string; pallini: number; testo: string; stato: string; motivo: string | null; creata_il: string; modificata_il: string | null; nome_pubblico: string; persona: string; segnalate: number; note: number };
-type Post = { id: number; titolo: string | null; testo: string; stato: string; motivo: string | null; creato_il: string; stanza: string | null; nome_pubblico: string; persona: string; segnalate: number };
+type Post = { id: number; titolo: string | null; testo: string; stato: string; motivo: string | null; creato_il: string; stanza: string | null; nome_pubblico: string; persona: string; segnalate: number; scelta?: number | null; sanitario?: number; pubblico?: number };
+type Risp = { id: number; post: number; testo: string; stato: string; sanitario: number; creato_il: string; titolo: string; nome_pubblico: string };
 
 function Azioni({ attivo, onAzione }: { attivo: boolean; onAzione: (stato: 'pubblica' | 'sospendi' | 'elimina', motivo?: string) => Promise<void> }) {
   const [aperto, setAperto] = useState<'' | 'sospendi' | 'elimina'>('');
@@ -64,9 +65,10 @@ export default function Moderazione({ vista }: { vista: 'recensioni' | 'post' | 
   const statoPost = vista === 'coda' ? 'in_revisione' : sospese ? 'sospeso' : 'pubblicato';
   const rec = useApi<{ recensioni: Rec[] }>(vista === 'post' ? null : `/api/admin/conto/recensioni?stato=${statoRec}`);
   const post = useApi<{ post: Post[]; salone: boolean }>(vista === 'recensioni' ? null : `/api/admin/conto/post?stato=${statoPost}`);
+  const risp = useApi<{ risposte: Risp[] }>(vista === 'coda' ? '/api/admin/conto/risposte?stato=in_revisione' : null);
   const [msg, setMsg] = useState('');
   const fai = async (via: string, corpo: unknown, ok: string) => {
-    try { await invia(`/api/admin/conto/${via}`, corpo); setMsg(ok); rec.ricarica(); post.ricarica(); } catch (e) { setMsg((e as Error).message); }
+    try { await invia(`/api/admin/conto/${via}`, corpo); setMsg(ok); rec.ricarica(); post.ricarica(); risp.ricarica(); } catch (e) { setMsg((e as Error).message); }
   };
   const titolo = { recensioni: 'Recensioni attive', post: 'Post attivi', coda: 'Da rivedere' }[vista];
   const sotto = {
@@ -123,8 +125,28 @@ export default function Moderazione({ vista }: { vista: 'recensioni' | 'post' | 
               {x.titolo && <b>{x.titolo}</b>}
               <p className="mod-testo">{x.testo}</p>
               {x.motivo && <p className="piccolo">Motivo: {x.motivo}</p>}
+              {x.sanitario ? <p className="piccolo">Il filtro ha trovato parole di salute: guarda bene prima di pubblicare.</p> : null}
               {vista === 'coda' && <div className="ms-riga"><button type="button" className="bottone" onClick={() => fai('post-stato', { id: x.id, stato: 'pubblicato' }, 'Pubblicato.')}>Pubblica</button></div>}
+              {vista === 'post' && !sospese && (
+                <label className="ms-spunta"><input type="checkbox" checked={!!x.pubblico} disabled={!x.scelta || !!x.sanitario} onChange={(e) => fai('post-pubblico', { id: x.id, pubblico: e.target.checked }, e.target.checked ? 'Ora si legge anche da fuori.' : 'Di nuovo solo per gli iscritti.')} />
+                  <span>Leggibile da tutti (S11){!x.scelta ? ' · serve la risposta scelta' : x.sanitario ? ' · ha parole di salute' : ''}{x.pubblico ? <> · <a className="link" href={`/salone/d/${x.id}`} target="_blank" rel="noopener">apri</a></> : null}</span></label>
+              )}
               <Azioni attivo={vista === 'coda' || !sospese} onAzione={(a, m) => fai('post-stato', { id: x.id, stato: a === 'elimina' ? 'tolto' : a === 'sospendi' ? 'sospeso' : 'pubblicato', motivo: m }, 'Fatto.')} />
+            </article>
+          ))}
+        </section>
+      )}
+      {vista === 'coda' && post.dati?.salone && (
+        <section className="pila" style={{ ['--gap' as string]: '10px' }}>
+          <h2 className="titolo-3">Risposte del Salone ({risp.dati?.risposte.length || 0})</h2>
+          {!risp.caricando && !(risp.dati?.risposte.length) && <Vuoto>Nessuna risposta da rivedere.</Vuoto>}
+          {(risp.dati?.risposte || []).map((x) => (
+            <article key={x.id} className="carta pila mod-voce" style={{ ['--gap' as string]: '8px' }}>
+              <span className="piccolo"><b>{x.nome_pubblico}</b> · {quando(x.creato_il)} · su «{x.titolo}»</span>
+              <p className="mod-testo">{x.testo}</p>
+              {x.sanitario ? <p className="piccolo">Il filtro ha trovato parole di salute.</p> : null}
+              <div className="ms-riga"><button type="button" className="bottone" onClick={() => fai('risposta-stato', { id: x.id, stato: 'pubblicato' }, 'Pubblicata.')}>Pubblica</button></div>
+              <Azioni attivo onAzione={(a, m) => fai('risposta-stato', { id: x.id, stato: a === 'elimina' ? 'rifiutato' : a === 'sospendi' ? 'sospeso' : 'pubblicato', motivo: m }, 'Fatto.')} />
             </article>
           ))}
         </section>

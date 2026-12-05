@@ -658,6 +658,13 @@ export async function conto(req, env, url) {
   if (via === 'conto/elimina' && req.method === 'POST') {
     if (corpo.conferma !== 'ELIMINA') return json({ errore: 'Scrivi ELIMINA per confermare.' }, 400);
     await DB.prepare('DELETE FROM saltati WHERE persona = ?1').bind(io.id).run().catch(() => {});   // la tabella può non esserci ancora
+    // il Salone (5/12/2026): tutto quello che ha scritto, «cancella tutto con un tasto»; le tabelle ci sono solo dove c'è il Salone
+    await DB.batch([
+      DB.prepare('DELETE FROM salone_utili WHERE persona = ?1 OR risposta IN (SELECT id FROM salone_risposte WHERE persona = ?1)').bind(io.id),
+      DB.prepare('DELETE FROM salone_risposte WHERE persona = ?1 OR post IN (SELECT id FROM salone_post WHERE persona = ?1)').bind(io.id),
+      DB.prepare('DELETE FROM salone_post WHERE persona = ?1').bind(io.id),
+      DB.prepare('DELETE FROM salone_segnalazioni WHERE da = ?1').bind(io.id),
+    ]).catch(() => {});
     await DB.batch(['risultati', 'routine', 'diario', 'recensioni', 'consensi', 'sessioni', 'accessi', 'foto_profilo', 'telegram_codici', 'promemoria_inviati', 'note_account'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))
       .concat([DB.prepare('DELETE FROM link_email WHERE email = ?1').bind(io.email), DB.prepare('DELETE FROM tentativi_accesso WHERE email = ?1').bind(io.email),
         DB.prepare('DELETE FROM posta_prova WHERE a = ?1').bind(io.email), DB.prepare('DELETE FROM persone WHERE id = ?1').bind(io.id)]));
@@ -756,7 +763,7 @@ export async function adminConto(req, env, via, corpo, email) {
   // I POST DEL SALONE: le tabelle nascono con Il Salone (in integration); finché non ci sono, le liste sono vuote
   if (via === 'post') {
     const stato = ['pubblicato', 'sospeso', 'in_revisione', 'tolto'].includes(new URL(req.url).searchParams.get('stato')) ? new URL(req.url).searchParams.get('stato') : 'pubblicato';
-    const post = await tutti(`SELECT x.id, x.titolo, x.testo, x.stato, x.motivo, x.creato_il, x.stanza, p.nome_pubblico, p.id AS persona,
+    const post = await tutti(`SELECT x.id, x.titolo, x.testo, x.stato, x.motivo, x.creato_il, x.stanza, x.scelta, x.sanitario, x.pubblico, p.nome_pubblico, p.id AS persona,
       (SELECT COUNT(*) FROM salone_segnalazioni s WHERE s.post = x.id AND s.stato = 'aperta') AS segnalate
       FROM salone_post x JOIN persone p ON p.id = x.persona WHERE x.stato = ?1 ORDER BY x.creato_il DESC LIMIT 300`, stato).catch(() => []);
     return json({ post, salone: post.length > 0 || !!(await DB.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'salone_post'").first()) });
@@ -770,6 +777,33 @@ export async function adminConto(req, env, via, corpo, email) {
     if (!x) return json({ errore: 'post non trovato' }, 404);
     await DB.prepare("UPDATE salone_post SET stato = ?1, motivo = ?2, deciso_da = ?3, deciso_il = datetime('now') WHERE id = ?4").bind(stato, stato === 'pubblicato' ? null : motivo, email, id).run();
     if (stato !== 'pubblicato') await DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(x.persona, `post ${id} ${stato}`, motivo, email).run();
+    return json({ ok: true });
+  }
+
+  if (via === 'risposte') {
+    const stato = ['pubblicato', 'sospeso', 'in_revisione'].includes(new URL(req.url).searchParams.get('stato')) ? new URL(req.url).searchParams.get('stato') : 'in_revisione';
+    const risposte = await tutti(`SELECT r.id, r.post, r.testo, r.stato, r.motivo, r.sanitario, r.creato_il, x.titolo, p.nome_pubblico, p.id AS persona
+      FROM salone_risposte r JOIN salone_post x ON x.id = r.post JOIN persone p ON p.id = r.persona WHERE r.stato = ?1 ORDER BY r.creato_il LIMIT 300`, stato).catch(() => []);
+    return json({ risposte });
+  }
+  if (via === 'risposta-stato' && req.method === 'POST') {
+    const id = Number(corpo?.id) || 0, stato = String(corpo?.stato || '');
+    if (!['pubblicato', 'sospeso', 'tolto', 'rifiutato'].includes(stato)) return json({ errore: 'stato sconosciuto' }, 400);
+    const motivo = pulito(corpo?.motivo, 300);
+    if (stato !== 'pubblicato' && motivo.length < 3) return json({ errore: 'Scegli o scrivi il motivo: chi ha scritto lo vede.' }, 400);
+    const x = await DB.prepare('SELECT persona FROM salone_risposte WHERE id = ?1').bind(id).first().catch(() => null);
+    if (!x) return json({ errore: 'risposta non trovata' }, 404);
+    await DB.prepare("UPDATE salone_risposte SET stato = ?1, motivo = ?2, deciso_da = ?3, deciso_il = datetime('now') WHERE id = ?4").bind(stato, stato === 'pubblicato' ? null : motivo, email, id).run();
+    if (stato !== 'pubblicato') await DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(x.persona, `risposta ${id} ${stato}`, motivo, email).run();
+    return json({ ok: true });
+  }
+  // S11: una discussione si apre in lettura pubblica solo con una risposta scelta e senza parole di salute
+  if (via === 'post-pubblico' && req.method === 'POST') {
+    const id = Number(corpo?.id) || 0;
+    const x = await DB.prepare("SELECT scelta, sanitario FROM salone_post WHERE id = ?1 AND stato = 'pubblicato'").bind(id).first().catch(() => null);
+    if (!x) return json({ errore: 'post non trovato' }, 404);
+    if (corpo?.pubblico && (!x.scelta || x.sanitario)) return json({ errore: 'Si apre a tutti solo una discussione con la risposta scelta e senza parole di salute.' }, 400);
+    await DB.prepare('UPDATE salone_post SET pubblico = ?1 WHERE id = ?2').bind(corpo?.pubblico ? 1 : 0, id).run();
     return json({ ok: true });
   }
 

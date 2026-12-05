@@ -14,6 +14,7 @@
 
 import { mcp, schedaServer } from './mcp.js';
 import { conto, adminConto, googleRitorno, chiE, telegramWebhook, giroPromemoria, paginaDisiscrizione } from './conto.js';
+import { salone, discussionePubblica } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import test from '../src/data/test.json';
@@ -118,6 +119,16 @@ async function servi(req, env, ctx) {
     const r = await env.ASSETS.fetch(req);
     const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, follow');
     return new Response(r.body, { status: r.status, headers: h });
+  }
+  // IL SALONE (5/12/2026, prima versione in integration: worker/salone.js). Le API vogliono la sessione; la pagina del
+  // Salone si apre solo con la sessione, come Il mio Skinmatch; /salone/d/<id> è la lettura pubblica scelta dall'admin (S11)
+  if (p.startsWith('/api/salone/')) {
+    try { return await salone(req, env, url); } catch (e) { return json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
+  }
+  if (p.startsWith('/salone/d/')) return discussionePubblica(req, env, url);
+  if ((p === '/salone' || p.startsWith('/salone/') || p.startsWith('/__next.') && p.includes('.salone.')) && env.AMBIENTE !== 'integration') {
+    const io = env.UTENTI ? await chiE(req, env).catch(() => null) : null;
+    if (!io) return new Response(null, { status: 302, headers: { location: '/accedi', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
   }
   // il bot Telegram dei promemoria (5/12/2026): Telegram chiama qui col segreto nell'intestazione (worker/conto.js)
   if (p === '/api/telegram') return telegramWebhook(req, env);

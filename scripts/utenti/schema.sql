@@ -221,3 +221,50 @@ CREATE TABLE IF NOT EXISTS note_account (
   il TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS note_account_persona ON note_account (persona, il);
+
+-- ——— IL SALONE (5/12/2026, prima versione, solo in integration finché il PO non dice sì: worker/salone.js) ———
+CREATE TABLE IF NOT EXISTS salone_post (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  persona TEXT NOT NULL,
+  stanza TEXT NOT NULL,                      -- domande | storie | prodotti | medico
+  titolo TEXT NOT NULL,
+  testo TEXT NOT NULL,
+  stato TEXT NOT NULL DEFAULT 'in_revisione', -- in_revisione | pubblicato | sospeso | tolto | rifiutato
+  motivo TEXT,                               -- perché è stato sospeso o tolto: lo vede chi ha scritto (DSA, art. 17)
+  deciso_da TEXT,
+  deciso_il TEXT,
+  sanitario INTEGER NOT NULL DEFAULT 0,      -- il filtro ha trovato parole di salute (S3)
+  scelta INTEGER,                            -- la «Risposta scelta» da chi ha chiesto (S9)
+  pubblico INTEGER NOT NULL DEFAULT 0,       -- leggibile da tutti (S11): lo decide l'admin
+  creato_il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS salone_post_stanza ON salone_post (stanza, stato, creato_il);
+CREATE TABLE IF NOT EXISTS salone_risposte (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post INTEGER NOT NULL,
+  persona TEXT NOT NULL,
+  testo TEXT NOT NULL,
+  stato TEXT NOT NULL DEFAULT 'in_revisione',
+  motivo TEXT,
+  deciso_da TEXT,
+  deciso_il TEXT,
+  sanitario INTEGER NOT NULL DEFAULT 0,
+  medico INTEGER NOT NULL DEFAULT 0,         -- la risposta del medico, in «Lo chiedo al medico»
+  creato_il TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS salone_risposte_post ON salone_risposte (post, stato);
+CREATE TABLE IF NOT EXISTS salone_utili (
+  persona TEXT NOT NULL,
+  risposta INTEGER NOT NULL,
+  il TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (persona, risposta)
+);
+CREATE TABLE IF NOT EXISTS salone_segnalazioni (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post INTEGER,
+  risposta INTEGER,
+  da TEXT,
+  motivo TEXT NOT NULL,
+  stato TEXT NOT NULL DEFAULT 'aperta',
+  il TEXT NOT NULL DEFAULT (datetime('now'))
+);
