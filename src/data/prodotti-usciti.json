@@ -139,6 +139,12 @@
    "slug": "integratore-citrato",
    "uscito": "2026-12-03"
   },
+  "lk-242305": {
+   "brand": "Eucerin",
+   "name": "Hyaluron Filler Crema",
+   "slug": "crema-hyaluron-filler",
+   "uscito": "2026-12-05"
+  },
   "lk-242335": {
    "brand": "Eucerin",
    "name": "Hyaluron Filler + Elasticity Contorno occhi",
@@ -175,6 +181,12 @@
    "slug": "crema-hydragenist",
    "uscito": "2026-12-01"
   },
+  "lk-317064": {
+   "brand": "Lierac",
+   "name": "Hydragenist Crema",
+   "slug": "crema-hydragenist",
+   "uscito": "2026-12-05"
+  },
   "lk-317339": {
    "brand": "Olaplex",
    "name": "N.4, Shampoo intensivo ristrutturante per capelli",
@@ -192,6 +204,18 @@
    "name": "Toleriane",
    "slug": "detergente-toleriane",
    "uscito": "2026-11-30"
+  },
+  "lk-354510": {
+   "brand": "Clinique",
+   "name": "For Men Siero",
+   "slug": "siero-men-concentrato-massimo",
+   "uscito": "2026-12-05"
+  },
+  "lk-370111": {
+   "brand": "Filorga",
+   "name": "Ncef",
+   "slug": "crema-ncef",
+   "uscito": "2026-12-05"
   },
   "lk-386658": {
    "brand": "Eucerin",
@@ -343,6 +367,12 @@
    "slug": "siero-tricoage-50",
    "uscito": "2026-12-01"
   },
+  "lk-776190": {
+   "brand": "Lazartigue",
+   "name": "Clear Regul",
+   "slug": "shampoo-clear-regul",
+   "uscito": "2026-12-05"
+  },
   "lk-784736": {
    "brand": "Bioscalin",
    "name": "Nova Genina",
@@ -421,6 +451,12 @@
    "slug": "crema-solare-epigenetic-hyaluron-filler",
    "uscito": "2026-11-30"
   },
+  "lk-919306": {
+   "brand": "Uriage",
+   "name": "Age Lift Contorno occhi",
+   "slug": "crema-age-lift",
+   "uscito": "2026-12-05"
+  },
   "nh-700": {
    "brand": "Swisscare",
    "name": "Rinova Derm",
@@ -445,6 +481,12 @@
    "slug": "crema-midnight-blue-calming-tube",
    "uscito": "2026-12-03"
   },
+  "sv-34968": {
+   "brand": "Dear, Klairs",
+   "name": "Dear, Klairs Fundamental Nourishing Butter",
+   "slug": "contorno-occhi-fundamental-nourishing-eye",
+   "uscito": "2026-12-05"
+  },
   "sv-36756": {
    "brand": "COSRX",
    "name": "Whitehead Power Liquid",
@@ -456,6 +498,12 @@
    "name": "Dear, Klairs Rich Moist Soothing Sheet",
    "slug": "maschera-rich-moist-soothing-sheet",
    "uscito": "2026-12-04"
+  },
+  "sv-50936": {
+   "brand": "Dear, Klairs",
+   "name": "Dear, Klairs Freshly Juiced Maschera",
+   "slug": "maschera-freshly-juiced-vitamin-mask",
+   "uscito": "2026-12-05"
   },
   "sv-52000": {
    "brand": "COSRX",
