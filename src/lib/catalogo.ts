@@ -77,7 +77,7 @@ const voto = (p: Product, b: ConBisogni) => {
 export function prodottiPer(b: ConBisogni, quanti = 6): Prodotto[] {
   const per: Record<string, number> = {};
   const delicato = eDelicato(b);
-  return PRODOTTI.filter((p) => CATEGORIE_AREA[b.area]?.includes(p.category) && !['cerotti', 'maschere', 'occhi'].includes(p.category))
+  return PRODOTTI.filter((p) => CATEGORIE_AREA[b.area]?.includes(p.category) && !['cerotti', 'maschere', 'occhi'].includes(p.category) && !p.sottoEsame)
     // un profilo delicato: solo i prodotti della sua regola, prima i più adatti; gli altri biotipi mai un prodotto
     // che i dati marcano «non per pelli sensibili» se il biotipo lo è
     .filter((p) => (delicato ? delicatoPer(p, b.id!) !== undefined : !(b.bisogni.pelle?.includes('sensibile') && p.sensitiveSafe === false)))
@@ -99,7 +99,7 @@ export function prodottiPerCategoria(b: ConBisogni, categoria: string, quanti = 
   const c = CATALOGO.categorie.find((x) => x.id === categoria);
   if (!c) return [];
   const delicato = eDelicato(b);
-  return PRODOTTI.filter((p) => inCategoria(p, c))
+  return PRODOTTI.filter((p) => inCategoria(p, c) && !p.sottoEsame)
     .filter((p) => (delicato ? delicatoPer(p, b.id!) !== undefined : !(b.bisogni.pelle?.includes('sensibile') && p.sensitiveSafe === false)))
     .map((p) => ({ p, v: voto(p, b) + (delicato ? delicatoPer(p, b.id!)! : 0) }))
     .filter((x) => (delicato ? voto(x.p, b) >= 1 || delicatoPer(x.p, b.id!)! >= 4 : x.v >= 2))

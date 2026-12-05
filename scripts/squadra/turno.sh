@@ -5,7 +5,8 @@
 # «niente di Agoranomos per Skinmatch» (account, script, MCP). Il PO, 22/11: «sì», spostali in Skinmatch. Qui ci sono
 # solo i turni di Skinmatch; launchd li lancia con le etichette com.skinmatch.squadra.*.
 #
-#   turno.sh mattina         ogni mattina, zero token: vendite, catalogo, articoli approvati
+#   turno.sh mattina         ogni mattina, zero token: vendite, catalogo, articoli approvati; il lunedì anche gli
+#                            INCI contro gli elenchi ufficiali dell'UE (scripts/catalogo/ingredienti_ue.py)
 #   turno.sh pubblica        ogni 20 minuti, zero token: gli articoli approvati vanno online
 #   turno.sh zeno rivista    un giorno ogni due (dal 16/10/2026): un articolo per la Rivista
 #   turno.sh zeno novita     il lunedì: le novità della settimana
@@ -85,6 +86,9 @@ case "$AGENTE${COMPITO:+-$COMPITO}" in
   #    flusso si rompe, si riaccendono con launchctl enable + bootstrap e qui si rimette «$SM/pubblica.py --approvati».
   mattina)
     # dal 4/12/2026 anche i clic delle reti (in vendite.py) e i social fermi da più di 26 ore (segnalazione in admin)
+    # il lunedì, prima del catalogo, gli INCI contro gli allegati II e III di CosIng (segnalazione 61, 5/12/2026): i
+    # vietati senza condizioni fermano il prodotto nel giro (al_sito.py), il resto va in una segnalazione in admin
+    [ "$(date +%u)" = 1 ] && python3 "$SM_DIR/scripts/catalogo/ingredienti_ue.py"
     $SM/vendite.py; $SM/social_facebook.py; $SM/controllo_social.py; python3 "$SM_DIR/scripts/catalogo/aggiorna.py" ;;
   pubblica)
     echo "turno pubblica: dal 24/11/2026 pubblica GitHub (flusso Redazione), qui non si fa niente" ;;

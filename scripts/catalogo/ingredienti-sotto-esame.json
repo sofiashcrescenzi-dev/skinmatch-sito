@@ -1,0 +1,13 @@
+{
+ "_nota": "Gli ingredienti col parere preliminare negativo dello SCCS (il comitato scientifico della Commissione europea), che gli allegati del regolamento 1223/2009 non vietano ancora. Un prodotto che ne contiene uno resta in catalogo con la riga «testo» sulla scheda, ma esce dai test, dai confronti, dalle liste e dalla ricerca (al_sito.py: fuoriTest e sottoEsame). Si aggiorna a mano quando arriva il parere definitivo: se conferma, il prodotto va in esclusi.json; se lo smentisce, la voce si toglie. Lo legge anche il controllo settimanale (ingredienti_ue.py). Segnalazione 58 di Skinmatch, sì del PO il 5/12/2026; il testo della riga lo rilegge Sofia.",
+ "ingredienti": [
+  {
+   "id": "vitamina-k-ossido",
+   "nome": "vitamina K ossido",
+   "nomi": ["PHYTONADIONE EPOXIDE", "FITONADIONE EPOSSIDO", "VITAMIN K1 OXIDE", "VITAMIN K OXIDE", "VITAMINA K1 OSSIDO", "VITAMINA K OSSIDO"],
+   "testo": "Contiene vitamina K ossido: il 4/11/2026 il comitato scientifico europeo (SCCS) l'ha giudicata non sicura nei cosmetici, in un parere preliminare. Finché non arriva quello definitivo non la proponiamo nei test né nei confronti.",
+   "fonte": "https://health.ec.europa.eu/publications/sccs-scientific-advice-safety-phytonadione-epoxide-vitamin-k1-oxide-cas-no-25486-55-9-ec-no-247-022_en",
+   "parere": "SCCS/1690/26, preliminare, 4/11/2026 (commenti fino all'11/1/2027)"
+  }
+ ]
+}

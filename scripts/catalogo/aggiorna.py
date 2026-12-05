@@ -65,6 +65,12 @@ for n in json.loads((R / 'src/data/negozi.json').read_text())['negozi']:
             print(f"feed {n['nome']} non scaricato, uso la copia:", type(e).__name__)
     if file_n.exists():
         altri.append(['schede.py', n['id'], '--file', str(file_n), '--arricchisci'])  # anche qui gli INCI approvati in admin
+# le esclusioni e gli attivi gia sbagliati una volta (prova_esclusi.py, prova_attivi.py, 5/12/2026): se uno torna
+# sbagliato il catalogo non si rifa
+for prova in ('prova_esclusi.py', 'prova_attivi.py'):
+    pe = subprocess.run([sys.executable, str(Path(__file__).parent / prova)], capture_output=True, text=True, cwd=R)
+    if pe.returncode:
+        sys.exit(f'{prova}: ' + (pe.stdout + pe.stderr)[-600:])
 for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altri, ['al_sito.py', 'liki24'], ['al_sito.py', 'liki24', '--lista']):
     r = subprocess.run([sys.executable, str(Path(__file__).parent / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=R)
     if r.returncode:

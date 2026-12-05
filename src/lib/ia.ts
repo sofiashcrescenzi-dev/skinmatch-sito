@@ -243,7 +243,7 @@ export function mdProdotto(p: Prodotto) {
   return pulito(`# ${p.brand} ${p.name}
 
 > ${p.subtitle || p.description || ''}
-
+${p.sottoEsame ? `\n**Avviso.** ${p.sottoEsame.testo} Il parere: ${p.sottoEsame.fonte}\n` : ''}
 ${euro(p.price)}${n ? ` da ${n}` : ''}${sc?.al_10 ? ` · ${euro(sc.al_10)} ogni 10 ml` : ''} · Pagina: ${u ? abs(u) : BASE}
 ${formati.length > 1 ? `
 ## Formati

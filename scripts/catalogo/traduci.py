@@ -143,6 +143,15 @@ BENESSERE = {
 }
 
 
+def attivi_veri(att, pas, testo):
+    """⚠️ «FILTRI SOLARI» SOLO SUI SOLARI (5/12/2026, segnalazione 78): biossido di titanio e ossido di zinco fanno anche
+    da colorante o da strato protettivo (Cicaplast, Dermalibour+, i contorno occhi, il Crystal Retinal 10 Night di
+    Medik8). L'attivo resta solo se il prodotto e un solare o dichiara un SPF nel titolo o in testa alla descrizione."""
+    if pas == 'spf' or re.search(r'\bspf\s*\d{1,2}', _c(testo)):
+        return att
+    return [x for x in att if x['nome'] != 'filtri solari']
+
+
 def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     """Il record di un negozio → la scheda, con le fonti di ogni campo e quello che manca."""
     tit, desc = r['titolo'], r['descrizione'] or ''
@@ -182,7 +191,7 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
         # anche in inglese (Beautycos, 16/10): «Intense Hydrating Mask», «Leave-in», «Hair Oil», «Frizz»
         pas = 'balsamo e maschera capelli' if re.search(r'lunghezz|punte|balsamo|maschera|conditioner|olio|crespo|\bmask|masque|\boil\b|leave[- ]in|frizz|discipline|split ends', _c(tit)) else 'trattamento cute'
         fonti['passaggio'] = 'regola: marca per capelli'
-    att = I.attivi(testo, lista)
+    att = attivi_veri(I.attivi(testo, lista), pas, tit + ' ' + desc[:300])
     # ⚠️ Negli integratori la «vitamina B5» è il pantotenato, non il pantenolo della pelle, e per la UE (Reg. 432/2012) non
     # ha indicazioni su pelle e capelli: nella pagina del pantenolo nove integratori sotto «lenisce e aiuta la barriera»
     # suggerivano un effetto che un alimento non può dichiarare (segnalazione 52 di Zeno, 29/11/2026).
