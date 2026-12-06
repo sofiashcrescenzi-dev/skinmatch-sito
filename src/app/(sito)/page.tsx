@@ -61,7 +61,9 @@ const ALTRO = ['maschere', 'occhi', 'cerotti', 'shampoo', 'capelli', 'barba', 'i
 const IN_HOME = ['niacinamide', 'retinoidi', 'vitamina-c', 'aha-pha', 'salicilico', 'azelaico', 'ialuronico', 'ceramidi'];
 
 export default function Home() {
-  const pelle = BIOTIPI.filter((b) => b.area === 'pelle' && b.tipo === 'biotipo').slice(0, 6);
+  // atopica e psoriasi (indicate dalla persona) vanno in fondo (PO, 6/12/2026): le sei voci sono le prime, sempre piene (3+3)
+  const IN_FONDO = ['atopica', 'psoriasica'];
+  const pelle = BIOTIPI.filter((b) => b.area === 'pelle' && b.tipo === 'biotipo').sort((x, y) => Number(IN_FONDO.includes(x.id)) - Number(IN_FONDO.includes(y.id))).slice(0, 6);
   // ⚠️ CHI È SKINMATCH, PER I MOTORI E GLI ASSISTENTI (19/11/2026): l'organizzazione coi fondatori e i profili, il sito
   // con la sua versione per le IA (/llms.txt) e il server MCP. Le persone sono quelle delle pagine legali e di «chi siamo».
   const datiStrutturati = [
