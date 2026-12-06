@@ -107,7 +107,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
       <div className="pila" style={{ ['--gap' as string]: '24px' }}>
         <Titolo sotto={vista === 'ia'
           ? 'Chi arriva dalle risposte degli assistenti (ChatGPT, Perplexity, Gemini, Claude…), le pagine che aprono, e i robot delle IA che leggono il sito e chiamano il server MCP. Conteggi senza dati personali.'
-          : 'Chi arriva dai motori di ricerca e come va Skinmatch su Google: impressioni, clic, posizioni e pagine, in diretta da Search Console.'}>{vista === 'ia' ? 'IA' : 'Ricerca organica'}</Titolo>
+          : 'Chi arriva dai motori di ricerca e come va Skinmatch su Google: impressioni, clic, posizioni e pagine, in diretta da Search Console.'}>{vista === 'ia' ? 'Ricerche IA' : 'Traffico e ricerche organiche'}</Titolo>
         {scelta}
         {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
         <div className="adm-numeri">
