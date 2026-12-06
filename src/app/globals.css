@@ -1586,3 +1586,17 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .sa-aperta:hover { border-color: var(--riga-forte); }
 .ms-invito-home { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; justify-content: space-between; border-left: 4px solid var(--f4); }
 .ms-invito-home > .pila { flex: 1 1 320px; max-width: 64ch; min-width: 0; }
+
+/* ── Linguette a scorrimento laterale (6/12/2026, il PO: «le tab orizzontali devi farle a scorrimento laterale… non mi piace che si va a capo») ──
+   Ogni fila di linguette dell'admin (chip con aria-pressed o role=tab, e le sotto-schede) sta su UNA riga e scorre col dito:
+   niente barra, aggancio alla linguetta, sfumatura sul bordo dove c'è altro. La linguetta scelta si porta in vista da
+   Guscio.tsx (che imposta --sx e --dx a 0 o 1). Sul computer, se ci stanno, restano in riga. */
+.adm .riga-chip:has(> [aria-pressed]), .adm .riga-chip:has(> [role='tab']), .adm .adm-sottoschede {
+  flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity; scroll-padding-inline: 12px; max-width: 100%;
+  --sx: 0; --dx: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--sx) * 28px), #000 calc(100% - var(--dx) * 28px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 calc(var(--sx) * 28px), #000 calc(100% - var(--dx) * 28px), transparent 100%);
+}
+.adm .riga-chip:has(> [aria-pressed])::-webkit-scrollbar, .adm .riga-chip:has(> [role='tab'])::-webkit-scrollbar { display: none; }
+.adm .riga-chip:has(> [aria-pressed]) > *, .adm .riga-chip:has(> [role='tab']) > * { flex: none; white-space: nowrap; scroll-snap-align: start; }

@@ -1,5 +1,6 @@
 'use client';
 
+import SalvaImmagine from './SalvaImmagine';
 import { useEffect, useState } from 'react';
 import CalendarioPost, { quandoDi, type Cal } from './CalendarioPost';
 import SezionePubblica, { Collegamenti, COLLEGABILI, DatiPubblica, RetiPredefinite } from './PubblicaPost';
@@ -28,6 +29,8 @@ const PAGINE: [string, string][] = [
 // c'erano solo le pagine fisse e un articolo andava scritto a mano dopo «Un'altra pagina…». Ora ci sono tutti.
 const ARTICOLI_LINK: [string, string][] = ARTICOLI.map((a) => [a.titolo, `/rivista/${a.slug}`]);
 const NOTE: [string, string][] = [...PAGINE, ...ARTICOLI_LINK];
+const LOGHI: [string, string, boolean][] = [['logo.svg', 'Logo', false], ['logo-chiaro.svg', 'Logo chiaro', true], ['segno.svg', 'Segno', false], ['segno-chiaro.svg', 'Segno chiaro', true]];
+const CARD = ['acneica', 'calma', 'capelli-secchi', 'cute-grassa', 'cute-secca', 'difese', 'disidratata-sensibile', 'energia', 'equilibrato', 'equilibrio', 'generica', 'imperfezioni-interno', 'normale-disidratata', 'normale', 'omega-3', 'pelle-idratazione', 'pelle-mista', 'preparazione-sole', 'riposo', 'seborroica-disidratata', 'seborroica-idratata', 'seborroico', 'secca-disidratata', 'secca', 'secco-desquamante', 'sostegno-capelli', 'tono-collagene', 'unghie-fragili', 'vitamina-d'];
 const KIT: { file: string; nome: string; misura: string; uso: string }[] = [
   { file: 'avatar-1080.png', nome: 'Foto profilo', misura: '1080 × 1080', uso: 'Instagram, TikTok, Threads: il segno su cacao, leggibile anche a 110 px' },
   { file: 'youtube-avatar-800.png', nome: 'Foto del canale YouTube', misura: '800 × 800', uso: 'YouTube › Personalizza canale › Branding' },
@@ -185,15 +188,41 @@ function Kit() {
   return (
     <section className="carta pila" id="sm-kit" style={{ ['--gap' as string]: '12px' }}>
       <h2 className="titolo-3">Il kit delle immagini</h2>
-      <p className="piccolo">Dal marchio Fototipi (media/brand/IDENTITA.md). Tocca un’immagine per aprirla e salvarla.</p>
+      <p className="piccolo">Dal marchio Fototipi (media/brand/IDENTITA.md). Tocca un’immagine per aprirla, o «Salva sul telefono» per averla nelle Foto.</p>
       <div className="griglia" style={{ ['--min' as string]: '170px' }}>
         {KIT.map((k) => (
-          <a key={k.file} href={`/social/kit/${k.file}`} target="_blank" rel="noopener" className="pila" style={{ ['--gap' as string]: '6px', textDecoration: 'none', color: 'inherit' }}>
+          <div key={k.file} className="pila" style={{ ['--gap' as string]: '6px' }}>
+          <a href={`/social/kit/${k.file}`} target="_blank" rel="noopener" className="pila" style={{ ['--gap' as string]: '6px', textDecoration: 'none', color: 'inherit' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={`/social/kit/${k.file}`} alt="" loading="lazy" style={{ width: '100%', aspectRatio: k.misura.includes('1920') ? '9 / 16' : k.misura.includes('1440') ? '16 / 9' : k.misura.includes('1350') ? '4 / 5' : '1', objectFit: 'cover', borderRadius: 12, background: 'var(--velo)' }} />
             <b style={{ fontSize: 14 }}>{k.nome}</b>
             <span className="piccolo">{k.misura} · {k.uso}</span>
           </a>
+          <SalvaImmagine src={`/social/kit/${k.file}`} />
+          </div>
+        ))}
+      </div>
+      <h3 className="titolo-3">I loghi</h3>
+      <div className="griglia" style={{ ['--min' as string]: '170px' }}>
+        {LOGHI.map(([file, nome, scuro]) => (
+          <div key={file} className="pila" style={{ ['--gap' as string]: '6px' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/brand/${file}`} alt="" loading="lazy" style={{ width: '100%', height: 90, objectFit: 'contain', borderRadius: 12, padding: 12, background: scuro ? 'var(--cacao)' : 'var(--velo)' }} />
+            <b style={{ fontSize: 14 }}>{nome}</b>
+            <SalvaImmagine src={`/brand/${file}`} />
+          </div>
+        ))}
+      </div>
+      <h3 className="titolo-3">Le card di condivisione dei test</h3>
+      <p className="piccolo">Le immagini che escono con «Condividi il risultato», una per biotipo o tema.</p>
+      <div className="griglia" style={{ ['--min' as string]: '150px' }}>
+        {CARD.map((f) => (
+          <div key={f} className="pila" style={{ ['--gap' as string]: '6px' }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/condividi/${f}.jpg`} alt="" loading="lazy" style={{ width: '100%', borderRadius: 12, background: 'var(--velo)' }} />
+            <b style={{ fontSize: 14 }}>{f.replace(/-/g, ' ')}</b>
+            <SalvaImmagine src={`/condividi/${f}.jpg`} />
+          </div>
         ))}
       </div>
     </section>
@@ -265,7 +294,7 @@ function UnPost({ p, stato, poi, aperto, quando: q }: { p: Post; stato?: Stato; 
           {video
             ? <video controls preload="none" poster={`${p.base}/${p.copertina}`} src={`${p.base}/${video}`} style={{ width: 220, maxWidth: '100%', borderRadius: 12, background: 'var(--cacao)' }} />
             // eslint-disable-next-line @next/next/no-img-element
-            : <img src={`${p.base}/${p.copertina}`} alt="" style={{ width: 220, maxWidth: '100%', borderRadius: 12 }} />}
+            : <span className="pila" style={{ ['--gap' as string]: '6px' }}><img src={`${p.base}/${p.copertina}`} alt="" style={{ width: 220, maxWidth: '100%', borderRadius: 12 }} /><SalvaImmagine src={`${p.base}/${p.copertina}`} nome={`${p.slug || p.id}-${p.copertina}`} /></span>}
           <div className="pila" style={{ ['--gap' as string]: '6px', flex: '1 1 260px', minWidth: 0 }}>
             <span className="piccolo">Esce il {q.giorno.slice(8, 10)}/{q.giorno.slice(5, 7)} alle {q.ora}{q.spostato ? ' (spostato nel calendario)' : ''} · porta a <a className="link" href={p.pagina} target="_blank" rel="noopener">{p.pagina}</a></span>
             <Salva p={p} />

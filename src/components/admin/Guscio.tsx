@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApi } from './base';
@@ -34,7 +35,46 @@ const MENU: Voce[] = [
 ];
 const gruppoDi = (qui: string) => MENU.find((v) => v.href === qui || v.sotto?.some(([h]) => h === qui));
 
+// LE FILE DI LINGUETTE SCORRONO DI LATO (6/12/2026): la linguetta scelta si porta in vista e la sfumatura sul bordo (--sx, --dx)
+// compare solo dove c'è altro da scorrere. Un solo punto per tutto l'admin: guarda le file dal DOM, anche quelle che
+// compaiono dopo il caricamento dei dati.
+const FILE_LINGUETTE = ".adm .riga-chip:has(> [aria-pressed]), .adm .riga-chip:has(> [role='tab']), .adm .adm-sottoschede";
+function useLinguetteScorrevoli() {
+  useEffect(() => {
+    const aggiorna = (el: HTMLElement) => {
+      el.style.setProperty('--sx', el.scrollLeft > 4 ? '1' : '0');
+      el.style.setProperty('--dx', el.scrollLeft + el.clientWidth < el.scrollWidth - 4 ? '1' : '0');
+    };
+    const visti = new WeakSet<HTMLElement>();
+    const scelta = (el: HTMLElement) => el.querySelector<HTMLElement>("[aria-pressed='true'], [aria-selected='true'], [aria-current='page']");
+    const portaInVista = (el: HTMLElement) => {
+      const c = scelta(el);
+      if (c) el.scrollTo({ left: Math.max(0, c.offsetLeft - (el.clientWidth - c.offsetWidth) / 2), behavior: 'auto' });
+      aggiorna(el);
+    };
+    // la linguetta scelta si porta in vista alla prima volta e quando la scelta cambia; il resto (un riquadro che compare,
+    // un dato che arriva) non deve riportare indietro chi sta scorrendo col dito
+    const giro = (ricentra: boolean) => document.querySelectorAll<HTMLElement>(FILE_LINGUETTE).forEach((el) => {
+      const nuova = !visti.has(el);
+      if (nuova) { visti.add(el); el.addEventListener('scroll', () => aggiorna(el), { passive: true }); }
+      if (nuova || ricentra) portaInVista(el); else aggiorna(el);
+    });
+    let t: ReturnType<typeof setTimeout> | undefined;
+    let ricentra = false;
+    const rinvia = (m?: MutationRecord[] | Event) => {
+      if (Array.isArray(m) && m.some((x) => x.type === 'attributes')) ricentra = true;
+      clearTimeout(t); t = setTimeout(() => { giro(ricentra); ricentra = false; }, 60);
+    };
+    const mo = new MutationObserver(rinvia);
+    mo.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed', 'aria-selected', 'aria-current'] });
+    window.addEventListener('resize', rinvia);
+    giro(true);
+    return () => { mo.disconnect(); window.removeEventListener('resize', rinvia); clearTimeout(t); };
+  }, []);
+}
+
 export default function Guscio({ children }: { children: React.ReactNode }) {
+  useLinguetteScorrevoli();
   const qui = (usePathname() || '/admin').replace(/\/$/, '') || '/admin';
   const chi = useApi<{ email: string }>('/api/admin/chi');
   const gruppo = gruppoDi(qui);

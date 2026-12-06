@@ -1,5 +1,6 @@
 'use client';
 
+import SalvaImmagine from './SalvaImmagine';
 import { useState } from 'react';
 import { PRODOTTI } from '@/lib/catalogo';
 import { ARTICOLI, TERMINI, contenutoArticolo } from '@/lib/dati';
@@ -33,7 +34,10 @@ function Articolo({ a, poi, ultima, poiRev }: { a: A; poi: () => void; ultima: R
       <span className="piccolo">{a.tipo} · {a.parole || '?'} parole · {prodotti.length} prodotti · {a.autore} · {quando(a.creato_il)}{a.pubblicato_il ? ` · online dal ${quando(a.pubblicato_il)}` : ''}</span>
       {im?.file && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={`/immagini/${im.file}-800.webp`} alt="" style={{ width: '100%', maxWidth: 360, aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 10, background: 'var(--velo)' }} />
+        <span className="pila" style={{ ['--gap' as string]: '6px' }}>
+          <img src={`/immagini/${im.file}-800.webp`} alt="" style={{ width: '100%', maxWidth: 360, aspectRatio: '3 / 2', objectFit: 'cover', borderRadius: 10, background: 'var(--velo)' }} />
+          <SalvaImmagine src={`/immagini/${im.file}-800.webp`} nome={`${a.slug || im.file}.webp`} />
+        </span>
       )}
       <h2 className="titolo-3">{a.titolo}</h2>
       <p className="piccolo" style={{ fontSize: 15 }}>{a.sommario}</p>

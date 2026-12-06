@@ -1,5 +1,6 @@
 'use client';
 
+import SalvaImmagine from './SalvaImmagine';
 import { CHI_SIAMO, type Membro } from '@/lib/dati';
 import { useDocumento, BarraSalva, Campo, Testo, Titolo, Vuoto, nuovoId } from './base';
 
@@ -38,7 +39,7 @@ export default function ChiSiamo() {
           <div className="pila" style={{ ['--gap' as string]: '10px', marginTop: 10 }}>
             <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {p.foto ? <img src={p.foto} alt="" style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover' }} /> : <span className="chip tenue">Nessuna foto</span>}
+              {p.foto ? <span className="pila" style={{ ['--gap' as string]: '6px', justifyItems: 'start' }}><img src={p.foto} alt="" style={{ width: 96, height: 96, borderRadius: '50%', objectFit: 'cover' }} /><SalvaImmagine src={p.foto} nome={`chi-siamo-${i + 1}.jpg`} /></span> : <span className="chip tenue">Nessuna foto</span>}
               <label className="bottone secondario" style={{ cursor: 'pointer' }}>
                 Carica la foto
                 <input type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; if (f) metti(i, { ...p, foto: await riduci(f) }); }} />
