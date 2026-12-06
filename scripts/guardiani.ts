@@ -8,7 +8,7 @@
 //
 // Uso: npx tsx scripts/guardiani.ts  (gira da solo prima di `next build`, vedi package.json)
 
-import { TEST, BIOTIPI, TAG_BIOTIPI, TERMINI, TERMINI_TUTTI, CATALOGO, ARTICOLI, CREDITI, NOZIONI, type Condizione } from '../src/lib/dati';
+import { TEST, BIOTIPI, TAG_BIOTIPI, TERMINI, TERMINI_TUTTI, CATALOGO, ARTICOLI, CREDITI, fotoDi, NOZIONI, type Condizione } from '../src/lib/dati';
 import { PRODOTTI, prodottoPerId, indirizzo } from '../src/lib/catalogo';
 import { consiglia, profiloDi, delicato } from '../src/lib/motore';
 import { PRODUCTS } from '../src/lib/products';
@@ -18,6 +18,7 @@ import { categoriaDi } from '../src/lib/indirizzo';
 import { FILE } from '../src/lib/sitemap';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
 
 let fermo = false;
 const regola = (nome: string, casi: string[], livello: 'BLOCCA' | 'AVVISA') => {
@@ -110,20 +111,39 @@ regola('approfondimenti verso pagine che non ci sono', NOZIONI.filter((n) => n.l
 
 console.log('La rivista');
 regola('articoli con indirizzi doppi', doppi(ARTICOLI.map((a) => a.slug)), 'BLOCCA');
-// Una foto, un articolo (Federico, 6/12/2026): la stessa foto non compare in due articoli, nemmeno con un file diverso
-// (stessa foto Pexels, stesso file, stessa immagine). Il registro (scripts/admin/registro.py) li rifiuta già all'ingresso;
-// qui è la seconda guardia. Livello AVVISA: dal 19/11 i guardiani non fermano le pubblicazioni dell'admin.
+// UNA FOTO, UNA PAGINA (Federico, 6/12/2026: «nessuna foto deve ripetersi in tutto il sito»). La stessa foto non compare su
+// due pagine diverse (articoli, biotipi, nozioni, categorie e filtri del catalogo, percorsi del test, glossario, chi siamo),
+// nemmeno con un file diverso: stesso file, stessa foto Pexels, stesso contenuto o immagine quasi identica. Non contano le foto
+// dei prodotti dei negozi e il logo (non stanno in public/immagini/crediti.json). Una foto su una pagina e sulla sua card
+// (home, elenchi, condivisione) è la stessa pagina. Il registro (scripts/admin/registro.py) rifiuta già gli articoli doppi
+// all'ingresso; qui è la seconda guardia, per tutto il sito. Livello AVVISA: dal 19/11 i guardiani non fermano le pubblicazioni.
 {
-  const fotoDi = (a: { immagine?: { file?: string } | null }) => a.immagine?.file || 'rivista';
   const credito = (f: string) => CREDITI.find((c) => c.nome === f);
-  const pexelsDi = (f: string) => String(credito(f)?.pexels_id || (credito(f)?.pagina || '').match(/-(\d+)\/?$/)?.[1] || f);
-  const md5 = (f: string) => { try { return createHash('md5').update(fs.readFileSync(`public/immagini/${f}-1600.webp`)).digest('hex'); } catch { return f; } };
+  const pexelsDi = (f: string) => String(credito(f)?.pexels_id || (credito(f)?.pagina || '').match(/-(\d+)\/?$/)?.[1] || `file:${f}`);
+  const md5 = (f: string) => { try { return createHash('md5').update(fs.readFileSync(`public/immagini/${f}-1600.webp`)).digest('hex'); } catch { return `file:${f}`; } };
+  // immagine quasi identica: impronta di forma (dHash 9x8) calcolata con Python/PIL; se manca, quel criterio si salta
+  const nomiTutti = [...new Set(CREDITI.filter((c) => !(c as { ritirata?: boolean }).ritirata).map((c) => c.nome))];
+  const forme = new Map<string, string>();
+  try {
+    const r = spawnSync('python3', ['-c', `import sys,os\nfrom PIL import Image\nfor n in sys.argv[1:]:\n f='public/immagini/'+n+'-800.webp'\n if os.path.exists(f):\n  p=Image.open(f).convert('L').resize((9,8)).tobytes()\n  print(n+' '+''.join('1' if p[i*9+j]>p[i*9+j+1] else '0' for i in range(8) for j in range(8)))`, ...nomiTutti], { encoding: 'utf8' });
+    for (const l of (r.stdout || '').split('\n')) { const [n, h] = l.split(' '); if (n && h) forme.set(n, h); }
+  } catch { /* niente PIL: restano gli altri criteri */ }
+  const forma = (f: string) => forme.get(f) || `file:${f}`;
+  // dove sta ogni foto: una pagina per articolo, biotipo, nozione, categoria o filtro, percorso del test, più le pagine con foto fissa
+  const pagine: [string, string][] = [
+    ...ARTICOLI.map((a) => [`/rivista/${a.slug}`, a.immagine?.file || 'rivista'] as [string, string]),
+    ...BIOTIPI.map((b) => [`/biotipi/${b.id}`, fotoDi(b)] as [string, string]),
+    ...NOZIONI.filter((n) => credito(`nozione-${n.id}`)).map((n) => [`/rivista/lo-sapevi-che#${n.id}`, `nozione-${n.id}`] as [string, string]),
+    ...[...CATALOGO.categorie, ...CATALOGO.tag].filter((g) => (g as { immagine?: string }).immagine).map((g) => [`/catalogo/${g.id}`, (g as { immagine?: string }).immagine!] as [string, string]),
+    ...TEST.percorsi.filter((p) => (p as { immagine?: string }).immagine).map((p) => [`/test#${p.id}`, (p as { immagine?: string }).immagine!] as [string, string]),
+    ['/glossario', 'glossario'], ['/chi-siamo', 'test-completo'],
+  ];
   const gruppi = (chiave: (f: string) => string) => {
-    const m = new Map<string, string[]>();
-    for (const a of ARTICOLI) m.set(chiave(fotoDi(a)), [...(m.get(chiave(fotoDi(a))) || []), a.slug]);
-    return [...m.values()].filter((v) => v.length > 1).map((v) => v.join(' = '));
+    const m = new Map<string, Set<string>>();
+    for (const [pg, f] of pagine) { const k = chiave(f); m.set(k, (m.get(k) || new Set()).add(pg)); }
+    return [...m.values()].filter((v) => v.size > 1).map((v) => [...v].join(' = '));
   };
-  regola('articoli con la stessa foto (stesso file, stessa foto Pexels o stesso contenuto)', [...new Set([...gruppi((f) => f), ...gruppi(pexelsDi), ...gruppi(md5)])], 'AVVISA');
+  regola('foto ripetute su pagine diverse del sito (stesso file, stessa foto Pexels, stesso contenuto o quasi identica)', [...new Set([...gruppi((f) => f), ...gruppi(pexelsDi), ...gruppi(md5), ...gruppi(forma)])], 'AVVISA');
   regola('articoli senza foto sua (si vedrebbe quella di riserva) o con foto non preparata', ARTICOLI.filter((a) => !a.immagine?.file || !credito(a.immagine.file) || !fs.existsSync(`public/immagini/${a.immagine.file}-1600.webp`) || !fs.existsSync(`public/immagini/${a.immagine.file}-800.webp`)).map((a) => a.slug), 'AVVISA');
 }
 regola('articoli che citano prodotti che non ci sono', ARTICOLI.flatMap((a) => (a.prodotti || []).filter((id) => !prodottoPerId(id)).map((id) => `${a.slug}: ${id}`)), 'AVVISA');

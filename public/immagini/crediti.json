@@ -1326,11 +1326,11 @@
  },
  {
   "nome": "nozione-capelli-al-giorno",
-  "alt": "Due mani tolgono i capelli rimasti in una spazzola di legno",
+  "alt": "Una mano tiene il pettine giallo e con l'altra stringe i capelli rimasti tra i denti",
   "autore": "Towfiqu barbhuiya",
   "autore_pagina": "https://www.pexels.com/@towfiqu-barbhuiya-3440682",
-  "pagina": "https://www.pexels.com/photo/a-woman-removing-hair-from-a-hair-brush-12941394/",
-  "pexels_id": 12941394,
+  "pagina": "https://www.pexels.com/photo/close-up-photo-of-a-person-holding-hair-9755382/",
+  "pexels_id": 9755382,
   "licenza": "Licenza Pexels (uso libero, citazione gradita)",
   "uso": [
    "nozione: capelli-al-giorno"
@@ -1342,11 +1342,11 @@
  },
  {
   "nome": "nozione-telogen-1961",
-  "alt": "Ciocche di capelli rossi da vicino",
-  "autore": "Diana ✨",
-  "autore_pagina": "https://www.pexels.com/@didsss",
-  "pagina": "https://www.pexels.com/photo/blonde-hair-in-close-up-photography-7482357/",
-  "pexels_id": 7482357,
+  "alt": "Primo piano di capelli chiari e fini, visti dalla radice",
+  "autore": "Angela Roma",
+  "autore_pagina": "https://www.pexels.com/@angela-roma",
+  "pagina": "https://www.pexels.com/photo/dyed-short-hair-in-close-up-7479588/",
+  "pexels_id": 7479588,
   "licenza": "Licenza Pexels (uso libero, citazione gradita)",
   "uso": [
    "nozione: telogen-1961"
@@ -1653,13 +1653,13 @@
   "pexels_id": 8990301,
   "licenza": "Licenza Pexels (uso libero, citazione gradita)",
   "uso": [
-   "rivista: copertina dell'articolo vitamina-c-siero",
-   "social"
+   "ritirata il 6/12/2026: la stessa foto Pexels 8990301 è la copertina di spicole-pdrn"
   ],
   "fuoco": "55% 40%",
   "larghezza": 1600,
   "altezza": 1066,
-  "originale": "media/foto/rivista-vitamina-c-mattina.jpg"
+  "originale": "media/foto/rivista-vitamina-c-mattina.jpg",
+  "ritirata": true
  },
  {
   "nome": "rivista-acido-salicilico",
@@ -2186,5 +2186,85 @@
   "larghezza": 1600,
   "altezza": 1067,
   "originale": "media/foto/rivista-vitamina-c-siero-agrumi.jpg"
+ },
+ {
+  "nome": "rivista-macchie-scure-viso-sole",
+  "alt": "Una donna in bikini arancione si stende la crema solare sul braccio, con il cielo azzurro alle spalle",
+  "autore": "Mikhail Nilov",
+  "autore_pagina": "https://www.pexels.com/@mikhail-nilov",
+  "pagina": "https://www.pexels.com/photo/woman-in-red-tank-top-and-brown-leather-bracelet-8157160/",
+  "pexels_id": 8157160,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "rivista: copertina dell'articolo macchie-scure-viso"
+  ],
+  "fuoco": "50% 50%",
+  "larghezza": 1600,
+  "altezza": 1067,
+  "originale": "media/foto/rivista-macchie-scure-viso-sole.jpg"
+ },
+ {
+  "nome": "cerotti",
+  "alt": "Una ragazza sorride guardando in alto, con la pelle del viso con qualche imperfezione",
+  "autore": "Hanna Pad",
+  "autore_pagina": "https://www.pexels.com/@anna-nekrashevich",
+  "pagina": "https://www.pexels.com/photo/a-woman-with-an-eye-mask-6476074/",
+  "pexels_id": 6476074,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "catalogo: categoria cerotti"
+  ],
+  "fuoco": "50% 50%",
+  "larghezza": 1600,
+  "altezza": 1067,
+  "originale": "media/foto/cerotti.jpg"
+ },
+ {
+  "nome": "alta-cosmesi",
+  "alt": "Un flacone con pompa dorata, un vasetto e un tubo di crema su un piano di marmo",
+  "autore": "kaboompics",
+  "autore_pagina": "https://www.pexels.com/@karola-g",
+  "pagina": "https://www.pexels.com/photo/assorted-cosmetics-on-white-surface-4735904/",
+  "pexels_id": 4735904,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "catalogo: filtro alta-cosmesi"
+  ],
+  "fuoco": "50% 50%",
+  "larghezza": 1600,
+  "altezza": 1067,
+  "originale": "media/foto/alta-cosmesi.jpg"
+ },
+ {
+  "nome": "qualita-prezzo",
+  "alt": "Un mini carrello della spesa con dentro un flacone e un vasetto di crema su fondo lilla",
+  "autore": "kaboompics",
+  "autore_pagina": "https://www.pexels.com/@karola-g",
+  "pagina": "https://www.pexels.com/photo/cosmetic-products-in-a-cart-5632404/",
+  "pexels_id": 5632404,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "catalogo: filtro qualita-prezzo"
+  ],
+  "fuoco": "50% 50%",
+  "larghezza": 1600,
+  "altezza": 1067,
+  "originale": "media/foto/qualita-prezzo.jpg"
+ },
+ {
+  "nome": "test-completo-selfie",
+  "alt": "Una donna in accappatoio guarda il telefono con un vasetto di crema in mano, su fondo azzurro",
+  "autore": "kaboompics",
+  "autore_pagina": "https://www.pexels.com/@karola-g",
+  "pagina": "https://www.pexels.com/photo/a-woman-in-a-bathrobe-taking-a-selfie-7320743/",
+  "pexels_id": 7320743,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "test: percorso completo (home e pagina del test)"
+  ],
+  "fuoco": "50% 50%",
+  "larghezza": 1600,
+  "altezza": 1067,
+  "originale": "media/foto/test-completo-selfie.jpg"
  }
 ]
