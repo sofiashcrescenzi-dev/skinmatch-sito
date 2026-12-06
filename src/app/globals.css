@@ -1159,7 +1159,6 @@ details.carta > summary::-webkit-details-marker { display: none; }
   .prc-passo { height: 100%; }
   .prc-freccia { padding: 4px 6px; font-size: 12px; white-space: nowrap; }
 }
-}
 
 /* ── Avvisi: dove sta la cosa e le cose già decise (24/11/2026, admin/Squadra.tsx) ── */
 .seg-vai{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--testo);text-decoration:none;padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--riga);background:var(--foglio)}
