@@ -1,5 +1,6 @@
 'use client';
 
+import { fonteVisita } from '@/components/Arrivi';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { NOZIONI, percorsoPerId, PERCORSI_SCELTA, type Nozione as N } from '@/lib/dati';
 import { RisultatiSalvati } from '@/components/RisultatiSalvati';
@@ -63,6 +64,9 @@ function pausaDopo(domanda: string, passo: number, ultima?: number): N | null {
 }
 const VUOTO: Stato = { percorso: null, risposte: {}, passo: 0, fine: false, inizio: null };
 
+// la fonte della visita per «fanno il test» di ogni canale (6/12/2026): la sola famiglia, mai chi sei
+const fonteDelTest = () => { const f = fonteVisita(); return f && f !== '-' ? { f } : {}; };
+
 export default function TestPage() {
   const [s, setS] = useState<Stato>(VUOTO);
   const [pronto, setPronto] = useState(false);
@@ -97,7 +101,7 @@ export default function TestPage() {
     // quanto è durato, per il «circa N minuti» della scelta (solo i secondi, niente risposte)
     const secondi = s.inizio ? Math.round((Date.now() - s.inizio) / 1000) : 0;
     segna({ e: 'test_fine', p: risultato.percorso.id, b: risultato.aree.map((a) => a.biotipo?.id || '').filter(Boolean), ...(secondi >= 15 && secondi <= 1800 ? { s: secondi } : {}),
-      r: risposteDaContare(s.risposte as Record<string, unknown>) });
+      r: risposteDaContare(s.risposte as Record<string, unknown>), ...fonteDelTest() });
     // i prodotti proposti, ognuno col biotipo della sua area (lib/eventi.ts): il consigliato di ogni passaggio e l'alternativa
     const ids = risultato.aree.flatMap((a) => (a.biotipo ? a.passaggi.flatMap((ps) => [ps.consigliato, ps.alternativa].filter(Boolean).map((x) => `${a.biotipo!.id}|${x!.prodotto.id}`)) : []));
     if (ids.length) segna({ e: 'proposti', p: risultato.percorso.id, ids: [...new Set(ids)].slice(0, 24) });
@@ -163,7 +167,7 @@ export default function TestPage() {
   const scelte = ([] as string[]).concat(s.risposte[d.id] ?? []);
   const avanti = (risposte: Risposte) => {
     const primo = iniziato.current !== percorso.id;
-    if (primo) { iniziato.current = percorso.id; segna({ e: 'test_inizio', p: percorso.id }); }
+    if (primo) { iniziato.current = percorso.id; segna({ e: 'test_inizio', p: percorso.id, ...fonteDelTest() }); }
     const nuove = domandeDi(percorso, risposte);
     const prossimo = passo + 1;
     const fine = prossimo >= nuove.length;

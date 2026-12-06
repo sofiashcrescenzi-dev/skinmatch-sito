@@ -35,7 +35,7 @@ export const MEMORIA: { chiave: string; dove: 'locale' | 'sessione'; cosa: strin
   { chiave: 'skinmatch-test-2', dove: 'locale', cosa: 'Le risposte del test in corso o dell’ultimo fatto, per riprendere da dove eri.', quanto: 'Finché non rifai il test o lo cancelli' },
   { chiave: 'skinmatch-nozioni-viste', dove: 'locale', cosa: 'Le curiosità del test già lette, per non ripeterle.', quanto: 'Finché non lo cancelli' },
   { chiave: 'skinmatch-ricaricata', dove: 'sessione', cosa: 'L’ora dell’ultima ricarica automatica dopo un errore, per non ripeterla di continuo.', quanto: 'Fino alla chiusura della scheda' },
-  { chiave: 'sm-arrivo', dove: 'sessione', cosa: 'Un segno che la visita è già stata contata, senza sapere chi sei.', quanto: 'Fino alla chiusura della scheda' },
+  { chiave: 'sm-arrivo', dove: 'sessione', cosa: 'Un segno che la visita è già stata contata, con il nome della famiglia della fonte (un social, un motore, un messaggio…), senza sapere chi sei.', quanto: 'Fino alla chiusura della scheda' },
 ];
 
 export function cancellaTutto() {

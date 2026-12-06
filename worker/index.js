@@ -29,7 +29,9 @@ const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'men
 const OPZIONI = new Map(test.domande.filter((d) => !NON_CONTARE.has(d.id)).map((d) => [d.id, new Set((d.opzioni || []).map((o) => o.id))]));
 // da dove arriva chi entra (13/11/2026, Federico: «dashboard … dati search console e IA»): solo la famiglia
 // della fonte e la sezione d'ingresso, decise nel telefono (src/components/Arrivi.tsx). Niente indirizzi interi.
-const FONTI = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia', 'google', 'bing', 'altro_motore', 'instagram', 'tiktok', 'facebook', 'youtube', 'threads', 'pinterest', 'link_in_bio', 'altro_sito', 'diretto']);
+const FONTI = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia', 'google', 'bing', 'altro_motore', 'instagram', 'tiktok', 'facebook', 'youtube', 'threads', 'pinterest', 'link_in_bio', 'altro_sito', 'diretto',
+  // dal 6/12/2026 (src/lib/arrivo.ts): il diretto classificato
+  'linkedin', 'snapchat', 'telegram', 'whatsapp', 'email', 'avviso', 'condiviso', 'app_installata', 'robot']);
 const SEZIONI = new Set(['home', 'test', 'risultato', 'biotipi', 'catalogo', 'rivista', 'glossario', 'integratori', 'chi-siamo', 'link', 'altro']);
 // solo percorsi e biotipi che esistono: nessuno scrive righe a caso nel Traffico (Friday, 15/10)
 const PERCORSI = new Set(test.percorsi.map((p) => p.id));
@@ -266,9 +268,9 @@ async function evento(req, env) {
   try { e = JSON.parse((await req.text()).slice(0, 4000)); } catch { return new Response(null, { status: 400 }); }
   if (!e || !TIPI_EVENTO.has(e.e)) return new Response(null, { status: 400 });
   const g = oggi(), righe = [];
-  if (e.e === 'test_inizio' && PERCORSI.has(e.p)) righe.push(['test_inizio', e.p]);
+  if (e.e === 'test_inizio' && PERCORSI.has(e.p)) righe.push(['test_inizio', e.p], ['test_inizio_fonte', FONTI.has(e.f) ? e.f : 'ignota']);
   if (e.e === 'test_fine' && PERCORSI.has(e.p)) {
-    righe.push(['test_fine', e.p]);
+    righe.push(['test_fine', e.p], ['test_fine_fonte', FONTI.has(e.f) ? e.f : 'ignota']);
     for (const b of (Array.isArray(e.b) ? e.b : []).slice(0, 3)) if (BIOTIPI.has(b)) righe.push(['biotipo', b]);
     // la durata, a mezzi minuti: l'admin ne ricava il tempo medio di ogni percorso (16/10)
     const sec = Math.round(Number(e.s));

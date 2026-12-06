@@ -10,8 +10,8 @@
 // I clic per prodotto c'erano già: «clic» ha l'id del prodotto.
 export const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci']);
 export type Evento =
-  | { e: 'test_inizio'; p: string }
-  | { e: 'test_fine'; p: string; b: string[]; s?: number; r?: string[] } // s: i secondi dalla prima risposta al risultato
+  | { e: 'test_inizio'; p: string; f?: string } // f: la fonte della visita, dal 6/12/2026 (per «fanno il test» di ogni canale)
+  | { e: 'test_fine'; p: string; b: string[]; s?: number; r?: string[]; f?: string } // s: i secondi dalla prima risposta al risultato
   | { e: 'proposti'; p: string; ids: string[] }
   | { e: 'clic'; id: string; m: string; da: string; f?: string } // f: la fonte della visita (Arrivi.tsx), dal 24/11/2026
   | { e: 'guasto'; m: string; pg: string }

@@ -93,6 +93,8 @@ export function testiAvviso(tipo, n) {
     azione: 'Apri la Rivista',
   };
 }
+// ⚠️ «da» nei link che mandiamo noi (6/12/2026, src/lib/arrivo.ts): pe = email, pt = Telegram. Chi li apre non finisce in «diretto».
+const conDa = (l, d) => { try { const u = new URL(l); u.searchParams.set('da', d); return u.toString(); } catch { return l; } };
 const maiuscola = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 function mail(tipo, n, nome, link, via) {
@@ -145,7 +147,7 @@ async function consegna(env, p, tipo, quanti, rif, link) {
     if (p.telegram_chat && env.TELEGRAM_UTENTI_TOKEN) {
       canale = 'telegram';
       try {
-        await telegram(env, p.telegram_chat, testoTelegram(tipo, quanti, p.nome, link, via));
+        await telegram(env, p.telegram_chat, testoTelegram(tipo, quanti, p.nome, conDa(link, 'pt'), via));
       } catch (e) {
         // bot bloccato o chat sparita: si scollega e l'avviso va per email
         if (e.codice === 403 || e.codice === 400) await DB.prepare("UPDATE persone SET telegram_chat = NULL, promemoria_canale = 'email' WHERE id = ?1").bind(p.id).run();
@@ -154,7 +156,7 @@ async function consegna(env, p, tipo, quanti, rif, link) {
     }
     if (canale === 'email') {
       if (!postaPronta(env)) throw new Error('posta non configurata');
-      const m = mail(tipo, quanti, p.nome, link, via);
+      const m = mail(tipo, quanti, p.nome, conDa(link, 'pe'), via);
       await inviaPosta(env, { a: p.email, oggetto: m.oggetto, testo: m.testo, html: m.html,
         intestazioni: { 'List-Unsubscribe': `<${via}>, <mailto:info@skinmatch.it?subject=Niente%20avvisi>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
     }

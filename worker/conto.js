@@ -66,6 +66,8 @@ const GOOGLE_AUTH = 'https://accounts.google.com/o/oauth2/v2/auth';
 const GOOGLE_TOKEN = 'https://oauth2.googleapis.com/token';
 // il ritorno registrato nel client OAuth di Skinmatch (lo stesso di YouTube, worker/pubblica.js): lo stato «conto.» lo
 // distingue dal collegamento del canale
+// ⚠️ «da» nei link che mandiamo noi (6/12/2026, src/lib/arrivo.ts): pe = email, pt = Telegram. Chi li apre non finisce in «diretto».
+const conDa = (l, d) => { try { const u = new URL(l); u.searchParams.set('da', d); return u.toString(); } catch { return l; } };
 const RITORNO_GOOGLE = 'https://skinmatch.it/api/collega/google';
 const PASSWORD_DEBOLI = new Set(['password', 'password1', '12345678', '123456789', '1234567890', 'qwertyui', 'skinmatch', 'skinmatch1', 'iloveyou', '00000000', '11111111']);
 const ID_PRODOTTO = /^[A-Za-z0-9._-]{1,80}$/;
@@ -1038,7 +1040,7 @@ export async function giroPromemoria(env, quando = Date.now()) {
       if (p.promemoria_canale === 'telegram' && p.telegram_chat && env.TELEGRAM_UTENTI_TOKEN) {
         canale = 'telegram';
         try {
-          await telegram(env, 'sendMessage', { chat_id: p.telegram_chat, text: `${p.nome ? `Ciao ${p.nome}, s` : 'S'}ono passati più di tre mesi dal tuo ultimo test su Skinmatch: con le stagioni la pelle cambia. Rifallo in pochi minuti: ${link}\n\nPer non ricevere più promemoria: ${via}` });
+          await telegram(env, 'sendMessage', { chat_id: p.telegram_chat, text: `${p.nome ? `Ciao ${p.nome}, s` : 'S'}ono passati più di tre mesi dal tuo ultimo test su Skinmatch: con le stagioni la pelle cambia. Rifallo in pochi minuti: ${conDa(link, 'pt')}\n\nPer non ricevere più promemoria: ${via}` });
         } catch (e) {
           // bot bloccato o chat sparita: si scollega e il promemoria va per email
           if (e.codice === 403 || e.codice === 400) await DB.prepare("UPDATE persone SET telegram_chat = NULL, promemoria_canale = 'email' WHERE id = ?1").bind(p.id).run();
@@ -1047,7 +1049,7 @@ export async function giroPromemoria(env, quando = Date.now()) {
       }
       if (canale === 'email') {
         if (!postaPronta(env)) throw new Error('posta non configurata');
-        const m = mailPromemoria(p.nome, percorso, link, via);
+        const m = mailPromemoria(p.nome, percorso, conDa(link, 'pe'), via);
         await inviaPosta(env, { a: p.email, oggetto: m.oggetto, testo: m.testo, html: m.html,
           intestazioni: { 'List-Unsubscribe': `<${via}>, <mailto:info@skinmatch.it?subject=Niente%20promemoria>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } });
       }
