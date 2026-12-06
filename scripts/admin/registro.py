@@ -23,7 +23,8 @@ Ogni proposta per Skinmatch (idee di mercato, problemi trovati, migliorie) si sc
 una per scelta, con la proposta concreta. Il rapporto racconta; la segnalazione chiede una decisione.
 
 Il file dell'articolo: titolo, slug, sommario, tipo (guida|novita|confronto|approfondimento),
-testo (markdown), immagine {file, autore, pagina, alt}, prodotti [id], biotipi [id], termini [id],
+testo (markdown), immagine {file, autore, pagina, alt} (obbligatoria e SUA: se un altro articolo ha già la stessa foto,
+anche con un file diverso ma la stessa foto Pexels, il registro la rifiuta), prodotti [id], biotipi [id], termini [id],
 approfondisce [id]: i termini del glossario che l'articolo spiega davvero (di solito uno). L'articolo compare sotto quel
 termine nel glossario e nelle pagine dei prodotti con quell'attivo o quel lavoro (src/lib/dati.ts articoliPerProdotto).
 """
@@ -43,6 +44,52 @@ CAMPI = {'skinTypes', 'concerns', 'hairConcerns', 'scalpTypes', 'pregnancySafe',
          'inci', 'profumo', 'texture', 'misura', 'attivi'}
 
 
+def impronta_foto(nome):
+    """Impronta di una foto della Rivista: md5 del file da 1600 px e una impronta di forma (dHash 9x8)."""
+    from PIL import Image
+    import hashlib
+    f = Path(__file__).resolve().parents[2] / 'public' / 'immagini' / f'{nome}-1600.webp'
+    if not f.exists():
+        return None, None
+    md5 = hashlib.md5(f.read_bytes()).hexdigest()
+    px = list(Image.open(f).convert('L').resize((9, 8)).tobytes())
+    return md5, ''.join('1' if px[i * 9 + j] > px[i * 9 + j + 1] else '0' for i in range(8) for j in range(8))
+
+
+def id_pexels(pagina):
+    m = re.search(r'-(\d+)/?$', pagina or '')
+    return m.group(1) if m else None
+
+
+def controlla_immagine(slug, im):
+    """⚠️ UNA FOTO, UN ARTICOLO (Federico, 6/12/2026: «un sacco di articoli con la stessa immagine rappresentativa, questa
+    cosa non deve accadere»). Un articolo senza foto sua, o con una foto già usata da un altro articolo (stesso file,
+    stessa foto Pexels con un file diverso, stessa immagine), non entra. Vale anche per quelli già online."""
+    repo = Path(__file__).resolve().parents[2]
+    if not im or not im.get('file'):
+        sys.exit("manca l'immagine: senza, la Rivista mostra la foto di riserva, uguale per tutti. "
+                 "Serve «immagine» con file, autore, pagina e alt (foto Pexels diversa da quelle già usate).")
+    nome = im['file']
+    crediti = {c['nome']: c for c in json.loads((repo / 'public' / 'immagini' / 'crediti.json').read_text(encoding='utf-8'))}
+    if nome not in crediti or not (repo / 'public' / 'immagini' / f'{nome}-1600.webp').exists() or not (repo / 'public' / 'immagini' / f'{nome}-800.webp').exists():
+        sys.exit(f"l'immagine «{nome}» non è pronta: servono public/immagini/{nome}-1600.webp e -800.webp e la riga in public/immagini/crediti.json")
+    mio = {'file': nome, 'pexels': {str(crediti[nome].get('pexels_id') or ''), id_pexels(im.get('pagina')), id_pexels(crediti[nome].get('pagina'))} - {None, ''}}
+    mio['md5'], mio['forma'] = impronta_foto(nome)
+    for r in sql("SELECT slug, titolo, immagine FROM articoli WHERE stato <> 'scartato' ORDER BY id"):
+        if r['slug'] == slug:
+            continue
+        altro = json.loads(r['immagine'] or '{}') or {}
+        f = altro.get('file') or 'rivista'          # senza foto il sito mostra «rivista»
+        c = crediti.get(f, {})
+        ids = {str(c.get('pexels_id') or ''), id_pexels(altro.get('pagina')), id_pexels(c.get('pagina'))} - {None, ''}
+        md5, forma = impronta_foto(f)
+        perche = ('lo stesso file' if f == nome else 'la stessa foto Pexels (' + sorted(mio['pexels'] & ids)[0] + ')' if mio['pexels'] & ids
+                  else 'lo stesso file immagine' if md5 and md5 == mio['md5'] else 'una foto praticamente identica' if forma and forma == mio['forma'] else None)
+        if perche:
+            sys.exit(f"l'immagine «{nome}» è già usata dall'articolo «{r['slug']}» ({perche}): ogni articolo ha la sua foto. "
+                     "Scegline un'altra su Pexels, preparala in public/immagini (1600 e 800 px) e riprova.")
+
+
 def articolo(a):
     p = json.loads(Path(a.file).read_text(encoding='utf-8'))
     for k in ('titolo', 'slug', 'sommario', 'testo'):
@@ -50,6 +97,7 @@ def articolo(a):
             sys.exit(f'manca «{k}»')
     slug = re.sub(r'[^a-z0-9-]+', '-', p['slug'].lower()).strip('-')
     parole = len(re.findall(r'\w+', p['testo']))
+    controlla_immagine(re.sub(r'[^a-z0-9-]+', '-', p['slug'].lower()).strip('-'), p.get('immagine'))
     gia = sql(f"SELECT id, stato FROM articoli WHERE slug = {L(slug)}")
     if gia and gia[0]['stato'] not in ('da_correggere', 'in_approvazione'):
         sys.exit(f"l'indirizzo {slug} è già usato da un articolo {gia[0]['stato']}: scegline un altro")

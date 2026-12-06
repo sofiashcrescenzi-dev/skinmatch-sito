@@ -8,7 +8,7 @@
 //
 // Uso: npx tsx scripts/guardiani.ts  (gira da solo prima di `next build`, vedi package.json)
 
-import { TEST, BIOTIPI, TAG_BIOTIPI, TERMINI, TERMINI_TUTTI, CATALOGO, ARTICOLI, NOZIONI, type Condizione } from '../src/lib/dati';
+import { TEST, BIOTIPI, TAG_BIOTIPI, TERMINI, TERMINI_TUTTI, CATALOGO, ARTICOLI, CREDITI, NOZIONI, type Condizione } from '../src/lib/dati';
 import { PRODOTTI, prodottoPerId, indirizzo } from '../src/lib/catalogo';
 import { consiglia, profiloDi, delicato } from '../src/lib/motore';
 import { PRODUCTS } from '../src/lib/products';
@@ -17,6 +17,7 @@ import { offerteDi, scegliNegozi, spedizione, TOLLERANZA } from '../src/lib/offe
 import { categoriaDi } from '../src/lib/indirizzo';
 import { FILE } from '../src/lib/sitemap';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 
 let fermo = false;
 const regola = (nome: string, casi: string[], livello: 'BLOCCA' | 'AVVISA') => {
@@ -109,6 +110,22 @@ regola('approfondimenti verso pagine che non ci sono', NOZIONI.filter((n) => n.l
 
 console.log('La rivista');
 regola('articoli con indirizzi doppi', doppi(ARTICOLI.map((a) => a.slug)), 'BLOCCA');
+// Una foto, un articolo (Federico, 6/12/2026): la stessa foto non compare in due articoli, nemmeno con un file diverso
+// (stessa foto Pexels, stesso file, stessa immagine). Il registro (scripts/admin/registro.py) li rifiuta già all'ingresso;
+// qui è la seconda guardia. Livello AVVISA: dal 19/11 i guardiani non fermano le pubblicazioni dell'admin.
+{
+  const fotoDi = (a: { immagine?: { file?: string } | null }) => a.immagine?.file || 'rivista';
+  const credito = (f: string) => CREDITI.find((c) => c.nome === f);
+  const pexelsDi = (f: string) => String(credito(f)?.pexels_id || (credito(f)?.pagina || '').match(/-(\d+)\/?$/)?.[1] || f);
+  const md5 = (f: string) => { try { return createHash('md5').update(fs.readFileSync(`public/immagini/${f}-1600.webp`)).digest('hex'); } catch { return f; } };
+  const gruppi = (chiave: (f: string) => string) => {
+    const m = new Map<string, string[]>();
+    for (const a of ARTICOLI) m.set(chiave(fotoDi(a)), [...(m.get(chiave(fotoDi(a))) || []), a.slug]);
+    return [...m.values()].filter((v) => v.length > 1).map((v) => v.join(' = '));
+  };
+  regola('articoli con la stessa foto (stesso file, stessa foto Pexels o stesso contenuto)', [...new Set([...gruppi((f) => f), ...gruppi(pexelsDi), ...gruppi(md5)])], 'AVVISA');
+  regola('articoli senza foto sua (si vedrebbe quella di riserva) o con foto non preparata', ARTICOLI.filter((a) => !a.immagine?.file || !credito(a.immagine.file) || !fs.existsSync(`public/immagini/${a.immagine.file}-1600.webp`) || !fs.existsSync(`public/immagini/${a.immagine.file}-800.webp`)).map((a) => a.slug), 'AVVISA');
+}
 regola('articoli che citano prodotti che non ci sono', ARTICOLI.flatMap((a) => (a.prodotti || []).filter((id) => !prodottoPerId(id)).map((id) => `${a.slug}: ${id}`)), 'AVVISA');
 
 console.log('Le persone tipo');

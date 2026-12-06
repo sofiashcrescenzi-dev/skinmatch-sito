@@ -4,6 +4,15 @@ Registro di ogni modifica fatta al repository. Ordine: dal più recente al più 
 
 ---
 
+## 2026-12-06 — Rivista: una foto per articolo
+
+- Sette articoli avevano una foto doppia: sei usavano la foto di riserva della Rivista (acido ialuronico, brufoli, punti neri,
+  dermatite seborroica, routine a 50 anni, skincare uomo) e la vitamina C aveva la stessa foto Pexels (8990301) di spicole-pdrn.
+  Ora ognuno ha la sua (7 foto Pexels nuove, in `public/immagini/` e `media/foto/`, crediti in `crediti.json`). Gli indirizzi non cambiano.
+- Il registro (`scripts/admin/registro.py articolo`) rifiuta un articolo senza foto o con una foto già usata da un altro
+  (stesso file, stessa foto Pexels con un file diverso, stessa immagine). I guardiani avvisano se succede online.
+  Le regole sono in `squadra/lavoro/zeno/rivista-regole.md`.
+
 ## 2026-10-16 — Cloudflare Access attivo sull'admin
 
 - **Zero Trust → Access**: applicazione «Admin Skinmatch» su `skinmatch.it/admin` e `skinmatch.it/api/admin`
