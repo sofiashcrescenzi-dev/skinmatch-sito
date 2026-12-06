@@ -14,24 +14,24 @@ import { useApi } from './base';
 // Marche, Negozi poi Rivista Poi Salone [...] Utenti iscritti infine chi siamo»). Le voci con le sottoschede le mostrano
 // in orizzontale sopra la pagina; gli indirizzi restano quelli di prima. Revisioni (metodo e biotipi, le note di Sofia)
 // sta sotto Biotipo. «Icone» resta su /admin/icone, fuori dal menu (24/11).
-type Voce = { nome: string; href: string; sotto?: [string, string][] };
+type Voce = { nome: string; href: string; area: string; sotto?: [string, string][] };
 const MENU: Voce[] = [
   // ⚠️ COME AGORANOMOS (6/12/2026, il PO: «la lista delle tab di skinmatch deve essere uniformata con agoranomos ma mantenere
   // solo il suo indice stilistico»): stessi nomi e stesso ordine delle schede comuni (Panoramica, Traffico e ricerche
   // organiche, Ricerche IA, Social), poi quelle che ha solo Skinmatch. Gli indirizzi non cambiano: /admin/ricerca è la scheda
   // «Traffico e ricerche organiche», /admin/ia le «Ricerche IA».
-  { nome: 'Panoramica', href: '/admin' },
-  { nome: 'Traffico e ricerche organiche', href: '/admin/ricerca' },
-  { nome: 'Ricerche IA', href: '/admin/ia' },
-  { nome: 'Social', href: '/admin/social' },
-  { nome: 'To do list', href: '/admin/squadra' },
-  { nome: 'Test', href: '/admin/test', sotto: [['/admin/test', 'Test fatti'], ['/admin/domande', 'Lista domande']] },
-  { nome: 'Biotipo', href: '/admin/glossario', sotto: [['/admin/glossario', 'Glossario'], ['/admin/nozioni', 'Nozioni'], ['/admin/biotipi', 'Biotipi'], ['/admin/revisioni', 'Revisioni']] },
-  { nome: 'Catalogo', href: '/admin/catalogo', sotto: [['/admin/catalogo', 'Prodotti'], ['/admin/marche', 'Marche'], ['/admin/negozi', 'Negozi']] },
-  { nome: 'Rivista', href: '/admin/rivista' },
-  { nome: 'Salone', href: '/admin/salone', sotto: [['/admin/salone', 'Recensioni attive'], ['/admin/salone/post', 'Post attivi'], ['/admin/salone/coda', 'Da rivedere']] },
-  { nome: 'Utenti iscritti', href: '/admin/iscritti' },
-  { nome: 'Chi siamo', href: '/admin/chi-siamo' },
+  { nome: 'Panoramica', href: '/admin', area: 'numeri' },
+  { nome: 'Traffico e ricerche organiche', href: '/admin/ricerca', area: 'numeri' },
+  { nome: 'Ricerche IA', href: '/admin/ia', area: 'numeri' },
+  { nome: 'Social', href: '/admin/social', area: 'social' },
+  { nome: 'To do list', href: '/admin/squadra', area: 'todo' },
+  { nome: 'Test', href: '/admin/test', area: 'test', sotto: [['/admin/test', 'Test fatti'], ['/admin/domande', 'Lista domande']] },
+  { nome: 'Biotipo', href: '/admin/glossario', area: 'biotipo', sotto: [['/admin/glossario', 'Glossario'], ['/admin/nozioni', 'Nozioni'], ['/admin/biotipi', 'Biotipi'], ['/admin/revisioni', 'Revisioni']] },
+  { nome: 'Catalogo', href: '/admin/catalogo', area: 'catalogo', sotto: [['/admin/catalogo', 'Prodotti'], ['/admin/marche', 'Marche'], ['/admin/negozi', 'Negozi']] },
+  { nome: 'Rivista', href: '/admin/rivista', area: 'rivista' },
+  { nome: 'Salone', href: '/admin/salone', area: 'salone', sotto: [['/admin/salone', 'Recensioni attive'], ['/admin/salone/post', 'Post attivi'], ['/admin/salone/coda', 'Da rivedere']] },
+  { nome: 'Utenti iscritti', href: '/admin/iscritti', area: 'utenti' },
+  { nome: 'Chi siamo', href: '/admin/chi-siamo', area: 'chisiamo' },
 ];
 const gruppoDi = (qui: string) => MENU.find((v) => v.href === qui || v.sotto?.some(([h]) => h === qui));
 
@@ -86,14 +86,14 @@ export default function Guscio({ children }: { children: React.ReactNode }) {
   const chi = useApi<{ email: string }>('/api/admin/chi');
   const gruppo = gruppoDi(qui);
   const attuale = gruppo?.nome || 'Admin';
-  const elenco = MENU.map((v) => <Link key={v.href} href={v.href} aria-current={gruppo === v ? 'page' : undefined}>{v.nome}</Link>);
+  const elenco = MENU.map((v) => <Link key={v.href} href={v.href} aria-current={gruppo === v ? 'page' : undefined} style={{ ['--c' as string]: `var(--area-${v.area})` }}>{v.nome}</Link>);
   const sotto = gruppo?.sotto && (
     <nav className="adm-sottoschede" aria-label={`Le schede di ${gruppo.nome}`}>
       {gruppo.sotto.map(([h, n]) => <Link key={h} href={h} aria-current={qui === h ? 'page' : undefined}>{n}</Link>)}
     </nav>
   );
   return (
-    <div className="adm adm-colonne-guscio">
+    <div className="adm adm-colonne-guscio" style={{ ['--area' as string]: `var(--area-${gruppo?.area || 'numeri'})` }}>
       <header className="adm-testa">
         <div className="contenitore" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center', justifyContent: 'space-between', paddingBlock: 12 }}>
           <Link href="/" className="titolo" style={{ fontSize: 18, fontWeight: 600, textDecoration: 'none', color: 'var(--testo)' }}>Skinmatch · admin</Link>

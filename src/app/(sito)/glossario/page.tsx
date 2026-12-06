@@ -4,6 +4,8 @@ import { TERMINI, articoliDelTermine } from '@/lib/dati';
 import { ConTermini } from '@/components/Termini';
 import Foto from '@/components/Foto';
 import Cerca from './Cerca';
+import IconaAttivo from '@/components/IconaAttivo';
+import { chiaveIcona } from '@/components/IconaAttivo';
 
 export const metadata: Metadata = {
   title: 'Il glossario della pelle: ingredienti, biotipi, condizioni',
@@ -37,7 +39,7 @@ export default function GlossarioPage() {
             <div className="griglia" style={{ ['--min' as string]: '300px' }}>
               {tt.map((t) => (
                 <article key={t.id} id={t.id} className="carta pila" style={{ ['--gap' as string]: '6px', scrollMarginTop: 96 }}>
-                  <h3 className="titolo-3">{t.nome}</h3>
+                  <div className="attivo-testa">{k === 'ingredienti' && chiaveIcona(t.id) && <IconaAttivo id={t.id} size={22} tondo />}<h3 className="titolo-3">{t.nome}</h3></div>
                   <p className="testo" style={{ fontSize: 15.5 }}><ConTermini testo={t.testo} salta={t.id} /></p>
                   {t.video && <a className="link piccolo" href={t.video} target="_blank" rel="noopener">Guarda la spiegazione in video</a>}
                   {articoliDelTermine(t.id).length > 0 && (

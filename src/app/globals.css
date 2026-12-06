@@ -1620,3 +1620,92 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .adm .adm-tabella th:first-child, .adm .adm-tabella td:first-child { position: sticky; left: 0; z-index: 1; background: var(--foglio); box-shadow: 1px 0 0 var(--riga); }
 .adm .adm-tabella th:first-child { background: var(--velo); z-index: 2; }
 .tab-fonte { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+
+/* ============================================================
+   L'ADMIN A COLORI (6/12/2026, Federico: «in admin metti un po' di differenze di colore come nel sito per far capire le
+   varie cose, sennò sembra tutto troppo normalizzato»). Ogni area ha un colore d'accento: la voce di menu, il titolo, il
+   filo sopra i riquadri, i numeri, i bottoni e le linguette. Sono toni scuri e smorzati (testo bianco sopra: contrasto
+   almeno 5 su 1), nella famiglia della terra e dell'ocra di Fototipi; niente arcobaleni. Il colore dell'area corrente è
+   --area, impostato dal Guscio; --accento e --terra lo seguono, quindi bottoni, link ed etichette cambiano da soli.
+   ============================================================ */
+:root {
+  --area-numeri: #2f5d6b;   /* petrolio: Panoramica, Traffico, Ricerche IA */
+  --area-social: #6e4a8c;   /* glicine scuro */
+  --area-todo: #8a5a12;     /* ocra: le cose da fare */
+  --area-test: #a8502f;     /* terracotta */
+  --area-biotipo: #8a3f63;  /* prugna rosata */
+  --area-catalogo: #3e5f3a; /* oliva */
+  --area-rivista: #3f5593;  /* blu inchiostro */
+  --area-salone: #9a4458;   /* rosa ruggine */
+  --area-utenti: #4f6a2f;   /* muschio */
+  --area-chisiamo: #5d4a3c; /* cacao chiaro */
+}
+.adm { --area: var(--area-numeri); --accento: var(--area); --terra: var(--area); --area-tenue: color-mix(in srgb, var(--area) 9%, var(--latte)); }
+.adm-testa { border-bottom: 3px solid var(--area); }
+.adm-schede-v a { position: relative; padding-left: 26px; }
+.adm-schede-v a::before { content: ''; position: absolute; left: 10px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--c, var(--area)); }
+.adm-schede-v a:hover { background: color-mix(in srgb, var(--c, var(--area)) 12%, var(--latte)); color: var(--testo); }
+.adm-schede-v a[aria-current='page'] { background: var(--c, var(--area)); color: #fff; }
+.adm-schede-v a[aria-current='page']::before { background: #fff; }
+.adm-menu > summary { border-color: var(--area); color: var(--area); background: var(--area-tenue); }
+.adm-sottoschede a[aria-current='page'] { color: var(--area); border-bottom-color: var(--area); }
+.adm-principale :is(h1, h2, .titolo-2) { color: var(--area); }
+.adm-principale :is(h3, .titolo-3) { color: color-mix(in srgb, var(--area) 78%, var(--cacao)); }
+.adm .carta { border-top: 3px solid color-mix(in srgb, var(--area) 70%, var(--latte)); }
+.adm details.carta > summary { color: var(--area); }
+.adm .adm-numeri > div { border-left: 4px solid var(--area); background: var(--area-tenue); }
+.adm .adm-numeri b { color: var(--area); }
+.adm .adm-tabella th { background: color-mix(in srgb, var(--area) 11%, var(--latte)); color: color-mix(in srgb, var(--area) 85%, var(--cacao)); }
+.adm .chip[aria-pressed='true'], .adm .chip.attivo { background: var(--area); border-color: var(--area); color: #fff; }
+.adm .adm-barra { border-top: 3px solid var(--area); }
+.adm .adm-colonne i { background: color-mix(in srgb, var(--area) 55%, var(--latte)); }
+
+/* ============================================================
+   LE ZONE DEL SALONE A COLORI (6/12/2026, Federico: «coloriamole in maniera differente per far capire il diverso ambiente»).
+   Domande blu inchiostro, Storie prugna, Prodotti ocra, «Lo chiedo al medico» verde (il verde del consiglio del medico,
+   che resta tale anche dentro le altre zone). --zona colora il filo della card, la testata, le etichette e la linguetta.
+   ============================================================ */
+.sa-z-domande { --zona: #3f5593; }
+.sa-z-storie { --zona: #8a3f63; }
+.sa-z-prodotti { --zona: #8a5a12; }
+.sa-z-medico { --zona: var(--bene); }
+.sa-z-neutra { --zona: var(--terra); }
+.sa-z-domande, .sa-z-storie, .sa-z-prodotti, .sa-z-medico, .sa-z-neutra { --zona-tenue: color-mix(in srgb, var(--zona) 10%, var(--latte)); }
+.sa-stanze .sa-chip { border-color: color-mix(in srgb, var(--zona) 45%, var(--latte)); color: var(--zona); background: var(--zona-tenue); }
+.sa-stanze .sa-chip[aria-pressed='true'] { background: var(--zona); border-color: var(--zona); color: #fff; }
+.sa-testa-stanza { border-left: 4px solid var(--zona); background: var(--zona-tenue); padding: 10px 14px; border-radius: 0 var(--raggio-piccolo) var(--raggio-piccolo) 0; }
+.sa-testa-stanza .sa-testa-nome { color: var(--zona); }
+.sa-testa-stanza .bottone { background: var(--zona); border-color: var(--zona); color: #fff; }
+.sa-voce { border-left: 4px solid var(--zona); }
+.sa-voce .sa-titolo { color: color-mix(in srgb, var(--zona) 80%, var(--cacao)); }
+.sa-voce-piede { background: var(--zona-tenue); }
+.sa-voce-fissata { background: var(--bene-tenue); border-color: var(--bene); }
+.sa-fissato { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bene); }
+.sa-vista .sa-zona-testa { background: var(--zona-tenue); border-left: 4px solid var(--zona); }
+.sa-vista .sa-zona-testa .etichetta { color: var(--zona); }
+.sa-vista .sa-domanda { border-left-color: var(--zona); }
+.sa-vista .sa-zona-titolo { color: var(--zona); }
+.sa-foto, .sa-segno { object-fit: cover; padding: 0; }
+.sa-segno { object-fit: contain; padding: 5px; background: var(--foglio); border: 1px solid var(--riga); }
+.sa-stanza-zona { border-left: 4px solid var(--zona); background: var(--zona-tenue); border-color: color-mix(in srgb, var(--zona) 25%, var(--latte)); border-left-color: var(--zona); }
+.sa-stanza-zona b { color: var(--zona); }
+
+/* ============================================================
+   GLI ATTIVI CON LA LORO ICONA (6/12/2026) e le modifiche della home chieste da Federico lo stesso giorno
+   ============================================================ */
+.attivo-testa { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.attivo-testa .tondo-icona { margin: 0; flex: none; }
+.attivo-testa .titolo-3 { overflow-wrap: anywhere; }
+.tondo-attivo { width: 44px; height: 44px; }
+.attivo-nota { display: flex; align-items: flex-start; gap: 10px; }
+.attivo-nota .tondo-attivo { width: 32px; height: 32px; margin: 0; flex: none; }
+.chip .icona-attivo { flex: none; }
+.attivo-riga { display: inline-flex; align-items: center; gap: 4px; margin-right: 2px; }
+.attivo-riga .icona-attivo { flex: none; }
+/* «Quale pelle hai?»: sei voci, tre per riga su schermo largo (3+3); sotto i 760 px una o due per riga come stanno bene */
+@media (min-width: 760px) { .griglia.griglia-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* «Crea il tuo account gratis» nell'apertura: accanto al tasto del test e meno forte di lui (solo testo sottolineato) */
+.account-hero { color: #f6ddcc; font-size: 15px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; min-height: 44px; display: inline-flex; align-items: center; }
+.account-hero:hover { color: #fff; }
+.test-primo-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.sa-testa-nome::after { content: ' ·'; }

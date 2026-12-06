@@ -9,6 +9,7 @@ import RicercaCentrale from '@/components/RicercaCentrale';
 import ScaffaleVivo from '@/components/ScaffaleVivo';
 import ComeFunziona from '@/components/ComeFunziona';
 import Icona, { type NomeIcona } from '@/components/Icona';
+import IconaAttivo from '@/components/IconaAttivo';
 import { BISOGNI } from '@/lib/integratori';
 import { domandeDi } from '@/lib/motore';
 import { CHI_SIAMO } from '@/lib/dati';
@@ -95,7 +96,10 @@ export default function Home() {
             {/* ⚠️ IL TEST IN PRIMO PIANO (23/10/2026, Federico): è la porta principale del sito, prima della ricerca
                 e del catalogo. Un blocco suo, con cosa si fa e cosa se ne ricava. */}
             <div className="test-primo">
-              <Invito href="/test?percorso=viso" scuro>Fai il test della pelle</Invito>
+              <div className="test-primo-riga">
+                <Invito href="/test?percorso=viso" scuro>Fai il test della pelle</Invito>
+                <Link href="/accedi#registrati" className="account-hero">Crea il tuo account gratis</Link>
+              </div>
               <span className="test-primo-sotto">{TEST.percorsi.find((p) => p.id === 'viso')?.minuti ?? 3} minuti · Gratis, senza registrazione · <a href="#i-test" style={{ color: 'inherit' }}>o scegli fra tre test</a></span>
             </div>
           </div>
@@ -178,7 +182,7 @@ export default function Home() {
           </div>
           <ul className="griglia sa-stanze-home" style={{ ['--min' as string]: '220px', listStyle: 'none', padding: 0, margin: 0 }}>
             {STANZE.map(([k, nome, desc], i) => (
-              <li key={k} className={`carta pila${k === 'medico' ? ' sa-stanza-medico' : ''}`} style={{ ['--gap' as string]: '6px' }}>
+              <li key={k} className={`carta pila sa-z-${k}${k === 'medico' ? ' sa-stanza-medico' : ' sa-stanza-zona'}`} style={{ ['--gap' as string]: '6px' }}>
                 <span className="tondo-icona" style={{ ['--tono' as string]: k === 'medico' ? 'var(--bene-tenue)' : `var(--f${i + 1})` }}><Icona nome={(['messaggio', 'modifica', 'flacone', 'barriera'] as NomeIcona[])[i]} size={22} /></span>
                 <b>{nome}</b>
                 <span className="piccolo" style={{ fontSize: 15 }}>{desc}</span>
@@ -200,7 +204,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
+      <section className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)', paddingBottom: 0 }}>
         <h2 className="titolo-2">Come funziona</h2>
         <ComeFunziona />
         <h3 className="titolo-3">Cosa trovi nel risultato</h3>
@@ -300,7 +304,7 @@ export default function Home() {
             const n = PRODOTTI.filter((p) => conAttivo(p, a!)).length;
             return (
               <article key={a!.id} className="carta pila attivo-carta" style={{ ['--gap' as string]: '8px' }}>
-                <h3 className="titolo-3">{a!.nome}</h3>
+                <div className="attivo-testa"><IconaAttivo id={a!.id} size={24} tondo /><h3 className="titolo-3">{a!.nome}</h3></div>
                 <p className="testo-carta">{a!.cosa}</p>
                 <p className="piccolo"><b>Per chi.</b> {a!.per_chi}</p>
                 <p className="piccolo"><b>Attenzione.</b> {a!.attenzione}</p>
@@ -337,7 +341,7 @@ export default function Home() {
           </div>
           <Link href="/biotipi" className="link">Tutti i tipi di pelle, anche di cuoio capelluto e integrazione</Link>
         </div>
-        <div className="griglia" style={{ ['--min' as string]: '220px' }}>
+        <div className="griglia griglia-tre" style={{ ['--min' as string]: '220px' }}>
           {pelle.map((b) => (
             <Link key={b.id} href={`/biotipi/${b.id}`} className="carta-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
               <Foto nome={fotoDi(b)} sizes="(max-width: 760px) 100vw, 25vw" />

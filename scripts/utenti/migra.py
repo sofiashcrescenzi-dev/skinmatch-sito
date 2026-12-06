@@ -18,6 +18,7 @@ COLONNE = {
     'persone': [('password', 'TEXT'), ('password_il', 'TEXT'), ('telegram_chat', 'TEXT'), ('promemoria_canale', "TEXT DEFAULT 'email'"), ('promemoria_il', 'TEXT'), ('stato', "TEXT DEFAULT 'attivo'")],
     'link_email': [('scopo', "TEXT NOT NULL DEFAULT 'entra'"), ('codice', 'TEXT'), ('tentativi', 'INTEGER NOT NULL DEFAULT 0')],
     'sessioni': [('via', 'TEXT')],
+    'salone_post': [('fissato', 'INTEGER NOT NULL DEFAULT 0')],   # 6/12/2026: l'introduzione fissata in cima a «Lo chiedo al medico'
 }
 
 

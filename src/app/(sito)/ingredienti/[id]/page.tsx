@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ATTIVI, TERMINI, articoliDelTermine } from '@/lib/dati';
+import IconaAttivo from '@/components/IconaAttivo';
+
 import { ConTermini } from '@/components/Termini';
 import SchedaProdotto from '@/components/SchedaProdotto';
 import { Invito } from '@/components/Inviti';
@@ -45,6 +47,7 @@ export default async function IngredientePage({ params }: { params: Promise<{ id
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <Link href="/ingredienti" className="piccolo">← Tutti gli ingredienti</Link>
       <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: '62ch' }}>
+        <span className="attivo-testa"><IconaAttivo id={a.id} size={30} tondo etichetta={a.nome} /></span>
         <span className="etichetta">Ingrediente · {tutti.length} prodotti{prezzi.length ? ` da ${euro(Math.min(...prezzi))}` : ''}</span>
         <h1 className="sopratitolo" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)' }}>{a.nome}: a cosa serve</h1>
         <p className="intro"><ConTermini testo={a.cosa} /></p>

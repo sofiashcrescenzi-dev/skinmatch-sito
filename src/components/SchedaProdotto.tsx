@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import IconaAttivo from '@/components/IconaAttivo';
 import { negozio } from '@/lib/formato';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
@@ -31,7 +32,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
           {p.description && !p.scheda && <span className="piccolo">{p.description}</span>}
           {(p.scheda?.attivi || []).length > 0 && (
             <span className="piccolo" style={{ color: 'var(--terra)', fontWeight: 700 }}>
-              {p.scheda!.attivi.slice(0, 3).map((a) => a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')).join(' · ')}
+              {p.scheda!.attivi.slice(0, 3).map((a, i) => <span key={a.nome} className="attivo-riga">{i > 0 && ' · '}<IconaAttivo id={a.nome} size={15} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}
             </span>
           )}
           {href && <Link href={href} className="piccolo link-scheda">La scheda completa</Link>}

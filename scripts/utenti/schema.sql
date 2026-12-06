@@ -236,6 +236,7 @@ CREATE TABLE IF NOT EXISTS salone_post (
   sanitario INTEGER NOT NULL DEFAULT 0,      -- il filtro ha trovato parole di salute (S3)
   scelta INTEGER,                            -- la «Risposta scelta» da chi ha chiesto (S9)
   pubblico INTEGER NOT NULL DEFAULT 0,       -- leggibile da tutti (S11): lo decide l'admin
+  fissato INTEGER NOT NULL DEFAULT 0,        -- fissato in cima alla stanza (l'introduzione di Sofia in «Lo chiedo al medico»)
   creato_il TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS salone_post_stanza ON salone_post (stanza, stato, creato_il);

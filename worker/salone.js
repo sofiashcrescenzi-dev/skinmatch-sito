@@ -84,13 +84,13 @@ export async function salone(req, env, url) {
 
   if (via === 'elenco') {
     const stanza = STANZE[url.searchParams.get('stanza')] ? url.searchParams.get('stanza') : 'domande';
-    const righe = (await DB.prepare(`SELECT x.id, x.stanza, x.titolo, substr(x.testo, 1, 240) AS estratto, x.stato, x.creato_il, x.scelta, x.persona = ?2 AS mio,
+    const righe = (await DB.prepare(`SELECT x.id, x.stanza, x.titolo, substr(x.testo, 1, 240) AS estratto, x.stato, x.creato_il, x.scelta, x.fissato, x.persona = ?2 AS mio,
         p.nome_pubblico, p.ruolo, (SELECT COUNT(*) FROM salone_risposte r WHERE r.post = x.id AND r.stato = 'pubblicato') AS risposte,
         (SELECT COUNT(*) FROM salone_risposte r JOIN persone q ON q.id = r.persona WHERE r.post = x.id AND r.stato = 'pubblicato' AND (r.medico = 1 OR q.ruolo = 'medico')) AS dal_medico,
         (SELECT COUNT(*) FROM salone_utili u JOIN salone_risposte r ON r.id = u.risposta WHERE r.persona = x.persona) AS utili_autore
       FROM salone_post x JOIN persone p ON p.id = x.persona
       WHERE x.stanza = ?1 AND (x.stato = 'pubblicato' OR (x.persona = ?2 AND x.stato = 'in_revisione'))
-      ORDER BY x.creato_il DESC LIMIT 100`).bind(stanza, io.id).all()).results;
+      ORDER BY x.fissato DESC, x.creato_il DESC LIMIT 100`).bind(stanza, io.id).all()).results;
     const s = await storia(DB, io.id);
     return json({ stanza, stanze: STANZE, post: righe.map((r) => ({ ...r, mio: !!r.mio, grado: grado(r.utili_autore) })), consenso: !!s?.consenso, medico });
   }

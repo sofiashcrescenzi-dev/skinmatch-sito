@@ -1,3 +1,4 @@
+import IconaAttivo, { DISEGNI } from '@/components/IconaAttivo';
 import Icona, { ICONE, type NomeIcona } from '@/components/Icona';
 
 // Il catalogo delle icone (components/Icona.tsx): nome, disegno a tre misure, per copiarle dove servono.
@@ -15,6 +16,17 @@ export default function AdminIcone() {
         <h1 className="titolo-2">Le icone</h1>
         <p className="piccolo" style={{ maxWidth: '70ch' }}>{tutte} icone con lo stesso disegno: griglia 24, tratto 1,75, estremi tondi, colore del testo. Nel codice: <code>&lt;Icona nome=&quot;spedizione&quot; /&gt;</code>; 18 px nel testo, 22-24 nei bottoni. Sul telefono un bottone con solo l&apos;icona deve essere almeno 44 × 44 e avere un nome (etichetta).</p>
       </div>
+      <section className="pila" style={{ ['--gap' as string]: '10px' }}>
+        <h2 className="titolo-3">Gli attivi ({Object.keys(DISEGNI).length}: 15 attivi e 8 famiglie)</h2>
+        <div className="adm-icone">
+          {Object.entries(DISEGNI).map(([k, v]) => (
+            <div key={k} className="carta adm-icona">
+              <span className="adm-icona-tre"><IconaAttivo id={k} size={18} /><IconaAttivo id={k} size={24} /><IconaAttivo id={k} size={34} tondo /></span>
+              <code>{k}</code><span className="piccolo" style={{ textAlign: 'center' }}>{v.nome}</span>
+            </div>
+          ))}
+        </div>
+      </section>
       {GRUPPI.map(([g, nomi]) => (
         <section key={g} className="pila" style={{ ['--gap' as string]: '10px' }}>
           <h2 className="titolo-3">{g}</h2>

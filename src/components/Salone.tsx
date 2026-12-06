@@ -9,7 +9,7 @@ import { STANZE, SALUTE, REGOLE } from '@/lib/salone';
 // IL SALONE (5/12/2026, online dal 5/12 sera col sì del PO alla scelta 85; worker/salone.js e strategia/salone-proposta.md). Quattro stanze
 // (S1), le regole (S2), il consenso al primo post e l'avviso sulle parole di salute (S3), «Utile», «Risposta scelta» e i
 // tre gradi (S9). Il biotipo non compare mai accanto al nome (S7); niente foto (S4 aperta).
-type PostBreve = { id: number; stanza: string; titolo: string; estratto: string; stato: string; creato_il: string; scelta: number | null; mio: boolean; nome_pubblico: string; risposte: number; grado: string; ruolo?: string; dal_medico?: number };
+type PostBreve = { id: number; stanza: string; titolo: string; estratto: string; stato: string; creato_il: string; scelta: number | null; mio: boolean; nome_pubblico: string; risposte: number; grado: string; ruolo?: string; dal_medico?: number; fissato?: number };
 type Elenco = { stanza: string; post: PostBreve[]; consenso: boolean; medico: boolean };
 type Risposta = { id: number; testo: string; stato: string; medico: boolean; creato_il: string; mio: boolean; nome_pubblico: string; utili: number; mia_utile: boolean; grado: string; ruolo?: string };
 type Discussione = { post: PostBreve & { testo: string; motivo: string | null }; risposte: Risposta[]; medico: boolean };
@@ -20,9 +20,22 @@ const Grado = ({ g, ruolo }: { g: string; ruolo?: string }) => {
   return <span className={`sa-grado${m ? ' sa-grado-medico' : sk ? ' sa-grado-sk' : ''}`}>{m ? 'medico' : sk ? 'Skinmatch' : g}</span>;
 };
 // chi ha scritto: cerchio con le iniziali, nome pubblico, badge, data. Una fascia sua, sempre uguale, in ogni zona.
+// Nel cerchio: Sofia (medico) ha la sua foto di «Chi siamo», l'account admin di Federico il segno di Skinmatch, tutti gli altri le iniziali.
+// Sono immagini pubbliche e per ruolo: la foto del profilo delle persone resta privata (la vede solo chi l'ha messa).
+const Cerchio = ({ nome, ruolo }: { nome: string; ruolo?: string }) => {
+  if (ruolo === 'medico' && /^sofia\b/i.test(nome.replace(/^dr\.?(ssa)?\s+/i, ''))) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className="sa-iniziali sa-foto" src="/immagini/salone-sofia-128.webp" alt="" width={34} height={34} aria-hidden="true" />;
+  }
+  if (ruolo === 'admin' || ruolo === 'redazione') {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className="sa-iniziali sa-segno" src="/brand/segno.svg" alt="" width={34} height={34} aria-hidden="true" />;
+  }
+  return <span className={`sa-iniziali${ruolo === 'medico' ? ' sa-iniziali-medico' : ''}`} aria-hidden="true">{iniziali(null, null, nome)}</span>;
+};
 const Autore = ({ nome, g, ruolo, quando }: { nome: string; g: string; ruolo?: string; quando: string }) => (
   <div className="sa-autore">
-    <span className={`sa-iniziali${ruolo === 'medico' ? ' sa-iniziali-medico' : ''}`} aria-hidden="true">{iniziali(null, null, nome)}</span>
+    <Cerchio nome={nome} ruolo={ruolo} />
     <span className="sa-autore-testo"><b className="sa-nome">{nome}</b><Grado g={g} ruolo={ruolo} /></span>
     <span className="piccolo sa-quando">{quando}</span>
   </div>
@@ -50,7 +63,7 @@ export default function Salone() {
   const apri = (id: number | null) => { setAperto(id); window.history.replaceState(null, '', id ? `#p=${id}` : window.location.pathname); window.scrollTo({ top: 0 }); };
 
   return (
-    <main className="contenitore sezione pila sa" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
+    <main className={`contenitore sezione pila sa sa-z-${aperto ? 'neutra' : stanza}`} style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
       <header className="pila" style={{ ['--gap' as string]: '10px' }}>
         <span className="etichetta">Il Salone · per chi ha l&apos;account</span>
         <h1 className="titolo-2">Il Salone</h1>
@@ -60,18 +73,19 @@ export default function Salone() {
       {errore && <p className="ms-avviso" role="alert">{errore} {errore.includes('profilo') && <Link href="/il-mio-skinmatch" className="link">Il mio Skinmatch</Link>}</p>}
       {aperto ? <Vista id={aperto} chiudi={() => { apri(null); carica(stanza); }} /> : (<>
         <nav className="sa-stanze" aria-label="Le stanze">
-          {STANZE.map(([k, n]) => <button key={k} type="button" className="chip" aria-pressed={stanza === k} onClick={() => setStanza(k)}>{n}</button>)}
+          {STANZE.map(([k, n]) => <button key={k} type="button" className={`chip sa-chip sa-z-${k}`} aria-pressed={stanza === k} onClick={() => setStanza(k)}>{n}</button>)}
         </nav>
         <div className="sa-testa-stanza">
-          <p className="piccolo">{STANZE.find(([k]) => k === stanza)?.[2]}</p>
+          <p className="piccolo"><b className="sa-testa-nome">{STANZE.find(([k]) => k === stanza)?.[1]}</b> {STANZE.find(([k]) => k === stanza)?.[2]}</p>
           <button type="button" className="bottone" onClick={() => setScrivi(true)}><Icona nome="modifica" size={18} />{stanza === 'medico' ? 'Fai una domanda' : 'Scrivi'}</button>
         </div>
         {elenco && !elenco.post.length && <p className="carta piccolo">Ancora niente qui. Comincia tu.</p>}
         <ul className="sa-lista">
           {(elenco?.post || []).map((x) => (
             <li key={x.id}>
-              <button type="button" className={`carta sa-voce${x.dal_medico ? ' sa-voce-medico' : ''}`} onClick={() => apri(x.id)}>
+              <button type="button" className={`carta sa-voce${x.dal_medico ? ' sa-voce-medico' : ''}${x.fissato ? ' sa-voce-fissata' : ''}`} onClick={() => apri(x.id)}>
                 <span className="sa-voce-corpo">
+                  {x.fissato ? <span className="sa-fissato"><Icona nome="info" size={14} /> In cima · introduzione</span> : null}
                   <b className="sa-titolo">{x.titolo}</b>
                   <span className="piccolo sa-estratto">{x.estratto}{x.estratto.length >= 240 ? '…' : ''}</span>
                 </span>
@@ -170,7 +184,7 @@ function Vista({ id, chiudi }: { id: number; chiudi: () => void }) {
     </div>
   );
   return (
-    <article className="pila sa-vista" style={{ ['--gap' as string]: 'clamp(16px, 3vw, 24px)' }}>
+    <article className={`pila sa-vista sa-z-${p.stanza}`} style={{ ['--gap' as string]: 'clamp(16px, 3vw, 24px)' }}>
       <div><button type="button" className="link-btn" onClick={chiudi}><Icona nome="indietro" size={14} /> Tutte le discussioni</button></div>
 
       {/* zona 1: la domanda o il post, col titolo, il testo e, in una fascia a parte, chi l'ha scritto */}

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ingredienti, prodottiConAttivo } from '@/lib/percorsi';
+import IconaAttivo from '@/components/IconaAttivo';
+
 
 // GLI INGREDIENTI (19/11/2026, voto r-ingredienti): l'indice delle pagine per attivo, con quanti prodotti lo hanno.
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export default function IngredientiPage() {
       <div className="griglia" style={{ ['--min' as string]: '260px' }}>
         {elenco.map(({ a, n }) => (
           <Link key={a.id} href={`/ingredienti/${a.id}`} className="carta pila" style={{ ['--gap' as string]: '6px', textDecoration: 'none', color: 'inherit' }}>
-            <span className="titolo-3">{a.nome}</span>
+            <span className="attivo-testa"><IconaAttivo id={a.id} size={24} tondo /><span className="titolo-3">{a.nome}</span></span>
             <span className="piccolo">{a.cosa}</span>
             <span className="piccolo"><b>{n} prodotti</b></span>
           </Link>

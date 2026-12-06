@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATALOGO, ATTIVI, conAttivo } from '@/lib/dati';
+import IconaAttivo from '@/components/IconaAttivo';
+
 import { PRODOTTI, inCategoria, type Prodotto } from '@/lib/catalogo';
 import { SENZA, type Senza } from '@/lib/products';
 import SchedaProdotto from '@/components/SchedaProdotto';
@@ -272,7 +274,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
         return (
           <div className="riga-chip" role="group" aria-label="Attivo">
             {ATTIVI.map((a) => [a, conta('attivo', (p) => conAttivo(p, a))] as const).filter(([a, n]) => n || a.id === f.attivo).map(([a, n]) => (
-              <button key={a.id} type="button" className="chip" aria-pressed={f.attivo === a.id} onClick={() => cambia({ attivo: f.attivo === a.id ? '' : a.id })}>{a.nome.split(' (')[0]} <span className="conta">{n}</span></button>
+              <button key={a.id} type="button" className="chip" aria-pressed={f.attivo === a.id} onClick={() => cambia({ attivo: f.attivo === a.id ? '' : a.id })}><IconaAttivo id={a.id} size={16} />{a.nome.split(' (')[0]} <span className="conta">{n}</span></button>
             ))}
           </div>
         );
@@ -371,7 +373,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
           </label>
         </div>
         {att && (
-          <p className="piccolo attivo-nota"><b>{att.nome}</b>: {att.cosa} {att.attenzione}</p>
+          <p className="piccolo attivo-nota"><IconaAttivo id={att.id} size={20} tondo /><b>{att.nome}</b>: {att.cosa} {att.attenzione}</p>
         )}
       </div>
       <div className="griglia" style={{ ['--min' as string]: '300px' }}>

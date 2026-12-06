@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import IconaAttivo from '@/components/IconaAttivo';
 import { TEST, NOMI_AREA, type Area, fotoDi } from '@/lib/dati';
 import { massimoAsse, improntaMetodo, type Risultato as R, type PassaggioScelto } from '@/lib/motore';
 import { DATA_METODO } from '@/lib/dati';
@@ -42,7 +43,7 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
         <span className="marca">{p.brand}</span>
         {href ? <Link href={href} className="nome">{p.name}</Link> : <span className="nome">{p.name}</span>}
         {(p.scheda?.attivi || []).length > 0 && (
-          <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a) => a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')).join(' · ')}</span>
+          <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a, i) => <span key={a.nome} className="attivo-riga">{i > 0 && ' · '}<IconaAttivo id={a.nome} size={15} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}</span>
         )}
         <div className="riga-compra">
           {/* il negozio scelto dal carrello (lib/offerte.ts): il prodotto è lo stesso, cambia solo dove comprarlo */}
