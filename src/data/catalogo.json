@@ -70,7 +70,7 @@
    "regola": {
     "categoria": "cerotti"
    },
-   "immagine": "biotipo-acneica",
+   "immagine": "cerotti",
    "descrizione": "Cerotti idrocolloidali da mettere sul brufolo: assorbono, proteggono dalle mani e aiutano a non schiacciarlo. Si usano la notte o di giorno, anche sotto il trucco."
   },
   {
@@ -133,7 +133,7 @@
    },
    "descrizione": "Marchi di profumeria e alta cosmesi: texture curate, profumo, esperienza d’uso. Nella scheda trovi cosa contengono davvero.",
    "home": true,
-   "immagine": "sieri"
+   "immagine": "alta-cosmesi"
   },
   {
    "id": "qualita-prezzo",
@@ -172,7 +172,7 @@
    },
    "descrizione": "Prodotti che costano poco e funzionano: dermocosmesi da farmacia, attivi essenziali e K-beauty e J-beauty di base.",
    "home": false,
-   "immagine": "detergenti"
+   "immagine": "qualita-prezzo"
   },
   {
    "id": "attivi-essenziali",

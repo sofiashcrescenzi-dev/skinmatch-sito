@@ -1,6 +1,6 @@
 {
  "_nota": "L'architettura del test. Si modifica da skinmatch.it/admin/domande: questo file lo riscrive la pubblicazione dell'admin (scripts/admin/pubblica.py). Le regole del gioco sono in src/lib/motore.ts.",
- "_versione": "2026-11-07",
+ "_versione": "2026-12-06",
  "assi": [
   {
    "id": "sebo",
@@ -390,7 +390,7 @@
    "nome": "Test Completo",
    "titolo": "Il test che analizza la tua pelle e la tua cute",
    "descrizione": "Pelle, cute e integrazione in un solo giro, senza ripetere le domande in comune. La routine intera, con un integratore solo se serve.",
-   "immagine": "test-completo",
+   "immagine": "test-completo-selfie",
    "aree": [
     "pelle",
     "cute",
