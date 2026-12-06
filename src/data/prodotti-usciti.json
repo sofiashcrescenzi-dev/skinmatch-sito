@@ -1,11 +1,35 @@
 {
  "_nota": "Prodotti usciti dal catalogo: id → marca, nome, indirizzo. Li scrive scripts/catalogo/al_sito.py quando un prodotto esce; servono all'admin per dare un nome ai clic vecchi. Si aggiunge e basta.",
  "usciti": {
+  "bc-3522930003465": {
+   "brand": "Caudalie",
+   "name": "Vinopure Purifying",
+   "slug": "detergente-vinopure-purifying",
+   "uscito": "2026-12-06"
+  },
+  "bc-768614103202": {
+   "brand": "Shiseido",
+   "name": "Perfomance Advanced Super Revializing",
+   "slug": "crema-bio-perfomance-advanced-super",
+   "uscito": "2026-12-06"
+  },
+  "bc-768614139188": {
+   "brand": "Shiseido",
+   "name": "Future Solution LX",
+   "slug": "soluzione-future-lx-extra-rich",
+   "uscito": "2026-12-06"
+  },
   "fs-987425600": {
    "brand": "BioNike",
    "name": "Defence Xage Hyalu Lift",
    "slug": "siero-defence-xage-hyalu-lift",
    "uscito": "2026-12-02"
+  },
+  "ib-GM_136797": {
+   "brand": "Sisley",
+   "name": "Phyto-ombres",
+   "slug": "crema-phyto-ombres-ombretti-illuminanti-10",
+   "uscito": "2026-12-06"
   },
   "kh-3605972330383": {
    "brand": "Kiehl's",
@@ -19,11 +43,29 @@
    "slug": "olio-ultra-facial-free-schiumogeno",
    "uscito": "2026-12-01"
   },
+  "lk-144527": {
+   "brand": "A-Derma",
+   "name": "Dermalibour+ Crema",
+   "slug": "crema-dermalibour-riparatrice-ristrutturante",
+   "uscito": "2026-12-06"
+  },
+  "lk-144533": {
+   "brand": "A-Derma",
+   "name": "Epitheliale A.H Solare",
+   "slug": "crema-solare-epitheliale-ah-ultra",
+   "uscito": "2026-12-06"
+  },
   "lk-148988": {
    "brand": "Cantabria Labs",
    "name": "Endocare Tensage Contour",
    "slug": "contorno-occhi-endocare-tensage-eye-contour",
    "uscito": "2026-12-03"
+  },
+  "lk-151136": {
+   "brand": "ISDIN",
+   "name": "Ceutics",
+   "slug": "contorno-occhi-ceutics-k-ox-eyes-contorno",
+   "uscito": "2026-12-06"
   },
   "lk-155721": {
    "brand": "Rilastil",
@@ -78,6 +120,12 @@
    "name": "Bio-Selenio +",
    "slug": "integratore-bio-selenio-zinco",
    "uscito": "2026-11-30"
+  },
+  "lk-187281": {
+   "brand": "COSRX",
+   "name": "Crema Ceramidica Riequilibrante",
+   "slug": "crema-ceramidica-riequilibrante",
+   "uscito": "2026-12-06"
   },
   "lk-188565": {
    "brand": "COSRX",
@@ -205,6 +253,12 @@
    "slug": "detergente-toleriane",
    "uscito": "2026-11-30"
   },
+  "lk-334451": {
+   "brand": "La Roche-Posay",
+   "name": "Cicaplast B5+ Crema",
+   "slug": "lozione-cicaplast-baume-b5",
+   "uscito": "2026-12-06"
+  },
   "lk-354510": {
    "brand": "Clinique",
    "name": "For Men Siero",
@@ -283,6 +337,12 @@
    "slug": "crema-acnestil-attiva",
    "uscito": "2026-12-04"
   },
+  "lk-507234": {
+   "brand": "La Roche-Posay",
+   "name": "Anthelios Age Correct",
+   "slug": "protezione-solare-anthelios-age-correct",
+   "uscito": "2026-12-06"
+  },
   "lk-507298": {
    "brand": "Filorga",
    "name": "Lift 1u",
@@ -294,6 +354,12 @@
    "name": "Resveratrol-Lift Siero",
    "slug": "siero-resveratrol-lift",
    "uscito": "2026-12-03"
+  },
+  "lk-514369": {
+   "brand": "Caudalie",
+   "name": "Resveratrol-Lift",
+   "slug": "fluido-resveratrol-lift",
+   "uscito": "2026-12-06"
   },
   "lk-529205": {
    "brand": "Sesderma",
@@ -324,6 +390,12 @@
    "name": "Perfectil Plus Integratore",
    "slug": "integratore-perfectil-plus",
    "uscito": "2026-12-04"
+  },
+  "lk-70234": {
+   "brand": "Heliocare",
+   "name": "360° Water Gel",
+   "slug": "gel-solare-360-water",
+   "uscito": "2026-12-06"
   },
   "lk-719101": {
    "brand": "ISDIN",
@@ -379,6 +451,12 @@
    "slug": "integratore-nova-genina",
    "uscito": "2026-12-04"
   },
+  "lk-876910": {
+   "brand": "ISDIN",
+   "name": "Ceutics Rejuvenate Vital",
+   "slug": "crema-ceutics-rejuvenate-vital-eyes",
+   "uscito": "2026-12-06"
+  },
   "lk-881477": {
    "brand": "Darphin",
    "name": "Intral Essential",
@@ -420,6 +498,12 @@
    "name": "Lift & Siero",
    "slug": "siero-lift-repair",
    "uscito": "2026-12-03"
+  },
+  "lk-898069": {
+   "brand": "Institut Esthederm",
+   "name": "Crema antietà intensiva al NAD+",
+   "slug": "crema-nad",
+   "uscito": "2026-12-06"
   },
   "lk-903611": {
    "brand": "SVR",
@@ -516,6 +600,18 @@
    "name": "Dokdo Esfoliante",
    "slug": "esfoliante-1025-dokdo",
    "uscito": "2026-12-02"
+  },
+  "tf-986006967": {
+   "brand": "Caudalie",
+   "name": "Vinoperfect Contorno occhi",
+   "slug": "contorno-occhi-vinoperfect-illuminante",
+   "uscito": "2026-12-06"
+  },
+  "tf-990860241": {
+   "brand": "Caudalie",
+   "name": "Resveratrol Lift",
+   "slug": "contorno-occhi-resveratrol-lift-liftante",
+   "uscito": "2026-12-06"
   },
   "ys-1122489094": {
    "brand": "Shiseido",
