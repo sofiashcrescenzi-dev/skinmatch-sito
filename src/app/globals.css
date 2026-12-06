@@ -1600,3 +1600,9 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 }
 .adm .riga-chip:has(> [aria-pressed])::-webkit-scrollbar, .adm .riga-chip:has(> [role='tab'])::-webkit-scrollbar { display: none; }
 .adm .riga-chip:has(> [aria-pressed]) > *, .adm .riga-chip:has(> [role='tab']) > * { flex: none; white-space: nowrap; scroll-snap-align: start; }
+
+/* Niente deve uscire dallo schermo (6/12/2026, /admin/catalogo a 390 px era largo 483): le celle possono restringersi e gli
+   indirizzi lunghi vanno a capo; una tabella larga scorre dentro il suo riquadro (.adm-tabella), mai la pagina. */
+.adm .pila, .adm .carta, .adm .adm-colonne-guscio > * { min-width: 0; }
+.adm .pila > *, .adm .carta > * { min-width: 0; overflow-wrap: anywhere; }
+.adm a.link, .adm .piccolo { overflow-wrap: anywhere; }
