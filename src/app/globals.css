@@ -1606,3 +1606,17 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .adm .pila, .adm .carta, .adm .adm-colonne-guscio > * { min-width: 0; }
 .adm .pila > *, .adm .carta > * { min-width: 0; overflow-wrap: anywhere; }
 .adm a.link, .adm .piccolo { overflow-wrap: anywhere; }
+
+/* ── Tutte le tabelle dell'admin (6/12/2026, il PO: «così non capisco niente… falla scorrevole»). Una regola sola per ogni
+   .adm-tabella: il riquadro scorre di lato (la pagina no), le celle non vanno a capo (le più lunghe si accorciano e hanno il
+   title), la prima colonna resta ferma, i numeri a destra con cifre tabellari, sfumatura a destra finché c'è altro. ── */
+.adm .adm-tabella { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; --dx: 0; }
+.adm .adm-tabella::-webkit-scrollbar { display: none; }
+.adm .adm-tabella[data-altro='1'] { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
+.adm .adm-tabella table { width: max-content; min-width: 100%; }
+.adm .adm-tabella th, .adm .adm-tabella td { white-space: nowrap; }
+.adm .adm-tabella td { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; }
+.adm .adm-tabella th.num, .adm .adm-tabella td.num { min-width: 76px; font-variant-numeric: tabular-nums; }
+.adm .adm-tabella th:first-child, .adm .adm-tabella td:first-child { position: sticky; left: 0; z-index: 1; background: var(--foglio); box-shadow: 1px 0 0 var(--riga); }
+.adm .adm-tabella th:first-child { background: var(--velo); z-index: 2; }
+.tab-fonte { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }

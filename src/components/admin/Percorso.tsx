@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { euro } from '@/lib/formato';
 import { BIOTIPI } from '@/lib/dati';
+import Icona, { type NomeIcona } from '@/components/Icona';
 import { fonteDalSubid } from '@/lib/subid';
 import { useApi } from './base';
 import { Barre } from './grafici';
@@ -54,6 +55,12 @@ const ALTRI = [
   { k: 'robot', nome: 'Programmi automatici', famiglie: ['robot'], colore: 'var(--riga)' },
 ];
 const NOME_FAMIGLIA: Record<string, string> = { diretto: 'Diretto', app_installata: 'Schermata Home', whatsapp: 'WhatsApp', telegram: 'Telegram', condiviso: 'Copiato o condiviso dal telefono', email: 'Email', avviso: 'Nostri promemoria', linkedin: 'LinkedIn', snapchat: 'Snapchat', robot: 'Programmi automatici' };
+// la tabella per fonte: nome corto e iconcina (la spiegazione lunga sta nel title e nella riga sotto la tabella)
+const CORTO: Record<string, [string, NomeIcona]> = {
+  ricerca: ['Google', 'cerca'], tiktok: ['TikTok', 'fotocamera'], youtube: ['YouTube', 'occhio'], instagram: ['Instagram', 'cuore'], ia: ['IA', 'stella'],
+  diretto: ['Diretto', 'avanti'], app: ['Schermata Home', 'telefono'], passaparola: ['Passaparola', 'messaggio'], avvisi: ['Promemoria', 'campanella'],
+  altro: ['Altro', 'esterno'], robot: ['Robot', 'chiave'],
+};
 const TUTTE = [...LINGUETTE, ...ALTRI];
 const linguettaDi = (famiglia: string) => TUTTE.find((l) => l.famiglie.includes(famiglia))?.k || 'altro';
 
@@ -203,14 +210,20 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
         </ol>
       )}
       {scelta && linguetta ? <div className="carta pila" style={{ ['--gap' as string]: '6px' }}>{linguetta.spiega.map((t) => <p key={t} className="piccolo" style={{ margin: 0, fontSize: 14 }}>{t}</p>)}</div> : (
-        <div className="adm-tabella"><table>
-          <thead><tr><th>Fonte</th><th className="num">Ci vedono</th><th className="num">Arrivano</th><th className="num">Test</th><th className="num">Clic</th><th className="num">Comprano</th></tr></thead>
-          <tbody>{righeCanali.map((c) => (
-            <tr key={c.k}><td>{c.nome}</td>
-              <td className="num">{'social' in c || c.k === 'ricerca' || c.k === 'ia' ? (c.vede == null ? <span className="piccolo">{nonMisurato}</span> : n(c.vede)) : '—'}</td>
-              <td className="num">{n(c.arrivi)}</td><td className="num">≈ {circa(c.test)}</td><td className="num">≈ {circa(c.clic)}</td>
-              <td className="num">{c.venditeStimate ? `≈ ${circa(c.vendite)}` : n(c.venditeEsatte)}</td></tr>
-          ))}</tbody></table></div>
+        <>
+          <div className="adm-tabella"><table>
+            <thead><tr><th>Fonte</th><th className="num">Ci vedono</th><th className="num">Arrivano</th><th className="num">Test</th><th className="num">Clic</th><th className="num">Comprano</th></tr></thead>
+            <tbody>{righeCanali.map((c) => {
+              const [corto, ico] = CORTO[c.k] || [c.nome, 'info' as NomeIcona];
+              return (
+                <tr key={c.k}><td title={c.nome}><span className="tab-fonte"><Icona nome={ico} size={16} />{corto}</span></td>
+                  <td className="num">{'social' in c || c.k === 'ricerca' || c.k === 'ia' ? (c.vede == null ? <span className="piccolo" title="non lo misuriamo">n.m.</span> : n(c.vede)) : '—'}</td>
+                  <td className="num">{n(c.arrivi)}</td><td className="num">≈ {circa(c.test)}</td><td className="num">≈ {circa(c.clic)}</td>
+                  <td className="num">{c.venditeStimate ? `≈ ${circa(c.vendite)}` : n(c.venditeEsatte)}</td></tr>
+              );
+            })}</tbody></table></div>
+          <p className="piccolo" style={{ margin: 0 }}>n.m. = non lo misuriamo. Diretto: indirizzo scritto, segnalibro, app senza nome. Passaparola: WhatsApp, Telegram, link copiato, email. Promemoria: i nostri avvisi. Altro: Facebook, Pinterest, LinkedIn, altri siti.</p>
+        </>
       )}
       {/* IL DIRETTO, SCOMPOSTO (6/12/2026, Federico: «il diretto app? si può in qualche modo classificare? o veramente solo gente che entra?») */}
       <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>

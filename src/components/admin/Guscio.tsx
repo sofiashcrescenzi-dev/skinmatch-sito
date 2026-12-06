@@ -54,11 +54,18 @@ function useLinguetteScorrevoli() {
     };
     // la linguetta scelta si porta in vista alla prima volta e quando la scelta cambia; il resto (un riquadro che compare,
     // un dato che arriva) non deve riportare indietro chi sta scorrendo col dito
-    const giro = (ricentra: boolean) => document.querySelectorAll<HTMLElement>(FILE_LINGUETTE).forEach((el) => {
+    // le tabelle: sfumatura a destra finché c'è altro da scorrere, e il testo intero nel title delle celle accorciate
+    const tabelle = () => document.querySelectorAll<HTMLElement>('.adm .adm-tabella').forEach((t) => {
+      if (!visti.has(t)) { visti.add(t); t.addEventListener('scroll', () => tabelle(), { passive: true }); }
+      const altro = t.scrollLeft + t.clientWidth < t.scrollWidth - 4;
+      if (altro) t.setAttribute('data-altro', '1'); else t.removeAttribute('data-altro');
+      t.querySelectorAll<HTMLElement>('td, th').forEach((c) => { if (!c.title && c.scrollWidth > c.clientWidth + 1) c.title = c.textContent || ''; });
+    });
+    const giro = (ricentra: boolean) => { document.querySelectorAll<HTMLElement>(FILE_LINGUETTE).forEach((el) => {
       const nuova = !visti.has(el);
       if (nuova) { visti.add(el); el.addEventListener('scroll', () => aggiorna(el), { passive: true }); }
       if (nuova || ricentra) portaInVista(el); else aggiorna(el);
-    });
+    }); tabelle(); };
     let t: ReturnType<typeof setTimeout> | undefined;
     let ricentra = false;
     const rinvia = (m?: MutationRecord[] | Event) => {
