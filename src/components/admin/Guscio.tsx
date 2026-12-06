@@ -15,10 +15,14 @@ import { useApi } from './base';
 // sta sotto Biotipo. «Icone» resta su /admin/icone, fuori dal menu (24/11).
 type Voce = { nome: string; href: string; sotto?: [string, string][] };
 const MENU: Voce[] = [
-  { nome: 'Dashboard', href: '/admin' },
-  { nome: 'IA', href: '/admin/ia' },
+  // ⚠️ COME AGORANOMOS (6/12/2026, il PO: «la lista delle tab di skinmatch deve essere uniformata con agoranomos ma mantenere
+  // solo il suo indice stilistico»): stessi nomi e stesso ordine delle schede comuni (Panoramica, Traffico e ricerche
+  // organiche, Ricerche IA, Social), poi quelle che ha solo Skinmatch. Gli indirizzi non cambiano: /admin/ricerca è la scheda
+  // «Traffico e ricerche organiche», /admin/ia le «Ricerche IA».
+  { nome: 'Panoramica', href: '/admin' },
+  { nome: 'Traffico e ricerche organiche', href: '/admin/ricerca' },
+  { nome: 'Ricerche IA', href: '/admin/ia' },
   { nome: 'Social', href: '/admin/social' },
-  { nome: 'Ricerca organica', href: '/admin/ricerca' },
   { nome: 'To do list', href: '/admin/squadra' },
   { nome: 'Test', href: '/admin/test', sotto: [['/admin/test', 'Test fatti'], ['/admin/domande', 'Lista domande']] },
   { nome: 'Biotipo', href: '/admin/glossario', sotto: [['/admin/glossario', 'Glossario'], ['/admin/nozioni', 'Nozioni'], ['/admin/biotipi', 'Biotipi'], ['/admin/revisioni', 'Revisioni']] },
