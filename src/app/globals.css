@@ -1152,11 +1152,13 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .prc-etichetta { text-transform: uppercase; letter-spacing: .06em; font-weight: 700; font-size: 12px; }
 .prc-numero { font-size: clamp(28px, 4.2vw, 40px); line-height: 1; letter-spacing: -.02em; }
 .prc-passi { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: 1fr; }
-.prc-passo { display: grid; gap: 6px; align-content: start; }
+.prc-passo { display: grid; gap: 6px; align-content: start; min-width: 0; overflow-wrap: anywhere; }
 .prc-freccia { justify-self: center; font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--velo); }
 @media (min-width: 1100px) {
-  .prc-passi { grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr auto 1fr; align-items: center; }
+  .prc-passi { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; }
   .prc-passo { height: 100%; }
+  .prc-freccia { padding: 4px 6px; font-size: 12px; white-space: nowrap; }
+}
 }
 
 /* ── Avvisi: dove sta la cosa e le cose già decise (24/11/2026, admin/Squadra.tsx) ── */

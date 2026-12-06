@@ -138,22 +138,11 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
   const ph = cruscotto.dati?.ultimo?.dati?.posthog;
   return (
     <div className="pila" style={{ ['--gap' as string]: '24px' }}>
-      <Titolo sotto="Chi arriva e da dove (anche dalle IA), cosa clicca verso i negozi e quanto rendono le vendite. I conteggi li fa il sito, senza dati personali; le vendite arrivano ogni mattina dalle reti di affiliazione; Google arriva in diretta da Search Console; PostHog si aggiunge quando è collegato.">Dashboard</Titolo>
+      <Titolo sotto="Chi arriva e da dove (anche dalle IA), cosa clicca verso i negozi e quanto rendono le vendite. I conteggi li fa il sito, senza dati personali; le vendite arrivano ogni mattina dalle reti di affiliazione; Google arriva in diretta da Search Console; PostHog si aggiunge quando è collegato.">Panoramica</Titolo>
       {scelta}
       {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
       {/* ci vedono → arrivano → comprano, con le cinque linguette (24/11/2026): vedi Percorso.tsx */}
       {api.dati && <Percorso righe={r} vendite={vendite} giorni={giorni} />}
-      <div className="adm-numeri">
-        <div><span className="piccolo">Visite</span><b>{arrivi}</b><span className="piccolo">contate dal 13/11</span></div>
-        <div><span className="piccolo">Dalle IA</span><b>{daIa}</b><span className="piccolo">{pc(daIa, arrivi)} delle visite</span></div>
-        <div><span className="piccolo">Dai motori</span><b>{daMotori}</b><span className="piccolo">{pc(daMotori, arrivi)}</span></div>
-        <div><span className="piccolo">Dai social</span><b>{daSocial}</b><span className="piccolo">{pc(daSocial, arrivi)}</span></div>
-        <div><span className="piccolo">Test finiti</span><b>{somma(r, 'test_fine')}</b><span className="piccolo">{pc(somma(r, 'test_fine'), arrivi)} delle visite</span></div>
-        <div><span className="piccolo">Clic verso i negozi</span><b>{clic}</b><span className="piccolo">{pc(clic, arrivi)} delle visite</span></div>
-        <div><span className="piccolo">Vendite</span><b>{vendite.length}</b><span className="piccolo">{pc(vendite.length, clic)} dei clic</span></div>
-        <div><span className="piccolo">Commissioni</span><b>{euro(commissioni)}</b><span className="piccolo">{clic ? `${euro(commissioni / clic)} per clic` : '—'}</span></div>
-      </div>
-
       <div className="adm-due">
         <div className="carta pila"><h2 className="titolo-3">Visite per giorno</h2><Colonne nome="visite" righe={r} tipo="arrivo" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
         <div className="carta pila"><h2 className="titolo-3">Clic per giorno</h2><Colonne nome="clic verso i negozi" colore="var(--cacao)" righe={r} tipo="clic" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>

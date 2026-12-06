@@ -67,15 +67,19 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
   const google = useApi<{ collegato: boolean; totali?: { impressioni: number } }>(`/api/admin/google?periodo=${giorni <= 7 ? '7g' : '30g'}`);
   const ia = useApi<{ perRobot: { tipo: string; n: number }[] }>(`/api/admin/ia?periodo=${giorni}g`);
   const wavly = useApi<Wavly>('/api/admin/wavly');
+  // ripiego: i numeri che i script del Mac scrivono in D1 (admin › Social), per le reti che Wavly non ha (TikTok)
+  const proprio = useApi<{ profili: { piattaforma: string }[]; video: { piattaforma: string; creato: string; visualizzazioni: number | null }[] }>('/api/admin/social-numeri');
   const daISO = new Date(Date.now() - giorni * 864e5).toISOString().slice(0, 10);
   // le visualizzazioni dei post pubblicati nel periodo (non «le visualizzazioni del periodo»: la rete le dà per post, da
   // sempre). null = non lo misuriamo: rete non collegata in Wavly, Wavly che non risponde, nessun post coi numeri.
   const vedeSocial = (rete: string): number | null => {
-    const w = wavly.dati;
-    if (!w || !w.profili.some((p) => p.piattaforma === rete)) return null;
-    const suoi = w.post.filter((p) => p.piattaforma === rete && p.visualizzazioni != null);
-    if (!suoi.length) return null;
-    return suoi.filter((p) => p.creato.slice(0, 10) >= daISO).reduce((t, p) => t + (p.visualizzazioni || 0), 0);
+    const da = (profili: { piattaforma: string }[] | undefined, post: { piattaforma: string; creato: string; visualizzazioni: number | null }[] | undefined) => {
+      if (!profili || !post || !profili.some((p) => p.piattaforma === rete)) return null;
+      const suoi = post.filter((p) => p.piattaforma === rete && p.visualizzazioni != null);
+      if (!suoi.length) return null;
+      return suoi.filter((p) => String(p.creato).slice(0, 10) >= daISO).reduce((t, p) => t + (p.visualizzazioni || 0), 0);
+    };
+    return da(wavly.dati?.profili, wavly.dati?.post) ?? da(proprio.dati?.profili, proprio.dati?.video);
   };
 
   // arrivi e clic per linguetta
@@ -146,7 +150,7 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
   const nonMisurato = 'non lo misuriamo';
   const vedeTotale = [vedeGoogle, vedeTikTok, vedeYoutube, vedeInstagram, vedeIa].reduce((t: number, x) => t + (x || 0), 0);
   const senzaNumero = [['Google', vedeGoogle], ['TikTok', vedeTikTok], ['YouTube', vedeYoutube], ['Instagram', vedeInstagram]].filter(([, v]) => v == null).map(([k]) => k as string);
-  const socialSotto = (v: number | null, nome: string) => v != null ? `Wavly, post pubblicati negli ultimi ${giorni} giorni` : wavly.errore ? 'Wavly non risponde' : `${nonMisurato}: nessun numero da ${nome} in Wavly`;
+  const socialSotto = (v: number | null, nome: string) => v != null ? `post pubblicati negli ultimi ${giorni} giorni (Wavly o admin › Social)` : wavly.errore ? 'Wavly non risponde' : `${nonMisurato}: nessun numero da ${nome}`;
   const barraVede = (k: string, nome: string, v: number | null, colore: string, sotto: string) => ({ k, nome, valore: v || 0, colore, testo: v == null ? nonMisurato : undefined, sotto });
   // il diretto, scomposto: arrivi per famiglia e pagina d'ingresso del diretto rimasto
   const perFamiglia: Record<string, number> = {};
@@ -160,43 +164,8 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
     <section className="pila" style={{ ['--gap' as string]: '12px' }}>
       <h2 className="titolo-2">Quanti ci vedono, quanti arrivano, quanti fanno il test, quanti comprano</h2>
       <p className="piccolo" style={{ margin: 0 }}>Google, i social e gli assistenti per chi ci vede; il nostro conteggio senza cookie per chi arriva, fa il test e clicca; le reti di affiliazione per chi compra. Ultimi {giorni} giorni.</p>
-      <div className="prc-tre">
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <span className="piccolo prc-etichetta">Ci vedono</span>
-          <b className="prc-numero">{n(vedeTotale)}</b>
-          <Barre righe={[
-            barraVede('g', 'Google · impressioni', vedeGoogle, 'var(--f4)', vedeGoogle == null ? 'Search Console non risponde' : `Search Console, ${giorni <= 7 ? '7' : '30'} giorni`),
-            barraVede('tt', 'TikTok · visualizzazioni', vedeTikTok, 'var(--f6)', socialSotto(vedeTikTok, 'TikTok')),
-            barraVede('yt', 'YouTube · visualizzazioni', vedeYoutube, 'var(--f5)', socialSotto(vedeYoutube, 'YouTube')),
-            barraVede('ig', 'Instagram · visualizzazioni', vedeInstagram, 'var(--f3)', socialSotto(vedeInstagram, 'Instagram')),
-            { k: 'ia', nome: 'IA · pagine aperte per rispondere', valore: vedeIa, colore: 'var(--f2)', sotto: 'assistenti che leggono per qualcuno' },
-          ]} />
-          <span className="piccolo">{senzaNumero.length ? `Senza numero: ${senzaNumero.join(', ')}. Il totale somma solo quello che misuriamo.` : 'Tutte le fonti hanno un numero.'} Facebook e Threads non entrano nel conto.</span>
-        </div>
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <span className="piccolo prc-etichetta">Arrivano</span>
-          <b className="prc-numero">{n(totArrivi)}</b>
-          <Barre righe={righeCanali.filter((c) => c.arrivi > 0).sort((a, b) => b.arrivi - a.arrivi).map((c) => ({ k: c.k, nome: c.nome, valore: c.arrivi, colore: c.colore }))} vuoto="Nessuna visita contata nel periodo." />
-          <span className="piccolo">Visite, non persone: senza cookie chi torna conta due volte.</span>
-        </div>
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <span className="piccolo prc-etichetta">Fanno il test</span>
-          <b className="prc-numero">{n(testIniziati)}</b>
-          <span className="piccolo"><b>{n(testFiniti)}</b> arrivano al risultato ({pc(pct(testFiniti, testIniziati))}); {pc(pct(testIniziati, totArrivi))} delle visite lo comincia.</span>
-          <Barre titolo="Biotipi usciti" righe={biotipiUsciti.map(([k, v]) => ({ k, nome: nomeBiotipo(k), valore: v, colore: 'var(--f4)' }))} vuoto="Nessun test finito nel periodo." />
-          <span className="piccolo">I percorsi, i tempi e le risposte stanno in «Test fatti».</span>
-        </div>
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <span className="piccolo prc-etichetta">Comprano</span>
-          <b className="prc-numero">{n(vendite.length)}</b>
-          <span className="piccolo"><b>{euro(commissioni)}</b> di commissioni. {totEsatte} con la fonte esatta (nel SubID dal 24/11); le altre {senzaN} divise come i clic stimati di ogni fonte (≈).</span>
-          <Barre righe={righeCanali.filter((c) => c.vendite > 0).sort((a, b) => b.vendite - a.vendite).map((c) => ({ k: c.k, nome: c.nome, valore: c.vendite, colore: c.colore,
-            testo: c.venditeStimate > 0.005 ? `≈ ${circa(c.vendite)}` : n(c.venditeEsatte),
-            sotto: `${c.venditeEsatte} esatte${c.venditeStimate ? ` + ≈ ${circa(c.venditeStimate)} stimate` : ''} · ${euro(c.comm)}` }))}
-            vuoto="Nessuna vendita nel periodo." />
-        </div>
-      </div>
       <div className="riga-chip" role="tablist" aria-label="Il percorso di una fonte">
+        <button type="button" role="tab" className="chip" aria-pressed={aperta === null} aria-selected={aperta === null} onClick={() => setAperta(null)}>Tutte le fonti</button>
         {LINGUETTE.map((l) => (
           <button key={l.k} type="button" role="tab" className="chip" aria-pressed={aperta === l.k} aria-selected={aperta === l.k}
             onClick={() => setAperta(aperta === l.k ? null : l.k)}>
@@ -204,25 +173,44 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
           </button>
         ))}
       </div>
-      {!scelta || !linguetta ? <p className="piccolo" style={{ margin: 0 }}>Tocca una fonte per vedere il suo percorso, da quanti ci vedono a quanti comprano.</p> : (
-        <div className="pila" style={{ ['--gap' as string]: '10px' }}>
-          <ol className="prc-passi">
-            <Passo n={1} titolo="Ci vedono" valore={scelta.vede == null ? <span style={{ fontSize: 16, lineHeight: 1.2 }}>{nonMisurato}</span> : n(scelta.vede)}
-              sotto={scelta.vede == null ? (scelta.k === 'ricerca' ? 'Search Console non risponde' : wavly.errore ? 'Wavly non risponde' : 'nessun numero per questa fonte in Wavly') : linguetta.vede} />
-            <Freccia q={scelta.vede ? pct(scelta.arrivi, scelta.vede) : null} />
-            <Passo n={2} titolo="Arrivano" valore={n(scelta.arrivi)} sotto="visite contate senza cookie" />
-            <Freccia q={pct(scelta.test, scelta.arrivi)} />
-            <Passo n={3} titolo="Fanno il test" valore={`≈ ${circa(scelta.test)}`}
-              sotto={`${scelta.testMisurato ? `${pc(Math.round(scelta.tassoTest * 1000) / 10)} delle visite, contato su ${n(scelta.testCampione)} visite` : `media del sito (${pc(Math.round(tassoTestMedio * 1000) / 10)}): per ${scelta.nome} il conteggio per fonte è ancora corto`} · finiscono ≈ ${circa(scelta.fine)} (${pc(Math.round(scelta.tassoFine * 1000) / 10)})`} />
-            <Freccia q={null} />
-            <Passo n={4} titolo="Cliccano un negozio" valore={`≈ ${circa(scelta.clic)}`}
-              sotto={scelta.misurato ? `${pc(Math.round(scelta.tasso * 1000) / 10)} delle visite, contato su ${n(scelta.campione)} visite` : `media del sito (${pc(Math.round(tassoMedio * 1000) / 10)}): per ${scelta.nome} ancora pochi clic con la fonte`} />
-            <Freccia q={pct(scelta.vendite, scelta.clic)} />
-            <Passo n={5} titolo="Comprano" valore={scelta.venditeStimate ? `≈ ${circa(scelta.vendite)}` : n(scelta.venditeEsatte)}
-              sotto={`${scelta.venditeEsatte} esatte${scelta.venditeStimate ? ` + ≈ ${circa(scelta.venditeStimate)} stimate` : ''} · ${euro(scelta.comm)}`} />
-          </ol>
-          <div className="carta pila" style={{ ['--gap' as string]: '6px' }}>{linguetta.spiega.map((t) => <p key={t} className="piccolo" style={{ margin: 0, fontSize: 14 }}>{t}</p>)}</div>
-        </div>
+      {scelta && linguetta ? (
+        <ol className="prc-passi">
+          <Passo n={1} titolo="Ci vedono" valore={scelta.vede == null ? <span style={{ fontSize: 16, lineHeight: 1.2 }}>{nonMisurato}</span> : n(scelta.vede)}
+            sotto={scelta.vede == null ? (scelta.k === 'ricerca' ? 'Search Console non risponde' : wavly.errore ? 'Wavly non risponde' : 'nessun numero per questa fonte') : linguetta.vede} />
+          <Freccia q={scelta.vede ? pct(scelta.arrivi, scelta.vede) : null} />
+          <Passo n={2} titolo="Arrivano" valore={n(scelta.arrivi)} sotto="visite contate senza cookie" />
+          <Freccia q={pct(scelta.test, scelta.arrivi)} />
+          <Passo n={3} titolo="Fanno il test" valore={`≈ ${circa(scelta.test)}`}
+            sotto={`${scelta.testMisurato ? `${pc(Math.round(scelta.tassoTest * 1000) / 10)} delle visite, su ${n(scelta.testCampione)} visite` : `media del sito (${pc(Math.round(tassoTestMedio * 1000) / 10)}): conteggio per fonte ancora corto`} · finiscono ≈ ${circa(scelta.fine)}`} />
+          <Freccia q={pct(scelta.clic, scelta.arrivi)} />
+          <Passo n={4} titolo="Cliccano un negozio" valore={`≈ ${circa(scelta.clic)}`}
+            sotto={scelta.misurato ? `${pc(Math.round(scelta.tasso * 1000) / 10)} delle visite, su ${n(scelta.campione)} visite` : `media del sito (${pc(Math.round(tassoMedio * 1000) / 10)}): per ${scelta.nome} ancora pochi clic con la fonte`} />
+          <Freccia q={pct(scelta.vendite, scelta.clic)} />
+          <Passo n={5} titolo="Comprano" valore={scelta.venditeStimate ? `≈ ${circa(scelta.vendite)}` : n(scelta.venditeEsatte)}
+            sotto={`${scelta.venditeEsatte} esatte${scelta.venditeStimate ? ` + ≈ ${circa(scelta.venditeStimate)} stimate` : ''} · ${euro(scelta.comm)}`} />
+        </ol>
+      ) : (
+        <ol className="prc-passi">
+          <Passo n={1} titolo="Ci vedono" valore={n(vedeTotale)} sotto={senzaNumero.length ? `senza numero: ${senzaNumero.join(', ')}` : 'Google, social e IA'} />
+          <Freccia q={senzaNumero.length ? null : pct(totArrivi, vedeTotale)} />
+          <Passo n={2} titolo="Arrivano" valore={n(totArrivi)} sotto="visite, non persone: senza cookie chi torna conta due volte" />
+          <Freccia q={pct(testIniziati, totArrivi)} />
+          <Passo n={3} titolo="Fanno il test" valore={n(testIniziati)} sotto={`${n(testFiniti)} arrivano al risultato (${pc(pct(testFiniti, testIniziati))})${biotipiUsciti[0] ? ` · più uscito: ${nomeBiotipo(biotipiUsciti[0][0])}` : ''}`} />
+          <Freccia q={pct(totClic, totArrivi)} />
+          <Passo n={4} titolo="Cliccano un negozio" valore={n(totClic)} sotto="clic verso i negozi, contati dal sito" />
+          <Freccia q={pct(vendite.length, totClic)} />
+          <Passo n={5} titolo="Comprano" valore={n(vendite.length)} sotto={`${euro(commissioni)} di commissioni · ${totEsatte} con la fonte esatta, ${senzaN} divise (≈)`} />
+        </ol>
+      )}
+      {scelta && linguetta ? <div className="carta pila" style={{ ['--gap' as string]: '6px' }}>{linguetta.spiega.map((t) => <p key={t} className="piccolo" style={{ margin: 0, fontSize: 14 }}>{t}</p>)}</div> : (
+        <div className="adm-tabella"><table>
+          <thead><tr><th>Fonte</th><th className="num">Ci vedono</th><th className="num">Arrivano</th><th className="num">Test</th><th className="num">Clic</th><th className="num">Comprano</th></tr></thead>
+          <tbody>{righeCanali.map((c) => (
+            <tr key={c.k}><td>{c.nome}</td>
+              <td className="num">{'social' in c || c.k === 'ricerca' || c.k === 'ia' ? (c.vede == null ? <span className="piccolo">{nonMisurato}</span> : n(c.vede)) : '—'}</td>
+              <td className="num">{n(c.arrivi)}</td><td className="num">≈ {circa(c.test)}</td><td className="num">≈ {circa(c.clic)}</td>
+              <td className="num">{c.venditeStimate ? `≈ ${circa(c.vendite)}` : n(c.venditeEsatte)}</td></tr>
+          ))}</tbody></table></div>
       )}
       {/* IL DIRETTO, SCOMPOSTO (6/12/2026, Federico: «il diretto app? si può in qualche modo classificare? o veramente solo gente che entra?») */}
       <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
