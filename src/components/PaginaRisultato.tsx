@@ -12,6 +12,7 @@ import { Invito } from '@/components/Inviti';
 import Icona from '@/components/Icona';
 import { BottoneSalva } from '@/components/RisultatiSalvati';
 import SalvaNelConto from '@/components/conto/SalvaNelConto';
+import PopupSalva from '@/components/conto/PopupSalva';
 
 // LA PAGINA DEL RISULTATO: /risultato#<codice> e /risultato/<biotipo>#<codice> (lib/condividi.ts). Ci arriva chi
 // finisce il test e chi apre un link condiviso; il risultato si ricalcola qui, dalle risposte nel codice.
@@ -97,6 +98,7 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
       <Risultato r={r} azioni={azioni} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo, storia }} />
       {/* Il mio Skinmatch (27/11/2026): per chi è dentro, salvare il profilo e la routine nell'account */}
+      {mio && dati && <PopupSalva percorso={percorso.id} risposte={dati.risposte} />}
       {mio && dati && <SalvaNelConto percorso={percorso.id} risposte={dati.risposte} r={r} />}
       {mio && altri.length > 0 && (
         <section className="altri-test pila" aria-labelledby="altri-titolo" style={{ ['--gap' as string]: '14px' }}>

@@ -666,18 +666,7 @@ export async function conto(req, env, url) {
 
   if (via === 'conto/elimina' && req.method === 'POST') {
     if (corpo.conferma !== 'ELIMINA') return json({ errore: 'Scrivi ELIMINA per confermare.' }, 400);
-    await DB.prepare('DELETE FROM saltati WHERE persona = ?1').bind(io.id).run().catch(() => {});   // la tabella può non esserci ancora
-    // il Salone (5/12/2026): tutto quello che ha scritto, «cancella tutto con un tasto»; le tabelle ci sono solo dove c'è il Salone
-    await DB.batch([
-      DB.prepare('DELETE FROM salone_utili WHERE persona = ?1 OR risposta IN (SELECT id FROM salone_risposte WHERE persona = ?1)').bind(io.id),
-      DB.prepare('DELETE FROM salone_risposte WHERE persona = ?1 OR post IN (SELECT id FROM salone_post WHERE persona = ?1)').bind(io.id),
-      DB.prepare('DELETE FROM salone_post WHERE persona = ?1').bind(io.id),
-      DB.prepare('DELETE FROM salone_segnalazioni WHERE da = ?1').bind(io.id),
-    ]).catch(() => {});
-    await DB.batch(['avvisi_inviati', 'avvisi_fatti', 'avvisi_prezzi', 'avvisi_controlli'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))).catch(() => {});   // le tabelle nascono con gli avvisi extra
-    await DB.batch(['risultati', 'routine', 'diario', 'recensioni', 'consensi', 'sessioni', 'accessi', 'foto_profilo', 'telegram_codici', 'promemoria_inviati', 'note_account'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))
-      .concat([DB.prepare('DELETE FROM link_email WHERE email = ?1').bind(io.email), DB.prepare('DELETE FROM tentativi_accesso WHERE email = ?1').bind(io.email),
-        DB.prepare('DELETE FROM posta_prova WHERE a = ?1').bind(io.email), DB.prepare('DELETE FROM persone WHERE id = ?1').bind(io.id)]));
+    await cancellaPersona(DB, io);
     return conCookie({ ok: true }, cookieSessione('', 0));
   }
 
@@ -704,6 +693,26 @@ export async function conto(req, env, url) {
   }
 
   return json({ errore: 'non trovato' }, 404);
+}
+
+// CANCELLARE UN ACCOUNT (stessa via per «Elimina il mio account» e per il tasto dell'admin, 7/12/2026): sparisce tutto quello che
+// la persona ha, compreso quello che ha scritto nel Salone e le recensioni (la via più pulita per la privacy: niente testi
+// sotto un nome cancellato, niente «utente eliminato» da ricollegare a qualcuno); le risposte degli altri ai suoi post
+// spariscono con il post. Le tabelle degli avvisi extra possono non esserci ancora.
+async function cancellaPersona(DB, io) {
+  await DB.prepare('DELETE FROM saltati WHERE persona = ?1').bind(io.id).run().catch(() => {});   // la tabella può non esserci ancora
+  // il Salone (5/12/2026): tutto quello che ha scritto, «cancella tutto con un tasto»; le tabelle ci sono solo dove c'è il Salone
+  await DB.batch([
+  DB.prepare('DELETE FROM salone_utili WHERE persona = ?1 OR risposta IN (SELECT id FROM salone_risposte WHERE persona = ?1)').bind(io.id),
+  DB.prepare('DELETE FROM salone_risposte WHERE persona = ?1 OR post IN (SELECT id FROM salone_post WHERE persona = ?1)').bind(io.id),
+  DB.prepare('DELETE FROM salone_post WHERE persona = ?1').bind(io.id),
+  DB.prepare('DELETE FROM salone_segnalazioni WHERE da = ?1').bind(io.id),
+  ]).catch(() => {});
+  await DB.batch(['avvisi_inviati', 'avvisi_fatti', 'avvisi_prezzi', 'avvisi_controlli'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))).catch(() => {});   // le tabelle nascono con gli avvisi extra
+  await DB.prepare('DELETE FROM segnalazioni WHERE recensione IN (SELECT id FROM recensioni WHERE persona = ?1)').bind(io.id).run().catch(() => {});
+  await DB.batch(['risultati', 'routine', 'diario', 'recensioni', 'consensi', 'sessioni', 'accessi', 'foto_profilo', 'telegram_codici', 'promemoria_inviati', 'note_account'].map((t) => DB.prepare(`DELETE FROM ${t} WHERE persona = ?1`).bind(io.id))
+  .concat([DB.prepare('DELETE FROM link_email WHERE email = ?1').bind(io.email), DB.prepare('DELETE FROM tentativi_accesso WHERE email = ?1').bind(io.email),
+    DB.prepare('DELETE FROM posta_prova WHERE a = ?1').bind(io.email), DB.prepare('DELETE FROM persone WHERE id = ?1').bind(io.id)]));
 }
 
 // L'ADMIN › ISCRITTI (dietro Access): numeri, chi prova, la coda delle recensioni, la posta di prova, l'apertura
@@ -824,14 +833,19 @@ export async function adminConto(req, env, via, corpo, email) {
   // GLI UTENTI ISCRITTI (5/12/2026): data, stato, come entrano, quanto scrivono, le note di moderazione. Mai dati sanitari:
   // nemmeno il biotipo salvato compare qui.
   if (via === 'utenti') {
-    return json({ utenti: await tutti(`SELECT p.id, p.email, p.nome_pubblico, p.creata_il, p.ultimo_accesso, p.completata_il, COALESCE(p.stato, 'attivo') AS stato,
-      p.password IS NOT NULL AS password, p.telegram_chat IS NOT NULL AS telegram,
+    const tu = await DB.prepare('SELECT id, ruolo FROM persone WHERE email = ?1 COLLATE NOCASE').bind(String(email || '')).first();
+    const admin = (await DB.prepare("SELECT COUNT(*) AS n FROM persone WHERE ruolo = 'admin'").first()).n;
+    return json({ tu: { id: tu?.id || null, admin: tu?.ruolo === 'admin' }, admin_totali: admin, utenti: await tutti(`SELECT p.id, p.email, p.nome_pubblico, p.creata_il, p.ultimo_accesso, p.completata_il, COALESCE(p.stato, 'attivo') AS stato,
+      p.nome, p.cognome, p.ruolo, p.promemoria_canale, p.password IS NOT NULL AS password, p.telegram_chat IS NOT NULL AS telegram,
+      (SELECT COUNT(*) FROM routine r2 WHERE r2.persona = p.id) AS routine, (SELECT COUNT(*) FROM diario d WHERE d.persona = p.id) AS diario,
       EXISTS (SELECT 1 FROM accessi a WHERE a.persona = p.id AND a.fornitore = 'google') AS google,
       (SELECT COUNT(*) FROM recensioni r WHERE r.persona = p.id) AS recensioni,
       (SELECT COUNT(*) FROM note_account n WHERE n.persona = p.id) AS note,
       (SELECT n.motivo FROM note_account n WHERE n.persona = p.id ORDER BY n.id DESC LIMIT 1) AS ultima_nota
-      FROM persone p ORDER BY p.creata_il DESC LIMIT 500`) });
+      FROM persone p ORDER BY COALESCE(p.ultimo_accesso, p.creata_il) DESC LIMIT 2000`) });
   }
+  // il registro delle eliminazioni (chi, quando, e l'impronta dell'email: mai l'indirizzo)
+  if (via === 'eliminati') return json({ eliminati: await tutti('SELECT id, il, da, impronta, ruolo FROM account_eliminati ORDER BY id DESC LIMIT 200').catch(() => []) });
   if (via === 'utente' && req.method === 'POST') {
     const id = String(corpo?.id || ''), azione = String(corpo?.azione || '');
     const motivo = pulito(corpo?.motivo, 300);
@@ -845,6 +859,25 @@ export async function adminConto(req, env, via, corpo, email) {
         DB.prepare('INSERT INTO note_account (persona, cosa, motivo, da) VALUES (?1, ?2, ?3, ?4)').bind(id, azione === 'sospendi' ? 'account sospeso' : 'account riattivato', motivo || null, email),
       ]);
       return json({ ok: true });
+    }
+    // ⚠️ ELIMINA ACCOUNT (7/12/2026, Federico: «mettimi un tasto per eliminare gli account»): il Worker controlla il ruolo di chi
+    // chiede (l'email che Cloudflare Access ha già verificato deve essere un account con ruolo admin), non la pagina. Non si
+    // elimina se stessi né l'ultimo admin; vuole l'email dell'account scritta per esteso. Resta nel registro solo un'impronta.
+    if (azione === 'elimina') {
+      const chi = await DB.prepare('SELECT id, ruolo FROM persone WHERE email = ?1 COLLATE NOCASE').bind(String(email || '')).first();
+      if (!chi || chi.ruolo !== 'admin') return json({ errore: 'Solo chi ha il ruolo admin può eliminare un account.' }, 403);
+      const target = await DB.prepare('SELECT id, email, ruolo FROM persone WHERE id = ?1').bind(id).first();
+      if (target.id === chi.id) return json({ errore: 'Non puoi eliminare il tuo account da qui.' }, 400);
+      if (target.ruolo === 'admin') {
+        const n = (await DB.prepare("SELECT COUNT(*) AS n FROM persone WHERE ruolo = 'admin'").first()).n;
+        if (n <= 1) return json({ errore: 'È l\'ultimo admin: non si elimina.' }, 400);
+      }
+      if (String(corpo?.conferma || '').trim().toLowerCase() !== String(target.email).toLowerCase()) return json({ errore: 'Scrivi l\'email dell\'account per confermare.' }, 400);
+      const impronta = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`skinmatch-registro:${String(target.email).toLowerCase()}`)))).slice(0, 8).map((b) => b.toString(16).padStart(2, '0')).join('');
+      await DB.prepare('CREATE TABLE IF NOT EXISTS account_eliminati (id INTEGER PRIMARY KEY AUTOINCREMENT, il TEXT NOT NULL DEFAULT (datetime(\'now\')), da TEXT NOT NULL, impronta TEXT NOT NULL, ruolo TEXT)').run();
+      await DB.prepare('INSERT INTO account_eliminati (da, impronta, ruolo) VALUES (?1, ?2, ?3)').bind(String(email || ''), impronta, target.ruolo || 'persona').run();
+      await cancellaPersona(DB, target);
+      return json({ ok: true, impronta });
     }
     if (azione === 'nota') {
       if (motivo.length < 3) return json({ errore: 'Scrivi la nota.' }, 400);

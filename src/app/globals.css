@@ -1709,3 +1709,21 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .account-hero:hover { color: #fff; }
 .test-primo-riga { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .sa-testa-nome::after { content: ' ·'; }
+
+/* «SALVA IL TUO RISULTATO» (7/12/2026): il foglio di Il mio Skinmatch con la scala dei fototipi in testa; Google e email a tutta larghezza */
+.salva-foglio .scala-fototipi { max-width: 150px; }
+.salva-foglio .bottone, .salva-foglio .ms-google { width: 100%; }
+.salva-hai { justify-self: center; min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+.salva-conferma { background: var(--bene-tenue); color: var(--bene); border-radius: var(--raggio-piccolo); padding: 10px 14px; margin: 0; }
+.salva-conferma .link { color: inherit; font-weight: 700; }
+.salva-toast { position: fixed; z-index: 1300; left: var(--gutter); right: var(--gutter); top: 84px; max-width: 420px; margin-inline: auto !important; box-shadow: 0 10px 30px -12px var(--ombra); }
+
+/* ADMIN › UTENTI ISCRITTI IN TABELLA (7/12/2026) */
+.ut-ordina { all: unset; cursor: pointer; font: inherit; color: inherit; font-weight: 700; white-space: nowrap; padding-block: 6px; }
+.ut-ordina:focus-visible { outline: 2px solid var(--area); outline-offset: 2px; border-radius: 4px; }
+.adm .adm-tabella tr.ut-sospeso td { background: var(--attenzione-tenue); }
+.adm .adm-tabella td:last-child { overflow: visible; max-width: none; }
+.ut-elimina { color: #9b2c2c; margin-left: 12px; }
+.ut-conseguenze { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.ut-pericolo { background: #9b2c2c !important; border-color: #9b2c2c !important; color: #fff !important; }
+.ut-pericolo:disabled { opacity: .45; }

@@ -308,3 +308,12 @@ CREATE TABLE IF NOT EXISTS avvisi_controlli (
   il TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (persona, tipo)
 );
+
+-- ——— IL REGISTRO DELLE ELIMINAZIONI (7/12/2026): chi ha eliminato un account e quando; dell'email resta solo un'impronta ———
+CREATE TABLE IF NOT EXISTS account_eliminati (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  il TEXT NOT NULL DEFAULT (datetime('now')),
+  da TEXT NOT NULL,                          -- l'admin che ha eliminato
+  impronta TEXT NOT NULL,                    -- SHA-256 dell'email, 16 caratteri: serve a riconoscere un doppione, non a ritrovare l'indirizzo
+  ruolo TEXT
+);
