@@ -1,6 +1,12 @@
 {
  "_nota": "Prodotti usciti dal catalogo: id → marca, nome, indirizzo. Li scrive scripts/catalogo/al_sito.py quando un prodotto esce; servono all'admin per dare un nome ai clic vecchi. Si aggiunge e basta.",
  "usciti": {
+  "af-991169816": {
+   "brand": "Norsan",
+   "name": "Zreen Collagene Complex",
+   "slug": "integratore-zreen-collagene-complex-glutine",
+   "uscito": "2026-12-07"
+  },
   "bc-3522930003465": {
    "brand": "Caudalie",
    "name": "Vinopure Purifying",
@@ -349,6 +355,12 @@
    "slug": "maschera-lift-1u",
    "uscito": "2026-12-01"
   },
+  "lk-507341": {
+   "brand": "Klorane",
+   "name": "Siero anticaduta per capelli biologico con chinino e stella alpina",
+   "slug": "siero-anticaduta-biologico",
+   "uscito": "2026-12-07"
+  },
   "lk-512749": {
    "brand": "Caudalie",
    "name": "Resveratrol-Lift Siero",
@@ -402,6 +414,12 @@
    "name": "Nutradeica Shampoo",
    "slug": "shampoo-nutradeica",
    "uscito": "2026-12-01"
+  },
+  "lk-725288": {
+   "brand": "La Roche-Posay",
+   "name": "Hyalu B5 Solare",
+   "slug": "protezione-solare-acido-hyalu-b5",
+   "uscito": "2026-12-07"
   },
   "lk-726305": {
    "brand": "SVR",
@@ -553,6 +571,12 @@
    "slug": "cerotti-360-shot-pdrn-glowing",
    "uscito": "2026-12-01"
   },
+  "sv-107227": {
+   "brand": "Numbuzin",
+   "name": "N.5+ Glutathione Vitamin Dark Spot",
+   "slug": "crema-no-5-glutathione-vitamin-dark",
+   "uscito": "2026-12-07"
+  },
   "sv-114256": {
    "brand": "Centellian 24",
    "name": "Madeca Lab",
@@ -601,11 +625,47 @@
    "slug": "esfoliante-1025-dokdo",
    "uscito": "2026-12-02"
   },
+  "tf-028441018": {
+   "brand": "IBSA",
+   "name": "Altergen",
+   "slug": "crema-altergen-dermatologica-piaghe-ulcere",
+   "uscito": "2026-12-07"
+  },
+  "tf-951064551": {
+   "brand": "CeraVe",
+   "name": "Skin Renewing",
+   "slug": "crema-skin-renewing-contorno-peptidi",
+   "uscito": "2026-12-07"
+  },
+  "tf-973916517": {
+   "brand": "Bioscalin",
+   "name": "Benessere Solare",
+   "slug": "spray-solare-benessere-sole",
+   "uscito": "2026-12-07"
+  },
+  "tf-981498847": {
+   "brand": "RoC",
+   "name": "Comfort",
+   "slug": "lozione-micellare-extra-comfort",
+   "uscito": "2026-12-07"
+  },
+  "tf-981982426": {
+   "brand": "Dermalogica",
+   "name": "Power Bright Dark Spot",
+   "slug": "siero-power-bright-dark-spot",
+   "uscito": "2026-12-07"
+  },
   "tf-986006967": {
    "brand": "Caudalie",
    "name": "Vinoperfect Contorno occhi",
    "slug": "contorno-occhi-vinoperfect-illuminante",
    "uscito": "2026-12-06"
+  },
+  "tf-987964727": {
+   "brand": "Klorane",
+   "name": "Maschera Rimpolpante Fico D'india",
+   "slug": "maschera-rimpolpante-fico",
+   "uscito": "2026-12-07"
   },
   "tf-990860241": {
    "brand": "Caudalie",
