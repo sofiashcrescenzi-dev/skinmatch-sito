@@ -2266,5 +2266,21 @@
   "larghezza": 1600,
   "altezza": 1067,
   "originale": "media/foto/test-completo-selfie.jpg"
+ },
+ {
+  "nome": "wrapped-2026",
+  "alt": "Ritratto di una donna dai capelli rossi con la pelle chiara e le lentiggini, luce naturale",
+  "autore": "Anna Shvets",
+  "autore_pagina": null,
+  "pagina": "https://www.pexels.com/photo/woman-in-black-spaghetti-strap-top-4672286/",
+  "pexels_id": 4672286,
+  "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+  "uso": [
+   "social: Wrapped 2026, apertura nelle due mezzelune"
+  ],
+  "fuoco": "50% 30%",
+  "larghezza": 4160,
+  "altezza": 6240,
+  "originale": "media/foto/wrapped-2026.jpg"
  }
 ]
