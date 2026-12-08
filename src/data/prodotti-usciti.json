@@ -7,6 +7,12 @@
    "slug": "integratore-zreen-collagene-complex-glutine",
    "uscito": "2026-12-07"
   },
+  "bc-020714673529": {
+   "brand": "Clinique",
+   "name": "For Men Aloe Shave",
+   "slug": "gel-men-aloe-shave",
+   "uscito": "2026-12-08"
+  },
   "bc-3522930003465": {
    "brand": "Caudalie",
    "name": "Vinopure Purifying",
@@ -25,11 +31,149 @@
    "slug": "soluzione-future-lx-extra-rich",
    "uscito": "2026-12-06"
   },
+  "fs-912321003": {
+   "brand": "SkinCeuticals",
+   "name": "Face Cream - Crema Leggera a Tripla Azione Correttiva",
+   "slug": "crema-face-leggera-tripla-azione",
+   "uscito": "2026-12-08"
+  },
+  "fs-921668214": {
+   "brand": "SkinCeuticals",
+   "name": "Sheer Mineral UV Defense",
+   "slug": "protezione-solare-sheer-mineral-uv-defense",
+   "uscito": "2026-12-08"
+  },
+  "fs-922326867": {
+   "brand": "BioNike",
+   "name": "Acteen",
+   "slug": "detergente-acteen-acqua-riequilibrante",
+   "uscito": "2026-12-08"
+  },
+  "fs-926833310": {
+   "brand": "SkinCeuticals",
+   "name": "Mineral UV Defense",
+   "slug": "protezione-solare-mineral-eye-uv-defense",
+   "uscito": "2026-12-08"
+  },
+  "fs-971170624": {
+   "brand": "BioNike",
+   "name": "Proxera Psomed",
+   "slug": "esfoliante-proxera-psomed-urea-intensivo",
+   "uscito": "2026-12-08"
+  },
+  "fs-973293006": {
+   "brand": "BioNike",
+   "name": "Defence Hair Ultradelicato Dermolenitivo",
+   "slug": "shampoo-defence-hair-ultradelicato",
+   "uscito": "2026-12-08"
+  },
+  "fs-974898621": {
+   "brand": "Bioscalin",
+   "name": "Energy Integratore",
+   "slug": "integratore-energy-uomo",
+   "uscito": "2026-12-08"
+  },
+  "fs-979276639": {
+   "brand": "BioNike",
+   "name": "Defence Hydractive",
+   "slug": "protezione-solare-defence-hydractive",
+   "uscito": "2026-12-08"
+  },
+  "fs-979276678": {
+   "brand": "BioNike",
+   "name": "Nutraceutical",
+   "slug": "integratore-nutraceutical-unghie",
+   "uscito": "2026-12-08"
+  },
+  "fs-981485838": {
+   "brand": "SkinCeuticals",
+   "name": "Phyto Corrective Mist",
+   "slug": "essenza-phyto-corrective-mist",
+   "uscito": "2026-12-08"
+  },
+  "fs-981495878": {
+   "brand": "Bioscalin",
+   "name": "Nova Genina",
+   "slug": "integratore-nova-genina",
+   "uscito": "2026-12-08"
+  },
+  "fs-984569754": {
+   "brand": "BioNike",
+   "name": "Defence Hydra",
+   "slug": "fluido-solare-defence-hydra",
+   "uscito": "2026-12-08"
+  },
+  "fs-984870168": {
+   "brand": "BioNike",
+   "name": "Cosmeceutical PHA Clean",
+   "slug": "crema-cosmeceutical-pha-clean",
+   "uscito": "2026-12-08"
+  },
+  "fs-984870218": {
+   "brand": "BioNike",
+   "name": "Cosmeceutical TXA Clar",
+   "slug": "siero-cosmeceutical-txa-clar-concentrato",
+   "uscito": "2026-12-08"
+  },
+  "fs-985821115": {
+   "brand": "Bioscalin",
+   "name": "Innovazione 1",
+   "slug": "siero-tricoage-doppia-innovazione-1",
+   "uscito": "2026-12-08"
+  },
+  "fs-986583932": {
+   "brand": "Crescina",
+   "name": "Mito Isole Follicolari",
+   "slug": "integratore-mito-isole-follicolari-uomo",
+   "uscito": "2026-12-08"
+  },
+  "fs-986583971": {
+   "brand": "Crescina",
+   "name": "Mito",
+   "slug": "integratore-mito-ricrescita-uomo",
+   "uscito": "2026-12-08"
+  },
+  "fs-986584338": {
+   "brand": "Crescina",
+   "name": "Transdermic Mito Isole Follicolari 1700",
+   "slug": "shampoo-transdermic-mito-isole-follicolari-1700",
+   "uscito": "2026-12-08"
+  },
+  "fs-986584353": {
+   "brand": "Crescina",
+   "name": "Transdermic Mito Isole Follicolari 1900",
+   "slug": "shampoo-transdermic-mito-isole-follicolari-1900",
+   "uscito": "2026-12-08"
+  },
+  "fs-986781868": {
+   "brand": "BioNike",
+   "name": "ActivePeel",
+   "slug": "lozione-activepeel-3-acidi-10",
+   "uscito": "2026-12-08"
+  },
   "fs-987425600": {
    "brand": "BioNike",
    "name": "Defence Xage Hyalu Lift",
    "slug": "siero-defence-xage-hyalu-lift",
    "uscito": "2026-12-02"
+  },
+  "fs-988389146": {
+   "brand": "Crescina",
+   "name": "Isofol Neo-Mito Integratore",
+   "slug": "integratore-isofol-neo-mito-donna",
+   "uscito": "2026-12-08"
+  },
+  "fs-988389161": {
+   "brand": "Crescina",
+   "name": "Isofol Neo-Mito Integratore",
+   "slug": "integratore-isofol-neo-mito-uomo",
+   "uscito": "2026-12-08"
+  },
+  "fs-988389197": {
+   "brand": "Crescina",
+   "name": "Neo-Mito",
+   "slug": "integratore-ricrescita-neo-mito-donna",
+   "uscito": "2026-12-08"
   },
   "ib-GM_136797": {
    "brand": "Sisley",
@@ -583,6 +727,18 @@
    "slug": "maschera-madeca-lab-mela-brightening",
    "uscito": "2026-12-03"
   },
+  "sv-28238": {
+   "brand": "Dear, Klairs",
+   "name": "Rich Moist Foaming",
+   "slug": "detergente-rich-moist-foaming-new",
+   "uscito": "2026-12-08"
+  },
+  "sv-31758": {
+   "brand": "Dear, Klairs",
+   "name": "Midnight Blue Clearing",
+   "slug": "crema-midnight-blue-clearing-water",
+   "uscito": "2026-12-08"
+  },
   "sv-31812": {
    "brand": "Dear, Klairs",
    "name": "Dear, Klairs Midnight Blue",
@@ -594,6 +750,12 @@
    "name": "Dear, Klairs Fundamental Nourishing Butter",
    "slug": "contorno-occhi-fundamental-nourishing-eye",
    "uscito": "2026-12-05"
+  },
+  "sv-34972": {
+   "brand": "Dear, Klairs",
+   "name": "Gel fondamental pour l'éveil des yeux",
+   "slug": "gel-fundamental-eye-awakening",
+   "uscito": "2026-12-08"
   },
   "sv-36756": {
    "brand": "COSRX",
