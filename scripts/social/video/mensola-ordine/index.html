@@ -8,7 +8,8 @@
       /* LA MENSOLA (Nanni, 11/12/2026), Skinmatch, 17:30. Voce di Skinmatch (yFIyzPMCVx0YH40nkloP), testo di Mattia.
          Idea: la routine sta in piedi sulla mensola del bagno nell'ordine in cui si mette. La camera scorre lungo la
          mensola da un prodotto al successivo; il bordo della mensola è la striscia dei fototipi (dal più leggero al più
-         ricco); alla fine si allarga e la mensola diventa piccola sopra il conto: quattro prodotti, due negozi.
+         ricco); alla fine si allarga: quali metterci dipende dalla tua pelle. Il test viene prima, poi i prodotti scelti
+         per la tua pelle e dove comprarli (finale rifatto il 12/12 su nota del PO: non si parla più dei due negozi).
          Prezzi riletti da src/data/prodotti.json l'11/12 (nessuna data a schermo). */
       @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
       @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
@@ -64,10 +65,19 @@
       .passo { display: flex; align-items: center; gap: 26px; }
       .passo b { width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 64px; flex: none; }
 
-      #totale, #t2, #t3, #s1, #s2, #s3, #s4, #t6, #t7, #t8, #t9, #conto, #firma, #sole, #s4-inverno, #raggi, #t6-non, #t7-non, .fascia, .negozio { visibility: hidden; opacity: 0; }
+      #totale, #test, #test-ok, #conto-testa, #firma-cta, #t9-due, #t2, #t3, #s1, #s2, #s3, #s4, #t6, #t7, #t8, #t9, #conto, #firma, #sole, #s4-inverno, #raggi, #t6-non, #t7-non, .fascia, .negozio { visibility: hidden; opacity: 0; }
       #bordo i, #firma .striscia i { transform: scaleX(0); }
 
       /* il conto */
+      #test { position: absolute; left: 120px; top: 600px; width: 660px; background: #FFFDFB; padding: 30px 34px 34px; box-shadow: 0 22px 44px rgba(46,28,21,.14); }
+      #test .riga-t { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 52px; letter-spacing: -0.02em; }
+      #test .dom { font-size: 30px; color: var(--grigio); margin-top: 14px; }
+      #test .punti { display: flex; gap: 14px; margin-top: 30px; }
+      #test .punti i { flex: 1; height: 22px; border-radius: 11px; background: var(--velo); position: relative; overflow: hidden; }
+      #test .punti i b { position: absolute; inset: 0; transform: scaleX(0); transform-origin: left center; }
+      #test-ok { margin-top: 28px; font-weight: 700; font-size: 36px; color: var(--f5); }
+      #conto-testa { font-weight: 700; font-size: 28px; letter-spacing: .06em; text-transform: uppercase; color: var(--grigio); padding: 4px 0 10px; border-bottom: 2px solid var(--velo); margin-bottom: 6px; }
+      #firma-cta { display: inline-block; margin-top: 30px; font-weight: 700; font-size: 38px; color: var(--latte); background: var(--cacao); padding: 14px 26px; border-radius: 999px; }
       #conto { position: absolute; left: 120px; top: 560px; width: 660px; background: #FFFDFB; padding: 18px 30px 22px; box-shadow: 0 22px 44px rgba(46,28,21,.14); }
       .gruppo { position: relative; padding: 6px 0 4px; }
       .fascia { position: absolute; left: -30px; right: -30px; top: 0; bottom: 0; transform-origin: left center; }
@@ -87,7 +97,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="31.5" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33" data-width="1080" data-height="1920">
       <div id="muro"></div>
       <div id="luce"></div>
 
@@ -124,11 +134,19 @@
       <div class="t" id="s3"><div class="passo medio"><b style="background:var(--f3)">3</b>Crema</div><div class="sotto">chiude e trattiene</div></div>
       <div class="t" id="s4"><div class="passo medio"><b style="background:var(--f4); color:var(--latte)">4</b><span>Protezione<br />solare</span></div><div class="sotto" id="s4-inverno">la mattina, anche d'inverno</div></div>
       <div class="t" id="t6"><div class="grande"><span class="riga">Quattro passaggi,</span><span class="riga" id="t6-non" style="color:var(--f5)">non dieci.</span></div></div>
-      <div class="t" id="t7"><div class="medio"><span class="riga">Due negozi,</span><span class="riga" id="t7-non" style="color:var(--f5)">non quattro.</span></div></div>
-      <div class="t" id="t8"><div class="medio"><span class="riga">Meno pacchi,</span><span class="riga" style="color:var(--f5)">meno spedizioni.</span></div></div>
-      <div class="t" id="t9"><div class="medio"><span class="riga">Una cosa in meno</span><span class="riga">a cui pensare.</span></div></div>
+      <div class="t" id="t7"><div class="medio"><span class="riga">Quali metterci?</span><span class="riga" id="t7-non" style="color:var(--f5)">Dipende dalla tua pelle.</span></div></div>
+      <div class="t" id="t8"><div class="medio"><span class="riga">Su Skinmatch</span><span class="riga" style="color:var(--f5)">parti dal test.</span></div></div>
+      <div class="t" id="t9"><div class="medio"><span class="riga">I prodotti per te,</span><span class="riga" id="t9-due" style="color:var(--f5)">e dove comprarli.</span></div></div>
+
+      <div id="test">
+        <div class="riga-t">Il test della pelle</div>
+        <div class="dom">Come la senti la sera? Quanto ti scotti al sole?</div>
+        <div class="punti"><i><b style="background:var(--f1)"></b></i><i><b style="background:var(--f2)"></b></i><i><b style="background:var(--f3)"></b></i><i><b style="background:var(--f4)"></b></i><i><b style="background:var(--f5)"></b></i><i><b style="background:var(--f6)"></b></i></div>
+        <div id="test-ok">✓ Ecco la tua pelle</div>
+      </div>
 
       <div id="conto">
+        <div id="conto-testa">Scelti per la tua pelle</div>
         <div class="gruppo" id="gr1"><div class="fascia" id="fa1" style="background:#FBEFE6"></div>
           <div class="negozio" id="ne1">Top Farmacia</div>
           <div class="voce" id="v1"><span><img class="mini" id="m1" src="assets/foto/detergente-exomega.webp" alt="" /><b>1</b>A-Derma Exomega</span><span class="prezzo">10,15 €</span></div>
@@ -146,6 +164,7 @@
         <img src="assets/logo.svg" alt="Skinmatch" />
         <div class="striscia" id="firma-striscia"><i style="background:var(--f1)"></i><i style="background:var(--f2)"></i><i style="background:var(--f3)"></i><i style="background:var(--f4)"></i><i style="background:var(--f5)"></i><i style="background:var(--f6)"></i></div>
         <div class="indirizzo">skinmatch.it</div>
+        <div id="firma-cta">Fai il test · Link in bio</div>
       </div>
 
       <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.25" data-track-index="5" data-volume="1"></audio>
@@ -274,48 +293,56 @@
       tl.to(".fantasma", { y: 1100, rotation: (i) => [-40, 30, -25, 50, -35, 20][i], duration: 0.8, ease: "power2.in", stagger: 0.06 }, 18.45);
       tl.to("#mondo", { y: "+=12", duration: 0.07, yoyo: true, repeat: 3, ease: S }, 18.95);
 
-      // --- 19,5 «E su Skinmatch li trovi in due negozi soli, invece di quattro.»: la mensola scende piccola,
-      //     ogni prodotto salta e vola nella sua riga del conto
-      esce("#t6", 19.3);
-      cam(19.35, 0.85, 0.75, 540, 1580);
-      tl.to([".cart", ".fantasma"], { autoAlpha: 0, duration: 0.3 }, 19.35);
-      entra("#t7", 19.9);
-      tl.fromTo("#conto", { autoAlpha: 0, y: -160, rotation: -3 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: E }, 19.6);
-      tl.fromTo(".voce", { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.25, ease: E, stagger: 0.16 }, 19.95);
+      // --- 19,2 «Ma quali metterci dipende dalla tua pelle.»: la mensola si allarga, i punti di domanda tornano,
+      //     il bordo dei fototipi (la tua pelle) pulsa
+      esce("#t6", 19.25);
+      tl.to([".cart", ".fantasma"], { autoAlpha: 0, duration: 0.3 }, 19.3);
+      cam(19.35, 0.8, 0.95, 540, 1560);
+      entra("#t7", 19.5);
+      tl.to(".domanda", { scale: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.1 }, 19.9);
+      P.forEach((id, i) => salta(id, 19.85 + i * 0.1, 45));
+      tl.fromTo("#t7-non", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 20.5);
+      tl.to("#bordo i", { scaleY: 2.2, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.07, transformOrigin: "50% 0%" }, 20.7);
+
+      // --- 21,9 «Su Skinmatch parti dal test.»: la scheda del test cade sopra la mensola e si compila
+      esce("#t7", 21.7);
+      tl.to(".domanda", { scale: 0, duration: 0.2, ease: U, stagger: 0.04 }, 21.75);
+      cam(21.8, 0.8, 0.75, 540, 1600);
+      entra("#t8", 21.95);
+      tl.fromTo("#test", { autoAlpha: 0, y: -180, rotation: -4 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: E }, 22.1);
+      tl.to("#test .punti b", { scaleX: 1, duration: 0.25, ease: E, stagger: 0.18 }, 22.5);
+      tl.fromTo("#test-ok", { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: E }, 23.5);
+      tl.fromTo("#test", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, 23.5);
+
+      // --- 24,7 «Poi ti consigliamo i prodotti giusti per te, e ti diciamo dove comprarli.»: il test lascia il posto
+      //     alla lista dei prodotti scelti per te; ogni flacone vola nella sua riga; poi i negozi
+      esce("#t8", 24.6);
+      tl.to("#test", { autoAlpha: 0, y: -220, rotation: 4, duration: 0.45, ease: U }, 24.65);
+      entra("#t9", 24.8);
+      tl.fromTo("#conto", { autoAlpha: 0, y: -160, rotation: -3 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: E }, 24.85);
+      tl.fromTo("#conto-testa", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 25.0);
+      tl.fromTo(".voce", { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.25, ease: E, stagger: 0.18 }, 25.25);
       [0, 1, 2, 3].forEach((k) => {
-        const t = 19.95 + k * 0.16;
+        const t = 25.25 + k * 0.18;
         tl.fromTo('#m' + (k + 1), { y: 760 - k * 52, x: [-60, 140, 330, 520][k], scale: 3.2, rotation: -25 },
           { y: 0, x: 0, scale: 1, rotation: 0, duration: 0.65, ease: "power3.out" }, t);
         salta(P[k], t - 0.1, 40);
       });
-      tl.fromTo(".fascia", { autoAlpha: 1, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.5, ease: E, stagger: 0.18 }, 20.8);
-      tl.fromTo(".negozio", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E, stagger: 0.18 }, 21.0);
-      tl.fromTo("#conto", { scale: 1 }, { scale: 1.04, duration: 3.6, ease: S, transformOrigin: "0% 0%" }, 20.3);
-      tl.fromTo("#t7-non", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 22.6);
-      tl.to("#mondo", { ...camera(0.8, 540, 1230, 1600), duration: 4.0, ease: S }, 20.2);
+      tl.fromTo("#conto", { scale: 1 }, { scale: 1.04, duration: 4.0, ease: S, transformOrigin: "0% 0%" }, 25.5);
+      tl.to("#mondo", { ...camera(0.8, 540, 1230, 1600), duration: 4.0, ease: S }, 25.4);
+      tl.fromTo("#t9-due", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 27.4);
+      tl.fromTo(".fascia", { autoAlpha: 1, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.5, ease: E, stagger: 0.18 }, 27.5);
+      tl.fromTo(".negozio", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E, stagger: 0.18 }, 27.65);
 
-      // --- 23,9 «Meno pacchi, meno spedizioni.»: il totale corre
-      esce("#t7", 23.7);
-      entra("#t8", 23.85);
-      tl.fromTo("#totale", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: E }, 23.85);
-      const conta = { v: 0 };
-      tl.fromTo(conta, { v: 0 }, { v: 70.84, duration: 1.2, ease: "power2.out",
-        onUpdate: () => { document.getElementById("tot").textContent = conta.v.toFixed(2).replace(".", ",") + " €"; } }, 24.0);
-      tl.fromTo("#tot", { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: S, transformOrigin: "100% 50%" }, 25.2);
-      tl.to(".fascia", { opacity: 0.55, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.15 }, 25.3);
-
-      // --- 26,5 «Una cosa in meno a cui pensare.»: il conto vola via, la mensola torna grande e in ordine, poi la firma
-      esce("#t8", 26.3);
-      tl.to("#conto", { autoAlpha: 0, y: -240, rotation: 4, duration: 0.5, ease: U }, 26.3);
-      cam(26.4, 0.9, 1.05, 540, 1560);
-      entra("#t9", 26.55);
-      P.forEach((id, i) => { salta(id, 27.3 + i * 0.12, 50); lustro(id, 27.5 + i * 0.12, 0.7); });
-      tl.to("#bordo i", { scaleY: 1.5, duration: 0.15, yoyo: true, repeat: 1, stagger: 0.06, transformOrigin: "50% 0%" }, 27.4);
-      esce("#t9", 28.95);
-      tl.to("#mondo", { ...camera(0.95, 540, 1230, 1600), duration: 3.0, ease: S }, 28.5);
-      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 29.3);
-      tl.to("#firma-striscia i", { scaleX: 1, duration: 0.4, ease: E, stagger: 0.07 }, 29.55);
-      tl.to({}, { duration: 0.01 }, 31.49);
+      // --- 29,3 la lista vola via, la mensola torna grande e in ordine, poi la firma col test
+      esce("#t9", 29.2);
+      tl.to("#conto", { autoAlpha: 0, y: -240, rotation: 4, duration: 0.5, ease: U }, 29.2);
+      tl.to("#mondo", { ...camera(0.95, 540, 1230, 1600), duration: 2.6, ease: S }, 29.3);
+      P.forEach((id, i) => { salta(id, 29.5 + i * 0.1, 40); lustro(id, 29.6 + i * 0.1, 0.6); });
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 29.75);
+      tl.to("#firma-striscia i", { scaleX: 1, duration: 0.4, ease: E, stagger: 0.07 }, 30.0);
+      tl.fromTo("#firma-cta", { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 30.4);
+      tl.to({}, { duration: 0.01 }, 32.99);
 
       window.__timelines["main"] = tl;
       tl.seek(0);

@@ -1,5 +1,5 @@
 {
- "durata": 28.56,
+ "durata": 29.13,
  "frasi": [
   {
    "testo": "Ogni mattina, davanti alla mensola, la stessa domanda: cosa metto prima?",
@@ -32,19 +32,19 @@
    "e": 18.96
   },
   {
-   "testo": "E su Skinmatch li trovi in due negozi soli, invece di quattro.",
-   "s": 19.24,
-   "e": 23.44
+   "testo": "Ma quali metterci dipende dalla tua pelle.",
+   "s": 19.21,
+   "e": 21.69
   },
   {
-   "testo": "Meno pacchi, meno spedizioni.",
-   "s": 23.6,
-   "e": 26.08
+   "testo": "Su Skinmatch parti dal test.",
+   "s": 21.903,
+   "e": 24.65
   },
   {
-   "testo": "Una cosa in meno a cui pensare.",
-   "s": 26.22,
-   "e": 28.56
+   "testo": "Poi ti consigliamo i prodotti giusti per te, e ti diciamo dove comprarli.",
+   "s": 24.69,
+   "e": 29.13
   }
  ]
 }
