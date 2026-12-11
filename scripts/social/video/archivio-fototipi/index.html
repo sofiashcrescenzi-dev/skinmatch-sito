@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* L'ARCHIVIO · 1975, LA SCALA DEI FOTOTIPI (Nanni, 15/12/2026), Skinmatch, 17:30. Voce di Skinmatch (yFIyzPMCVx0YH40nkloP),
+         testo di Mattia (lo rilegge Sofia). Idea: la scheda d'archivio del 1975, e la scala che cresce davanti a chi guarda.
+         Gancio: «1975» gigante e la scheda col timbro di Boston, già scritti al fotogramma 0. La camera entra nel foro
+         della scheda (ha già il velo della scena dopo) e dentro ci sono quattro toni: la scala nasce con quattro tipi, poi
+         entrano il V e il VI (le pelli più scure). La seconda scheda: «uso: terapia con la luce», timbro «non cosmetica».
+         Poi la linea del tempo corre dal 1975 a oggi e la scala diventa il dato: per ogni fototipo quanto ti scotti e quanto
+         ti abbronzi (barre senza numeri, dal I al VI). Chiusura: i sei toni tutti uguali, le due mezzelune, il test.
+         Fatti: Thomas B. Fitzpatrick, Harvard e Massachusetts General Hospital (Boston), 1975, per la terapia PUVA; la
+         scala nasce coi tipi I-IV per le pelli chiare, poi aggiunge V e VI. Niente prodotti, prezzi o promesse. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F; --carta: #FFFDFB;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--velo); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--velo); }
+      .abs { position: absolute; }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .occhiello { font-weight: 700; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f5); }
+      .titolo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+      .anno { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 380px; letter-spacing: -0.06em; line-height: .82; }
+      .scheda { background: var(--carta); box-shadow: 0 24px 50px rgba(46,28,21,.16); }
+      .scheda .testa { height: 104px; border-bottom: 6px solid var(--f5); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 44px 18px; }
+      .testo { font-size: 40px; line-height: 1.34; }
+      .timbro { border: 6px solid var(--f4); color: var(--f4); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 36px; letter-spacing: .08em; padding: 10px 22px; opacity: .88; white-space: nowrap; }
+      .foro { position: absolute; left: 50%; bottom: 40px; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: var(--velo); box-shadow: inset 0 3px 6px rgba(46,28,21,.25); }
+      .tono { position: absolute; top: 0; height: 100%; border-radius: 14px; }
+      .num { position: absolute; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 64px; }
+      .barra { position: absolute; bottom: 0; width: 100%; border-radius: 10px 10px 0 0; transform-origin: bottom center; }
+      .tacca { position: absolute; top: 0; width: 3px; height: 26px; background: var(--cacao); }
+      #s1, #s2, #s3, #s4 { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.6" data-width="1080" data-height="1920">
+
+      <!-- ── 0 · LA SCHEDA DEL 1975: già scritta al fotogramma 0 ── -->
+      <div class="scena" id="s0">
+        <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · dall'archivio</div>
+        <div class="abs anno" id="anno0" style="left:76px; top:318px">1975</div>
+        <div class="abs" id="tacche0" style="left:96px; top:660px; width:888px; height:30px"></div>
+        <div class="abs scheda" id="scheda0" style="left:96px; top:740px; width:888px; height:820px; transform: rotate(-1.2deg)">
+          <div class="testa"><span class="titolo" style="font-size:52px">La scala dei fototipi</span><span style="font-size:28px; color:var(--grigio)">scheda n. 3</span></div>
+          <div style="padding:34px 44px 0" class="testo">
+            <div class="riga0">Thomas B. Fitzpatrick, dermatologo,</div>
+            <div class="riga0">Harvard e Massachusetts General Hospital.</div>
+            <div class="riga0" style="margin-top:26px">Mette in fila i tipi di pelle</div>
+            <div class="riga0">secondo come reagiscono <b>al sole</b>:</div>
+            <div class="riga0">quanto si scottano, quanto si abbronzano.</div>
+          </div>
+          <div class="foro" id="foro0"></div>
+        </div>
+        <div class="abs timbro" id="timbro0" style="left:600px; top:1430px; transform: rotate(-9deg)">BOSTON · 1975</div>
+        <div class="abs titolo" style="left:96px; top:1640px; width:888px; font-size:72px">La pelle ha avuto<br /><span style="color:var(--f5)">una scala.</span></div>
+      </div>
+
+      <!-- ── 1 · QUATTRO, POI SEI ── -->
+      <div class="scena" id="s1">
+        <div class="abs occhiello" style="left:96px; top:250px">La scala, all'inizio</div>
+        <div class="abs titolo" id="t1a" style="left:96px; top:310px; width:888px; font-size:96px">Quattro tipi.</div>
+        <div class="abs titolo" id="t1b" style="left:96px; top:310px; width:888px; font-size:96px; color:var(--f5); opacity:0">Poi sei.</div>
+        <div class="abs" id="toni" style="left:96px; top:640px; width:888px; height:820px">
+          <div class="tono" data-k="0" style="background:var(--f1)"></div>
+          <div class="tono" data-k="1" style="background:var(--f2)"></div>
+          <div class="tono" data-k="2" style="background:var(--f3)"></div>
+          <div class="tono" data-k="3" style="background:var(--f4)"></div>
+          <div class="tono" data-k="4" style="background:var(--f5)"></div>
+          <div class="tono" data-k="5" style="background:var(--f6)"></div>
+        </div>
+        <div class="abs" id="numeri" style="left:96px; top:1490px; width:888px; height:80px"></div>
+        <div class="abs titolo" id="t1c" style="left:96px; top:1620px; width:888px; font-size:58px; opacity:0">Per contare anche<br /><span style="color:var(--f5)">le pelli più scure.</span></div>
+      </div>
+
+      <!-- ── 2 · A COSA SERVIVA ── -->
+      <div class="scena" id="s2">
+        <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · dall'archivio</div>
+        <div class="abs scheda" id="scheda2" style="left:96px; top:420px; width:888px; height:900px; transform: rotate(1.4deg)">
+          <div class="testa"><span class="titolo" style="font-size:52px">A cosa serviva</span><span style="font-size:28px; color:var(--grigio)">scheda n. 3 · retro</span></div>
+          <div style="padding:40px 44px 0">
+            <div class="occhiello" style="color:var(--grigio)">Uso</div>
+            <div class="titolo" style="font-size:84px; margin-top:12px">Regolare una terapia<br /><span style="color:var(--f5)">con la luce.</span></div>
+            <!-- la lampada della terapia: i raggi che arrivano sulla pelle, più o meno forti secondo il tipo -->
+            <svg class="abs" style="left:44px; top:430px" width="800" height="300" viewBox="0 0 800 300">
+              <rect x="40" y="10" width="720" height="40" rx="20" fill="#E3D6CE" />
+              <g id="raggi" stroke="#D29E78" stroke-width="8" stroke-linecap="round">
+                <line x1="110" y1="70" x2="110" y2="200" /><line x1="230" y1="70" x2="230" y2="200" /><line x1="350" y1="70" x2="350" y2="200" />
+                <line x1="470" y1="70" x2="470" y2="200" /><line x1="590" y1="70" x2="590" y2="200" /><line x1="710" y1="70" x2="710" y2="200" />
+              </g>
+              <path d="M0 250 C 130 226, 260 270, 400 246 S 660 228, 800 252 L 800 300 L 0 300 Z" fill="#EBC3A6" />
+            </svg>
+          </div>
+          <div class="foro"></div>
+        </div>
+        <div class="abs timbro" id="timbro2" style="left:470px; top:1250px; transform: rotate(8deg); font-size:46px">NON COSMETICA</div>
+      </div>
+
+      <!-- ── 3 · OGGI: quanto ti scotti, quanto ti abbronzi ── -->
+      <div class="scena" id="s3">
+        <div class="abs" style="left:96px; top:250px; width:888px; height:120px">
+          <div id="linea3" style="position:absolute; left:0; top:20px; height:6px; width:888px; background:var(--cacao); transform-origin:left center"></div>
+          <div class="tacca" style="left:0; top:10px"></div><div class="tacca" style="left:885px; top:10px"></div>
+          <span class="titolo" style="position:absolute; left:0; top:48px; font-size:46px">1975</span>
+          <span class="titolo" id="oggi3" style="position:absolute; right:0; top:48px; font-size:46px; color:var(--f5)">oggi</span>
+          <div id="cursore3" style="position:absolute; left:0; top:4px; width:38px; height:38px; margin-left:-19px; border-radius:50%; background:var(--f5)"></div>
+        </div>
+        <div class="abs titolo" id="t3" style="left:96px; top:420px; width:888px; font-size:76px">Il tuo fototipo<br /><span style="color:var(--f5)">ti dice due cose.</span></div>
+        <div class="abs occhiello" id="l3a" style="left:96px; top:690px; color:var(--cacao)">Quanto ti scotti</div>
+        <div class="abs" id="scotti" style="left:96px; top:740px; width:888px; height:300px"></div>
+        <div class="abs occhiello" id="l3b" style="left:96px; top:1100px; color:var(--cacao)">Quanto ti abbronzi</div>
+        <div class="abs" id="abbronzi" style="left:96px; top:1150px; width:888px; height:300px"></div>
+        <div class="abs" id="numeri3" style="left:96px; top:1470px; width:888px; height:70px"></div>
+      </div>
+
+      <!-- ── 4 · NON GIUDICA: i sei toni uguali, il marchio, il test ── -->
+      <div class="scena" id="s4">
+        <div class="abs titolo" id="t4" style="left:96px; top:300px; width:888px; font-size:92px">Non giudica<br /><span style="color:var(--f5)">la tua pelle.</span></div>
+        <div class="abs titolo" id="t4b" style="left:96px; top:560px; width:888px; font-size:48px; color:var(--grigio); opacity:0">È il punto da cui parti<br />per scegliere la protezione.</div>
+        <div class="abs" id="sei" style="left:96px; top:820px; width:888px; height:300px"></div>
+        <svg class="abs" id="lune" style="left:390px; top:1200px" width="300" height="300" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="abs" id="firma" style="left:0; top:1560px; width:1080px; text-align:center; opacity:0">
+          <img src="assets/logo.svg" alt="Skinmatch" style="width:420px" />
+          <div style="font-weight:700; font-size:40px; margin-top:22px; color:var(--f5)">Che fototipo sei? Test · Link in bio</div>
+        </div>
+      </div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.25" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // TEMPI: voce-tempi.json +0,25 s. Frasi: 0-9,20 · 9,38-15,68 · 15,86-20,00 · 20,29-24,64 · 24,80-29,92.
+      const O = 0.25;
+      const TONI = ['#F6DDCC', '#EBC3A6', '#D29E78', '#A8714E', '#7B4B33', '#4A2C1F'];
+      const ROMANI = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+      // le tacche della linea sotto l'anno: una per anno, dal 1975 al 2026
+      const tc = document.getElementById('tacche0');
+      for (let k = 0; k <= 51; k++) { const d = document.createElement('div'); d.className = 'tacca'; d.style.left = (k / 51 * 885) + 'px'; d.style.height = (k % 5 === 0 ? 26 : 12) + 'px'; d.style.opacity = 0; tc.appendChild(d); }
+      // numeri romani della scala (scena 1) e delle barre (scena 3)
+      const nr = (id, n) => { const c = document.getElementById(id); ROMANI.forEach((r, k) => { const s = document.createElement('div'); s.className = 'num'; s.textContent = r; s.dataset.k = k; s.style.width = '148px'; s.style.textAlign = 'center'; s.style.left = (k * 148) + 'px'; c.appendChild(s); }); };
+      nr('numeri'); nr('numeri3');
+      document.querySelectorAll('#numeri3 .num').forEach((s) => { s.style.fontSize = '48px'; });
+      // le barre: scotti dal più al meno, abbronzi dal meno al più (scala qualitativa di Fitzpatrick, niente numeri)
+      const barre = (id, livelli) => { const c = document.getElementById(id); livelli.forEach((v, k) => { const w = document.createElement('div'); w.style.cssText = `position:absolute; left:${k * 148 + 14}px; bottom:0; width:120px; height:100%`; const b = document.createElement('div'); b.className = 'barra'; b.style.height = (14 + v * 86) + '%'; b.style.background = TONI[k]; if (k === 5) b.style.outline = '2px solid #66574F'; w.appendChild(b); c.appendChild(w); }); };
+      barre('scotti', [1, 0.8, 0.6, 0.38, 0.18, 0.04]);
+      barre('abbronzi', [0.04, 0.2, 0.42, 0.62, 0.82, 1]);
+      // i sei tasselli uguali (scena 4)
+      const sei = document.getElementById('sei');
+      TONI.forEach((c, k) => { const d = document.createElement('div'); d.className = 'tono'; d.style.cssText += `left:${k * 148 + 6}px; width:136px; background:${c}`; sei.appendChild(d); });
+
+      const tl = gsap.timeline({ paused: true });
+      const E = 'power3.out', M = 'power2.inOut', U = 'power2.in';
+      const W4 = 888 / 4, W6 = 888 / 6;
+      const toni = gsap.utils.toArray('#toni .tono');
+      // all'inizio i quattro toni occupano tutta la riga; V e VI aspettano fuori a destra
+      toni.forEach((d, k) => gsap.set(d, { left: 0, width: W6 - 12, x: k < 4 ? k * W4 + 6 : 888 + 40, scaleX: k < 4 ? (W4 - 12) / (W6 - 12) : 1, scaleY: 0, transformOrigin: 'left bottom' }));
+      gsap.utils.toArray('#numeri .num').forEach((n, k) => gsap.set(n, { left: 0, x: k < 4 ? k * W4 + (W4 - 148) / 2 : k * 148, opacity: 0, y: 30 }));
+      gsap.set('#numeri3 .num', { opacity: 0 });
+      gsap.set('#scotti .barra, #abbronzi .barra', { scaleY: 0 });
+      gsap.set('#sei .tono', { scaleY: 0, transformOrigin: 'bottom center' });
+      gsap.set('#linea3', { scaleX: 0 });
+      gsap.set('#lunaS', { x: -40, opacity: 0 }); gsap.set('#lunaD', { x: 40, opacity: 0 });
+
+      // ── 0 · la scheda è già lì; la camera avanza piano, le tacche corrono, il timbro batte su «Boston»
+      tl.set('#s0', { scale: 1, x: 0, y: 0 }, 0);
+      tl.to('#s0', { scale: 1.05, x: -27, y: -60, duration: 3.2, ease: 'sine.inOut' }, 0);
+      tl.to('#tacche0 .tacca', { opacity: 1, duration: 0.05, stagger: 0.035 }, 0.2);
+      tl.fromTo('#timbro0', { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 0.88, duration: 0.28, ease: 'power4.in' }, O + 2.55);
+      tl.to('#scheda0', { y: 8, duration: 0.08, yoyo: true, repeat: 1 }, O + 2.83);
+      tl.from('.riga0', { opacity: 0.15, duration: 0.4, stagger: 0.9, ease: 'none' }, O + 3.4);
+      tl.to('#s0', { scale: 1.12, x: -65, y: -170, duration: 4.4, ease: 'sine.inOut' }, 3.3);
+      // la camera entra nel foro della scheda (ha già il velo della scena dopo)
+      tl.to('#s0', { scale: 38, x: 540 - 38 * 540, y: 960 - 38 * 1520, duration: 0.75, ease: 'power3.in' }, O + 8.75);
+      tl.set('#s0', { autoAlpha: 0 }, O + 9.5);
+
+      // ── 1 · quattro toni salgono uno alla volta; poi V e VI entrano, la riga si stringe
+      tl.set('#s1', { autoAlpha: 1, scale: 1.5, x: -270, y: -480 }, O + 9.3);
+      tl.to('#s1', { scale: 1, x: 0, y: 0, duration: 0.8, ease: E }, O + 9.3);
+      toni.slice(0, 4).forEach((d, k) => tl.to(d, { scaleY: 1, duration: 0.45, ease: 'back.out(1.6)' }, O + 9.6 + k * 0.22));
+      gsap.utils.toArray('#numeri .num').slice(0, 4).forEach((n, k) => { tl.to(n, { opacity: 1, y: 0, duration: 0.3, ease: E }, O + 9.8 + k * 0.22); });
+      tl.to('#t1a', { opacity: 0, y: -40, duration: 0.25 }, O + 11.5);
+      tl.to('#t1b', { opacity: 1, duration: 0.25 }, O + 11.6);
+      toni.forEach((d, k) => tl.to(d, { x: k * W6 + 6, scaleX: 1, scaleY: 1, duration: 0.7, ease: M }, O + 11.7 + (k > 3 ? 0.15 : 0)));
+      gsap.utils.toArray('#numeri .num').forEach((n, k) => tl.to(n, { x: k * 148, opacity: 1, y: 0, duration: 0.7, ease: M }, O + 11.7 + (k > 3 ? 0.2 : 0)));
+      tl.to('#t1c', { opacity: 1, duration: 0.3 }, O + 13.4);
+      tl.fromTo('#toni .tono[data-k="4"], #toni .tono[data-k="5"]', { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, O + 14.3);
+      tl.to('#s1', { scale: 1.06, x: -32, y: -60, duration: 2.0, ease: 'sine.inOut' }, O + 13.6);
+
+      // ── 2 · la scheda arriva da destra e copre la scala; timbro «non cosmetica»
+      tl.set('#s2', { autoAlpha: 1, x: 1200, rotation: 8 }, O + 15.6);
+      tl.to('#s2', { x: 0, rotation: 0, duration: 0.55, ease: E }, O + 15.6);
+      tl.set('#s1', { autoAlpha: 0 }, O + 16.2);
+      tl.fromTo('#raggi line', { attr: { y2: 70 } }, { attr: { y2: 200 }, duration: 0.5, stagger: 0.08, ease: E }, O + 16.6);
+      tl.fromTo('#timbro2', { scale: 2, opacity: 0 }, { scale: 1, opacity: 0.9, duration: 0.28, ease: 'power4.in' }, O + 18.4);
+      tl.to('#scheda2', { y: 10, duration: 0.08, yoyo: true, repeat: 1 }, O + 18.68);
+      tl.to('#s2', { scale: 1.05, x: -27, y: -48, duration: 2.4, ease: 'sine.inOut' }, O + 17.0);
+
+      // ── 3 · la scheda vola via a sinistra; la linea corre dal 1975 a oggi; le barre crescono
+      tl.to('#s2', { x: -1300, rotation: -10, duration: 0.5, ease: U }, O + 20.0);
+      tl.set('#s3', { autoAlpha: 1 }, O + 20.0);
+      tl.fromTo('#s3', { x: 300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: E }, O + 20.1);
+      tl.to('#linea3', { scaleX: 1, duration: 1.1, ease: M }, O + 20.3);
+      tl.fromTo('#cursore3', { x: 0 }, { x: 888, duration: 1.1, ease: M }, O + 20.3);
+      tl.to('#numeri3 .num', { opacity: 1, duration: 0.2, stagger: 0.05 }, O + 21.4);
+      tl.to('#scotti .barra', { scaleY: 1, duration: 0.5, stagger: 0.09, ease: 'back.out(1.4)' }, O + 22.3);
+      tl.to('#abbronzi .barra', { scaleY: 1, duration: 0.5, stagger: 0.09, ease: 'back.out(1.4)' }, O + 23.4);
+      tl.to('#s3', { scale: 1.04, x: -22, y: -40, duration: 3.5, ease: 'sine.inOut' }, O + 21.0);
+
+      // ── 4 · le barre si pareggiano nei sei tasselli uguali; poi le mezzelune e il test
+      tl.to('#s3', { autoAlpha: 0, y: -80, duration: 0.35, ease: U }, O + 24.6);
+      tl.set('#s4', { autoAlpha: 1 }, O + 24.7);
+      tl.from('#t4', { y: 60, opacity: 0, duration: 0.45, ease: E }, O + 24.75);
+      tl.to('#sei .tono', { scaleY: 1, duration: 0.45, stagger: 0.07, ease: 'back.out(1.5)' }, O + 25.0);
+      tl.to('#t4b', { opacity: 1, duration: 0.4 }, O + 27.0);
+      tl.to('#lunaS', { x: 0, opacity: 1, duration: 0.6, ease: E }, O + 28.6);
+      tl.to('#lunaD', { x: 0, opacity: 1, duration: 0.6, ease: E }, O + 28.75);
+      tl.to('#sei .tono', { y: -20, duration: 0.3, stagger: 0.05, yoyo: true, repeat: 1, ease: 'sine.inOut' }, O + 29.2);
+      tl.to('#firma', { opacity: 1, y: -10, duration: 0.5, ease: E }, O + 29.9);
+      tl.to('#s4', { scale: 1.03, x: -16, y: -30, duration: 7.5, ease: 'sine.inOut' }, O + 25.0);
+      tl.to({}, { duration: 0.01 }, 32.59);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>
