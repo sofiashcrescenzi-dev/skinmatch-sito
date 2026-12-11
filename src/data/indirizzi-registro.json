@@ -21,6 +21,10 @@
 "id": "lk-257070",
 "primo": "2026-12-04"
 },
+"acqua-micellare-acqua-micellare-extra": {
+"id": "lk-935677",
+"primo": "2026-12-11"
+},
 "acqua-micellare-acqua-micellare-fiordaliso": {
 "id": "lk-769979",
 "primo": "2026-12-04"
@@ -129,6 +133,10 @@
 "id": "lk-900368",
 "primo": "2026-12-04"
 },
+"balsamo-dercos-rigenera-spessore-fini": {
+"id": "lk-933637",
+"primo": "2026-12-11"
+},
 "balsamo-dopo-chinina-stella-alpina": {
 "id": "lk-20273",
 "primo": "2026-12-04"
@@ -185,6 +193,10 @@
 "id": "lk-238844",
 "primo": "2026-12-04"
 },
+"balsamo-nutriage-eye-balm": {
+"id": "lk-939533",
+"primo": "2026-12-11"
+},
 "balsamo-nutricol": {
 "id": "lk-626013",
 "primo": "2026-12-04"
@@ -225,6 +237,10 @@
 "id": "lk-157249",
 "primo": "2026-12-04"
 },
+"balsamo-total-care-fortificante": {
+"id": "lk-944854",
+"primo": "2026-12-11"
+},
 "balsamo-total-care-fortificante-fragili": {
 "id": "tf-950150730",
 "primo": "2026-12-04"
@@ -248,6 +264,10 @@
 "balsamo-xerodiane-cera": {
 "id": "lk-885550",
 "primo": "2026-12-04"
+},
+"balsamo-xerolact-emulsione": {
+"id": "lk-939880",
+"primo": "2026-12-11"
 },
 "balsamo-xerolact-pb-relipidante": {
 "id": "lk-156028",
@@ -284,6 +304,22 @@
 "booster-mineral-89-fortificante-rimpolpante": {
 "id": "lk-157847",
 "primo": "2026-12-04"
+},
+"booster-mineral-89-fortificante-rimpolpante-quotidiano": {
+"id": "lk-920787",
+"primo": "2026-12-11"
+},
+"booster-mixage-lift-fill-rimodellante": {
+"id": "lk-942895",
+"primo": "2026-12-11"
+},
+"booster-mixage-tone-control-uniformante": {
+"id": "lk-944885",
+"primo": "2026-12-11"
+},
+"booster-pro-density-uomo-capillare": {
+"id": "lk-934491",
+"primo": "2026-12-11"
 },
 "booster-seaweed-soothing": {
 "id": "ys-1137586024",
@@ -397,6 +433,10 @@
 "id": "cr-760031-Havogen5-Acquisto Singolo",
 "primo": "2026-12-04"
 },
+"cerotti-inverso-te": {
+"id": "lk-746080",
+"primo": "2026-12-11"
+},
 "cerotti-liscianti-7-coppie": {
 "id": "lk-902600",
 "primo": "2026-12-04"
@@ -428,6 +468,10 @@
 "cerotti-mighty-original": {
 "id": "lk-253874",
 "primo": "2026-12-04"
+},
+"cerotti-mighty-original-patch": {
+"id": "lk-937685",
+"primo": "2026-12-11"
 },
 "cerotti-mini-cicaterol-spot": {
 "id": "ys-1136584235",
@@ -516,6 +560,10 @@
 "contorno-occhi-aqua-sensitive-contorno": {
 "id": "lk-803657",
 "primo": "2026-12-04"
+},
+"contorno-occhi-aqua-sensitive-contorno-sensibili": {
+"id": "lk-939407",
+"primo": "2026-12-11"
 },
 "contorno-occhi-architect": {
 "id": "cn-47301188845914",
@@ -645,6 +693,10 @@
 "id": "lk-461976",
 "primo": "2026-12-04"
 },
+"contorno-occhi-hydrotenseur-contorno": {
+"id": "lk-932068",
+"primo": "2026-12-11"
+},
 "contorno-occhi-intensive-hyaluronic-eye": {
 "id": "lk-518076",
 "primo": "2026-12-04"
@@ -656,6 +708,10 @@
 "contorno-occhi-life-plankton-eye": {
 "id": "ib-GM_126983",
 "primo": "2026-12-04"
+},
+"contorno-occhi-liftactiv-ha-contorno": {
+"id": "lk-921457",
+"primo": "2026-12-11"
 },
 "contorno-occhi-matite-phyto-khol-star-matte-03": {
 "id": "sb-12531_18237",
@@ -837,6 +893,10 @@
 "id": "sn-190028785",
 "primo": "2026-12-04"
 },
+"crema-acnestil-attivo": {
+"id": "lk-210921",
+"primo": "2026-12-11"
+},
 "crema-acniben": {
 "id": "lk-240149",
 "primo": "2026-12-04"
@@ -940,6 +1000,10 @@
 "crema-biotics": {
 "id": "lk-547984",
 "primo": "2026-12-04"
+},
+"crema-biretix-idrogel": {
+"id": "lk-925600",
+"primo": "2026-12-11"
 },
 "crema-biretix-isorepair": {
 "id": "lk-307111",
@@ -1197,6 +1261,10 @@
 "id": "lk-776386",
 "primo": "2026-12-04"
 },
+"crema-difesa-palpebre": {
+"id": "lk-920515",
+"primo": "2026-12-11"
+},
 "crema-dive": {
 "id": "fm-66912",
 "primo": "2026-12-04"
@@ -1233,9 +1301,25 @@
 "id": "lk-558787",
 "primo": "2026-12-04"
 },
+"crema-essential-energy": {
+"id": "lk-497547",
+"primo": "2026-12-11"
+},
 "crema-essential-firming-ex": {
 "id": "sv-89819",
 "primo": "2026-12-04"
+},
+"crema-etas": {
+"id": "lk-945218",
+"primo": "2026-12-11"
+},
+"crema-etas-tempo": {
+"id": "lk-938604",
+"primo": "2026-12-11"
+},
+"crema-etas-timeblock": {
+"id": "lk-930314",
+"primo": "2026-12-11"
 },
 "crema-even-better-clinical": {
 "id": "lk-888541",
@@ -1357,6 +1441,10 @@
 "id": "lk-242305",
 "primo": "2026-12-04"
 },
+"crema-hyaluron-filler-3x-effect": {
+"id": "lk-937097",
+"primo": "2026-12-11"
+},
 "crema-hyaluron-filler-elasticita": {
 "id": "lk-493811",
 "primo": "2026-12-04"
@@ -1433,6 +1521,10 @@
 "id": "sv-94625",
 "primo": "2026-12-04"
 },
+"crema-jaluronius-eyes-contorno-illuminante": {
+"id": "lk-943568",
+"primo": "2026-12-11"
+},
 "crema-jericho-rose-nutrition-tube": {
 "id": "fm-98267",
 "primo": "2026-12-04"
@@ -1456,6 +1548,10 @@
 "crema-lift-integral-regenerating-night": {
 "id": "lk-748809",
 "primo": "2026-12-04"
+},
+"crema-lift-integral-rigenerante": {
+"id": "lk-332142",
+"primo": "2026-12-11"
 },
 "crema-lift-repair": {
 "id": "lk-387738",
@@ -1657,6 +1753,10 @@
 "id": "lk-896981",
 "primo": "2026-12-05"
 },
+"crema-progression": {
+"id": "lk-946817",
+"primo": "2026-12-11"
+},
 "crema-progression-contorno-antirughe": {
 "id": "tf-984852855",
 "primo": "2026-12-04"
@@ -1705,6 +1805,10 @@
 "id": "lk-902407",
 "primo": "2026-12-04"
 },
+"crema-resurface": {
+"id": "lk-660043",
+"primo": "2026-12-11"
+},
 "crema-resurface-aha": {
 "id": "lk-882959",
 "primo": "2026-12-04"
@@ -1728,6 +1832,10 @@
 "crema-resveratrol-lift-cachemire": {
 "id": "lk-459577",
 "primo": "2026-12-04"
+},
+"crema-reti-age-eye-contour": {
+"id": "lk-742305",
+"primo": "2026-12-11"
 },
 "crema-retinol-correxion": {
 "id": "lk-876914",
@@ -1896,6 +2004,10 @@
 "crema-solare-age-repair-protettiva-antirughe": {
 "id": "lk-155609",
 "primo": "2026-12-04"
+},
+"crema-solare-age-repair-protettiva-antirughe-squalano": {
+"id": "lk-924010",
+"primo": "2026-12-11"
 },
 "crema-solare-aloe-vera": {
 "id": "lk-187275",
@@ -2077,9 +2189,17 @@
 "id": "lk-889325",
 "primo": "2026-12-04"
 },
+"crema-solare-nutriage-day-rimpolpante": {
+"id": "lk-939804",
+"primo": "2026-12-11"
+},
 "crema-solare-pigmentbio-daily-care": {
 "id": "lk-327822",
 "primo": "2026-12-04"
+},
+"crema-solare-polysianes-sublime": {
+"id": "lk-929769",
+"primo": "2026-12-11"
 },
 "crema-solare-polysianes-sublime-tamanu-monoi": {
 "id": "lk-881903",
@@ -2441,6 +2561,10 @@
 "id": "sn-190028197",
 "primo": "2026-12-04"
 },
+"crema-zinka-lenitiva-protettiva": {
+"id": "lk-928482",
+"primo": "2026-12-11"
+},
 "crema-zitcalm": {
 "id": "lk-761906",
 "primo": "2026-12-04"
@@ -2553,6 +2677,10 @@
 "id": "lk-211161",
 "primo": "2026-12-04"
 },
+"detergente-biretix-delicato-purificante": {
+"id": "lk-931802",
+"primo": "2026-12-11"
+},
 "detergente-calendula-deep-foaming-face": {
 "id": "kh-3605970630881",
 "primo": "2026-12-04"
@@ -2649,6 +2777,10 @@
 "id": "lk-880583",
 "primo": "2026-12-04"
 },
+"detergente-dermopure-clinical-tripla-azione-grassa": {
+"id": "lk-927579",
+"primo": "2026-12-11"
+},
 "detergente-detox": {
 "id": "cn-41955065397413",
 "primo": "2026-12-04"
@@ -2704,6 +2836,10 @@
 "detergente-essential-travelsize": {
 "id": "bc-767332152608",
 "primo": "2026-12-04"
+},
+"detergente-etas-remove": {
+"id": "lk-926686",
+"primo": "2026-12-11"
 },
 "detergente-exomega": {
 "id": "lk-704024",
@@ -2865,6 +3001,10 @@
 "id": "sv-30087",
 "primo": "2026-12-04"
 },
+"detergente-multi-correxion-revive-glow": {
+"id": "lk-945961",
+"primo": "2026-12-11"
+},
 "detergente-mung-bean": {
 "id": "sv-30374",
 "primo": "2026-12-04"
@@ -2896,6 +3036,10 @@
 "detergente-normaderm-anti-imperfezioni": {
 "id": "lk-157873",
 "primo": "2026-12-04"
+},
+"detergente-normaderm-anti-imperfezioni-acqua-termale": {
+"id": "lk-157874",
+"primo": "2026-12-11"
 },
 "detergente-normaderm-scrub-3-1": {
 "id": "lk-335343",
@@ -3137,6 +3281,10 @@
 "id": "lk-647666",
 "primo": "2026-12-04"
 },
+"esfoliante-age-defying-dermabrasion": {
+"id": "lk-925411",
+"primo": "2026-12-11"
+},
 "esfoliante-aha-7-whitehead-power": {
 "id": "lk-319490",
 "primo": "2026-12-04"
@@ -3152,6 +3300,10 @@
 "esfoliante-apricot-blossom": {
 "id": "bc-8809738312872",
 "primo": "2026-12-04"
+},
+"esfoliante-biretix-ultra-idrogel": {
+"id": "lk-925138",
+"primo": "2026-12-11"
 },
 "esfoliante-cell-cycle-catalyst-soft": {
 "id": "tf-988125427",
@@ -3189,6 +3341,10 @@
 "id": "sn-190031659",
 "primo": "2026-12-04"
 },
+"esfoliante-defence-my-age-gold": {
+"id": "lk-931988",
+"primo": "2026-12-11"
+},
 "esfoliante-defence-my-age-rinnovatore": {
 "id": "tf-988897070",
 "primo": "2026-12-04"
@@ -3200,6 +3356,10 @@
 "esfoliante-dermopure-clinical-10": {
 "id": "lk-904233",
 "primo": "2026-12-04"
+},
+"esfoliante-dermopure-clinical-rinnovatore": {
+"id": "lk-947546",
+"primo": "2026-12-11"
 },
 "esfoliante-dermopure-clinical-scrub": {
 "id": "lk-796251",
@@ -3277,6 +3437,10 @@
 "id": "fm-72294",
 "primo": "2026-12-04"
 },
+"esfoliante-primaecure-scrub-purificante": {
+"id": "lk-937825",
+"primo": "2026-12-11"
+},
 "esfoliante-principi-acido-brufoli-punti": {
 "id": "lk-465063",
 "primo": "2026-12-04"
@@ -3284,6 +3448,10 @@
 "esfoliante-proxera-psomed-40": {
 "id": "tf-971170624",
 "primo": "2026-12-04"
+},
+"esfoliante-proxera-psomed-40-intensivo": {
+"id": "lk-935408",
+"primo": "2026-12-11"
 },
 "esfoliante-proxera-psomed-urea-intensivo": {
 "id": "fs-971170624",
@@ -3320,6 +3488,10 @@
 "esfoliante-scrub-illuminante-vitamina": {
 "id": "lk-902085",
 "primo": "2026-12-04"
+},
+"esfoliante-sebiaclear": {
+"id": "lk-935971",
+"primo": "2026-12-11"
 },
 "esfoliante-sebium": {
 "id": "lk-599509",
@@ -3493,9 +3665,21 @@
 "id": "cr-780156-Fluido-Bifasico-Acquisto Singolo",
 "primo": "2026-12-04"
 },
+"fluido-correct-glycolic-10-renew": {
+"id": "lk-930982",
+"primo": "2026-12-11"
+},
 "fluido-glycolic-10-renew-overnight": {
 "id": "tf-974088700",
 "primo": "2026-12-04"
+},
+"fluido-jaluronius-acido-ialuronico": {
+"id": "lk-939047",
+"primo": "2026-12-11"
+},
+"fluido-jaluronius-cs": {
+"id": "lk-939143",
+"primo": "2026-12-11"
 },
 "fluido-mugwort": {
 "id": "sv-91071",
@@ -3721,6 +3905,10 @@
 "id": "sn-120009762",
 "primo": "2026-12-04"
 },
+"gel-keracnyl-stop": {
+"id": "lk-945532",
+"primo": "2026-12-11"
+},
 "gel-leggero-base": {
 "id": "lk-452386",
 "primo": "2026-12-04"
@@ -3905,6 +4093,10 @@
 "id": "lk-324600",
 "primo": "2026-12-04"
 },
+"integratore-citrato": {
+"id": "lk-242072",
+"primo": "2026-12-11"
+},
 "integratore-collagen-shot": {
 "id": "lk-877275",
 "primo": "2026-12-04"
@@ -3937,6 +4129,14 @@
 "id": "tf-989070925",
 "primo": "2026-12-04"
 },
+"integratore-cyane-complemento-anti-caduta": {
+"id": "lk-935850",
+"primo": "2026-12-11"
+},
+"integratore-defence-anagenix-k": {
+"id": "lk-946681",
+"primo": "2026-12-11"
+},
 "integratore-defence-my-age-acido": {
 "id": "tf-950951677",
 "primo": "2026-12-04"
@@ -3944,6 +4144,10 @@
 "integratore-defence-my-age-collagen": {
 "id": "tf-950951689",
 "primo": "2026-12-04"
+},
+"integratore-defence-my-age-hyaluronic": {
+"id": "lk-947358",
+"primo": "2026-12-11"
 },
 "integratore-derm-active-boost": {
 "id": "lk-794986",
@@ -3960,6 +4164,10 @@
 "integratore-eclat-sublime-vitality-capsules": {
 "id": "lk-883931",
 "primo": "2026-12-04"
+},
+"integratore-eclat-sublime-wrinkle-corrective": {
+"id": "lk-935623",
+"primo": "2026-12-11"
 },
 "integratore-effervescente-phanere": {
 "id": "lk-695328",
@@ -4137,6 +4345,10 @@
 "id": "tf-951363340",
 "primo": "2026-12-04"
 },
+"integratore-pro-density-uomo": {
+"id": "lk-928027",
+"primo": "2026-12-11"
+},
 "integratore-purewhite-radiance-skin": {
 "id": "lk-126325",
 "primo": "2026-12-04"
@@ -4197,6 +4409,10 @@
 "id": "cf-166136",
 "primo": "2026-12-04"
 },
+"integratore-sun-solare": {
+"id": "lk-924961",
+"primo": "2026-12-11"
+},
 "integratore-system-1": {
 "id": "lk-784241",
 "primo": "2026-12-04"
@@ -4232,6 +4448,10 @@
 "integratore-ultra": {
 "id": "lk-126326",
 "primo": "2026-12-04"
+},
+"integratore-ultra-oral": {
+"id": "lk-936258",
+"primo": "2026-12-11"
 },
 "integratore-uomo": {
 "id": "cr-791019-Integratore-capelli-uomo-Singolo",
@@ -4493,6 +4713,10 @@
 "id": "ys-1137297118",
 "primo": "2026-12-04"
 },
+"lozione-kamilla": {
+"id": "lk-932026",
+"primo": "2026-12-11"
+},
 "lozione-kamilla-viso-occhi": {
 "id": "sn-120004140",
 "primo": "2026-12-04"
@@ -4576,6 +4800,10 @@
 "maschera-3-tonificante": {
 "id": "fm-72291",
 "primo": "2026-12-04"
+},
+"maschera-345-relief": {
+"id": "lk-913227",
+"primo": "2026-12-11"
 },
 "maschera-4-in-1-moisture": {
 "id": "bc-850018802017",
@@ -4665,6 +4893,10 @@
 "id": "ys-1138052301",
 "primo": "2026-12-04"
 },
+"maschera-c20-system-antiossidante-off": {
+"id": "lk-921824",
+"primo": "2026-12-11"
+},
 "maschera-calendula-petal-infused-calming": {
 "id": "kh-3605972330383",
 "primo": "2026-12-05"
@@ -4728,6 +4960,10 @@
 "maschera-d-clar-illuminante-intensiva": {
 "id": "sn-190028825",
 "primo": "2026-12-04"
+},
+"maschera-d-clar-illuminante-intensiva-viso": {
+"id": "lk-937039",
+"primo": "2026-12-11"
 },
 "maschera-dive-1": {
 "id": "fm-66882",
@@ -5141,6 +5377,10 @@
 "id": "lk-908337",
 "primo": "2026-12-04"
 },
+"maschera-total-care-fortificante": {
+"id": "lk-921135",
+"primo": "2026-12-11"
+},
 "maschera-total-care-fortificante-riparatrice": {
 "id": "tf-950150742",
 "primo": "2026-12-04"
@@ -5233,6 +5473,10 @@
 "id": "cn-41955059859621",
 "primo": "2026-12-04"
 },
+"maschera-xerial-2": {
+"id": "lk-946244",
+"primo": "2026-12-11"
+},
 "olio-7-bonding": {
 "id": "lk-196601",
 "primo": "2026-12-04"
@@ -5252,6 +5496,14 @@
 "olio-cure": {
 "id": "cn-41955113762981",
 "primo": "2026-12-04"
+},
+"olio-defence-hair": {
+"id": "lk-936495",
+"primo": "2026-12-11"
+},
+"olio-defence-hair-extra-delicato": {
+"id": "lk-939806",
+"primo": "2026-12-11"
 },
 "olio-dermatite-atopica-nutriente": {
 "id": "lv-8564986216716",
@@ -5581,6 +5833,10 @@
 "id": "ib-GM_902869",
 "primo": "2026-12-04"
 },
+"schiuma-man": {
+"id": "lk-924176",
+"primo": "2026-12-11"
+},
 "schiuma-man-barba": {
 "id": "tf-930585841",
 "primo": "2026-12-04"
@@ -5596,6 +5852,10 @@
 "schiuma-solare-colorata-alta": {
 "id": "fs-971493287",
 "primo": "2026-12-04"
+},
+"shampoo-4": {
+"id": "lk-317339",
+"primo": "2026-12-11"
 },
 "shampoo-4d-clean-volume-detox": {
 "id": "lk-758210",
@@ -5649,6 +5909,10 @@
 "id": "cf-36808",
 "primo": "2026-12-04"
 },
+"shampoo-bellezza-frequente": {
+"id": "lk-726983",
+"primo": "2026-12-11"
+},
 "shampoo-bio-color": {
 "id": "cf-61733",
 "primo": "2026-12-04"
@@ -5673,6 +5937,10 @@
 "id": "lk-899269",
 "primo": "2026-12-05"
 },
+"shampoo-chinina-rinforzante-anticaduta": {
+"id": "lk-806720",
+"primo": "2026-12-11"
+},
 "shampoo-chinino-stella": {
 "id": "lk-331443",
 "primo": "2026-12-04"
@@ -5689,9 +5957,17 @@
 "id": "lk-884638",
 "primo": "2026-12-04"
 },
+"shampoo-clear-ds-antiforfora": {
+"id": "lk-790491",
+"primo": "2026-12-11"
+},
 "shampoo-clear-regul": {
 "id": "lk-776190",
 "primo": "2026-12-04"
+},
+"shampoo-clear-secco": {
+"id": "lk-880411",
+"primo": "2026-12-11"
 },
 "shampoo-contro": {
 "id": "lk-917088",
@@ -5712,6 +5988,10 @@
 "shampoo-cyane-contro": {
 "id": "lk-890475",
 "primo": "2026-12-04"
+},
+"shampoo-cyane-uomo": {
+"id": "lk-922773",
+"primo": "2026-12-11"
 },
 "shampoo-dayl": {
 "id": "lk-510262",
@@ -5761,6 +6041,10 @@
 "id": "lk-457180",
 "primo": "2026-12-04"
 },
+"shampoo-dermocapillaire-lenitivo-urea": {
+"id": "lk-928308",
+"primo": "2026-12-11"
+},
 "shampoo-ds-delicato-dermatite-seborroica": {
 "id": "lv-8564706050316",
 "primo": "2026-12-04"
@@ -5792,6 +6076,10 @@
 "shampoo-forcapil-antiforfora": {
 "id": "lk-579677",
 "primo": "2026-12-04"
+},
+"shampoo-forcapil-fortificante-cheratina": {
+"id": "lk-934221",
+"primo": "2026-12-11"
 },
 "shampoo-forcapil-keratin": {
 "id": "lk-189015",
@@ -6197,6 +6485,10 @@
 "id": "lk-521026",
 "primo": "2026-12-04"
 },
+"siero-aknet-aza17": {
+"id": "lk-932344",
+"primo": "2026-12-11"
+},
 "siero-aknet-aza17-concentrato-anti": {
 "id": "tf-990464594",
 "primo": "2026-12-04"
@@ -6421,6 +6713,14 @@
 "id": "ys-1136380874",
 "primo": "2026-12-04"
 },
+"siero-correct-cell-cycle-catalyst": {
+"id": "lk-933130",
+"primo": "2026-12-11"
+},
+"siero-correct-retexturing-activator": {
+"id": "lk-944275",
+"primo": "2026-12-11"
+},
 "siero-correcteur-peaux-imperfections-action": {
 "id": "ib-GM_218044",
 "primo": "2026-12-04"
@@ -6445,6 +6745,10 @@
 "id": "lk-793492",
 "primo": "2026-12-04"
 },
+"siero-cyane-intensive-uomo": {
+"id": "lk-923991",
+"primo": "2026-12-11"
+},
 "siero-cyane-u-cad-severa": {
 "id": "cf-167801",
 "primo": "2026-12-04"
@@ -6452,6 +6756,10 @@
 "siero-dark-spot-correcting-glow": {
 "id": "lk-411712",
 "primo": "2026-12-04"
+},
+"siero-defence-hydractive": {
+"id": "lk-921874",
+"primo": "2026-12-11"
 },
 "siero-defence-my-age-diamond": {
 "id": "sn-190031041",
@@ -6469,6 +6777,10 @@
 "id": "tf-988897056",
 "primo": "2026-12-04"
 },
+"siero-defence-xage-hyalu-lift": {
+"id": "fs-987425600",
+"primo": "2026-12-11"
+},
 "siero-density-scalp": {
 "id": "lk-753001",
 "primo": "2026-12-04"
@@ -6484,6 +6796,10 @@
 "siero-discoloration-defense-visage-anti": {
 "id": "lk-459689",
 "primo": "2026-12-04"
+},
+"siero-discromia-control-depigmentante": {
+"id": "lk-929766",
+"primo": "2026-12-11"
 },
 "siero-dive": {
 "id": "fm-66906",
@@ -6564,6 +6880,10 @@
 "siero-exomega-ultra-lenitivo": {
 "id": "tf-990066235",
 "primo": "2026-12-04"
+},
+"siero-exomega-ultra-lenitivo-reattiva": {
+"id": "lk-922617",
+"primo": "2026-12-11"
 },
 "siero-exoses": {
 "id": "lk-429396",
@@ -6729,6 +7049,10 @@
 "id": "ys-1137283055",
 "primo": "2026-12-04"
 },
+"siero-intense-illuminante-antiox": {
+"id": "lk-155762",
+"primo": "2026-12-11"
+},
 "siero-intensiv-gf-4fiale": {
 "id": "cf-60760",
 "primo": "2026-12-04"
@@ -6768,6 +7092,10 @@
 "siero-isole-follicolari-2100-10": {
 "id": "lk-205280",
 "primo": "2026-12-04"
+},
+"siero-italia-div-intensive-aha": {
+"id": "lk-927825",
+"primo": "2026-12-11"
 },
 "siero-italian-white-truffle-intensive": {
 "id": "sv-94626",
@@ -6836,6 +7164,10 @@
 "siero-maple-energy-infusing": {
 "id": "sv-49324",
 "primo": "2026-12-04"
+},
+"siero-matricium": {
+"id": "lk-917371",
+"primo": "2026-12-11"
 },
 "siero-matrixyl-3000": {
 "id": "lk-521254",
@@ -7061,6 +7393,10 @@
 "id": "ys-1107573585",
 "primo": "2026-12-05"
 },
+"siero-resveratrol-lift": {
+"id": "lk-512749",
+"primo": "2026-12-11"
+},
 "siero-reti-age-5": {
 "id": "lk-581298",
 "primo": "2026-12-04"
@@ -7280,6 +7616,10 @@
 "siero-trattamenti-skin-caviar-liquid": {
 "id": "sb-31341_36010",
 "primo": "2026-12-04"
+},
+"siero-tricoage-50": {
+"id": "lk-770403",
+"primo": "2026-12-11"
 },
 "siero-tricoage-doppia-innovazione-1": {
 "id": "fs-985821115",
@@ -7593,6 +7933,10 @@
 "id": "tf-988837771",
 "primo": "2026-12-04"
 },
+"trattamento-forcapil-elixir-anticaduta-mirata": {
+"id": "lk-938972",
+"primo": "2026-12-11"
+},
 "trattamento-hair-gloss": {
 "id": "cr-780201-Hair-Gloss-Acquisto Singolo",
 "primo": "2026-12-04"
@@ -7612,6 +7956,10 @@
 "trattamento-phanere-12": {
 "id": "lk-880958",
 "primo": "2026-12-04"
+},
+"trattamento-pro-density-uomo-cera-modellante": {
+"id": "lk-929278",
+"primo": "2026-12-11"
 },
 "trattamento-seboregolatrice-10": {
 "id": "cr-770000-FialaSeboregolatrice-Acquisto Singolo",

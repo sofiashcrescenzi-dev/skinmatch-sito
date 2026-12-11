@@ -13,6 +13,12 @@
    "slug": "gel-men-aloe-shave",
    "uscito": "2026-12-08"
   },
+  "bc-3522930003441": {
+   "brand": "Caudalie",
+   "name": "Vinopure Blemish Control Infusion",
+   "slug": "siero-vinopure-blemish-control-infusion",
+   "uscito": "2026-12-11"
+  },
   "bc-3522930003465": {
    "brand": "Caudalie",
    "name": "Vinopure Purifying",
@@ -30,6 +36,36 @@
    "name": "Future Solution LX",
    "slug": "soluzione-future-lx-extra-rich",
    "uscito": "2026-12-06"
+  },
+  "cf-14510": {
+   "brand": "Eubos",
+   "name": "Detergente Solido",
+   "slug": "detergente-solido",
+   "uscito": "2026-12-11"
+  },
+  "cf-15978": {
+   "brand": "Eubos",
+   "name": "Detergente Liquido",
+   "slug": "detergente-liquido",
+   "uscito": "2026-12-11"
+  },
+  "cf-40538": {
+   "brand": "Eubos",
+   "name": "Hyaluron Cotou",
+   "slug": "contorno-occhi-hyaluron-cotou-eye",
+   "uscito": "2026-12-11"
+  },
+  "cf-61733": {
+   "brand": "Bioclin",
+   "name": "Color",
+   "slug": "shampoo-bio-color",
+   "uscito": "2026-12-11"
+  },
+  "fm-25440": {
+   "brand": "Institut Esthederm",
+   "name": "Intensive Aha Peel Doux",
+   "slug": "esfoliante-intensive-aha-doux-sensibili",
+   "uscito": "2026-12-11"
   },
   "fs-912321003": {
    "brand": "SkinCeuticals",
@@ -55,6 +91,18 @@
    "slug": "protezione-solare-mineral-eye-uv-defense",
    "uscito": "2026-12-08"
   },
+  "fs-930585841": {
+   "brand": "Rilastil",
+   "name": "Man Barba",
+   "slug": "schiuma-man-barba-200",
+   "uscito": "2026-12-11"
+  },
+  "fs-930585878": {
+   "brand": "Rilastil",
+   "name": "Man Crema Dopobarba",
+   "slug": "crema-man-dopobarba",
+   "uscito": "2026-12-11"
+  },
   "fs-971170624": {
    "brand": "BioNike",
    "name": "Proxera Psomed",
@@ -72,6 +120,12 @@
    "name": "Energy Integratore",
    "slug": "integratore-energy-uomo",
    "uscito": "2026-12-08"
+  },
+  "fs-979074770": {
+   "brand": "SkinCeuticals",
+   "name": "Renewal Detergente",
+   "slug": "detergente-glycolic-renewal-illuminante",
+   "uscito": "2026-12-11"
   },
   "fs-979276639": {
    "brand": "BioNike",
@@ -211,6 +265,12 @@
    "slug": "crema-solare-epitheliale-ah-ultra",
    "uscito": "2026-12-06"
   },
+  "lk-148987": {
+   "brand": "Cantabria Labs",
+   "name": "Endocare Tensage Day",
+   "slug": "crema-solare-endocare-tensage-day",
+   "uscito": "2026-12-11"
+  },
   "lk-148988": {
    "brand": "Cantabria Labs",
    "name": "Endocare Tensage Contour",
@@ -222,6 +282,12 @@
    "name": "Ceutics",
    "slug": "contorno-occhi-ceutics-k-ox-eyes-contorno",
    "uscito": "2026-12-06"
+  },
+  "lk-155609": {
+   "brand": "Rilastil",
+   "name": "Age Repair Crema Protettiva Antirughe SPF50+",
+   "slug": "crema-solare-age-repair-protettiva-antirughe",
+   "uscito": "2026-12-11"
   },
   "lk-155721": {
    "brand": "Rilastil",
@@ -259,6 +325,24 @@
    "slug": "gel-xerial-40-ongles-attivo",
    "uscito": "2026-12-03"
   },
+  "lk-157847": {
+   "brand": "Vichy",
+   "name": "Minéral 89 Siero",
+   "slug": "booster-mineral-89-fortificante-rimpolpante",
+   "uscito": "2026-12-11"
+  },
+  "lk-157849": {
+   "brand": "Vichy",
+   "name": "Minéral 89 Contorno occhi",
+   "slug": "gel-mineral-89-fortificante",
+   "uscito": "2026-12-11"
+  },
+  "lk-157873": {
+   "brand": "Vichy",
+   "name": "Normaderm Detergente",
+   "slug": "detergente-normaderm-anti-imperfezioni",
+   "uscito": "2026-12-11"
+  },
   "lk-157874": {
    "brand": "Vichy",
    "name": "Normaderm Detergente",
@@ -276,6 +360,12 @@
    "name": "Bio-Selenio +",
    "slug": "integratore-bio-selenio-zinco",
    "uscito": "2026-11-30"
+  },
+  "lk-187009": {
+   "brand": "Sesderma",
+   "name": "Reti Age",
+   "slug": "contorno-occhi-contorno-reti-age",
+   "uscito": "2026-12-11"
   },
   "lk-187281": {
    "brand": "COSRX",
@@ -337,6 +427,12 @@
    "slug": "crema-age-lift",
    "uscito": "2026-12-04"
   },
+  "lk-216756": {
+   "brand": "Mary and May",
+   "name": "Crema solare con SPF50+",
+   "slug": "crema-solare",
+   "uscito": "2026-12-11"
+  },
   "lk-242072": {
    "brand": "Solgar",
    "name": "Citrato",
@@ -355,6 +451,12 @@
    "slug": "crema-hyaluron-filler-elasticity-antirughe",
    "uscito": "2026-12-04"
   },
+  "lk-253874": {
+   "brand": "Hero",
+   "name": "Mighty Cerotti",
+   "slug": "cerotti-mighty-original",
+   "uscito": "2026-12-11"
+  },
   "lk-255680": {
    "brand": "Rilastil",
    "name": "Touch Color",
@@ -372,6 +474,12 @@
    "name": "L-cisteina",
    "slug": "integratore-l-cisteina",
    "uscito": "2026-11-30"
+  },
+  "lk-314774": {
+   "brand": "Solgar",
+   "name": "Skin, Nails 7",
+   "slug": "integratore-skin-nails-7-hair",
+   "uscito": "2026-12-11"
   },
   "lk-317061": {
    "brand": "Lierac",
@@ -396,6 +504,12 @@
    "name": "N.4, Shampoo intensivo ristrutturante per capelli",
    "slug": "shampoo-4",
    "uscito": "2026-12-03"
+  },
+  "lk-322312": {
+   "brand": "Biokap",
+   "name": "Bellezza, shampoo per capelli grassi",
+   "slug": "shampoo-bellezza",
+   "uscito": "2026-12-11"
   },
   "lk-323944": {
    "brand": "Uriage",
@@ -457,6 +571,12 @@
    "slug": "siero-dermabsolu",
    "uscito": "2026-12-03"
   },
+  "lk-465212": {
+   "brand": "Arkopharma",
+   "name": "Forcapil Shampoo",
+   "slug": "shampoo-forcapil-anticaduta",
+   "uscito": "2026-12-11"
+  },
   "lk-466090": {
    "brand": "Ducray",
    "name": "Keracnyl Crema",
@@ -493,6 +613,18 @@
    "slug": "crema-acnestil-attiva",
    "uscito": "2026-12-04"
   },
+  "lk-506695": {
+   "brand": "NeoStrata",
+   "name": "Skin Active Firming",
+   "slug": "crema-skin-active-firming",
+   "uscito": "2026-12-11"
+  },
+  "lk-507025": {
+   "brand": "SkinCeuticals",
+   "name": "Simply Clean",
+   "slug": "gel-simply-clean",
+   "uscito": "2026-12-11"
+  },
   "lk-507234": {
    "brand": "La Roche-Posay",
    "name": "Anthelios Age Correct",
@@ -510,6 +642,12 @@
    "name": "Siero anticaduta per capelli biologico con chinino e stella alpina",
    "slug": "siero-anticaduta-biologico",
    "uscito": "2026-12-07"
+  },
+  "lk-509701": {
+   "brand": "Medik8",
+   "name": "Crystal Contorno occhi",
+   "slug": "contorno-occhi-crystal-retinal-ceramide-eye-6",
+   "uscito": "2026-12-11"
   },
   "lk-512749": {
    "brand": "Caudalie",
@@ -535,11 +673,29 @@
    "slug": "esfoliante-acnestil",
    "uscito": "2026-12-03"
   },
+  "lk-595751": {
+   "brand": "Heliocare",
+   "name": "360° D Plus",
+   "slug": "integratore-360-plus",
+   "uscito": "2026-12-11"
+  },
+  "lk-622218": {
+   "brand": "BioNike",
+   "name": "Defence",
+   "slug": "shampoo-defence",
+   "uscito": "2026-12-11"
+  },
   "lk-677572": {
    "brand": "Biokap",
    "name": "Anticaduta rinforzante tricobiotic 12 fiale",
    "slug": "siero-anticaduta",
    "uscito": "2026-12-04"
+  },
+  "lk-682010": {
+   "brand": "Rilastil",
+   "name": "Elasticizzante 10 fiale",
+   "slug": "siero-elasticizzante",
+   "uscito": "2026-12-11"
   },
   "lk-686895": {
    "brand": "Avène",
@@ -595,6 +751,18 @@
    "slug": "crema-vinoperfect-ricarica",
    "uscito": "2026-11-30"
   },
+  "lk-748928": {
+   "brand": "Lierac",
+   "name": "Lift Integral Crema",
+   "slug": "crema-lift-integral",
+   "uscito": "2026-12-11"
+  },
+  "lk-749569": {
+   "brand": "Bioderma",
+   "name": "Hydrabio",
+   "slug": "siero-hydrabio",
+   "uscito": "2026-12-11"
+  },
   "lk-768443": {
    "brand": "Vichy",
    "name": "Dercos Aminexil Lozione",
@@ -618,6 +786,24 @@
    "name": "Nova Genina",
    "slug": "integratore-nova-genina",
    "uscito": "2026-12-04"
+  },
+  "lk-800898": {
+   "brand": "Rilastil",
+   "name": "Aqua Sensitive Contorno occhi",
+   "slug": "contorno-occhi-aqua-sensitive",
+   "uscito": "2026-12-11"
+  },
+  "lk-803657": {
+   "brand": "Rilastil",
+   "name": "Aqua Sensitive Contorno occhi",
+   "slug": "contorno-occhi-aqua-sensitive-contorno",
+   "uscito": "2026-12-11"
+  },
+  "lk-876775": {
+   "brand": "Ducray",
+   "name": "Melascreen Crema",
+   "slug": "crema-melascreen",
+   "uscito": "2026-12-11"
   },
   "lk-876910": {
    "brand": "ISDIN",
@@ -643,11 +829,47 @@
    "slug": "maschera-osmoclean",
    "uscito": "2026-12-01"
   },
+  "lk-882856": {
+   "brand": "Biokap",
+   "name": "Lozione rinforzante anticaduta",
+   "slug": "lozione-rinforzante-anticaduta",
+   "uscito": "2026-12-11"
+  },
+  "lk-884638": {
+   "brand": "Lazartigue",
+   "name": "Clear DS Shampoo",
+   "slug": "shampoo-clear-ds",
+   "uscito": "2026-12-11"
+  },
+  "lk-886722": {
+   "brand": "SkinCeuticals",
+   "name": "Prevent Aox+",
+   "slug": "contorno-occhi-prevent-aox",
+   "uscito": "2026-12-11"
+  },
   "lk-887098": {
    "brand": "Lazartigue",
    "name": "Fortify",
    "slug": "shampoo-fortify",
    "uscito": "2026-12-01"
+  },
+  "lk-887374": {
+   "brand": "Phyto",
+   "name": "Cyane Lozione",
+   "slug": "trattamento-cyane-12",
+   "uscito": "2026-12-11"
+  },
+  "lk-887389": {
+   "brand": "Lazartigue",
+   "name": "Shampoo antiforfora Clear per cuoio capelluto grasso",
+   "slug": "shampoo-clear",
+   "uscito": "2026-12-11"
+  },
+  "lk-888264": {
+   "brand": "Eucerin",
+   "name": "Gel detergente anti-pigmentazione",
+   "slug": "detergente-anti-pigmentazione",
+   "uscito": "2026-12-11"
   },
   "lk-891418": {
    "brand": "Topicrem",
@@ -673,6 +895,12 @@
    "slug": "crema-nad",
    "uscito": "2026-12-06"
   },
+  "lk-901800": {
+   "brand": "Biotherm",
+   "name": "Homme Force Supreme Contorno occhi",
+   "slug": "crema-homme-force-supreme-contorno-anti-rughe",
+   "uscito": "2026-12-11"
+  },
   "lk-903611": {
    "brand": "SVR",
    "name": "Sebiaclear Pure",
@@ -684,6 +912,12 @@
    "name": "Keracnyl Siero",
    "slug": "siero-keracnyl",
    "uscito": "2026-12-03"
+  },
+  "lk-905182": {
+   "brand": "Darphin",
+   "name": "Hydraskin Fresh Gel-Crema",
+   "slug": "crema-hydraskin-fresh",
+   "uscito": "2026-12-11"
   },
   "lk-908488": {
    "brand": "ISDIN",
@@ -703,6 +937,12 @@
    "slug": "crema-solare-epigenetic-hyaluron-filler",
    "uscito": "2026-11-30"
   },
+  "lk-915802": {
+   "brand": "Klorane",
+   "name": "Wzrost",
+   "slug": "shampoo-wzrost",
+   "uscito": "2026-12-11"
+  },
   "lk-919306": {
    "brand": "Uriage",
    "name": "Age Lift Contorno occhi",
@@ -720,6 +960,60 @@
    "name": "Rinova Derm",
    "slug": "crema-rinova-derm",
    "uscito": "2026-12-04"
+  },
+  "sn-120004140": {
+   "brand": "Cosmetici Magistrali",
+   "name": "Kamilla",
+   "slug": "lozione-kamilla-viso-occhi",
+   "uscito": "2026-12-11"
+  },
+  "sn-120009762": {
+   "brand": "Cosmetici Magistrali",
+   "name": "Jaluronius 2% Gel",
+   "slug": "gel-jaluronius",
+   "uscito": "2026-12-11"
+  },
+  "sn-190023251": {
+   "brand": "Terme di Comano",
+   "name": "Terme Comano Crema",
+   "slug": "crema-terme-comano-sollievo-intenso-maxi",
+   "uscito": "2026-12-11"
+  },
+  "sn-190028197": {
+   "brand": "Rilastil",
+   "name": "Xerolact Contorno occhi",
+   "slug": "crema-xerolact-contorno-emolliente-lenitiva",
+   "uscito": "2026-12-11"
+  },
+  "sn-190028653": {
+   "brand": "BioNike",
+   "name": "Defence My Age Gold Siero",
+   "slug": "siero-defence-my-age-gold",
+   "uscito": "2026-12-11"
+  },
+  "sn-190028825": {
+   "brand": "Rilastil",
+   "name": "D-Clar Maschera",
+   "slug": "maschera-d-clar-illuminante-intensiva",
+   "uscito": "2026-12-11"
+  },
+  "sn-190031041": {
+   "brand": "BioNike",
+   "name": "Defence My Age Diamond",
+   "slug": "siero-defence-my-age-diamond",
+   "uscito": "2026-12-11"
+  },
+  "sn-190032147": {
+   "brand": "Vichy",
+   "name": "Liftactiv Pigment Specialist B3",
+   "slug": "esfoliante-liftactiv-pigment-specialist-b3",
+   "uscito": "2026-12-11"
+  },
+  "sv-100851": {
+   "brand": "Dr.Althea",
+   "name": "345 Relief Cream Mask, 4ea",
+   "slug": "crema-345-relief-4ea",
+   "uscito": "2026-12-11"
   },
   "sv-103529": {
    "brand": "Centellian 24",
@@ -817,17 +1111,77 @@
    "slug": "crema-altergen-dermatologica-piaghe-ulcere",
    "uscito": "2026-12-07"
   },
+  "tf-923295378": {
+   "brand": "Eucerin",
+   "name": "Esh",
+   "slug": "shampoo-esh-lenitivo-urea",
+   "uscito": "2026-12-11"
+  },
+  "tf-930585841": {
+   "brand": "Rilastil",
+   "name": "Man Barba",
+   "slug": "schiuma-man-barba",
+   "uscito": "2026-12-11"
+  },
+  "tf-930585866": {
+   "brand": "Rilastil",
+   "name": "Man Gel-crema",
+   "slug": "crema-man-dopo-barba",
+   "uscito": "2026-12-11"
+  },
+  "tf-940091388": {
+   "brand": "ISDIN",
+   "name": "Sun Capsule Integratore Pelle Antiossidante Vitamina D 30 Capsule",
+   "slug": "integratore-antiossidante-vitamina",
+   "uscito": "2026-12-11"
+  },
+  "tf-950150553": {
+   "brand": "Bioscalin",
+   "name": "Menopausa Trattamento Anticaduta Capelli 8 Fiale",
+   "slug": "siero-menopausa-anticaduta",
+   "uscito": "2026-12-11"
+  },
+  "tf-950150730": {
+   "brand": "Bioscalin",
+   "name": "Total Care Balsamo",
+   "slug": "balsamo-total-care-fortificante-fragili",
+   "uscito": "2026-12-11"
+  },
+  "tf-950150742": {
+   "brand": "Bioscalin",
+   "name": "Total Care Balsamo",
+   "slug": "maschera-total-care-fortificante-riparatrice",
+   "uscito": "2026-12-11"
+  },
+  "tf-950951677": {
+   "brand": "BioNike",
+   "name": "Defence My Integratore",
+   "slug": "integratore-defence-my-age-acido",
+   "uscito": "2026-12-11"
+  },
   "tf-951064551": {
    "brand": "CeraVe",
    "name": "Skin Renewing",
    "slug": "crema-skin-renewing-contorno-peptidi",
    "uscito": "2026-12-07"
   },
+  "tf-971170624": {
+   "brand": "BioNike",
+   "name": "Proxera Psomed 40",
+   "slug": "esfoliante-proxera-psomed-40",
+   "uscito": "2026-12-11"
+  },
   "tf-973916517": {
    "brand": "Bioscalin",
    "name": "Benessere Solare",
    "slug": "spray-solare-benessere-sole",
    "uscito": "2026-12-07"
+  },
+  "tf-974088700": {
+   "brand": "SkinCeuticals",
+   "name": "Renew Overnight Esfoliante",
+   "slug": "fluido-glycolic-10-renew-overnight",
+   "uscito": "2026-12-11"
   },
   "tf-981498847": {
    "brand": "RoC",
@@ -841,6 +1195,12 @@
    "slug": "siero-power-bright-dark-spot",
    "uscito": "2026-12-07"
   },
+  "tf-984852855": {
+   "brand": "Rilastil",
+   "name": "Progression Contorno occhi",
+   "slug": "crema-progression-contorno-antirughe",
+   "uscito": "2026-12-11"
+  },
   "tf-986006967": {
    "brand": "Caudalie",
    "name": "Vinoperfect Contorno occhi",
@@ -853,11 +1213,71 @@
    "slug": "maschera-rimpolpante-fico",
    "uscito": "2026-12-07"
   },
+  "tf-988066217": {
+   "brand": "Bioscalin",
+   "name": "Pro Density Balsamo",
+   "slug": "crema-pro-density-modellante-1",
+   "uscito": "2026-12-11"
+  },
+  "tf-988125427": {
+   "brand": "SkinCeuticals",
+   "name": "Cell Cycle Catalyst Soft",
+   "slug": "esfoliante-cell-cycle-catalyst-soft",
+   "uscito": "2026-12-11"
+  },
+  "tf-988837771": {
+   "brand": "Arkopharma",
+   "name": "Forcapil Elixir",
+   "slug": "trattamento-forcapil-elixir-anticaduta",
+   "uscito": "2026-12-11"
+  },
+  "tf-988897070": {
+   "brand": "BioNike",
+   "name": "Defence My Esfoliante",
+   "slug": "esfoliante-defence-my-age-rinnovatore",
+   "uscito": "2026-12-11"
+  },
+  "tf-989070925": {
+   "brand": "Phyto",
+   "name": "Cyane Integratore",
+   "slug": "integratore-cyane-anticaduta",
+   "uscito": "2026-12-11"
+  },
+  "tf-990066235": {
+   "brand": "A-Derma",
+   "name": "Exomega Siero",
+   "slug": "siero-exomega-ultra-lenitivo",
+   "uscito": "2026-12-11"
+  },
+  "tf-990464594": {
+   "brand": "BioNike",
+   "name": "Aknet Aza17 Anti",
+   "slug": "siero-aknet-aza17-concentrato-anti",
+   "uscito": "2026-12-11"
+  },
+  "tf-990685974": {
+   "brand": "Rilastil",
+   "name": "Rcube Liquid Peel 7",
+   "slug": "esfoliante-rcube-liquid-7",
+   "uscito": "2026-12-11"
+  },
+  "tf-990685998": {
+   "brand": "Rilastil",
+   "name": "Rcube",
+   "slug": "contorno-occhi-rcube-contorno-liftante",
+   "uscito": "2026-12-11"
+  },
   "tf-990860241": {
    "brand": "Caudalie",
    "name": "Resveratrol Lift",
    "slug": "contorno-occhi-resveratrol-lift-liftante",
    "uscito": "2026-12-06"
+  },
+  "ys-1104379965": {
+   "brand": "Pyunkang Yul",
+   "name": "Black Tea Time Reverse Contorno occhi",
+   "slug": "cerotti-contorno-black-tea-time",
+   "uscito": "2026-12-11"
   },
   "ys-1113495432": {
    "brand": "Shiseido",
