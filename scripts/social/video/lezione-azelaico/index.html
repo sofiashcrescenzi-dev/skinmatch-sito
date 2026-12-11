@@ -39,11 +39,11 @@
       #firma { position: absolute; left: 120px; top: 1290px; width: 840px; }
       #firma img { width: 460px; display: block; }
       #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
-      #t1, #t2, #t3, #tm, #tz, #ts, #tf, #etichetta, #lune, #firma, #macchia, #formula, .mol, #nmal { visibility: hidden; opacity: 0; }
+      #t1, #t2, #t3, #tm, #tz, #ts, #tmed, #tf, #etichetta, #lune, #firma, #macchia, #formula, .mol, #nmal { visibility: hidden; opacity: 0; }
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.3" data-width="1080" data-height="1920">
       <div id="mondo">
         <!-- la sezione della pelle: superficie ondulata, tre strati nei toni dei fototipi -->
         <svg width="1080" height="1920" viewBox="0 0 1080 1920">
@@ -123,9 +123,10 @@
         <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
         <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
       </svg>
-      <div class="t" id="ts" style="top: 300px"><div class="grande" style="font-size: 76px"><span class="riga">Per qualsiasi dubbio</span><span class="riga">sulla tua pelle,</span><span class="riga" style="color: var(--f2)">chiedi a un medico.</span></div></div>
+      <div class="t" id="ts" style="top: 300px"><div class="grande" style="font-size: 84px"><span class="riga">Dubbi sulla</span><span class="riga">tua pelle?</span><span class="riga" style="color: var(--f2)">Fai il test.</span></div></div>
+      <div class="t" id="tmed" style="top: 300px"><div class="grande" style="font-size: 64px"><span class="riga">E se vedi che qualcosa</span><span class="riga">non va, senti</span><span class="riga" style="color: var(--f2)">un medico.</span></div></div>
       <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
-      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto">Test gratuito · Link in bio</div></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
 
       <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.25" data-track-index="5" data-volume="1"></audio>
     </div>
@@ -198,19 +199,24 @@
       tl.to("#evid", { scaleX: 1, duration: 0.55, ease: "power2.out" }, 20.6);
       tl.fromTo("#inci", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 21.1);
 
-      // --- 22,25 «per qualsiasi dubbio sulla tua pelle, chiedi a un medico»: l'etichetta si chiude, le mezzelune si ricompongono
+      // --- 22,3 «Se hai dubbi sulla tua pelle, su Skinmatch fai il test.»: l'etichetta si chiude, le mezzelune si
+      //     ricompongono, il test arriva subito con la firma (12/12, nota del PO: prima il test, poi il medico)
       esce("#t3", 22.0);
       tl.to("#etichetta", { autoAlpha: 0, scale: 0.6, y: 120, duration: 0.45, ease: U }, 22.1);
       tl.to("#mondo", { autoAlpha: 0, y: "+=260", duration: 0.5, ease: U }, 22.05);
-      tl.set("#lune", { autoAlpha: 1 }, 22.3);
-      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: "back.out(1.6)" }, 22.3);
-      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: "back.out(1.6)" }, 22.4);
-      entra("#ts", 22.5);
-      tl.to("#striscia i", { scaleX: 1, duration: 0.4, ease: E, stagger: 0.08 }, 23.2);
-      tl.to("#lune", { scale: 1.06, duration: 1.4, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, 23.4);
-      // la firma
-      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 25.9);
-      tl.to({}, { duration: 0.01 }, 27.59);
+      tl.set("#lune", { autoAlpha: 1 }, 22.25);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, 22.25);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, 22.33);
+      entra("#ts", 22.4);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, 23.0);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 24.2);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 24.9);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, 24.5);
+      // --- 25,6 «E se vedi che qualcosa non va, non dimenticare di sentire un medico.»: il promemoria, in chiusura
+      esce("#ts", 25.5);
+      entra("#tmed", 25.7);
+      tl.to("#lune", { scale: 1.05, duration: 1.6, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, 25.8);
+      tl.to({}, { duration: 0.01 }, 31.29);
 
       window.__timelines["main"] = tl;
       tl.seek(0);

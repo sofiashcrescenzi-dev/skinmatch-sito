@@ -1,5 +1,5 @@
 {
- "durata": 25.36,
+ "durata": 29.12,
  "frasi": [
   {
    "testo": "Sulla pelle di tutti vive un lievito che si chiama Malassezia. Fra le cose che produce c'è l'acido azelaico.",
@@ -17,9 +17,14 @@
    "e": 21.84
   },
   {
-   "testo": "Per qualsiasi dubbio sulla tua pelle, chiedi a un medico.",
-   "s": 22,
+   "testo": "Se hai dubbi sulla tua pelle, su Skinmatch fai il test.",
+   "s": 22.08,
    "e": 25.36
+  },
+  {
+   "testo": "E se vedi che qualcosa non va, non dimenticare di sentire un medico.",
+   "s": 25.4,
+   "e": 29.12
   }
  ]
 }
