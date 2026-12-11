@@ -36,6 +36,15 @@
       .ripiano .grezzo { position: absolute; left: 0; right: 0; top: 36px; height: 22px; background: #E6D9D0; border-radius: 0 0 4px 4px; }
       .pezzo { position: absolute; bottom: 690px; transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgba(46,28,21,.24)); }
       .pezzo img { display: block; height: 100%; width: auto; }
+      /* il riflesso che passa sul flacone: la maschera è la foto stessa, quindi resta dentro la sagoma */
+      .lustro { position: absolute; inset: 0; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+        background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.6) 50%, rgba(255,255,255,0) 60%); background-size: 320% 100%; background-position: 100% 0; }
+      .domanda { position: absolute; left: 50%; top: -96px; width: 76px; height: 76px; margin-left: -38px; border-radius: 50%; background: var(--cacao); color: var(--latte);
+        display: flex; align-items: center; justify-content: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 48px; }
+      #raggi { position: absolute; left: 610px; top: 470px; width: 600px; height: 600px; border-radius: 50%;
+        background: repeating-conic-gradient(rgba(235,195,166,.55) 0deg 7deg, rgba(235,195,166,0) 7deg 20deg);
+        -webkit-mask-image: radial-gradient(circle, #000 18%, rgba(0,0,0,0) 68%); mask-image: radial-gradient(circle, #000 18%, rgba(0,0,0,0) 68%); }
+      .mini { height: 46px; width: auto; vertical-align: middle; margin-right: 12px; }
       .cart { position: absolute; top: 1222px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; display: flex; align-items: center;
         justify-content: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 36px; border: 4px solid #FFFDFB;
         box-shadow: 0 6px 10px rgba(46,28,21,.18); }
@@ -55,7 +64,7 @@
       .passo { display: flex; align-items: center; gap: 26px; }
       .passo b { width: 104px; height: 104px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 64px; flex: none; }
 
-      #totale, #t2, #t3, #s1, #s2, #s3, #s4, #t6, #t7, #t8, #t9, #conto, #firma, #sole, #s4-inverno, #t6-non, #t7-non, .fascia, .negozio { visibility: hidden; opacity: 0; }
+      #totale, #t2, #t3, #s1, #s2, #s3, #s4, #t6, #t7, #t8, #t9, #conto, #firma, #sole, #s4-inverno, #raggi, #t6-non, #t7-non, .fascia, .negozio { visibility: hidden; opacity: 0; }
       #bordo i, #firma .striscia i { transform: scaleX(0); }
 
       /* il conto */
@@ -83,6 +92,7 @@
       <div id="luce"></div>
 
       <div id="mondo">
+        <div id="raggi"></div>
         <div id="sole"></div>
         <div class="fantasma" id="g5" style="left:305px; top:990px">5</div>
         <div class="fantasma" id="g6" style="left:540px; top:960px">6</div>
@@ -91,10 +101,10 @@
         <div class="fantasma" id="g9" style="left:960px; top:620px">9</div>
         <div class="fantasma" id="g10" style="left:540px; top:690px">10</div>
         <!-- i quattro prodotti: il fondo sta sul ripiano (y 1230); left = centro della casella meno metà larghezza -->
-        <div class="pezzo" id="p1" style="height:600px"><img src="assets/foto/detergente-exomega.webp" alt="A-Derma Exomega detergente" /></div>
-        <div class="pezzo" id="p2" style="height:430px"><img src="assets/foto/siero-hydrabio.webp" alt="Bioderma Hydrabio siero" /></div>
-        <div class="pezzo" id="p3" style="height:450px"><img src="assets/foto/crema-hydrabio.webp" alt="Bioderma Hydrabio crema" /></div>
-        <div class="pezzo" id="p4" style="height:470px"><img src="assets/foto/spf-angstrom.webp" alt="Angstrom Ultra Light SPF 50+" /></div>
+        <div class="pezzo" id="p1" style="height:600px"><img src="assets/foto/detergente-exomega.webp" alt="A-Derma Exomega detergente" /><div class="lustro" style="-webkit-mask-image:url(assets/foto/detergente-exomega.webp); mask-image:url(assets/foto/detergente-exomega.webp)"></div><div class="domanda" style="top:40px; left:calc(100% + 52px)">?</div></div>
+        <div class="pezzo" id="p2" style="height:430px"><img src="assets/foto/siero-hydrabio.webp" alt="Bioderma Hydrabio siero" /><div class="lustro" style="-webkit-mask-image:url(assets/foto/siero-hydrabio.webp); mask-image:url(assets/foto/siero-hydrabio.webp)"></div><div class="domanda">?</div></div>
+        <div class="pezzo" id="p3" style="height:450px"><img src="assets/foto/crema-hydrabio.webp" alt="Bioderma Hydrabio crema" /><div class="lustro" style="-webkit-mask-image:url(assets/foto/crema-hydrabio.webp); mask-image:url(assets/foto/crema-hydrabio.webp)"></div><div class="domanda">?</div></div>
+        <div class="pezzo" id="p4" style="height:470px"><img src="assets/foto/spf-angstrom.webp" alt="Angstrom Ultra Light SPF 50+" /><div class="lustro" style="-webkit-mask-image:url(assets/foto/spf-angstrom.webp); mask-image:url(assets/foto/spf-angstrom.webp)"></div><div class="domanda">?</div></div>
         <div class="ripiano">
           <div class="grezzo"></div>
           <div class="bordo" id="bordo"><i style="background:var(--f1)"></i><i style="background:var(--f2)"></i><i style="background:var(--f3)"></i><i style="background:var(--f4)"></i><i style="background:var(--f5)"></i><i style="background:var(--f6)"></i></div>
@@ -121,13 +131,13 @@
       <div id="conto">
         <div class="gruppo" id="gr1"><div class="fascia" id="fa1" style="background:#FBEFE6"></div>
           <div class="negozio" id="ne1">Top Farmacia</div>
-          <div class="voce" id="v1"><span><b>1</b>A-Derma Exomega</span><span class="prezzo">10,15 €</span></div>
-          <div class="voce" id="v2"><span><b>2</b>Hydrabio siero</span><span class="prezzo">28,19 €</span></div>
-          <div class="voce" id="v3"><span><b>3</b>Hydrabio crema</span><span class="prezzo">17,60 €</span></div>
+          <div class="voce" id="v1"><span><img class="mini" id="m1" src="assets/foto/detergente-exomega.webp" alt="" /><b>1</b>A-Derma Exomega</span><span class="prezzo">10,15 €</span></div>
+          <div class="voce" id="v2"><span><img class="mini" id="m2" src="assets/foto/siero-hydrabio.webp" alt="" /><b>2</b>Hydrabio siero</span><span class="prezzo">28,19 €</span></div>
+          <div class="voce" id="v3"><span><img class="mini" id="m3" src="assets/foto/crema-hydrabio.webp" alt="" /><b>3</b>Hydrabio crema</span><span class="prezzo">17,60 €</span></div>
         </div>
         <div class="gruppo" id="gr2"><div class="fascia" id="fa2" style="background:#F6E3D5"></div>
           <div class="negozio" id="ne2">Saninforma</div>
-          <div class="voce" id="v4"><span><b>4</b>Angstrom SPF 50+</span><span class="prezzo">14,90 €</span></div>
+          <div class="voce" id="v4"><span><img class="mini" id="m4" src="assets/foto/spf-angstrom.webp" alt="" /><b>4</b>Angstrom SPF 50+</span><span class="prezzo">14,90 €</span></div>
         </div>
         <div class="totale" id="totale"><span>In tutto</span><span class="cifra" id="tot">70,84 €</span></div>
       </div>
@@ -142,112 +152,167 @@
     </div>
     <script>
       // I TEMPI vengono da voce-tempi.json (+0,25 s: la voce parte dopo un respiro, il gancio è già scritto al fotogramma 0).
-      gsap.set(".cart, .fantasma", { scale: 0 });   // i cartellini compaiono dopo
+      // Versione 2 (11/12 pomeriggio, nota del PO «un po' troppo statico»): la camera non sta mai ferma, i flaconi si
+      // fanno avanti, un riflesso passa su ognuno, i prodotti volano nel conto e la mensola torna in ordine alla fine.
+      gsap.set(".cart, .fantasma, .domanda", { scale: 0 });   // i cartellini compaiono dopo
       const tl = gsap.timeline({ paused: true });
-      const E = "power3.out", U = "power2.in", M = "power2.inOut";
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
       const SLOT = [190, 420, 655, 885];                  // centri delle caselle sulla mensola
-      const ALTO = { p1: 600, p2: 430, p3: 450, p4: 470 };
       const LARGO = { p1: 600 * 183 / 687, p2: 430 * 121 / 429, p3: 450 * 142 / 514, p4: 470 * 480 / 1009 };
       const metti = (id, cx) => gsap.set('#' + id, { left: cx - LARGO[id] / 2, width: LARGO[id] });
-      // all'inizio la mensola è in disordine: solare, crema, detergente, siero
       const DIS = { p4: 0, p3: 1, p1: 2, p2: 3 }, ROT = { p4: -4, p3: 3, p1: -2.5, p2: 5 };
-      ["p1", "p2", "p3", "p4"].forEach((id, i) => metti(id, SLOT[i]));   // il posto giusto; il disordine è uno spostamento in x
+      const P = ["p1", "p2", "p3", "p4"];
+      P.forEach((id, i) => metti(id, SLOT[i]));
       const camera = (s, cx, cy, sy) => ({ scale: s, x: 540 - s * cx, y: sy - s * cy });   // il punto (cx, cy) va in (540, sy)
-      const muro = (s) => ({ scale: 1 + (s - 1) * 0.35 });
+      const muro = (s, x = 0) => ({ scale: 1 + (s - 1) * 0.35, x });
+      const cam = (t, d, s, cx, sy, mx = 0, ease = M) => {
+        tl.to("#mondo", { ...camera(s, cx, 1230, sy), duration: d, ease }, t);
+        tl.to("#muro", { ...muro(s, mx), duration: d, ease }, t);
+      };
+      // le scritte entrano riga per riga, dal basso, con un filo di rotazione
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, t);
+        tl.fromTo(sel + " .riga", { y: 80, rotation: 2.5 }, { y: 0, rotation: 0, duration: 0.55, ease: E, stagger: 0.08 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -60, duration: 0.3, ease: U }, t);
+      const salta = (id, t, h = 60) => {
+        tl.to('#' + id, { y: -h, duration: 0.22, ease: "power2.out" }, t);
+        tl.to('#' + id, { y: 0, duration: 0.22, ease: "power2.in" }, t + 0.22);
+        tl.fromTo('#' + id, { scaleY: 1 }, { scaleY: 0.93, duration: 0.07, yoyo: true, repeat: 1, ease: S }, t + 0.44);
+      };
+      const lustro = (id, t, d = 0.8) => tl.fromTo('#' + id + ' .lustro', { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: d, ease: "power1.inOut" }, t);
 
-      // --- tutto ciò che si vede al fotogramma 0 (miniatura): il gancio scritto, la mensola in disordine
+      // --- fotogramma 0 (miniatura): il gancio scritto, la mensola in disordine vista larga
       tl.set("#mondo", camera(1.15, 515, 1230, 1480), 0);
       tl.set("#muro", muro(1.15), 0);
-      ["p1", "p2", "p3", "p4"].forEach((id, i) => tl.set('#' + id, { x: SLOT[DIS[id]] - SLOT[i], rotation: ROT[id] }, 0));
+      P.forEach((id, i) => tl.set('#' + id, { x: SLOT[DIS[id]] - SLOT[i], rotation: ROT[id] }, 0));
       tl.fromTo("#t1 .riga", { y: 18 }, { y: 0, duration: 0.6, ease: E, stagger: 0.06 }, 0);
-      // la camera si avvicina piano mentre la voce fa la domanda
-      tl.to("#mondo", { ...camera(1.24, 515, 1230, 1520), duration: 5.3, ease: "sine.inOut" }, 0);
-      tl.to("#muro", { ...muro(1.24), duration: 5.3, ease: "sine.inOut" }, 0);
-      // i flaconi tremano un poco: chi va prima?
-      tl.to(["#p1", "#p2", "#p3", "#p4"], { rotation: "+=3", duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut", stagger: 0.07 }, 3.6);
+      // «cosa metto prima?»: la camera passa davanti a ogni flacone e ognuno si fa avanti col suo punto di domanda
+      const giro = ["p4", "p3", "p1", "p2"];             // l'ordine in cui stanno, da sinistra
+      giro.forEach((id, k) => {
+        const t = 0.45 + k * 0.85;
+        cam(t, 0.75, 1.55, SLOT[k], 1580, 140 - k * 90);
+        salta(id, t + 0.35, 70);
+        tl.to('#' + id + ' .domanda', { scale: 1, duration: 0.35, ease: "back.out(2.4)" }, t + 0.45);
+        tl.to('#' + id, { rotation: ROT[id] * -1, duration: 0.2, yoyo: true, repeat: 1, ease: S }, t + 0.45);
+      });
+      cam(3.85, 0.8, 1.2, 540, 1500, 0);
+      tl.to(["#p1", "#p2", "#p3", "#p4"], { rotation: "+=3", duration: 0.16, yoyo: true, repeat: 3, ease: S, stagger: 0.06 }, 4.5);
 
-      // --- 5,9 «È più facile di così.»: i prodotti saltano al loro posto
-      tl.to("#t1", { autoAlpha: 0, y: -50, duration: 0.35, ease: U }, 5.55);
-      tl.fromTo("#t2", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 5.85);
-      tl.to("#mondo", { ...camera(1.15, 540, 1230, 1480), duration: 0.8, ease: M }, 5.8);
-      tl.to("#muro", { ...muro(1.15), duration: 0.8, ease: M }, 5.8);
-      ["p1", "p2", "p3", "p4"].forEach((id, i) => {
+      // --- 5,9 «È più facile di così.»: i prodotti saltano al loro posto, la mensola sobbalza
+      esce("#t1", 5.55);
+      entra("#t2", 5.85);
+      tl.to(".domanda", { scale: 0, duration: 0.2, ease: U, stagger: 0.04 }, 5.75);
+      cam(5.8, 0.8, 1.15, 540, 1480);
+      P.forEach((id, i) => {
         const t = 5.95 + i * 0.12;
         tl.to('#' + id, { x: 0, duration: 0.62, ease: M }, t);
-        tl.to('#' + id, { y: -90, duration: 0.31, ease: "power2.out" }, t);
+        tl.to('#' + id, { y: -110, duration: 0.31, ease: "power2.out" }, t);
         tl.to('#' + id, { y: 0, duration: 0.31, ease: "power2.in" }, t + 0.31);
         tl.to('#' + id, { rotation: 0, duration: 0.62, ease: E }, t);
-        tl.fromTo('#' + id, { scaleY: 1 }, { scaleY: 0.94, duration: 0.07, yoyo: true, repeat: 1, ease: "sine.inOut" }, t + 0.62);
+        tl.fromTo('#' + id, { scaleY: 1 }, { scaleY: 0.92, duration: 0.07, yoyo: true, repeat: 1, ease: S }, t + 0.62);
       });
+      tl.to("#mondo", { y: "+=14", duration: 0.08, yoyo: true, repeat: 3, ease: S }, 6.9);
 
-      // --- 7,2 «Dal più leggero al più ricco.»: il bordo della mensola diventa la striscia dei fototipi
-      tl.to("#t2", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 7.05);
-      tl.fromTo("#t3", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 7.2);
+      // --- 7,2 «Dal più leggero al più ricco.»: il bordo diventa la striscia dei fototipi, la camera spinge piano
+      esce("#t2", 7.05);
+      entra("#t3", 7.2);
       tl.to("#bordo i", { scaleX: 1, duration: 0.5, ease: E, stagger: 0.14 }, 7.4);
       tl.to(".cart", { scale: 1, duration: 0.45, ease: "back.out(2.2)", stagger: 0.32 }, 7.9);
+      cam(7.25, 2.1, 1.26, 540, 1520, 0, S);
+      P.forEach((id, i) => lustro(id, 7.9 + i * 0.32, 0.6));
 
-      // --- 9,7-13,1 la camera scorre lungo la mensola: detergente, siero, crema
+      // --- 9,7-13,1 la camera corre lungo la mensola: chi è inquadrato si fa avanti, gli altri restano indietro
       const Z = 1.5, SY = 1560;
-      tl.to("#t3", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 9.4);
-      tl.to("#mondo", { ...camera(Z, SLOT[0], 1230, SY), duration: 0.6, ease: M }, 9.45);
-      tl.to("#muro", { ...muro(Z), x: 120, duration: 0.6, ease: M }, 9.45);
-      tl.fromTo("#s1", { autoAlpha: 0, x: 60 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: E }, 9.8);
+      esce("#t3", 9.4);
+      const avanti = (n, t, fine) => {
+        const id = P[n];
+        tl.to('#' + id, { scale: 1.1, y: -24, duration: 0.45, ease: E }, t);
+        tl.to('#' + id, { opacity: 1, duration: 0.3 }, t);
+        tl.to(P.filter((q) => q !== id).map((q) => '#' + q), { opacity: 0.5, duration: 0.3 }, t);
+        lustro(id, t + 0.2, 0.7);
+        tl.to('#c' + (n + 1), { scale: 1.35, duration: 0.3, ease: "back.out(2)" }, t);
+        tl.to('#' + id, { scale: 1, y: 0, duration: 0.35, ease: M }, fine);
+        tl.to('#c' + (n + 1), { scale: 1, duration: 0.25 }, fine);
+      };
+      cam(9.45, 0.55, Z, SLOT[0], SY, 120);
+      tl.to("#mondo", { scale: Z * 1.04, x: 540 - Z * 1.04 * SLOT[0], y: SY - Z * 1.04 * 1230, duration: 1.2, ease: S }, 10.0);
+      tl.fromTo("#s1", { autoAlpha: 0, x: 80 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: E }, 9.8);
+      tl.fromTo("#s1 b", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 9.85);
+      avanti(0, 9.75, 10.95);
       [[2, 11.2], [3, 12.15]].forEach(([n, t]) => {
-        tl.to('#s' + (n - 1), { autoAlpha: 0, x: -80, duration: 0.25, ease: U }, t - 0.2);
-        tl.to("#mondo", { ...camera(Z, SLOT[n - 1], 1230, SY), duration: 0.5, ease: M }, t - 0.25);
-        tl.to("#muro", { x: 120 - (n - 1) * 80, duration: 0.5, ease: M }, t - 0.25);
-        tl.fromTo('#s' + n, { autoAlpha: 0, x: 80 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: E }, t + 0.05);
+        tl.to('#s' + (n - 1), { autoAlpha: 0, x: -90, duration: 0.22, ease: U }, t - 0.2);
+        cam(t - 0.25, 0.45, Z, SLOT[n - 1], SY, 120 - (n - 1) * 80);
+        tl.to("#mondo", { scale: Z * 1.04, x: 540 - Z * 1.04 * SLOT[n - 1], y: SY - Z * 1.04 * 1230, duration: 0.75, ease: S }, t + 0.2);
+        tl.fromTo('#s' + n, { autoAlpha: 0, x: 90 }, { autoAlpha: 1, x: 0, duration: 0.38, ease: E }, t + 0.05);
+        tl.fromTo('#s' + n + ' b', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, t + 0.1);
+        avanti(n - 1, t, n === 2 ? 11.95 : 12.95);
       });
-      // ogni prodotto inquadrato «respira» un poco
-      tl.fromTo("#p1", { scale: 1 }, { scale: 1.04, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, 9.95);
-      tl.fromTo("#p2", { scale: 1 }, { scale: 1.05, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.25);
-      tl.fromTo("#p3", { scale: 1 }, { scale: 1.05, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 12.2);
 
-      // --- 13,4-16,9 la protezione solare, col sole che sale dietro
-      tl.to("#s3", { autoAlpha: 0, x: -80, duration: 0.25, ease: U }, 13.15);
-      tl.to("#mondo", { ...camera(Z, SLOT[3], 1230, SY), duration: 0.6, ease: M }, 13.1);
-      tl.to("#muro", { x: -120, duration: 0.6, ease: M }, 13.1);
-      tl.fromTo("#s4", { autoAlpha: 0, x: 80 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: E }, 13.55);
-      tl.fromTo("#sole", { autoAlpha: 0, scale: 0.4, y: 0 }, { autoAlpha: 1, scale: 1, y: -60, duration: 1.6, ease: E }, 13.6);
+      // --- 13,4-16,9 la protezione solare: il sole sale dietro e i raggi girano
+      tl.to("#s3", { autoAlpha: 0, x: -90, duration: 0.22, ease: U }, 13.15);
+      cam(13.1, 0.55, Z, SLOT[3], SY, -120);
+      tl.to("#mondo", { scale: 1.6, x: 540 - 1.6 * SLOT[3], y: SY - 1.6 * 1230, duration: 3.0, ease: S }, 13.65);
+      tl.fromTo("#s4", { autoAlpha: 0, x: 90 }, { autoAlpha: 1, x: 0, duration: 0.4, ease: E }, 13.55);
+      tl.fromTo("#s4 b", { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, 13.6);
+      avanti(3, 13.45, 16.5);
+      tl.fromTo("#sole", { autoAlpha: 0, scale: 0.4, y: 80 }, { autoAlpha: 1, scale: 1, y: -60, duration: 1.6, ease: E }, 13.6);
+      tl.fromTo("#raggi", { autoAlpha: 0, scale: 0.5, rotation: 0, y: 80 }, { autoAlpha: 1, scale: 1, y: -60, duration: 1.6, ease: E }, 13.7);
+      tl.to("#raggi", { rotation: 45, duration: 3.2, ease: "none" }, 13.7);
       tl.fromTo("#s4-inverno", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E }, 15.2);
-      tl.to("#sole", { scale: 1.1, duration: 1.4, ease: "sine.inOut" }, 15.2);
+      tl.to("#sole", { scale: 1.12, duration: 1.4, ease: S }, 15.2);
 
-      // --- 17,0 «Quattro passaggi, non dieci.»: la camera si allarga, arrivano sei passaggi in più e cadono
+      // --- 17,0 «Quattro passaggi, non dieci.»: la camera si allarga, sei passaggi in più arrivano e cadono
       tl.to("#s4", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 16.7);
-      tl.to("#sole", { autoAlpha: 0, duration: 0.5 }, 16.7);
-      tl.to("#mondo", { ...camera(1.15, 540, 1230, 1480), duration: 0.7, ease: M }, 16.75);
-      tl.to("#muro", { ...muro(1.15), x: 0, duration: 0.7, ease: M }, 16.75);
-      tl.fromTo("#t6", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 17.05);
+      tl.to(["#sole", "#raggi"], { autoAlpha: 0, duration: 0.5 }, 16.7);
+      tl.to(["#p1", "#p2", "#p3", "#p4"], { opacity: 1, duration: 0.4 }, 16.75);
+      cam(16.75, 0.7, 1.15, 540, 1480);
+      entra("#t6", 17.05);
       tl.to(".fantasma", { scale: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.1 }, 17.3);
+      tl.to(".fantasma", { y: "-=18", duration: 0.25, yoyo: true, repeat: 1, ease: S, stagger: 0.05 }, 17.9);
       tl.fromTo("#t6-non", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 18.3);
       tl.to(".fantasma", { y: 1100, rotation: (i) => [-40, 30, -25, 50, -35, 20][i], duration: 0.8, ease: "power2.in", stagger: 0.06 }, 18.45);
+      tl.to("#mondo", { y: "+=12", duration: 0.07, yoyo: true, repeat: 3, ease: S }, 18.95);
 
-      // --- 19,5 «E su Skinmatch li trovi in due negozi soli, invece di quattro.»: la mensola sale e diventa piccola, sotto il conto
-      tl.to("#t6", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 19.3);
-      tl.to("#mondo", { ...camera(0.75, 540, 1230, 1580), duration: 0.85, ease: M }, 19.35);
+      // --- 19,5 «E su Skinmatch li trovi in due negozi soli, invece di quattro.»: la mensola scende piccola,
+      //     ogni prodotto salta e vola nella sua riga del conto
+      esce("#t6", 19.3);
+      cam(19.35, 0.85, 0.75, 540, 1580);
       tl.to([".cart", ".fantasma"], { autoAlpha: 0, duration: 0.3 }, 19.35);
-      tl.to("#muro", { ...muro(0.85), duration: 0.85, ease: M }, 19.35);
-      tl.fromTo("#t7", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 19.9);
-      tl.fromTo("#conto", { autoAlpha: 0, y: -140 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: E }, 19.6);
-      tl.fromTo([".voce"], { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: E, stagger: 0.12 }, 19.85);
-      // «due negozi soli»: le righe si raccolgono sotto i due negozi
+      entra("#t7", 19.9);
+      tl.fromTo("#conto", { autoAlpha: 0, y: -160, rotation: -3 }, { autoAlpha: 1, y: 0, rotation: 0, duration: 0.6, ease: E }, 19.6);
+      tl.fromTo(".voce", { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.25, ease: E, stagger: 0.16 }, 19.95);
+      [0, 1, 2, 3].forEach((k) => {
+        const t = 19.95 + k * 0.16;
+        tl.fromTo('#m' + (k + 1), { y: 760 - k * 52, x: [-60, 140, 330, 520][k], scale: 3.2, rotation: -25 },
+          { y: 0, x: 0, scale: 1, rotation: 0, duration: 0.65, ease: "power3.out" }, t);
+        salta(P[k], t - 0.1, 40);
+      });
       tl.fromTo(".fascia", { autoAlpha: 1, scaleX: 0 }, { autoAlpha: 1, scaleX: 1, duration: 0.5, ease: E, stagger: 0.18 }, 20.8);
       tl.fromTo(".negozio", { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E, stagger: 0.18 }, 21.0);
+      tl.fromTo("#conto", { scale: 1 }, { scale: 1.04, duration: 3.6, ease: S, transformOrigin: "0% 0%" }, 20.3);
       tl.fromTo("#t7-non", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 22.6);
+      tl.to("#mondo", { ...camera(0.8, 540, 1230, 1600), duration: 4.0, ease: S }, 20.2);
 
-      // --- 23,9 «Meno pacchi, meno spedizioni.»: il totale
-      tl.to("#t7", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 23.7);
-      tl.fromTo("#t8", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 23.85);
+      // --- 23,9 «Meno pacchi, meno spedizioni.»: il totale corre
+      esce("#t7", 23.7);
+      entra("#t8", 23.85);
       tl.fromTo("#totale", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: E }, 23.85);
       const conta = { v: 0 };
       tl.fromTo(conta, { v: 0 }, { v: 70.84, duration: 1.2, ease: "power2.out",
         onUpdate: () => { document.getElementById("tot").textContent = conta.v.toFixed(2).replace(".", ",") + " €"; } }, 24.0);
-      tl.fromTo("#tot", { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "100% 50%" }, 25.2);
+      tl.fromTo("#tot", { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: S, transformOrigin: "100% 50%" }, 25.2);
+      tl.to(".fascia", { opacity: 0.55, duration: 0.2, yoyo: true, repeat: 1, stagger: 0.15 }, 25.3);
 
-      // --- 26,5 «Una cosa in meno a cui pensare.», poi la firma
-      tl.to("#t8", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 26.3);
-      tl.fromTo("#t9", { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 26.45);
-      tl.to("#t9", { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, 28.95);
+      // --- 26,5 «Una cosa in meno a cui pensare.»: il conto vola via, la mensola torna grande e in ordine, poi la firma
+      esce("#t8", 26.3);
+      tl.to("#conto", { autoAlpha: 0, y: -240, rotation: 4, duration: 0.5, ease: U }, 26.3);
+      cam(26.4, 0.9, 1.05, 540, 1560);
+      entra("#t9", 26.55);
+      P.forEach((id, i) => { salta(id, 27.3 + i * 0.12, 50); lustro(id, 27.5 + i * 0.12, 0.7); });
+      tl.to("#bordo i", { scaleY: 1.5, duration: 0.15, yoyo: true, repeat: 1, stagger: 0.06, transformOrigin: "50% 0%" }, 27.4);
+      esce("#t9", 28.95);
+      tl.to("#mondo", { ...camera(0.95, 540, 1230, 1600), duration: 3.0, ease: S }, 28.5);
       tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 29.3);
       tl.to("#firma-striscia i", { scaleX: 1, duration: 0.4, ease: E, stagger: 0.07 }, 29.55);
       tl.to({}, { duration: 0.01 }, 31.49);
