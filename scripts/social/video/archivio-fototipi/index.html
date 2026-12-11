@@ -22,7 +22,7 @@
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--velo); }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--velo); }
       .abs { position: absolute; }
-      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; background: var(--velo); }
       .occhiello { font-weight: 700; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f5); }
       .titolo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
       .anno { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 380px; letter-spacing: -0.06em; line-height: .82; }
@@ -39,7 +39,7 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="32.6" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.4" data-width="1080" data-height="1920">
 
       <!-- ── 0 · LA SCHEDA DEL 1975: già scritta al fotogramma 0 ── -->
       <div class="scena" id="s0">
@@ -122,14 +122,17 @@
       <div class="scena" id="s4">
         <div class="abs titolo" id="t4" style="left:96px; top:300px; width:888px; font-size:92px">Non giudica<br /><span style="color:var(--f5)">la tua pelle.</span></div>
         <div class="abs titolo" id="t4b" style="left:96px; top:560px; width:888px; font-size:48px; color:var(--grigio); opacity:0">È il punto da cui parti<br />per scegliere la protezione.</div>
+        <div class="abs titolo" id="t5" style="left:96px; top:300px; width:888px; font-size:96px; opacity:0">Scopri il tuo<br />fototipo</div>
+        <div class="abs titolo" id="t5b" style="left:96px; top:500px; font-size:96px; color:var(--f5); opacity:0">col test.</div>
         <div class="abs" id="sei" style="left:96px; top:820px; width:888px; height:300px"></div>
+        <div class="abs" id="cursore" style="left:96px; top:800px; width:148px; height:340px; border:6px solid var(--cacao); border-radius:22px; opacity:0; visibility:hidden"></div>
         <svg class="abs" id="lune" style="left:390px; top:1200px" width="300" height="300" viewBox="-1 -75.79 86 83">
           <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
           <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
         </svg>
         <div class="abs" id="firma" style="left:0; top:1560px; width:1080px; text-align:center; opacity:0">
           <img src="assets/logo.svg" alt="Skinmatch" style="width:420px" />
-          <div style="font-weight:700; font-size:40px; margin-top:22px; color:var(--f5)">Che fototipo sei? Test · Link in bio</div>
+          <div><div id="cta" style="display:inline-block; font-weight:700; font-size:42px; margin-top:26px; color:var(--latte); background:var(--cacao); padding:14px 30px; border-radius:999px">Fai il test · Link in bio</div></div>
         </div>
       </div>
 
@@ -168,63 +171,87 @@
       gsap.set('#linea3', { scaleX: 0 });
       gsap.set('#lunaS', { x: -40, opacity: 0 }); gsap.set('#lunaD', { x: 40, opacity: 0 });
 
+      // I TEMPI (12/12): la voce va al 105 % (atempo 1,05) e parte a 0,25 s; ogni stacco è messo sulla pausa vera della
+      // voce (rilevata sull'audio): frasi a 0,25 · 9,69 · 15,85 · 20,09 · 24,22 s, fine 28,75; poi «Scopri il tuo
+      // fototipo col test» da 29,10 a 31,32.
       // ── 0 · la scheda è già lì; la camera avanza piano, le tacche corrono, il timbro batte su «Boston»
       tl.set('#s0', { scale: 1, x: 0, y: 0 }, 0);
       tl.to('#s0', { scale: 1.05, x: -27, y: -60, duration: 3.2, ease: 'sine.inOut' }, 0);
       tl.to('#tacche0 .tacca', { opacity: 1, duration: 0.05, stagger: 0.035 }, 0.2);
-      tl.fromTo('#timbro0', { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 0.88, duration: 0.28, ease: 'power4.in' }, O + 2.55);
-      tl.to('#scheda0', { y: 8, duration: 0.08, yoyo: true, repeat: 1 }, O + 2.83);
-      tl.from('.riga0', { opacity: 0.15, duration: 0.4, stagger: 0.9, ease: 'none' }, O + 3.4);
-      tl.to('#s0', { scale: 1.12, x: -65, y: -170, duration: 4.4, ease: 'sine.inOut' }, 3.3);
-      // la camera entra nel foro della scheda (ha già il velo della scena dopo)
-      tl.to('#s0', { scale: 38, x: 540 - 38 * 540, y: 960 - 38 * 1520, duration: 0.75, ease: 'power3.in' }, O + 8.75);
-      tl.set('#s0', { autoAlpha: 0 }, O + 9.5);
+      tl.fromTo('#timbro0', { scale: 1.9, opacity: 0 }, { scale: 1, opacity: 0.88, duration: 0.28, ease: 'power4.in' }, 3.5);
+      tl.to('#scheda0', { y: 8, duration: 0.08, yoyo: true, repeat: 1 }, 3.78);
+      tl.from('.riga0', { opacity: 0.15, duration: 0.4, stagger: 0.75, ease: 'none' }, 4.2);
+      tl.to('#s0', { scale: 1.12, x: -65, y: -170, duration: 4.9, ease: 'sine.inOut' }, 3.3);
+      // la camera entra nel foro della scheda quando la prima frase è finita (9,0 s)
+      // prima il foro va al centro dello schermo, poi la camera ci entra restando sul foro (il foro sta a 547, 1502
+      // nella scena: la scheda è ruotata di -1,2°); x e y seguono la scala, così il foro non scivola durante lo zoom
+      tl.to('#s0', { scale: 1.3, x: 540 - 1.3 * 547, y: 960 - 1.3 * 1502, duration: 0.5, ease: 'power2.inOut' }, 8.4);
+      tl.to('#s0', { scale: 72, x: 540 - 72 * 547, y: 960 - 72 * 1502, duration: 0.7, ease: 'power3.in' }, 8.9);
+      tl.set('#s0', { autoAlpha: 0 }, 9.6);
 
-      // ── 1 · quattro toni salgono uno alla volta; poi V e VI entrano, la riga si stringe
-      tl.set('#s1', { autoAlpha: 1, scale: 1.5, x: -270, y: -480 }, O + 9.3);
-      tl.to('#s1', { scale: 1, x: 0, y: 0, duration: 0.8, ease: E }, O + 9.3);
-      toni.slice(0, 4).forEach((d, k) => tl.to(d, { scaleY: 1, duration: 0.45, ease: 'back.out(1.6)' }, O + 9.6 + k * 0.22));
-      gsap.utils.toArray('#numeri .num').slice(0, 4).forEach((n, k) => { tl.to(n, { opacity: 1, y: 0, duration: 0.3, ease: E }, O + 9.8 + k * 0.22); });
-      tl.to('#t1a', { opacity: 0, y: -40, duration: 0.25 }, O + 11.5);
-      tl.to('#t1b', { opacity: 1, duration: 0.25 }, O + 11.6);
-      toni.forEach((d, k) => tl.to(d, { x: k * W6 + 6, scaleX: 1, scaleY: 1, duration: 0.7, ease: M }, O + 11.7 + (k > 3 ? 0.15 : 0)));
-      gsap.utils.toArray('#numeri .num').forEach((n, k) => tl.to(n, { x: k * 148, opacity: 1, y: 0, duration: 0.7, ease: M }, O + 11.7 + (k > 3 ? 0.2 : 0)));
-      tl.to('#t1c', { opacity: 1, duration: 0.3 }, O + 13.4);
-      tl.fromTo('#toni .tono[data-k="4"], #toni .tono[data-k="5"]', { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, O + 14.3);
-      tl.to('#s1', { scale: 1.06, x: -32, y: -60, duration: 2.0, ease: 'sine.inOut' }, O + 13.6);
+      // ── 1 · «All'inizio sono quattro»: quattro toni salgono uno alla volta; su «Poi» entrano V e VI
+      tl.set('#s1', { autoAlpha: 1, scale: 1.5, x: -270, y: -480 }, 9.58);
+      tl.to('#s1', { scale: 1, x: 0, y: 0, duration: 0.7, ease: E }, 9.58);
+      toni.slice(0, 4).forEach((d, k) => tl.to(d, { scaleY: 1, duration: 0.45, ease: 'back.out(1.6)' }, 9.85 + k * 0.2));
+      gsap.utils.toArray('#numeri .num').slice(0, 4).forEach((n, k) => { tl.to(n, { opacity: 1, y: 0, duration: 0.3, ease: E }, 10.05 + k * 0.2); });
+      tl.to('#t1a', { opacity: 0, y: -40, duration: 0.25 }, 11.3);
+      tl.to('#t1b', { opacity: 1, duration: 0.25 }, 11.42);
+      toni.forEach((d, k) => tl.to(d, { x: k * W6 + 6, scaleX: 1, scaleY: 1, duration: 0.7, ease: M }, 11.5 + (k > 3 ? 0.15 : 0)));
+      gsap.utils.toArray('#numeri .num').forEach((n, k) => tl.to(n, { x: k * 148, opacity: 1, y: 0, duration: 0.7, ease: M }, 11.5 + (k > 3 ? 0.2 : 0)));
+      tl.to('#t1c', { opacity: 1, duration: 0.3 }, 13.4);
+      tl.fromTo('#toni .tono[data-k="4"], #toni .tono[data-k="5"]', { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, 14.1);
+      tl.to('#s1', { scale: 1.06, x: -32, y: -60, duration: 2.0, ease: 'sine.inOut' }, 13.5);
 
-      // ── 2 · la scheda arriva da destra e copre la scala; timbro «non cosmetica»
-      tl.set('#s2', { autoAlpha: 1, x: 1200, rotation: 8 }, O + 15.6);
-      tl.to('#s2', { x: 0, rotation: 0, duration: 0.55, ease: E }, O + 15.6);
-      tl.set('#s1', { autoAlpha: 0 }, O + 16.2);
-      tl.fromTo('#raggi line', { attr: { y2: 70 } }, { attr: { y2: 200 }, duration: 0.5, stagger: 0.08, ease: E }, O + 16.6);
-      tl.fromTo('#timbro2', { scale: 2, opacity: 0 }, { scale: 1, opacity: 0.9, duration: 0.28, ease: 'power4.in' }, O + 18.4);
-      tl.to('#scheda2', { y: 10, duration: 0.08, yoyo: true, repeat: 1 }, O + 18.68);
-      tl.to('#s2', { scale: 1.05, x: -27, y: -48, duration: 2.4, ease: 'sine.inOut' }, O + 17.0);
+      // ── 2 · «Serviva a regolare una terapia con la luce»: la scheda arriva da destra; timbro su «cosmetica»
+      tl.set('#s2', { autoAlpha: 1, x: 1200, rotation: 8 }, 15.55);
+      tl.to('#s2', { x: 0, rotation: 0, duration: 0.5, ease: E }, 15.55);
+      tl.set('#s1', { autoAlpha: 0 }, 16.1);
+      tl.fromTo('#raggi line', { attr: { y2: 70 } }, { attr: { y2: 200 }, duration: 0.5, stagger: 0.08, ease: E }, 16.8);
+      tl.fromTo('#timbro2', { scale: 2, opacity: 0 }, { scale: 1, opacity: 0.9, duration: 0.28, ease: 'power4.in' }, 18.5);
+      tl.to('#scheda2', { y: 10, duration: 0.08, yoyo: true, repeat: 1 }, 18.78);
+      tl.to('#s2', { scale: 1.05, x: -27, y: -48, duration: 2.4, ease: 'sine.inOut' }, 16.8);
 
-      // ── 3 · la scheda vola via a sinistra; la linea corre dal 1975 a oggi; le barre crescono
-      tl.to('#s2', { x: -1300, rotation: -10, duration: 0.5, ease: U }, O + 20.0);
-      tl.set('#s3', { autoAlpha: 1 }, O + 20.0);
-      tl.fromTo('#s3', { x: 300, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: E }, O + 20.1);
-      tl.to('#linea3', { scaleX: 1, duration: 1.1, ease: M }, O + 20.3);
-      tl.fromTo('#cursore3', { x: 0 }, { x: 888, duration: 1.1, ease: M }, O + 20.3);
-      tl.to('#numeri3 .num', { opacity: 1, duration: 0.2, stagger: 0.05 }, O + 21.4);
-      tl.to('#scotti .barra', { scaleY: 1, duration: 0.5, stagger: 0.09, ease: 'back.out(1.4)' }, O + 22.3);
-      tl.to('#abbronzi .barra', { scaleY: 1, duration: 0.5, stagger: 0.09, ease: 'back.out(1.4)' }, O + 23.4);
-      tl.to('#s3', { scale: 1.04, x: -22, y: -40, duration: 3.5, ease: 'sine.inOut' }, O + 21.0);
+      // ── 3 · «Oggi il tuo fototipo…»: la scheda vola via, la linea corre dal 1975 a oggi; le barre su «scotti» e «abbronzi»
+      tl.to('#s2', { x: -1300, rotation: -10, duration: 0.45, ease: U }, 19.65);
+      // ogni scheda nuova entra da destra e spinge via la vecchia (lo stesso stacco di 1 → 2)
+      tl.set('#s3', { autoAlpha: 1, x: 1200, rotation: 8 }, 19.65);
+      tl.to('#s3', { x: 0, rotation: 0, duration: 0.5, ease: E }, 19.65);
+      tl.set('#s2', { autoAlpha: 0 }, 20.15);
+      tl.to('#linea3', { scaleX: 1, duration: 1.0, ease: M }, 20.0);
+      tl.fromTo('#cursore3', { x: 0 }, { x: 888, duration: 1.0, ease: M }, 20.0);
+      tl.to('#numeri3 .num', { opacity: 1, duration: 0.2, stagger: 0.05 }, 21.0);
+      tl.to('#scotti .barra', { scaleY: 1, duration: 0.45, stagger: 0.08, ease: 'back.out(1.4)' }, 21.4);
+      tl.to('#abbronzi .barra', { scaleY: 1, duration: 0.45, stagger: 0.08, ease: 'back.out(1.4)' }, 22.75);
+      tl.to('#s3', { scale: 1.04, x: -22, y: -40, duration: 3.15, ease: 'sine.inOut' }, 20.6);
 
-      // ── 4 · le barre si pareggiano nei sei tasselli uguali; poi le mezzelune e il test
-      tl.to('#s3', { autoAlpha: 0, y: -80, duration: 0.35, ease: U }, O + 24.6);
-      tl.set('#s4', { autoAlpha: 1 }, O + 24.7);
-      tl.from('#t4', { y: 60, opacity: 0, duration: 0.45, ease: E }, O + 24.75);
-      tl.to('#sei .tono', { scaleY: 1, duration: 0.45, stagger: 0.07, ease: 'back.out(1.5)' }, O + 25.0);
-      tl.to('#t4b', { opacity: 1, duration: 0.4 }, O + 27.0);
-      tl.to('#lunaS', { x: 0, opacity: 1, duration: 0.6, ease: E }, O + 28.6);
-      tl.to('#lunaD', { x: 0, opacity: 1, duration: 0.6, ease: E }, O + 28.75);
-      tl.to('#sei .tono', { y: -20, duration: 0.3, stagger: 0.05, yoyo: true, repeat: 1, ease: 'sine.inOut' }, O + 29.2);
-      tl.to('#firma', { opacity: 1, y: -10, duration: 0.5, ease: E }, O + 29.9);
-      tl.to('#s4', { scale: 1.03, x: -16, y: -30, duration: 7.5, ease: 'sine.inOut' }, O + 25.0);
-      tl.to({}, { duration: 0.01 }, 32.59);
+      // ── 4 · «Non giudica la tua pelle»: sei tasselli uguali
+      tl.to('#s3', { x: -1300, rotation: -10, duration: 0.45, ease: U }, 23.85);
+      tl.set('#s4', { autoAlpha: 1, x: 1200, rotation: 8 }, 23.85);
+      tl.to('#s4', { x: 0, rotation: 0, duration: 0.5, ease: E }, 23.85);
+      tl.set('#s3', { autoAlpha: 0 }, 24.35);
+      tl.to('#sei .tono', { scaleY: 1, duration: 0.4, stagger: 0.06, ease: 'back.out(1.5)' }, 24.3);
+      tl.to('#t4b', { opacity: 1, duration: 0.35 }, 25.8);
+      tl.to('#s4', { scale: 1.03, x: -16, y: -30, duration: 4.1, ease: 'sine.inOut' }, 24.4);
+
+      // ── 5 · LA SPINTA: «Scopri il tuo fototipo col test». I titoli saltano via, il cursore corre sui sei tasselli
+      //     sempre più piano come una ruota che si ferma, le mezzelune si chiudono di scatto, la firma col test pulsa
+      tl.to(['#t4', '#t4b'], { autoAlpha: 0, y: -70, duration: 0.3, ease: U, stagger: 0.05 }, 28.75);
+      tl.to('#s4', { scale: 1, x: 0, y: 0, duration: 0.5, ease: E }, 28.75);
+      tl.fromTo('#t5', { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'back.out(1.6)' }, 29.0);
+      tl.fromTo('#t5b', { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'back.out(2.2)', transformOrigin: '0% 50%' }, 30.2);
+      tl.set('#cursore', { autoAlpha: 1 }, 29.1);
+      [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3].forEach((k, i) => {
+        const t = 29.1 + 1.9 * Math.pow(i / 15, 1.6);
+        tl.set('#cursore', { x: k * 148 }, t);
+        tl.fromTo('#sei .tono:nth-child(' + (k + 1) + ')', { y: 0 }, { y: -26, duration: 0.09, yoyo: true, repeat: 1, ease: 'power2.out' }, t);
+      });
+      tl.fromTo('#cursore', { scale: 1 }, { scale: 1.12, duration: 0.15, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 50%' }, 31.05);
+      tl.to('#lunaS', { x: 0, opacity: 1, duration: 0.35, ease: 'back.out(2.4)' }, 29.4);
+      tl.to('#lunaD', { x: 0, opacity: 1, duration: 0.35, ease: 'back.out(2.4)' }, 29.5);
+      tl.fromTo('#lune', { rotation: 0 }, { rotation: 360, duration: 0.8, ease: 'power3.inOut', transformOrigin: '50% 50%' }, 29.9);
+      tl.to('#firma', { opacity: 1, y: -10, duration: 0.4, ease: E }, 30.4);
+      tl.fromTo('#cta', { scale: 1 }, { scale: 1.08, duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 50%' }, 31.4);
+      tl.to({}, { duration: 0.01 }, 33.39);
 
       window.__timelines = window.__timelines || {};
       window.__timelines['main'] = tl;

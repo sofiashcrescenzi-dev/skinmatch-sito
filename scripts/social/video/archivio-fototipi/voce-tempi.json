@@ -1,30 +1,36 @@
 {
- "durata": 29.92,
+ "durata": 31.07,
  "frasi": [
   {
    "testo": "Nel millenovecentosettantacinque un dermatologo di Boston, Thomas Fitzpatrick, mette in fila i tipi di pelle secondo come reagiscono al sole.",
    "s": 0,
-   "e": 9.2
+   "e": 8.75
   },
   {
    "testo": "All'inizio sono quattro. Poi la scala si allarga a sei, per contare anche le pelli più scure.",
-   "s": 9.38,
-   "e": 15.68
+   "s": 8.93,
+   "e": 14.91
   },
   {
    "testo": "Serviva a regolare una terapia con la luce, non a fare cosmetica.",
-   "s": 15.856,
-   "e": 20
+   "s": 15.6,
+   "e": 19.03
   },
   {
    "testo": "Oggi il tuo fototipo ti dice quanto ti scotti e quanto ti abbronzi.",
-   "s": 20.293,
-   "e": 24.64
+   "s": 19.84,
+   "e": 23.54
   },
   {
    "testo": "Non giudica la tua pelle: è il punto da cui parti per scegliere la protezione.",
-   "s": 24.8,
-   "e": 29.92
+   "s": 23.97,
+   "e": 28.5
+  },
+  {
+   "testo": "Scopri il tuo fototipo col test.",
+   "s": 28.85,
+   "e": 31.07
   }
- ]
+ ],
+ "nota": "tempi della voce al 105 %, letti sulle pause dell'audio"
 }
