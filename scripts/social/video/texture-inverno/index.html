@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* LA TEXTURE · CREMA, GEL O OLIO (Nanni, 17/12/2026), Skinmatch, 17:30. Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) al
+         105 %, testo di Mattia (lo rilegge Sofia).
+         Idea: un indicatore della texture, da «leggera» a «ricca», che resta in cima allo schermo mentre sotto cambia la
+         pelle. D'estate segna il gel; d'inverno resta lì, ed è l'errore. Poi si sposta sulla crema, e sull'olio per il corpo.
+         Gancio: la ripresa vera del dito che affonda nella crema e «Ti tira la pelle?», già scritto al fotogramma 0.
+         Si vede: sotto la guancia che tira, lo schema della pelle: col gel l'acqua se ne va, con la crema ricca resta.
+         Poi il viso con la crema e il palmo con l'olio, uno sopra l'altro. La svolta: «brilla ma tira» sul viso vero,
+         «disidratata, non grassa». Chiusura: i tre passi di Skinmatch (il test, i prodotti per te, dove comprarli) e la firma.
+         Lo stacco unico: la scala dei sei toni attraversa lo schermo in diagonale e lascia dietro di sé la scena dopo.
+         Riprese Pexels (fonti.json): olia danilevich, Michelle Leman, Mike Murray (due dalla stessa sessione), olia danilevich.
+         Niente marchi, prezzi o promesse; «disidratata, non grassa» è già nel sito. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F; --carta: #FFFDFB;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--cacao); }
+      .abs { position: absolute; }
+      .piena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .maschera { position: absolute; left: 0; top: 0; width: 2400px; height: 1920px; overflow: hidden; }
+      .dentro { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      .fasce { position: absolute; left: 0; top: 0; width: 1px; height: 1920px; }
+      .fasce i { position: absolute; top: 0; width: 72px; height: 1920px; }
+      .velo-su { position: absolute; left: 0; top: 0; width: 1080px; height: 820px; background: linear-gradient(180deg, rgba(46,28,21,.78) 0%, rgba(46,28,21,.45) 55%, rgba(46,28,21,0) 100%); }
+      .velo-giu { position: absolute; left: 0; bottom: 0; width: 1080px; height: 760px; background: linear-gradient(0deg, rgba(46,28,21,.7) 0%, rgba(46,28,21,0) 100%); }
+      .occhiello { font-weight: 700; font-size: 30px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f1); }
+      .titolo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; }
+      .chiaro { color: var(--latte); text-shadow: 0 2px 24px rgba(46,28,21,.45); }
+      .scheda { background: var(--carta); border-radius: 30px; box-shadow: 0 24px 60px rgba(46,28,21,.28); }
+      .pillola { display: inline-flex; align-items: center; gap: 14px; background: var(--carta); color: var(--cacao); border-radius: 999px; padding: 14px 30px 14px 20px; font-weight: 700; font-size: 40px; white-space: nowrap; box-shadow: 0 14px 34px rgba(46,28,21,.25); }
+      .pillola b { font-family: "Familjen Grotesk", sans-serif; }
+      .pillola span { font-weight: 400; color: var(--grigio); }
+      .tacca { width: 20px; height: 20px; border-radius: 50%; flex: none; }
+      .passo { position: absolute; left: 96px; width: 888px; height: 120px; display: flex; align-items: center; gap: 34px; }
+      .nodo { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 46px; color: var(--latte); flex: none; }
+      .passo .testo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 58px; letter-spacing: -0.02em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="31.6" data-width="1080" data-height="1920">
+
+      <!-- ── 0 · IL DITO NELLA CREMA: «Ti tira la pelle?» già scritto al fotogramma 0 ── -->
+      <div class="scena" id="s0" style="z-index:1">
+        <video id="v0" class="clip piena" src="assets/clip/crema-dito.mp4" data-start="0" data-duration="5.85" data-media-start="0" data-track-index="0" muted playsinline></video>
+        <div class="velo-su"></div>
+        <div class="velo-giu"></div>
+        <div class="abs occhiello" style="left:96px; top:226px">Skinmatch · la texture</div>
+        <div class="abs titolo chiaro" id="t0" style="left:96px; top:284px; width:888px; font-size:132px">Ti tira<br />la pelle?</div>
+        <div class="abs titolo chiaro" id="t0b" style="left:96px; top:580px; width:888px; font-size:62px; color:var(--f1); opacity:0">D'inverno, l'errore<br />è la texture dell'estate.</div>
+      </div>
+
+      <!-- ── 1 · LA PELLE CHE TIRA: col gel l'acqua se ne va, con la crema ricca resta ── -->
+      <div class="maschera" id="m1" style="z-index:2">
+        <div class="dentro" id="d1">
+          <video id="v1" class="clip piena" src="assets/clip/viso-tira.mp4" data-start="5.0" data-duration="7.65" data-media-start="0" data-track-index="1" muted playsinline></video>
+          <div class="velo-su"></div>
+          <div class="abs titolo chiaro" id="t1a" style="left:96px; top:330px; width:888px; font-size:96px; opacity:0">Un gel leggero?</div>
+          <div class="abs titolo" id="t1b" style="left:96px; top:436px; width:888px; font-size:96px; color:var(--f2); opacity:0">Non basta.</div>
+          <div class="abs titolo chiaro" id="t1c" style="left:96px; top:330px; width:888px; font-size:96px; opacity:0">Più ricca.</div>
+          <div class="abs titolo" id="t1d" style="left:96px; top:436px; width:888px; font-size:96px; color:var(--f2); opacity:0">L'acqua resta.</div>
+          <div class="abs scheda" id="schema" style="left:96px; top:1250px; width:888px; height:490px; overflow:hidden">
+            <div class="abs occhiello" style="left:44px; top:36px; color:var(--f5)">La pelle, da vicino</div>
+            <div class="abs" id="esito1" style="right:40px; top:26px; font-weight:700; font-size:34px; color:var(--f4); opacity:0">✕ l'acqua se ne va</div>
+            <div class="abs" id="esito2" style="right:40px; top:26px; font-weight:700; font-size:34px; color:var(--f5); opacity:0">✓ l'acqua resta</div>
+            <svg class="abs" style="left:0; top:0" width="888" height="490" viewBox="0 120 888 490">
+              <defs>
+                <path id="goccia" d="M0,-24 C9,-10 15,-2 15,7 A15,15 0 0 1 -15,7 C-15,-2 -9,-10 0,-24Z" />
+              </defs>
+              <!-- le cellule: tre file -->
+              <g id="cellule"></g>
+              <!-- lo strato di gel: sottile, trasparente -->
+              <rect id="gel" x="0" y="356" width="888" height="30" fill="rgba(190,222,230,.55)" stroke="#8FB3BE" stroke-width="3" stroke-dasharray="14 10" />
+              <!-- lo strato di crema ricca: spesso, pieno -->
+              <rect id="crema" x="0" y="300" width="888" height="86" rx="0" fill="#F6DDCC" stroke="#D29E78" stroke-width="4" />
+              <g id="gocce1"></g>
+              <g id="gocce2"></g>
+              <g id="frecce" stroke="#8FB3BE" stroke-width="6" stroke-linecap="round" fill="none"></g>
+            </svg>
+            <div class="abs" id="et-gel" style="left:44px; top:118px; font-weight:700; font-size:32px; color:#5E8794; opacity:0">gel leggero</div>
+            <div class="abs" id="et-crema" style="left:44px; top:118px; font-weight:700; font-size:32px; color:var(--f5); opacity:0">crema ricca</div>
+          </div>
+        </div>
+      </div>
+      <div class="fasce" id="f1" style="z-index:3"></div>
+
+      <!-- ── 2 · VISO E CORPO: la crema comoda sopra, l'olio sulla pelle umida sotto ── -->
+      <div class="maschera" id="m2" style="z-index:4">
+        <div class="dentro" id="d2">
+          <video id="v2" class="clip piena" src="assets/clip/viso-crema.mp4" data-start="11.85" data-duration="7.1" data-media-start="0" data-track-index="2" muted playsinline></video>
+          <div class="velo-su" style="height:520px"></div>
+          <div class="abs" id="pannello" style="left:0; top:960px; width:1080px; height:960px; overflow:hidden">
+            <div class="abs" id="pannello-in" style="left:0; top:0; width:1080px; height:960px; border-top:10px solid var(--latte)">
+              <video id="v3" class="clip" src="assets/clip/olio-palmo.mp4" data-start="14.2" data-duration="4.75" data-media-start="0.3" data-track-index="3" muted playsinline style="position:absolute; left:0; top:-970px; width:1080px; height:1920px; object-fit:cover"></video>
+            </div>
+          </div>
+          <div class="abs" id="tag-viso" style="left:96px; top:1480px; opacity:0"><div class="pillola"><b>Sul viso</b><span>crema comoda</span></div></div>
+          <div class="abs" id="tag-corpo" style="left:96px; top:1010px; opacity:0"><div class="pillola"><b>Sul corpo</b><span>olio</span></div></div>
+          <div class="abs" id="tag-umida" style="left:96px; top:1720px; opacity:0">
+            <div class="pillola" style="background:var(--cacao); color:var(--latte)">
+              <svg width="66" height="44" viewBox="-33 -26 66 46"><use href="#g-ic" x="-20" /><use href="#g-ic" x="0" y="-4" /><use href="#g-ic" x="20" /></svg>
+              <b>sulla pelle ancora umida</b>
+            </div>
+          </div>
+          <div class="abs" id="tag-doccia" style="left:96px; top:1620px; opacity:0"><div class="pillola" style="font-size:36px; padding:10px 26px"><span style="color:var(--cacao)">dopo la doccia</span></div></div>
+          <svg width="0" height="0" style="position:absolute"><defs><path id="g-ic" d="M0,-16 C6,-7 10,-1 10,5 A10,10 0 0 1 -10,5 C-10,-1 -6,-7 0,-16Z" fill="#CFE6EC" /></defs></svg>
+        </div>
+      </div>
+      <div class="fasce" id="f2" style="z-index:5"></div>
+
+      <!-- ── 3 · LA SVOLTA: brilla ma tira, disidratata e non grassa ── -->
+      <div class="maschera" id="m3" style="z-index:6">
+        <div class="dentro" id="d3">
+          <video id="v4" class="clip piena" src="assets/clip/brilla-tira.mp4" data-start="18.2" data-duration="5.6" data-media-start="0" data-track-index="4" muted playsinline></video>
+          <div class="velo-su" style="height:560px"></div>
+          <div class="abs titolo chiaro" id="t3" style="left:96px; top:250px; width:888px; font-size:96px; opacity:0">Brilla <span style="color:var(--f2)">ma tira?</span></div>
+          <!-- «brilla»: un anello sulla guancia con i raggi -->
+          <svg class="abs" id="pin-brilla" style="left:390px; top:740px; opacity:0" width="260" height="260" viewBox="-130 -130 260 260">
+            <circle r="70" fill="none" stroke="#FAF6F4" stroke-width="6" />
+            <g id="raggi" stroke="#FAF6F4" stroke-width="6" stroke-linecap="round">
+              <line x1="0" y1="-96" x2="0" y2="-122" /><line x1="68" y1="-68" x2="86" y2="-86" /><line x1="96" y1="0" x2="122" y2="0" />
+              <line x1="-68" y1="-68" x2="-86" y2="-86" /><line x1="-96" y1="0" x2="-122" y2="0" />
+            </g>
+          </svg>
+          <div class="abs" id="et-brilla" style="left:640px; top:830px; opacity:0"><div class="pillola"><b>brilla</b></div></div>
+          <!-- «tira»: due frecce che si allontanano lungo la mascella -->
+          <svg class="abs" id="pin-tira" style="left:290px; top:1050px; opacity:0" width="560" height="80" viewBox="0 0 560 80">
+            <g stroke="#FAF6F4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <g id="freccia-s"><line x1="250" y1="40" x2="40" y2="40" /><polyline points="72,14 40,40 72,66" /></g>
+              <g id="freccia-d"><line x1="310" y1="40" x2="520" y2="40" /><polyline points="488,14 520,40 488,66" /></g>
+            </g>
+          </svg>
+          <div class="abs" id="et-tira" style="left:700px; top:1140px; opacity:0"><div class="pillola"><b>tira</b></div></div>
+          <div class="abs scheda" id="verdetto" style="left:96px; top:1350px; width:888px; height:430px; opacity:0">
+            <div class="abs occhiello" style="left:48px; top:46px; color:var(--f5)">Può essere</div>
+            <div class="abs titolo" id="v-dis" style="left:48px; top:100px; font-size:118px">disidratata,</div>
+            <div class="abs titolo" id="v-grassa" style="left:48px; top:236px; font-size:118px; color:var(--f4); opacity:0">non grassa.</div>
+          </div>
+        </div>
+      </div>
+      <div class="fasce" id="f3" style="z-index:7"></div>
+
+      <!-- ── 4 · LA CHIUSURA: il test, i prodotti per te, dove comprarli ── -->
+      <div class="maschera" id="m4" style="z-index:8">
+        <div class="dentro" id="d4" style="background:var(--latte)">
+          <div class="abs occhiello" style="left:96px; top:226px; color:var(--f5)">Su Skinmatch</div>
+          <div class="abs titolo" id="t4" style="left:96px; top:284px; width:888px; font-size:110px; opacity:0">Scopri che<br />pelle hai</div>
+          <div class="abs titolo" id="t4b" style="left:96px; top:508px; width:888px; font-size:110px; color:var(--f5); opacity:0">col test.</div>
+          <div class="abs" id="filo" style="left:142px; top:830px; width:8px; height:390px"></div>
+          <div class="passo" id="p1" style="top:760px; opacity:0"><div class="nodo" style="background:var(--f3)">1</div><div class="testo">Il test della pelle</div></div>
+          <div class="passo" id="p2" style="top:960px; opacity:0"><div class="nodo" style="background:var(--f4)">2</div><div class="testo">I prodotti giusti per te</div></div>
+          <div class="passo" id="p3" style="top:1160px; opacity:0"><div class="nodo" style="background:var(--f6)">3</div><div class="testo">E dove comprarli</div></div>
+          <div class="abs" id="firma" style="left:0; top:1480px; width:1080px; text-align:center; opacity:0">
+            <img src="assets/logo.svg" alt="Skinmatch" style="width:440px" />
+            <div><div id="cta" style="display:inline-block; font-weight:700; font-size:44px; margin-top:30px; color:var(--latte); background:var(--cacao); padding:16px 34px; border-radius:999px">Fai il test · Link in bio</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="fasce" id="f4" style="z-index:9"></div>
+
+      <!-- ── L'INDICATORE DELLA TEXTURE: grande in basso nella prima scena, poi resta in cima fino alla svolta ── -->
+      <div class="abs scheda" id="indice" style="left:96px; top:1440px; width:888px; height:236px; z-index:20">
+        <div class="abs" style="left:40px; top:30px; height:56px; width:400px">
+          <div class="abs" id="estate" style="left:0; top:0; display:flex; align-items:center; gap:14px">
+            <svg width="52" height="52" viewBox="-26 -26 52 52"><circle r="10" fill="#D29E78" /><g stroke="#D29E78" stroke-width="4" stroke-linecap="round"><line y1="-15" y2="-22" /><line y1="15" y2="22" /><line x1="-15" x2="-22" /><line x1="15" x2="22" /><line x1="-11" y1="-11" x2="-16" y2="-16" /><line x1="11" y1="11" x2="16" y2="16" /><line x1="-11" y1="11" x2="-16" y2="16" /><line x1="11" y1="-11" x2="16" y2="-16" /></g></svg>
+            <span class="titolo" style="font-size:42px">Estate</span>
+          </div>
+          <div class="abs" id="inverno" style="left:0; top:0; display:flex; align-items:center; gap:14px; opacity:0">
+            <svg width="52" height="52" viewBox="-26 -26 52 52"><g stroke="#7FA3B0" stroke-width="4" stroke-linecap="round"><line y1="-22" y2="22" /><line x1="-19" y1="-11" x2="19" y2="11" /><line x1="-19" y1="11" x2="19" y2="-11" /><polyline points="-6,-17 0,-11 6,-17" fill="none" /><polyline points="-6,17 0,11 6,17" fill="none" /></g></svg>
+            <span class="titolo" style="font-size:42px">Inverno</span>
+          </div>
+        </div>
+        <div class="abs" style="right:40px; top:40px; font-size:32px; color:var(--grigio)">texture: leggera → ricca</div>
+        <div class="abs" style="left:56px; top:120px; width:776px; height:18px; border-radius:9px; background: linear-gradient(90deg, #D9ECF0 0%, #F6DDCC 45%, #D29E78 75%, #A8714E 100%)"></div>
+        <div class="abs titolo" style="left:56px; top:160px; width:0; font-size:40px"><span style="position:absolute; left:-4px">Gel</span></div>
+        <div class="abs titolo" style="left:444px; top:160px; width:0; font-size:40px"><span style="position:absolute; left:-68px">Crema</span></div>
+        <div class="abs titolo" style="left:832px; top:160px; width:0; font-size:40px"><span style="position:absolute; left:-62px">Olio</span></div>
+        <!-- il segno: un cerchio sul binario, con l'etichetta sopra -->
+        <div class="abs" id="segno" style="left:30px; top:103px; width:52px; height:52px; border-radius:50%; background:var(--carta); border:8px solid var(--cacao)"></div>
+        <div class="abs" id="segno2" style="left:806px; top:103px; width:52px; height:52px; border-radius:50%; background:var(--carta); border:8px solid var(--cacao); opacity:0"></div>
+        <div class="abs" id="nota-errore" style="left:96px; top:-78px; opacity:0"><div class="pillola" style="background:var(--f4); color:var(--latte); font-size:34px; padding:10px 24px">come d'estate?</div></div>
+      </div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.25" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // TEMPI: voce-tempi.json + 0,25 s (voce al 105 %). Pause vere della voce (rilevate sull'audio, già spostate):
+      // «Ti tira la pelle?» 0,33-1,27 · «D'inverno» 1,65 · «…dell'estate» fino a 5,17 | «Un gel leggero» 5,77 · «sulla pelle
+      // che tira» fino a 7,81 · «spesso non basta» 8,07 · «serve qualcosa di più ricco» 9,39 · «che trattenga l'acqua» 10,57-11,83
+      // | «Sul viso» 12,46 · «Sul corpo» 14,32 · «magari un olio» 14,92 · «sulla pelle ancora umida» 16,20 · «dopo la doccia»
+      // 17,3-18,21 | «E se la pelle brilla ma tira» 18,79-20,55 · «può essere disidratata» 20,93 · «non grassa» 22,39-23,19
+      // | «Scopri che pelle hai col test di Skinmatch» 23,63-25,95 · «da lì ti consigliamo» 26,36 · «i prodotti giusti per te»
+      // 26,93-28,75. Ogni stacco cade in una pausa.
+      const TONI = ['#F6DDCC', '#EBC3A6', '#D29E78', '#A8714E', '#7B4B33', '#4A2C1F'];
+      // le sei fasce davanti a ogni maschera (dal tono più chiaro, il primo che entra, al più scuro, attaccato alla scena)
+      ['f1', 'f2', 'f3', 'f4'].forEach((id) => { const g = document.getElementById(id); TONI.forEach((c, k) => { const i = document.createElement('i'); i.style.left = (-432 + k * 72) + 'px'; i.style.background = c; g.appendChild(i); }); });
+      // lo schema della pelle: tre file di cellule e due giri di gocce
+      const NS = 'http://www.w3.org/2000/svg';
+      const cel = document.getElementById('cellule');
+      [[396, 0], [462, 60], [528, 0]].forEach(([y, sh], r) => { for (let k = -1; k < 8; k++) { const q = document.createElementNS(NS, 'rect'); q.setAttribute('x', k * 120 + sh + 4); q.setAttribute('y', y); q.setAttribute('width', 112); q.setAttribute('height', 58); q.setAttribute('rx', 22); q.setAttribute('fill', TONI[r]); q.setAttribute('class', 'cel'); cel.appendChild(q); } });
+      const gocce = (id, xs) => { const g = document.getElementById(id); xs.forEach((x) => { const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#goccia'); u.setAttribute('x', x); u.setAttribute('y', 430); u.setAttribute('fill', '#CFE6EC'); u.setAttribute('stroke', '#7FA3B0'); u.setAttribute('stroke-width', 3); g.appendChild(u); }); };
+      gocce('gocce1', [120, 300, 470, 640, 790]);
+      gocce('gocce2', [200, 380, 560, 730]);
+      const fr = document.getElementById('frecce');
+      [340, 660].forEach((x) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M${x},300 L${x},200 M${x - 20},222 L${x},200 L${x + 20},222`); p.setAttribute('class', 'fr'); fr.appendChild(p); });
+      // il filo della chiusura: sei segmenti, uno per tono
+      const filo = document.getElementById('filo');
+      TONI.forEach((c, k) => { const s = document.createElement('div'); s.className = 'seg'; s.style.cssText = `position:absolute; left:0; top:${k * 65}px; width:8px; height:66px; background:${c}`; filo.appendChild(s); });
+
+      const tl = gsap.timeline({ paused: true });
+      const E = 'power3.out', M = 'power2.inOut';
+      // le maschere sono inclinate (skewX) e scorrono da destra a sinistra; il contenuto fa il movimento opposto e resta fermo
+      const DA = 1850, A = -450, OR = '0px 960px';
+      ['m1', 'm2', 'm3', 'm4'].forEach((m, k) => {
+        gsap.set('#' + m, { x: DA, skewX: -20, transformOrigin: OR });
+        gsap.set('#d' + (k + 1), { x: -DA, skewX: 20, transformOrigin: OR });
+        gsap.set('#f' + (k + 1), { x: DA, skewX: -20, transformOrigin: OR });
+      });
+      // la scena dopo esiste solo dal suo passaggio, quella prima sparisce quando è coperta del tutto
+      gsap.set('#d1, #d2, #d3, #d4', { visibility: 'hidden' });
+      const prima = ['#s0', '#d1', '#d2', '#d3'];
+      const passaggio = (k, t) => {
+        tl.set('#d' + k, { visibility: 'visible' }, t);
+        tl.set(prima[k - 1], { visibility: 'hidden' }, t + 0.82);
+        tl.to('#m' + k, { x: A, duration: 0.8, ease: M }, t);
+        tl.to('#d' + k, { x: -A, duration: 0.8, ease: M }, t);
+        tl.to('#f' + k, { x: A, duration: 0.8, ease: M }, t);
+      };
+      gsap.set('#gel', { scaleX: 0, transformOrigin: '0px 0px' });
+      gsap.set('#crema', { scaleX: 0, transformOrigin: '0px 0px' });
+      gsap.set('#gocce1 use, #gocce2 use', { scale: 0, transformOrigin: '50% 50%' });
+      gsap.set('#frecce .fr', { opacity: 0 });
+      gsap.set('#cellule .cel', { opacity: 0 });
+      gsap.set('#filo .seg', { scaleY: 0, transformOrigin: '50% 0%' });
+      gsap.set('#v3', { y: 0 });
+      gsap.set('#pannello-in', { y: 960 });
+
+      // ── 0 · il dito nella crema; l'indicatore è già in basso, sul gel d'estate
+      tl.fromTo('#t0', { scale: 1.04, transformOrigin: '0% 50%' }, { scale: 1, duration: 0.5, ease: E }, 0);
+      tl.to('#estate', { opacity: 0, y: -30, duration: 0.25 }, 1.6);
+      tl.fromTo('#inverno', { y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 1.7);
+      tl.to('#t0b', { opacity: 1, duration: 0.35 }, 2.4);
+      // «la stessa texture dell'estate»: il segno resta sul gel e trema, ed è l'errore
+      tl.fromTo('#nota-errore', { y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 3.65);
+      tl.to('#segno', { x: 10, duration: 0.06, yoyo: true, repeat: 7, ease: 'none' }, 3.9);
+      tl.to('#segno', { borderColor: '#A8714E', duration: 0.2 }, 3.9);
+      // lo stacco: le fasce passano, l'indicatore sale in cima e resta lì
+      passaggio(1, 5.0);
+      tl.to('#nota-errore', { opacity: 0, duration: 0.2 }, 5.0);
+      tl.to('#indice', { y: -1300, scale: 0.8, transformOrigin: '50% 0%', duration: 0.8, ease: M }, 5.0);
+
+      // ── 1 · lo schema: il gel sottile, l'acqua che scappa; poi la crema ricca, l'acqua che resta
+      tl.to('#t1a', { opacity: 1, duration: 0.3 }, 5.8);
+      tl.from('#schema', { y: 120, opacity: 0, duration: 0.5, ease: E }, 5.55);
+      tl.to('#cellule .cel', { opacity: 1, duration: 0.25, stagger: 0.015 }, 5.7);
+      tl.to('#gocce1 use', { scale: 1, duration: 0.3, stagger: 0.06, ease: 'back.out(2)' }, 6.1);
+      tl.to('#gel', { scaleX: 1, duration: 0.5, ease: E }, 6.0);
+      tl.to('#et-gel', { opacity: 1, duration: 0.25 }, 6.2);
+      // «sulla pelle che tira»: le cellule si stringono
+      tl.to('#cellule', { scaleY: 0.92, transformOrigin: '50% 100%', duration: 0.4 }, 7.0);
+      // le gocce salgono, passano il gel e se ne vanno
+      tl.to('#gocce1 use', { y: -330, opacity: 0, duration: 1.0, stagger: 0.08, ease: 'power2.in' }, 7.4);
+      tl.to('#frecce .fr', { opacity: 1, duration: 0.2 }, 7.6);
+      tl.to('#frecce', { y: -40, duration: 0.6, ease: 'none' }, 7.6);
+      tl.to('#esito1', { opacity: 1, duration: 0.25 }, 8.05);
+      tl.to('#t1b', { opacity: 1, duration: 0.25 }, 8.07);
+      // «serve qualcosa di più ricco»: la crema copre il gel, il segno va sulla crema
+      tl.to('#frecce .fr', { opacity: 0, duration: 0.2 }, 9.2);
+      tl.to('#t1a, #t1b, #esito1, #et-gel', { opacity: 0, duration: 0.2 }, 9.25);
+      tl.to('#t1c', { opacity: 1, duration: 0.3 }, 9.4);
+      tl.to('#crema', { scaleX: 1, duration: 0.6, ease: E }, 9.4);
+      tl.to('#et-crema', { opacity: 1, duration: 0.25 }, 9.7);
+      tl.to('#cellule', { scaleY: 1, duration: 0.4 }, 9.6);
+      tl.to('#segno', { x: 388, borderColor: '#2E1C15', duration: 0.6, ease: M }, 9.4);
+      // «che trattenga l'acqua»: le gocce nuove salgono, battono sotto la crema e restano
+      tl.to('#gocce2 use', { scale: 1, duration: 0.3, stagger: 0.06, ease: 'back.out(2)' }, 9.9);
+      tl.to('#gocce2', { y: -40, duration: 0.3, ease: 'power2.out' }, 10.55);
+      tl.to('#gocce2', { y: -22, duration: 0.35, ease: 'bounce.out' }, 10.85);
+      tl.to('#esito2', { opacity: 1, duration: 0.25 }, 10.57);
+      tl.to('#t1d', { opacity: 1, duration: 0.3 }, 10.6);
+
+      // ── 2 · viso e corpo
+      passaggio(2, 11.85);
+      tl.fromTo('#tag-viso', { x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 12.5);
+      // «Sul corpo»: il viso sale, da sotto entra il palmo con l'olio; un secondo segno sull'olio
+      tl.to('#v2', { y: -380, duration: 0.65, ease: M }, 14.15);
+      tl.to('#pannello-in', { y: 0, duration: 0.65, ease: M }, 14.15);
+      tl.to('#tag-viso', { y: -660, duration: 0.65, ease: M }, 14.15);
+      tl.fromTo('#tag-corpo', { x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 14.85);
+      tl.fromTo('#segno2', { scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 14.95);
+      tl.fromTo('#tag-umida', { y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 16.2);
+      tl.to('#tag-doccia', { opacity: 1, duration: 0.3 }, 17.3);
+
+      // ── 3 · la svolta: l'indicatore se ne va, sul viso vero «brilla» e «tira»
+      passaggio(3, 18.2);
+      tl.to('#indice', { y: -1700, duration: 0.6, ease: 'power2.in' }, 18.2);
+      tl.to('#t3', { opacity: 1, duration: 0.3 }, 18.85);
+      tl.fromTo('#pin-brilla', { scale: 0.4, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, 19.35);
+      tl.fromTo('#raggi', { scale: 0.7, transformOrigin: '0px 0px' }, { scale: 1.08, duration: 0.3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 19.6);
+      tl.fromTo('#et-brilla', { x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 19.45);
+      tl.to('#pin-tira', { opacity: 1, duration: 0.2 }, 20.05);
+      tl.fromTo('#freccia-s', { x: 60 }, { x: 0, duration: 0.45, ease: E }, 20.05);
+      tl.fromTo('#freccia-d', { x: -60 }, { x: 0, duration: 0.45, ease: E }, 20.05);
+      tl.fromTo('#et-tira', { x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: E }, 20.15);
+      tl.fromTo('#verdetto', { y: 140 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 20.8);
+      tl.fromTo('#v-grassa', { y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: E }, 22.35);
+
+      // ── 4 · la chiusura: i tre passi, il filo dei sei toni, la firma
+      passaggio(4, 22.95);
+      tl.fromTo('#t4', { y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, 23.65);
+      tl.fromTo('#t4b', { y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 24.9);
+      tl.fromTo('#p1', { x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 25.0);
+      tl.to(gsap.utils.toArray('#filo .seg').slice(0, 3), { scaleY: 1, duration: 0.18, stagger: 0.12, ease: 'none' }, 26.4);
+      tl.fromTo('#p2', { x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 26.9);
+      tl.to(gsap.utils.toArray('#filo .seg').slice(3), { scaleY: 1, duration: 0.18, stagger: 0.12, ease: 'none' }, 27.3);
+      tl.fromTo('#p3', { x: -40 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 27.85);
+      tl.fromTo('#firma', { y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: E }, 28.6);
+      tl.fromTo('#cta', { scale: 1 }, { scale: 1.08, duration: 0.22, yoyo: true, repeat: 3, ease: 'sine.inOut', transformOrigin: '50% 50%' }, 29.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['main'] = tl;
+    </script>
+  </body>
+</html>

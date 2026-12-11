@@ -1,0 +1,30 @@
+{
+ "durata": 28.495,
+ "frasi": [
+  {
+   "testo": "Ti tira la pelle? D'inverno, l'errore è usare la stessa texture dell'estate.",
+   "s": 0.0,
+   "e": 5.41
+  },
+  {
+   "testo": "Un gel leggero, sulla pelle che tira, spesso non basta: serve qualcosa di più ricco, che trattenga l'acqua.",
+   "s": 5.46,
+   "e": 11.505
+  },
+  {
+   "testo": "Sul viso, una crema comoda. Sul corpo, magari un olio, sulla pelle ancora umida dopo la doccia.",
+   "s": 11.714,
+   "e": 17.981
+  },
+  {
+   "testo": "E se la pelle brilla ma tira, può essere disidratata, non grassa.",
+   "s": 18.248,
+   "e": 22.857
+  },
+  {
+   "testo": "Scopri che pelle hai col test di Skinmatch: da lì ti consigliamo i prodotti giusti per te.",
+   "s": 23.06,
+   "e": 28.495
+  }
+ ]
+}
