@@ -1,0 +1,25 @@
+{
+ "durata": 25.36,
+ "frasi": [
+  {
+   "testo": "Sulla pelle di tutti vive un lievito che si chiama Malassezia. Fra le cose che produce c'è l'acido azelaico.",
+   "s": 0,
+   "e": 7.28
+  },
+  {
+   "testo": "Dove il lievito cresce, a volte la pelle schiarisce un po': da lì i ricercatori hanno cominciato a studiare questa molecola.",
+   "s": 7.424,
+   "e": 14.96
+  },
+  {
+   "testo": "Oggi la trovi in alcuni prodotti per il viso, e in etichetta la riconosci così: Azelaic acid.",
+   "s": 15.12,
+   "e": 21.84
+  },
+  {
+   "testo": "Per qualsiasi dubbio sulla tua pelle, chiedi a un medico.",
+   "s": 22,
+   "e": 25.36
+  }
+ ]
+}

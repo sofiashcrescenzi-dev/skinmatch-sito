@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* LA LEZIONE ILLUSTRATA · L'ACIDO AZELAICO (Nanni, 13/12/2026), Skinmatch, 17:30. Voce di Skinmatch (yFIyzPMCVx0YH40nkloP),
+         testo di Mattia (lo rilegge Sofia). Idea: la lezione dentro la pelle, un disegno che diventa il successivo.
+         La sezione della pelle coi lieviti sulla superficie -> la camera entra in un lievito -> ne escono le molecole ->
+         una diventa la formula vera dell'acido azelaico (HOOC-(CH2)7-COOH, nove carboni, disegnata a tratti) -> la catena si
+         stende e diventa la riga dell'etichetta, dove si accende «Azelaic acid» -> le due mezzelune del marchio.
+         Disegni vettoriali (nitidi a ogni ingrandimento), niente prodotti né marche, niente promesse. Nessuna foto. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--latte); background: var(--cacao); }
+      #mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 300px; width: 780px; }
+      .occhiello { font-weight: 700; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f2); margin-bottom: 20px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 92px; line-height: 1.02; letter-spacing: -0.03em; }
+      .riga { display: block; }
+      .cartello { position: absolute; padding: 12px 22px 14px; background: var(--latte); color: var(--cacao); font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 48px; letter-spacing: -0.02em; border-radius: 6px; white-space: nowrap; }
+      .nota { font-weight: 700; font-size: 40px; color: var(--f1); }
+      #etichetta { position: absolute; left: 120px; top: 720px; width: 840px; background: var(--latte); border-radius: 10px; padding: 44px 48px 52px; color: var(--cacao); }
+      #etichetta .testa { font-weight: 700; font-size: 30px; letter-spacing: 0.12em; color: var(--grigio); }
+      #etichetta .barra { height: 22px; border-radius: 11px; background: #E3D6CE; margin-top: 22px; transform-origin: left center; }
+      #inci { position: relative; display: inline-block; margin-top: 26px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -0.02em; }
+      #evid { position: absolute; left: -14px; right: -14px; top: 10px; bottom: 4px; background: var(--f2); border-radius: 6px; transform-origin: left center; z-index: 0; }
+      #inci span { position: relative; z-index: 1; }
+      #lune { position: absolute; left: 340px; top: 760px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1220px; width: 840px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1290px; width: 840px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #t1, #t2, #t3, #tm, #tz, #ts, #tf, #etichetta, #lune, #firma, #macchia, #formula, .mol, #nmal { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="27.6" data-width="1080" data-height="1920">
+      <div id="mondo">
+        <!-- la sezione della pelle: superficie ondulata, tre strati nei toni dei fototipi -->
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path d="M-400 1110 C -200 1080, 0 1140, 200 1105 S 600 1075, 800 1110 S 1200 1140, 1480 1100 L 1480 2600 L -400 2600 Z" fill="#EBC3A6" />
+          <path d="M-400 1150 C -200 1120, 0 1180, 200 1145 S 600 1115, 800 1150 S 1200 1180, 1480 1140 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+          <path d="M-400 1380 C -150 1350, 100 1420, 340 1385 S 780 1350, 1000 1395 S 1300 1420, 1480 1380 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+          <path d="M-400 1700 C -100 1670, 200 1740, 500 1700 S 1000 1670, 1480 1710 L 1480 2600 L -400 2600 Z" fill="#7B4B33" />
+          <!-- le cellule dell'epidermide, appena accennate -->
+          <g fill="none" stroke="#C08C66" stroke-width="3" opacity="0.6">
+            <path d="M-100 1220 h1300 M-100 1290 h1300" stroke-dasharray="70 18" />
+          </g>
+          <!-- la zona che schiarisce -->
+          <ellipse id="macchia" cx="760" cy="1120" rx="260" ry="80" fill="#F6DDCC" />
+        </svg>
+        <!-- i lieviti: ovali con la gemma da un lato sola (come la Malassezia al microscopio), seduti sulla superficie -->
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="lieviti">
+          <defs>
+            <g id="lievito">
+              <ellipse cx="0" cy="0" rx="30" ry="21" fill="#FAF6F4" stroke="#7B4B33" stroke-width="4" />
+              <ellipse cx="33" cy="-6" rx="12" ry="9" fill="#FAF6F4" stroke="#7B4B33" stroke-width="4" />
+              <circle cx="-6" cy="2" r="6" fill="#EBC3A6" />
+            </g>
+          </defs>
+          <use href="#lievito" x="60" y="1086" transform="rotate(-8 60 1086)" />
+          <use href="#lievito" x="190" y="1092" transform="rotate(12 190 1092)" />
+          <use href="#lievito" x="330" y="1078" transform="rotate(-20 330 1078)" />
+          <use href="#lievito" x="430" y="1084" transform="rotate(6 430 1084)" />
+          <g id="eroe" transform="translate(540 1080)"><use href="#lievito" x="0" y="0" /></g>
+          <use href="#lievito" x="660" y="1083" transform="rotate(-6 660 1083)" />
+          <use href="#lievito" x="780" y="1090" transform="rotate(15 780 1090)" />
+          <use href="#lievito" x="900" y="1088" transform="rotate(-12 900 1088)" />
+          <use href="#lievito" x="1020" y="1080" transform="rotate(8 1020 1080)" />
+          <!-- le molecole che escono dal lievito: piccole catene a zigzag -->
+          <g fill="none" stroke="#F6DDCC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path class="mol" id="m1" d="M520 1060 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6" />
+            <path class="mol" id="m2" d="M540 1060 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6" />
+            <path class="mol" id="m3" d="M555 1060 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6" />
+            <path class="mol" id="m4" d="M530 1060 l8 -6 l8 6 l8 -6 l8 6 l8 -6 l8 6" />
+          </g>
+        </svg>
+      </div>
+      <div class="cartello" id="nmal" style="left: 380px; top: 860px">Malassezia</div>
+
+      <!-- la formula: HOOC-(CH2)7-COOH, nove carboni, otto legami fra loro; le doppie verso l'alto -->
+      <svg id="formula" width="1080" height="1920" viewBox="0 0 1080 1920">
+        <g fill="none" stroke="#FAF6F4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+          <path class="tr" d="M150 960 L240 908 L330 960 L420 908 L510 960 L600 908 L690 960 L780 908 L870 960" pathLength="1" />
+          <path class="tr" d="M150 960 L150 856 M166 960 L166 868" pathLength="1" />
+          <path class="tr" d="M150 960 L76 1004" pathLength="1" />
+          <path class="tr" d="M870 960 L870 856 M854 960 L854 868" pathLength="1" />
+          <path class="tr" d="M870 960 L944 1004" pathLength="1" />
+        </g>
+        <g font-family="Familjen Grotesk" font-weight="700" font-size="56" fill="#F6DDCC" text-anchor="middle">
+          <text class="at" x="158" y="838">O</text><text class="at" x="40" y="1036">HO</text>
+          <text class="at" x="862" y="838">O</text><text class="at" x="986" y="1036">OH</text>
+        </g>
+      </svg>
+
+      <!-- le battute scritte -->
+      <div class="t" id="t1"><div class="occhiello">Lezione · gli attivi</div><div class="grande"><span class="riga">Un lievito</span><span class="riga">della tua pelle</span><span class="riga">ha suggerito</span><span class="riga" style="color: var(--f2)">un attivo.</span></div></div>
+      <div class="t" id="tm"><div class="grande"><span class="riga">Vive sulla pelle</span><span class="riga" style="color: var(--f2)">di tutti.</span></div></div>
+      <div class="t" id="t2"><div class="grande"><span class="riga">Dove cresce,</span><span class="riga" style="color: var(--f2)">a volte la pelle</span><span class="riga" style="color: var(--f2)">schiarisce un po'.</span></div></div>
+      <div class="t" id="tz"><div class="occhiello">Da qui sono partiti i ricercatori</div><div class="grande"><span class="riga">Acido</span><span class="riga" style="color: var(--f2)">azelaico</span></div></div>
+      <div class="t" id="t3"><div class="grande"><span class="riga">In etichetta</span><span class="riga" style="color: var(--f2)">lo riconosci così.</span></div></div>
+
+      <div id="etichetta">
+        <div class="testa">INGREDIENTS</div>
+        <div class="barra" style="width: 92%"></div>
+        <div class="barra" style="width: 76%"></div>
+        <div id="inci"><div id="evid"></div><span>Azelaic acid</span></div>
+        <div class="barra" style="width: 84%"></div>
+        <div class="barra" style="width: 58%"></div>
+      </div>
+
+      <!-- la chiusura: le due mezzelune del marchio si ricompongono -->
+      <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+        <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+        <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+      </svg>
+      <div class="t" id="ts" style="top: 300px"><div class="grande" style="font-size: 76px"><span class="riga">Per qualsiasi dubbio</span><span class="riga">sulla tua pelle,</span><span class="riga" style="color: var(--f2)">chiedi a un medico.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto">Test gratuito · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.25" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // TEMPI: voce-tempi.json +0,25 s. Frasi: 0-7,28 · 7,42-14,96 · 15,12-21,84 · 22,0-25,36.
+      gsap.set("#striscia i", { scaleX: 0 });
+      gsap.set("#formula .tr", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+      gsap.set("#formula .at", { opacity: 0 });
+      gsap.set("#etichetta .barra", { scaleX: 0 });
+      gsap.set("#evid", { scaleX: 0 });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.5, ease: E, stagger: 0.07 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, t);
+
+      // --- fotogramma 0: il gancio scritto e la pelle coi lieviti, vista larga; la camera scende piano
+      tl.set("#t1", { autoAlpha: 1 }, 0);
+      tl.set("#mondo", camera(1.0, 540, 1100, 540, 1300), 0);
+      tl.to("#mondo", { ...camera(1.25, 540, 1090, 540, 1250), duration: 2.6, ease: S }, 0);
+      tl.to("#lieviti use", { y: "-=6", duration: 0.6, yoyo: true, repeat: 5, ease: S, stagger: 0.12 }, 0.2);
+      // «si chiama Malassezia»: il gancio esce, la camera stringe sul lievito, il cartello
+      esce("#t1", 2.2);
+      entra("#tm", 2.45);
+      tl.to("#mondo", { ...camera(3.2, 540, 1080, 540, 1150), duration: 1.0, ease: M }, 2.7);
+      tl.fromTo("#nmal", { autoAlpha: 0, y: 30, scale: 0.8 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2)" }, 3.2);
+      tl.to("#eroe", { scale: 1.12, duration: 0.3, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 50%" }, 3.6);
+      // «fra le cose che produce c'è l'acido azelaico»: ne escono le molecole
+      esce("#tm", 5.3);
+      tl.to("#nmal", { autoAlpha: 0, y: -30, duration: 0.3 }, 5.6);
+      ["#m1", "#m2", "#m3", "#m4"].forEach((m, i) => {
+        tl.fromTo(m, { autoAlpha: 0, x: 0, y: 0, rotation: 0 }, { autoAlpha: 1, x: [-60, -10, 50, 25][i], y: [-70, -110, -80, -140][i], rotation: [-30, 10, 25, -10][i], duration: 1.2, ease: "power2.out", transformOrigin: "50% 50%" }, 5.6 + i * 0.18);
+      });
+      tl.to("#mondo", { ...camera(3.6, 540, 1040, 540, 1150), duration: 1.6, ease: S }, 5.6);
+
+      // --- 7,7 «dove il lievito cresce, a volte la pelle schiarisce un po'»: la camera si allarga, la macchia chiara si apre
+      tl.to("#mondo", { ...camera(1.3, 700, 1110, 540, 1200), duration: 0.9, ease: M }, 7.55);
+      tl.to(".mol", { autoAlpha: 0, duration: 0.3 }, 7.55);
+      entra("#t2", 8.0);
+      tl.fromTo("#macchia", { autoAlpha: 0, scale: 0.2, transformOrigin: "760px 1120px" }, { autoAlpha: 0.9, scale: 1, duration: 1.6, ease: E }, 8.6);
+      tl.to("#mondo", { ...camera(1.45, 740, 1110, 540, 1200), duration: 2.6, ease: S }, 8.5);
+
+      // --- 11,6 «da lì i ricercatori hanno cominciato a studiare questa molecola»: la formula si disegna
+      esce("#t2", 11.3);
+      // la pelle resta sotto, larga: la formula sale dal lievito e riempie il cielo sopra
+      tl.to("#mondo", { ...camera(1.0, 540, 1080, 540, 1460), duration: 0.8, ease: M }, 11.3);
+      tl.to("#mondo", { ...camera(1.06, 600, 1090, 540, 1440), duration: 4.0, ease: S }, 12.1);
+      tl.set("#formula", { autoAlpha: 1 }, 11.7);
+      tl.to("#formula .tr", { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "power2.out", stagger: 0.22 }, 11.75);
+      tl.to("#formula .at", { opacity: 1, duration: 0.3, stagger: 0.12 }, 12.6);
+      entra("#tz", 12.2);
+      tl.fromTo("#formula", { y: 380, scale: 0.4, rotation: -8, transformOrigin: "540px 960px" }, { y: 0, scale: 1, rotation: 0, duration: 1.1, ease: E }, 11.6);
+      tl.to("#formula", { y: -24, rotation: 1.5, duration: 2.2, ease: S, transformOrigin: "540px 960px" }, 12.7);
+
+      // --- 15,4 «oggi la trovi in alcuni prodotti per il viso...»: la catena si stende e diventa la riga dell'etichetta
+      esce("#tz", 15.2);
+      tl.to("#formula .at", { opacity: 0, duration: 0.2 }, 15.3);
+      tl.to("#formula", { scaleY: 0.05, y: 30, duration: 0.45, ease: U, transformOrigin: "540px 960px" }, 15.35);
+      tl.to("#formula", { autoAlpha: 0, duration: 0.15 }, 15.75);
+      tl.fromTo("#etichetta", { autoAlpha: 0, scale: 0.9, y: 60 }, { autoAlpha: 1, scale: 1.14, y: 0, duration: 0.5, ease: E, transformOrigin: "50% 0%" }, 15.7);
+      tl.to("#mondo", { ...camera(1.0, 540, 1080, 540, 1560), duration: 1.2, ease: M }, 15.6);
+      tl.to("#etichetta .barra", { scaleX: 1, duration: 0.5, ease: E, stagger: 0.12 }, 15.9);
+      tl.fromTo("#inci", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E }, 16.3);
+      entra("#t3", 18.6);
+      tl.fromTo("#etichetta", { rotation: 0 }, { rotation: -2, duration: 4, ease: S }, 16.2);
+      // «Azelaic acid»: l'evidenziatore nel tono della pelle passa sulla parola
+      tl.to("#evid", { scaleX: 1, duration: 0.55, ease: "power2.out" }, 20.6);
+      tl.fromTo("#inci", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 21.1);
+
+      // --- 22,25 «per qualsiasi dubbio sulla tua pelle, chiedi a un medico»: l'etichetta si chiude, le mezzelune si ricompongono
+      esce("#t3", 22.0);
+      tl.to("#etichetta", { autoAlpha: 0, scale: 0.6, y: 120, duration: 0.45, ease: U }, 22.1);
+      tl.to("#mondo", { autoAlpha: 0, y: "+=260", duration: 0.5, ease: U }, 22.05);
+      tl.set("#lune", { autoAlpha: 1 }, 22.3);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: "back.out(1.6)" }, 22.3);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.9, ease: "back.out(1.6)" }, 22.4);
+      entra("#ts", 22.5);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.4, ease: E, stagger: 0.08 }, 23.2);
+      tl.to("#lune", { scale: 1.06, duration: 1.4, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, 23.4);
+      // la firma
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 25.9);
+      tl.to({}, { duration: 0.01 }, 27.59);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
