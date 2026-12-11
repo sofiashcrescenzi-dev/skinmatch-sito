@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="stili.css" />
+<style>
+  /* LA SCHERMATA: il sito vero dentro il telefono, il dito che tocca (il cerchio), la camera che entra nello schermo e
+     si ferma sulla riga che conta. Le schermate sono di skinmatch.it (schermate.mjs), mai rifatte a mano.
+     La transizione è il tocco: il cerchio si allarga fino a riempire lo schermo col colore della pagina dopo. */
+  .k { background: var(--cacao); }
+  .telefono { position: absolute; width: 600px; height: 1298px; border-radius: 86px; background: #120B08; padding: 20px; box-shadow: 0 50px 90px rgba(0,0,0,.45), inset 0 0 0 3px #4A3A33; }
+  .telefono .schermo { width: 560px; height: 1258px; border-radius: 68px; overflow: hidden; position: relative; background: var(--latte); }
+  .telefono .schermo img { position: absolute; left: 0; top: 0; width: 560px; }
+  .tocco { position: absolute; border-radius: 50%; border: 8px solid var(--f2); background: rgba(235,195,166,.28); }
+</style>
+</head>
+<body>
+<section class="k" id="k1">
+  <div class="abs occhiello" style="left:96px; top:250px; color:var(--f2)">Skinmatch · prova tu</div>
+  <div class="abs titolo" style="left:96px; top:310px; width:888px; font-size:88px; color:var(--latte)">Tre minuti,<br />allo specchio.</div>
+  <div class="telefono" style="left:240px; top:540px">
+    <div class="schermo"><img src="schermate/home.png" /></div>
+  </div>
+  <!-- il bottone «Fai il test della pelle» sta a y 430 su 844 nella schermata: nello schermo 560 × 1258 è a 286 × 640 -->
+  <div class="tocco" style="left:440px; top:1108px; width:140px; height:140px"></div>
+</section>
+
+<!-- 2: la camera è entrata nello schermo, sulla pagina del test -->
+<section class="k" id="k2" style="background:var(--latte)">
+  <div class="abs" style="left:19px; top:-130px; transform-origin: 0 0; transform: scale(1.8)">
+    <div class="telefono" style="left:0; top:0; background:transparent; box-shadow:none; padding:0">
+      <div class="schermo" style="border-radius:0"><img src="schermate/test.png" /></div>
+    </div>
+  </div>
+  <div class="abs" style="left:0; right:0; top:0; height:230px; background: linear-gradient(180deg, var(--latte), rgba(250,246,244,0))"></div>
+  <div class="abs" style="left:0; right:0; bottom:0; height:520px; background: var(--cacao)"></div>
+  <div class="abs striscia" style="left:0; top:1400px; width:1080px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="abs titolo" style="left:96px; top:1490px; width:888px; font-size:66px; color:var(--latte)">Domande su quello che vedi,<br />non su come pensi di essere.</div>
+  <img class="abs" src="../../../public/brand/logo-chiaro.svg" style="left:96px; top:1740px; width:380px" />
+</section>
+<script>
+  const k = (location.hash || '#1').slice(1);
+  document.getElementById('k' + k).classList.add('su');
+</script>
+</body>
+</html>

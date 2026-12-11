@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="stili.css" />
+<style>
+  /* LA MENSOLA: la routine in piedi sulla mensola del bagno, vista di fronte, nell'ordine in cui si mette. Ogni prodotto
+     ha il suo numero nel colore di un fototipo. La transizione è la camera che scorre lungo la mensola, da un prodotto
+     al successivo, e alla fine si allarga sul conto: quanti negozi, quanto in tutto. */
+  .k { background: var(--velo); }
+  .ripiano { position: absolute; left: 0; width: 1080px; height: 34px; background: #FFFDFB; box-shadow: 0 30px 40px rgba(46,28,21,.16); }
+  .ripiano::after { content: ''; position: absolute; left: 0; right: 0; top: 34px; height: 16px; background: #E6D9D0; }
+  .pezzo { position: absolute; bottom: 0; filter: drop-shadow(0 8px 6px rgba(46,28,21,.22)); }
+  .num { position: absolute; width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 42px; }
+  .cosa { position: absolute; width: 230px; text-align: center; font-size: 30px; line-height: 1.2; }
+  .prezzo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 40px; }
+</style>
+</head>
+<body>
+<section class="k" id="k1">
+  <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · la mensola</div>
+  <div class="abs titolo" style="left:96px; top:310px; width:888px; font-size:96px">Dal più leggero<br />al più ricco.</div>
+  <div class="abs" style="left:0; top:640px; width:1080px; height:760px">
+    <!-- i prodotti appoggiati: il fondo di ognuno sta sul ripiano (y 760) -->
+    <div class="abs" style="left:70px; top:0; width:230px; height:760px"><img class="pezzo" src="foto/detergente-exomega.webp" style="left:55px; height:560px" /></div>
+    <div class="abs" style="left:300px; top:0; width:230px; height:760px"><img class="pezzo" src="foto/siero-hydrabio.webp" style="left:68px; height:400px" /></div>
+    <div class="abs" style="left:530px; top:0; width:230px; height:760px"><img class="pezzo" src="foto/crema-hydrabio.webp" style="left:62px; height:420px" /></div>
+    <div class="abs" style="left:760px; top:0; width:250px; height:760px"><img class="pezzo" src="foto/spf-angstrom.webp" style="left:20px; height:440px" /></div>
+  </div>
+  <div class="ripiano" style="top:1400px"></div>
+  <div class="num" style="left:147px; top:1490px; background:var(--f1)">1</div>
+  <div class="num" style="left:377px; top:1490px; background:var(--f2)">2</div>
+  <div class="num" style="left:607px; top:1490px; background:var(--f3)">3</div>
+  <div class="num" style="left:847px; top:1490px; background:var(--f4); color:var(--latte)">4</div>
+  <div class="cosa" style="left:70px; top:1590px">detergente</div>
+  <div class="cosa" style="left:300px; top:1590px">siero</div>
+  <div class="cosa" style="left:530px; top:1590px">crema</div>
+  <div class="cosa" style="left:770px; top:1590px">protezione<br />solare</div>
+</section>
+
+<!-- 2: la camera si è allargata: la stessa mensola più in alto, sotto il conto della routine -->
+<section class="k" id="k2">
+  <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · la mensola</div>
+  <div class="abs titolo" style="left:96px; top:310px; width:888px; font-size:84px">Quattro passaggi.<br /><span style="color:var(--f5)">Due negozi.</span></div>
+  <div class="abs" style="left:110px; top:548px; width:860px; height:420px; transform-origin: 0 100%; transform: scale(.78)">
+    <img class="pezzo" src="foto/detergente-exomega.webp" style="left:40px; height:420px" />
+    <img class="pezzo" src="foto/siero-hydrabio.webp" style="left:300px; height:300px" />
+    <img class="pezzo" src="foto/crema-hydrabio.webp" style="left:520px; height:316px" />
+    <img class="pezzo" src="foto/spf-angstrom.webp" style="left:740px; height:330px" />
+  </div>
+  <div class="ripiano" style="top:968px"></div>
+  <div class="abs" style="left:96px; top:1080px; width:888px; background:#FFFDFB; padding:34px 40px; box-shadow: 0 20px 40px rgba(46,28,21,.12)">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:2px solid #EADFD8"><span style="font-size:32px"><b>1</b> A-Derma Exomega</span><span class="prezzo">10,15 €</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:2px solid #EADFD8"><span style="font-size:32px"><b>2</b> Bioderma Hydrabio siero</span><span class="prezzo">28,19 €</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:2px solid #EADFD8"><span style="font-size:32px"><b>3</b> Bioderma Hydrabio crema</span><span class="prezzo">17,60 €</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:4px solid var(--cacao)"><span style="font-size:32px"><b>4</b> Angstrom Ultra Light SPF 50+</span><span class="prezzo">14,90 €</span></div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; padding-top:20px"><span style="font-size:32px; color:var(--grigio)">Top Farmacia e Saninforma</span><span class="titolo" style="font-size:72px; color:var(--f5)">70,84 €</span></div>
+  </div>
+  <img class="abs" src="../../../public/brand/logo.svg" style="left:96px; top:1740px; width:380px" />
+</section>
+<script>
+  const k = (location.hash || '#1').slice(1);
+  document.getElementById('k' + k).classList.add('su');
+</script>
+</body>
+</html>

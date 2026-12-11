@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="stili.css" />
+<style>
+  /* LA TEXTURE: la ripresa da vicino del prodotto vero (crema, gel, olio), poche parole grandi sopra. La transizione è la
+     scala dei sei fototipi che attraversa lo schermo in diagonale, una fascia dopo l'altra, e scopre la scena dopo. */
+  .k { background: var(--cacao); }
+  .fondo { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+  .ombra { text-shadow: 0 2px 22px rgba(46,28,21,.45); }
+  .fasce { position: absolute; left: -500px; top: -400px; width: 2400px; height: 2800px; transform: rotate(-24deg); display: flex; }
+  .fasce i { width: 220px; height: 100%; }
+</style>
+</head>
+<body>
+<section class="k" id="k1">
+  <img class="fondo" src="clip/texture-crema-fermo.jpg" />
+  <div class="abs" style="inset:0; background: linear-gradient(180deg, rgba(46,28,21,.72) 0%, rgba(46,28,21,.15) 34%, rgba(46,28,21,0) 60%, rgba(46,28,21,.55) 100%)"></div>
+  <div class="abs occhiello" style="left:96px; top:250px; color:var(--f1)">Skinmatch · la texture</div>
+  <div class="abs titolo ombra" style="left:96px; top:310px; width:888px; font-size:112px; color:var(--latte)">Ricca, leggera<br />o in gel?</div>
+  <div class="abs ombra" style="left:96px; top:1500px; width:888px; font-size:46px; line-height:1.25; color:var(--latte)">Non la sceglie il prezzo.<br />La sceglie la tua pelle.</div>
+  <div class="abs striscia" style="left:96px; top:1680px; width:888px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- 2: le sei fasce a metà del passaggio; dietro c'è già la scena dopo -->
+<section class="k" id="k2" style="background:var(--latte)">
+  <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · la texture</div>
+  <div class="abs titolo" style="left:96px; top:310px; width:888px; font-size:92px">Più la pelle tira,<br />più la crema è ricca.</div>
+  <div class="abs" style="left:96px; top:620px; width:888px">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:4px solid var(--cacao); padding-top:22px">
+      <span class="titolo" style="font-size:58px">Tira e si squama</span><span style="font-size:36px; color:var(--f5)">crema ricca, balsamo</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #E3D6CE; padding-top:22px; margin-top:30px">
+      <span class="titolo" style="font-size:58px">Normale</span><span style="font-size:36px; color:var(--f5)">crema leggera</span>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #E3D6CE; padding-top:22px; margin-top:30px">
+      <span class="titolo" style="font-size:58px">Lucida a metà giornata</span><span style="font-size:36px; color:var(--f5)">gel, fluido</span>
+    </div>
+  </div>
+  <div class="abs" style="inset:0; background: linear-gradient(60deg, var(--f6) 0 5%, var(--f5) 5% 10%, var(--f4) 10% 15%, var(--f3) 15% 20%, var(--f2) 20% 25%, var(--f1) 25% 30%, rgba(0,0,0,0) 30%)"></div>
+  <img class="abs" src="../../../public/brand/logo.svg" style="left:600px; top:1760px; width:380px" />
+</section>
+<script>
+  const k = (location.hash || '#1').slice(1);
+  document.getElementById('k' + k).classList.add('su');
+</script>
+</body>
+</html>

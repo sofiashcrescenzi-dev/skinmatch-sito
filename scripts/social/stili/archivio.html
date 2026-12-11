@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="stili.css" />
+<style>
+  /* L'ARCHIVIO: le puntate di storia (1934, 1969, 1975, 1828) come schede di un archivio vero. L'anno è il gancio;
+     la transizione è la camera che entra nello zero dell'anno e ne esce nel presente. */
+  .k { background: var(--velo); }
+  .anno { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 400px; letter-spacing: -0.06em; line-height: .82; color: var(--cacao); }
+  .scheda { background: #FFFDFB; box-shadow: 0 24px 50px rgba(46,28,21,.16); }
+  .scheda .riga { border-bottom: 2px solid #EADFD8; height: 64px; }
+  .timbro { border: 6px solid var(--f4); color: var(--f4); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 34px; letter-spacing: .08em; padding: 10px 22px; transform: rotate(-9deg); opacity: .85; }
+  .testo { font-size: 40px; line-height: 1.32; }
+  .tacca { position: absolute; top: 0; width: 3px; height: 26px; background: var(--cacao); }
+</style>
+</head>
+<body>
+<!-- 1: la scheda del 1934 -->
+<section class="k" id="k1">
+  <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · dall'archivio</div>
+  <div class="abs anno" style="left:80px; top:320px">1934</div>
+  <div class="abs striscia" style="left:96px; top:672px; width:888px"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="abs scheda" style="left:96px; top:760px; width:888px; height:760px; transform: rotate(-1.2deg)">
+    <div style="height:110px; border-bottom:6px solid var(--f5); display:flex; align-items:flex-end; justify-content:space-between; padding:0 44px 18px">
+      <span class="titolo" style="font-size:52px">Acido ialuronico</span><span style="font-size:28px; color:var(--grigio)">scheda n. 1</span>
+    </div>
+    <div style="padding:30px 44px 0" class="testo">
+      Karl Meyer e John Palmer, alla Columbia University di New York, lo isolano dall'<b>occhio di bue</b>:
+      dall'umor vitreo, il gel trasparente dietro la lente.<br /><br />
+      Il nome viene dal greco <i>hyalos</i>, vetro.
+    </div>
+    <div style="position:absolute; left:50%; bottom:36px; width:34px; height:34px; margin-left:-17px; border-radius:50%; background:var(--velo); box-shadow: inset 0 3px 6px rgba(46,28,21,.25)"></div>
+  </div>
+  <div class="abs timbro" style="left:620px; top:1440px">ARCHIVIO</div>
+  <div class="abs titolo" style="left:96px; top:1600px; width:888px; font-size:70px">Il siero più famoso<br />viene da un occhio.</div>
+</section>
+
+<!-- 2: dall'anno al presente, lungo la linea del tempo -->
+<section class="k" id="k2">
+  <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · dall'archivio</div>
+  <div class="abs" style="left:96px; top:330px; width:888px; height:120px">
+    <div class="striscia" style="position:absolute; left:0; right:0; top:0"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div style="position:absolute; left:0; right:0; top:60px">
+      <div class="tacca" style="left:0"></div><div class="tacca" style="left:888px"></div>
+      <span class="titolo" style="position:absolute; left:0; top:40px; font-size:54px">1934</span>
+      <span class="titolo" style="position:absolute; right:0; top:40px; font-size:54px; color:var(--f5)">oggi</span>
+    </div>
+  </div>
+  <div class="abs scheda" style="left:-260px; top:620px; width:640px; height:620px; transform: rotate(-6deg); opacity:.9">
+    <div style="height:90px; border-bottom:6px solid var(--f5)"></div>
+    <div style="padding:24px 30px" class="testo">Karl Meyer e John Palmer, alla Columbia University di New York, lo isolano dall'occhio di bue</div>
+  </div>
+  <img class="abs" src="foto/siero-defence.webp" style="left:470px; top:600px; height:760px; filter: drop-shadow(0 30px 30px rgba(46,28,21,.28))" />
+  <div class="abs" style="left:96px; top:1420px; width:888px">
+    <div class="titolo" style="font-size:170px; color:var(--f5); line-height:.9">190</div>
+    <div class="titolo" style="font-size:54px; margin-top:16px">prodotti su Skinmatch<br />lo hanno come attivo principale.</div>
+  </div>
+  <img class="abs" src="../../../public/brand/logo.svg" style="left:96px; top:1770px; width:360px" />
+</section>
+<script>
+  const k = (location.hash || '#1').slice(1);
+  document.getElementById('k' + k).classList.add('su');
+</script>
+</body>
+</html>

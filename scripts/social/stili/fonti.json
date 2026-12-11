@@ -1,0 +1,11 @@
+{
+  "_nota": "Fonti degli stili nuovi di Skinmatch (Nanni, 11/12/2026). Ogni foto e spezzone qui serve a un solo video: prima di riusarli altrove, controllare questo file e Agoranomos/social/remotion/public/stock/fonti.json.",
+  "clip/texture-crema.mp4": { "pexels": "https://www.pexels.com/video/a-person-touching-a-cream-6973464/", "autore": "olia danilevich", "stile": "texture" },
+  "foto/detergente-exomega.webp": { "prodotto": "lk-704024", "marca": "A-Derma", "stile": "mensola" },
+  "foto/siero-hydrabio.webp": { "prodotto": "lk-244102", "marca": "Bioderma", "stile": "mensola" },
+  "foto/crema-hydrabio.webp": { "prodotto": "lk-756592", "marca": "Bioderma", "stile": "mensola" },
+  "foto/spf-angstrom.webp": { "prodotto": "sn-190029615", "marca": "Angstrom", "stile": "mensola" },
+  "foto/siero-defence.webp": { "prodotto": "lk-921874", "marca": "BioNike", "stile": "archivio" },
+  "schermate/home.png": { "fonte": "https://skinmatch.it/ (schermate.mjs, 11/12/2026)", "stile": "schermata" },
+  "schermate/test.png": { "fonte": "https://skinmatch.it/test (schermate.mjs, 11/12/2026)", "stile": "schermata" }
+}

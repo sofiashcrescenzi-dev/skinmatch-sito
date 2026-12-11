@@ -1,0 +1,20 @@
+/* GLI STILI NUOVI DEI VIDEO DI SKINMATCH (Nanni, 11/12/2026): i fotogrammi chiave da votare, in HTML come HyperFrames,
+   coi token del sito (identità Fototipi). Niente codice di Agoranomos. Si fotografano con fermi.mjs (#1 e #2). */
+@font-face { font-family: "Familjen Grotesk"; src: url("../hyperframes/modello-testo/assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Inclusive Sans"; src: url("../hyperframes/modello-testo/assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+:root {
+  --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+  --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+.k { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; display: none; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); }
+.k.su { display: block; }
+.abs { position: absolute; }
+.titolo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 1.0; }
+.occhiello { font-family: "Inclusive Sans", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--f5); }
+.striscia { display: flex; height: 24px; }
+.striscia i { flex: 1; }
+.striscia i:nth-child(1) { background: var(--f1); } .striscia i:nth-child(2) { background: var(--f2); } .striscia i:nth-child(3) { background: var(--f3); }
+.striscia i:nth-child(4) { background: var(--f4); } .striscia i:nth-child(5) { background: var(--f5); } .striscia i:nth-child(6) { background: var(--f6); }
+.grana { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply; }
