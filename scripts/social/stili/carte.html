@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="stili.css" />
+<style>
+  /* LE CARTE (Nanni, 11/12/2026): il sesto stile, chiesto dal PO, su come funziona il sito oltre al test:
+     recensioni, discussioni del Salone, il mio Skinmatch (routine salvata, promemoria). Ogni funzione è una carta, coi
+     colori e i caratteri del sito; il contenuto è d'esempio (niente nomi né dati veri, niente dati sanitari).
+     La transizione è la carta che si gira: il retro ha già il colore della funzione dopo.
+     Nel video le carte si rifanno dalle schermate vere di un account di prova (Salone e Il mio Skinmatch sono dietro
+     l'accesso: mai dati di persone vere). */
+  .k { background: var(--velo); }
+  .carta { position: absolute; width: 640px; background: #FFFDFB; border-radius: 34px; padding: 40px 42px; box-shadow: 0 34px 60px rgba(46,28,21,.18); font-family: "Inclusive Sans", sans-serif; color: var(--cacao); }
+  .etic { font-weight: 700; font-size: 24px; letter-spacing: .08em; text-transform: uppercase; color: var(--f5); }
+  .tit { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; letter-spacing: -0.02em; line-height: 1.05; margin-top: 14px; }
+  .testo { font-size: 28px; line-height: 1.35; margin-top: 14px; color: #4A3A33; }
+  .stelle { font-size: 34px; letter-spacing: 4px; color: var(--f4); margin-top: 12px; }
+  .pill { display: inline-block; padding: 8px 18px; border-radius: 99px; font-weight: 700; font-size: 22px; margin: 14px 8px 0 0; }
+  .riga { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-bottom: 2px solid #EFE4DC; font-size: 28px; }
+  .riga b { font-family: "Familjen Grotesk", sans-serif; }
+  .punto { width: 22px; height: 22px; border-radius: 50%; display: inline-block; margin-right: 14px; vertical-align: -3px; }
+  .retro { position: absolute; width: 640px; border-radius: 34px; }
+</style>
+</head>
+<body>
+<!-- 1: il gancio. Tre carte in mano, a ventaglio: recensione, discussione, promemoria -->
+<section class="k" id="k1">
+  <div class="abs occhiello" style="left:96px; top:250px">Skinmatch · le carte</div>
+  <div class="abs titolo" style="left:96px; top:310px; width:888px; font-size:92px">Non è solo<br />il test.</div>
+  <!-- la carta in fondo: il promemoria -->
+  <div class="carta" style="left:300px; top:690px; width:700px; transform: rotate(9deg); background: var(--f2)">
+    <div class="etic" style="color:var(--f6)">Il mio Skinmatch</div>
+    <div class="tit">Il siero finisce<br />tra 10 giorni</div>
+    <div class="testo">Te lo ricordiamo noi, con i negozi dove costa meno.</div>
+  </div>
+  <!-- in mezzo: la discussione del Salone -->
+  <div class="carta" style="left:170px; top:850px; width:720px; transform: rotate(-3deg); background: var(--f1)">
+    <div class="etic">Salone · discussione</div>
+    <div class="tit">Un detergente per l'inverno?</div>
+    <div class="testo">«Io sono passata a uno in crema: la pelle tira molto meno.»</div>
+    <div><span class="pill" style="background:#FFFDFB">14 risposte</span><span class="pill" style="background:#FFFDFB">pelle mista</span></div>
+  </div>
+  <!-- davanti: la recensione -->
+  <div class="carta" style="left:70px; top:1250px; width:720px; transform: rotate(-9deg)">
+    <div class="etic">Recensione · detergente</div>
+    <div class="stelle">★★★★☆</div>
+    <div class="testo" style="font-size:30px">«Non tira, nemmeno d'inverno. Il flacone dura due mesi.»</div>
+    <div><span class="pill" style="background:var(--f1)">pelle secca</span><span class="pill" style="background:var(--f1)">usato 8 settimane</span></div>
+  </div>
+</section>
+
+<!-- 2: la carta si è girata ed è diventata grande: il mio Skinmatch, con le funzioni del sito in fila -->
+<section class="k" id="k2" style="background:var(--f2)">
+  <div class="abs occhiello" style="left:96px; top:250px; color:var(--f6)">Skinmatch · il mio Skinmatch</div>
+  <div class="abs titolo" style="left:96px; top:310px; width:888px; font-size:80px">La tua routine,<br />sempre con te.</div>
+  <div class="carta" style="left:96px; top:560px; width:888px; padding:44px 48px">
+    <div class="etic">La routine della mattina</div>
+    <div class="riga"><span><i class="punto" style="background:var(--f1)"></i>Detergente</span><b>10,15 €</b></div>
+    <div class="riga"><span><i class="punto" style="background:var(--f2)"></i>Siero</span><b>28,19 €</b></div>
+    <div class="riga"><span><i class="punto" style="background:var(--f3)"></i>Crema</span><b>17,60 €</b></div>
+    <div class="riga" style="border-bottom:0"><span><i class="punto" style="background:var(--f4)"></i>Protezione solare</span><b>14,90 €</b></div>
+    <div style="margin-top:22px; padding:22px 26px; background:var(--velo); border-radius:22px; font-size:28px"><span style="color:var(--f5); font-weight:700">Promemoria</span> · <b>il siero finisce tra 10 giorni</b></div>
+  </div>
+  <!-- le funzioni del sito, una per tono: la mappa del giro -->
+  <div class="abs" style="left:96px; top:1270px; width:888px; display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; font-family:'Familjen Grotesk', sans-serif; font-weight:700; font-size:32px">
+    <div style="background:var(--f1); padding:22px 20px; border-radius:20px">Il test</div>
+    <div style="background:var(--f3); padding:22px 20px; border-radius:20px">La routine</div>
+    <div style="background:var(--f4); color:var(--latte); padding:22px 20px; border-radius:20px">Recensioni</div>
+    <div style="background:var(--f5); color:var(--latte); padding:22px 20px; border-radius:20px">Il Salone</div>
+    <div style="background:var(--f6); color:var(--latte); padding:22px 20px; border-radius:20px">Promemoria</div>
+    <div style="background:#FFFDFB; padding:22px 20px; border-radius:20px">Il carrello</div>
+  </div>
+  <img class="abs" src="../../../public/brand/logo.svg" style="left:96px; top:1700px; width:380px" />
+</section>
+<script>
+  const k = (location.hash || '#1').slice(1);
+  document.getElementById('k' + k).classList.add('su');
+</script>
+</body>
+</html>
