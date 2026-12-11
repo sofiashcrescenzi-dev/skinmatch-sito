@@ -1,0 +1,50 @@
+{
+ "durata": 28.56,
+ "frasi": [
+  {
+   "testo": "Ogni mattina, davanti alla mensola, la stessa domanda: cosa metto prima?",
+   "s": 0,
+   "e": 5.12
+  },
+  {
+   "testo": "È più facile di così.",
+   "s": 5.679,
+   "e": 6.8
+  },
+  {
+   "testo": "Dal più leggero al più ricco.",
+   "s": 6.94,
+   "e": 9.2
+  },
+  {
+   "testo": "Prima il detergente, poi il siero, poi la crema.",
+   "s": 9.413,
+   "e": 12.88
+  },
+  {
+   "testo": "E la mattina la protezione solare, anche d'inverno.",
+   "s": 13.12,
+   "e": 16.64
+  },
+  {
+   "testo": "Quattro passaggi, non dieci.",
+   "s": 16.747,
+   "e": 18.96
+  },
+  {
+   "testo": "E su Skinmatch li trovi in due negozi soli, invece di quattro.",
+   "s": 19.24,
+   "e": 23.44
+  },
+  {
+   "testo": "Meno pacchi, meno spedizioni.",
+   "s": 23.6,
+   "e": 26.08
+  },
+  {
+   "testo": "Una cosa in meno a cui pensare.",
+   "s": 26.22,
+   "e": 28.56
+  }
+ ]
+}
