@@ -1,0 +1,531 @@
+{
+ "_nota": "Registro Skinmatch (sola lettura). Lo stesso oggetto o tema non torna prima di 60 giorni.",
+ "aggiornato": "2026-12-12T10:22",
+ "regola_giorni": 60,
+ "uscite": [
+  {
+   "id": "skinmatch-2026-11-11-presentazione",
+   "marchio": "skinmatch",
+   "data": "2026-12-01",
+   "ora": "18:30",
+   "formato": "video",
+   "titolo": "Skinmatch: la tua pelle, la tua routine",
+   "tema": "presentazione",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/test",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-12-pelle-grassa-disidratata-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-02",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Il detergente per la pelle grassa: come leggere l'etichetta",
+   "tema": "pelle-grassa-disidratata-carosello",
+   "oggetto_o_categoria": "Detergenti",
+   "pagina": "/rivista/pelle-grassa-disidratata",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-13-pelle-grassa-disidratata",
+   "marchio": "skinmatch",
+   "data": "2026-12-03",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Pelle grassa che tira? Non è secca, è disidratata",
+   "tema": "pelle-grassa-disidratata",
+   "oggetto_o_categoria": "Idratanti e creme",
+   "pagina": "/rivista/pelle-grassa-disidratata",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "istant-pantone27-skinmatch",
+   "marchio": "skinmatch",
+   "data": "2026-12-04",
+   "formato": "carosello",
+   "titolo": "Aqua Splash, il colore del 2027, nella skincare",
+   "tema": "pantone27-skinmatch",
+   "oggetto_o_categoria": "Altro",
+   "pagina": null,
+   "fonte": "wavly-caricato"
+  },
+  {
+   "id": "skinmatch-2026-11-15-niacinamide-vitamina-c-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-05",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Le quattro coppie da non mettere la stessa sera",
+   "tema": "niacinamide-vitamina-c-carosello",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/attivi-insieme",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-16-niacinamide-vitamina-c",
+   "marchio": "skinmatch",
+   "data": "2026-12-06",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Niacinamide e vitamina C si annullano? No",
+   "tema": "niacinamide-vitamina-c",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/attivi-insieme",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "wrapped26-skinmatch-video",
+   "marchio": "skinmatch",
+   "data": "2026-12-07",
+   "formato": "video",
+   "titolo": "Il Wrapped 2026 di Skinmatch: i compiti prima di aprire",
+   "tema": "wrapped26-skinmatch-video",
+   "oggetto_o_categoria": "Altro",
+   "pagina": null,
+   "fonte": "wavly-caricato"
+  },
+  {
+   "id": "skinmatch-2026-11-18-sole-finestra-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-08",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Quanta protezione solare serve davvero: la regola delle due dita",
+   "tema": "sole-finestra-carosello",
+   "oggetto_o_categoria": "Solari",
+   "pagina": "/biotipi/macchie",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-19-sole-finestra",
+   "marchio": "skinmatch",
+   "data": "2026-12-09",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Il sole passa dalla finestra",
+   "tema": "sole-finestra",
+   "oggetto_o_categoria": "Solari",
+   "pagina": "/biotipi/macchie",
+   "fonte": "social-post.json"
+  }
+ ],
+ "programmati": [
+  {
+   "id": "skinmatch-2026-11-21-ordine-skincare-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-11",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "La routine minima: tre prodotti, e quando ne serve un quarto",
+   "tema": "ordine-skincare-carosello",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/rivista/ordine-prodotti-skincare",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-22-ordine-skincare",
+   "marchio": "skinmatch",
+   "data": "2026-12-12",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "L'ordine giusto: dal più leggero al più ricco",
+   "tema": "ordine-skincare",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/rivista/ordine-prodotti-skincare",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-24-cemento-pelle-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-14",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "La pelle tira d'inverno: 6 abitudini che crepano la barriera",
+   "tema": "cemento-pelle-carosello",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/rivista/ceramidi",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-25-cemento-pelle",
+   "marchio": "skinmatch",
+   "data": "2026-12-15",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Il cemento della pelle",
+   "tema": "cemento-pelle",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/rivista/ceramidi",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-27-retinolo-1969-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-17",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Retinolo, retinale, esteri: chi è più forte",
+   "tema": "retinolo-1969-carosello",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/retinolo-come-iniziare",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-28-retinolo-1969",
+   "marchio": "skinmatch",
+   "data": "2026-12-18",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "1969: la vitamina A contro l'acne",
+   "tema": "retinolo-1969",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/retinolo-come-iniziare",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-30-che-pelle-hai-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-20",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "La pelle cambia: 4 momenti in cui rifare il test",
+   "tema": "che-pelle-hai-carosello",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-01-che-pelle-hai",
+   "marchio": "skinmatch",
+   "data": "2026-12-21",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Che pelle hai? Tre domande",
+   "tema": "che-pelle-hai",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-03-comedone-mangione-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-23",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Punti neri o filamenti sebacei? Non sono la stessa cosa",
+   "tema": "comedone-mangione-carosello",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/acido-salicilico",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-04-comedone-mangione",
+   "marchio": "skinmatch",
+   "data": "2026-12-24",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Comedone vuol dire «il mangione»",
+   "tema": "comedone-mangione",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/acido-salicilico",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-06-capelli-al-giorno-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-26",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Shampoo vuol dire «massaggia»: 5 errori sul cuoio capelluto",
+   "tema": "capelli-al-giorno-carosello",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/test?percorso=cute",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-07-capelli-al-giorno",
+   "marchio": "skinmatch",
+   "data": "2026-12-27",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "50-100 capelli al giorno: è normale",
+   "tema": "capelli-al-giorno",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/test?percorso=cute",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-09-siero-giallo-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-29",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Le forme della vitamina C: pura o derivata",
+   "tema": "siero-giallo-carosello",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/vitamina-c-siero",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-10-siero-giallo",
+   "marchio": "skinmatch",
+   "data": "2026-12-30",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Il siero che diventa giallo",
+   "tema": "siero-giallo",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/vitamina-c-siero",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-12-azelaico-lievito",
+   "marchio": "skinmatch",
+   "data": "2027-01-01",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "L'acido azelaico l'ha suggerito un lievito della pelle",
+   "tema": "azelaico-lievito",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/acido-azelaico",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-13-azelaico-lievito-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-02",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Sei acidi della skincare, e come riconoscerli nell'INCI",
+   "tema": "azelaico-lievito-carosello",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/acido-azelaico",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-14-fototipi-1975",
+   "marchio": "skinmatch",
+   "data": "2027-01-03",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "I sei fototipi: la scala del 1975 che usiamo ancora",
+   "tema": "fototipi-1975",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-15-fototipi-1975-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-04",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "I sei fototipi, uno per slide",
+   "tema": "fototipi-1975-carosello",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-16-pellagra-pelle-agra",
+   "marchio": "skinmatch",
+   "data": "2027-01-05",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Pellagra vuol dire «pelle agra»: la storia della niacinamide",
+   "tema": "pellagra-pelle-agra",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/niacinamide-percentuale",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-18-zinco-piritione",
+   "marchio": "skinmatch",
+   "data": "2027-01-07",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "L'antiforfora sparito dagli shampoo nel 2022",
+   "tema": "zinco-piritione",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/rivista/forfora-secca-o-grassa",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-19-zinco-piritione-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-08",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Shampoo antiforfora: cosa leggere nell'INCI",
+   "tema": "zinco-piritione-carosello",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/rivista/forfora-secca-o-grassa",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-20-spf-piz-buin",
+   "marchio": "skinmatch",
+   "data": "2027-01-09",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Una scottatura in montagna, e il fattore di protezione",
+   "tema": "spf-piz-buin",
+   "oggetto_o_categoria": "Solari",
+   "pagina": "/biotipi/macchie",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-21-spf-piz-buin-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-10",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Le sigle del solare: SPF, UVA nel cerchio, PA, resistente all'acqua",
+   "tema": "spf-piz-buin-carosello",
+   "oggetto_o_categoria": "Solari",
+   "pagina": "/biotipi/macchie",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-22-ialuronico-1934",
+   "marchio": "skinmatch",
+   "data": "2027-01-11",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "L'acido ialuronico l'hanno trovato nell'occhio di un bue",
+   "tema": "ialuronico-1934",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/pelle-grassa-disidratata",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-27-urea-1828",
+   "marchio": "skinmatch",
+   "data": "2027-01-16",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "L'urea: la prima molecola della vita fatta in laboratorio",
+   "tema": "urea-1828",
+   "oggetto_o_categoria": "Idratanti e creme",
+   "pagina": "/biotipi/secca",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-29-ph-pelle",
+   "marchio": "skinmatch",
+   "data": "2027-01-18",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "La pelle è acida: pH intorno a 5",
+   "tema": "ph-pelle",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/che-tipo-di-pelle-ho",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-31-spicole",
+   "marchio": "skinmatch",
+   "data": "2027-01-20",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Spicole: aghi di spugna marina in un siero",
+   "tema": "spicole",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/spicole-pdrn",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2027-01-03-capello-non-vivo",
+   "marchio": "skinmatch",
+   "data": "2027-01-23",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Il capello che vedi non è vivo: cosa fa davvero il balsamo",
+   "tema": "capello-non-vivo",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/test?percorso=cute",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2027-01-04-capello-non-vivo-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-24",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Balsamo, maschera, olio, termoprotettore: chi fa cosa sulle lunghezze",
+   "tema": "capello-non-vivo-carosello",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/test?percorso=cute",
+   "fonte": "social-post.json"
+  }
+ ],
+ "copertura_catalogo": [
+  {
+   "categoria": "creme",
+   "oggetti": 514,
+   "uscite": 2,
+   "ultima": "2026-12-03"
+  },
+  {
+   "categoria": "sieri",
+   "oggetti": 289,
+   "uscite": 2,
+   "ultima": "2026-12-06"
+  },
+  {
+   "categoria": "detergenti",
+   "oggetti": 235,
+   "uscite": 1,
+   "ultima": "2026-12-02"
+  },
+  {
+   "categoria": "occhi",
+   "oggetti": 168,
+   "uscite": 0,
+   "ultima": ""
+  },
+  {
+   "categoria": "maschere",
+   "oggetti": 159,
+   "uscite": 0,
+   "ultima": ""
+  },
+  {
+   "categoria": "integratori",
+   "oggetti": 121,
+   "uscite": 0,
+   "ultima": ""
+  },
+  {
+   "categoria": "shampoo",
+   "oggetti": 120,
+   "uscite": 0,
+   "ultima": ""
+  },
+  {
+   "categoria": "capelli",
+   "oggetti": 115,
+   "uscite": 0,
+   "ultima": ""
+  },
+  {
+   "categoria": "attivi",
+   "oggetti": 107,
+   "uscite": 2,
+   "ultima": "2026-12-06"
+  },
+  {
+   "categoria": "cerotti",
+   "oggetti": 25,
+   "uscite": 0,
+   "ultima": ""
+  },
+  {
+   "categoria": "barba",
+   "oggetti": 8,
+   "uscite": 0,
+   "ultima": ""
+  }
+ ]
+}
