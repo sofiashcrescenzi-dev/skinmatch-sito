@@ -451,6 +451,7 @@ function PaginaEsaurita({ e, slug }: { e: Esaurito; slug: string }) {
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{
         '@context': 'https://schema.org', '@type': 'Product', name: e.name, brand: { '@type': 'Brand', name: e.brand }, url, ...(e.image ? { image: e.image } : {}), description: e.description,
+        offers: { '@type': 'Offer', availability: 'https://schema.org/OutOfStock', url },
       }, {
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Catalogo', item: 'https://skinmatch.it/catalogo' },
