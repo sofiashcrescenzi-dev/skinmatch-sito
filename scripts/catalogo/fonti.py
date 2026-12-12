@@ -622,6 +622,32 @@ def laevia(file=None):
         yield x
 
 
+# Le parole del negozio che chiudono il titolo («… 150 ml Struccanti e detergenti»): sono la categoria, non il nome.
+_CODA_FRAGRANCE = (r'Struccanti e detergenti|Siero|Crema idratante|Cura del contorno occhi|Maschera|Crema notte|Crema giorno e notte|Crema giorno|'
+                   r'Tonico e Lozione|Esfoliazione e peeling|Cura anti-età|Trattamento Mirato|Protezione Solare|Sapone liquido|Sapone|'
+                   r'Cura occhi e labbra|Crema Idratante Colorata')
+
+
+def _titolo_fragrance(t):
+    t = re.sub(r'\s+(?:' + _CODA_FRAGRANCE + r')\s*$', '', t or '', flags=re.I)
+    # «Nuxe - Nuxuriance …», «Estee Lauder - Estée Lauder Perfectly Clean …»: il nome vero sta dopo il trattino
+    m = re.match(r'^([^-]{2,30}) - (.+)$', t)
+    if m:
+        marca, resto = m.group(1).strip(), m.group(2).strip()
+        t = resto if k_marca(marca) in k_marca(resto) else f'{marca} {resto}'
+    return re.sub(r'(\d)(ml|g)\b', r'\1 \2', t).strip()
+
+
+def fragrance(file=None):
+    """Fragrance.com (TradeTracker campagna 40327, feed 2507815, 7%): profumeria generalista olandese. Entra SOLO la cura
+    della pelle (12/12/2026, Federico: «solo la cura della pelle, scelta a mano»): profumi, trucco, capelli, cofanetti e
+    «Home & Lifestyle» restano fuori. Le righe con stock 0 le salta già _tradetracker: il feed ne elenca più di metà."""
+    for x in _tradetracker('Fragrance.com', 'fr', 'FEED_FRAGRANCE', file, titolo=_titolo_fragrance):
+        if x['categoria_negozio'].strip().lower() != 'skincare':
+            continue
+        yield x
+
+
 def k_marca(t):
     import unicodedata
     return re.sub(r'[^a-z0-9]+', ' ', unicodedata.normalize('NFD', t or '').encode('ascii', 'ignore').decode().lower()).strip()

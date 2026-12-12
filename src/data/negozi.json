@@ -267,6 +267,21 @@
    },
    "codici": [],
    "nota": "TradeTracker, campagna 38172, 5,6%, cookie 15 giorni (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Fuori coprimaterassi e voci di servizio."
+  },
+  {
+   "id": "fragrance",
+   "nome": "Fragrance.com",
+   "rete": "TradeTracker",
+   "commissione": 7,
+   "attivo": true,
+   "spedizione": {
+    "costo": 6.95,
+    "gratis_da": 60,
+    "tempi": "3-5 giorni lavorativi",
+    "nota": "6,95 € sotto i 60 €, gratis sopra (feed del negozio, 12/12/2026)."
+   },
+   "codici": [],
+   "nota": "TradeTracker, campagna 40327, 7% (12/12/2026). Solo la cura della pelle, con le marche già decise (Federico, 12/12/2026: «solo la cura della pelle, scelta a mano»); profumi, trucco e capelli fuori. Negozio olandese."
   }
  ]
 }
