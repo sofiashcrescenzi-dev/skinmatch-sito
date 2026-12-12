@@ -1,0 +1,57 @@
+{
+ "durata": 46.356,
+ "tempo": 1.07,
+ "pausa": 0.28,
+ "frasi": [
+  {
+   "testo": "Il punto nero sul naso non è sporco.",
+   "s": 0.0,
+   "e": 2.916
+  },
+  {
+   "testo": "È sebo, l'olio della pelle, che chiude il poro con qualche cellula morta.",
+   "s": 3.215,
+   "e": 8.075
+  },
+  {
+   "testo": "La cima del tappo resta all'aria, e all'aria diventa scura.",
+   "s": 8.1,
+   "e": 11.963
+  },
+  {
+   "testo": "Per questo lavarti di più non lo toglie, e lo scrub graffia solo la superficie.",
+   "s": 12.112,
+   "e": 17.121
+  },
+  {
+   "testo": "L'acido salicilico invece si scioglie nei grassi: entra nel poro e scioglie il tappo da dentro.",
+   "s": 17.271,
+   "e": 23.626
+  },
+  {
+   "testo": "Si usa la sera, prima a sere alterne. La differenza si vede in quattro, sei settimane.",
+   "s": 23.825,
+   "e": 30.28
+  },
+  {
+   "testo": "Ma tanti puntini grigi, piccoli e tutti uguali, forse non sono punti neri.",
+   "s": 30.38,
+   "e": 35.963
+  },
+  {
+   "testo": "I tuoi stanno sul naso o sul mento?",
+   "s": 36.15,
+   "e": 38.953
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 39.028,
+   "e": 42.766
+  },
+  {
+   "testo": "Se compaiono brufoli che fanno male, senti un medico.",
+   "s": 42.965,
+   "e": 46.355
+  }
+ ]
+}

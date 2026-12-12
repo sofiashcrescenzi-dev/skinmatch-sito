@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «IL CEROTTO PER BRUFOLI È PARENTE DI QUELLO PER LE VESCICHE» (Nanni, 12/12/2026 sera; video del 23/12, 17:30).
+         Al posto di «Maschere: quante volte a settimana» (i dati delle maschere non reggono). Cerotti: 25 schede, mai usciti.
+         Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) +7% e pause corte (ritmo.py).
+         Un'idea sola: l'idrocolloide, il materiale che beve il liquido e diventa bianco. Gancio (0-2 s): il cerotto tondo sul
+         brufolo, a tutto schermo, con la frase già scritta. Transizione principale: la camera entra nel cerotto, che ha già il
+         colore del gel della scena dopo; poi entra nel bianco al centro, che è già il bianco della sezione. Nella sezione due
+         brufoli: quello con la testa riempie il cerotto, quello profondo no. Le dita che rimbalzano. I prezzi come puntini, uno
+         per cerotto (90 e 22). La domanda, il test, il medico, le mezzelune. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; --gel: #F3E7DA; --rosso: #C2574A; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--latte); background: var(--cacao); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 300px; width: 768px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f2); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .scuro { color: var(--cacao); }
+      .acc { color: var(--f2); }
+      .acc2 { color: var(--f5); }
+      .cartello { position: absolute; padding: 10px 22px 14px; background: var(--cacao); color: var(--latte); font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 46px; letter-spacing: -0.02em; border-radius: 8px; white-space: nowrap; }
+      .segno { position: absolute; width: 150px; height: 150px; }
+      .pillola { position: absolute; left: 120px; width: 768px; height: 180px; border-radius: 90px; display: flex; align-items: center; padding-left: 64px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; }
+      .pillola i { width: 58px; height: 58px; border-radius: 50%; margin-right: 36px; border: 8px solid currentColor; }
+      #punti90, #punti22 { position: absolute; left: 120px; width: 768px; display: flex; flex-wrap: wrap; }
+      #punti90 { top: 640px; gap: 16px; }
+      #punti90 i { width: 60px; height: 60px; border-radius: 50%; background: var(--gel); box-shadow: inset 0 0 0 4px #E2D2C2; }
+      #punti22 { top: 640px; gap: 26px; }
+      #punti22 i { width: 118px; height: 118px; border-radius: 50%; background: var(--f2); box-shadow: inset 0 0 0 6px #D9AE8E; }
+      .prezzo { position: absolute; left: 120px; top: 300px; width: 768px; }
+      .prezzo .chi { font-weight: 700; font-size: 34px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--f2); }
+      .prezzo .quanto { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 150px; letter-spacing: -0.04em; line-height: 1; margin-top: 10px; }
+      .prezzo .quanto small { font-size: 56px; letter-spacing: -0.02em; color: var(--f1); }
+      .prezzo .riga2 { font-size: 38px; margin-top: 14px; color: var(--f1); }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 768px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 768px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #t1 { visibility: visible; }
+      #t2, #t3, #t4, #t5, #t6, #t7, #t8, #t9, #t10, #t11, #gel, #sez, #bianco, #prezzi, #p22, #invito, #lune, #firma, #striscia, .cartello, .segno, #retro, #tondo { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.8" data-width="1080" data-height="1920">
+
+      <!-- 1 · LA PELLE: il cerotto tondo sul brufolo -->
+      <div class="scena" id="pelle" style="background: #EFD3BF">
+        <div class="mondo" id="mpelle">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <defs>
+              <radialGradient id="gPelle" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#F0CDB4" /><stop offset="1" stop-color="#D9A988" /></radialGradient>
+              <radialGradient id="gRosso" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D47C68" stop-opacity="0.95" /><stop offset="1" stop-color="#D47C68" stop-opacity="0" /></radialGradient>
+              <radialGradient id="gCerotto" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#FBF3EA" stop-opacity="0.92" /><stop offset="1" stop-color="#EBD9C8" stop-opacity="0.86" /></radialGradient>
+            </defs>
+            <rect x="-2000" y="-2000" width="5080" height="5920" fill="url(#gPelle)" />
+            <g id="pori"></g>
+            <!-- il brufolo -->
+            <circle cx="540" cy="1080" r="120" fill="url(#gRosso)" />
+            <circle cx="540" cy="1080" r="34" fill="#F4E3C8" />
+            <!-- il cerotto: tondo, quasi trasparente, col bordo -->
+            <g id="cerotto">
+              <circle cx="540" cy="1080" r="150" fill="url(#gCerotto)" stroke="#E6D0BC" stroke-width="5" />
+              <ellipse cx="490" cy="1020" rx="60" ry="22" fill="#FFFFFF" opacity="0.35" transform="rotate(-28 490 1020)" />
+            </g>
+          </svg>
+        </div>
+        <!-- il cerotto staccato, visto da sotto: il bianco al centro -->
+        <svg id="retro" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="retrog">
+            <circle cx="540" cy="1080" r="150" fill="#F3E7DA" stroke="#E6D0BC" stroke-width="5" />
+            <circle id="biancoC" cx="540" cy="1080" r="46" fill="#FFFFFF" />
+            <circle cx="540" cy="1080" r="62" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.6" />
+          </g>
+        </svg>
+        <div class="t" id="t1"><div class="occhiello" style="color: var(--f5)">Il cerotto per brufoli</div><div class="grande scuro" style="font-size: 104px"><span class="riga">è parente</span><span class="riga">di quello per</span><span class="riga acc2">le vesciche.</span></div></div>
+        <div class="t" id="t3"><div class="medio scuro"><span class="riga">Quando lo stacchi,</span><span class="riga acc2">al centro è bianco.</span></div></div>
+      </div>
+
+      <!-- 2 · IL GEL: dentro il cerotto, l'idrocolloide che beve -->
+      <div class="scena" id="gel" style="background: var(--gel)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <!-- il cerotto da vescica: grande e ovale -->
+          <ellipse id="vescica" cx="540" cy="1130" rx="330" ry="230" fill="#EAD7C4" stroke="#D9C0A8" stroke-width="6" />
+          <ellipse cx="540" cy="1130" rx="250" ry="160" fill="none" stroke="#D9C0A8" stroke-width="3" stroke-dasharray="10 12" />
+          <!-- il liquido che sale e diventa gel -->
+          <g id="goccie" fill="#F6E7B8" stroke="#D8BE7E" stroke-width="3">
+            <circle cx="470" cy="1560" r="18" /><circle cx="540" cy="1620" r="14" /><circle cx="610" cy="1580" r="16" />
+            <circle cx="500" cy="1700" r="12" /><circle cx="580" cy="1690" r="15" /><circle cx="540" cy="1760" r="13" />
+          </g>
+          <circle id="macchia" cx="540" cy="1130" r="120" fill="#FFFFFF" />
+        </svg>
+        <div class="cartello" id="cIdro" style="left: 300px; top: 860px">idrocolloide</div>
+        <div class="cartello" id="cLiq" style="left: 120px; top: 1420px; background: var(--latte); color: var(--cacao)">liquido</div>
+        <div class="cartello" id="cGel" style="left: 640px; top: 1080px; background: var(--latte); color: var(--cacao)">gel</div>
+        <div class="t" id="t2"><div class="medio scuro"><span class="riga">Tutti e due sono</span><span class="riga acc2">di idrocolloide:</span><span class="riga">beve il liquido,</span><span class="riga">diventa gel.</span></div></div>
+      </div>
+
+      <!-- il bianco al centro, a tutto schermo: la camera ci entra -->
+      <div class="scena" id="bianco" style="background: var(--latte)"></div>
+
+      <!-- 3 · LA SEZIONE: due brufoli, due cerotti -->
+      <div class="scena" id="sez" style="background: var(--latte)">
+        <div class="mondo" id="msez">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path d="M-300 1000 C 0 990, 200 1010, 270 960 C 300 940, 330 940, 360 960 C 420 1000, 700 990, 1400 1000 L 1400 2600 L -300 2600 Z" fill="#EBC3A6" />
+            <path d="M-300 1060 C 0 1050, 300 1070, 600 1058 S 1100 1050, 1400 1062 L 1400 2600 L -300 2600 Z" fill="#D29E78" />
+            <path d="M-300 1420 C 0 1400, 300 1450, 600 1420 S 1100 1400, 1400 1430 L 1400 2600 L -300 2600 Z" fill="#A8714E" />
+            <path d="M-300 1760 C 0 1740, 300 1790, 600 1760 S 1100 1740, 1400 1770 L 1400 2600 L -300 2600 Z" fill="#7B4B33" />
+            <!-- a sinistra: il brufolo con la testa bianca, in superficie -->
+            <ellipse cx="315" cy="1040" rx="96" ry="70" fill="#D47C68" opacity="0.85" />
+            <ellipse id="testa" cx="315" cy="968" rx="46" ry="26" fill="#F6E7B8" stroke="#D8BE7E" stroke-width="4" />
+            <!-- a destra: il brufolo profondo, rosso, sotto la pelle -->
+            <path d="M700 1002 C 740 990, 820 990, 860 1002" fill="none" stroke="#D47C68" stroke-width="10" stroke-linecap="round" />
+            <ellipse id="profondo" cx="780" cy="1260" rx="120" ry="95" fill="#B9473C" />
+            <ellipse cx="780" cy="1260" rx="160" ry="130" fill="#B9473C" opacity="0.25" />
+            <!-- i cerotti -->
+            <g id="cerS">
+              <rect x="185" y="900" width="260" height="56" rx="28" fill="#F3E7DA" stroke="#D9C0A8" stroke-width="5" opacity="0.95" />
+              <ellipse id="bevuto" cx="315" cy="928" rx="0" ry="0" fill="#FFFFFF" />
+            </g>
+            <g id="cerD"><rect x="650" y="948" width="260" height="56" rx="28" fill="#F3E7DA" stroke="#D9C0A8" stroke-width="5" opacity="0.95" /></g>
+            <!-- il liquido della testa che sale nel cerotto -->
+            <g id="sale" fill="#F6E7B8" stroke="#D8BE7E" stroke-width="3"><circle cx="300" cy="975" r="9" /><circle cx="330" cy="980" r="8" /><circle cx="315" cy="990" r="7" /></g>
+            <!-- le frecce del profondo che non arrivano -->
+            <g id="freccette" fill="none" stroke="#B9473C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M780 1150 L780 1080 M760 1100 L780 1080 L800 1100" /><path d="M720 1170 L720 1110 M702 1128 L720 1110 L738 1128" /><path d="M840 1170 L840 1110 M822 1128 L840 1110 L858 1128" />
+            </g>
+            <!-- i tocchi delle dita: anelli che arrivano e rimbalzano -->
+            <g id="tocchi" fill="none" stroke="#2E1C15" stroke-width="9">
+              <circle cx="315" cy="880" r="58" /><circle cx="780" cy="928" r="58" /><circle cx="250" cy="880" r="46" /><circle cx="850" cy="928" r="46" />
+            </g>
+          </svg>
+        </div>
+        <svg class="segno" id="si" viewBox="0 0 150 150" style="left: 240px; top: 690px"><circle cx="75" cy="75" r="66" fill="#2E1C15" /><path d="M44 78 L66 100 L108 54" fill="none" stroke="#FAF6F4" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <svg class="segno" id="no" viewBox="0 0 150 150" style="left: 705px; top: 730px"><circle cx="75" cy="75" r="66" fill="#B9473C" /><path d="M48 48 L102 102 M102 48 L48 102" stroke="#FAF6F4" stroke-width="12" stroke-linecap="round" /></svg>
+        <div class="t" id="t4"><div class="medio scuro"><span class="riga">Quel bianco</span><span class="riga">non è il brufolo:</span><span class="riga acc2">è il cerotto, gonfio.</span></div></div>
+        <div class="t" id="t5"><div class="medio scuro"><span class="riga">Serve sul brufolo</span><span class="riga acc2">con la testa bianca,</span><span class="riga">o già aperto.</span></div></div>
+        <div class="t" id="t6"><div class="medio scuro"><span class="riga">Su quello profondo,</span><span class="riga" style="color: #B9473C">rosso e duro,</span><span class="riga">non ha niente da bere.</span></div></div>
+        <div class="t" id="t7"><div class="medio scuro"><span class="riga">Una cosa la fa sempre:</span><span class="riga acc2">tiene lontane le dita.</span></div></div>
+      </div>
+
+      <!-- 4 · I PREZZI: un puntino per cerotto -->
+      <div class="scena" id="prezzi" style="background: var(--cacao)">
+        <div id="p90">
+          <div class="prezzo"><div class="chi">COSRX · Master Patch Basic</div><div class="quanto">0,27 € <small>l'uno</small></div><div class="riga2">90 cerotti, 24,00 €</div></div>
+          <div id="punti90"></div>
+        </div>
+        <div id="p22">
+          <div class="prezzo"><div class="chi">CeraVe · niacinamide e ceramidi</div><div class="quanto">0,43 € <small>l'uno</small></div><div class="riga2">22 cerotti, 9,50 €</div></div>
+          <div id="punti22"></div>
+        </div>
+      </div>
+
+      <!-- 5 · L'INVITO -->
+      <div class="scena" id="invito" style="background: var(--latte)">
+        <div class="t"><div class="grande scuro"><span class="riga">Il tuo</span><span class="riga">brufolo?</span></div></div>
+        <div class="pillola" id="q1" style="top: 640px; background: var(--f2); color: var(--cacao)"><i></i>Ha la testa</div>
+        <div class="pillola" id="q2" style="top: 860px; background: var(--cacao); color: var(--latte)"><i></i>Sta sotto</div>
+        <div class="t" style="top: 1110px"><div class="medio scuro" style="font-size: 50px" id="dimmelo">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- LA CHIUSURA -->
+      <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+        <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+        <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+      </svg>
+      <div class="t" id="t9"><div class="grande" style="font-size: 86px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga acc">Fai il test.</span></div></div>
+      <div class="t" id="t10"><div class="grande" style="font-size: 66px"><span class="riga">Fa male</span><span class="riga">e non passa?</span><span class="riga acc">Senti un medico.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // pori con seme fisso: ogni render è identico
+      let seme = 11; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+      const NS = "http://www.w3.org/2000/svg";
+      const pori = document.getElementById("pori");
+      for (let y = -400; y < 2400; y += 58) for (let x = -400; x < 1500; x += 58) {
+        const px = x + (rnd() - 0.5) * 40 + ((y / 58) % 2) * 29, py = y + (rnd() - 0.5) * 40;
+        if (Math.hypot(px - 540, py - 1080) < 170) continue;
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", px); c.setAttribute("cy", py); c.setAttribute("r", 3 + rnd() * 3); c.setAttribute("fill", "#B9876A"); c.setAttribute("opacity", 0.5 + rnd() * 0.3); pori.appendChild(c);
+      }
+      for (let k = 0; k < 90; k++) document.getElementById("punti90").appendChild(document.createElement("i"));
+      for (let k = 0; k < 22; k++) document.getElementById("punti22").appendChild(document.createElement("i"));
+
+      // TEMPI della voce (voce-tempi.json) + 0,15 s
+      const V = 0.15;
+      const F = [[0, 3.402], [3.486, 7.252], [7.402, 10.617], [10.766, 14.28], [14.418, 17.72], [17.919, 21.981], [22.168, 25.794], [25.963, 33.72], [33.82, 36.935], [36.991, 40.523], [40.598, 43.065]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      gsap.set("#tocchi circle", { opacity: 0 });
+      gsap.set("#sale circle, #freccette path", { opacity: 0 });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0, y: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const cartello = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.7, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t);
+      const via = (sel, t) => tl.to(sel, { autoAlpha: 0, scale: 0.8, duration: 0.2 }, t);
+
+      // --- 0 · IL GANCIO: il cerotto sul brufolo, la frase già scritta; la camera spinge piano
+      tl.set("#mpelle", camera(1.5, 540, 1080, 540, 1240), 0);
+      tl.to("#mpelle", { ...camera(1.75, 540, 1080, 540, 1240), duration: F[0][1], ease: S }, 0);
+      tl.fromTo("#cerotto", { scale: 1, svgOrigin: "540 1080" }, { scale: 1.04, duration: 0.8, yoyo: true, repeat: 3, ease: S }, 0.2);
+      // --- 1 · «idrocolloide»: la camera entra nel cerotto, che ha già il colore del gel
+      esce("#t1", F[1][0] - 0.3);
+      tl.to("#mpelle", { ...camera(16, 540, 1080, 540, 960), duration: 0.7, ease: "power3.in" }, F[1][0] - 0.3);
+      tl.set("#gel", { autoAlpha: 1 }, F[1][0] + 0.35);
+      tl.fromTo("#vescica", { scale: 3, svgOrigin: "540 1130" }, { scale: 1, duration: 0.8, ease: E }, F[1][0] + 0.35);
+      entra("#t2", F[1][0] + 0.45);
+      cartello("#cIdro", F[1][0] + 0.9);
+      tl.fromTo("#macchia", { scale: 0, svgOrigin: "540 1130" }, { scale: 0.05, duration: 0.1 }, F[1][0] + 0.35);
+      cartello("#cLiq", F[1][0] + 1.4);
+      tl.fromTo("#goccie circle", { y: 0 }, { y: (i) => -[430, 490, 450, 570, 560, 630][i], scale: 0.3, opacity: 0, duration: 1.1, ease: "power2.in", stagger: 0.12, transformOrigin: "50% 50%" }, F[1][0] + 1.5);
+      tl.to("#macchia", { scale: 1, duration: 1.4, ease: "power2.out" }, F[1][0] + 2.0);
+      via("#cLiq", F[1][1] - 0.6);
+      cartello("#cGel", F[1][1] - 0.5);
+      // --- 2 · «quando lo stacchi, al centro è bianco»: si torna fuori, il cerotto si alza e si gira
+      tl.to("#gel", { autoAlpha: 0, duration: 0.3 }, F[2][0] - 0.1);
+      tl.set("#mpelle", camera(1.2, 540, 1080, 540, 1180), F[2][0] - 0.1);
+      entra("#t3", F[2][0] + 0.1);
+      tl.to("#cerotto", { y: -260, rotation: -18, scaleY: 0.2, duration: 0.55, ease: "power2.in", svgOrigin: "540 1080" }, F[2][0] + 0.4);
+      tl.set("#cerotto", { opacity: 0 }, F[2][0] + 0.95);
+      tl.set("#retro", { autoAlpha: 1 }, F[2][0] + 0.95);
+      tl.fromTo("#retrog", { y: -160, scaleY: 0.2, rotation: 18, svgOrigin: "540 1080" }, { y: 60, scaleY: 1, rotation: 0, scale: 1.15, duration: 0.6, ease: "back.out(1.6)" }, F[2][0] + 0.95);
+      tl.fromTo("#biancoC", { scale: 0.6, svgOrigin: "540 1080" }, { scale: 1.1, duration: 0.3, yoyo: true, repeat: 1, ease: S }, F[2][0] + 1.8);
+      // --- 3 · «quel bianco non è il brufolo»: la camera entra nel bianco, che è il bianco della sezione
+      esce("#t3", F[3][0] - 0.25);
+      tl.to("#retrog", { scale: 26, y: -120, duration: 0.7, ease: "power3.in", svgOrigin: "540 1080" }, F[3][0] - 0.2);
+      tl.set("#bianco", { autoAlpha: 1 }, F[3][0] + 0.45);
+      tl.set("#pelle", { autoAlpha: 0 }, F[3][0] + 0.5);
+      tl.set("#sez", { autoAlpha: 1 }, F[3][0] + 0.5);
+      tl.to("#bianco", { autoAlpha: 0, duration: 0.3 }, F[3][0] + 0.5);
+      tl.fromTo("#msez", camera(4, 315, 928, 540, 1000), { ...camera(1, 540, 1000, 540, 1000), duration: 1.0, ease: E }, F[3][0] + 0.5);
+      entra("#t4", F[3][0] + 0.6);
+      tl.to("#bevuto", { attr: { rx: 70, ry: 18 }, duration: 0.6, ease: E }, F[3][0] + 1.2);
+      tl.to("#bevuto", { attr: { rx: 82, ry: 20 }, duration: 0.5, yoyo: true, repeat: 1, ease: S }, F[3][0] + 2.0);
+      // --- 4 · «con la testa bianca, o già aperto»: il liquido sale nel cerotto di sinistra
+      esce("#t4", F[4][0] - 0.2);
+      entra("#t5", F[4][0]);
+      tl.set("#bevuto", { attr: { rx: 0, ry: 0 } }, F[4][0]);
+      tl.to("#sale circle", { opacity: 1, duration: 0.2, stagger: 0.1 }, F[4][0] + 0.4);
+      tl.to("#sale circle", { y: -50, scale: 0.4, opacity: 0, duration: 0.7, ease: "power2.in", stagger: 0.18, transformOrigin: "50% 50%", repeat: 1 }, F[4][0] + 0.6);
+      tl.to("#testa", { attr: { ry: 12, rx: 32 }, duration: 1.4, ease: S }, F[4][0] + 0.8);
+      tl.to("#bevuto", { attr: { rx: 80, ry: 20 }, duration: 1.4, ease: E }, F[4][0] + 0.9);
+      tl.fromTo("#si", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, F[4][0] + 2.0);
+      // --- 5 · «su quello profondo non ha niente da assorbire»
+      esce("#t5", F[5][0] - 0.2);
+      entra("#t6", F[5][0]);
+      tl.to("#msez", { ...camera(1.25, 780, 1120, 600, 1080), duration: 0.9, ease: M }, F[5][0]);
+      tl.fromTo("#profondo", { scale: 1, svgOrigin: "780 1260" }, { scale: 1.08, duration: 0.4, yoyo: true, repeat: 3, ease: S }, F[5][0] + 0.5);
+      tl.to("#freccette path", { opacity: 1, duration: 0.2, stagger: 0.1 }, F[5][0] + 1.2);
+      tl.fromTo("#freccette path", { y: 30 }, { y: 0, duration: 0.5, ease: E, stagger: 0.1 }, F[5][0] + 1.2);
+      tl.to("#freccette path", { opacity: 0, y: -10, duration: 0.4, stagger: 0.1 }, F[5][0] + 2.3);
+      tl.fromTo("#no", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, F[5][0] + 2.6);
+      // --- 6 · «tiene lontane le dita»: i tocchi arrivano e rimbalzano su tutti e due
+      esce("#t6", F[6][0] - 0.2);
+      via("#si", F[6][0] - 0.2); via("#no", F[6][0] - 0.2);
+      tl.to("#msez", { ...camera(1, 540, 1000, 540, 1000), duration: 0.7, ease: M }, F[6][0] - 0.1);
+      entra("#t7", F[6][0]);
+      [0, 1, 2, 3, 0, 1].forEach((k, i) => {
+        const t = F[6][0] + 0.6 + i * 0.42;
+        tl.fromTo(`#tocchi circle:nth-child(${k + 1})`, { y: -200, scale: 1.6, opacity: 0, transformOrigin: "50% 50%" }, { y: 0, scale: 1, opacity: 0.9, duration: 0.22, ease: "power2.in" }, t);
+        tl.to(`#tocchi circle:nth-child(${k + 1})`, { y: -160, scale: 1.4, opacity: 0, duration: 0.3, ease: "power2.out" }, t + 0.22);
+      });
+      tl.to("#cerS, #cerD", { y: 4, duration: 0.1, yoyo: true, repeat: 9, ease: "none" }, F[6][0] + 0.8);
+      // --- 7 · I PREZZI: il cerotto di sinistra si apre in un cerchio color cacao, e dentro ci sono 90 puntini
+      esce("#t7", F[7][0] - 0.3);
+      tl.set("#prezzi", { autoAlpha: 1, clipPath: "circle(0px at 315px 928px)" }, F[7][0] - 0.3);
+      tl.to("#prezzi", { clipPath: "circle(2300px at 315px 928px)", duration: 0.7, ease: "power3.in" }, F[7][0] - 0.3);
+      tl.set("#sez", { autoAlpha: 0 }, F[7][0] + 0.4);
+      tl.fromTo("#p90 .prezzo > div", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: E, stagger: 0.1 }, F[7][0] + 0.1);
+      tl.fromTo("#punti90 i", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(2)", stagger: { each: 0.018, grid: [9, 10], from: "start" } }, F[7][0] + 0.4);
+      const META = F[7][0] + 3.6;
+      tl.to("#p90", { x: -1080, duration: 0.5, ease: M }, META);
+      tl.set("#p22", { autoAlpha: 1 }, META);
+      tl.fromTo("#p22", { x: 1080 }, { x: 0, duration: 0.5, ease: M }, META);
+      tl.fromTo("#punti22 i", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.05 }, META + 0.4);
+      tl.to("#punti22 i", { y: -14, duration: 0.25, yoyo: true, repeat: 1, ease: S, stagger: 0.03 }, F[7][1] - 1.2);
+      // --- 8 · L'INVITO
+      tl.set("#invito", { autoAlpha: 1, y: 0 }, F[8][0] - 0.2);
+      tl.fromTo("#invito", { y: 1920 }, { y: 0, duration: 0.5, ease: E }, F[8][0] - 0.2);
+      tl.set("#prezzi", { autoAlpha: 0 }, F[8][0] + 0.4);
+      tl.fromTo("#q1", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[8][0] + 0.8);
+      tl.fromTo("#q2", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[8][0] + 1.5);
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[8][0] + 1.9);
+      // --- 9 · IL TEST: le mezzelune, la striscia dei fototipi, la firma
+      tl.to("#invito", { autoAlpha: 0, y: 200, duration: 0.4, ease: U }, F[9][0] - 0.1);
+      tl.set("#lune", { autoAlpha: 1 }, F[9][0] + 0.2);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.2);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.28);
+      entra("#t9", F[9][0] + 0.25);
+      tl.set("#striscia", { autoAlpha: 1 }, F[9][0] + 0.4);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[9][0] + 0.4);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[9][0] + 1.1);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[9][0] + 1.3);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[9][0] + 1.9);
+      // --- 10 · il medico, in fondo
+      esce("#t9", F[10][0] - 0.2);
+      entra("#t10", F[10][0]);
+      tl.to("#lune", { scale: 1.05, duration: 1.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[10][0]);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[10][1] + 0.4);
+      tl.to({}, { duration: 0.01 }, 44.79);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

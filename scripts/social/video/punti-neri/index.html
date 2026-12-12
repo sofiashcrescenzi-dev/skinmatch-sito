@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «IL PUNTO NERO NON È SPORCO» (Nanni, 12/12/2026 sera; video del 17/12, 17:30). Rifà «Comedone vuol dire
+         il mangione» (sotto il livello nuovo). Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) +7% e pause corte (ritmo.py).
+         Testi dalla guida della Rivista «punti-neri-come-toglierli» (firmata da Sofia).
+         Un'idea sola: il punto nero visto da vicino, poi da dentro. Gancio (0-2 s): la pelle a tutto schermo con un punto
+         nero enorme e «non è sporco» già scritto. Transizione principale: la camera si allontana sulla pelle coi pori, poi
+         entra nel punto nero, che è già il buio della sezione. Dentro: il tappo di sebo e cellule, la cima che all'aria si
+         scurisce, l'acqua e lo scrub che restano fuori, l'acido salicilico che entra e scioglie. Poi la sera e le
+         settimane, i puntini grigi tutti uguali, la domanda, il test, il medico, le mezzelune. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; --sebo: #EECB82; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--latte); background: var(--cacao); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 300px; width: 800px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f2); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 74px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .scuro { color: var(--cacao); }
+      .acc { color: var(--f2); }
+      .acc2 { color: var(--f5); }
+      .cartello { position: absolute; padding: 10px 22px 14px; background: var(--latte); color: var(--cacao); font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 46px; letter-spacing: -0.02em; border-radius: 8px; white-space: nowrap; }
+      .no { position: absolute; width: 150px; height: 150px; }
+      #giorni { position: absolute; left: 120px; top: 620px; width: 790px; display: flex; flex-wrap: wrap; gap: 20px 36px; }
+      .g { width: 168px; text-align: center; }
+      .g b { display: block; font-family: "Familjen Grotesk", sans-serif; font-size: 50px; color: var(--f1); margin-bottom: 18px; }
+      .g i { display: block; width: 130px; height: 130px; margin: 0 auto; border-radius: 50%; border: 8px solid var(--f4); }
+      #settimane { position: absolute; left: 120px; top: 1250px; width: 780px; height: 150px; }
+      .s { position: absolute; top: 0; width: 118px; height: 150px; border-radius: 14px; background: #3E2A21; }
+      .s span { position: absolute; left: 0; right: 0; top: 50px; color: var(--cacao); z-index: 1; text-align: center; font-weight: 700; font-size: 34px; color: var(--f2); }
+      .s em { position: absolute; inset: 0; border-radius: 14px; background: var(--f2); transform-origin: left center; }
+      .pillola { position: absolute; left: 120px; width: 840px; height: 190px; border-radius: 95px; display: flex; align-items: center; padding-left: 70px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -0.02em; }
+      .pillola i { width: 62px; height: 62px; border-radius: 50%; margin-right: 40px; border: 8px solid currentColor; }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 840px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 840px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #t1 { visibility: visible; }
+      #t2, #t3, #t4, #t5, #t6, #t7, #t8, #t9, #t10, #sez, #cal, #lune, #firma, #striscia, #invito, .cartello, .no, #filamenti, #mol, #fuoco { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.8" data-width="1080" data-height="1920">
+
+      <!-- LA PELLE VISTA DA FUORI: pori piccoli dappertutto, qualche punto nero, quello grande al centro -->
+      <div class="scena" id="pelle" style="background: #F3E3D7">
+        <div class="mondo" id="mpelle">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <defs>
+              <radialGradient id="gPelle" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#F0CDB4" /><stop offset="1" stop-color="#DDAE8E" /></radialGradient>
+              <radialGradient id="gNero" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#3A2219" /><stop offset="0.7" stop-color="#25150F" /><stop offset="1" stop-color="#2E1C15" /></radialGradient>
+              <radialGradient id="gAlone" cx="50%" cy="50%" r="50%"><stop offset="0.55" stop-color="#C08C66" stop-opacity="0.9" /><stop offset="1" stop-color="#C08C66" stop-opacity="0" /></radialGradient>
+            </defs>
+            <rect x="-2000" y="-2000" width="5080" height="5920" fill="url(#gPelle)" />
+            <g id="pori"></g>
+            <g id="neri"></g>
+            <g id="filamenti"></g>
+            <!-- il punto nero in cui entra la camera -->
+            <circle cx="540" cy="1000" r="58" fill="url(#gAlone)" />
+            <circle id="eroe" cx="540" cy="1000" r="38" fill="url(#gNero)" />
+            <ellipse cx="528" cy="988" rx="12" ry="7" fill="#FAF6F4" opacity="0.18" />
+          </svg>
+        </div>
+        <div class="t" id="t1" style="top: 300px"><div class="occhiello" style="color: var(--f5)">Il punto nero sul naso</div><div class="grande scuro" style="font-size: 124px"><span class="riga">non è</span><span class="riga">sporco.</span></div></div>
+        <div class="t" id="t2" style="top: 300px"><div class="grande scuro"><span class="riga">È sebo,</span><span class="riga acc2">l'olio della pelle.</span></div></div>
+        <div class="t" id="t7" style="top: 300px"><div class="medio scuro"><span class="riga">Tanti puntini grigi,</span><span class="riga">piccoli e tutti uguali?</span><span class="riga acc2">Forse non sono</span><span class="riga acc2">punti neri.</span></div></div>
+        <div id="invito">
+          <div class="t" style="top: 300px"><div class="grande scuro"><span class="riga">I tuoi</span><span class="riga">dove stanno?</span></div></div>
+          <div class="pillola" id="p1" style="top: 760px; background: var(--latte); color: var(--cacao)"><i></i>Sul naso</div>
+          <div class="pillola" id="p2" style="top: 990px; background: var(--cacao); color: var(--latte)"><i></i>Sul mento</div>
+          <div class="t" style="top: 1240px"><div class="medio scuro" style="font-size: 50px" id="dimmelo">Dimmelo nei commenti ↓</div></div>
+        </div>
+      </div>
+      <!-- il buio dentro il punto nero: copre lo schermo mentre la camera entra -->
+      <div class="scena" id="fuoco" style="background: var(--cacao)"></div>
+
+      <!-- LA SEZIONE: il poro da dentro -->
+      <div class="scena" id="sez">
+        <div class="mondo" id="msez">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <!-- il vento dell'aria sopra la pelle -->
+            <g id="vento" fill="none" stroke="#FAF6F4" stroke-width="6" stroke-linecap="round" opacity="0.55">
+              <path d="M140 640 h260 a40 40 0 1 0 -40 -40" pathLength="1" />
+              <path d="M620 560 h300 a34 34 0 1 1 -34 34" pathLength="1" />
+              <path d="M300 740 h420" pathLength="1" />
+            </g>
+            <!-- gli strati della pelle -->
+            <path d="M-300 830 C -100 800, 120 850, 330 828 C 420 820, 470 836, 466 836 L 614 836 C 640 834, 700 816, 800 828 S 1150 850, 1400 820 L 1400 2600 L -300 2600 Z" fill="#EBC3A6" />
+            <path d="M-300 880 C -100 850, 120 900, 330 878 L 750 878 S 1150 900, 1400 870 L 1400 2600 L -300 2600 Z" fill="#D29E78" />
+            <path d="M-300 1260 C -50 1230, 200 1300, 420 1265 L 680 1265 S 1100 1240, 1400 1275 L 1400 2600 L -300 2600 Z" fill="#A8714E" />
+            <path d="M-300 1640 C 0 1610, 300 1680, 600 1640 S 1100 1610, 1400 1650 L 1400 2600 L -300 2600 Z" fill="#7B4B33" />
+            <g fill="none" stroke="#C08C66" stroke-width="3" opacity="0.55"><path d="M-100 960 h1300 M-100 1040 h1300 M-100 1120 h1300" stroke-dasharray="80 18" /></g>
+            <!-- il poro: un imbuto che scende, con le ghiandole del sebo ai lati -->
+            <path d="M462 834 C 490 900, 500 1000, 505 1120 C 508 1230, 500 1330, 470 1420 C 450 1480, 490 1530, 540 1530 C 590 1530, 630 1480, 610 1420 C 580 1330, 572 1230, 575 1120 C 580 1000, 590 900, 618 834 Z" fill="#7B4B33" />
+            <g id="ghiandole" fill="#F2D9A0" stroke="#C99A55" stroke-width="4">
+              <path d="M505 1260 C 430 1220, 360 1250, 365 1320 C 370 1390, 450 1400, 500 1350 Z" />
+              <path d="M575 1260 C 650 1220, 720 1250, 715 1320 C 710 1390, 630 1400, 580 1350 Z" />
+            </g>
+            <!-- il tappo: sebo e cellule morte -->
+            <g id="tappo">
+              <path id="sebo" d="M470 842 C 494 905, 502 1000, 507 1120 C 509 1200, 506 1260, 500 1300 L 580 1300 C 574 1260, 571 1200, 573 1120 C 578 1000, 586 905, 610 842 Z" fill="#EECB82" />
+              <g id="gocce" fill="#F6DA9C" stroke="#D8AE5E" stroke-width="3">
+                <circle cx="520" cy="900" r="16" /><circle cx="556" cy="930" r="13" /><circle cx="530" cy="985" r="14" /><circle cx="560" cy="1030" r="12" />
+                <circle cx="528" cy="1075" r="15" /><circle cx="555" cy="1120" r="13" /><circle cx="532" cy="1170" r="12" /><circle cx="552" cy="1230" r="11" /><circle cx="534" cy="1270" r="10" />
+              </g>
+              <g id="cellule" fill="#FAF6F4" stroke="#C8A891" stroke-width="3">
+                <ellipse cx="548" cy="960" rx="22" ry="6" transform="rotate(-14 548 960)" /><ellipse cx="524" cy="1040" rx="20" ry="6" transform="rotate(10 524 1040)" />
+                <ellipse cx="550" cy="1095" rx="18" ry="5" transform="rotate(-8 550 1095)" /><ellipse cx="536" cy="1210" rx="17" ry="5" transform="rotate(16 536 1210)" />
+              </g>
+              <ellipse id="cima" cx="540" cy="846" rx="74" ry="24" fill="#EECB82" stroke="#D8AE5E" stroke-width="4" />
+              <g id="cocci" fill="#24150F"></g>
+            </g>
+            <!-- l'acqua: gocce che rimbalzano sulla cima -->
+            <g id="acqua" fill="#FAF6F4" stroke="#D29E78" stroke-width="4">
+              <path class="goccia" d="M440 300 c 0 0 -26 34 -26 52 a 26 26 0 0 0 52 0 c 0 -18 -26 -52 -26 -52 z" />
+              <path class="goccia" d="M560 240 c 0 0 -26 34 -26 52 a 26 26 0 0 0 52 0 c 0 -18 -26 -52 -26 -52 z" />
+              <path class="goccia" d="M650 330 c 0 0 -26 34 -26 52 a 26 26 0 0 0 52 0 c 0 -18 -26 -52 -26 -52 z" />
+            </g>
+            <!-- lo scrub: granuli che passano sopra -->
+            <g id="granuli" fill="#C99477" stroke="#7B4B33" stroke-width="3">
+              <path d="M0 0 l22 -8 l14 16 l-10 18 l-24 -4 z" transform="translate(-160 790)" />
+              <path d="M0 0 l18 -12 l20 8 l-4 22 l-26 2 z" transform="translate(-260 806)" />
+              <path d="M0 0 l26 -4 l8 20 l-18 14 l-18 -10 z" transform="translate(-360 794)" />
+              <path d="M0 0 l16 -10 l22 6 l0 20 l-24 6 z" transform="translate(-460 808)" />
+            </g>
+          </svg>
+
+        </div>
+        <!-- l'acido salicilico: acido 2-idrossibenzoico, l'anello con COOH e, accanto, OH -->
+          <svg id="mol" data-layout-ignore width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g transform="translate(540 640)"><g id="molg">
+              <g fill="none" stroke="#FAF6F4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M0 -90 L78 -45 L78 45 L0 90 L-78 45 L-78 -45 Z" />
+                <path d="M62 -34 L62 34 M-14 70 L-62 42 M-14 -70 L-62 -42" stroke-width="7" />
+                <path d="M0 -90 L0 -160 L60 -196 M0 -160 L-60 -196 M-8 -165 L-62 -204" />
+                <path d="M78 -45 L144 -84" />
+              </g>
+              <g font-family="Familjen Grotesk" font-weight="700" font-size="50" fill="#F6DDCC" text-anchor="middle">
+                <text x="84" y="-200">OH</text><text x="-84" y="-212">O</text><text x="178" y="-90">OH</text>
+              </g>
+            </g>
+          </g>
+          </svg>
+        <div class="cartello" id="cSebo" style="left: 640px; top: 1150px">sebo</div>
+        <div class="cartello" id="cCell" style="left: 160px; top: 1000px">cellule morte</div>
+        <div class="cartello" id="cAria" style="left: 700px; top: 660px">aria</div>
+        <div class="cartello" id="cSal" style="left: 120px; top: 1000px">acido salicilico</div>
+        <svg class="no" id="no1" viewBox="0 0 150 150" style="left: 130px; top: 760px"><circle cx="75" cy="75" r="66" fill="#2E1C15" stroke="#FAF6F4" stroke-width="10" /><path d="M48 48 L102 102 M102 48 L48 102" stroke="#FAF6F4" stroke-width="12" stroke-linecap="round" /></svg>
+        <svg class="no" id="no2" viewBox="0 0 150 150" style="left: 800px; top: 760px"><circle cx="75" cy="75" r="66" fill="#2E1C15" stroke="#FAF6F4" stroke-width="10" /><path d="M48 48 L102 102 M102 48 L48 102" stroke="#FAF6F4" stroke-width="12" stroke-linecap="round" /></svg>
+        <div class="t" id="t3" style="top: 300px"><div class="medio"><span class="riga">La cima resta all'aria,</span><span class="riga acc">e all'aria diventa scura.</span></div></div>
+        <div class="t" id="t4" style="top: 300px"><div class="medio"><span class="riga">Lavarti di più?</span><span class="riga acc" id="t4b">Lo scrub? Restano fuori.</span></div></div>
+        <div class="t" id="t5" style="top: 300px"><div class="medio"><span class="riga">Si scioglie nei grassi:</span><span class="riga acc">entra e scioglie da dentro.</span></div></div>
+      </div>
+
+      <!-- LA SERA E LE SETTIMANE -->
+      <div class="scena" id="cal">
+        <div class="t" id="t6" style="top: 300px"><div class="occhiello">Acido salicilico</div><div class="grande"><span class="riga">La sera,</span><span class="riga acc">a sere alterne.</span></div></div>
+        <div id="giorni">
+          <div class="g"><b>L</b><i></i></div><div class="g"><b>M</b><i></i></div><div class="g"><b>M</b><i></i></div><div class="g"><b>G</b><i></i></div>
+          <div class="g"><b>V</b><i></i></div><div class="g"><b>S</b><i></i></div><div class="g"><b>D</b><i></i></div>
+        </div>
+        <div class="t" id="t6b" style="top: 1130px"><div class="medio" style="font-size: 60px"><span class="riga">La differenza: dopo <span class="acc">4-6 settimane.</span></span></div></div>
+        <div id="settimane"></div>
+        <svg id="fondoCal" width="1080" height="1920" viewBox="0 0 1080 1920"><path d="M-40 1560 C 200 1530, 420 1590, 640 1560 S 980 1530, 1120 1565 L 1120 1960 L -40 1960 Z" fill="#EBC3A6" /><path d="M-40 1610 C 200 1580, 420 1640, 640 1610 S 980 1580, 1120 1615 L 1120 1960 L -40 1960 Z" fill="#D29E78" /><path d="M-40 1800 C 260 1770, 520 1830, 800 1795 S 1040 1790, 1120 1800 L 1120 1960 L -40 1960 Z" fill="#A8714E" /><g fill="#7B4B33"><path d="M270 1563 q 10 120 10 160 h 20 q 0 -40 10 -160 z" /><path d="M770 1562 q 10 120 10 160 h 20 q 0 -40 10 -160 z" /></g></svg>
+      </div>
+
+      <!-- LA CHIUSURA -->
+      <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+        <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+        <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+      </svg>
+      <div class="t" id="t9" style="top: 300px"><div class="grande" style="font-size: 86px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga acc">Fai il test.</span></div></div>
+      <div class="t" id="t10" style="top: 300px"><div class="grande" style="font-size: 66px"><span class="riga">Brufoli che</span><span class="riga">fanno male?</span><span class="riga acc">Senti un medico.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // I pori: una griglia mossa, sempre uguale (generatore con seme), così ogni render è identico
+      let seme = 7; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+      const NS = "http://www.w3.org/2000/svg";
+      const cerchio = (g, x, y, r, fill, op = 1) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r); c.setAttribute("fill", fill); c.setAttribute("opacity", op); g.appendChild(c); return c; };
+      const pori = document.getElementById("pori"), neri = document.getElementById("neri"), fil = document.getElementById("filamenti");
+      for (let y = -400; y < 2400; y += 58) for (let x = -400; x < 1500; x += 58) {
+        const px = x + (rnd() - 0.5) * 40 + ((y / 58) % 2) * 29, py = y + (rnd() - 0.5) * 40;
+        if (Math.hypot(px - 540, py - 1000) < 90) continue;
+        cerchio(pori, px, py, 3 + rnd() * 3, "#B9876A", 0.55 + rnd() * 0.3);
+      }
+      [[380, 860, 22], [700, 1180, 18], [300, 1220, 15], [810, 820, 20], [640, 1420, 16], [220, 980, 14]].forEach(([x, y, r]) => { cerchio(neri, x, y, r + 12, "#C08C66", 0.6); cerchio(neri, x, y, r, "#2A1812"); });
+      // i filamenti: tanti puntini grigi piccoli, tutti uguali, in una zona (il naso)
+      for (let y = 600; y < 1500; y += 34) for (let x = 200; x < 900; x += 34) {
+        if (Math.hypot((x - 540) / 1.2, y - 1050) > 330) continue;
+        cerchio(fil, x + (rnd() - 0.5) * 10, y + (rnd() - 0.5) * 10, 8, "#7D6E67", 0.9);
+      }
+      // le sei settimane
+      const sett = document.getElementById("settimane");
+      for (let k = 0; k < 6; k++) { const d = document.createElement("div"); d.className = "s"; d.style.left = (k * 132) + "px"; d.innerHTML = `<em></em><span>${k + 1}ª</span>`; sett.appendChild(d); }
+
+      // TEMPI della voce (voce-tempi.json) + 0,15 s
+      const V = 0.15;
+      const F = [[0, 2.92], [3.21, 8.07], [8.10, 11.96], [12.11, 17.12], [17.27, 23.63], [23.82, 30.28], [30.38, 35.96], [36.15, 38.95], [39.03, 42.77], [42.97, 46.35]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      gsap.set(".s em", { scaleX: 0 });
+      gsap.set("#vento path", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const cartello = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.7, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t);
+      const via = (sel, t) => tl.to(sel, { autoAlpha: 0, scale: 0.8, duration: 0.2 }, t);
+
+      // --- 0 · IL GANCIO: il punto nero enorme, «non è sporco» già scritto; la camera spinge piano
+      tl.set("#mpelle", camera(8, 540, 1000, 540, 1150), 0);
+      tl.to("#mpelle", { ...camera(9.2, 540, 1000, 540, 1150), duration: F[0][1], ease: S }, 0);
+      tl.fromTo("#t1 .riga", { y: 0 }, { y: -6, duration: 1.2, yoyo: true, repeat: 1, ease: S }, 0.3);
+      // --- 1 · «È sebo»: la camera si allontana, il punto è uno fra i tanti pori; poi entra nel punto nero
+      esce("#t1", F[1][0] - 0.25);
+      tl.to("#mpelle", { ...camera(1.15, 540, 1000, 540, 1060), duration: 1.6, ease: M }, F[1][0] - 0.2);
+      entra("#t2", F[1][0] + 0.3);
+      tl.fromTo("#neri circle", { scale: 0.6, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.05 }, F[1][0] + 0.6);
+      tl.to("#mpelle", { ...camera(1.3, 540, 1000, 540, 1060), duration: 1.5, ease: S }, F[1][0] + 1.4);
+      const DENTRO = F[1][0] + 2.9;
+      esce("#t2", DENTRO - 0.25);
+      tl.to("#mpelle", { ...camera(40, 540, 1000, 540, 960), duration: 0.85, ease: "power3.in" }, DENTRO);
+      tl.fromTo("#fuoco", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, DENTRO + 0.62);
+      // la sezione: si arriva dal buio della cima, la camera esce all'indietro e mostra il poro intero
+      tl.set("#sez", { autoAlpha: 1 }, DENTRO + 0.75);
+      tl.set("#pelle", { autoAlpha: 0 }, DENTRO + 0.8);
+      tl.fromTo("#msez", camera(9, 540, 846, 540, 960), { ...camera(1.0, 540, 1040, 540, 1060), duration: 1.1, ease: "power3.out" }, DENTRO + 0.75);
+      tl.to("#fuoco", { autoAlpha: 0, duration: 0.3 }, DENTRO + 0.8);
+      cartello("#cSebo", F[1][1] - 1.6);
+      cartello("#cCell", F[1][1] - 0.9);
+      tl.to("#gocce circle", { y: "-=6", duration: 0.5, yoyo: true, repeat: 3, ease: S, stagger: 0.06 }, DENTRO + 1.2);
+      // --- 2 · «La cima resta all'aria, e all'aria diventa scura»
+      via("#cSebo", F[2][0] - 0.2); via("#cCell", F[2][0] - 0.2);
+      entra("#t3", F[2][0]);
+      tl.to("#vento path", { attr: { "stroke-dashoffset": 0 }, duration: 0.8, ease: "power2.out", stagger: 0.15 }, F[2][0] + 0.2);
+      cartello("#cAria", F[2][0] + 0.6);
+      tl.to("#msez", { ...camera(1.7, 540, 860, 540, 1000), duration: 1.4, ease: M }, F[2][0] + 0.4);
+      tl.to("#cima", { attr: { fill: "#2A1812", stroke: "#7B4B33" }, duration: 1.6, ease: "power1.inOut" }, F[2][0] + 1.6);
+      tl.fromTo("#cima", { scaleY: 1 }, { scaleY: 1.25, duration: 0.25, yoyo: true, repeat: 1, ease: S, transformOrigin: "540px 846px" }, F[2][1] - 0.6);
+      // --- 3 · «lavarti di più non lo toglie, e lo scrub graffia solo la superficie»
+      esce("#t3", F[3][0] - 0.2); via("#cAria", F[3][0] - 0.2);
+      tl.to("#vento", { opacity: 0, duration: 0.3 }, F[3][0]);
+      tl.to("#msez", { ...camera(1.4, 540, 820, 540, 1060), duration: 0.8, ease: M }, F[3][0]);
+      entra("#t4", F[3][0] + 0.1);
+      gsap.set("#t4b", { opacity: 0 });
+      tl.fromTo(".goccia", { y: -300 }, { y: 470, duration: 0.55, ease: "power2.in", stagger: 0.18 }, F[3][0] + 0.4);
+      tl.to(".goccia", { y: 330, x: (i) => [-140, 30, 160][i], rotation: (i) => [-40, 10, 50][i], opacity: 0, duration: 0.6, ease: "power2.out", stagger: 0.18, transformOrigin: "50% 50%" }, F[3][0] + 0.95);
+      tl.fromTo("#no1", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, F[3][0] + 1.6);
+      tl.to("#t4b", { opacity: 1, duration: 0.3 }, F[3][0] + 2.3);
+      tl.to("#granuli path", { x: "+=1600", duration: 1.6, ease: "power1.inOut", stagger: 0.12 }, F[3][0] + 2.4);
+      tl.to("#granuli path", { rotation: 300, duration: 1.6, ease: "none", stagger: 0.12, transformOrigin: "50% 50%" }, F[3][0] + 2.4);
+      tl.fromTo("#cima", { x: 0 }, { x: 4, duration: 0.08, yoyo: true, repeat: 9, ease: "none" }, F[3][0] + 2.9);
+      tl.fromTo("#no2", { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, F[3][0] + 3.6);
+      // --- 4 · LA SVOLTA: «L'acido salicilico invece si scioglie nei grassi: entra nel poro e scioglie il tappo da dentro»
+      esce("#t4", F[4][0] - 0.2); via("#no1", F[4][0] - 0.2); via("#no2", F[4][0] - 0.2);
+      tl.to("#msez", { ...camera(1.0, 540, 1000, 540, 1060), duration: 0.9, ease: M }, F[4][0]);
+      tl.set("#mol", { autoAlpha: 1 }, F[4][0] + 0.1);
+      tl.fromTo("#molg", { y: -260, rotation: -30, scale: 1.25 }, { y: 0, rotation: 0, scale: 1.25, duration: 0.9, ease: E }, F[4][0] + 0.1);
+      cartello("#cSal", F[4][0] + 0.5);
+      entra("#t5", F[4][0] + 2.45);
+      via("#cSal", F[4][0] + 2.0);
+      tl.to("#molg", { y: 250, scale: 0.4, rotation: 200, duration: 1.0, ease: "power2.in" }, F[4][0] + 2.3);
+      tl.to("#molg", { y: 480, scale: 0.3, rotation: 320, duration: 0.9, ease: "power1.inOut" }, F[4][0] + 3.3);
+      tl.to("#cima", { scaleX: 0.3, scaleY: 0.3, opacity: 0, duration: 0.8, ease: U, transformOrigin: "540px 846px" }, F[4][0] + 3.6);
+      tl.to("#gocce circle", { scale: 0.2, opacity: 0, y: -140, duration: 0.9, ease: "power2.in", stagger: { each: 0.06, from: "end" }, transformOrigin: "50% 50%" }, F[4][0] + 3.7);
+      tl.to("#cellule ellipse", { y: -220, opacity: 0, duration: 0.9, ease: "power2.in", stagger: 0.08 }, F[4][0] + 3.8);
+      tl.to("#sebo", { opacity: 0.18, duration: 1.2, ease: S }, F[4][0] + 3.9);
+      tl.to("#molg", { opacity: 0, duration: 0.4 }, F[4][1] - 0.2);
+      // --- 5 · «Si usa la sera, prima a sere alterne. La differenza si vede in quattro, sei settimane.»
+      esce("#t5", F[5][0] - 0.25);
+      tl.to("#sez", { autoAlpha: 0, y: -200, duration: 0.45, ease: U }, F[5][0] - 0.2);
+      tl.set("#cal", { autoAlpha: 1 }, F[5][0] - 0.05);
+      entra("#t6", F[5][0]);
+      tl.fromTo("#fondoCal", { y: 300 }, { y: 0, duration: 0.6, ease: E }, F[5][0]);
+      tl.fromTo(".g", { y: 80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: E, stagger: 0.06 }, F[5][0] + 0.3);
+      [0, 2, 4, 6].forEach((k, i) => tl.to(`.g:nth-child(${k + 1}) i`, { backgroundColor: "#EBC3A6", borderColor: "#EBC3A6", scale: 1.12, duration: 0.25, ease: "back.out(2)" }, F[5][0] + 1.4 + i * 0.3));
+      entra("#t6b", F[5][0] + 3.3);
+      tl.fromTo(".s", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.35, ease: E, stagger: 0.05 }, F[5][0] + 3.4);
+      tl.to(".s em", { scaleX: 1, duration: 0.3, ease: "power1.inOut", stagger: 0.28 }, F[5][0] + 3.9);
+      tl.to(".s:nth-child(4), .s:nth-child(5), .s:nth-child(6)", { y: -16, duration: 0.3, yoyo: true, repeat: 1, ease: S, stagger: 0.1 }, F[5][1] - 0.7);
+      // --- 6 · «Ma tanti puntini grigi, piccoli e tutti uguali, forse non sono punti neri»: si torna fuori, sul naso
+      tl.to("#cal", { autoAlpha: 0, y: -200, duration: 0.25, ease: U }, F[6][0] - 0.45);
+      tl.set("#pelle", { autoAlpha: 1 }, F[6][0] - 0.2);
+      tl.set("#neri", { opacity: 0 }, F[6][0] - 0.2);
+      tl.fromTo("#mpelle", camera(5, 540, 1050, 540, 1200), { ...camera(1.35, 540, 1050, 540, 1220), duration: 1.0, ease: E }, F[6][0] - 0.2);
+      entra("#t7", F[6][0] + 0.1);
+      tl.set("#filamenti", { autoAlpha: 1 }, F[6][0]);
+      tl.fromTo("#filamenti circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: { each: 0.004, from: "center" } }, F[6][0] + 0.4);
+      tl.to("#mpelle", { ...camera(1.5, 540, 1050, 540, 1240), duration: 4, ease: S }, F[6][0] + 0.8);
+      // --- 7 · L'INVITO: «I tuoi stanno sul naso o sul mento?»
+      esce("#t7", F[7][0] - 0.2);
+      tl.to("#mpelle", { opacity: 0.16, duration: 0.4 }, F[7][0] - 0.2);
+      tl.set("#invito", { autoAlpha: 1 }, F[7][0]);
+      tl.fromTo("#invito .t:first-child .riga", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E, stagger: 0.06 }, F[7][0]);
+      tl.fromTo("#p1", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 0.9);
+      tl.fromTo("#p2", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 1.6);
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[7][0] + 2.0);
+      // --- 8 · IL TEST: le mezzelune, la striscia dei fototipi, la firma
+      tl.to("#pelle", { autoAlpha: 0, y: 200, duration: 0.4, ease: U }, F[8][0] + 0.2);
+      tl.set("#lune", { autoAlpha: 1 }, F[8][0] + 0.45);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[8][0] + 0.45);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[8][0] + 0.53);
+      entra("#t9", F[8][0] + 0.5);
+      tl.set("#striscia", { autoAlpha: 1 }, F[8][0] + 0.6);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[8][0] + 0.6);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[8][0] + 1.4);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[8][0] + 1.6);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[8][0] + 2.2);
+      // --- 9 · il medico, in fondo
+      esce("#t9", F[9][0] - 0.2);
+      entra("#t10", F[9][0]);
+      tl.to("#lune", { scale: 1.05, duration: 1.4, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[9][0]);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[9][1] + 0.4);
+      tl.to({}, { duration: 0.01 }, 48.79);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

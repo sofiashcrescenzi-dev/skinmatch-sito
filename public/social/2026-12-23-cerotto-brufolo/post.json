@@ -1,0 +1,32 @@
+{
+ "id": "skinmatch-2026-12-23-cerotto-brufolo",
+ "data": "2026-12-23",
+ "ora": "17:30",
+ "tipo": "video",
+ "titolo": "Il cerotto per brufoli è parente di quello per le vesciche",
+ "slug": "cerotto-brufolo",
+ "pagina": "/rivista/brufoli-mento-fronte",
+ "didascalie": {
+  "instagram": "🩹 Il cerotto per brufoli e quello per le vesciche sono parenti: tutti e due di idrocolloide, un materiale che beve il liquido e diventa gel.\n\nEcco perché quando lo stacchi al centro c'è un pallino bianco 👀 Non è il brufolo: è il cerotto che si è gonfiato.\n\n✅ Funziona sul brufolo con la testa bianca, o già aperto\n❌ Su quello profondo, rosso e duro, non ha niente da assorbire\n🙅 Una cosa la fa sempre: tiene lontane le dita\n\n💸 90 cerotti di COSRX, Master Patch Basic: 24,00 €, cioè 0,27 € l'uno. 22 di CeraVe con niacinamide e ceramidi: 9,50 €, 0,43 € l'uno.\n\nIl tuo brufolo ha la testa o sta sotto la pelle? 👇\nCosa serve alla tua pelle te lo dice il test, nel link in bio. E se il brufolo fa male e non passa, senti un medico 🩺\n\n#skinmatch #brufoli #skincare #skincareitalia #skincaretips",
+  "tiktok": "🩹 Il cerotto per brufoli è di idrocolloide, come quello per le vesciche: beve il liquido e diventa bianco. Sul brufolo con la testa sì, su quello profondo no. Il tuo com'è? 👇\n\n#skinmatch #brufoli #skincare #skincareitalia #skincaretips",
+  "youtube_titolo": "Il cerotto per brufoli è parente di quello per le vesciche 🩹",
+  "youtube": "I cerotti per brufoli sono di idrocolloide, come i cerotti per le vesciche: assorbono il liquido e diventano gel, per questo al centro si vede il bianco. Servono sul brufolo con la testa bianca o già aperto; su quello profondo, rosso e duro, non hanno niente da assorbire. E tengono lontane le dita. COSRX Master Patch Basic, 90 cerotti, 24,00 €; CeraVe con niacinamide e ceramidi, 22 cerotti, 9,50 €. Il test è su skinmatch.it; se il brufolo fa male e non passa, senti un medico.\n\n#skinmatch #brufoli #skincare #skincareitalia #skincaretips"
+ },
+ "hashtag": [
+  "#skinmatch",
+  "#brufoli",
+  "#skincare",
+  "#skincareitalia",
+  "#skincaretips"
+ ],
+ "alt": [
+  "Video di 45 secondi in animazione, con voce. Un cerotto tondo e trasparente su un brufolo, a tutto schermo: il cerotto per brufoli è parente di quello per le vesciche. La camera entra nel cerotto: un grande cerotto da vescica beve delle gocce di liquido e al centro diventa bianco, gel. Il cerotto si stacca e si gira: al centro c'è il bianco. La camera entra nel bianco e si vede la pelle in sezione con due brufoli: quello con la testa bianca riempie il cerotto, segno di spunta; quello profondo, rosso e duro, no, croce. Dei tocchi rimbalzano sui cerotti: tengono lontane le dita. I prezzi come puntini, uno per cerotto: COSRX 90 cerotti, 0,27 euro l'uno; CeraVe 22 cerotti, 0,43 euro l'uno. Il tuo brufolo ha la testa o sta sotto? Fai il test; se fa male e non passa, senti un medico. Skinmatch."
+ ],
+ "note": "Nanni, 12/12/2026 sera: video del 23/12, giorno A. Al posto di «Maschere: quante volte a settimana»: le 159 maschere del catalogo non dicono la frequenza e la categoria è sporca. Cerotti per brufoli: 25 schede, categoria mai uscita. Gancio: il cerotto sul brufolo a tutto schermo con la frase già scritta. Transizione principale: la camera entra nel cerotto (il colore del gel), poi nel bianco al centro (il bianco della sezione); i prezzi si aprono da dentro il cerotto. Prezzi da src/data/prodotti.json, senza date. Voce +7% con pause corte (ritmo.py), 667 caratteri. Sorgente: scripts/social/video/cerotto-brufolo.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+ "sofia": "Da guardare: la guida «brufoli-mento-fronte» consiglia il cerotto «per il brufolo che sta per uscire»; il video dice che serve sul brufolo con la testa o aperto e che su quello profondo non assorbe (protegge comunque dalle dita). Se Sofia preferisce, si allinea la guida o la frase.",
+ "file": [
+  "video.mp4"
+ ],
+ "base": "/social/2026-12-23-cerotto-brufolo",
+ "copertina": "copertina.jpg"
+}

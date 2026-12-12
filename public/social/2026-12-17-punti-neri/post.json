@@ -1,0 +1,32 @@
+{
+ "id": "skinmatch-2026-12-17-punti-neri",
+ "data": "2026-12-17",
+ "ora": "17:30",
+ "tipo": "video",
+ "titolo": "Il punto nero non è sporco",
+ "slug": "punti-neri",
+ "pagina": "/rivista/punti-neri-come-toglierli",
+ "didascalie": {
+  "instagram": "🖤 Quel punto nero sul naso non è sporco. Per questo lavarti di più non lo manda via 😅\n\nÈ sebo, l'olio della pelle, che chiude il poro insieme a qualche cellula morta. La cima del tappo resta all'aria, e all'aria si scurisce: tutto qui.\n🧽 Lo scrub graffia la superficie, il tappo resta dov'è.\n💧 L'acido salicilico si scioglie nei grassi: entra nel poro e scioglie il tappo da dentro. La sera, all'inizio a sere alterne. La differenza si vede in 4-6 settimane.\n🔍 Tanti puntini grigi sul naso, piccoli e tutti uguali? Forse sono filamenti sebacei, e li hanno tutti.\n🚫 Schiacciarli no: il sebo può finire più in fondo e diventare un brufolo.\n\nI tuoi stanno sul naso o sul mento? 👇\nIl test della pelle è nel link in bio. E se compaiono brufoli che fanno male, senti un medico 🩺\n\n#skinmatch #skincare #skincareitalia #skincaretips #puntineri",
+  "tiktok": "🖤 Il punto nero non è sporco: è sebo che all'aria diventa scuro. Lo scrub non ci arriva, l'acido salicilico sì 💧 I tuoi stanno sul naso o sul mento? 👇\n\n#skinmatch #skincare #skincareitalia #skincaretips #puntineri",
+  "youtube_titolo": "Il punto nero non è sporco 🖤",
+  "youtube": "Il punto nero è sebo che chiude il poro con qualche cellula morta: la cima, all'aria, si scurisce. Lo scrub graffia la superficie; l'acido salicilico si scioglie nei grassi ed entra nel poro. La sera, all'inizio a sere alterne; la differenza si vede in 4-6 settimane. Il test della pelle è su skinmatch.it. Se compaiono brufoli che fanno male, senti un medico.\n\n#skinmatch #skincare #skincareitalia #skincaretips #puntineri"
+ },
+ "hashtag": [
+  "#skinmatch",
+  "#skincare",
+  "#skincareitalia",
+  "#skincaretips",
+  "#puntineri"
+ ],
+ "alt": [
+  "Video di 49 secondi in animazione, con voce. Un punto nero enorme sulla pelle e la scritta: il punto nero sul naso non è sporco. La camera si allontana sulla pelle coi pori, poi entra nel punto nero: in sezione si vede il poro chiuso da sebo e cellule morte, e la cima del tappo che all'aria diventa scura. Le gocce d'acqua rimbalzano fuori, i granuli dello scrub passano sopra. La molecola dell'acido salicilico scende nel poro e il tappo si scioglie. Un calendario: la sera, a sere alterne; la differenza dopo 4-6 settimane. Tanti puntini grigi tutti uguali: forse non sono punti neri. I tuoi stanno sul naso o sul mento? Fai il test; se compaiono brufoli che fanno male, senti un medico. Skinmatch."
+ ],
+ "note": "Nanni, 12/12/2026 sera: rifà «Comedone vuol dire il mangione» (24/12, sotto il livello nuovo: schermo mezzo vuoto, fermo) e lo porta al 17/12, giorno A del piano (video a giorni alterni). Il carosello «Punti neri o filamenti sebacei?» passa al 18/12 e fa da seguito. Testi dalla guida della Rivista «punti-neri-come-toglierli» (firmata da Sofia). Gancio scritto al fotogramma 0 e detto entro 3 s; transizione principale: la camera entra nel punto nero, che è già il buio della sezione. Voce di Skinmatch +7% con pause corte (scripts/social/ritmo.py), 662 caratteri. Sorgente: scripts/social/video/punti-neri (HyperFrames).\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA» (voce sintetica). YouTube: Short. Musica: no.",
+ "sofia": "Rileggere: «la cima del tappo all'aria diventa scura», l'acido salicilico «si scioglie nei grassi ed entra nel poro», la sera a sere alterne, 4-6 settimane (frasi della guida «punti-neri-come-toglierli»).",
+ "file": [
+  "video.mp4"
+ ],
+ "base": "/social/2026-12-17-punti-neri",
+ "copertina": "copertina.jpg"
+}

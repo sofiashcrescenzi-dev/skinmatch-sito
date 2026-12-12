@@ -1,0 +1,32 @@
+{
+ "id": "skinmatch-2026-12-19-capelli-cento",
+ "data": "2026-12-19",
+ "ora": "17:30",
+ "tipo": "video",
+ "titolo": "Cento capelli al giorno: è normale",
+ "slug": "capelli-cento",
+ "pagina": "/rivista/caduta-capelli-autunno",
+ "didascalie": {
+  "instagram": "💇 Oggi ne hai persi un centinaio. Respira: è normale 😌\n\nOgni capello cresce per qualche anno, poi si ferma, riposa circa tre mesi e alla fine cade. Sotto ne sta già crescendo uno nuovo 🌱\n🚿 Il giorno dello shampoo ne vedi di più perché vengono via insieme quelli che si erano già staccati. Lavarli spesso non ne fa cadere di più.\n🍂 E d'autunno sono tanti: in uno studio svizzero su 823 donne (Kunz, Seifert e Trüeb, Dermatology, 2009) i capelli a riposo erano di più d'estate, col massimo a luglio. Tre mesi dopo, cadono.\n\nTu li noti di più sulla spazzola o nella doccia? 👇\nIl test della cute è nel link in bio. Se cadono a chiazze, o la caduta dura più di tre mesi, senti un dermatologo 🩺\n\n#skinmatch #capelli #cadutacapelli #haircare #cuoiocapelluto",
+  "tiktok": "💇 Cento capelli al giorno sono normali: crescono per anni, riposano tre mesi e cadono 🍂 E il giorno dello shampoo escono tutti insieme. Spazzola o doccia, dove li noti? 👇\n\n#skinmatch #capelli #cadutacapelli #haircare #cuoiocapelluto",
+  "youtube_titolo": "Cento capelli al giorno: è normale 💇",
+  "youtube": "Ogni capello cresce per qualche anno, riposa circa tre mesi e cade, mentre sotto ne cresce uno nuovo. Il giorno dello shampoo ne vedi di più perché escono insieme quelli già staccati. D'autunno sono di più: Kunz, Seifert e Trüeb (Dermatology, 2009) su 823 donne hanno trovato il massimo dei capelli a riposo a luglio. Il test della cute è su skinmatch.it. Se cadono a chiazze o per più di tre mesi, senti un dermatologo.\n\n#skinmatch #capelli #cadutacapelli #haircare #cuoiocapelluto"
+ },
+ "hashtag": [
+  "#skinmatch",
+  "#capelli",
+  "#cadutacapelli",
+  "#haircare",
+  "#cuoiocapelluto"
+ ],
+ "alt": [
+  "Video di 47 secondi in animazione, con voce. Capelli che cadono e il numero 100: oggi hai perso un centinaio di capelli, ed è normale. L'1 del 100 diventa un capello che scende nella cute: in sezione cresce per anni, riposa tre mesi e cade, mentre sotto ne cresce uno nuovo. Una settimana di barre: il giorno dello shampoo ne escono di più, perché vengono via quelli già staccati; lavarli spesso non ne fa cadere di più. Una curva dei mesi col massimo a luglio e una freccia di tre mesi fino a ottobre e novembre: studio svizzero su 823 donne. Tu li noti di più sulla spazzola o nella doccia? Fai il test; a chiazze o per più di tre mesi, senti un dermatologo. Skinmatch."
+ ],
+ "note": "Nanni, 12/12/2026 sera: rifà «50-100 capelli al giorno: è normale» (27/12, sotto il livello nuovo) e lo porta al 19/12, giorno A del piano. Il carosello «Shampoo vuol dire massaggia: 5 errori» passa al 20/12 e fa da seguito. Testi dalla guida della Rivista «caduta-capelli-autunno» (Sofia), studio Kunz, Seifert e Trüeb, Dermatology 2009. Gancio: il 100 già scritto al fotogramma 0. Transizione principale: l'1 del 100 è un capello e la camera lo segue nella cute. La curva dei mesi è uno schema (solo il massimo a luglio è il dato dello studio). Voce +7% con pause corte (ritmo.py), 651 caratteri. Sorgente: scripts/social/video/capelli-cento.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+ "sofia": "Rileggere: il ciclo (anni, circa tre mesi di riposo, cade), «lavarli spesso non ne fa cadere di più», lo studio e quando dal dermatologo (frasi della guida «caduta-capelli-autunno»).",
+ "file": [
+  "video.mp4"
+ ],
+ "base": "/social/2026-12-19-capelli-cento",
+ "copertina": "copertina.jpg"
+}

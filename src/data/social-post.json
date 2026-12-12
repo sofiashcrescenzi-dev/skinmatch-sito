@@ -420,54 +420,41 @@
    "alt": [
     "Video di 32 secondi in animazione, con voce e sottotitoli. La tua pelle… è un muro. I mattoni sono le cellule. La malta sono i grassi della barriera. Tre parti, in quantità simili. Ceramidi, colesterolo, acidi grassi. Quando le ceramidi calano, la malta si crepa. E l'acqua scappa. Le creme per pelli secche rimettono la malta. Spesso con tutte e tre le parti. Quale crema scegliere, quando la pelle tira? Nella Rivista. Link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Nessun punto clinico delicato; rileggere «le creme per pelli secche le rimettono»."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): sotto il livello nuovo (fermo, schermo mezzo vuoto); il 15/12 esce già il video sui fototipi (in Wavly, pronto). La barriera della pelle si può rifare dopo.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Nessun punto clinico delicato; rileggere «le creme per pelli secche le rimettono».",
+   "saltato": true
   },
   {
-   "id": "skinmatch-2026-11-27-retinolo-1969-carosello",
+   "id": "skinmatch-2026-12-17-punti-neri",
    "data": "2026-12-17",
-   "ora": "18:30",
-   "tipo": "carosello",
-   "titolo": "Retinolo, retinale, esteri: chi è più forte",
-   "slug": "retinolo-1969-carosello",
-   "pagina": "/rivista/retinolo-come-iniziare",
-   "base": "/social/2026-11-27-retinolo-1969-carosello",
-   "copertina": "copertina.jpg",
-   "file": [
-    "01.png",
-    "02.png",
-    "03.png",
-    "04.png",
-    "05.png",
-    "06.png",
-    "07.png",
-    "08.png",
-    "09.png"
-   ],
+   "ora": "17:30",
+   "tipo": "video",
+   "titolo": "Il punto nero non è sporco",
+   "slug": "punti-neri",
+   "pagina": "/rivista/punti-neri-come-toglierli",
    "didascalie": {
-    "instagram": "🧪 Prima di mettere un retinolo nel carrello, leggi l'INCI. Non sono tutti uguali.\n\nDal più delicato: esteri del retinolo (retinyl palmitate), retinolo, retinale.\nL'acido retinoico è il più forte ed è un farmaco: lo prescrive il medico.\nPrima volta? Retinolo a bassa concentrazione, due sere a settimana.\nIn gravidanza e allattamento, niente retinoidi.\n\n📌 Salvala per quando leggi un INCI.\n\n#retinolo #retinoidi #routineviso #skincareitalia #blackfriday",
-    "tiktok": "🧪 Prima di mettere un retinolo nel carrello, leggi l'INCI. Non sono tutti uguali.\n\nDal più delicato: esteri del retinolo (retinyl palmitate), retinolo, retinale.\nL'acido retinoico è il più forte ed è un farmaco: lo prescrive il medico.\nPrima volta? Retinolo a bassa concentrazione, due sere a settimana.\nIn gravidanza e allattamento, niente retinoidi.\n\n📌 Salvala per quando leggi un INCI.\n\n#retinolo #retinoidi #routineviso #skincareitalia #blackfriday"
+    "instagram": "🖤 Quel punto nero sul naso non è sporco. Per questo lavarti di più non lo manda via 😅\n\nÈ sebo, l'olio della pelle, che chiude il poro insieme a qualche cellula morta. La cima del tappo resta all'aria, e all'aria si scurisce: tutto qui.\n🧽 Lo scrub graffia la superficie, il tappo resta dov'è.\n💧 L'acido salicilico si scioglie nei grassi: entra nel poro e scioglie il tappo da dentro. La sera, all'inizio a sere alterne. La differenza si vede in 4-6 settimane.\n🔍 Tanti puntini grigi sul naso, piccoli e tutti uguali? Forse sono filamenti sebacei, e li hanno tutti.\n🚫 Schiacciarli no: il sebo può finire più in fondo e diventare un brufolo.\n\nI tuoi stanno sul naso o sul mento? 👇\nIl test della pelle è nel link in bio. E se compaiono brufoli che fanno male, senti un medico 🩺\n\n#skinmatch #skincare #skincareitalia #skincaretips #puntineri",
+    "tiktok": "🖤 Il punto nero non è sporco: è sebo che all'aria diventa scuro. Lo scrub non ci arriva, l'acido salicilico sì 💧 I tuoi stanno sul naso o sul mento? 👇\n\n#skinmatch #skincare #skincareitalia #skincaretips #puntineri",
+    "youtube_titolo": "Il punto nero non è sporco 🖤",
+    "youtube": "Il punto nero è sebo che chiude il poro con qualche cellula morta: la cima, all'aria, si scurisce. Lo scrub graffia la superficie; l'acido salicilico si scioglie nei grassi ed entra nel poro. La sera, all'inizio a sere alterne; la differenza si vede in 4-6 settimane. Il test della pelle è su skinmatch.it. Se compaiono brufoli che fanno male, senti un medico.\n\n#skinmatch #skincare #skincareitalia #skincaretips #puntineri"
    },
    "hashtag": [
-    "#retinolo",
-    "#retinoidi",
-    "#routineviso",
+    "#skinmatch",
+    "#skincare",
     "#skincareitalia",
-    "#blackfriday"
+    "#skincaretips",
+    "#puntineri"
    ],
    "alt": [
-    "Slide 1 di 9. Retinolo, retinale, esteri. Chi è più forte?",
-    "Slide 2 di 9. Una famiglia, quattro gradini Sono tutti derivati della vitamina A.\nCambiano forza e tollerabilità.",
-    "Slide 3 di 9. 1. Esteri del retinolo Retinyl palmitate o acetate nell'INCI.\nI più delicati, e i più lenti.",
-    "Slide 4 di 9. 2. Retinolo Il più conosciuto e il più studiato nei cosmetici.\nSi comincia da qui.",
-    "Slide 5 di 9. 3. Retinale Retinal o retinaldehyde nell'INCI.\nUn gradino sopra il retinolo: per chi lo tollera già.",
-    "Slide 6 di 9. 4. Acido retinoico Il più forte. È un farmaco:\nlo prescrive il medico, non si compra come cosmetico.",
-    "Slide 7 di 9. Come scegliere Prima volta: Retinolo a bassa concentrazione,, due sere a settimana Lo tolleri da mesi: Si può salire:, retinolo più alto o retinale",
-    "Slide 8 di 9. Quando chiedere al medico In gravidanza, se la cerchi o se allatti: niente retinoidi. Chiedi cosa usare nel frattempo.",
-    "Slide 9 di 9. Come iniziare, settimana per settimana Nella Rivista."
+    "Video di 49 secondi in animazione, con voce. Un punto nero enorme sulla pelle e la scritta: il punto nero sul naso non è sporco. La camera si allontana sulla pelle coi pori, poi entra nel punto nero: in sezione si vede il poro chiuso da sebo e cellule morte, e la cima del tappo che all'aria diventa scura. Le gocce d'acqua rimbalzano fuori, i granuli dello scrub passano sopra. La molecola dell'acido salicilico scende nel poro e il tappo si scioglie. Un calendario: la sera, a sere alterne; la differenza dopo 4-6 settimane. Tanti puntini grigi tutti uguali: forse non sono punti neri. I tuoi stanno sul naso o sul mento? Fai il test; se compaiono brufoli che fanno male, senti un medico. Skinmatch."
    ],
-   "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
-   "sofia": "Obbligatoria: la scala di forza, la frase sull'acido retinoico come farmaco prescritto, e la slide sulla gravidanza."
+   "note": "Nanni, 12/12/2026 sera: rifà «Comedone vuol dire il mangione» (24/12, sotto il livello nuovo: schermo mezzo vuoto, fermo) e lo porta al 17/12, giorno A del piano (video a giorni alterni). Il carosello «Punti neri o filamenti sebacei?» passa al 18/12 e fa da seguito. Testi dalla guida della Rivista «punti-neri-come-toglierli» (firmata da Sofia). Gancio scritto al fotogramma 0 e detto entro 3 s; transizione principale: la camera entra nel punto nero, che è già il buio della sezione. Voce di Skinmatch +7% con pause corte (scripts/social/ritmo.py), 662 caratteri. Sorgente: scripts/social/video/punti-neri (HyperFrames).\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA» (voce sintetica). YouTube: Short. Musica: no.",
+   "sofia": "Rileggere: «la cima del tappo all'aria diventa scura», l'acido salicilico «si scioglie nei grassi ed entra nel poro», la sera a sere alterne, 4-6 settimane (frasi della guida «punti-neri-come-toglierli»).",
+   "file": [
+    "video.mp4"
+   ],
+   "base": "/social/2026-12-17-punti-neri",
+   "copertina": "copertina.jpg"
   },
   {
    "id": "skinmatch-2026-11-28-retinolo-1969",
@@ -498,8 +485,87 @@
    "alt": [
     "Video di 37 secondi in animazione, con voce e sottotitoli. Millenovecentosessantanove. Nasce il retinolo che usi. Un dermatologo, Albert Kligman, studia un derivato della vitamina A sulla pelle con l'acne. Da lì nascono i retinoidi. Accelerano il rinnovamento della pelle. Il retinolo dei cosmetici è più delicato. Si comincia piano: due sere a settimana, poi tre, poi a sere alterne. Si usa la sera, con la protezione solare al mattino. In gravidanza e allattamento, no. Come iniziare senza irritare la pelle? Nella Rivista. Link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Obbligatoria: «in gravidanza e allattamento niente retinoidi», e che il video parla del retinolo dei cosmetici, non di farmaci. Il nome «tretinoina» compare solo come fatto storico."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): sotto il livello nuovo; il retinolo si rifà come video nuovo del 21/12 (se non c'è, quel giorno resta vuoto).\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Obbligatoria: «in gravidanza e allattamento niente retinoidi», e che il video parla del retinolo dei cosmetici, non di farmaci. Il nome «tretinoina» compare solo come fatto storico.",
+   "saltato": true
+  },
+  {
+   "id": "skinmatch-2026-12-03-comedone-mangione-carosello",
+   "data": "2026-12-18",
+   "ora": "18:30",
+   "tipo": "carosello",
+   "titolo": "Punti neri o filamenti sebacei? Non sono la stessa cosa",
+   "slug": "comedone-mangione-carosello",
+   "pagina": "/rivista/acido-salicilico",
+   "base": "/social/2026-12-03-comedone-mangione-carosello",
+   "copertina": "copertina.jpg",
+   "file": [
+    "01.png",
+    "02.png",
+    "03.png",
+    "04.png",
+    "05.png",
+    "06.png",
+    "07.png",
+    "08.png",
+    "09.png"
+   ],
+   "didascalie": {
+    "instagram": "👃 Quei puntini grigi sul naso forse non sono punti neri. E le strisce non servono.\n\nSono filamenti sebacei: sebo che riempie il poro in modo normale. Piatti, tutti uguali, tornano in qualche settimana.\nI punti neri invece sono neri, un po' in rilievo, sparsi.\n🚫 Né gli uni né gli altri si schiacciano.\nUn acido salicilico, due o tre sere a settimana, li rende meno visibili.\n\n📩 Mandalo a chi passa le serate davanti allo specchio con le strisce.\n\n#puntineri #acidosalicilico #pori #skincareitalia #skincaretips",
+    "tiktok": "👃 Quei puntini grigi sul naso forse non sono punti neri. E le strisce non servono.\n\nSono filamenti sebacei: sebo che riempie il poro in modo normale. Piatti, tutti uguali, tornano in qualche settimana.\nI punti neri invece sono neri, un po' in rilievo, sparsi.\n🚫 Né gli uni né gli altri si schiacciano.\nUn acido salicilico, due o tre sere a settimana, li rende meno visibili.\n\n📩 Mandalo a chi passa le serate davanti allo specchio con le strisce.\n\n#puntineri #acidosalicilico #pori #skincareitalia #skincaretips"
+   },
+   "hashtag": [
+    "#puntineri",
+    "#acidosalicilico",
+    "#pori",
+    "#skincareitalia",
+    "#skincaretips"
+   ],
+   "alt": [
+    "Slide 1 di 9. Quelli sul naso forse non sono punti neri.",
+    "Slide 2 di 9. Come distinguerli Filamenti sebacei: Piatti, grigi o beige, tutti uguali, su naso e mento Punti neri: Neri, un po' in rilievo, sparsi, di dimensioni diverse",
+    "Slide 3 di 9. Cosa sono i filamenti Sebo che riempie il poro, in modo normale.\nCe li hanno tutti, soprattutto sul naso.",
+    "Slide 4 di 9. Perché tornano Il poro si riempie di nuovo in qualche settimana.\nNon è sporco, è come funziona la pelle.",
+    "Slide 5 di 9. Le strisce per il naso Li tolgono per qualche giorno, poi tornano.\nE tirano la pelle.",
+    "Slide 6 di 9. Cosa li rende meno visibili Un acido salicilico, due o tre sere a settimana.\nLa niacinamide sul sebo.",
+    "Slide 7 di 9. Mai schiacciare Né i filamenti né i punti neri.\nSi allarga il poro e restano segni.",
+    "Slide 8 di 9. Quando chiedere al medico Se oltre ai punti neri ci sono brufoli profondi, dolorosi, o che lasciano cicatrici.",
+    "Slide 9 di 9. Acido salicilico: quale e come Nella Rivista."
+   ],
+   "note": "📅 Spostato da 2026-12-23 18:30 (Nanni, 12/12/2026): segue il video nuovo del 17/12 sui punti neri.\n\nInstagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
+   "sofia": "Confermare la descrizione dei filamenti sebacei e il consiglio di non usare strisce e schiacciamenti."
+  },
+  {
+   "id": "skinmatch-2026-12-19-capelli-cento",
+   "data": "2026-12-19",
+   "ora": "17:30",
+   "tipo": "video",
+   "titolo": "Cento capelli al giorno: è normale",
+   "slug": "capelli-cento",
+   "pagina": "/rivista/caduta-capelli-autunno",
+   "didascalie": {
+    "instagram": "💇 Oggi ne hai persi un centinaio. Respira: è normale 😌\n\nOgni capello cresce per qualche anno, poi si ferma, riposa circa tre mesi e alla fine cade. Sotto ne sta già crescendo uno nuovo 🌱\n🚿 Il giorno dello shampoo ne vedi di più perché vengono via insieme quelli che si erano già staccati. Lavarli spesso non ne fa cadere di più.\n🍂 E d'autunno sono tanti: in uno studio svizzero su 823 donne (Kunz, Seifert e Trüeb, Dermatology, 2009) i capelli a riposo erano di più d'estate, col massimo a luglio. Tre mesi dopo, cadono.\n\nTu li noti di più sulla spazzola o nella doccia? 👇\nIl test della cute è nel link in bio. Se cadono a chiazze, o la caduta dura più di tre mesi, senti un dermatologo 🩺\n\n#skinmatch #capelli #cadutacapelli #haircare #cuoiocapelluto",
+    "tiktok": "💇 Cento capelli al giorno sono normali: crescono per anni, riposano tre mesi e cadono 🍂 E il giorno dello shampoo escono tutti insieme. Spazzola o doccia, dove li noti? 👇\n\n#skinmatch #capelli #cadutacapelli #haircare #cuoiocapelluto",
+    "youtube_titolo": "Cento capelli al giorno: è normale 💇",
+    "youtube": "Ogni capello cresce per qualche anno, riposa circa tre mesi e cade, mentre sotto ne cresce uno nuovo. Il giorno dello shampoo ne vedi di più perché escono insieme quelli già staccati. D'autunno sono di più: Kunz, Seifert e Trüeb (Dermatology, 2009) su 823 donne hanno trovato il massimo dei capelli a riposo a luglio. Il test della cute è su skinmatch.it. Se cadono a chiazze o per più di tre mesi, senti un dermatologo.\n\n#skinmatch #capelli #cadutacapelli #haircare #cuoiocapelluto"
+   },
+   "hashtag": [
+    "#skinmatch",
+    "#capelli",
+    "#cadutacapelli",
+    "#haircare",
+    "#cuoiocapelluto"
+   ],
+   "alt": [
+    "Video di 47 secondi in animazione, con voce. Capelli che cadono e il numero 100: oggi hai perso un centinaio di capelli, ed è normale. L'1 del 100 diventa un capello che scende nella cute: in sezione cresce per anni, riposa tre mesi e cade, mentre sotto ne cresce uno nuovo. Una settimana di barre: il giorno dello shampoo ne escono di più, perché vengono via quelli già staccati; lavarli spesso non ne fa cadere di più. Una curva dei mesi col massimo a luglio e una freccia di tre mesi fino a ottobre e novembre: studio svizzero su 823 donne. Tu li noti di più sulla spazzola o nella doccia? Fai il test; a chiazze o per più di tre mesi, senti un dermatologo. Skinmatch."
+   ],
+   "note": "Nanni, 12/12/2026 sera: rifà «50-100 capelli al giorno: è normale» (27/12, sotto il livello nuovo) e lo porta al 19/12, giorno A del piano. Il carosello «Shampoo vuol dire massaggia: 5 errori» passa al 20/12 e fa da seguito. Testi dalla guida della Rivista «caduta-capelli-autunno» (Sofia), studio Kunz, Seifert e Trüeb, Dermatology 2009. Gancio: il 100 già scritto al fotogramma 0. Transizione principale: l'1 del 100 è un capello e la camera lo segue nella cute. La curva dei mesi è uno schema (solo il massimo a luglio è il dato dello studio). Voce +7% con pause corte (ritmo.py), 651 caratteri. Sorgente: scripts/social/video/capelli-cento.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+   "sofia": "Rileggere: il ciclo (anni, circa tre mesi di riposo, cade), «lavarli spesso non ne fa cadere di più», lo studio e quando dal dermatologo (frasi della guida «caduta-capelli-autunno»).",
+   "file": [
+    "video.mp4"
+   ],
+   "base": "/social/2026-12-19-capelli-cento",
+   "copertina": "copertina.jpg"
   },
   {
    "id": "skinmatch-2026-11-30-che-pelle-hai-carosello",
@@ -542,122 +608,13 @@
     "Slide 7 di 8. Quando chiedere al medico Se la pelle cambia all'improvviso, senza un motivo, il test non basta: serve una visita.",
     "Slide 8 di 8. Rifai il test Tre minuti, gratis, senza registrazione."
    ],
-   "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
-   "sofia": "Confermare i momenti (gravidanza, menopausa, trattamenti) e che rifare il test non sostituisce il medico."
-  },
-  {
-   "id": "skinmatch-2026-12-01-che-pelle-hai",
-   "data": "2026-12-21",
-   "ora": "11:00",
-   "tipo": "video",
-   "titolo": "Che pelle hai? Tre domande",
-   "slug": "che-pelle-hai",
-   "pagina": "/test?percorso=viso",
-   "base": "/social/2026-12-01-che-pelle-hai",
-   "copertina": "copertina.jpg",
-   "file": [
-    "video.mp4"
-   ],
-   "didascalie": {
-    "instagram": "🪞 Che pelle hai? Tre domande, le stesse che ti fai allo specchio.\n\nDopo averla lavata tira?\nA metà giornata dove luccica?\nUn prodotto nuovo pizzica?\n\n🔗 Il test vero ha 20 domande e ti dà una routine mattina e sera: link in bio. Non è una diagnosi.\n\n#tipodipelle #routineviso #skincareitalia #pellemista #skincaretips",
-    "tiktok": "🪞 Che pelle hai? Tre domande, le stesse che ti fai allo specchio.\n\nDopo averla lavata tira?\nA metà giornata dove luccica?\nUn prodotto nuovo pizzica?\n\n🔗 Il test vero ha 20 domande e ti dà una routine mattina e sera: link in bio. Non è una diagnosi.\n\n#tipodipelle #routineviso #skincareitalia #pellemista #skincaretips",
-    "youtube_titolo": "Che pelle hai? Tre domande allo specchio 🪞",
-    "youtube": "🪞 Che pelle hai? Tre domande, le stesse che ti fai allo specchio.\n\nDopo averla lavata tira?\nA metà giornata dove luccica?\nUn prodotto nuovo pizzica?\n\n🔗 Il test vero ha 20 domande e ti dà una routine mattina e sera: link in bio. Non è una diagnosi.\n\n#tipodipelle #routineviso #skincareitalia #pellemista #skincaretips"
-   },
-   "hashtag": [
-    "#tipodipelle",
-    "#routineviso",
-    "#skincareitalia",
-    "#pellemista",
-    "#skincaretips"
-   ],
-   "alt": [
-    "Video di 41 secondi in animazione, con voce e sottotitoli. Che pelle hai? Tre domande. Dopo averla lavata, la pelle… tira? Non fa niente? Tira, e poi luccica? A metà giornata, dove luccica? Da nessuna parte. Solo sulla zona T. Ovunque. E con un prodotto nuovo… pizzica, o niente? Tira e non luccica: secca. Zona T: mista. Tira, ma luccica: grassa e disidratata. Se pizzica, anche reattiva. Il test vero ha una ventina di domande, e una routine alla fine. Link in bio."
-   ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Rileggere le tre rivelazioni (mista, grassa e disidratata, secca) perché non suonino come diagnosi."
-  },
-  {
-   "id": "skinmatch-2026-12-03-comedone-mangione-carosello",
-   "data": "2026-12-23",
-   "ora": "18:30",
-   "tipo": "carosello",
-   "titolo": "Punti neri o filamenti sebacei? Non sono la stessa cosa",
-   "slug": "comedone-mangione-carosello",
-   "pagina": "/rivista/acido-salicilico",
-   "base": "/social/2026-12-03-comedone-mangione-carosello",
-   "copertina": "copertina.jpg",
-   "file": [
-    "01.png",
-    "02.png",
-    "03.png",
-    "04.png",
-    "05.png",
-    "06.png",
-    "07.png",
-    "08.png",
-    "09.png"
-   ],
-   "didascalie": {
-    "instagram": "👃 Quei puntini grigi sul naso forse non sono punti neri. E le strisce non servono.\n\nSono filamenti sebacei: sebo che riempie il poro in modo normale. Piatti, tutti uguali, tornano in qualche settimana.\nI punti neri invece sono neri, un po' in rilievo, sparsi.\n🚫 Né gli uni né gli altri si schiacciano.\nUn acido salicilico, due o tre sere a settimana, li rende meno visibili.\n\n📩 Mandalo a chi passa le serate davanti allo specchio con le strisce.\n\n#puntineri #acidosalicilico #pori #skincareitalia #skincaretips",
-    "tiktok": "👃 Quei puntini grigi sul naso forse non sono punti neri. E le strisce non servono.\n\nSono filamenti sebacei: sebo che riempie il poro in modo normale. Piatti, tutti uguali, tornano in qualche settimana.\nI punti neri invece sono neri, un po' in rilievo, sparsi.\n🚫 Né gli uni né gli altri si schiacciano.\nUn acido salicilico, due o tre sere a settimana, li rende meno visibili.\n\n📩 Mandalo a chi passa le serate davanti allo specchio con le strisce.\n\n#puntineri #acidosalicilico #pori #skincareitalia #skincaretips"
-   },
-   "hashtag": [
-    "#puntineri",
-    "#acidosalicilico",
-    "#pori",
-    "#skincareitalia",
-    "#skincaretips"
-   ],
-   "alt": [
-    "Slide 1 di 9. Quelli sul naso forse non sono punti neri.",
-    "Slide 2 di 9. Come distinguerli Filamenti sebacei: Piatti, grigi o beige, tutti uguali, su naso e mento Punti neri: Neri, un po' in rilievo, sparsi, di dimensioni diverse",
-    "Slide 3 di 9. Cosa sono i filamenti Sebo che riempie il poro, in modo normale.\nCe li hanno tutti, soprattutto sul naso.",
-    "Slide 4 di 9. Perché tornano Il poro si riempie di nuovo in qualche settimana.\nNon è sporco, è come funziona la pelle.",
-    "Slide 5 di 9. Le strisce per il naso Li tolgono per qualche giorno, poi tornano.\nE tirano la pelle.",
-    "Slide 6 di 9. Cosa li rende meno visibili Un acido salicilico, due o tre sere a settimana.\nLa niacinamide sul sebo.",
-    "Slide 7 di 9. Mai schiacciare Né i filamenti né i punti neri.\nSi allarga il poro e restano segni.",
-    "Slide 8 di 9. Quando chiedere al medico Se oltre ai punti neri ci sono brufoli profondi, dolorosi, o che lasciano cicatrici.",
-    "Slide 9 di 9. Acido salicilico: quale e come Nella Rivista."
-   ],
-   "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
-   "sofia": "Confermare la descrizione dei filamenti sebacei e il consiglio di non usare strisce e schiacciamenti."
-  },
-  {
-   "id": "skinmatch-2026-12-04-comedone-mangione",
-   "data": "2026-12-24",
-   "ora": "11:00",
-   "tipo": "video",
-   "titolo": "Comedone vuol dire «il mangione»",
-   "slug": "comedone-mangione",
-   "pagina": "/rivista/acido-salicilico",
-   "base": "/social/2026-12-04-comedone-mangione",
-   "copertina": "copertina.jpg",
-   "file": [
-    "video.mp4"
-   ],
-   "didascalie": {
-    "instagram": "🐛 Il punto nero, in latino, è «il mangione».\n\nComedo era il nome di vermi che nel Medioevo si credeva mangiassero i cadaveri: il nome passò ai punti neri perché gli somigliano.\nIn realtà sono pori chiusi da sebo e cellule, che in cima si scuriscono all'aria.\nL'acido salicilico si scioglie nel sebo ed entra nel poro. E no, non si schiacciano.\n\n🔗 Link in bio.\n📚 Fonte: Treccani.\n\n#puntineri #acidosalicilico #pori #skincareitalia #curiosità",
-    "tiktok": "🐛 Il punto nero, in latino, è «il mangione».\n\nComedo era il nome di vermi che nel Medioevo si credeva mangiassero i cadaveri: il nome passò ai punti neri perché gli somigliano.\nIn realtà sono pori chiusi da sebo e cellule, che in cima si scuriscono all'aria.\nL'acido salicilico si scioglie nel sebo ed entra nel poro. E no, non si schiacciano.\n\n🔗 Link in bio.\n📚 Fonte: Treccani.\n\n#puntineri #acidosalicilico #pori #skincareitalia #curiosità",
-    "youtube_titolo": "Il punto nero in latino è «il mangione» 🐛",
-    "youtube": "🐛 Il punto nero, in latino, è «il mangione».\n\nComedo era il nome di vermi che nel Medioevo si credeva mangiassero i cadaveri: il nome passò ai punti neri perché gli somigliano.\nIn realtà sono pori chiusi da sebo e cellule, che in cima si scuriscono all'aria.\nL'acido salicilico si scioglie nel sebo ed entra nel poro. E no, non si schiacciano.\n\n🔗 Link in bio.\n📚 Fonte: Treccani.\n\n#puntineri #acidosalicilico #pori #skincareitalia #curiosità"
-   },
-   "hashtag": [
-    "#puntineri",
-    "#acidosalicilico",
-    "#pori",
-    "#skincareitalia",
-    "#curiosità"
-   ],
-   "alt": [
-    "Video di 33 secondi in animazione, con voce e sottotitoli. Il punto nero, in latino, si chiama… il mangione. Nel Medioevo era il nome di un verme. Poi passò ai punti neri, perché gli somigliano. In realtà è un poro chiuso da sebo e cellule. In cima, all'aria, diventa scuro. L'acido salicilico si scioglie nel sebo. Ed entra nel poro. Due, tre sere a settimana. E non schiacciarli: lasciano segni. Quale prodotto, e come usarlo? Nella Rivista. Link in bio."
-   ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Confermare «in gravidanza, per il salicilico da lasciare sulla pelle, chiedi al medico» e il consiglio di non schiacciare."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): segue il video del test, fermo fino al 30/1 (registro dei 60 giorni).\n\nInstagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
+   "sofia": "Confermare i momenti (gravidanza, menopausa, trattamenti) e che rifare il test non sostituisce il medico.",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-06-capelli-al-giorno-carosello",
-   "data": "2026-12-26",
+   "data": "2026-12-20",
    "ora": "18:30",
    "tipo": "carosello",
    "titolo": "Shampoo vuol dire «massaggia»: 5 errori sul cuoio capelluto",
@@ -698,8 +655,184 @@
     "Slide 8 di 9. Quando chiedere al medico Prurito forte, chiazze rosse, squame spesse o capelli che cadono a ciocche: fai vedere la cute.",
     "Slide 9 di 9. Com'è la tua cute? Il test del cuoio capelluto dura due minuti."
    ],
-   "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
+   "note": "📅 Spostato da 2026-12-26 18:30 (Nanni, 12/12/2026): segue il video nuovo del 19/12 sui capelli.\n\nInstagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
    "sofia": "Confermare i cinque errori e l'avviso (prurito forte, chiazze, squame spesse)."
+  },
+  {
+   "id": "skinmatch-2026-12-01-che-pelle-hai",
+   "data": "2026-12-21",
+   "ora": "11:00",
+   "tipo": "video",
+   "titolo": "Che pelle hai? Tre domande",
+   "slug": "che-pelle-hai",
+   "pagina": "/test?percorso=viso",
+   "base": "/social/2026-12-01-che-pelle-hai",
+   "copertina": "copertina.jpg",
+   "file": [
+    "video.mp4"
+   ],
+   "didascalie": {
+    "instagram": "🪞 Che pelle hai? Tre domande, le stesse che ti fai allo specchio.\n\nDopo averla lavata tira?\nA metà giornata dove luccica?\nUn prodotto nuovo pizzica?\n\n🔗 Il test vero ha 20 domande e ti dà una routine mattina e sera: link in bio. Non è una diagnosi.\n\n#tipodipelle #routineviso #skincareitalia #pellemista #skincaretips",
+    "tiktok": "🪞 Che pelle hai? Tre domande, le stesse che ti fai allo specchio.\n\nDopo averla lavata tira?\nA metà giornata dove luccica?\nUn prodotto nuovo pizzica?\n\n🔗 Il test vero ha 20 domande e ti dà una routine mattina e sera: link in bio. Non è una diagnosi.\n\n#tipodipelle #routineviso #skincareitalia #pellemista #skincaretips",
+    "youtube_titolo": "Che pelle hai? Tre domande allo specchio 🪞",
+    "youtube": "🪞 Che pelle hai? Tre domande, le stesse che ti fai allo specchio.\n\nDopo averla lavata tira?\nA metà giornata dove luccica?\nUn prodotto nuovo pizzica?\n\n🔗 Il test vero ha 20 domande e ti dà una routine mattina e sera: link in bio. Non è una diagnosi.\n\n#tipodipelle #routineviso #skincareitalia #pellemista #skincaretips"
+   },
+   "hashtag": [
+    "#tipodipelle",
+    "#routineviso",
+    "#skincareitalia",
+    "#pellemista",
+    "#skincaretips"
+   ],
+   "alt": [
+    "Video di 41 secondi in animazione, con voce e sottotitoli. Che pelle hai? Tre domande. Dopo averla lavata, la pelle… tira? Non fa niente? Tira, e poi luccica? A metà giornata, dove luccica? Da nessuna parte. Solo sulla zona T. Ovunque. E con un prodotto nuovo… pizzica, o niente? Tira e non luccica: secca. Zona T: mista. Tira, ma luccica: grassa e disidratata. Se pizzica, anche reattiva. Il test vero ha una ventina di domande, e una routine alla fine. Link in bio."
+   ],
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): il test è uscito l'1/12 (presentazione): «routine e test» è fermo fino al 30/1 nel registro dei 60 giorni; e il video era sotto il livello nuovo.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Rileggere le tre rivelazioni (mista, grassa e disidratata, secca) perché non suonino come diagnosi.",
+   "saltato": true
+  },
+  {
+   "id": "skinmatch-2026-12-21-retinolo-sere",
+   "data": "2026-12-21",
+   "ora": "17:30",
+   "tipo": "video",
+   "titolo": "Il retinolo, sera per sera",
+   "slug": "retinolo-sere",
+   "pagina": "/rivista/retinolo-come-iniziare",
+   "didascalie": {
+    "instagram": "🌙 Retinolo tutte le sere dal primo giorno? È il modo più veloce per ritrovarti la pelle rossa e che tira 🥵\n\nIl calendario delle prime settimane:\n1️⃣2️⃣ due sere a settimana, non di seguito\n3️⃣4️⃣ una sera sì e una no\n5️⃣ ogni sera, se la pelle sta bene. Se no resti a sere alterne, e va bene lo stesso\n\n🫛 Quanto un pisello basta per tutto il viso, lontano da occhi, narici e angoli della bocca.\n🚫 Le sere del retinolo niente acidi esfolianti né scrub.\n☀️ E la mattina la protezione solare: il retinolo rende la pelle più sensibile al sole.\n🤰 In gravidanza, se la cerchi o se allatti: niente retinoidi.\n\nTu a che settimana sei? 👇\nSe il retinolo faccia per te te lo dice il test, nel link in bio. E se la pelle brucia o si arrossa, senti un dermatologo 🩺\n\n#skinmatch #retinolo #skincare #skincareitalia #skincaretips",
+    "tiktok": "🌙 Il retinolo non si usa tutte le sere dal primo giorno: due sere a settimana, poi a sere alterne, poi ogni sera se la pelle sta bene. Tu a che settimana sei? 👇\n\n#skinmatch #retinolo #skincare #skincareitalia #skincaretips",
+    "youtube_titolo": "Il retinolo, sera per sera 🌙",
+    "youtube": "Le prime settimane col retinolo: due sere a settimana per due settimane, poi a sere alterne, dalla quinta ogni sera se la pelle sta bene. Quanto un pisello per tutto il viso, lontano da occhi, narici e angoli della bocca; niente esfolianti le stesse sere; protezione solare al mattino. In gravidanza, se la cerchi o se allatti, niente retinoidi. Il test è su skinmatch.it; se la pelle brucia o si arrossa, senti un dermatologo.\n\n#skinmatch #retinolo #skincare #skincareitalia #skincaretips"
+   },
+   "hashtag": [
+    "#skinmatch",
+    "#retinolo",
+    "#skincare",
+    "#skincareitalia",
+    "#skincaretips"
+   ],
+   "alt": [
+    "Video di 52 secondi in animazione, con voce. Un calendario di cinque settimane con una luna per sera: all'inizio sono accese tutte e trentacinque, si arrossano e si spengono. Poi si riaccendono quelle giuste: due sere nelle settimane 1 e 2, una sì e una no nella 3 e nella 4, tutte dalla quinta, se la pelle sta bene. L'ultima luna diventa il pisello di retinolo sul viso, con le zone da evitare: occhi, narici, angoli della bocca. Le sere del retinolo niente acidi esfolianti né scrub. La luna diventa sole: la mattina la protezione solare. In gravidanza, se la cerchi o se allatti, niente retinoidi. Tu a che settimana sei? Fai il test; se la pelle brucia o si arrossa, senti un dermatologo. Skinmatch."
+   ],
+   "note": "Nanni, 12/12/2026 sera: rifà «1969: la vitamina A contro l'acne» (18/12, sotto il livello nuovo) come video del 21/12, giorno A. Il carosello «Retinolo, retinale, esteri» passa al 22/12 e fa da seguito. Testi dalla guida «retinolo-come-iniziare» (Sofia). Gancio: le 35 lune tutte accese al fotogramma 0 con la domanda scritta. Transizione principale: la camera entra nell'ultima luna, che è già il colore del pisello di retinolo sul viso. Voce +7% con pause corte (ritmo.py), 748 caratteri. Sorgente: scripts/social/video/retinolo-sere.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+   "sofia": "Obbligatoria: il calendario delle prime settimane, «quanto un pisello», le zone da evitare, niente esfolianti le stesse sere, la protezione solare e la frase sulla gravidanza (dalla guida «retinolo-come-iniziare»).",
+   "file": [
+    "video.mp4"
+   ],
+   "base": "/social/2026-12-21-retinolo-sere",
+   "copertina": "copertina.jpg"
+  },
+  {
+   "id": "skinmatch-2026-11-27-retinolo-1969-carosello",
+   "data": "2026-12-22",
+   "ora": "18:30",
+   "tipo": "carosello",
+   "titolo": "Retinolo, retinale, esteri: chi è più forte",
+   "slug": "retinolo-1969-carosello",
+   "pagina": "/rivista/retinolo-come-iniziare",
+   "base": "/social/2026-11-27-retinolo-1969-carosello",
+   "copertina": "copertina.jpg",
+   "file": [
+    "01.png",
+    "02.png",
+    "03.png",
+    "04.png",
+    "05.png",
+    "06.png",
+    "07.png",
+    "08.png",
+    "09.png"
+   ],
+   "didascalie": {
+    "instagram": "🧪 Prima di mettere un retinolo nel carrello, leggi l'INCI. Non sono tutti uguali.\n\nDal più delicato: esteri del retinolo (retinyl palmitate), retinolo, retinale.\nL'acido retinoico è il più forte ed è un farmaco: lo prescrive il medico.\nPrima volta? Retinolo a bassa concentrazione, due sere a settimana.\nIn gravidanza e allattamento, niente retinoidi.\n\n📌 Salvala per quando leggi un INCI.\n\n#retinolo #retinoidi #routineviso #skincareitalia #blackfriday",
+    "tiktok": "🧪 Prima di mettere un retinolo nel carrello, leggi l'INCI. Non sono tutti uguali.\n\nDal più delicato: esteri del retinolo (retinyl palmitate), retinolo, retinale.\nL'acido retinoico è il più forte ed è un farmaco: lo prescrive il medico.\nPrima volta? Retinolo a bassa concentrazione, due sere a settimana.\nIn gravidanza e allattamento, niente retinoidi.\n\n📌 Salvala per quando leggi un INCI.\n\n#retinolo #retinoidi #routineviso #skincareitalia #blackfriday"
+   },
+   "hashtag": [
+    "#retinolo",
+    "#retinoidi",
+    "#routineviso",
+    "#skincareitalia",
+    "#blackfriday"
+   ],
+   "alt": [
+    "Slide 1 di 9. Retinolo, retinale, esteri. Chi è più forte?",
+    "Slide 2 di 9. Una famiglia, quattro gradini Sono tutti derivati della vitamina A.\nCambiano forza e tollerabilità.",
+    "Slide 3 di 9. 1. Esteri del retinolo Retinyl palmitate o acetate nell'INCI.\nI più delicati, e i più lenti.",
+    "Slide 4 di 9. 2. Retinolo Il più conosciuto e il più studiato nei cosmetici.\nSi comincia da qui.",
+    "Slide 5 di 9. 3. Retinale Retinal o retinaldehyde nell'INCI.\nUn gradino sopra il retinolo: per chi lo tollera già.",
+    "Slide 6 di 9. 4. Acido retinoico Il più forte. È un farmaco:\nlo prescrive il medico, non si compra come cosmetico.",
+    "Slide 7 di 9. Come scegliere Prima volta: Retinolo a bassa concentrazione,, due sere a settimana Lo tolleri da mesi: Si può salire:, retinolo più alto o retinale",
+    "Slide 8 di 9. Quando chiedere al medico In gravidanza, se la cerchi o se allatti: niente retinoidi. Chiedi cosa usare nel frattempo.",
+    "Slide 9 di 9. Come iniziare, settimana per settimana Nella Rivista."
+   ],
+   "note": "📅 Spostato da 2026-12-17 18:30 (Nanni, 12/12/2026): segue il video del 21/12 sul retinolo.\n\nInstagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
+   "sofia": "Obbligatoria: la scala di forza, la frase sull'acido retinoico come farmaco prescritto, e la slide sulla gravidanza."
+  },
+  {
+   "id": "skinmatch-2026-12-23-cerotto-brufolo",
+   "data": "2026-12-23",
+   "ora": "17:30",
+   "tipo": "video",
+   "titolo": "Il cerotto per brufoli è parente di quello per le vesciche",
+   "slug": "cerotto-brufolo",
+   "pagina": "/rivista/brufoli-mento-fronte",
+   "didascalie": {
+    "instagram": "🩹 Il cerotto per brufoli e quello per le vesciche sono parenti: tutti e due di idrocolloide, un materiale che beve il liquido e diventa gel.\n\nEcco perché quando lo stacchi al centro c'è un pallino bianco 👀 Non è il brufolo: è il cerotto che si è gonfiato.\n\n✅ Funziona sul brufolo con la testa bianca, o già aperto\n❌ Su quello profondo, rosso e duro, non ha niente da assorbire\n🙅 Una cosa la fa sempre: tiene lontane le dita\n\n💸 90 cerotti di COSRX, Master Patch Basic: 24,00 €, cioè 0,27 € l'uno. 22 di CeraVe con niacinamide e ceramidi: 9,50 €, 0,43 € l'uno.\n\nIl tuo brufolo ha la testa o sta sotto la pelle? 👇\nCosa serve alla tua pelle te lo dice il test, nel link in bio. E se il brufolo fa male e non passa, senti un medico 🩺\n\n#skinmatch #brufoli #skincare #skincareitalia #skincaretips",
+    "tiktok": "🩹 Il cerotto per brufoli è di idrocolloide, come quello per le vesciche: beve il liquido e diventa bianco. Sul brufolo con la testa sì, su quello profondo no. Il tuo com'è? 👇\n\n#skinmatch #brufoli #skincare #skincareitalia #skincaretips",
+    "youtube_titolo": "Il cerotto per brufoli è parente di quello per le vesciche 🩹",
+    "youtube": "I cerotti per brufoli sono di idrocolloide, come i cerotti per le vesciche: assorbono il liquido e diventano gel, per questo al centro si vede il bianco. Servono sul brufolo con la testa bianca o già aperto; su quello profondo, rosso e duro, non hanno niente da assorbire. E tengono lontane le dita. COSRX Master Patch Basic, 90 cerotti, 24,00 €; CeraVe con niacinamide e ceramidi, 22 cerotti, 9,50 €. Il test è su skinmatch.it; se il brufolo fa male e non passa, senti un medico.\n\n#skinmatch #brufoli #skincare #skincareitalia #skincaretips"
+   },
+   "hashtag": [
+    "#skinmatch",
+    "#brufoli",
+    "#skincare",
+    "#skincareitalia",
+    "#skincaretips"
+   ],
+   "alt": [
+    "Video di 45 secondi in animazione, con voce. Un cerotto tondo e trasparente su un brufolo, a tutto schermo: il cerotto per brufoli è parente di quello per le vesciche. La camera entra nel cerotto: un grande cerotto da vescica beve delle gocce di liquido e al centro diventa bianco, gel. Il cerotto si stacca e si gira: al centro c'è il bianco. La camera entra nel bianco e si vede la pelle in sezione con due brufoli: quello con la testa bianca riempie il cerotto, segno di spunta; quello profondo, rosso e duro, no, croce. Dei tocchi rimbalzano sui cerotti: tengono lontane le dita. I prezzi come puntini, uno per cerotto: COSRX 90 cerotti, 0,27 euro l'uno; CeraVe 22 cerotti, 0,43 euro l'uno. Il tuo brufolo ha la testa o sta sotto? Fai il test; se fa male e non passa, senti un medico. Skinmatch."
+   ],
+   "note": "Nanni, 12/12/2026 sera: video del 23/12, giorno A. Al posto di «Maschere: quante volte a settimana»: le 159 maschere del catalogo non dicono la frequenza e la categoria è sporca. Cerotti per brufoli: 25 schede, categoria mai uscita. Gancio: il cerotto sul brufolo a tutto schermo con la frase già scritta. Transizione principale: la camera entra nel cerotto (il colore del gel), poi nel bianco al centro (il bianco della sezione); i prezzi si aprono da dentro il cerotto. Prezzi da src/data/prodotti.json, senza date. Voce +7% con pause corte (ritmo.py), 667 caratteri. Sorgente: scripts/social/video/cerotto-brufolo.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+   "sofia": "Da guardare: la guida «brufoli-mento-fronte» consiglia il cerotto «per il brufolo che sta per uscire»; il video dice che serve sul brufolo con la testa o aperto e che su quello profondo non assorbe (protegge comunque dalle dita). Se Sofia preferisce, si allinea la guida o la frase.",
+   "file": [
+    "video.mp4"
+   ],
+   "base": "/social/2026-12-23-cerotto-brufolo",
+   "copertina": "copertina.jpg"
+  },
+  {
+   "id": "skinmatch-2026-12-04-comedone-mangione",
+   "data": "2026-12-24",
+   "ora": "11:00",
+   "tipo": "video",
+   "titolo": "Comedone vuol dire «il mangione»",
+   "slug": "comedone-mangione",
+   "pagina": "/rivista/acido-salicilico",
+   "base": "/social/2026-12-04-comedone-mangione",
+   "copertina": "copertina.jpg",
+   "file": [
+    "video.mp4"
+   ],
+   "didascalie": {
+    "instagram": "🐛 Il punto nero, in latino, è «il mangione».\n\nComedo era il nome di vermi che nel Medioevo si credeva mangiassero i cadaveri: il nome passò ai punti neri perché gli somigliano.\nIn realtà sono pori chiusi da sebo e cellule, che in cima si scuriscono all'aria.\nL'acido salicilico si scioglie nel sebo ed entra nel poro. E no, non si schiacciano.\n\n🔗 Link in bio.\n📚 Fonte: Treccani.\n\n#puntineri #acidosalicilico #pori #skincareitalia #curiosità",
+    "tiktok": "🐛 Il punto nero, in latino, è «il mangione».\n\nComedo era il nome di vermi che nel Medioevo si credeva mangiassero i cadaveri: il nome passò ai punti neri perché gli somigliano.\nIn realtà sono pori chiusi da sebo e cellule, che in cima si scuriscono all'aria.\nL'acido salicilico si scioglie nel sebo ed entra nel poro. E no, non si schiacciano.\n\n🔗 Link in bio.\n📚 Fonte: Treccani.\n\n#puntineri #acidosalicilico #pori #skincareitalia #curiosità",
+    "youtube_titolo": "Il punto nero in latino è «il mangione» 🐛",
+    "youtube": "🐛 Il punto nero, in latino, è «il mangione».\n\nComedo era il nome di vermi che nel Medioevo si credeva mangiassero i cadaveri: il nome passò ai punti neri perché gli somigliano.\nIn realtà sono pori chiusi da sebo e cellule, che in cima si scuriscono all'aria.\nL'acido salicilico si scioglie nel sebo ed entra nel poro. E no, non si schiacciano.\n\n🔗 Link in bio.\n📚 Fonte: Treccani.\n\n#puntineri #acidosalicilico #pori #skincareitalia #curiosità"
+   },
+   "hashtag": [
+    "#puntineri",
+    "#acidosalicilico",
+    "#pori",
+    "#skincareitalia",
+    "#curiosità"
+   ],
+   "alt": [
+    "Video di 33 secondi in animazione, con voce e sottotitoli. Il punto nero, in latino, si chiama… il mangione. Nel Medioevo era il nome di un verme. Poi passò ai punti neri, perché gli somigliano. In realtà è un poro chiuso da sebo e cellule. In cima, all'aria, diventa scuro. L'acido salicilico si scioglie nel sebo. Ed entra nel poro. Due, tre sere a settimana. E non schiacciarli: lasciano segni. Quale prodotto, e come usarlo? Nella Rivista. Link in bio."
+   ],
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): rifatto al livello nuovo il 17/12 (skinmatch-2026-12-17-punti-neri): questo era fermo e con lo schermo mezzo vuoto.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Confermare «in gravidanza, per il salicilico da lasciare sulla pelle, chiedi al medico» e il consiglio di non schiacciare.",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-07-capelli-al-giorno",
@@ -730,8 +863,9 @@
    "alt": [
     "Video di 30 secondi in animazione, con voce e sottotitoli. Perdi capelli ogni giorno? Anche cento è normale. Da cinquanta a cento al giorno. È il ricambio normale. Dopo febbre alta, un parto, uno stress forte… la caduta aumenta. Ma qualche mese dopo, non subito. Nel millenovecentosessantuno ha avuto un nome: telogen effluvium. Di solito si ferma da sola. Se dura più di sei mesi, o vedi chiazze, parlane col medico. Il test del cuoio capelluto dura due minuti. Link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Obbligatoria: «quando andare dal medico» (più di sei mesi, chiazze, riga che si allarga) e che non è una diagnosi."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): rifatto al livello nuovo il 19/12 (skinmatch-2026-12-19-capelli-cento).\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Obbligatoria: «quando andare dal medico» (più di sei mesi, chiazze, riga che si allarga) e che non è una diagnosi.",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-09-siero-giallo-carosello",
@@ -776,8 +910,9 @@
     "Slide 8 di 9. Quando chiedere al medico Se brucia per più di qualche minuto o lascia rossori, sospendila e chiedi.",
     "Slide 9 di 9. Quale forma, a che percentuale Nella Rivista."
    ],
-   "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
-   "sofia": "Rileggere la frase sulla forza relativa delle forme (pura più studiata e più efficace, derivati più stabili e delicati)."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): vitamina C ferma fino al 4/2 (registro dei 60 giorni); può tornare a febbraio.\n\nInstagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
+   "sofia": "Rileggere la frase sulla forza relativa delle forme (pura più studiata e più efficace, derivati più stabili e delicati).",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-10-siero-giallo",
@@ -808,8 +943,9 @@
    "alt": [
     "Video di 30 secondi in animazione, con voce e sottotitoli. Il tuo siero alla vitamina C… è diventato giallo? Prima trasparente. Poi giallo. Poi arancione. La vitamina C pura è instabile. Luce e aria la ossidano. Per questo sta in flaconi scuri. Ben chiusi. Lontano dalla luce. Se è diventato scuro, la vitamina C si è già ossidata. Quale forma scegliere, e come usarla? Nella Rivista. Link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Nessun punto clinico delicato; rileggere la frase «se è diventato scuro, la vitamina C si è già ossidata»."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): la vitamina C è uscita il 6/12 (niacinamide e vitamina C): ferma fino al 4/2. Il tema può tornare a febbraio, rifatto al livello nuovo.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Nessun punto clinico delicato; rileggere la frase «se è diventato scuro, la vitamina C si è già ossidata».",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-12-azelaico-lievito",
@@ -840,8 +976,9 @@
    "alt": [
     "Video di 30 secondi in animazione, con voce e sottotitoli. Un attivo per le macchie, suggerito da un lievito della tua pelle. Si chiama Malassezia, vive su tutte le pelli, e produce acido azelaico. Dove cresce troppo, la pelle schiarisce un po'. Così si è cominciato a studiarlo sulle macchie. Oggi lo si usa su tre cose: pori chiusi, rossore, macchie. Nell'INCI: azelaic acid, o la forma più leggera, azeloyl diglycinate. Quale scegliere, nella Rivista. Link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Confermare «fra gli attivi che le pelli sensibili sopportano meglio» e le tre azioni (pori, rossore, macchie) come indicazioni generali, come nell'articolo della Rivista."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): l'acido azelaico esce il 13/12 col video nuovo (in Wavly, pronto): questo lo ripeteva.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Confermare «fra gli attivi che le pelli sensibili sopportano meglio» e le tre azioni (pori, rossore, macchie) come indicazioni generali, come nell'articolo della Rivista.",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-13-azelaico-lievito-carosello",
@@ -1080,8 +1217,9 @@
    "alt": [
     "Video di 27 secondi in animazione, con voce e sottotitoli. La niacinamide ha una parente italiana: la pellagra. Pelle agra. Colpiva chi mangiava quasi solo polenta: pelle ruvida e scura dove la toccava il sole. Mancava la vitamina B3. La niacinamide è una sua forma. Nelle creme aiuta col sebo, l'incarnato, la barriera della pelle. E di solito tra il due e il cinque per cento basta. Quale percentuale: nella Rivista. Link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Confermare «di solito tra il 2 e il 5% basta» (è nell'articolo sulla percentuale) e le tre azioni come indicazioni generali."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): la niacinamide è uscita il 6/12: ferma fino al 4/2.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Confermare «di solito tra il 2 e il 5% basta» (è nell'articolo sulla percentuale) e le tre azioni come indicazioni generali.",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-18-zinco-piritione",
@@ -1190,8 +1328,9 @@
    "alt": [
     "Video di 32 secondi in animazione, con voce e sottotitoli. L'SPF nasce da una scottatura in montagna. Nel 1938 il chimico Franz Greiter si scotta scalando il Piz Buin. Ne nasce una crema col nome della montagna, e nel 1974 il fattore di protezione. Il fattore misura gli UVB, quelli che scottano. Per gli UVA c'è un altro simbolo. In Europa si raccomanda che la protezione UVA sia almeno un terzo dell'SPF. Anche d'inverno. Il perché: link in bio."
    ],
-   "note": "Instagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
-   "sofia": "Nessun consiglio medico: solo storia e la regola UE dell'UVA. Confermare il tono della chiusura «anche d'inverno, in montagna»."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): i solari sono usciti il 9/12 (il sole passa dalla finestra): fermi fino al 7/2.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: attiva «Contenuto generato dall’IA» (voce sintetica). YouTube: carica come Short. Musica: no, il tappeto sonoro è già nel video.",
+   "sofia": "Nessun consiglio medico: solo storia e la regola UE dell'UVA. Confermare il tono della chiusura «anche d'inverno, in montagna».",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-21-spf-piz-buin-carosello",
@@ -1236,8 +1375,9 @@
     "Slide 8 di 9. Quando chiedere al medico Una macchia che cambia forma o colore va vista da un dermatologo.",
     "Slide 9 di 9. La protezione giusta per la tua pelle Il test dura tre minuti, è gratis."
    ],
-   "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
-   "sofia": "Rileggere «resistente all'acqua» e la slide d'avviso sulle macchie che cambiano."
+   "note": "⚠️ SALTATO (Nanni, 12/12/2026): solari fermi fino al 7/2 (registro dei 60 giorni).\n\nInstagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.",
+   "sofia": "Rileggere «resistente all'acqua» e la slide d'avviso sulle macchie che cambiano.",
+   "saltato": true
   },
   {
    "id": "skinmatch-2026-12-22-ialuronico-1934",

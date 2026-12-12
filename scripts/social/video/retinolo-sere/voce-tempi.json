@@ -1,0 +1,62 @@
+{
+ "durata": 49.726,
+ "tempo": 1.07,
+ "pausa": 0.28,
+ "frasi": [
+  {
+   "testo": "Retinolo tutte le sere dal primo giorno? È il modo più veloce per irritare la pelle.",
+   "s": 0.0,
+   "e": 5.308
+  },
+  {
+   "testo": "Si parte piano: le prime due settimane, due sere a settimana, non di seguito.",
+   "s": 5.334,
+   "e": 9.72
+  },
+  {
+   "testo": "Nella terza e nella quarta, una sera sì e una no.",
+   "s": 10.019,
+   "e": 13.084
+  },
+  {
+   "testo": "Dalla quinta, ogni sera, se la pelle sta bene. Se no, resti a sere alterne, e va bene lo stesso.",
+   "s": 13.346,
+   "e": 19.813
+  },
+  {
+   "testo": "Ne basta quanto un pisello per tutto il viso, lontano da occhi, narici e angoli della bocca.",
+   "s": 19.988,
+   "e": 25.869
+  },
+  {
+   "testo": "Le sere del retinolo, niente acidi esfolianti né scrub.",
+   "s": 26.068,
+   "e": 29.832
+  },
+  {
+   "testo": "E la mattina, la protezione solare: il retinolo rende la pelle più sensibile al sole.",
+   "s": 30.093,
+   "e": 35.738
+  },
+  {
+   "testo": "In gravidanza, se la cerchi o se allatti, niente retinoidi.",
+   "s": 35.937,
+   "e": 40.224
+  },
+  {
+   "testo": "Tu a che settimana sei?",
+   "s": 40.449,
+   "e": 42.019
+  },
+  {
+   "testo": "Per sapere se il retinolo fa per te, su Skinmatch fai il test.",
+   "s": 42.168,
+   "e": 46.131
+  },
+  {
+   "testo": "E se la pelle brucia o si arrossa, senti un dermatologo.",
+   "s": 46.355,
+   "e": 49.72
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "_nota": "Registro Skinmatch (sola lettura). Lo stesso oggetto o tema non torna prima di 60 giorni.",
- "aggiornato": "2026-12-12T13:49",
+ "aggiornato": "2026-12-12T21:48",
  "regola_giorni": 60,
  "uscite": [
   {
@@ -108,6 +108,17 @@
    "oggetto_o_categoria": "Solari",
    "pagina": "/biotipi/macchie",
    "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-11-mensola-ordine",
+   "marchio": "skinmatch",
+   "data": "2026-12-12",
+   "formato": "video",
+   "titolo": "La mensola: l'ordine giusto",
+   "tema": "mensola-ordine",
+   "oggetto_o_categoria": "Routine e metodo",
+   "pagina": null,
+   "fonte": "wavly-caricato"
   }
  ],
  "programmati": [
@@ -160,15 +171,15 @@
    "fonte": "social-post.json"
   },
   {
-   "id": "skinmatch-2026-11-27-retinolo-1969-carosello",
+   "id": "skinmatch-2026-12-17-punti-neri",
    "marchio": "skinmatch",
    "data": "2026-12-17",
-   "ora": "18:30",
-   "formato": "carosello",
-   "titolo": "Retinolo, retinale, esteri: chi è più forte",
-   "tema": "retinolo-1969-carosello",
-   "oggetto_o_categoria": "Sieri e attivi",
-   "pagina": "/rivista/retinolo-come-iniziare",
+   "ora": "17:30",
+   "formato": "video",
+   "titolo": "Il punto nero non è sporco",
+   "tema": "punti-neri",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/punti-neri-come-toglierli",
    "fonte": "social-post.json"
   },
   {
@@ -184,6 +195,30 @@
    "fonte": "social-post.json"
   },
   {
+   "id": "skinmatch-2026-12-03-comedone-mangione-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-18",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Punti neri o filamenti sebacei? Non sono la stessa cosa",
+   "tema": "comedone-mangione-carosello",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/acido-salicilico",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-19-capelli-cento",
+   "marchio": "skinmatch",
+   "data": "2026-12-19",
+   "ora": "17:30",
+   "formato": "video",
+   "titolo": "Cento capelli al giorno: è normale",
+   "tema": "capelli-cento",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/rivista/caduta-capelli-autunno",
+   "fonte": "social-post.json"
+  },
+  {
    "id": "skinmatch-2026-11-30-che-pelle-hai-carosello",
    "marchio": "skinmatch",
    "data": "2026-12-20",
@@ -193,6 +228,18 @@
    "tema": "che-pelle-hai-carosello",
    "oggetto_o_categoria": "Routine e metodo",
    "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-06-capelli-al-giorno-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-20",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "Shampoo vuol dire «massaggia»: 5 errori sul cuoio capelluto",
+   "tema": "capelli-al-giorno-carosello",
+   "oggetto_o_categoria": "Capelli",
+   "pagina": "/test?percorso=cute",
    "fonte": "social-post.json"
   },
   {
@@ -208,15 +255,27 @@
    "fonte": "social-post.json"
   },
   {
-   "id": "skinmatch-2026-12-03-comedone-mangione-carosello",
+   "id": "skinmatch-2026-12-21-retinolo-sere",
    "marchio": "skinmatch",
-   "data": "2026-12-23",
+   "data": "2026-12-21",
+   "ora": "17:30",
+   "formato": "video",
+   "titolo": "Il retinolo, sera per sera",
+   "tema": "retinolo-sere",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/retinolo-come-iniziare",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-11-27-retinolo-1969-carosello",
+   "marchio": "skinmatch",
+   "data": "2026-12-22",
    "ora": "18:30",
    "formato": "carosello",
-   "titolo": "Punti neri o filamenti sebacei? Non sono la stessa cosa",
-   "tema": "comedone-mangione-carosello",
-   "oggetto_o_categoria": "Altro",
-   "pagina": "/rivista/acido-salicilico",
+   "titolo": "Retinolo, retinale, esteri: chi è più forte",
+   "tema": "retinolo-1969-carosello",
+   "oggetto_o_categoria": "Sieri e attivi",
+   "pagina": "/rivista/retinolo-come-iniziare",
    "fonte": "social-post.json"
   },
   {
@@ -229,18 +288,6 @@
    "tema": "comedone-mangione",
    "oggetto_o_categoria": "Altro",
    "pagina": "/rivista/acido-salicilico",
-   "fonte": "social-post.json"
-  },
-  {
-   "id": "skinmatch-2026-12-06-capelli-al-giorno-carosello",
-   "marchio": "skinmatch",
-   "data": "2026-12-26",
-   "ora": "18:30",
-   "formato": "carosello",
-   "titolo": "Shampoo vuol dire «massaggia»: 5 errori sul cuoio capelluto",
-   "tema": "capelli-al-giorno-carosello",
-   "oggetto_o_categoria": "Capelli",
-   "pagina": "/test?percorso=cute",
    "fonte": "social-post.json"
   },
   {

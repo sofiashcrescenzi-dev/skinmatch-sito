@@ -1,0 +1,18 @@
+{
+ "voce_id": "yFIyzPMCVx0YH40nkloP",
+ "stabilita": 0.5,
+ "frasi": [
+  "Questo cerotto per brufoli è parente di quello per le vesciche.",
+  "Tutti e due sono di idrocolloide: assorbe il liquido e diventa gel.",
+  "Per questo, quando lo stacchi, al centro è bianco.",
+  "Quel bianco non è il brufolo: è il cerotto che si è gonfiato.",
+  "Serve sul brufolo con la testa bianca, o già aperto.",
+  "Su quello profondo, rosso e duro, non ha niente da assorbire.",
+  "Una cosa però la fa sempre: tiene lontane le dita.",
+  "Novanta cerotti coreani: ventisette centesimi l'uno. Ventidue di CeraVe, con niacinamide e ceramidi: quarantatré.",
+  "Il tuo brufolo ha la testa, o sta sotto la pelle?",
+  "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+  "Se fa male e non passa, senti un medico."
+ ],
+ "nota": "Nanni, 12/12/2026 sera: video del 23/12 (17:30). Al posto di «Maschere: quante volte a settimana» (i dati delle 159 maschere non dicono la frequenza, e la categoria è sporca). Cerotti per brufoli: 25 schede, mai usciti. Fatti: idrocolloide come nei cerotti per vesciche; assorbe il liquido e diventa gel bianco; utile su brufoli aperti o con la testa, non su quelli profondi. Prezzi da src/data/prodotti.json (COSRX Master Patch Basic 90 pezzi 24,00 €; CeraVe cerotti anti-imperfezioni 22 pezzi 9,50 €). Voce +7% con ritmo.py."
+}

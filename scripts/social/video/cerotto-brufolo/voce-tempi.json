@@ -1,0 +1,62 @@
+{
+ "durata": 43.08,
+ "tempo": 1.07,
+ "pausa": 0.28,
+ "frasi": [
+  {
+   "testo": "Questo cerotto per brufoli è parente di quello per le vesciche.",
+   "s": 0.0,
+   "e": 3.402
+  },
+  {
+   "testo": "Tutti e due sono di idrocolloide: assorbe il liquido e diventa gel.",
+   "s": 3.486,
+   "e": 7.252
+  },
+  {
+   "testo": "Per questo, quando lo stacchi, al centro è bianco.",
+   "s": 7.402,
+   "e": 10.617
+  },
+  {
+   "testo": "Quel bianco non è il brufolo: è il cerotto che si è gonfiato.",
+   "s": 10.766,
+   "e": 14.28
+  },
+  {
+   "testo": "Serve sul brufolo con la testa bianca, o già aperto.",
+   "s": 14.418,
+   "e": 17.72
+  },
+  {
+   "testo": "Su quello profondo, rosso e duro, non ha niente da assorbire.",
+   "s": 17.919,
+   "e": 21.981
+  },
+  {
+   "testo": "Una cosa però la fa sempre: tiene lontane le dita.",
+   "s": 22.168,
+   "e": 25.794
+  },
+  {
+   "testo": "Novanta cerotti coreani: ventisette centesimi l'uno. Ventidue di CeraVe, con niacinamide e ceramidi: quarantatré.",
+   "s": 25.963,
+   "e": 33.72
+  },
+  {
+   "testo": "Il tuo brufolo ha la testa, o sta sotto la pelle?",
+   "s": 33.82,
+   "e": 36.935
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 36.991,
+   "e": 40.523
+  },
+  {
+   "testo": "Se fa male e non passa, senti un medico.",
+   "s": 40.598,
+   "e": 43.065
+  }
+ ]
+}

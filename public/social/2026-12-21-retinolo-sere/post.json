@@ -1,0 +1,32 @@
+{
+ "id": "skinmatch-2026-12-21-retinolo-sere",
+ "data": "2026-12-21",
+ "ora": "17:30",
+ "tipo": "video",
+ "titolo": "Il retinolo, sera per sera",
+ "slug": "retinolo-sere",
+ "pagina": "/rivista/retinolo-come-iniziare",
+ "didascalie": {
+  "instagram": "🌙 Retinolo tutte le sere dal primo giorno? È il modo più veloce per ritrovarti la pelle rossa e che tira 🥵\n\nIl calendario delle prime settimane:\n1️⃣2️⃣ due sere a settimana, non di seguito\n3️⃣4️⃣ una sera sì e una no\n5️⃣ ogni sera, se la pelle sta bene. Se no resti a sere alterne, e va bene lo stesso\n\n🫛 Quanto un pisello basta per tutto il viso, lontano da occhi, narici e angoli della bocca.\n🚫 Le sere del retinolo niente acidi esfolianti né scrub.\n☀️ E la mattina la protezione solare: il retinolo rende la pelle più sensibile al sole.\n🤰 In gravidanza, se la cerchi o se allatti: niente retinoidi.\n\nTu a che settimana sei? 👇\nSe il retinolo faccia per te te lo dice il test, nel link in bio. E se la pelle brucia o si arrossa, senti un dermatologo 🩺\n\n#skinmatch #retinolo #skincare #skincareitalia #skincaretips",
+  "tiktok": "🌙 Il retinolo non si usa tutte le sere dal primo giorno: due sere a settimana, poi a sere alterne, poi ogni sera se la pelle sta bene. Tu a che settimana sei? 👇\n\n#skinmatch #retinolo #skincare #skincareitalia #skincaretips",
+  "youtube_titolo": "Il retinolo, sera per sera 🌙",
+  "youtube": "Le prime settimane col retinolo: due sere a settimana per due settimane, poi a sere alterne, dalla quinta ogni sera se la pelle sta bene. Quanto un pisello per tutto il viso, lontano da occhi, narici e angoli della bocca; niente esfolianti le stesse sere; protezione solare al mattino. In gravidanza, se la cerchi o se allatti, niente retinoidi. Il test è su skinmatch.it; se la pelle brucia o si arrossa, senti un dermatologo.\n\n#skinmatch #retinolo #skincare #skincareitalia #skincaretips"
+ },
+ "hashtag": [
+  "#skinmatch",
+  "#retinolo",
+  "#skincare",
+  "#skincareitalia",
+  "#skincaretips"
+ ],
+ "alt": [
+  "Video di 52 secondi in animazione, con voce. Un calendario di cinque settimane con una luna per sera: all'inizio sono accese tutte e trentacinque, si arrossano e si spengono. Poi si riaccendono quelle giuste: due sere nelle settimane 1 e 2, una sì e una no nella 3 e nella 4, tutte dalla quinta, se la pelle sta bene. L'ultima luna diventa il pisello di retinolo sul viso, con le zone da evitare: occhi, narici, angoli della bocca. Le sere del retinolo niente acidi esfolianti né scrub. La luna diventa sole: la mattina la protezione solare. In gravidanza, se la cerchi o se allatti, niente retinoidi. Tu a che settimana sei? Fai il test; se la pelle brucia o si arrossa, senti un dermatologo. Skinmatch."
+ ],
+ "note": "Nanni, 12/12/2026 sera: rifà «1969: la vitamina A contro l'acne» (18/12, sotto il livello nuovo) come video del 21/12, giorno A. Il carosello «Retinolo, retinale, esteri» passa al 22/12 e fa da seguito. Testi dalla guida «retinolo-come-iniziare» (Sofia). Gancio: le 35 lune tutte accese al fotogramma 0 con la domanda scritta. Transizione principale: la camera entra nell'ultima luna, che è già il colore del pisello di retinolo sul viso. Voce +7% con pause corte (ritmo.py), 748 caratteri. Sorgente: scripts/social/video/retinolo-sere.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+ "sofia": "Obbligatoria: il calendario delle prime settimane, «quanto un pisello», le zone da evitare, niente esfolianti le stesse sere, la protezione solare e la frase sulla gravidanza (dalla guida «retinolo-come-iniziare»).",
+ "file": [
+  "video.mp4"
+ ],
+ "base": "/social/2026-12-21-retinolo-sere",
+ "copertina": "copertina.jpg"
+}

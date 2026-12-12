@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «IL RETINOLO, SERA PER SERA» (Nanni, 12/12/2026 sera; video del 21/12, 17:30). Rifà «1969: la vitamina A
+         contro l'acne» (18/12, sotto il livello nuovo). Testi dalla guida «retinolo-come-iniziare» (Sofia).
+         Un'idea sola: il calendario delle prime cinque settimane, una luna per sera. Gancio (0-2 s): tutte le 35 lune accese
+         e la domanda già scritta; poi si arrossano e si spengono, e si riaccendono solo quelle giuste. Transizione principale:
+         la camera entra nell'ultima luna accesa, che è già il colore della goccia: la luna diventa il pisello di retinolo sul
+         viso. Poi la notte senza acidi, la luna che diventa sole (la protezione al mattino), la gravidanza, la domanda,
+         il test, il dermatologo. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F; --rosso: #C8604A;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--latte); background: var(--cacao); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 300px; width: 820px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f2); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 96px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 70px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .acc { color: var(--f2); }
+      .scuro { color: var(--cacao); }
+      .scuro .acc { color: var(--f4); }
+      .sett { position: absolute; left: 120px; width: 60px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: var(--f3); }
+      .gg { position: absolute; top: 650px; width: 100px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: var(--f3); }
+      .bollino { position: absolute; padding: 12px 26px 16px; border-radius: 40px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 46px; white-space: nowrap; }
+      .tag { position: absolute; left: 160px; padding: 18px 34px 22px; border-radius: 14px; background: #3E2A21; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 62px; color: var(--f1); }
+      .tag s { position: absolute; left: -10px; right: -10px; top: 50%; height: 10px; background: var(--rosso); transform-origin: left center; border-radius: 5px; }
+      .pill { position: absolute; top: 760px; width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 56px; }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 840px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 840px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #t2, #t3, #t4, #t5, #t6, #t7, #t8, #t9, #t10, #t11, #viso, #notte, #sole, #invito, #fine, #onda, .bollino, .tag { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51.8" data-width="1080" data-height="1920">
+
+      <!-- IL CALENDARIO: cinque settimane, una luna per sera -->
+      <div class="scena" id="cal">
+        <div id="griglia"></div>
+        <div class="t" id="t1"><div class="occhiello">Retinolo</div><div class="grande"><span class="riga">Tutte le sere,</span><span class="riga acc">dal primo giorno?</span></div></div>
+        <div class="t" id="t2"><div class="medio"><span class="riga">Settimane 1 e 2:</span><span class="riga acc">due sere, non di seguito.</span></div></div>
+        <div class="t" id="t3"><div class="medio"><span class="riga">Settimane 3 e 4:</span><span class="riga acc">una sì e una no.</span></div></div>
+        <div class="t" id="t4"><div class="medio"><span class="riga">Dalla quinta:</span><span class="riga acc">ogni sera, se la pelle</span><span class="riga acc">sta bene.</span></div></div>
+        <div class="bollino" id="bOk" style="left: 560px; top: 1640px; background: var(--f2); color: var(--cacao)">se no: a sere alterne</div>
+      </div>
+      <!-- l'onda di colore: la luna che riempie lo schermo -->
+      <svg id="onda" width="1080" height="1920" viewBox="0 0 1080 1920"><circle id="ondaC" cx="0" cy="0" r="46" fill="#EBC3A6" /></svg>
+
+      <!-- IL VISO: quanto un pisello -->
+      <div class="scena" id="viso" style="background: var(--velo)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <defs><radialGradient id="gVelo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#EBC3A6" stop-opacity="0.85" /><stop offset="1" stop-color="#EBC3A6" stop-opacity="0" /></radialGradient></defs>
+          <!-- il viso, a tratti: ovale, sopracciglia, occhi, naso, bocca -->
+          <ellipse cx="540" cy="1200" rx="330" ry="430" fill="#F6E4D8" stroke="#D29E78" stroke-width="6" />
+          <ellipse id="steso" cx="540" cy="1150" rx="300" ry="380" fill="url(#gVelo)" />
+          <g fill="none" stroke="#7B4B33" stroke-width="8" stroke-linecap="round">
+            <path d="M390 1050 q 50 -30 100 0" /><path d="M590 1050 q 50 -30 100 0" />
+            <path d="M395 1110 q 45 -30 90 0 q -45 26 -90 0 z" /><path d="M595 1110 q 45 -30 90 0 q -45 26 -90 0 z" />
+            <path d="M540 1120 q -12 90 -36 140 q 36 20 72 0" />
+            <path d="M465 1395 q 75 40 150 0" />
+          </g>
+          <!-- le zone da evitare -->
+          <g id="zone" fill="none" stroke="#C8604A" stroke-width="6" stroke-dasharray="14 12">
+            <ellipse cx="440" cy="1110" rx="80" ry="56" /><ellipse cx="640" cy="1110" rx="80" ry="56" />
+            <ellipse cx="540" cy="1265" rx="70" ry="40" />
+            <circle cx="458" cy="1395" r="34" /><circle cx="622" cy="1395" r="34" />
+          </g>
+          <!-- il pisello di retinolo -->
+          <circle id="pisello" cx="540" cy="980" r="46" fill="#EBC3A6" stroke="#A8714E" stroke-width="5" />
+        </svg>
+        <div class="t scuro" id="t5"><div class="medio"><span class="riga">Quanto un pisello,</span><span class="riga acc">per tutto il viso.</span></div></div>
+        <div class="bollino" id="bZone" style="left: 600px; top: 1660px; background: var(--rosso); color: var(--latte)">non qui</div>
+      </div>
+
+      <!-- LA NOTTE: niente acidi né scrub -->
+      <div class="scena" id="notte">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g transform="translate(540 1400)"><g id="astro"><circle id="astroC" r="170" fill="#EBC3A6" /><circle id="ombra" cx="70" cy="-50" r="150" fill="#2E1C15" /><g id="raggi" stroke="#EBC3A6" stroke-width="18" stroke-linecap="round" opacity="0"></g></g></g></svg>
+        <div class="t" id="t6"><div class="medio"><span class="riga">Le sere del retinolo,</span><span class="riga acc">niente di questi.</span></div></div>
+        <div class="tag" id="tag1" style="top: 640px">acidi esfolianti<s></s></div>
+        <div class="tag" id="tag2" style="top: 790px; left: 300px">scrub<s></s></div>
+      </div>
+      <div class="scena" id="sole" style="background: var(--velo)"></div>
+      <div class="t scuro" id="t7"><div class="medio"><span class="riga">La mattina,</span><span class="riga acc">la protezione solare.</span></div><div style="font-size: 46px; font-weight: 700; margin-top: 30px; width: 760px; line-height: 1.2">Il retinolo rende la pelle più sensibile al sole.</div></div>
+      <div class="t scuro" id="t8" style="top: 300px"><div class="occhiello" style="color: var(--rosso)">Attenzione</div><div class="medio"><span class="riga">In gravidanza,</span><span class="riga">se la cerchi o se allatti:</span><span class="riga" style="color: var(--rosso)">niente retinoidi.</span></div></div>
+
+      <!-- L'INVITO -->
+      <div class="scena" id="invito" style="background: var(--cacao)">
+        <div class="t"><div class="grande"><span class="riga">Tu a che</span><span class="riga acc">settimana sei?</span></div></div>
+        <div id="pills"></div>
+        <div class="t" style="top: 1000px"><div class="medio" style="font-size: 50px" id="dimmelo">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- LA CHIUSURA -->
+      <div class="scena" id="fine" style="background: var(--cacao)">
+        <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t" id="t10"><div class="grande" style="font-size: 82px"><span class="riga">Il retinolo</span><span class="riga">fa per te?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div class="t" id="t11"><div class="grande" style="font-size: 66px"><span class="riga">Brucia o</span><span class="riga">si arrossa?</span><span class="riga acc">Senti un dermatologo.</span></div></div>
+        <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+        <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // la griglia: 5 settimane x 7 sere, lune da 84 px; colonne x = 230 + k*106, righe y = 720 + r*170
+      const GR = document.getElementById("griglia"), CAL = document.getElementById("cal");
+      const NS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", 1080); svg.setAttribute("height", 1920); GR.appendChild(svg);
+      const X = (k) => 236 + k * 106, Y = (r) => 780 + r * 185;
+      ["L", "M", "M", "G", "V", "S", "D"].forEach((g, k) => { const d = document.createElement("div"); d.className = "gg"; d.style.left = (X(k) - 50) + "px"; d.textContent = g; CAL.appendChild(d); });
+      for (let r = 0; r < 5; r++) {
+        const d = document.createElement("div"); d.className = "sett"; d.style.top = (Y(r) - 22) + "px"; d.textContent = (r + 1) + "ª"; CAL.appendChild(d);
+        for (let k = 0; k < 7; k++) {
+          const g = document.createElementNS(NS, "g"); g.setAttribute("transform", `translate(${X(k)} ${Y(r)})`);
+          g.innerHTML = `<circle r="46" fill="none" stroke="#4A2C1F" stroke-width="6" /><g class="luna" id="l${r}${k}"><circle class="disco" r="46" fill="#EBC3A6" /><circle cx="20" cy="-15" r="39" fill="#2E1C15" class="morso" /></g>`;
+          svg.appendChild(g);
+        }
+      }
+      // le sere giuste: 1-2 lun e gio; 3-4 alterne; 5 tutte
+      const GIUSTE = { 0: [0, 3], 1: [0, 3], 2: [0, 2, 4, 6], 3: [1, 3, 5], 4: [0, 1, 2, 3, 4, 5, 6] };
+      // le cinque pillole dell'invito
+      const PI = document.getElementById("pills");
+      ["1ª", "2ª", "3ª", "4ª", "5ª"].forEach((s, k) => { const d = document.createElement("div"); d.className = "pill"; d.style.left = (120 + k * 168) + "px"; d.style.background = ["#F6DDCC", "#EBC3A6", "#D29E78", "#A8714E", "#7B4B33"][k]; d.style.color = k < 3 ? "#2E1C15" : "#FAF6F4"; d.textContent = s; PI.appendChild(d); });
+      // i raggi del sole
+      const RA = document.getElementById("raggi");
+      for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6; const l = document.createElementNS(NS, "line"); l.setAttribute("x1", Math.cos(a) * 215); l.setAttribute("y1", Math.sin(a) * 215); l.setAttribute("x2", Math.cos(a) * 290); l.setAttribute("y2", Math.sin(a) * 290); RA.appendChild(l); }
+
+      const V = 0.15;
+      const F = [[0, 5.31], [5.33, 9.72], [10.02, 13.08], [13.35, 19.81], [19.99, 25.87], [26.07, 29.83], [30.09, 35.74], [35.94, 40.22], [40.45, 42.02], [42.17, 46.13], [46.35, 49.72]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      gsap.set(".tag s", { scaleX: 0 });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const accendi = (r, ks, t, passo = 0.12) => ks.forEach((k, i) => {
+        tl.to(`#l${r}${k}`, { opacity: 1, duration: 0.2 }, t + i * passo);
+        tl.fromTo(`#l${r}${k}`, { scale: 0.5, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, t + i * passo);
+      });
+
+      // --- 0 · GANCIO: tutte le 35 lune accese, la domanda scritta; poi si arrossano e si spengono
+      tl.set(".luna", { opacity: 1 }, 0);
+      tl.fromTo(".luna", { scale: 0.92, transformOrigin: "50% 50%" }, { scale: 1.04, duration: 0.6, yoyo: true, repeat: 3, ease: S, stagger: { each: 0.02, from: "random" } }, 0);
+      tl.to(".disco", { attr: { fill: "#C8604A" }, duration: 0.5, ease: M, stagger: { each: 0.015, from: "start" } }, 2.8);
+      tl.to("#griglia", { x: 6, duration: 0.05, yoyo: true, repeat: 11, ease: "none" }, 3.6);
+      tl.to(".luna", { opacity: 0, scale: 0.6, duration: 0.35, ease: U, stagger: { each: 0.012, from: "end" } }, F[0][1] - 0.6);
+      tl.set(".disco", { attr: { fill: "#EBC3A6" } }, F[0][1] + 0.1);
+      // --- 1-3 · le sere giuste
+      esce("#t1", F[1][0] - 0.2);
+      entra("#t2", F[1][0]);
+      accendi(0, GIUSTE[0], F[1][0] + 1.2, 0.5); accendi(1, GIUSTE[1], F[1][0] + 2.2, 0.5);
+      esce("#t2", F[2][0] - 0.2);
+      entra("#t3", F[2][0]);
+      accendi(2, GIUSTE[2], F[2][0] + 0.8, 0.18); accendi(3, GIUSTE[3], F[2][0] + 1.6, 0.18);
+      esce("#t3", F[3][0] - 0.2);
+      entra("#t4", F[3][0]);
+      accendi(4, GIUSTE[4], F[3][0] + 0.9, 0.1);
+      tl.fromTo("#bOk", { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, F[3][1] - 2.8);
+      [1, 3, 5].forEach((k, i) => tl.to(`#l4${k}`, { opacity: 0.35, duration: 0.3 }, F[3][1] - 2.6 + i * 0.15));
+      [1, 3, 5].forEach((k, i) => tl.to(`#l4${k}`, { opacity: 1, duration: 0.3 }, F[3][1] - 0.9 + i * 0.1));
+      // --- 4 · TRANSIZIONE: la camera entra nell'ultima luna, che diventa il pisello di retinolo
+      const T4 = F[4][0] - 0.35;
+      esce("#t4", T4 - 0.1); tl.to("#bOk", { autoAlpha: 0, duration: 0.2 }, T4 - 0.1);
+      tl.set("#onda", { autoAlpha: 1 }, T4);
+      tl.set("#ondaC", { attr: { cx: X(6), cy: Y(4) } }, T4);
+      tl.to("#ondaC", { attr: { r: 2300 }, duration: 0.6, ease: "power3.in" }, T4);
+      tl.set("#cal", { autoAlpha: 0 }, T4 + 0.62);
+      tl.set("#viso", { autoAlpha: 1 }, T4 + 0.62);
+      tl.set("#ondaC", { attr: { cx: 540, cy: 980 } }, T4 + 0.63);
+      tl.to("#ondaC", { attr: { r: 46 }, duration: 0.7, ease: "power3.out" }, T4 + 0.63);
+      tl.set("#onda", { autoAlpha: 0 }, T4 + 1.35);
+      entra("#t5", F[4][0] + 0.4);
+      tl.fromTo("#steso", { scale: 0, transformOrigin: "540px 1000px", opacity: 0 }, { scale: 1, opacity: 1, duration: 1.6, ease: M }, F[4][0] + 1.5);
+      tl.to("#pisello", { attr: { r: 0 }, duration: 1.2, ease: M }, F[4][0] + 1.6);
+      tl.fromTo("#zone > *", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.25 }, F[4][1] - 3.4);
+      tl.fromTo("#bZone", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.3 }, F[4][1] - 3.2);
+      // --- 5 · LA NOTTE: niente acidi né scrub
+      tl.to("#viso", { autoAlpha: 0, y: -300, duration: 0.4, ease: U }, F[5][0] - 0.3);
+      tl.set("#notte", { autoAlpha: 1 }, F[5][0] - 0.1);
+      tl.fromTo("#astro", { y: 500 }, { y: 0, duration: 0.7, ease: E }, F[5][0] - 0.1);
+      entra("#t6", F[5][0]);
+      tl.fromTo("#tag1", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: E }, F[5][0] + 0.8);
+      tl.to("#tag1 s", { scaleX: 1, duration: 0.3, ease: "power2.out" }, F[5][0] + 1.4);
+      tl.fromTo("#tag2", { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.35, ease: E }, F[5][0] + 1.9);
+      tl.to("#tag2 s", { scaleX: 1, duration: 0.3, ease: "power2.out" }, F[5][0] + 2.4);
+      // --- 6 · LA MATTINA: la luna diventa sole, la notte diventa giorno
+      esce("#t6", F[6][0] - 0.25); tl.to([".tag"], { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.25);
+      tl.to("#ombra", { attr: { cx: 420, cy: -300 }, opacity: 0, duration: 0.9, ease: M }, F[6][0] - 0.1);
+      tl.set("#sole", { autoAlpha: 1, opacity: 0 }, F[6][0]);
+      tl.to("#sole", { opacity: 1, duration: 0.8, ease: M }, F[6][0]);
+      tl.set("#notte", { zIndex: 2 }, F[6][0]);
+      tl.to("#notte", { backgroundColor: "rgba(0,0,0,0)", duration: 0.1 }, F[6][0]);
+      tl.to("#astro", { y: -300, duration: 1.2, ease: M }, F[6][0]);
+      tl.to("#astroC", { attr: { fill: "#E9A86B" }, duration: 0.8 }, F[6][0] + 0.2);
+      tl.to("#raggi", { opacity: 1, duration: 0.4 }, F[6][0] + 0.6);
+      tl.to("#raggi", { rotation: 60, duration: 8, ease: "none", transformOrigin: "0 0" }, F[6][0] + 0.6);
+      tl.to("#raggi line", { attr: { stroke: "#E9A86B" }, duration: 0.3 }, F[6][0] + 0.6);
+      tl.set("#t7", { zIndex: 3 }, 0);
+      entra("#t7", F[6][0] + 0.6);
+      gsap.set("#t7", { top: 300 });
+      // --- 7 · LA GRAVIDANZA
+      esce("#t7", F[7][0] - 0.25);
+      tl.to("#astro", { y: 400, scale: 0.7, duration: 0.6, ease: M }, F[7][0] - 0.2);
+      tl.set("#t8", { zIndex: 3 }, 0);
+      entra("#t8", F[7][0]);
+      // --- 8 · L'INVITO
+      esce("#t8", F[8][0] - 0.25);
+      tl.set("#invito", { autoAlpha: 1, zIndex: 4 }, F[8][0] - 0.15);
+      tl.fromTo("#invito", { y: 1920 }, { y: 0, duration: 0.45, ease: E }, F[8][0] - 0.15);
+      tl.fromTo(".pill", { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.1 }, F[8][0] + 0.3);
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[8][0] + 0.8);
+      tl.to(".pill", { y: -20, duration: 0.3, yoyo: true, repeat: 1, ease: S, stagger: 0.08 }, F[8][1] - 0.2);
+      // --- 9-10 · IL TEST, IL DERMATOLOGO
+      tl.set("#fine", { autoAlpha: 1, zIndex: 5 }, F[9][0] + 0.4);
+      tl.fromTo("#fine", { y: 1920 }, { y: 0, duration: 0.5, ease: E }, F[9][0] + 0.4);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.7);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.78);
+      entra("#t10", F[9][0] + 0.7);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[9][0] + 1.2);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[9][0] + 1.8);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[9][0] + 2.0);
+      esce("#t10", F[10][0] - 0.2);
+      entra("#t11", F[10][0]);
+      tl.to("#lune", { scale: 1.05, duration: 1.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[10][0]);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[10][1] + 0.4);
+      tl.to({}, { duration: 0.01 }, 51.79);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «CENTO CAPELLI AL GIORNO» (Nanni, 12/12/2026 sera; video del 19/12, 17:30). Rifà «50-100 capelli al
+         giorno: è normale» (27/12, sotto il livello nuovo). Voce di Skinmatch +7% con pause corte (ritmo.py).
+         Testi dalla guida della Rivista «caduta-capelli-autunno» (Sofia); studio: Kunz, Seifert e Trüeb, Dermatology 2009.
+         Un'idea sola: il «100» del gancio è fatto di capelli, e il suo «1» è un capello. Gancio (0-2 s): i capelli che
+         piovono e il 100 già scritto. Transizione principale: l'«1» si allunga e scende nella cute, la camera lo segue fino
+         alla radice: la scena dopo è la sezione della cute, dove quel capello vive il suo ciclo (cresce, riposa, cade, sotto
+         ne nasce uno nuovo). Poi la settimana degli shampoo, i mesi con luglio e il +3, la domanda, il test, il medico. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; --capello: #3B2418; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--velo); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--velo); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 300px; width: 800px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f4); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .acc { color: var(--f4); }
+      .chiaro { color: var(--latte); }
+      .chiaro .acc { color: var(--f2); }
+      #cento { position: absolute; left: 0; top: 640px; width: 1080px; height: 560px; }
+      .etichetta { position: absolute; font-weight: 700; font-size: 38px; color: var(--cacao); white-space: nowrap; }
+      .chiaro.etichetta { color: var(--latte); }
+      #settimana { position: absolute; left: 120px; top: 560px; width: 800px; height: 660px; }
+      .giorno { position: absolute; bottom: 0; width: 96px; }
+      .giorno b { position: absolute; left: 0; right: 0; bottom: -60px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-size: 40px; color: var(--f1); }
+      .giorno.lava b { color: var(--f2); }
+      .pila { position: absolute; left: 6px; right: 6px; bottom: 0; border-radius: 12px 12px 4px 4px; background: var(--f2); transform-origin: 50% 100%; }
+      .attesa { position: absolute; left: 6px; right: 6px; border-radius: 12px; border: 5px dashed var(--f3); }
+      .bolla { position: absolute; bottom: 520px; left: 0; width: 96px; height: 60px; display: flex; justify-content: space-between; padding: 0 10px; }
+      .bolla i { width: 22px; height: 22px; background: var(--latte); border-radius: 50% 0 50% 50%; transform: rotate(-45deg); margin-top: 18px; }
+      #mesi { position: absolute; left: 120px; top: 660px; width: 800px; height: 480px; }
+      .mese { position: absolute; bottom: 0; width: 52px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 42px; color: var(--f2); }
+      .pillola { position: absolute; left: 120px; width: 840px; height: 190px; border-radius: 95px; display: flex; align-items: center; padding-left: 70px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 80px; letter-spacing: -0.02em; }
+      .pillola i { width: 62px; height: 62px; border-radius: 50%; margin-right: 40px; border: 8px solid currentColor; }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 840px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 840px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #t2, #t3, #t4, #t5, #t6, #t7, #t8, #t9, #sez, #sett, #aut, #invito, #fine, .etichetta, #fonte { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.0" data-width="1080" data-height="1920">
+
+      <!-- 0 · LA PIOGGIA DI CAPELLI E IL 100 -->
+      <div class="scena" id="pioggia">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="sPioggia"><g id="caduti"></g><g id="cadono"></g></svg>
+        <div class="t" id="t1"><div class="occhiello">Capelli persi oggi</div></div>
+        <!-- il 100: l'1 è un capello (tratto dritto con la radice), gli zeri due anelli -->
+        <svg id="cento" width="1080" height="560" viewBox="0 0 1080 560">
+          <g id="zeri" fill="none" stroke="#3B2418" stroke-width="58">
+            <ellipse cx="560" cy="280" rx="150" ry="230" />
+            <ellipse cx="880" cy="280" rx="150" ry="230" />
+          </g>
+          <g id="uno"><path id="unoTratto" d="M250 50 L250 510" stroke="#3B2418" stroke-width="58" stroke-linecap="round" fill="none" /><path d="M250 50 L180 110" stroke="#3B2418" stroke-width="58" stroke-linecap="round" id="unoBecco" /></g>
+        </svg>
+        <div class="t" style="top: 1260px; left: 120px"><div class="grande" id="normale">Ed è <span class="acc">normale.</span></div></div>
+      </div>
+
+      <!-- 1-2 · LA SEZIONE DELLA CUTE: il ciclo di un capello -->
+      <div class="scena" id="sez">
+        <div class="mondo" id="msez">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path d="M-300 940 C 0 920, 300 960, 600 935 S 1100 920, 1400 945 L 1400 2600 L -300 2600 Z" fill="#EBC3A6" />
+            <path d="M-300 990 C 0 970, 300 1010, 600 985 S 1100 970, 1400 995 L 1400 2600 L -300 2600 Z" fill="#D29E78" />
+            <path d="M-300 1330 C 0 1300, 300 1360, 600 1325 S 1100 1310, 1400 1340 L 1400 2600 L -300 2600 Z" fill="#A8714E" />
+            <path d="M-300 1700 C 0 1680, 300 1730, 600 1700 S 1100 1690, 1400 1710 L 1400 2600 L -300 2600 Z" fill="#7B4B33" />
+            <!-- i follicoli accanto, coi loro capelli fermi -->
+            <g stroke="#3B2418" stroke-width="16" stroke-linecap="round" fill="none" opacity="0.5">
+              <path d="M190 1360 C 186 1200, 180 1000, 150 700 C 140 600, 120 520, 90 440" />
+              <path d="M890 1360 C 894 1200, 900 1000, 930 720 C 940 640, 960 560, 1000 480" />
+            </g>
+            <g fill="#7B4B33" opacity="0.7"><ellipse cx="190" cy="1380" rx="34" ry="44" /><ellipse cx="890" cy="1380" rx="34" ry="44" /></g>
+            <!-- il follicolo del capello che seguiamo -->
+            <path d="M510 945 C 515 1100, 512 1300, 505 1420 C 500 1470, 520 1500, 540 1500 C 560 1500, 580 1470, 575 1420 C 568 1300, 565 1100, 570 945 Z" fill="#7B4B33" />
+            <g id="nuovo"><path id="nuovoTratto" d="M540 1460 L540 1460" stroke="#3B2418" stroke-width="18" stroke-linecap="round" fill="none" /><ellipse cx="540" cy="1470" rx="34" ry="40" fill="#4A2C1F" /></g>
+            <g id="vecchio">
+              <path id="vecchioTratto" d="M540 1430 L540 760" stroke="#3B2418" stroke-width="18" stroke-linecap="round" fill="none" />
+              <ellipse id="bulbo" cx="540" cy="1440" rx="34" ry="44" fill="#4A2C1F" />
+            </g>
+          </svg>
+        </div>
+        <!-- la linea del ciclo -->
+        <svg id="ciclo" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <rect x="120" y="620" width="840" height="30" rx="15" fill="#E3D6CE" />
+          <rect id="cCresce" x="120" y="620" width="640" height="30" rx="15" fill="#A8714E" />
+          <rect id="cRiposa" x="770" y="620" width="120" height="30" rx="15" fill="#D29E78" />
+          <circle id="cCade" cx="932" cy="635" r="22" fill="#3B2418" />
+        </svg>
+        <div class="etichetta" id="eCresce" style="left: 120px; top: 674px">cresce · anni</div>
+        <div class="etichetta" id="eRiposa" style="left: 700px; top: 674px">riposa · 3 mesi</div>
+        <div class="etichetta" id="eCade" style="left: 860px; top: 560px">cade</div>
+        <div class="t" id="t2"><div class="medio"><span class="riga">Cresce per anni,</span><span class="riga acc">riposa tre mesi, cade.</span></div></div>
+        <div class="t" id="t3"><div class="medio"><span class="riga">Sotto, ne sta già</span><span class="riga acc">crescendo uno nuovo.</span></div></div>
+      </div>
+
+      <!-- 3-4 · LA SETTIMANA DEGLI SHAMPOO -->
+      <div class="scena" id="sett" style="background: var(--cacao)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" class="mucchio"></svg>
+        <div class="t chiaro" id="t4"><div class="medio"><span class="riga">Il giorno dello shampoo</span><span class="riga acc">escono tutti insieme.</span></div></div>
+        <div id="settimana"></div>
+        <div class="t chiaro" id="t5" style="top: 1300px"><div class="medio" style="font-size: 60px"><span class="riga">Lavarli spesso</span><span class="riga acc">non ne fa cadere di più.</span></div></div>
+      </div>
+
+      <!-- 5 · D'AUTUNNO: luglio e tre mesi dopo -->
+      <div class="scena" id="aut" style="background: var(--cacao)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" class="mucchio"></svg>
+        <div class="t chiaro" id="t6"><div class="occhiello" style="color: var(--f2)">Studio svizzero · 823 donne</div><div class="medio"><span class="riga">A riposo d'estate,</span><span class="riga acc">giù d'autunno.</span></div></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="curva">
+          <path id="cLinea" d="M150 1080 C 260 1060, 330 1000, 420 900 C 480 830, 520 760, 570 745 C 620 735, 660 800, 720 900 C 800 1030, 880 1075, 950 1085" fill="none" stroke="#EBC3A6" stroke-width="12" stroke-linecap="round" pathLength="1" />
+          <circle id="cPicco" cx="570" cy="745" r="26" fill="#FAF6F4" />
+          <path id="cFreccia" d="M590 690 C 660 610, 760 640, 790 760" fill="none" stroke="#FAF6F4" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 1" pathLength="1" />
+          <path id="cPunta" d="M770 740 L792 774 L812 738" fill="none" stroke="#FAF6F4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="etichetta chiaro" id="ePiu" style="left: 640px; top: 600px; font-size: 44px">+3 mesi</div>
+        <div id="mesi"></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="foglie"></svg>
+        <div class="etichetta chiaro" id="fonte" style="left: 120px; top: 1220px; font-size: 30px; font-weight: 500; color: #CDBDB3">Kunz, Seifert e Trüeb, Dermatology, 2009</div>
+      </div>
+
+      <!-- 6 · L'INVITO -->
+      <div class="scena" id="invito">
+        <div class="t"><div class="grande"><span class="riga">Tu li noti</span><span class="riga">di più…</span></div></div>
+        <div class="pillola" id="p1" style="top: 720px; background: var(--latte); color: var(--cacao); box-shadow: 0 10px 30px rgba(46,28,21,.12)"><i></i>sulla spazzola</div>
+        <div class="pillola" id="p2" style="top: 950px; background: var(--cacao); color: var(--latte)"><i></i>nella doccia?</div>
+        <div class="t" style="top: 1190px"><div class="medio" style="font-size: 50px" id="dimmelo">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 7-8 · LA CHIUSURA -->
+      <div class="scena" id="fine" style="background: var(--cacao)">
+        <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t chiaro" id="t8"><div class="grande" style="font-size: 86px"><span class="riga">Cosa serve</span><span class="riga">alla tua cute?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div class="t chiaro" id="t9"><div class="grande" style="font-size: 64px"><span class="riga">A chiazze, o per</span><span class="riga">più di tre mesi?</span><span class="riga acc">Senti un dermatologo.</span></div></div>
+        <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+        <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      let seme = 11; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+      const NS = "http://www.w3.org/2000/svg";
+      const capello = (g, x, y, l, curva, w, op) => { const p = document.createElementNS(NS, "path"); p.setAttribute("d", `M${x} ${y} q ${curva} ${l / 2} 0 ${l}`); p.setAttribute("stroke", "#3B2418"); p.setAttribute("stroke-width", w); p.setAttribute("stroke-linecap", "round"); p.setAttribute("fill", "none"); p.setAttribute("opacity", op); g.appendChild(p); return p; };
+      // cento capelli che cadono, e il mucchio in fondo
+      const cadono = document.getElementById("cadono"), caduti = document.getElementById("caduti");
+      for (let k = 0; k < 100; k++) capello(cadono, 40 + rnd() * 1000, -300 - rnd() * 200, 160 + rnd() * 140, (rnd() - 0.5) * 120, 4 + rnd() * 2, 0.75);
+      for (let k = 0; k < 70; k++) { const x = 80 + rnd() * 920, y = 1560 + rnd() * 300; const p = capello(caduti, x, y, 150 + rnd() * 120, (rnd() - 0.5) * 160, 4, 0.55); p.setAttribute("transform", `rotate(${-80 + rnd() * 160} ${x} ${y})`); }
+      document.querySelectorAll(".mucchio").forEach((m) => { for (let k = 0; k < 60; k++) { const x = 60 + rnd() * 960, y = 1620 + rnd() * 260; const p = capello(m, x, y, 150 + rnd() * 120, (rnd() - 0.5) * 160, 4, 0.5); p.setAttribute("stroke", "#7B4B33"); p.setAttribute("transform", `rotate(${-80 + rnd() * 160} ${x} ${y})`); } });
+      // la settimana: due shampoo (mercoledì e sabato); nei giorni senza, i capelli già staccati restano in attesa
+      const SET = document.getElementById("settimana");
+      const G = ["L", "M", "M", "G", "V", "S", "D"], LAVA = [2, 5];
+      G.forEach((g, k) => {
+        const d = document.createElement("div"); d.className = "giorno" + (LAVA.includes(k) ? " lava" : ""); d.style.left = (k * 117) + "px"; d.style.height = "660px";
+        const piccolo = 130, attesa = LAVA.includes(k) ? 0 : 1;
+        d.innerHTML = `<div class="pila" style="height:${LAVA.includes(k) ? 500 : piccolo}px"></div>` + (LAVA.includes(k) ? `<div class="bolla"><i></i><i></i><i></i></div>` : `<div class="attesa" style="bottom:${piccolo + 12}px;height:110px"></div>`) + `<b>${g}</b>`;
+        SET.appendChild(d);
+      });
+      // i mesi
+      const MESI = document.getElementById("mesi"), NOMI = ["G", "F", "M", "A", "M", "G", "L", "A", "S", "O", "N", "D"];
+      NOMI.forEach((m, k) => { const d = document.createElement("div"); d.className = "mese"; d.style.left = (k * 68) + "px"; d.textContent = m; d.style.bottom = "-40px"; MESI.appendChild(d); });
+      // le foglie (capelli) d'autunno su ottobre e novembre
+      const FO = document.getElementById("foglie");
+      for (let k = 0; k < 26; k++) capello(FO, 740 + rnd() * 170, 760 + rnd() * 60, 70 + rnd() * 50, (rnd() - 0.5) * 60, 4, 0.9).setAttribute("class", "fo");
+
+      const V = 0.15;
+      const F = [[0, 3.59], [3.89, 10.47], [10.77, 13.08], [13.31, 18.84], [19.10, 21.53], [21.83, 33.05], [33.15, 36.26], [36.43, 40.45], [40.65, 44.64]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      gsap.set(["#cCresce", "#cRiposa"], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#cCade", { scale: 0, transformOrigin: "50% 50%" });
+      gsap.set("#cLinea", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+      gsap.set("#cFreccia", { attr: { "stroke-dashoffset": 1 } });
+      gsap.set(["#cPicco", "#cPunta", "#ePiu", ".fo"], { opacity: 0 });
+      gsap.set(".pila", { scaleY: 0 });
+      gsap.set(".attesa, .bolla", { opacity: 0 });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const eti = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: E }, t);
+
+      // --- 0 · GANCIO: il 100 è già scritto, i capelli piovono e si posano
+      tl.fromTo("#cadono path", { y: 0, rotation: 0 }, { y: () => 1900 + rnd() * 300, rotation: () => (rnd() - 0.5) * 120, duration: () => 2.2 + rnd() * 1.6, ease: "power1.in", stagger: 0.03, transformOrigin: "50% 0%" }, 0);
+      tl.fromTo("#cento", { scale: 1.06, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, ease: E }, 0);
+      tl.fromTo("#normale", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E }, F[0][1] - 1.3);
+      // --- 1 · TRANSIZIONE: gli zeri cadono, l'1 diventa un capello che scende nella cute e la camera lo segue
+      const T1 = F[1][0] - 0.1;
+      tl.to(["#t1", "#normale"], { autoAlpha: 0, duration: 0.25 }, T1);
+      tl.to("#zeri ellipse", { y: 1300, rotation: (i) => [40, -30][i], duration: 0.7, ease: "power2.in", stagger: 0.08, transformOrigin: "50% 50%" }, T1);
+      tl.to("#unoBecco", { opacity: 0, duration: 0.2 }, T1);
+      tl.to("#unoTratto", { attr: { "stroke-width": 18 }, duration: 0.5, ease: M }, T1 + 0.1);
+      tl.to("#cento", { x: 290, y: -340, scaleY: 2.46, transformOrigin: "250px 50px", duration: 0.7, ease: M }, T1 + 0.1);
+      tl.to("#caduti", { opacity: 0, duration: 0.4 }, T1 + 0.2);
+      tl.set("#sez", { autoAlpha: 1 }, T1 + 0.7);
+      tl.set("#pioggia", { autoAlpha: 0 }, T1 + 0.75);
+      tl.fromTo("#msez", camera(3.2, 540, 700, 540, 960), { ...camera(1.0, 540, 1000, 540, 1060), duration: 1.1, ease: E }, T1 + 0.7);
+      tl.fromTo("#ciclo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, T1 + 1.3);
+      entra("#t2", T1 + 1.2);
+      // cresce per qualche anno: la barra lunga, il capello si alza
+      tl.to("#cCresce", { scaleX: 1, duration: 2.0, ease: "power1.inOut" }, F[1][0] + 0.6);
+      eti("#eCresce", F[1][0] + 0.8);
+      tl.fromTo("#vecchioTratto", { attr: { d: "M540 1430 L540 1100" } }, { attr: { d: "M540 1430 L540 760" }, duration: 2.0, ease: "power1.inOut" }, F[1][0] + 0.6);
+      // si ferma, riposa tre mesi: il bulbo si stacca e sale
+      tl.to("#cRiposa", { scaleX: 1, duration: 0.8, ease: "power1.inOut" }, F[1][0] + 3.1);
+      eti("#eRiposa", F[1][0] + 3.1);
+      tl.to("#bulbo", { attr: { rx: 22, ry: 26, cy: 1330 }, fill: "#D29E78", duration: 0.9, ease: M }, F[1][0] + 3.2);
+      tl.to("#vecchioTratto", { attr: { d: "M540 1320 L540 700" }, duration: 0.9, ease: M }, F[1][0] + 3.2);
+      // e alla fine cade
+      tl.to("#cCade", { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, F[1][1] - 1.0);
+      eti("#eCade", F[1][1] - 1.0);
+      tl.to("#vecchio", { y: -1200, x: 260, rotation: 28, duration: 1.1, ease: "power2.in", transformOrigin: "540px 1320px" }, F[1][1] - 0.6);
+      tl.to("#msez", { ...camera(1.25, 540, 1250, 540, 1150), duration: 1.6, ease: M }, F[1][1] - 0.5);
+      // sotto ne cresce uno nuovo
+      esce("#t2", F[2][0] - 0.25);
+      entra("#t3", F[2][0]);
+      tl.to("#nuovoTratto", { attr: { d: "M540 1460 L540 880" }, duration: 2.0, ease: "power1.out" }, F[2][0] + 0.3);
+      // --- 3 · LA SETTIMANA: il pavimento della doccia
+      esce("#t3", F[3][0] - 0.25);
+      tl.to("#sez", { autoAlpha: 0, y: -240, duration: 0.4, ease: U }, F[3][0] - 0.2);
+      tl.set("#sett", { autoAlpha: 1 }, F[3][0] - 0.05);
+      tl.fromTo("#sett", { y: 300 }, { y: 0, duration: 0.5, ease: E }, F[3][0] - 0.05);
+      entra("#t4", F[3][0]);
+      const setG = (k) => `.giorno:nth-child(${k + 1})`;
+      G.forEach((g, k) => {
+        const t = F[3][0] + 0.5 + k * 0.55;
+        tl.to(setG(k) + " .pila", { scaleY: LAVA.includes(k) ? 0.22 : 1, duration: 0.25, ease: "back.out(2)" }, t);
+        if (!LAVA.includes(k)) tl.to(setG(k) + " .attesa", { opacity: 1, duration: 0.25 }, t + 0.1);
+        if (LAVA.includes(k)) {
+          tl.to(setG(k) + " .bolla", { opacity: 1, y: -10, duration: 0.25 }, t);
+          tl.to(setG(k) + " .pila", { scaleY: 1, duration: 0.45, ease: "back.out(1.6)" }, t + 0.25);
+          tl.to(".giorno:nth-child(-n+" + (k + 1) + ") .attesa", { opacity: 0, y: 200, duration: 0.4, ease: "power2.in" }, t + 0.2);
+        }
+      });
+      entra("#t5", F[4][0]);
+      // --- 5 · D'AUTUNNO: la curva dei capelli a riposo, il picco a luglio, +3 mesi, cadono
+      tl.to("#sett", { autoAlpha: 0, y: -200, duration: 0.35, ease: U }, F[5][0] - 0.25);
+      tl.set("#aut", { autoAlpha: 1 }, F[5][0] - 0.1);
+      entra("#t6", F[5][0]);
+      tl.fromTo(".mese", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: E, stagger: 0.05 }, F[5][0] + 0.3);
+      tl.to("#cLinea", { attr: { "stroke-dashoffset": 0 }, duration: 2.6, ease: "power1.inOut" }, F[5][0] + 1.6);
+      tl.to(".mese:nth-child(7)", { color: "#FAF6F4", scale: 1.5, duration: 0.3, ease: "back.out(2)" }, F[5][0] + 5.2);
+      tl.to("#cPicco", { opacity: 1, duration: 0.2 }, F[5][0] + 5.2);
+      tl.fromTo("#cPicco", { scale: 0.3, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2.5)" }, F[5][0] + 5.2);
+      tl.fromTo("#fonte", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[5][0] + 1.5);
+      tl.to("#cFreccia", { attr: { "stroke-dashoffset": 0 }, duration: 0.8, ease: M }, F[5][1] - 2.6);
+      tl.to(["#cPunta", "#ePiu"], { opacity: 1, duration: 0.2 }, F[5][1] - 1.9);
+      tl.to([".mese:nth-child(10)", ".mese:nth-child(11)"], { color: "#FAF6F4", scale: 1.35, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, F[5][1] - 1.5);
+      tl.to(".fo", { opacity: 0.9, duration: 0.1, stagger: 0.02 }, F[5][1] - 1.5);
+      tl.to(".fo", { y: () => 260 + rnd() * 120, rotation: () => (rnd() - 0.5) * 140, duration: 1.4, ease: "power1.in", stagger: 0.03, transformOrigin: "50% 0%" }, F[5][1] - 1.4);
+      // --- 6 · L'INVITO
+      tl.to("#aut", { autoAlpha: 0, duration: 0.3 }, F[6][0] - 0.2);
+      tl.set("#invito", { autoAlpha: 1 }, F[6][0] - 0.1);
+      tl.fromTo("#invito .t:first-child .riga", { y: 70, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: E, stagger: 0.06 }, F[6][0]);
+      tl.fromTo("#p1", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 1.0);
+      tl.fromTo("#p2", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 1.8);
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[6][0] + 2.1);
+      // --- 7 · IL TEST, 8 · IL DERMATOLOGO
+      tl.set("#fine", { autoAlpha: 1 }, F[7][0] + 0.2);
+      tl.fromTo("#fine", { y: 1920 }, { y: 0, duration: 0.5, ease: E }, F[7][0] + 0.2);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[7][0] + 0.5);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[7][0] + 0.58);
+      entra("#t8", F[7][0] + 0.5);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[7][0] + 1.0);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[7][0] + 1.6);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[7][0] + 1.8);
+      esce("#t8", F[8][0] - 0.2);
+      entra("#t9", F[8][0]);
+      tl.to("#lune", { scale: 1.05, duration: 1.4, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[8][0]);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[8][1] + 0.4);
+      tl.to({}, { duration: 0.01 }, 46.99);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

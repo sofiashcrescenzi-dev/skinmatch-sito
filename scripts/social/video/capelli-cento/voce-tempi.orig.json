@@ -1,0 +1,50 @@
+{
+ "durata": 47.84,
+ "frasi": [
+  {
+   "testo": "Oggi hai perso un centinaio di capelli. Ed è normale.",
+   "s": 0,
+   "e": 3.84
+  },
+  {
+   "testo": "Ogni capello cresce per qualche anno, poi si ferma: riposa circa tre mesi, e alla fine cade.",
+   "s": 4.16,
+   "e": 11.2
+  },
+  {
+   "testo": "Sotto, ne sta già crescendo uno nuovo.",
+   "s": 11.52,
+   "e": 14
+  },
+  {
+   "testo": "Il giorno dello shampoo ne vedi di più, perché vengono via insieme quelli che si erano già staccati.",
+   "s": 14.24,
+   "e": 20.16
+  },
+  {
+   "testo": "Lavarli spesso non ne fa cadere di più.",
+   "s": 20.44,
+   "e": 23.04
+  },
+  {
+   "testo": "E d'autunno sono tanti: uno studio svizzero su 823 donne ha trovato più capelli a riposo d'estate, con il massimo a luglio. Tre mesi dopo, cadono.",
+   "s": 23.44,
+   "e": 35.44
+  },
+  {
+   "testo": "Tu li noti di più sulla spazzola o nella doccia?",
+   "s": 35.547,
+   "e": 38.88
+  },
+  {
+   "testo": "Per capire cosa serve alla tua cute, su Skinmatch fai il test.",
+   "s": 39.06,
+   "e": 43.36
+  },
+  {
+   "testo": "Se cadono a chiazze, o per più di tre mesi, senti un dermatologo.",
+   "s": 43.573,
+   "e": 47.84
+  }
+ ]
+}
