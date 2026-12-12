@@ -2,6 +2,37 @@
  "_nota": "Gli articoli pubblicati della Rivista. Li scrive la pubblicazione dell admin dopo il sì di Federico o Sofia.",
  "articoli": [
   {
+   "slug": "fototipi-pelle-sole-protezione-solare",
+   "titolo": "I sei fototipi: come reagisce la tua pelle al sole e che protezione scegliere",
+   "sommario": "Sei gradi, dal I al VI, che dicono quanto la pelle si scotta e si abbronza. La scala di Fitzpatrick nasce nel 1975 con quattro tipi; cosa cambia per la protezione solare e quattro solari per il viso da 8,90 a 21,60 €.",
+   "tipo": "guida",
+   "testo": "**In breve.** I fototipi sono sei gradi, dal I al VI, che descrivono come la pelle reagisce al sole: quanto si scotta e quanto si abbronza. La scala è del dermatologo Thomas B. Fitzpatrick (1975) ed è nata per calibrare una terapia con i raggi UVA, non per scegliere una crema. Serve per farsi un'idea, non per decidere da soli: ogni fototipo ha bisogno di una protezione solare ogni giorno, e chi ha molti nei, macchie che cambiano o una storia familiare di tumori della pelle deve farsi vedere da un medico.\n\n## I sei fototipi\n\n| Fototipo | Cosa fa al sole |\n|---|---|\n| I | pelle molto chiara: si scotta sempre e non si abbronza mai |\n| II | pelle chiara: di solito si scotta e si abbronza poco |\n| III | da beige chiaro a medio: a volte si scotta, si abbronza in modo uniforme |\n| IV | marrone chiaro: si scotta poco e si abbronza sempre bene |\n| V | marrone: si scotta molto raramente e si abbronza facilmente |\n| VI | pelle scura: non si scotta mai |\n\nIl tuo fototipo è quello che descrive le tue reazioni di sempre, non il colore di oggi: pensa alla prima giornata di sole senza protezione, quando eri più giovane.\n\n## Un po' di storia, senza miti\n\nAll'inizio le categorie erano quattro e riguardavano solo la pelle chiara; il V e il VI sono stati aggiunti dopo. Per questo oggi la scala è criticata: descrive poco la varietà delle pelli scure e si basa su quello che racconta la persona. Va letta come un'approssimazione.\n\n## Cosa cambia nella scelta della protezione\n\n**Per tutti, ogni giorno.** Il numero SPF indica la protezione dai raggi UVB; per macchie e segni del tempo contano anche gli UVA. Anche le pelli più scure, che si scottano di rado, hanno bisogno di protezione se vogliono prevenire le macchie scure.\n\n**Fototipi I e II.** Si scottano più facilmente: di solito conviene un SPF 50 e riapplicarlo se si sta all'aperto.\n\n**Fototipi V e VI.** Alcune creme lasciano un velo bianco sulla pelle scura: cerca texture fluide o gel e provale.\n\n**Pelle con imperfezioni, o sensibile.** Esistono solari pensati per questo: nel catalogo trovi un fluido opacizzante e una crema con niacinamide e acido salicilico.\n\n## Quattro protezioni solari per il viso, dal catalogo\n\n| Prodotto | Prezzo | Formato | Per chi |\n|---|---|---|---|\n| Angstrom Stick Solare Idratante SPF 50 | 8,90 € | stick | chi vuole riapplicare senza sporcarsi |\n| Abib Quick Sunstick Protection Bar | 12,25 € | stick, con ceramidi, peptidi, centella | chi cerca uno stick più ricco |\n| Angstrom Fluido Solare Opacizzante Viso SPF 50+ | 14,90 € | fluido | pelle con imperfezioni |\n| Acnemy Zitcontrol SPF 50 | 21,60 € | crema, con niacinamide, acido salicilico, ceramidi | pelle grassa con brufoli |\n\nIl prezzo più basso è il primo: alternativa che costa meno degli altri.\n\n## Domande frequenti\n\n**Come scopro il mio fototipo?** Rispondendo a come reagisce la tua pelle al sole. Se hai dubbi, chiedi a un dermatologo.\n\n**Il fototipo dice se rischio un tumore della pelle?** No: da solo non basta. Parlane con il medico, soprattutto se hai molti nei o casi in famiglia.\n\n**Con la pelle scura serve la protezione solare?** Sì, per prevenire le macchie e per la salute della pelle.\n\n**Una crema può curare le macchie?** No: i cosmetici non curano. Aiutano a prevenirle.\n\n## Come abbiamo scelto\n\nDescrizione dei fototipi da [Wikipedia](https://en.wikipedia.org/wiki/Fitzpatrick_scale), che riporta la scala di Fitzpatrick. Prodotti dal catalogo Skinmatch, scelti per formato e fascia di prezzo. Questo articolo non è una diagnosi e non sostituisce la visita dal medico.\n",
+   "immagine": {
+    "file": "rivista-fototipi-sole",
+    "autore": "Anna Shvets",
+    "pagina": "https://www.pexels.com/photo/women-sitting-on-the-concrete-bench-4672241/",
+    "alt": "Un gruppo di donne con carnagioni diverse, vestite di bianco, sedute su una panchina davanti al mare"
+   },
+   "prodotti": [
+    "sn-190013939",
+    "fm-63768",
+    "sn-190029616",
+    "lk-506984"
+   ],
+   "biotipi": [],
+   "termini": [
+    "fototipo",
+    "spf",
+    "uva",
+    "macchie"
+   ],
+   "approfondisce": [
+    "fototipo"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-12"
+  },
+  {
    "slug": "contorno-occhi-vitamina-k-macchie-brufoli",
    "titolo": "Contorno occhi alla vitamina K, macchie dei brufoli e regole del 2027: le novità di dicembre",
    "sommario": "Il comitato europeo per la sicurezza dei cosmetici giudica non sicura la vitamina K ossido dei contorno occhi; una revisione di 51 studi dice come si trattano le macchie lasciate dai brufoli; dal 1° gennaio 2027 cambiano i limiti per due profumanti, l'alluminio e un filtro solare. Cosa cambia per te e cosa scegliere.",
