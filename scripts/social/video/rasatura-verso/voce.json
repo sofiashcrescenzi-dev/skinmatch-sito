@@ -1,0 +1,17 @@
+{
+ "voce_id": "yFIyzPMCVx0YH40nkloP",
+ "stabilita": 0.5,
+ "frasi": [
+  "Sul collo, il pelo non cresce tutto nello stesso verso.",
+  "Se passi la lama contropelo, lo tagli più a fondo: da lì rossori, bruciore e peli incarniti.",
+  "Prima di raderti, passa le dita sul collo e senti dove punta.",
+  "Viso bagnato con acqua tiepida per un minuto, poi schiuma o gel.",
+  "Poi nel verso del pelo, zona per zona, con una lama affilata: una lama vecchia irrita più di tutto.",
+  "Dopo, niente dopobarba con tanto alcol: meglio una crema.",
+  "La schiuma lenitiva di Rilastil Man: duecento millilitri, nove euro.",
+  "Il tuo collo ha un verso solo, o tanti?",
+  "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+  "Se i peli incarniti si infiammano, senti un medico."
+ ],
+ "nota": "Nanni, 12/12/2026 sera: video del 25/12 (17:30). Al posto del personaggio «Paolo» (i personaggi li ha chiesti il PO solo per Apotek, PadelMate e Proteo). Barba: 8 schede, mai uscita. Testi dalla guida «skincare-uomo» (Sofia): acqua tiepida un minuto, schiuma o gel, nel verso del pelo con lama affilata, una lama vecchia irrita più di tutto, niente dopobarba con tanto alcol. Prezzo da src/data/prodotti.json (Rilastil Man schiuma 200 ml 9,00 €). Voce +7% con ritmo.py."
+}

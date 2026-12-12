@@ -1,0 +1,55 @@
+{
+ "durata": 47.44,
+ "frasi": [
+  {
+   "testo": "Sul collo, il pelo non cresce tutto nello stesso verso.",
+   "s": 0,
+   "e": 3.44
+  },
+  {
+   "testo": "Se passi la lama contropelo, lo tagli più a fondo: da lì rossori, bruciore e peli incarniti.",
+   "s": 3.6,
+   "e": 10.64
+  },
+  {
+   "testo": "Prima di raderti, passa le dita sul collo e senti dove punta.",
+   "s": 10.72,
+   "e": 14.88
+  },
+  {
+   "testo": "Viso bagnato con acqua tiepida per un minuto, poi schiuma o gel.",
+   "s": 15,
+   "e": 19.68
+  },
+  {
+   "testo": "Poi nel verso del pelo, zona per zona, con una lama affilata: una lama vecchia irrita più di tutto.",
+   "s": 19.8,
+   "e": 27.32
+  },
+  {
+   "testo": "Dopo, niente dopobarba con tanto alcol: meglio una crema.",
+   "s": 27.42,
+   "e": 31.44
+  },
+  {
+   "testo": "La schiuma lenitiva di Rilastil Man: duecento millilitri, nove euro.",
+   "s": 31.547,
+   "e": 36.64
+  },
+  {
+   "testo": "Il tuo collo ha un verso solo, o tanti?",
+   "s": 36.72,
+   "e": 39.6
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 39.76,
+   "e": 43.84
+  },
+  {
+   "testo": "Se i peli incarniti si infiammano, senti un medico.",
+   "s": 43.973,
+   "e": 47.44
+  }
+ ]
+}

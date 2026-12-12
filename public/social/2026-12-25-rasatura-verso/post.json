@@ -1,0 +1,32 @@
+{
+ "id": "skinmatch-2026-12-25-rasatura-verso",
+ "data": "2026-12-25",
+ "ora": "17:30",
+ "tipo": "video",
+ "titolo": "Sul collo il pelo non cresce tutto nello stesso verso",
+ "slug": "rasatura-verso",
+ "pagina": "/rivista/skincare-uomo",
+ "didascalie": {
+  "instagram": "🪒 Sul collo il pelo non cresce tutto nello stesso verso. Sulla mandibola scende, sotto il mento spesso gira, più giù può salire.\n\nSe passi la lama contropelo lo tagli più a fondo: da lì arrivano rossori, bruciore e peli incarniti 😬\n\n👆 Prima di raderti passa le dita sul collo e senti dove punta\n💧 Un minuto di acqua tiepida, poi schiuma o gel\n➡️ Nel verso del pelo, zona per zona, con una lama affilata (quella vecchia irrita più di tutto)\n🧴 Dopo, niente dopobarba con tanto alcol: meglio una crema\n\n💸 La schiuma lenitiva di Rilastil Man, senza alcol: 200 ml, 9,00 €.\n\nIl tuo collo ha un verso solo o tanti? 👇\nCosa serve alla tua pelle te lo dice il test, nel link in bio. E se i peli incarniti si infiammano, senti un medico 🩺\n\n#skinmatch #barba #skincare #skincareitalia #skincaretips",
+  "tiktok": "🪒 Sul collo il pelo cresce in più versi: contropelo lo tagli più a fondo, e arrivano rossori e peli incarniti. Passa le dita, senti dove punta, e radi nel suo verso. Il tuo collo ne ha uno o tanti? 👇\n\n#skinmatch #barba #skincare #skincareitalia #skincaretips",
+  "youtube_titolo": "Sul collo il pelo non cresce tutto nello stesso verso 🪒",
+  "youtube": "Sul collo il pelo cresce in più versi. Passare la lama contropelo lo taglia più a fondo: da lì rossori, bruciore e peli incarniti. Prima di raderti passa le dita sul collo e senti dove punta; un minuto di acqua tiepida, poi schiuma o gel; nel verso del pelo, zona per zona, con una lama affilata. Dopo, meglio una crema di un dopobarba con tanto alcol. Rilastil Man, schiuma da barba lenitiva, 200 ml, 9,00 €. Il test è su skinmatch.it; se i peli incarniti si infiammano, senti un medico.\n\n#skinmatch #barba #skincare #skincareitalia #skincaretips"
+ },
+ "hashtag": [
+  "#skinmatch",
+  "#barba",
+  "#skincare",
+  "#skincareitalia",
+  "#skincaretips"
+ ],
+ "alt": [
+  "Video di 46 secondi in animazione, con voce. Un collo visto da vicino come una mappa del vento: tanti trattini di pelo, sulla mandibola scendono, sotto il mento girano in un vortice, più giù salgono; frecce scure mostrano il verso. Una lama sale contropelo e lascia puntini rossi: rossori, bruciore, peli incarniti. Un polpastrello segue il verso e le frecce si riaccendono. Cade una goccia d'acqua, la camera ci entra: un cerchio conta sessanta secondi di acqua tiepida, poi bolle di schiuma. Si esce sul collo insaponato e la lama passa zona per zona nel verso del pelo, la schiuma sparisce: lama affilata. Dopo: tanto alcol barrato, una crema sì. Il prezzo con le bolle: Rilastil Man, schiuma da barba lenitiva, 200 ml, 9 euro. Il tuo collo ha un verso solo o tanti? Fai il test; se i peli incarniti si infiammano, senti un medico. Skinmatch."
+ ],
+ "note": "Nanni, 12/12/2026 sera: video del 25/12, giorno A. Barba: 8 schede, categoria mai uscita. Un'idea sola: la mappa dei versi del pelo sul collo, come una mappa del vento. Gancio: il campo dei peli col vortice e la frase già scritta. Transizione principale: la camera entra in una goccia d'acqua (il colore della scena del minuto d'acqua tiepida) ed esce da una bolla di schiuma sul collo insaponato. Testi dalla guida «skincare-uomo». Prezzo da src/data/prodotti.json (Top Farmacia), senza date; la schiuma è senza alcol. Voce +7% con pause corte (ritmo.py). Sorgente: scripts/social/video/rasatura-verso.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+ "sofia": "Da guardare: «contropelo lo tagli più a fondo: da lì rossori, bruciore e peli incarniti», «un minuto di acqua tiepida», «una lama vecchia irrita più di tutto» e «niente dopobarba con tanto alcol: meglio una crema». Nella guida «skincare-uomo» il link al gel di Clinique For Men (/catalogo/barba/gel-men-barba) finisce sulla categoria: da correggere.",
+ "file": [
+  "video.mp4"
+ ],
+ "base": "/social/2026-12-25-rasatura-verso",
+ "copertina": "copertina.jpg"
+}
