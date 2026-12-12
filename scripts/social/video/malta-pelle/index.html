@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* IL PERSONAGGIO · «IO SONO LA MALTA» (Nanni, 12/12/2026, prova da votare), Skinmatch. Prende il posto della lezione
+         «perché la pelle tira» del 25/12 alle 17:30. Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) al 105 %, testo di Mattia
+         (lo rilegge Sofia). Il modello «mattoni e malta» dello strato corneo: i mattoni sono le cellule (corneociti), la
+         malta sono i lipidi fra l'una e l'altra (ceramidi, colesterolo, acidi grassi), che tengono dentro l'acqua.
+         STILE: il muro della pelle nei sei toni dei Fototipi; la malta è chiara e parla, e si accende quando dice «io».
+         TRANSIZIONE «IL MATTONE CHE ESCE»: un mattone scivola fuori verso chi guarda, la camera entra nel buco e dall'altra
+         parte c'è già la scena dopo (il bagno, la crema). RITMO: calmo, ogni gesto sulla sua parola.
+         Nessuna marca, nessun prodotto, nessuna promessa: il consiglio e poi il test (nota del PO del 12/12). */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F; --acqua: #9CC7E0;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--latte); background: var(--cacao); }
+      #mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 100px; top: 280px; width: 880px; }
+      .occhiello { font-weight: 700; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f2); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.0; letter-spacing: -0.03em; }
+      .riga { display: block; }
+      .cartello { position: absolute; padding: 10px 20px 12px; background: var(--latte); color: var(--cacao); font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 40px; letter-spacing: -0.01em; border-radius: 6px; white-space: nowrap; }
+      #bagno { position: absolute; inset: 0; background: var(--latte); color: var(--cacao); opacity: 0; }
+      #bagno .grande { color: var(--cacao); }
+      #termo { position: absolute; left: 100px; top: 700px; width: 880px; }
+      #termo .scala { height: 46px; border-radius: 23px; background: linear-gradient(90deg, #9CC7E0 0%, #F1E9E4 45%, #EBC3A6 62%, #C0563A 100%); }
+      #termo .etic { display: flex; justify-content: space-between; margin-top: 16px; font-weight: 700; font-size: 34px; color: var(--grigio); }
+      #cursore { position: absolute; top: -26px; left: 0; width: 8px; height: 98px; border-radius: 4px; background: var(--cacao); }
+      #nonbol { position: absolute; right: 0; top: 120px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; color: #C0563A; }
+      #pelle2 { position: absolute; left: 0; top: 1180px; width: 1080px; height: 1100px; }
+      #striscia { position: absolute; left: 60px; top: 940px; width: 960px; height: 210px; display: flex; gap: 14px; }
+      #striscia i { flex: 1; border-radius: 26px; transform-origin: center bottom; }
+      #firma { position: absolute; left: 100px; top: 1340px; width: 880px; }
+      #firma img { width: 640px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 54px; margin-top: 34px; color: var(--f1); }
+      .lato { position: absolute; left: 100px; font-weight: 700; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grigio); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="27.8">
+      <div id="mondo">
+        <!-- il muro: mattoni nei sei toni, la malta chiara fra l'uno e l'altro -->
+        <svg id="muro" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <defs>
+            <filter id="bagliore" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" /></filter>
+            <linearGradient id="lucido" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22" /><stop offset="1" stop-color="#000" stop-opacity=".12" /></linearGradient>
+          </defs>
+          <rect id="dentro" x="-200" y="1490" width="1480" height="600" fill="#3A251C" />
+          <rect id="buco" x="0" y="0" width="10" height="10" rx="22" fill="#FAF6F4" />
+          <g id="gocce"></g>
+          <g id="malta"></g>
+          <g id="mattoni"></g>
+        </svg>
+      </div>
+
+      <!-- le scritte del muro -->
+      <div class="t" id="t1"><div class="occhiello">La tua pelle, da vicino</div><div class="grande"><span class="riga">Io sono</span><span class="riga" style="color: var(--f1)">la malta.</span></div></div>
+      <div class="cartello" id="cMattoni" style="left: 560px; top: 560px">mattoni = cellule</div>
+      <div class="lato" id="lDentro" style="top: 1840px; color: #9CC7E0">dentro: l'acqua</div>
+      <div class="t" id="t2"><div class="grande"><span class="riga">Riempio gli spazi.</span><span class="riga" style="color: var(--acqua)">Tengo dentro l'acqua.</span></div></div>
+      <div class="t" id="t3"><div class="grande" style="font-size: 88px"><span class="riga">Freddo fuori,</span><span class="riga">termosifone dentro.</span></div></div>
+      <div class="t" id="t4"><div class="grande"><span class="riga">L'acqua scappa.</span><span class="riga" style="color: var(--f2)">La pelle tira.</span></div></div>
+      <svg id="icone" width="1080" height="1920">
+        <g transform="translate(180 560)"><g id="fiocco" stroke="#9CC7E0" stroke-width="10" stroke-linecap="round" opacity="0">
+          <line x1="0" y1="-70" x2="0" y2="70" /><line x1="-61" y1="-35" x2="61" y2="35" /><line x1="-61" y1="35" x2="61" y2="-35" />
+          <path d="M-18 -52 L0 -34 L18 -52 M-18 52 L0 34 L18 52" fill="none" />
+        </g></g>
+        <g transform="translate(780 470)"><g id="termosifone" opacity="0">
+          <rect x="0" y="0" width="200" height="150" rx="18" fill="none" stroke="#EBC3A6" stroke-width="10" />
+          <line x1="50" y1="10" x2="50" y2="140" stroke="#EBC3A6" stroke-width="8" /><line x1="100" y1="10" x2="100" y2="140" stroke="#EBC3A6" stroke-width="8" /><line x1="150" y1="10" x2="150" y2="140" stroke="#EBC3A6" stroke-width="8" />
+          <path id="calore" d="M40 -20 q 15 -25 0 -50 M100 -20 q 15 -25 0 -50 M160 -20 q 15 -25 0 -50" fill="none" stroke="#C0563A" stroke-width="8" stroke-linecap="round" />
+        </g></g>
+      </svg>
+
+      <!-- dall'altra parte del buco: il bagno, la crema, la malta che si richiude -->
+      <div id="bagno">
+        <div class="t" id="t5"><div class="grande"><span class="riga">Doccia tiepida.</span><span class="riga" style="color: #A8714E">Non bollente.</span></div></div>
+        <div id="termo"><div class="scala"></div><div id="cursore"></div><div class="etic"><span>fredda</span><span>tiepida</span><span>bollente</span></div><div id="nonbol">✕</div></div>
+        <div class="t" id="t6" style="top: 280px"><div class="grande"><span class="riga">Crema sulla pelle</span><span class="riga" style="color: #A8714E">ancora umida.</span></div></div>
+        <svg id="pelle2" width="1080" height="1100" viewBox="0 0 1080 1100">
+          <g id="muro2"></g>
+          <g id="gocce2"></g>
+          <path id="crema" d="M-40 60 C 160 20, 320 90, 540 50 S 900 20, 1120 60 L 1120 120 C 900 90, 700 140, 540 110 S 160 90, -40 120 Z" fill="#FFFFFF" stroke="#EBC3A6" stroke-width="6" opacity="0" />
+        </svg>
+        <div class="cartello" id="cRichiudi" style="left: 100px; top: 600px; font-size: 52px; background: var(--cacao); color: var(--latte)">così mi richiudi</div>
+      </div>
+
+      <!-- la chiusura: il test -->
+      <div class="t" id="ts" style="top: 340px"><div class="grande" style="font-size: 104px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga" style="color: var(--f2)">Fai il test.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.25" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      // IL MURO: 6 file di mattoni sfalsati, i toni dei Fototipi in un ordine fisso (non a caso: si ripete ogni sei)
+      const NS = "http://www.w3.org/2000/svg";
+      const TONI = ["#F6DDCC", "#EBC3A6", "#D29E78", "#A8714E", "#7B4B33", "#4A2C1F"];
+      const BW = 250, BH = 78, G = 16, Y0 = 640, FILE = 9;
+      const mattoni = [];
+      const el = (tag, attr, padre) => { const e = document.createElementNS(NS, tag); for (const k in attr) e.setAttribute(k, attr[k]); padre.appendChild(e); return e; };
+      for (let r = 0; r < FILE; r++) {
+        const off = r % 2 ? -BW / 2 : 0;
+        for (let c = -1; c < 6; c++) {
+          const x = off + c * (BW + G), y = Y0 + r * (BH + G);
+          const g = el("g", { class: "mt" }, document.getElementById("mattoni"));
+          el("rect", { x, y, width: BW, height: BH, rx: 22, fill: TONI[(r * 2 + c + 12) % 6] }, g);
+          el("rect", { x, y, width: BW, height: BH, rx: 22, fill: "url(#lucido)" }, g);
+          mattoni.push({ g, x, y, r, c });
+        }
+      }
+      // la malta: un tracciato per ogni giunto (orizzontali tra le file, verticali tra i mattoni)
+      const malta = document.getElementById("malta");
+      for (let r = 0; r <= FILE; r++) {
+        const y = Y0 - G / 2 + r * (BH + G);
+        el("line", { class: "mlt", x1: -60, y1: y, x2: 1140, y2: y, stroke: "#FAF6F4", "stroke-width": G, "stroke-linecap": "round" }, malta);
+      }
+      for (let r = 0; r < FILE; r++) {
+        const off = r % 2 ? -BW / 2 : 0;
+        for (let c = -1; c < 6; c++) {
+          const x = off + c * (BW + G) + BW + G / 2, y = Y0 + r * (BH + G);
+          el("line", { class: "mlt", x1: x, y1: y - 2, x2: x, y2: y + BH + 2, stroke: "#FAF6F4", "stroke-width": G, "stroke-linecap": "round" }, malta);
+        }
+      }
+      // l'acqua: gocce sotto il muro (dentro la pelle); alcune passeranno dalle crepe
+      const gocce = [];
+      for (let i = 0; i < 26; i++) {
+        const x = 60 + (i % 13) * 80 + (i >= 13 ? 40 : 0), y = 1580 + (i >= 13 ? 120 : 0) + (i % 3) * 18;
+        const d = el("path", { class: "gc", d: `M${x} ${y - 26} C ${x} ${y - 26} ${x + 20} ${y} ${x + 20} ${y + 8} A 20 20 0 0 1 ${x - 20} ${y + 8} C ${x - 20} ${y} ${x} ${y - 26} ${x} ${y - 26} Z`, fill: "#9CC7E0" }, document.getElementById("gocce"));
+        gocce.push(d);
+      }
+      // il muro piccolo del bagno (stessa logica, più basso)
+      const m2 = document.getElementById("muro2");
+      for (let r = 0; r < 10; r++) {
+        const off = r % 2 ? -BW / 2 : 0;
+        for (let c = -1; c < 6; c++) {
+          const x = off + c * (BW + G), y = 140 + r * (BH + G);
+          el("rect", { class: "mt2", x, y, width: BW, height: BH, rx: 22, fill: TONI[(r * 2 + c + 12) % 6] }, m2);
+        }
+      }
+      const m2l = el("g", {}, m2);
+      for (let r = 0; r <= 10; r++) el("line", { class: "mlt2", x1: -60, y1: 140 - G / 2 + r * (BH + G), x2: 1140, y2: 140 - G / 2 + r * (BH + G), stroke: "#2E1C15", "stroke-width": 8, "stroke-linecap": "round" }, m2l);
+      for (let i = 0; i < 9; i++) el("circle", { class: "gc2", cx: 80 + i * 115, cy: 120 + (i % 2) * 14, r: 9, fill: "#9CC7E0" }, document.getElementById("gocce2"));
+
+      // TEMPI: voce al 105 % che parte a 0,25 s. Frasi: 0,25-2,99 · 3,17-7,0 · 7,43-15,7 · 15,9-21,5 · 21,7-25,4.
+      // Pause vere (silencedetect, già spostate): 5,64 · 7,25 · 9,65 · 14,51 · 15,68-15,9 · 21,48 · 22,08 · 23,66.
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.5, ease: E, stagger: 0.07 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.3, ease: U }, t);
+      const giunti = gsap.utils.toArray(".mlt");
+      giunti.forEach((l) => { const L = l.getTotalLength(); gsap.set(l, { attr: { "stroke-dasharray": `${L} ${L}`, "stroke-dashoffset": L } }); });
+      gsap.set(["#t2", "#t3", "#t4", "#ts", "#cMattoni", "#firma", "#lDentro"], { autoAlpha: 0 });
+      gsap.set("#striscia i", { scaleY: 0 });
+      gsap.set(".mt2", { y: 8 });
+
+      // --- 0: il gancio. Il muro c'è già, la malta si disegna mentre lei parla, la camera stringe piano
+      tl.set("#t1", { autoAlpha: 1 }, 0);
+      tl.set("#mondo", camera(1.0, 540, 960), 0);
+      tl.to(giunti, { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "power2.out", stagger: 0.025 }, 0.15);
+      tl.to("#mondo", { ...camera(1.1, 540, 1060, 540, 1060), duration: 2.8, ease: S }, 0);
+      // «io»: la malta si accende
+      tl.to(giunti, { attr: { stroke: "#FFFFFF" }, duration: 0.25, yoyo: true, repeat: 1, ease: S }, 0.35);
+      tl.fromTo("#cMattoni", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E }, 2.0);
+
+      // --- 3,17 «riempio gli spazi tra le cellule e tengo dentro l'acqua»: le gocce sotto, il muro le tiene
+      esce("#t1", 3.0);
+      tl.to("#cMattoni", { autoAlpha: 0, duration: 0.3 }, 3.0);
+      entra("#t2", 3.25);
+      tl.to("#mondo", { ...camera(1.0, 540, 960), duration: 1.0, ease: M }, 3.2);
+      tl.fromTo("#lDentro", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E }, 5.6);
+      tl.fromTo(".gc", { autoAlpha: 0, scale: 0.2, transformOrigin: "50% 50%" }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.05 }, 5.7);
+      tl.to(".gc", { y: -110, duration: 0.6, ease: "power2.out", stagger: 0.03 }, 6.3);
+      tl.to(".gc", { y: -80, duration: 0.4, ease: "power2.in", stagger: 0.03 }, 6.9);
+
+      // --- 7,43 «d'inverno, tra il freddo fuori e il termosifone acceso»: le icone, il muro si raffredda
+      esce("#t2", 7.3);
+      entra("#t3", 7.6);
+      tl.fromTo("#fiocco", { autoAlpha: 0, rotation: -60, scale: 0.4, transformOrigin: "50% 50%" }, { autoAlpha: 1, rotation: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 8.5);
+      tl.fromTo("#termosifone", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 9.8);
+      tl.fromTo("#calore", { y: 0, autoAlpha: 0 }, { y: -20, autoAlpha: 1, duration: 0.5, repeat: 3, yoyo: true, ease: S }, 10.1);
+      // «mi secco e mi apro»: la malta si scurisce e si spezza, i mattoni si scostano
+      tl.to(giunti, { attr: { stroke: "#B9A79B", "stroke-dasharray": "34 22" }, duration: 0.8, ease: M, stagger: 0.01 }, 11.3);
+      mattoni.forEach((m, i) => tl.to(m.g, { x: ((i * 37) % 11) - 5, y: ((i * 53) % 9) - 4, rotation: ((i * 29) % 5) - 2, transformOrigin: "50% 50%", duration: 0.7, ease: M }, 11.4 + (i % 7) * 0.03));
+      // «l'acqua scappa»: le gocce salgono e passano dalle crepe, verso l'alto
+      esce("#t3", 12.4);
+      entra("#t4", 12.6);
+      tl.to("#fiocco, #termosifone", { autoAlpha: 0, duration: 0.3 }, 12.4);
+      tl.to("#lDentro", { autoAlpha: 0, duration: 0.3 }, 14.4);
+      tl.to("#mondo", { ...camera(1.0, 540, 960), duration: 0.8, ease: M }, 12.4);
+      gocce.forEach((g, i) => tl.to(g, { y: -1180 - (i % 4) * 70, x: ((i % 3) - 1) * 30, autoAlpha: i % 3 ? 0.9 : 0.4, duration: 1.5, ease: "power1.in" }, 12.7 + (i % 13) * 0.06 + (i >= 13 ? 0.25 : 0)));
+      // «e la pelle tira»: il muro si stira in orizzontale e trema
+      tl.to("#muro", { scaleX: 1.05, svgOrigin: "540 1060", duration: 0.3, yoyo: true, repeat: 3, ease: S }, 14.5);
+
+      // --- 15,7 LA TRANSIZIONE: un mattone scivola fuori verso chi guarda, la camera entra nel buco
+      const fuori = mattoni.find((m) => m.r === 3 && m.c === 2);
+      esce("#t4", 15.3);
+      const cx = fuori.x + BW / 2, cy = fuori.y + BH / 2;
+      gsap.set("#buco", { attr: { x: fuori.x, y: fuori.y, width: BW, height: BH }, opacity: 0 });
+      tl.set("#buco", { opacity: 1 }, 15.44);   // dietro il mattone c'è già il colore del bagno
+      tl.to(fuori.g, { scale: 1.22, svgOrigin: `${cx} ${cy}`, duration: 0.35, ease: E }, 15.45);
+      tl.to(fuori.g, { scale: 7, svgOrigin: `${cx} ${cy}`, autoAlpha: 0, duration: 0.42, ease: U }, 15.8);
+      tl.to("#mondo", { ...camera(16, cx, cy), duration: 0.6, ease: "power3.in" }, 15.85);
+      tl.to("#bagno", { autoAlpha: 1, duration: 0.15 }, 16.32);
+      tl.set("#mondo", { autoAlpha: 0 }, 16.5);
+
+      // --- 15,9 «doccia tiepida, non bollente»: il termometro dell'acqua
+      entra("#t5", 16.4);
+      tl.fromTo("#termo", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: E }, 16.5);
+      tl.fromTo("#cursore", { x: 860 }, { x: 420, duration: 0.9, ease: "back.out(1.4)" }, 16.7);
+      tl.fromTo("#nonbol", { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 17.3);
+      // «e crema sulla pelle ancora umida»: la pelle bagnata, la crema la copre, la malta si richiude
+      esce("#t5", 18.0);
+      tl.to("#termo", { autoAlpha: 0, y: -30, duration: 0.3, ease: U }, 18.0);
+      entra("#t6", 18.2);
+      tl.fromTo("#pelle2", { y: 260 }, { y: -300, duration: 0.8, ease: M }, 18.0);
+      tl.fromTo(".gc2", { autoAlpha: 0, scale: 0 }, { autoAlpha: 1, scale: 1, transformOrigin: "50% 50%", duration: 0.3, stagger: 0.04, ease: "back.out(2)" }, 18.6);
+      tl.fromTo("#crema", { autoAlpha: 0, scaleX: 0.1, transformOrigin: "0% 50%" }, { autoAlpha: 1, scaleX: 1, duration: 0.9, ease: E }, 19.5);
+      tl.to(".gc2", { autoAlpha: 0.35, y: 40, duration: 0.6, ease: M }, 19.9);
+      tl.to(".mt2", { y: 0, duration: 0.6, ease: "back.out(1.6)", stagger: 0.015 }, 20.1);
+      tl.to(".mlt2", { attr: { stroke: "#FAF6F4", "stroke-width": 16 }, duration: 0.5, ease: M }, 20.2);
+      tl.fromTo("#cRichiudi", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 20.3);
+
+      // --- 21,7 «col test di Skinmatch capisci cosa serve alla tua»: il muro diventa la striscia dei Fototipi, il test
+      tl.to("#bagno", { autoAlpha: 0, duration: 0.4, ease: U }, 21.55);
+      entra("#ts", 21.8);
+      tl.to("#striscia i", { scaleY: 1, duration: 0.45, ease: "back.out(1.8)", stagger: 0.08 }, 22.2);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 23.7);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 24.6);
+      tl.to({}, { duration: 0.01 }, 27.79);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

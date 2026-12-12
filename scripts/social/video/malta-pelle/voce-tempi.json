@@ -1,0 +1,30 @@
+{
+ "durata": 26.4,
+ "frasi": [
+  {
+   "testo": "Io sono la malta tra i mattoni della tua pelle.",
+   "s": 0,
+   "e": 2.88
+  },
+  {
+   "testo": "Riempio gli spazi tra le cellule e tengo dentro l'acqua.",
+   "s": 3.067,
+   "e": 6.96
+  },
+  {
+   "testo": "D'inverno, tra il freddo fuori e il termosifone acceso, mi secco e mi apro: l'acqua scappa, e la pelle tira.",
+   "s": 7.28,
+   "e": 16
+  },
+  {
+   "testo": "Doccia tiepida, non bollente, e crema sulla pelle ancora umida: così mi richiudi.",
+   "s": 16.28,
+   "e": 22.24
+  },
+  {
+   "testo": "Col test di Skinmatch capisci cosa serve alla tua.",
+   "s": 22.46,
+   "e": 26.4
+  }
+ ]
+}
