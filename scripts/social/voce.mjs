@@ -3,6 +3,8 @@
 // Legge <cartella>/voce.json {voce_id, frasi: [...]} e scrive <cartella>/voce.mp3 e <cartella>/voce-tempi.json
 // ({durata, frasi: [{testo, s, e}]}). La chiave arriva da ELEVENLABS_API_KEY nell'ambiente e non si stampa mai.
 // La voce di Skinmatch è yFIyzPMCVx0YH40nkloP (dal 21/11). --prova conta solo i caratteri e non spende nulla.
+// Voce nuova (12/12, da provare su una frase prima della serie): in voce.json "modello": "eleven_multilingual_v2",
+// "stabilita": 0.7, "stile": 0, "velocita": 1.08 (su eleven_v3 la stabilità va a scatti, 0 · 0,5 · 1: per questo il v2).
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -19,7 +21,10 @@ const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${cfg.voce_id
   method: 'POST',
   headers: { 'xi-api-key': chiave, 'content-type': 'application/json' },
   body: JSON.stringify({ text: testo, model_id: cfg.modello || 'eleven_v3', language_code: 'it',
-    voice_settings: { stability: cfg.stabilita ?? 0.5, similarity_boost: 0.75 } }),
+    // dal 12/12 (il PO: «troppo sensuale», «leggermente velocizzata»): stabilità più alta, stile a zero, velocità
+    // da voce.json (velocita 1.05-1.1); i valori di prima restano se voce.json non li chiede
+    voice_settings: { stability: cfg.stabilita ?? 0.5, similarity_boost: 0.75,
+      ...(cfg.stile != null ? { style: cfg.stile } : {}), ...(cfg.velocita != null ? { speed: cfg.velocita } : {}) } }),
 });
 if (!r.ok) { console.error('ElevenLabs', r.status, (await r.text()).slice(0, 300)); process.exit(1); }
 const j = await r.json();
