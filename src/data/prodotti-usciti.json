@@ -49,6 +49,12 @@
    "slug": "detergente-liquido",
    "uscito": "2026-12-11"
   },
+  "cf-30157": {
+   "brand": "Uriage",
+   "name": "Depiderm Contorno Occhi",
+   "slug": "contorno-occhi-depiderm-contorno",
+   "uscito": "2026-12-12"
+  },
   "cf-40538": {
    "brand": "Eubos",
    "name": "Hyaluron Cotou",
@@ -240,6 +246,12 @@
    "name": "Phyto-ombres",
    "slug": "crema-phyto-ombres-ombretti-illuminanti-10",
    "uscito": "2026-12-06"
+  },
+  "ib-GM_219482": {
+   "brand": "Shiseido",
+   "name": "Benefiance Wrinkle Smoothing Contour",
+   "slug": "siero-benefiance-wrinkle-smoothing-contour",
+   "uscito": "2026-12-12"
   },
   "kh-3605972330383": {
    "brand": "Kiehl's",
@@ -1152,6 +1164,12 @@
    "name": "Total Care Balsamo",
    "slug": "maschera-total-care-fortificante-riparatrice",
    "uscito": "2026-12-11"
+  },
+  "tf-950406710": {
+   "brand": "A-Derma",
+   "name": "Repair Multi-ristrutturante Anti-rughe",
+   "slug": "siero-epitheliale-ultra-repair",
+   "uscito": "2026-12-12"
   },
   "tf-950951677": {
    "brand": "BioNike",
