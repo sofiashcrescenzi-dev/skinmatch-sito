@@ -57,13 +57,28 @@ const ROUTINE: [string, string, string, string][] = [
   ['creme', 'Crema', 'mattina e sera', 'Chiude l’idratazione e protegge la barriera; la texture si sceglie sul sebo.'],
   ['solari', 'Protezione solare', 'ogni mattina, per ultima', 'Il passaggio che previene di più macchie e segni del tempo, tutto l’anno.'],
 ];
+// Quale pelle hai?, allo specchio (12/12/2026): la frase di chi si guarda, dalle caratteristiche di ogni biotipo.
+// Un biotipo nuovo senza frase usa il suo motto.
+const ALLO_SPECCHIO: Record<string, string> = {
+  'acneica': 'Brufoli e punti neri tornano, anche se la pelle la curo.',
+  'seborroica-disidratata': 'La fronte brilla, ma le guance tirano.',
+  'seborroica-idratata': 'A metà giornata il viso è lucido e i pori si vedono.',
+  'disidratata-sensibile': 'I prodotti nuovi pizzicano e la pelle si arrossa.',
+  'secca-disidratata': 'Dopo il lavaggio tira, e in qualche punto si squama.',
+  'secca': 'È opaca e un po’ ruvida, e col freddo peggiora.',
+  'normale-disidratata': 'Sembra a posto, ma la sera tira e ha poca luce.',
+  'pelle-mista': 'Naso e fronte lucidi, guance normali.',
+  'normale': 'Nessun problema particolare: voglio tenerla così.',
+};
 const ALTRO = ['maschere', 'occhi', 'cerotti', 'shampoo', 'capelli', 'barba', 'integratori'];
 const IN_HOME = ['niacinamide', 'retinoidi', 'vitamina-c', 'aha-pha', 'salicilico', 'azelaico', 'ialuronico', 'ceramidi'];
 
 export default function Home() {
   // atopica e psoriasi (indicate dalla persona) vanno in fondo (PO, 6/12/2026): le sei voci sono le prime, sempre piene (3+3)
   const IN_FONDO = ['atopica', 'psoriasica'];
-  const pelle = BIOTIPI.filter((b) => b.area === 'pelle' && b.tipo === 'biotipo').sort((x, y) => Number(IN_FONDO.includes(x.id)) - Number(IN_FONDO.includes(y.id))).slice(0, 6);
+  // dal 12/12/2026 le frasi allo specchio sono tutte (nove); atopica e psoriasi restano come link sotto
+  const pelle = BIOTIPI.filter((b) => b.area === 'pelle' && b.tipo === 'biotipo' && !IN_FONDO.includes(b.id));
+  const indicate = BIOTIPI.filter((b) => IN_FONDO.includes(b.id));
   // ⚠️ CHI È SKINMATCH, PER I MOTORI E GLI ASSISTENTI (19/11/2026): l'organizzazione coi fondatori e i profili, il sito
   // con la sua versione per le IA (/llms.txt) e il server MCP. Le persone sono quelle delle pagine legali e di «chi siamo».
   const datiStrutturati = [
@@ -152,6 +167,43 @@ export default function Home() {
           <Link href="/catalogo" className="cerca-tutto">Oppure guarda tutto il catalogo →</Link>
           <span className="piccolo">Il catalogo è piccolo di proposito: entra solo quello che sappiamo descrivere bene.</span>
           <ScaffaleVivo />
+        </div>
+      </section>
+
+      {/* ⚠️ QUALE PELLE HAI?, ALLO SPECCHIO (12/12/2026, Federico: «tirala più su sotto cerchi un prodotto preciso, in maniera
+          magari strutturata diversamente per dare un carattere diverso»). Non più sei foto in griglia: una frase per tipo,
+          detta come la direbbe chi si guarda allo specchio, e si sceglie quella che ti somiglia. Accanto, la foto nelle
+          due mezzelune del segno; al passaggio le due metà si incontrano. Atopica e psoriasi, indicate dalla persona, in fondo. */}
+      <section className="allo-specchio" aria-labelledby="pelle-titolo">
+        <div className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(18px, 3vw, 28px)' }}>
+          <div className="pila" style={{ ['--gap' as string]: '8px' }}>
+            <span className="etichetta">Tipi di pelle</span>
+            <h2 id="pelle-titolo" className="titolo-2">Quale pelle hai?</h2>
+            <p className="intro">Scegli la frase che somiglia di più a quello che vedi allo specchio.</p>
+          </div>
+          <ul className="specchio-lista">
+            {pelle.map((b, i) => (
+              <li key={b.id}>
+                <Link href={`/biotipi/${b.id}`} className="specchio-riga" style={{ ['--tono' as string]: `var(--f${(i % 6) + 1})` }}>
+                  <span className="specchio-mezze" aria-hidden="true">
+                    {[0, 1].map((k) => {
+                      const im = immagine(fotoDi(b));
+                      // eslint-disable-next-line @next/next/no-img-element
+                      return <span key={k}>{im && <img src={im.piccola} alt="" loading="lazy" decoding="async" style={im.fuoco ? { objectPosition: im.fuoco } : undefined} />}</span>;
+                    })}
+                  </span>
+                  <span className="specchio-testo">
+                    <span className="specchio-frase">«{ALLO_SPECCHIO[b.id] || b.motto}»</span>
+                    <span className="specchio-nome">{b.titolo} <span aria-hidden="true">→</span></span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="specchio-piede">
+            {indicate.length > 0 && <span className="piccolo">Hai una diagnosi del medico? {indicate.map((b, i) => <span key={b.id}>{i > 0 && ' · '}<Link href={`/biotipi/${b.id}`} className="link">{b.titolo.split(',')[0]}</Link></span>)}</span>}
+            <Link href="/biotipi" className="link">Tutti i tipi, anche di cuoio capelluto e integrazione</Link>
+          </div>
         </div>
       </section>
 
@@ -332,24 +384,6 @@ export default function Home() {
             ? 'Skinmatch nasce dall’incontro fra Sofia Crescenzi, medico estetico, e Federico, che progetta prodotti digitali. Sofia ha scritto le domande del test e rivede il metodo.'
             : 'Skinmatch nasce dall’incontro fra un medico estetico e chi progetta prodotti digitali. Il medico ha scritto le domande del test e rivede il metodo.'}</p>
           <Link href="/chi-siamo" className="link">Chi siamo →</Link>
-        </div>
-      </section>
-
-      <section className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)', paddingTop: 0 }}>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'end', justifyContent: 'space-between' }}>
-          <div className="pila" style={{ ['--gap' as string]: '8px' }}>
-            <span className="etichetta">Tipi di pelle</span>
-            <h2 className="titolo-2">Quale pelle hai?</h2>
-          </div>
-          <Link href="/biotipi" className="link">Tutti i tipi di pelle, anche di cuoio capelluto e integrazione</Link>
-        </div>
-        <div className="griglia griglia-tre" style={{ ['--min' as string]: '220px' }}>
-          {pelle.map((b) => (
-            <Link key={b.id} href={`/biotipi/${b.id}`} className="carta-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
-              <Foto nome={fotoDi(b)} sizes="(max-width: 760px) 100vw, 25vw" />
-              <span className="corpo"><span className="titolo-3">{b.titolo}</span><span className="piccolo">{b.motto}</span></span>
-            </Link>
-          ))}
         </div>
       </section>
 

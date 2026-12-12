@@ -209,7 +209,7 @@ img { max-width: 100%; }
   .tabella-articolo thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tabella-articolo tr { background: var(--foglio); border: 1px solid var(--riga); border-radius: var(--raggio-piccolo); padding: 12px 14px; margin-bottom: 10px; }
   .tabella-articolo td { border: 0; padding: 3px 0; white-space: normal; }
-  .tabella-articolo td:first-child { width: auto; }
+  .tabella-articolo td:first-child { width: auto; white-space: normal; }  /* 12/12/2026: col nowrap un nome lungo allargava la pagina sul telefono */
   .tabella-articolo td[data-etichetta]::before { content: attr(data-etichetta); display: block; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--grigio); font-weight: 700; margin-top: 6px; }
   .tabella-articolo td[data-etichetta="#"]::before { display: none; }
   .tabella-articolo td:first-child[data-etichetta="#"] { font-size: 13px; }
@@ -1727,3 +1727,113 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .ut-conseguenze { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
 .ut-pericolo { background: #9b2c2c !important; border-color: #9b2c2c !important; color: #fff !important; }
 .ut-pericolo:disabled { opacity: .45; }
+
+/* ⚠️ I PRODOTTI NEL MEZZO DELL'ARTICOLO (12/12/2026, Federico: «mettili come immagini nel mezzo dell'articolo non solo
+   sotto»). Una fascia fra due righe sottili, dentro la colonna del testo: foto grande, marca, nome, prezzo. Uno solo sta
+   in orizzontale; due o tre in fila, e sul telefono scorrono di lato (la scritta «scorri» si vede solo lì). */
+.nel-testo { margin: 1.8em 0 2em; padding: 14px 0 18px; border-block: 1px solid var(--riga); display: grid; gap: 12px; }
+.nt-etichetta { font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); }
+.nt-fila { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(14px, 2.4vw, 24px); }
+.nt-voce { margin: 0; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.nt-foto { display: block; text-decoration: none; }
+.nt-testo { display: grid; gap: 4px; justify-items: start; min-width: 0; }
+.nt-testo .marca { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--grigio); }
+.articolo .nel-testo a { text-decoration: none; }
+.articolo .nel-testo .nt-nome { font-family: var(--font-titolo); font-weight: 600; font-size: 16.5px; line-height: 1.25; color: var(--testo); }
+.articolo .nel-testo .nt-nome:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nt-attivi { font-size: 13px; line-height: 1.4; font-weight: 700; color: var(--terra); }
+.nt-testo .campione { margin-top: 8px; }
+.articolo .nel-testo .campione { color: inherit; }
+.nt-uno .nt-fila { grid-auto-flow: row; }
+.nt-uno .nt-voce { grid-template-columns: minmax(120px, 210px) minmax(0, 1fr); align-items: center; gap: clamp(14px, 3vw, 26px); }
+.nt-uno .nt-nome { font-size: clamp(17px, 2.2vw, 20px); }
+@media (max-width: 640px) {
+  .nel-testo:not(.nt-uno) .nt-etichetta::after { content: ' · scorri →'; }
+  .nel-testo:not(.nt-uno) .nt-fila { grid-auto-columns: min(66%, 240px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .nel-testo:not(.nt-uno) .nt-fila::-webkit-scrollbar { display: none; }
+  .nt-voce { scroll-snap-align: start; }
+  .nt-uno .nt-voce { grid-template-columns: 112px minmax(0, 1fr); }
+  .nt-testo .campione { font-size: 14.5px; min-height: 44px; }
+}
+
+/* ⚠️ LA RIVISTA COME UN SOMMARIO (12/12/2026, Federico: «con un proprio stile, organizzati in maniera carina»).
+   La copertina sul cacao dell'apertura; le sezioni coi toni della scala dei fototipi; nelle righe la foto è tagliata
+   nelle due mezzelune sfalsate del segno (come .mezze in home). Da 320 px a 1440 senza misure fisse. */
+.rv-copertina .contenitore { padding-block: clamp(28px, 5vw, 56px) clamp(32px, 5vw, 64px); }
+.rv-testata { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 32px; }
+.rv-testata .intro { color: color-mix(in srgb, var(--latte) 78%, transparent); }
+.rv-primo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(18px, 3.4vw, 44px); align-items: center; color: var(--latte); text-decoration: none; }
+.rv-primo-foto { display: block; border-radius: var(--raggio); overflow: hidden; }
+.rv-primo-foto .foto { aspect-ratio: 4 / 3; border-radius: 0; }
+.rv-primo-foto img { transition: transform .7s var(--curva); }
+.rv-primo:hover .rv-primo-foto img { transform: scale(1.035); }
+.rv-primo-testo { display: grid; gap: 14px; align-content: center; }
+.rv-primo-titolo { font-family: var(--font-titolo); font-weight: 600; font-size: clamp(26px, 3.6vw, 42px); line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+.rv-primo-sommario { font-size: clamp(16px, 1.7vw, 18px); line-height: 1.6; color: color-mix(in srgb, var(--latte) 80%, transparent); max-width: 56ch; }
+.rv-meta { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grigio); }
+.rv-meta b { color: inherit; }
+.rv-copertina .rv-meta { color: var(--f2); }
+.rv-leggi { justify-self: start; display: inline-flex; gap: 10px; align-items: center; font-weight: 700; padding: 12px 20px; border-radius: 999px; background: var(--f2); color: var(--cacao); transition: gap .25s var(--curva), background .2s; }
+.rv-primo:hover .rv-leggi { gap: 16px; background: var(--f1); }
+/* l'indice: una pillola per sezione col suo tono */
+.rv-indice { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+.rv-indice::-webkit-scrollbar { display: none; }
+.rv-indice a { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--latte) 26%, transparent); color: var(--latte); text-decoration: none; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, border-color .2s; }
+.rv-indice a:hover { background: color-mix(in srgb, var(--latte) 10%, transparent); border-color: var(--tono); }
+.rv-indice i { width: 10px; height: 10px; border-radius: 50%; background: var(--tono); box-shadow: 0 0 0 1px color-mix(in srgb, var(--latte) 30%, transparent); }
+.rv-indice small { font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
+/* le sezioni */
+.rv-sezione { display: grid; gap: clamp(18px, 3vw, 28px); scroll-margin-top: 96px; }
+.rv-sezione-testa { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(12px, 2.4vw, 22px); align-items: center; padding-bottom: clamp(12px, 2vw, 18px); border-bottom: 2px solid var(--tono); }
+.rv-numero { display: grid; place-items: center; width: clamp(48px, 7vw, 64px); aspect-ratio: 1; border-radius: 50%; background: var(--tono); color: var(--cacao); font-family: var(--font-titolo); font-weight: 600; font-size: clamp(18px, 2.4vw, 22px); font-variant-numeric: tabular-nums; }
+.rv-sezione[style*='--f5'] .rv-numero, .rv-sezione[style*='--f6'] .rv-numero { color: var(--latte); }
+.rv-corpo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(20px, 3.4vw, 40px); align-items: start; }
+.rv-grande { display: grid; gap: 10px; text-decoration: none; color: var(--testo); }
+.rv-grande .foto { aspect-ratio: 3 / 2; }
+.rv-grande .foto img { transition: transform .6s var(--curva); }
+.rv-grande:hover .foto img { transform: scale(1.03); }
+.rv-grande:hover .titolo-3 { text-decoration: underline; text-decoration-color: var(--tono); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.rv-righe { list-style: none; margin: 0; padding: 0; display: grid; }
+.rv-righe li + li { border-top: 1px solid var(--riga); }
+.rv-riga { display: grid; grid-template-columns: clamp(58px, 9vw, 74px) minmax(0, 1fr); gap: clamp(12px, 2vw, 18px); align-items: center; padding: 14px 4px; text-decoration: none; color: var(--testo); border-radius: var(--raggio-piccolo); transition: background .2s; }
+.rv-riga:hover { background: color-mix(in srgb, var(--tono) 22%, transparent); }
+.rv-riga-testo { display: grid; gap: 5px; min-width: 0; }
+.rv-riga-titolo { font-family: var(--font-titolo); font-weight: 600; font-size: clamp(16px, 1.8vw, 18px); line-height: 1.28; text-wrap: pretty; }
+/* le due mezzelune: la stessa foto, sfalsate come nel segno */
+.rv-mezze { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-bottom: 10%; }
+.rv-mezze > span { aspect-ratio: 1 / 2; position: relative; overflow: hidden; background: var(--tono); }
+.rv-mezze > span img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; object-fit: cover; }
+.rv-mezze > span:nth-child(1) img { left: 0; } .rv-mezze > span:nth-child(2) img { right: 0; }
+.rv-mezze > span:nth-child(1) { border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.rv-mezze > span:nth-child(2) { border-radius: 0 100% 100% 0 / 0 50% 50% 0; transform: translateY(18%); transition: transform .35s var(--curva); }
+.rv-riga:hover .rv-mezze > span:nth-child(2) { transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .rv-primo-foto img, .rv-grande .foto img, .rv-mezze > span { transition: none; } }
+
+/* ⚠️ QUALE PELLE HAI?, ALLO SPECCHIO (12/12/2026, Federico: «strutturata diversamente per dare un carattere diverso»).
+   Una frase per tipo, grande, fra virgolette; accanto la foto nelle due mezzelune sfalsate, ognuna col suo tono della
+   scala; al passaggio le due metà si incontrano e la riga prende il tono. Due colonne quando c'è posto, una sul telefono. */
+.specchio-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); column-gap: clamp(20px, 4vw, 48px); border-top: 1px solid var(--riga); }
+.specchio-lista li { border-bottom: 1px solid var(--riga); }
+.specchio-riga { display: grid; grid-template-columns: clamp(52px, 8vw, 68px) minmax(0, 1fr); gap: clamp(14px, 2.4vw, 22px); align-items: center; padding: clamp(14px, 2vw, 18px) 8px; color: var(--testo); text-decoration: none; border-radius: var(--raggio-piccolo); transition: background .25s var(--curva); }
+.specchio-riga:hover, .specchio-riga:focus-visible { background: color-mix(in srgb, var(--tono) 26%, transparent); }
+.specchio-testo { display: grid; gap: 6px; min-width: 0; }
+.specchio-frase { font-family: var(--font-titolo); font-weight: 600; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.25; letter-spacing: -.01em; text-wrap: pretty; }
+.specchio-nome { font-size: 13.5px; font-weight: 700; color: var(--terra); }
+.specchio-nome span { display: inline-block; transition: transform .25s var(--curva); }
+.specchio-riga:hover .specchio-nome span { transform: translateX(4px); }
+.specchio-mezze { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; padding-bottom: 10%; }
+.specchio-mezze > span { aspect-ratio: 1 / 2; position: relative; overflow: hidden; background: var(--tono); }
+.specchio-mezze > span img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; object-fit: cover; }
+.specchio-mezze > span:nth-child(1) img { left: 0; } .specchio-mezze > span:nth-child(2) img { right: 0; }
+.specchio-mezze > span:nth-child(1) { border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.specchio-mezze > span:nth-child(2) { border-radius: 0 100% 100% 0 / 0 50% 50% 0; transform: translateY(18%); transition: transform .35s var(--curva); }
+.specchio-riga:hover .specchio-mezze > span:nth-child(2), .specchio-riga:focus-visible .specchio-mezze > span:nth-child(2) { transform: translateY(0); }
+.specchio-piede { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
+@media (prefers-reduced-motion: reduce) { .specchio-mezze > span, .specchio-nome span { transition: none; } }
+.rv-copertina .schede-rivista .chip { background: transparent; color: var(--latte); border-color: color-mix(in srgb, var(--latte) 30%, transparent); }
+.rv-copertina .schede-rivista .chip.attivo { background: var(--f2); color: var(--cacao); border-color: var(--f2); }
+@media (min-width: 760px) { .rv-grande { position: sticky; top: 96px; } }
+/* 12/12/2026: un indirizzo lungo nelle fonti (spicole-pdrn) allargava la pagina sul telefono; va a capo dove serve */
+.articolo { overflow-wrap: anywhere; }
+/* sotto i 400 px la fascia con un prodotto solo va in colonna: il bottone del prezzo non sta accanto alla foto */
+@media (max-width: 400px) { .nt-uno .nt-voce { grid-template-columns: minmax(0, 1fr); } .nt-uno .nt-foto { max-width: 200px; } }

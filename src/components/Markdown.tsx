@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { ConTermini } from '@/components/Termini';
 
 // Un markdown piccolo, per gli articoli della Rivista: titoli (## e ###), paragrafi, elenchi,
@@ -88,11 +89,16 @@ export function blocchi(testo: string): Blocco[] {
 }
 
 // `semplice`: senza la «i» del glossario (le pagine legali)
-export default function Markdown({ testo, semplice = false }: { testo: string; semplice?: boolean }) {
+// `inserti`: quello che va subito dopo il blocco i (12/12/2026: i prodotti nel mezzo degli articoli, lib/nel-testo.ts)
+export default function Markdown({ testo, semplice = false, inserti }: { testo: string; semplice?: boolean; inserti?: Record<number, React.ReactNode> }) {
   const il = (x: string, k: string) => inline(x, k, semplice);
   return (
     <div className="articolo">
-      {blocchi(testo).map((b, i) => {
+      {blocchi(testo).map((b, i) => (inserti?.[i] ? <Fragment key={`f${i}`}>{blocco(b, i)}{inserti[i]}</Fragment> : blocco(b, i)))}
+    </div>
+  );
+
+  function blocco(b: Blocco, i: number) {
         const k = `b${i}`;
         if (b.t === 'h2') return <h2 key={k}>{il(b.testo, k)}</h2>;
         if (b.t === 'h3') return <h3 key={k}>{il(b.testo, k)}</h3>;
@@ -116,7 +122,5 @@ export default function Markdown({ testo, semplice = false }: { testo: string; s
           );
         }
         return <p key={k}>{il(b.testo, k)}</p>;
-      })}
-    </div>
-  );
+  }
 }

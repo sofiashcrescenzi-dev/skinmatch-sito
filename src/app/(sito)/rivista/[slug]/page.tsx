@@ -9,6 +9,8 @@ import SchedaProdotto from '@/components/SchedaProdotto';
 import Foto from '@/components/Foto';
 import { Invito } from '@/components/Inviti';
 import { grafo } from '@/lib/jsonld';
+import { ancore } from '@/lib/nel-testo';
+import ProdottiNelTesto from '@/components/ProdottiNelTesto';
 
 export function generateStaticParams() {
   // con la Rivista vuota serve comunque un indirizzo, o l'export statico si ferma
@@ -29,6 +31,10 @@ export default async function ArticoloPage({ params }: { params: Promise<{ slug:
   if (!a) notFound();
   const prodotti = (a.prodotti || []).map(prodottoPerId).filter((p): p is NonNullable<typeof p> => !!p);
   const biotipi = (a.biotipi || []).map(biotipoPerId).filter((b): b is NonNullable<typeof b> => !!b);
+  // i prodotti anche nel mezzo del testo, accanto a dove se ne parla (12/12/2026, Federico)
+  const inserti: Record<number, React.ReactNode> = {};
+  const { posti, sparsi } = ancore(a.testo, prodotti);
+  for (const [i, ps] of posti) inserti[i] = <ProdottiNelTesto prodotti={ps} da={`rivista-${a.slug}-testo`} citati={!sparsi.has(i)} />;
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <div className="lettura" aria-hidden="true" />
@@ -40,7 +46,7 @@ export default async function ArticoloPage({ params }: { params: Promise<{ slug:
         <Firma firma={a.firma} rev={revisione(`articolo:${a.slug}`)} pubblicato={a.pubblicato_il} />
       </header>
       {a.immagine?.file && <div className="apre-foto"><Foto nome={a.immagine.file} priorita style={{ aspectRatio: '16 / 9' }} sizes="(max-width: 1180px) 100vw, 1180px" credito /></div>}
-      <div className="stretto"><Markdown testo={a.testo} /></div>
+      <div className="stretto"><Markdown testo={a.testo} inserti={inserti} /></div>
       <svg className="segno-fine" viewBox="0 -74.79 84 81" aria-hidden="true"><path d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="var(--f5)" /><path className="meta-b" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="var(--f4)" /></svg>
       {prodotti.length > 0 && (
         <section className="pila" style={{ ['--gap' as string]: '14px' }}>
