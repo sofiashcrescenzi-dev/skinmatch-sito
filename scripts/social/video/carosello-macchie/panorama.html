@@ -1,0 +1,123 @@
+<!doctype html>
+<!-- SKINMATCH · «LE MACCHIE SCURE HANNO TRE ORIGINI» (carosello del 3/1/2027, 11:00; Nanni, 12/12/2026).
+     Sostituisce il video sui fototipi del 3/1 (saltato: ripeteva il video del 15/12). Senza voce (scelta C2 del PO).
+     Testi dalla Rivista «macchie-scure-viso», già riletta da Sofia: nessun contenuto medico nuovo.
+     Idea: una macchia sola. Nasce a cavallo fra la prima e la seconda slide, poi si divide nelle tre origini lungo una
+     linea che corre sotto le slide 3-5; il disco scuro della chiusura entra già nella slide 6.
+     Prezzo dalla scheda viva di skinmatch.it il 12/12 (Eucerin Sun Pigment Control SPF 50, 50 ml, 16,30 €), nessuna data.
+     Render: node scripts/social/carosello-panorama.mjs scripts/social/video/carosello-macchie public/social/<cartella> -->
+<html lang="it"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Familjen; src: url('assets/fonts/familjen-grotesk-latin.woff2') format('woff2'); font-weight: 400 700; }
+@font-face { font-family: Inclusive; src: url('assets/fonts/inclusive-sans-latin.woff2') format('woff2'); font-weight: 300 700; }
+:root { --cacao: #2E1C15; --latte: #FAF6F4; --I: #F6DDCC; --II: #EBC3A6; --III: #D29E78; --IV: #A8714E; --V: #7B4B33; --VI: #4A2C1F; --rosa: #B9674F; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 7560px; height: 1350px; background: var(--latte); position: relative; overflow: hidden; color: var(--cacao); }
+.a { position: absolute; }
+.t { font-family: Familjen, sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 0.98; }
+.s { font-family: Inclusive, sans-serif; font-weight: 400; line-height: 1.32; }
+.k { font-family: Familjen, sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--V); }
+.piede { position: absolute; top: 1240px; width: 900px; display: flex; align-items: center; justify-content: space-between; font-family: Familjen, sans-serif; font-weight: 700; font-size: 34px; }
+.piede span.n { font-size: 28px; font-weight: 600; opacity: .7; }
+.marchio { display: flex; align-items: center; gap: 14px; }
+.num { font-family: Familjen, sans-serif; font-weight: 700; font-size: 300px; line-height: .8; letter-spacing: -0.06em; }
+</style></head>
+<body data-slide="7">
+
+<!-- LA MACCHIA: a cavallo fra la slide 1 e la 2 -->
+<svg class="a" style="left:560px;top:430px" width="1040" height="900" viewBox="0 0 1040 900">
+  <defs><radialGradient id="m" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#7B4B33"/><stop offset=".62" stop-color="#A8714E"/><stop offset="1" stop-color="#D29E78" stop-opacity="0"/></radialGradient></defs>
+  <path d="M520 40 C700 30 880 140 960 320 C1030 480 990 650 860 760 C730 870 520 890 360 830 C190 770 60 640 50 470 C40 300 150 160 300 90 C370 58 450 44 520 40 Z" fill="url(#m)"/>
+</svg>
+
+<!-- 1 · IL GANCIO -->
+<div class="a k" style="left:90px;top:120px">La pelle spiegata</div>
+<div class="a t" style="left:84px;top:178px;width:920px;font-size:128px">Le macchie scure<br>non sono tutte<br><span style="color:var(--IV)">uguali.</span></div>
+<div class="a s" style="left:90px;top:620px;width:440px;font-size:40px">Vengono da tre posti diversi. E capire quale cambia cosa fare.</div>
+<div class="piede" style="left:90px"><div class="marchio" id="m1"></div><span class="n">1/7 →</span></div>
+
+<!-- 2 · COS'È UNA MACCHIA -->
+<div class="a k" style="left:1170px;top:120px">Cos'è</div>
+<div class="a t" style="left:1164px;top:178px;width:900px;font-size:96px">Una macchia è<br><span style="color:var(--IV)">melanina in più.</span></div>
+<div class="a s" style="left:1170px;top:420px;width:820px;font-size:40px">È una zona dove la pelle ha prodotto più melanina, il pigmento che la colora.</div>
+<div class="a" style="left:1530px;top:1000px;width:540px">
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:26px"><i style="background:var(--I);border-radius:13px"></i><i style="background:var(--II);border-radius:13px"></i><i style="background:var(--III);border-radius:13px"></i><i style="background:var(--IV);border-radius:13px"></i><i style="background:var(--V);border-radius:13px"></i><i style="background:var(--VI);border-radius:13px"></i></div>
+  <div class="s" style="display:flex;justify-content:space-between;font-size:28px;margin-top:14px;color:var(--V)"><span>meno</span><span>più melanina</span></div>
+</div>
+<div class="piede" style="left:1170px"><div class="marchio"></div><span class="n">2/7 →</span></div>
+
+<!-- LA LINEA DELLE TRE ORIGINI: corre sotto le slide 3, 4 e 5 -->
+<div class="a" style="left:2250px;top:1100px;width:3150px;height:4px;background:var(--cacao)"></div>
+<div class="a" style="left:2250px;top:1088px;width:28px;height:28px;border-radius:50%;background:var(--cacao)"></div>
+<div class="a" style="left:3330px;top:1088px;width:28px;height:28px;border-radius:50%;background:var(--cacao)"></div>
+<div class="a" style="left:4410px;top:1088px;width:28px;height:28px;border-radius:50%;background:var(--cacao)"></div>
+
+<!-- 3 · IL SOLE -->
+<div class="a num" style="left:2234px;top:110px;color:var(--II)">01</div>
+<div class="a t" style="left:2250px;top:380px;width:900px;font-size:104px">Il sole</div>
+<div class="a s" style="left:2250px;top:500px;width:820px;font-size:40px">Macchie piccole e tonde su zigomi, fronte e dorso delle mani. Arrivano con gli anni e si scuriscono d'estate.</div>
+<svg class="a" style="left:2250px;top:700px" width="900" height="360" viewBox="0 0 900 360">
+  <path d="M600 360 A230 230 0 0 1 860 130" fill="none" stroke="#EBC3A6" stroke-width="22" stroke-linecap="round"/>
+  <g fill="#A8714E"><circle cx="70" cy="120" r="20"/><circle cx="150" cy="70" r="13"/><circle cx="200" cy="170" r="24"/><circle cx="300" cy="110" r="15"/><circle cx="110" cy="240" r="14"/><circle cx="380" cy="210" r="19"/><circle cx="460" cy="120" r="11"/></g>
+  <g fill="#7B4B33"><circle cx="250" cy="260" r="12"/><circle cx="420" cy="300" r="16"/><circle cx="520" cy="230" r="10"/><circle cx="30" cy="300" r="9"/></g>
+</svg>
+<div class="piede" style="left:2250px"><div class="marchio"></div><span class="n">3/7 →</span></div>
+
+<!-- 4 · I BRUFOLI PASSATI -->
+<div class="a num" style="left:3314px;top:110px;color:var(--III)">02</div>
+<div class="a t" style="left:3330px;top:380px;width:900px;font-size:104px">I brufoli passati</div>
+<div class="a s" style="left:3330px;top:500px;width:840px;font-size:40px">Segni marroni o rossastri dove c'era un brufolo. Più frequenti sulle pelli olivastre e scure. <b style="font-weight:700">Schiacciarli li peggiora.</b></div>
+<svg class="a" style="left:3330px;top:760px" width="900" height="300" viewBox="0 0 900 300">
+  <g><circle cx="110" cy="150" r="70" fill="#D29E78" opacity=".55"/><circle cx="110" cy="150" r="34" fill="#B9674F"/></g>
+  <g><circle cx="330" cy="110" r="56" fill="#D29E78" opacity=".45"/><circle cx="330" cy="110" r="26" fill="#A8714E"/></g>
+  <g><circle cx="520" cy="190" r="64" fill="#D29E78" opacity=".4"/><circle cx="520" cy="190" r="30" fill="#7B4B33"/></g>
+  <g><circle cx="720" cy="120" r="48" fill="#D29E78" opacity=".35"/><circle cx="720" cy="120" r="22" fill="#B9674F" opacity=".8"/></g>
+</svg>
+<div class="piede" style="left:3330px"><div class="marchio"></div><span class="n">4/7 →</span></div>
+
+<!-- 5 · GLI ORMONI -->
+<div class="a num" style="left:4394px;top:110px;color:var(--IV)">03</div>
+<div class="a t" style="left:4410px;top:380px;width:900px;font-size:104px">Gli ormoni</div>
+<div class="a s" style="left:4410px;top:500px;width:840px;font-size:40px">Chiazze simmetriche su guance, fronte e labbro superiore, in gravidanza o con la pillola. È il <b style="font-weight:700">melasma</b>: va riconosciuto da un medico, e torna facilmente.</div>
+<svg class="a" style="left:4410px;top:800px" width="900" height="270" viewBox="0 0 900 270">
+  <line x1="450" y1="0" x2="450" y2="270" stroke="#2E1C15" stroke-width="3" stroke-dasharray="10 12" opacity=".5"/>
+  <path d="M400 40 C330 20 220 50 170 110 C130 160 170 230 250 225 C320 220 360 170 395 120 Z" fill="#A8714E" opacity=".75"/>
+  <path d="M500 40 C570 20 680 50 730 110 C770 160 730 230 650 225 C580 220 540 170 505 120 Z" fill="#A8714E" opacity=".75"/>
+</svg>
+<div class="piede" style="left:4410px"><div class="marchio"></div><span class="n">5/7 →</span></div>
+
+<!-- 6 · PRIMA DEL SIERO, IL SOLARE -->
+<div class="a k" style="left:5490px;top:120px">Per tutte e tre</div>
+<div class="a t" style="left:5484px;top:178px;width:900px;font-size:104px">Prima del siero,<br><span style="color:var(--IV)">il solare.</span></div>
+<div class="a s" style="left:5490px;top:430px;width:640px;font-size:38px">I raggi UVA passano le nuvole e i vetri e riaccendono la melanina ogni giorno. Un SPF 50 tutte le mattine, tutto l'anno, conta più di qualunque siero.</div>
+<div class="a" style="left:5470px;top:740px;width:380px;height:470px;background:url('assets/eucerin-sun-antimacchia.webp') -50px -50px/560px 560px no-repeat;mix-blend-mode:multiply"></div>
+<div class="a" style="left:5870px;top:880px;width:300px">
+  <div class="s" style="font-size:28px;color:var(--V)">Eucerin Sun Pigment Control</div>
+  <div class="s" style="font-size:28px;margin-top:6px">SPF 50 con thiamidol, 50 ml</div>
+  <div class="t" style="font-size:72px;margin-top:16px">16,30 €</div>
+</div>
+<div class="piede" style="left:5490px;width:640px"><div class="marchio"></div><span class="n">6/7 →</span></div>
+
+<!-- IL DISCO SCURO: entra dalla slide 6 e diventa lo sfondo della 7 -->
+<div class="a" style="left:6180px;top:-325px;width:2000px;height:2000px;border-radius:50%;background:var(--cacao)"></div>
+
+<!-- 7 · QUANDO DAL DERMATOLOGO E LA FIRMA -->
+<div class="a k" style="left:6570px;top:120px;color:var(--II)">Quando dal dermatologo</div>
+<div class="a t" style="left:6564px;top:178px;width:900px;font-size:76px;color:var(--latte)">Una macchia che <span style="color:var(--II)">cambia</span> forma, colore o dimensione va vista subito.</div>
+<div class="a s" style="left:6570px;top:470px;width:860px;font-size:36px;color:#D9C8BE">Anche se ha bordi irregolari o più colori, se sanguina o prude: non si tratta con un siero. In gravidanza e allattamento chiedi al medico prima di cominciare un antimacchia.</div>
+<div class="a" style="left:6570px;top:800px;width:880px">
+  <div class="t" style="font-size:84px;color:var(--latte)">Che pelle hai?</div>
+  <div class="s" style="font-size:38px;margin-top:20px;color:#D9C8BE">Il test dura tre minuti, è gratis.</div>
+</div>
+<div class="a" style="left:6570px;top:1110px;width:360px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;height:16px"><i style="background:var(--I);border-radius:8px"></i><i style="background:var(--II);border-radius:8px"></i><i style="background:var(--III);border-radius:8px"></i><i style="background:var(--IV);border-radius:8px"></i><i style="background:var(--V);border-radius:8px"></i><i style="background:var(--VI);border-radius:8px;outline:2px solid #66574F"></i></div>
+<div class="piede" style="left:6570px;color:var(--latte)"><div class="marchio chiaro"></div><span class="n" style="color:var(--II);opacity:1">skinmatch.it</span></div>
+
+<script>
+// il segno di Skinmatch (due mezzelune) e la parola, in ogni piede
+const segno = (sx, dx) => `<svg width="44" height="42" viewBox="-1 -75.79 86 83"><path d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="${sx}"/><path d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="${dx}"/></svg>`;
+document.querySelectorAll('.marchio').forEach((m) => {
+  const chiaro = m.classList.contains('chiaro');
+  m.innerHTML = segno(chiaro ? '#EBC3A6' : '#7B4B33', '#A8714E') + `<span>skinmatch</span>`;
+});
+</script>
+</body></html>

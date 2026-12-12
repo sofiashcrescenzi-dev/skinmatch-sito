@@ -1,0 +1,42 @@
+{
+ "id": "skinmatch-2027-01-03-macchie-scure-carosello",
+ "data": "2027-01-03",
+ "ora": "11:00",
+ "tipo": "carosello",
+ "titolo": "Le macchie scure hanno tre origini",
+ "slug": "macchie-scure-carosello",
+ "pagina": "/rivista/macchie-scure-viso",
+ "base": "/social/2027-01-03-macchie-scure-carosello",
+ "copertina": "copertina.jpg",
+ "file": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png",
+  "06.png",
+  "07.png"
+ ],
+ "didascalie": {
+  "instagram": "🟤 Quella macchia scura sul viso ha un'origine. Anzi, ce ne sono tre, e capire quale cambia cosa fare.\n\n☀️ Il sole: macchie piccole e tonde su zigomi, fronte e dorso delle mani, che si scuriscono d'estate.\n🔴 I brufoli passati: segni marroni o rossastri dove c'era un brufolo. Schiacciarli li peggiora.\n🌙 Gli ormoni: chiazze simmetriche, in gravidanza o con la pillola. È il melasma, e va riconosciuto da un medico.\n\nPer tutte e tre, prima del siero viene il solare: SPF 50 ogni mattina, anche d'inverno, anche con le nuvole.\n\nUna macchia che cambia forma, colore o dimensione va vista subito da un dermatologo.\n\n📩 Salvalo, e mandalo a chi si guarda allo specchio da vicino ogni mattina.\n\n#macchiescure #skincareitalia #routineviso #protezionesolare #skincaretips",
+  "tiktok": "🟤 Le macchie scure non sono tutte uguali: sole, brufoli passati o ormoni. Scorri e scopri da dove viene la tua.\n\n#macchiescure #skincareitalia #routineviso #protezionesolare #skincaretips"
+ },
+ "hashtag": [
+  "#macchiescure",
+  "#skincareitalia",
+  "#routineviso",
+  "#protezionesolare",
+  "#skincaretips"
+ ],
+ "alt": [
+  "Slide 1 di 7. Le macchie scure non sono tutte uguali. Vengono da tre posti diversi, e capire quale cambia cosa fare. Una grande macchia marrone sfumata, a cavallo con la slide dopo.",
+  "Slide 2 di 7. Una macchia è melanina in più: una zona dove la pelle ha prodotto più melanina, il pigmento che la colora. Una scala di sei toni, da meno a più melanina.",
+  "Slide 3 di 7. 01, il sole. Macchie piccole e tonde su zigomi, fronte e dorso delle mani. Arrivano con gli anni e si scuriscono d’estate.",
+  "Slide 4 di 7. 02, i brufoli passati. Segni marroni o rossastri dove c’era un brufolo, più frequenti sulle pelli olivastre e scure. Schiacciarli li peggiora.",
+  "Slide 5 di 7. 03, gli ormoni. Chiazze simmetriche su guance, fronte e labbro superiore, in gravidanza o con la pillola. È il melasma: va riconosciuto da un medico, e torna facilmente.",
+  "Slide 6 di 7. Prima del siero, il solare. I raggi UVA passano le nuvole e i vetri e riaccendono la melanina ogni giorno: un SPF 50 tutte le mattine, tutto l’anno. Eucerin Sun Pigment Control, SPF 50 con thiamidol, 50 ml, 16,30 €.",
+  "Slide 7 di 7. Quando dal dermatologo: una macchia che cambia forma, colore o dimensione va vista subito, anche se ha bordi irregolari o più colori, se sanguina o prude. In gravidanza e allattamento chiedi al medico prima di un antimacchia. Che pelle hai? Il test dura tre minuti, è gratis. skinmatch.it."
+ ],
+ "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.\n\nNanni, 12/12/2026: sostituisce il video sui fototipi del 3/1 (saltato, ripeteva il video del 15/12). Carosello a panorama senza voce (scelta C2 del PO): la macchia nasce a cavallo fra la slide 1 e la 2, le tre origini corrono su una linea sotto le slide 3-5, il disco scuro della chiusura entra già nella 6. Testi dalla Rivista «macchie-scure-viso». Prezzo dalla scheda viva del 12/12 (Eucerin Sun Pigment Control SPF 50, 50 ml, 16,30 €), da ricontrollare prima dell’uscita. Sorgente: scripts/social/video/carosello-macchie/panorama.html. Testo scritto da Nanni nella voce di Mattia.",
+ "sofia": "Rileggere le tre origini e la slide «quando dal dermatologo» (sono le frasi della guida «macchie-scure-viso»)."
+}

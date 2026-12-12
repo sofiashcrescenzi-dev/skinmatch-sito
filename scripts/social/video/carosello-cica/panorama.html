@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- SKINMATCH · «CICA NON È UN INGREDIENTE» (carosello del 4/1/2027, 18:30; Nanni, 12/12/2026).
+     Sostituisce il carosello sui fototipi del 4/1 (saltato: ripeteva il video del 15/12). Senza voce (scelta C2 del PO).
+     Testi dalla Rivista «centella-asiatica», già riletta da Sofia: nessun contenuto medico nuovo.
+     Idea: la parola scritta sul barattolo, smontata. «CICA» enorme nella prima slide continua nella seconda e diventa
+     «CICATRICE»; poi la lista dell'INCI, dove conta il posto; il flacone vero a cavallo fra la 5 e la 6; il disco scuro
+     della chiusura entra già nella 6. Nessun disegno della pianta: le foto stock trovate erano di un'altra pianta.
+     Prezzo dalla scheda viva di skinmatch.it il 12/12 (Skin1004 Centella Ampoule, 100 ml, 30,00 €), nessuna data.
+     Render: node scripts/social/carosello-panorama.mjs scripts/social/video/carosello-cica public/social/<cartella> -->
+<html lang="it"><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Familjen; src: url('assets/fonts/familjen-grotesk-latin.woff2') format('woff2'); font-weight: 400 700; }
+@font-face { font-family: Inclusive; src: url('assets/fonts/inclusive-sans-latin.woff2') format('woff2'); font-weight: 300 700; }
+:root { --cacao: #2E1C15; --latte: #FAF6F4; --I: #F6DDCC; --II: #EBC3A6; --III: #D29E78; --IV: #A8714E; --V: #7B4B33; --VI: #4A2C1F; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 7560px; height: 1350px; background: var(--latte); position: relative; overflow: hidden; color: var(--cacao); }
+.a { position: absolute; }
+.t { font-family: Familjen, sans-serif; font-weight: 700; letter-spacing: -0.03em; line-height: 0.98; }
+.s { font-family: Inclusive, sans-serif; font-weight: 400; line-height: 1.32; }
+.k { font-family: Familjen, sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--V); }
+.piede { position: absolute; top: 1240px; width: 900px; display: flex; align-items: center; justify-content: space-between; font-family: Familjen, sans-serif; font-weight: 700; font-size: 34px; }
+.piede span.n { font-size: 28px; font-weight: 600; opacity: .7; }
+.marchio { display: flex; align-items: center; gap: 14px; }
+.inci { font-family: Inclusive, sans-serif; font-size: 40px; padding: 22px 0; border-top: 2px solid rgba(46,28,21,.18); display: flex; justify-content: space-between; align-items: baseline; gap: 30px; }
+.inci b { font-family: Familjen, sans-serif; font-weight: 700; font-size: 46px; letter-spacing: -0.01em; }
+.inci span { font-size: 30px; color: var(--V); text-align: right; }
+.riga { height: 26px; border-radius: 13px; background: rgba(46,28,21,.13); margin-top: 22px; }
+</style></head>
+<body data-slide="7">
+
+<!-- LA PAROLA: CICA nella prima slide, CICATRICE nella seconda -->
+<div class="a t" id="parola" style="left:70px;top:620px;font-size:470px;letter-spacing:-0.06em;line-height:1;white-space:nowrap">
+  <span style="color:var(--IV)">CICA</span><span style="color:transparent;-webkit-text-stroke:5px var(--IV)">TRICE</span>
+</div>
+
+<!-- 1 · IL GANCIO -->
+<div class="a k" style="left:90px;top:120px">Lo leggi sul barattolo</div>
+<div class="a t" style="left:84px;top:178px;width:920px;font-size:132px">«Cica» non è<br>un ingrediente.</div>
+<div class="a s" style="left:90px;top:480px;width:760px;font-size:40px">È scritto in grande su creme e sieri lenitivi. Ma nell'elenco degli ingredienti non lo trovi.</div>
+<div class="piede" style="left:90px"><div class="marchio"></div><span class="n">1/7 →</span></div>
+
+<!-- 2 · VIENE DA CICATRICE -->
+<div class="a k" style="left:1170px;top:120px">Da dove viene</div>
+<div class="a t" style="left:1164px;top:178px;width:900px;font-size:104px">Viene da<br><span style="color:var(--IV)">cicatrice.</span></div>
+<div class="a s" style="left:1170px;top:420px;width:820px;font-size:40px">È un nome commerciale: le marche lo usano per le loro linee lenitive. Non sempre dentro c'è molta centella. A volte il lavoro lo fanno il pantenolo, lo zinco o le ceramidi.</div>
+<div class="piede" style="left:1170px"><div class="marchio"></div><span class="n">2/7 →</span></div>
+
+<!-- LA MEZZALUNA DEL MARCHIO: a cavallo fra la 2 e la 3 -->
+<svg class="a" style="left:1760px;top:1000px" width="800" height="820" viewBox="0 0 800 820"><path d="M390 0 A380 380 0 0 0 390 760 Z" fill="#D29E78"/><path d="M410 50 A380 380 0 0 1 410 810 Z" fill="#EBC3A6"/></svg>
+
+<!-- 3 · LA PIANTA VERA -->
+<div class="a k" style="left:2250px;top:120px">Cosa c'è davvero</div>
+<div class="a t" style="left:2244px;top:178px;width:900px;font-size:96px">La pianta è la<br><span style="color:var(--IV)">centella asiatica.</span></div>
+<div class="a s" style="left:2250px;top:420px;width:820px;font-size:40px">Cresce nelle zone umide dell'Asia e dell'Africa. In India e in Cina si usa da secoli sulle ferite.</div>
+<div class="a" style="left:2560px;top:700px;width:660px">
+  <div class="s" style="font-size:32px;color:var(--V);margin-bottom:22px">Alla pelle servono quattro sostanze della foglia:</div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px">
+    <span class="t" style="font-size:42px;background:var(--cacao);color:var(--latte);padding:16px 26px;border-radius:60px">madecassoside</span>
+    <span class="t" style="font-size:42px;background:var(--cacao);color:var(--latte);padding:16px 26px;border-radius:60px">asiaticoside</span>
+    <span class="t" style="font-size:42px;background:var(--cacao);color:var(--latte);padding:16px 26px;border-radius:60px">acido madecassico</span>
+    <span class="t" style="font-size:42px;background:var(--cacao);color:var(--latte);padding:16px 26px;border-radius:60px">acido asiatico</span>
+  </div>
+</div>
+<div class="piede" style="left:2250px"><div class="marchio"></div><span class="n">3/7 →</span></div>
+
+<!-- 4 · I NOMI NELL'INCI -->
+<div class="a k" style="left:3330px;top:120px">Nell'INCI cerca</div>
+<div class="a t" style="left:3324px;top:178px;width:900px;font-size:96px">I nomi veri<br><span style="color:var(--IV)">sull'etichetta.</span></div>
+<div class="a" style="left:3330px;top:470px;width:900px">
+  <div class="inci"><b>Centella Asiatica Extract</b><span>l'estratto</span></div>
+  <div class="inci"><b>Centella Asiatica Leaf Extract</b><span>l'estratto</span></div>
+  <div class="inci"><b>Centella Asiatica Leaf Water</b><span>l'acqua delle foglie, più leggera</span></div>
+  <div class="inci"><b>Madecassoside, Asiaticoside,<br>Asiatic Acid, Madecassic Acid</b><span>le singole molecole</span></div>
+</div>
+<div class="piede" style="left:3330px"><div class="marchio"></div><span class="n">4/7 →</span></div>
+
+<!-- 5 · CONTA IL POSTO -->
+<div class="a k" style="left:4410px;top:120px">Poi guarda il posto</div>
+<div class="a t" style="left:4404px;top:178px;width:900px;font-size:96px">Più è in alto,<br><span style="color:var(--IV)">più ce n'è.</span></div>
+<div class="a s" style="left:4410px;top:420px;width:640px;font-size:36px">Se compare solo in fondo, dopo i conservanti, è lì per il nome in etichetta più che per la pelle.</div>
+<div class="a" style="left:4410px;top:690px;width:640px">
+  <div style="display:flex;align-items:center;gap:20px;height:44px"><span class="t" style="font-size:40px;width:64px">1°</span></div>
+  <div style="padding-left:84px"><div class="riga" style="width:92%"></div><div class="riga" style="width:80%"></div><div class="riga" style="width:86%"></div><div class="riga" style="width:62%"></div></div>
+  <div style="display:flex;align-items:center;gap:20px;margin-top:26px"><span style="width:64px"></span><div style="flex:1;height:26px;border-radius:13px;border:2px dashed rgba(46,28,21,.4);font:500 22px Inclusive;color:var(--V);display:flex;align-items:center;padding-left:14px">conservanti</div></div>
+  <div style="display:flex;align-items:center;gap:20px;margin-top:26px"><span class="s" style="font-size:28px;width:64px;color:var(--V)">in<br>fondo</span><div style="width:46%;height:26px;border-radius:13px;background:var(--II)"></div></div>
+</div>
+<div class="piede" style="left:4410px"><div class="marchio"></div><span class="n">5/7 →</span></div>
+
+<!-- LA BARRA DELLA CENTELLA AL PRIMO POSTO: dalla lista della slide 5 fino al flacone della 6 -->
+<div class="a" style="left:4494px;top:690px;width:1030px;height:44px;border-radius:22px;background:var(--IV);color:var(--latte);font:700 28px Familjen;display:flex;align-items:center;padding-left:22px">centella</div>
+<div class="a" style="left:5110px;top:330px;width:900px;height:900px;background:url('assets/skin1004-centella-ampoule.jpg') center/900px 900px no-repeat;mix-blend-mode:multiply"></div>
+
+<!-- 6 · UN ESEMPIO -->
+<div class="a k" style="left:5490px;top:120px">Un esempio</div>
+<div class="a t" style="left:5484px;top:178px;width:620px;font-size:84px">Qui l'estratto è <span style="color:var(--IV)">al primo posto.</span></div>
+<div class="a s" style="left:5730px;top:560px;width:440px;font-size:36px">Una formula di pochissimi ingredienti, leggera, per ogni tipo di pelle.</div>
+<div class="a" style="left:5730px;top:880px;width:440px">
+  <div class="s" style="font-size:28px;color:var(--V)">Skin1004 Centella Ampoule</div>
+  <div class="s" style="font-size:28px;margin-top:6px">100 ml</div>
+  <div class="t" style="font-size:72px;margin-top:16px">30,00 €</div>
+</div>
+<div class="piede" style="left:5490px;width:640px"><div class="marchio"></div><span class="n">6/7 →</span></div>
+
+<!-- IL DISCO SCURO: entra dalla slide 6 e diventa lo sfondo della 7 -->
+<div class="a" style="left:6200px;top:-325px;width:2000px;height:2000px;border-radius:50%;background:var(--cacao)"></div>
+
+<!-- 7 · COSA NON FA E LA FIRMA -->
+<div class="a k" style="left:6570px;top:120px;color:var(--II)">Da sapere</div>
+<div class="a t" style="left:6564px;top:178px;width:900px;font-size:84px;color:var(--latte)">Calma la pelle.<br><span style="color:var(--II)">Non cura</span> la rosacea né la dermatite.</div>
+<div class="a s" style="left:6570px;top:470px;width:860px;font-size:36px;color:#D9C8BE">Gli studi sono pochi e piccoli, ma vanno nella stessa direzione: più idratazione, meno acqua persa. Se il rossore non passa, è una domanda da fare al medico.</div>
+<div class="a" style="left:6570px;top:800px;width:880px">
+  <div class="t" style="font-size:84px;color:var(--latte)">Che pelle hai?</div>
+  <div class="s" style="font-size:38px;margin-top:20px;color:#D9C8BE">Il test dura tre minuti, è gratis.</div>
+</div>
+<div class="a" style="left:6570px;top:1110px;width:360px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;height:16px"><i style="background:var(--I);border-radius:8px"></i><i style="background:var(--II);border-radius:8px"></i><i style="background:var(--III);border-radius:8px"></i><i style="background:var(--IV);border-radius:8px"></i><i style="background:var(--V);border-radius:8px"></i><i style="background:var(--VI);border-radius:8px;outline:2px solid #66574F"></i></div>
+<div class="piede" style="left:6570px;color:var(--latte)"><div class="marchio chiaro"></div><span class="n" style="color:var(--II);opacity:1">skinmatch.it</span></div>
+
+<script>
+const segno = (sx, dx) => `<svg width="44" height="42" viewBox="-1 -75.79 86 83"><path d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="${sx}"/><path d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="${dx}"/></svg>`;
+document.querySelectorAll('.marchio').forEach((m) => {
+  const chiaro = m.classList.contains('chiaro');
+  m.innerHTML = segno(chiaro ? '#EBC3A6' : '#7B4B33', '#A8714E') + `<span>skinmatch</span>`;
+});
+</script>
+</body></html>

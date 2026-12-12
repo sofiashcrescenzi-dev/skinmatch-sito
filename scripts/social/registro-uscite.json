@@ -1,6 +1,6 @@
 {
  "_nota": "Registro Skinmatch (sola lettura). Lo stesso oggetto o tema non torna prima di 60 giorni.",
- "aggiornato": "2026-12-12T10:22",
+ "aggiornato": "2026-12-12T13:49",
  "regola_giorni": 60,
  "uscite": [
   {
@@ -309,10 +309,22 @@
    "data": "2027-01-03",
    "ora": "11:00",
    "formato": "video",
-   "titolo": "I sei fototipi: la scala del 1975 che usiamo ancora",
+   "titolo": "I fototipi: nel 1975 erano quattro, poi sei",
    "tema": "fototipi-1975",
    "oggetto_o_categoria": "Routine e metodo",
    "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2027-01-03-macchie-scure-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-03",
+   "ora": "11:00",
+   "formato": "carosello",
+   "titolo": "Le macchie scure hanno tre origini",
+   "tema": "macchie-scure-carosello",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/macchie-scure-viso",
    "fonte": "social-post.json"
   },
   {
@@ -325,6 +337,18 @@
    "tema": "fototipi-1975-carosello",
    "oggetto_o_categoria": "Routine e metodo",
    "pagina": "/test?percorso=viso",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2027-01-04-cica-carosello",
+   "marchio": "skinmatch",
+   "data": "2027-01-04",
+   "ora": "18:30",
+   "formato": "carosello",
+   "titolo": "«Cica» non è un ingrediente",
+   "tema": "cica-carosello",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/centella-asiatica",
    "fonte": "social-post.json"
   },
   {

@@ -1,0 +1,42 @@
+{
+ "id": "skinmatch-2027-01-04-cica-carosello",
+ "data": "2027-01-04",
+ "ora": "18:30",
+ "tipo": "carosello",
+ "titolo": "«Cica» non è un ingrediente",
+ "slug": "cica-carosello",
+ "pagina": "/rivista/centella-asiatica",
+ "base": "/social/2027-01-04-cica-carosello",
+ "copertina": "copertina.jpg",
+ "file": [
+  "01.png",
+  "02.png",
+  "03.png",
+  "04.png",
+  "05.png",
+  "06.png",
+  "07.png"
+ ],
+ "didascalie": {
+  "instagram": "🌿 «Cica» è scritto in grande sul barattolo. Nell'elenco degli ingredienti però non lo trovi: viene da cicatrice, ed è un nome commerciale.\n\nLa pianta vera è la centella asiatica. Nell'INCI cerca questi nomi:\n• Centella Asiatica Extract o Leaf Extract, l'estratto\n• Centella Asiatica Leaf Water, l'acqua delle foglie\n• Madecassoside, Asiaticoside, Asiatic Acid, Madecassic Acid\n\nPoi guarda il posto 👀 Più è in alto, più ce n'è. Se è in fondo, dopo i conservanti, è lì per il nome in etichetta.\n\nCalma la pelle, ma non cura la rosacea né la dermatite: se il rossore non passa, chiedi al medico.\n\n📩 Salvalo per la prossima volta che vedi «cica» su uno scaffale.\n\n#centella #skincareitalia #routineviso #skincaretips #inci",
+  "tiktok": "🌿 «Cica» non è un ingrediente: viene da cicatrice. Ecco quali nomi cercare davvero nell'INCI, e perché conta il posto.\n\n#centella #skincareitalia #routineviso #skincaretips #inci"
+ },
+ "hashtag": [
+  "#centella",
+  "#skincareitalia",
+  "#routineviso",
+  "#skincaretips",
+  "#inci"
+ ],
+ "alt": [
+  "Slide 1 di 7. «Cica» non è un ingrediente. È scritto in grande su creme e sieri lenitivi, ma nell’elenco degli ingredienti non lo trovi. In basso la parola CICA, enorme.",
+  "Slide 2 di 7. La parola continua e diventa CICATRICE. Viene da cicatrice: è un nome commerciale delle linee lenitive. Non sempre dentro c’è molta centella; a volte il lavoro lo fanno il pantenolo, lo zinco o le ceramidi.",
+  "Slide 3 di 7. La pianta è la centella asiatica: cresce nelle zone umide dell’Asia e dell’Africa, in India e in Cina si usa da secoli sulle ferite. Alla pelle servono quattro sostanze della foglia: madecassoside, asiaticoside, acido madecassico, acido asiatico.",
+  "Slide 4 di 7. I nomi veri sull’etichetta: Centella Asiatica Extract e Centella Asiatica Leaf Extract, l’estratto; Centella Asiatica Leaf Water, l’acqua delle foglie, più leggera; Madecassoside, Asiaticoside, Asiatic Acid, Madecassic Acid, le singole molecole.",
+  "Slide 5 di 7. Più è in alto, più ce n’è. Se compare solo in fondo, dopo i conservanti, è lì per il nome in etichetta più che per la pelle. Uno schema della lista: la centella al primo posto, poi gli altri ingredienti, i conservanti e in fondo.",
+  "Slide 6 di 7. Un esempio: qui l’estratto è al primo posto. Una formula di pochissimi ingredienti, leggera, per ogni tipo di pelle. Skin1004 Centella Ampoule, 100 ml, 30,00 €.",
+  "Slide 7 di 7. Calma la pelle, non cura la rosacea né la dermatite. Gli studi sono pochi e piccoli, ma vanno nella stessa direzione: più idratazione, meno acqua persa. Se il rossore non passa, è una domanda da fare al medico. Che pelle hai? Il test dura tre minuti, è gratis. skinmatch.it."
+ ],
+ "note": "Instagram e Threads: carosello. TikTok: modalità foto, con un brano strumentale tranquillo dall’app.\n\nNanni, 12/12/2026: sostituisce il carosello sui fototipi del 4/1 (saltato, ripeteva il video del 15/12). Carosello a panorama senza voce (scelta C2 del PO): «CICA» nella prima slide diventa «CICATRICE» nella seconda, il segno del marchio spezzato sul bordo fra la 2 e la 3, la barra della centella al primo posto arriva fino al flacone. Testi dalla Rivista «centella-asiatica». Niente foto della pianta: quelle stock trovate erano di un’altra pianta (foglie peltate, Hydrocotyle). Prezzo dalla scheda viva del 12/12 (Skin1004 Centella Ampoule, 100 ml, 30,00 €), da ricontrollare prima dell’uscita. Sorgente: scripts/social/video/carosello-cica/panorama.html. Testo scritto da Nanni nella voce di Mattia.",
+ "sofia": "Rileggere «non cura la rosacea né la dermatite» e i nomi INCI (sono quelli della guida «centella-asiatica»)."
+}
