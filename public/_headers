@@ -8,3 +8,10 @@
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+# I caratteri del marchio per il widget degli assistenti (13/12/2026, worker/mcp-widget.js). ChatGPT e Claude aprono il
+# widget in una cornice su un loro dominio, e un carattere preso da un altro dominio si carica solo con questo permesso.
+# Vale solo per questa cartella (tre file .woff2, copie di src/app/fonts): il resto del sito non cambia.
+/brand/caratteri/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=604800

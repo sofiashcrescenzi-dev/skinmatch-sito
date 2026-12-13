@@ -8,6 +8,11 @@
 // Dal 13/12/2026 (Federico: «anche registrare, importantissimo») conta anche COSA chiedono (mcp_domande): filtri, attivi,
 // biotipi, parole cercate, ricerche senza risultati e l'app che si collega. Solo valori ripuliti e contati per giorno:
 // mai il testo libero di biotipi_da_segni, mai IP o sessioni (vedi annota, più sotto).
+// Dal 13/12/2026 (Federico: «fallo il widget skinmatch») cerca_prodotti, biotipo, biotipi_da_segni e test_skinmatch hanno
+// anche un'interfaccia per ChatGPT e Claude (MCP Apps): la risorsa ui:// sta in mcp-widget.js e legge lo structuredContent.
+// Il testo delle risposte resta identico: i client senza interfaccia ignorano _meta e leggono quello.
+
+import { WIDGET, WIDGET_META, WIDGET_HTML } from './mcp-widget.js';
 
 const PROTOCOLLI = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const SERVER = { name: 'skinmatch', title: 'Skinmatch', version: '1.0.0', websiteUrl: 'https://skinmatch.it' };
@@ -34,6 +39,9 @@ async function dati(env, file) {
 
 // ── GLI STRUMENTI ─────────────────────────────────────────────────────────────────────────────────────────────────
 const SOLO_LETTURA = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+// lo strumento che si mostra col widget: resourceUri è lo standard (ChatGPT e Claude); le due frasi di stato le usa solo
+// ChatGPT mentre lo strumento lavora (al massimo 64 caratteri), gli altri le ignorano
+const conWidget = (lavora, fatto) => ({ ui: { resourceUri: WIDGET.uri }, 'openai/toolInvocation/invoking': lavora, 'openai/toolInvocation/invoked': fatto });
 const STRUMENTI = [
   {
     name: 'cerca_prodotti', title: 'Cerca prodotti',
@@ -48,12 +56,14 @@ const STRUMENTI = [
       limite: { type: 'integer', minimum: 1, maximum: 20, default: 8, description: 'Quanti prodotti restituire (da 1 a 20)' },
     } },
     annotations: SOLO_LETTURA,
+    _meta: conWidget('Cerco nel catalogo di Skinmatch…', 'Ecco i prodotti'),
   },
   {
     name: 'biotipo', title: 'Leggi un biotipo',
     description: 'Il profilo completo di un biotipo di Skinmatch: descrizione, come si riconosce, cosa cercare e cosa evitare negli ingredienti, il consiglio del medico (se rivisto) e i prodotti scelti. Accetta l\'id o il nome.',
     inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Id o nome del biotipo (es. pelle-mista, «pelle secca»)' } }, required: ['id'] },
     annotations: SOLO_LETTURA,
+    _meta: conWidget('Apro il biotipo…', 'Ecco il biotipo'),
   },
   {
     name: 'elenca_biotipi', title: 'Elenca i biotipi',
@@ -66,6 +76,7 @@ const STRUMENTI = [
     description: 'Dai segni descritti da una persona (es. «pelle che tira dopo la doccia e si arrossa col freddo») stima i biotipi più vicini confrontando le parole con le caratteristiche di ogni biotipo. È una stima, non il test: per un risultato vero manda la persona a https://skinmatch.it/test.',
     inputSchema: { type: 'object', properties: { descrizione: { type: 'string', description: 'Come appare la pelle o il cuoio capelluto, con parole semplici (es. «lucida sul naso, tira sulle guance»)' }, area: { type: 'string', enum: ['pelle', 'cute', 'integrazione'], description: 'L\'area da considerare; senza, tutte' } }, required: ['descrizione'] },
     annotations: SOLO_LETTURA,
+    _meta: conWidget('Confronto i segni con i biotipi…', 'Ecco la stima'),
   },
   {
     name: 'ingrediente', title: 'Spiega un ingrediente',
@@ -84,6 +95,7 @@ const STRUMENTI = [
     description: 'Come funziona il test di Skinmatch (gratuito, senza registrazione) e il link per farlo: è il modo per avere un biotipo e una routine personali.',
     inputSchema: { type: 'object', properties: {} },
     annotations: SOLO_LETTURA,
+    _meta: conWidget('Preparo il test…', 'Ecco il test'),
   },
 ];
 
@@ -139,7 +151,8 @@ async function esegui(env, nome, a = {}) {
     const tutti = await dati(env, 'prodotti.json');
     const prodotti = b.prodotti.map((id) => tutti.find((p) => p.id === id)).filter(Boolean);
     const testo = `# ${b.titolo}\n${b.motto}\n\n${b.descrizione}\n\nCome si riconosce:\n${b.caratteristiche.map((x) => `- ${x}`).join('\n')}\n\nCosa cercare:\n${b.cerca.map((x) => `- ${x}`).join('\n')}\n\nCosa evitare:\n${b.evita.map((x) => `- ${x}`).join('\n')}${b.consiglio_medico ? `\n\nIl consiglio del medico (rivisto da Sofia Crescenzi):\n${b.consiglio_medico}` : ''}${prodotti.length ? `\n\nProdotti scelti da Skinmatch:\n${prodotti.map((p) => `- ${riassuntoProdotto(p)}`).join('\n')}` : ''}\n\nPagina: ${conUtm(b.url)} · Per un risultato personale: ${conUtm('https://skinmatch.it/test')}`;
-    return uscita(testo, { ...b, url: conUtm(b.url), prodotti: prodotti.map((p) => ({ ...p, url: conUtm(p.url) })) });
+    // test: il link al test per il widget (il testo lo ha già in fondo)
+    return uscita(testo, { ...b, url: conUtm(b.url), prodotti: prodotti.map((p) => ({ ...p, url: conUtm(p.url) })), test: conUtm('https://skinmatch.it/test') });
   }
   if (nome === 'elenca_biotipi') {
     const biotipi = (await dati(env, 'biotipi.json')).filter((b) => !a.area || b.area === a.area);
@@ -193,6 +206,11 @@ const CORS = {
   'access-control-allow-headers': 'content-type, accept, mcp-protocol-version, mcp-session-id, authorization',
   'access-control-expose-headers': 'mcp-session-id, mcp-protocol-version',
 };
+// le capacità del server, uguali nell'handshake e nella scheda pubblica: strumenti, la risorsa del widget e l'estensione
+// MCP Apps (io.modelcontextprotocol/ui), dichiarata in capabilities.extensions come chiede la negoziazione delle estensioni
+const CAPACITA = { tools: { listChanged: false }, resources: { listChanged: false }, extensions: { 'io.modelcontextprotocol/ui': {} } };
+const RISORSA = { ...WIDGET, _meta: WIDGET_META };
+
 const risposta = (dati, stato = 200) => new Response(dati === null ? null : JSON.stringify(dati), { status: stato, headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 
 function conta(env, ctx, strumento) {
@@ -266,11 +284,16 @@ async function messaggio(env, ctx, m) {
       const chiesto = m.params?.protocolVersion;
       conta(env, ctx, 'initialize');
       annota(env, ctx, 'initialize', [['cliente', pulito(m.params?.clientInfo?.name, 30) || 'senza nome']]);
-      return ok({ protocolVersion: PROTOCOLLI.includes(chiesto) ? chiesto : PROTOCOLLI[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER, instructions: ISTRUZIONI });
+      return ok({ protocolVersion: PROTOCOLLI.includes(chiesto) ? chiesto : PROTOCOLLI[0], capabilities: CAPACITA, serverInfo: SERVER, instructions: ISTRUZIONI });
     }
     case 'ping': return ok({});
     case 'tools/list': return ok({ tools: STRUMENTI });
-    case 'resources/list': return ok({ resources: [] });
+    case 'resources/list': return ok({ resources: [RISORSA] });
+    case 'resources/read': {
+      // l'unica risorsa è il widget; un altro indirizzo è «risorsa non trovata» (-32002, specifica MCP)
+      if (m.params?.uri !== WIDGET.uri) return errore(-32002, `Risorsa non trovata: ${String(m.params?.uri || '').slice(0, 120)}`);
+      return ok({ contents: [{ uri: WIDGET.uri, mimeType: WIDGET.mimeType, text: WIDGET_HTML, _meta: WIDGET_META }] });
+    }
     case 'resources/templates/list': return ok({ resourceTemplates: [] });
     case 'prompts/list': return ok({ prompts: [] });
     case 'tools/call': {
@@ -321,7 +344,7 @@ export function schedaServer() {
     $schema: 'https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json',
     ...SERVER, description: 'Biotipi di pelle e cuoio capelluto, prodotti con INCI e prezzi, glossario degli ingredienti e articoli di Skinmatch.',
     remotes: [{ type: 'streamable-http', url: 'https://skinmatch.it/mcp' }],
-    authentication: { required: false }, capabilities: { tools: { listChanged: false } },
+    authentication: { required: false }, capabilities: CAPACITA,
     tools: STRUMENTI.map(({ name, title, description }) => ({ name, title, description })),
     documentation: 'https://skinmatch.it/llms.txt', contact: 'info@skinmatch.it',
   }, null, 1), { headers: { ...CORS, 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
