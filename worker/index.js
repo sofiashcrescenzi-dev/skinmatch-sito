@@ -518,14 +518,16 @@ async function admin(req, env, url, email, ctx) {
     const giorni = { '7g': 7, '30g': 30, '90g': 90 }[q.get('periodo')] || 30;
     const da = new Date(Date.now() - giorni * 864e5).toISOString().slice(0, 10);
     const vuoto = () => [];
-    const [perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni] = await Promise.all([
+    const [perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande] = await Promise.all([
       tutti('SELECT robot, tipo, SUM(n) AS n FROM ia_visite WHERE giorno >= ?1 GROUP BY robot, tipo ORDER BY n DESC', da).catch(vuoto),
       tutti("SELECT sezione, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 GROUP BY sezione ORDER BY citazioni DESC, tutte DESC", da).catch(vuoto),
       tutti("SELECT giorno, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(CASE WHEN tipo <> 'utente' THEN n ELSE 0 END) AS letture FROM ia_visite WHERE giorno >= ?1 GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
       tutti("SELECT strumento, SUM(n) AS n FROM mcp_chiamate WHERE giorno >= ?1 AND strumento <> 'initialize' GROUP BY strumento ORDER BY n DESC", da).catch(vuoto),
       tutti("SELECT giorno, SUM(CASE WHEN strumento = 'initialize' THEN n ELSE 0 END) AS collegamenti, SUM(CASE WHEN strumento <> 'initialize' THEN n ELSE 0 END) AS chiamate FROM mcp_chiamate WHERE giorno >= ?1 GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
+      // cosa chiedono (13/12/2026): i valori più frequenti per strumento e campo; prima del deploy la tabella può non esserci
+      tutti('SELECT strumento, campo, valore, SUM(n) AS n FROM mcp_domande WHERE giorno >= ?1 GROUP BY strumento, campo, valore ORDER BY n DESC LIMIT 400', da).catch(vuoto),
     ]);
-    return json({ giorni, da, perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni });
+    return json({ giorni, da, perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande });
   }
 
   if (via === 'traffico') {

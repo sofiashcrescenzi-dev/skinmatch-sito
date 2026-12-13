@@ -107,6 +107,10 @@ CREATE TABLE IF NOT EXISTS social_video (piattaforma TEXT, id TEXT, account TEXT
 
 -- IL SERVER MCP (19/11/2026, worker/mcp.js su /mcp): quante chiamate al giorno per strumento, senza dati delle persone
 CREATE TABLE IF NOT EXISTS mcp_chiamate (giorno TEXT NOT NULL, strumento TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (giorno, strumento));
+-- COSA CHIEDONO GLI ASSISTENTI AL SERVER MCP (13/12/2026, Federico: «anche registrare, importantissimo»). Solo conteggi per
+-- giorno: lo strumento, il campo (categoria, attivo, biotipo, parola, senza_risultati, cliente…) e il valore ripulito.
+-- Mai il testo libero di biotipi_da_segni (lì si conta solo il biotipo stimato), mai IP, sessioni o altro che porti a una persona.
+CREATE TABLE IF NOT EXISTS mcp_domande (giorno TEXT NOT NULL, strumento TEXT NOT NULL, campo TEXT NOT NULL, valore TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (giorno, strumento, campo, valore));
 
 -- LE VISITE DEGLI ASSISTENTI (19/11/2026, contaIa in worker/index.js): per giorno, robot delle IA, tipo (utente = apre la
 -- pagina mentre risponde a una persona, cioè una citazione; ricerca; addestramento) e sezione del sito. Niente IP.

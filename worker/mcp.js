@@ -5,6 +5,9 @@
 // ⚠️ Il test vero resta sul sito: qui biotipi_da_segni dà solo una stima dalle parole, e lo dice.
 // I link escono con utm_source=mcp: in Visibilità e Traffico si vede quanta gente arriva dagli assistenti.
 // Ogni chiamata conta una riga in D1 (mcp_chiamate: giorno, strumento, n), senza dati delle persone.
+// Dal 13/12/2026 (Federico: «anche registrare, importantissimo») conta anche COSA chiedono (mcp_domande): filtri, attivi,
+// biotipi, parole cercate, ricerche senza risultati e l'app che si collega. Solo valori ripuliti e contati per giorno:
+// mai il testo libero di biotipi_da_segni, mai IP o sessioni (vedi annota, più sotto).
 
 const PROTOCOLLI = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const SERVER = { name: 'skinmatch', title: 'Skinmatch', version: '1.0.0', websiteUrl: 'https://skinmatch.it' };
@@ -199,6 +202,59 @@ function conta(env, ctx, strumento) {
     .bind(giorno, strumento).run().catch(() => {}));
 }
 
+// ── COSA CHIEDONO (13/12/2026) ────────────────────────────────────────────────────────────────────────────────────
+// Ogni valore passa da pulito(): minuscolo, senza accenti, solo lettere, cifre, spazio, % e trattino, al massimo 40 caratteri.
+// Le parole libere (testo di cerca_prodotti e articoli) si contano una per una, senza le parole vuote, al massimo 6.
+const pulito = (v, max = 40) => norm(v).replace(/[^a-z0-9% -]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+const PAROLE_VUOTE = new Set([...VUOTE, 'gli', 'le', 'lo', 'il', 'la', 'un', 'uno', 'di', 'da', 'in', 'su', 'tra', 'fra', 'piu', 'meno',
+  'the', 'and', 'for', 'with', 'per', 'tipo', 'prodotto', 'prodotti', 'migliore', 'migliori', 'buono', 'buona', 'consiglio', 'consigli', 'senza']);
+const paroleCercate = (testo) => [...new Set(parole(testo).filter((w) => w.length <= 24 && !PAROLE_VUOTE.has(w)))].slice(0, 6);
+function fasciaPrezzo(n) {
+  if (typeof n !== 'number' || !isFinite(n)) return '';
+  return n <= 10 ? 'fino a 10' : n <= 20 ? 'fino a 20' : n <= 30 ? 'fino a 30' : n <= 50 ? 'fino a 50' : 'oltre 50';   // euro
+}
+
+function vociDellaDomanda(nome, a = {}, r = {}) {
+  const v = [];
+  const metti = (campo, valore) => { const x = pulito(valore); if (x) v.push([campo, x]); };
+  const sc = r.structuredContent || {};
+  if (nome === 'cerca_prodotti') {
+    metti('categoria', a.categoria);
+    if (a.biotipo) metti('biotipo', a.biotipo);
+    metti('attivo', a.attivo);
+    if (Array.isArray(a.senza)) a.senza.forEach((x) => metti('senza', x));
+    metti('prezzo', fasciaPrezzo(a.prezzo_max));
+    const ww = a.testo ? paroleCercate(a.testo) : [];
+    ww.forEach((w) => metti('parola', w));
+    // senza risultati (anche il biotipo che non esiste): è la cosa più utile, dice cosa manca nel catalogo
+    if (sc.totale === 0 || !r.structuredContent) v.push(['senza_risultati', pulito([ww.join(' '), a.categoria, a.attivo, a.biotipo].filter(Boolean).join(' - ') || 'solo filtri', 80)]);
+  } else if (nome === 'biotipo') {
+    if (sc.id) metti('biotipo', sc.id); else metti('non_trovato', a.id);
+  } else if (nome === 'elenca_biotipi') {
+    metti('area', a.area || 'tutte');
+  } else if (nome === 'biotipi_da_segni') {
+    // ⚠️ la descrizione è di una persona: non si salva. Si conta solo quale biotipo ne è uscito.
+    metti('area', a.area || 'tutte');
+    if (Array.isArray(sc.biotipi) && sc.biotipi.length) sc.biotipi.forEach((b) => metti('stima', b.id)); else metti('stima', 'nessuno');
+  } else if (nome === 'ingrediente') {
+    metti(sc.termine ? 'ingrediente' : 'fuori_glossario', a.nome);
+  } else if (nome === 'articoli') {
+    metti('biotipo', a.biotipo);
+    metti('termine', a.termine);
+    const ww = a.testo ? paroleCercate(a.testo) : [];
+    ww.forEach((w) => metti('parola', w));
+    if (Array.isArray(sc.articoli) && !sc.articoli.length) v.push(['senza_risultati', pulito([ww.join(' '), a.biotipo, a.termine].filter(Boolean).join(' - ') || 'solo filtri', 80)]);
+  }
+  return v.slice(0, 12);
+}
+
+function annota(env, ctx, strumento, voci) {
+  if (!env.DB || !ctx || !voci.length) return;
+  const giorno = new Date().toISOString().slice(0, 10);
+  const q = env.DB.prepare('INSERT INTO mcp_domande (giorno, strumento, campo, valore, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT (giorno, strumento, campo, valore) DO UPDATE SET n = n + 1');
+  ctx.waitUntil(env.DB.batch(voci.map(([campo, valore]) => q.bind(giorno, strumento, campo, valore))).catch(() => {}));
+}
+
 async function messaggio(env, ctx, m) {
   const id = m && m.id;
   const errore = (code, message) => ({ jsonrpc: '2.0', id: id ?? null, error: { code, message } });
@@ -209,6 +265,7 @@ async function messaggio(env, ctx, m) {
     case 'initialize': {
       const chiesto = m.params?.protocolVersion;
       conta(env, ctx, 'initialize');
+      annota(env, ctx, 'initialize', [['cliente', pulito(m.params?.clientInfo?.name, 30) || 'senza nome']]);
       return ok({ protocolVersion: PROTOCOLLI.includes(chiesto) ? chiesto : PROTOCOLLI[0], capabilities: { tools: { listChanged: false } }, serverInfo: SERVER, instructions: ISTRUZIONI });
     }
     case 'ping': return ok({});
@@ -220,7 +277,12 @@ async function messaggio(env, ctx, m) {
       const nome = m.params?.name;
       if (!STRUMENTI.some((s) => s.name === nome)) return errore(-32602, `Strumento sconosciuto: ${nome}`);
       conta(env, ctx, nome);
-      try { return ok(await esegui(env, nome, m.params?.arguments || {})); }
+      try {
+        const argomenti = m.params?.arguments || {};
+        const r = await esegui(env, nome, argomenti);
+        try { annota(env, ctx, nome, vociDellaDomanda(nome, argomenti, r || {})); } catch { /* il conteggio non deve mai rompere la risposta */ }
+        return ok(r);
+      }
       catch (e) { return ok({ content: [{ type: 'text', text: `Errore: ${String(e && e.message || e)}` }], isError: true }); }
     }
     default: return errore(-32601, `Metodo non supportato: ${m.method}`);

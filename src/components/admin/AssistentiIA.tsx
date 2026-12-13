@@ -12,13 +12,17 @@ import { Colonne, Barre, numero } from './grafici';
 //   dell'assistente (OAI-SearchBot, Claude-SearchBot, PerplexityBot…). «Per l'addestramento» = GPTBot, ClaudeBot, CCBot…
 // · mcp_chiamate: le chiamate al nostro server MCP (skinmatch.it/mcp), per strumento; «initialize» è un collegamento.
 // ⚠️ Il conteggio parte il 19/11/2026: prima di quel giorno è zero perché non si contava, non perché nessuno passava.
+// · mcp_domande (dal 13/12/2026, Federico: «anche registrare, importantissimo»): cosa chiedono gli assistenti al server MCP,
+//   contato per giorno: ricerche senza risultati, parole, attivi, filtri, biotipi e l'app che si collega. Mai il testo libero
+//   delle persone (di biotipi_da_segni si conta solo il biotipo stimato), mai IP o sessioni.
 
 type Robot = { robot: string; tipo: 'utente' | 'ricerca' | 'addestramento'; n: number };
 type Sezione = { sezione: string; citazioni: number; tutte: number };
 type Giorno = { giorno: string; citazioni: number; letture: number };
 type Strumento = { strumento: string; n: number };
 type GiornoMcp = { giorno: string; collegamenti: number; chiamate: number };
-type Dati = { giorni: number; da: string; perRobot: Robot[]; perSezione: Sezione[]; perGiorno: Giorno[]; mcpStrumenti: Strumento[]; mcpGiorni: GiornoMcp[] };
+type Domanda = { strumento: string; campo: string; valore: string; n: number };
+type Dati = { giorni: number; da: string; perRobot: Robot[]; perSezione: Sezione[]; perGiorno: Giorno[]; mcpStrumenti: Strumento[]; mcpGiorni: GiornoMcp[]; mcpDomande?: Domanda[] };
 
 const PERIODI = [['7g', '7 giorni'], ['30g', '30 giorni'], ['90g', '90 giorni']] as const;
 type Periodo = (typeof PERIODI)[number][0];
@@ -35,6 +39,26 @@ const SEZIONI: Record<string, string> = {
   integratori: 'Integratori', 'dati-ia': 'Dati per le IA (json)', '.well-known': 'Scheda del server MCP',
 };
 const sezione = (s: string) => SEZIONI[s] || `/${s}`;
+
+// COSA CHIEDONO: i gruppi del riquadro, ognuno coi campi che raccoglie (vedi vociDellaDomanda in worker/mcp.js)
+const GRUPPI_DOMANDE: { titolo: string; campi: string[]; vuoto: string; nota?: string }[] = [
+  { titolo: 'Ricerche senza risultati', campi: ['senza_risultati', 'non_trovato'], vuoto: 'Nessuna ricerca a vuoto, in questo periodo.', nota: 'Cosa cercavano e non c’era: prodotti o biotipi che mancano.' },
+  { titolo: 'Le parole cercate', campi: ['parola'], vuoto: 'Nessuna parola, in questo periodo.' },
+  { titolo: 'Attivi e ingredienti', campi: ['attivo', 'ingrediente', 'fuori_glossario', 'termine'], vuoto: 'Nessun ingrediente, in questo periodo.' },
+  { titolo: 'Categorie e filtri', campi: ['categoria', 'senza', 'prezzo', 'area'], vuoto: 'Nessun filtro, in questo periodo.' },
+  { titolo: 'Biotipi chiesti e stimati', campi: ['biotipo', 'stima'], vuoto: 'Nessun biotipo, in questo periodo.' },
+  { titolo: 'Da quale app', campi: ['cliente'], vuoto: 'Nessun collegamento, in questo periodo.' },
+];
+const CAMPI: Record<string, string> = {
+  senza_risultati: 'cerca a vuoto', non_trovato: 'biotipo che non esiste', attivo: 'attivo cercato', ingrediente: 'spiegato dal glossario',
+  fuori_glossario: 'non è nel glossario', termine: 'termine negli articoli', categoria: 'categoria', senza: 'senza', prezzo: 'prezzo massimo',
+  area: 'area', biotipo: 'biotipo chiesto', stima: 'stimato da una descrizione', cliente: 'app', parola: 'parola',
+};
+function valoreDomanda(d: Domanda) {
+  if (d.campo === 'prezzo') return `${d.valore} €`;
+  if (d.campo === 'senza') return `senza ${d.valore.replace(/_/g, ' ')}`;
+  return d.valore;
+}
 
 // tutti i giorni del periodo, anche quelli a zero, dal più vecchio a oggi
 function calendario(da: string) {
@@ -128,6 +152,21 @@ export default function AssistentiIA() {
               <div className="carta">
                 <Barre titolo="Gli strumenti MCP più usati" vuoto="Nessuna chiamata agli strumenti, in questo periodo." colore="var(--cacao)"
                   righe={(d.mcpStrumenti || []).map((s) => ({ k: s.strumento, nome: STRUMENTI[s.strumento] || s.strumento, valore: s.n }))} />
+              </div>
+              <h2 className="titolo-3">Cosa chiedono gli assistenti</h2>
+              <p className="piccolo">Dal 13 dicembre 2026. Si contano i filtri, le parole e gli ingredienti che gli assistenti mandano al server MCP, giorno per giorno. Le descrizioni della pelle scritte dalle persone non si salvano: di quelle si conta solo il biotipo che ne esce.</p>
+              <div className="adm-due">
+                {GRUPPI_DOMANDE.map((g) => {
+                  const righe = (d.mcpDomande || []).filter((x) => g.campi.includes(x.campo)).slice(0, 12);
+                  return (
+                    <div className="carta" key={g.titolo}>
+                      <Barre titolo={g.titolo} vuoto={g.vuoto} colore="var(--cacao)"
+                        righe={righe.map((x) => ({ k: `${x.strumento}|${x.campo}|${x.valore}`, nome: valoreDomanda(x), valore: x.n,
+                          sotto: [CAMPI[x.campo] || x.campo, g.campi.length > 1 || x.strumento !== 'cerca_prodotti' ? STRUMENTI[x.strumento] || (x.strumento === 'initialize' ? 'collegamento' : x.strumento) : ''].filter(Boolean).join(' · ') }))} />
+                      {g.nota && <p className="piccolo">{g.nota}</p>}
+                    </div>
+                  );
+                })}
               </div>
             </>
           )}
