@@ -9,6 +9,7 @@ import { BIOTIPI, ARTICOLI, TERMINI, ATTIVI, NOZIONI, CATALOGO, TEST, NOMI_AREA,
 import { PRODOTTI, nelGruppo, indirizzo, euro, negozio, prodottiPer, biotipiPer, type Prodotto } from '@/lib/catalogo';
 import { bisognoPerBiotipo, prodottiDelBisogno, BISOGNI } from '@/lib/integratori';
 import { estesa } from '@/lib/schede';
+import { INDIRIZZO_MCP, PASSI, ESEMPI, COSA_FA, STRUMENTI, PRIVACY_ASSISTENTI } from '@/lib/assistenti';
 
 export const BASE = 'https://skinmatch.it';
 // l'indirizzo markdown di una pagina: / → /md/index.md, /biotipi/atopica → /md/biotipi/atopica.md
@@ -299,11 +300,46 @@ ${m.testo.join('\n\n')}`).join('\n\n')}
 `);
 }
 
+// Skinmatch dentro ChatGPT e Claude (13/12/2026): gli stessi testi della pagina /assistenti
+export function mdAssistenti() {
+  return pulito(`# Skinmatch dentro ChatGPT e Claude
+
+Se usi ChatGPT o Claude puoi collegare Skinmatch: quando chiedi un consiglio sulla pelle, l'assistente cerca nel catalogo di Skinmatch e risponde con prodotti, attivi, cosa non contengono e prezzi dei negozi aggiornati. Gratis, senza account.
+
+Indirizzo del server MCP: ${INDIRIZZO_MCP}
+
+${PASSI.map((a) => `## In ${a.app}
+
+${a.passi.map((p, i) => `${i + 1}. ${p}`).join('\n')}
+
+${a.nota}`).join('\n\n')}
+
+## Cosa fa
+
+${COSA_FA.map(([t, d]) => `- **${t}.** ${d}`).join('\n')}
+
+## Cosa puoi chiedere
+
+${ESEMPI.map((e) => `- «${e}»`).join('\n')}
+
+## Cosa resta uguale
+
+${PRIVACY_ASSISTENTI}
+
+## Per chi sviluppa
+
+Model Context Protocol (Streamable HTTP), sola lettura, senza chiave: ${INDIRIZZO_MCP}. Registro ufficiale: it.skinmatch/skinmatch. Strumenti: ${STRUMENTI.join(', ')}. Le risposte con prodotti e biotipi si mostrano come carta interattiva (MCP Apps).
+
+${NON_DIAGNOSI} ${AFFILIAZIONE}
+`);
+}
+
 // tutte le pagine markdown: percorso del file sotto /md (senza «.md») → generatore
 export function pagineMd(): Record<string, () => string | null> {
   const out: Record<string, () => string | null> = {
     index: mdIndice, test: mdTest, biotipi: mdBiotipi, rivista: mdRivista, 'rivista/lo-sapevi-che': mdNozioni,
     glossario: mdGlossario, catalogo: mdCatalogo, integratori: mdIntegratori, 'chi-siamo': mdChiSiamo,
+    assistenti: mdAssistenti,
   };
   for (const b of BIOTIPI) out[`biotipi/${b.id}`] = () => mdBiotipo(b);
   for (const a of ARTICOLI) out[`rivista/${a.slug}`] = () => mdArticolo(a);
@@ -337,6 +373,7 @@ export function llmsTxt() {
 - [Glossario e attivi](${abs(mdDi('/glossario'))})
 - [La rivista](${abs(mdDi('/rivista'))})
 - [Chi siamo](${abs(mdDi('/chi-siamo'))})
+- [Skinmatch dentro ChatGPT e Claude: come collegarlo](${abs(mdDi('/assistenti'))})
 
 ## Tipi di pelle e di cuoio capelluto
 

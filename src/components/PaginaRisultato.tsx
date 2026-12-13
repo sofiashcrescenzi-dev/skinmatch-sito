@@ -114,6 +114,12 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
           </div>
         </section>
       )}
+      {/* Skinmatch negli assistenti (13/12/2026, Federico: «si»): una riga sola, dopo il proprio risultato */}
+      {mio && (
+        <p className="piccolo stretto" style={{ fontSize: 15 }}>
+          Usi ChatGPT o Claude? Puoi collegare Skinmatch e chiedere i prodotti adatti alla tua pelle direttamente lì: <Link className="link" href="/assistenti">ecco come</Link>.
+        </p>
+      )}
     </main>
   );
 }
