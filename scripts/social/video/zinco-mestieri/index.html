@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «LO ZINCO CAMBIA MESTIERE» (Nanni, 13/12/2026; video del 7/1, 11:00).
+         Al posto dello zinco piritione (lo shampoo era troppo vicino al 19-20/12, e il video era del livello vecchio).
+         Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) +10% e pause corte (ritmo.py --tempo 1.1 --pausa 0.24).
+         Un'idea sola: lo zinco fa un lavoro diverso a seconda della molecola a cui è legato. Gancio (0-2 s): la casella dello
+         zinco della tavola periodica, con quattro posti vuoti intorno e la frase già scritta. Transizione principale, ripetuta
+         quattro volte: un compagno si aggancia allo zinco e la camera entra nel compagno, che ha già il colore del suo mestiere
+         (il sebo, la polvere bianca, la schiuma, il divieto). Poi la casella diventa una capsula: lo studio francese, il medico,
+         i due prodotti dalle schede vive, la domanda e il test. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; --rosso: #C2574A; --sebo: #F3D98B; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--latte); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--latte); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 320px; width: 840px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f4); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 96px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .chiaro { color: var(--latte); }
+      .acc { color: var(--rosso); }
+      .acc2 { color: var(--f2); }
+      .acc5 { color: var(--f5); }
+      /* la casella dello zinco */
+      #zn { position: absolute; left: 360px; top: 830px; width: 360px; height: 360px; border-radius: 34px; background: var(--cacao); color: var(--latte); }
+      #zn .num { position: absolute; left: 34px; top: 26px; font-weight: 700; font-size: 44px; color: var(--f2); }
+      #zn .sim { position: absolute; left: 0; width: 360px; top: 70px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 190px; letter-spacing: -0.04em; line-height: 1; }
+      #zn .nome { position: absolute; left: 0; width: 360px; top: 276px; text-align: center; font-weight: 700; font-size: 40px; color: var(--f1); }
+      .posto { position: absolute; width: 220px; height: 120px; border-radius: 60px; border: 6px dashed var(--f3); display: flex; align-items: center; justify-content: center;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 64px; color: var(--f3); }
+      .compagno { position: absolute; top: 950px; height: 120px; padding: 0 44px; border-radius: 60px; display: flex; align-items: center;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 60px; letter-spacing: -0.02em; white-space: nowrap; }
+      .inciNome { position: absolute; left: 0; width: 1080px; top: 1290px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 58px; color: var(--grigio); }
+      .chip { position: absolute; padding: 12px 28px 16px; border-radius: 40px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; white-space: nowrap; }
+      .nota { position: absolute; left: 120px; font-size: 30px; color: var(--grigio); width: 840px; }
+      /* lo studio */
+      .fila { position: absolute; left: 120px; width: 840px; height: 150px; }
+      .fila .lab { position: absolute; left: 0; top: -54px; font-weight: 700; font-size: 34px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--f5); }
+      .fila i { position: absolute; top: 0; width: 70px; height: 120px; }
+      .fila i::before { content: ""; position: absolute; left: 17px; top: 0; width: 36px; height: 36px; border-radius: 50%; background: currentColor; }
+      .fila i::after { content: ""; position: absolute; left: 4px; top: 44px; width: 62px; height: 70px; border-radius: 31px 31px 10px 10px; background: currentColor; }
+      .fila b { position: absolute; right: 0; top: 24px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 64px; letter-spacing: -0.03em; }
+      #capsule { position: absolute; left: 120px; top: 760px; width: 840px; height: 600px; }
+      #capsule i { position: absolute; width: 120px; height: 52px; border-radius: 26px; background: linear-gradient(90deg, var(--f3) 50%, var(--latte) 50%); box-shadow: inset 0 0 0 4px var(--f5); }
+      /* i prodotti */
+      .scheda { position: absolute; left: 120px; width: 840px; height: 300px; }
+      .scheda .foto { position: absolute; left: 0; top: 0; width: 300px; height: 300px; background: #FFFFFF; border-radius: 26px; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(46,28,21,.10); overflow: hidden; }
+      .scheda .foto img { max-width: 280px; max-height: 280px; }
+      .scheda .chi { position: absolute; left: 340px; top: 20px; font-weight: 700; font-size: 32px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--f4); }
+      .scheda .cosa { position: absolute; left: 340px; top: 64px; font-size: 34px; color: var(--grigio); width: 500px; }
+      .scheda .quanto { position: absolute; left: 340px; top: 116px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 96px; letter-spacing: -0.04em; }
+      .scheda .quanto small { font-size: 44px; color: var(--grigio); letter-spacing: -0.01em; }
+      .scheda .inci { position: absolute; left: 340px; top: 236px; padding: 6px 20px 9px; border-radius: 26px; background: var(--cacao); color: var(--latte); font-weight: 700; font-size: 32px; }
+      .pillola { position: absolute; left: 120px; width: 840px; height: 160px; border-radius: 80px; display: flex; align-items: center; padding-left: 60px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.02em; }
+      .pillola i { width: 54px; height: 54px; border-radius: 50%; margin-right: 34px; border: 8px solid currentColor; }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 768px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 768px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--cacao); }
+      #t0 { visibility: visible; }
+      #t1, #t2, #t3, #t4, #t5, #t6, #t7, #t9, .compagno, .inciNome, #sPCA, #sOss, #sTens, #sPir, #sBocca, #sProd, #invito, #fondo, #lune, #firma, #striscia,
+      .chip, .nota, #timbro, .scheda, #capsule, #studio, #medico { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="61.7" data-width="1080" data-height="1920">
+
+      <!-- IL LABORATORIO: la casella dello zinco e i suoi compagni -->
+      <div class="scena" id="lab" style="background: var(--latte)">
+        <div class="mondo" id="mlab">
+          <div class="posto" id="po1" style="left: 430px; top: 600px">?</div>
+          <div class="posto" id="po2" style="left: 770px; top: 950px">?</div>
+          <div class="posto" id="po3" style="left: 430px; top: 1300px">?</div>
+          <div class="posto" id="po4" style="left: 90px; top: 950px">?</div>
+          <div id="zn"><div class="num">30</div><div class="sim">Zn</div><div class="nome">zinco</div></div>
+          <div class="compagno" id="c1" style="left: 560px; background: #EBC3A6; color: #2E1C15">PCA</div>
+          <div class="compagno" id="c2" style="left: 560px; background: #F1E9E4; color: #2E1C15; box-shadow: inset 0 0 0 5px #D9C8BC">Oxide</div>
+          <div class="compagno" id="c3" style="left: 470px; background: #F6DDCC; color: #2E1C15">Coceth Sulfate</div>
+          <div class="compagno" id="c4" style="left: 530px; background: #4A2C1F; color: #FAF6F4">Pyrithione</div>
+        </div>
+        <div class="inciNome" id="i1">Zinc PCA</div><div class="inciNome" id="i2">Zinc Oxide · ossido di zinco</div><div class="inciNome" id="i3">Zinc Coceth Sulfate</div><div class="inciNome" id="i4">Zinc Pyrithione · piritione</div>
+        <div class="t" id="t0"><div class="occhiello">Sulla pelle</div><div class="grande"><span class="riga">Lo zinco</span><span class="riga acc5">cambia mestiere.</span></div></div>
+      </div>
+
+      <!-- 1 · PCA: il sebo -->
+      <div class="scena" id="sPCA" style="background: var(--f2)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path d="M-20 1060 L 430 1060 C 470 1060, 480 1100, 500 1160 L 500 1500 L 580 1500 L 580 1160 C 600 1100, 610 1060, 650 1060 L 1100 1060 L 1100 1960 L -20 1960 Z" fill="#D29E78" />
+          <path d="M-20 1060 L 430 1060 C 470 1060, 480 1100, 500 1160 L 500 1500 L 580 1500 L 580 1160 C 600 1100, 610 1060, 650 1060 L 1100 1060" fill="none" stroke="#A8714E" stroke-width="10" />
+          <ellipse cx="540" cy="1560" rx="120" ry="70" fill="#A8714E" />
+          <g id="sebo"><path d="M540 1000 C 610 1000, 640 1060, 640 1110 C 640 1180, 600 1240, 540 1240 C 480 1240, 440 1180, 440 1110 C 440 1060, 470 1000, 540 1000 Z" fill="#F3D98B" stroke="#C9A64E" stroke-width="6" /></g>
+        </svg>
+        <div class="chip" id="cP1" style="left: 120px; top: 760px; background: var(--cacao); color: var(--latte)">sieri</div>
+        <div class="chip" id="cP2" style="left: 300px; top: 760px; background: var(--cacao); color: var(--latte)">detergenti</div>
+        <div class="chip" id="cP3" style="left: 600px; top: 760px; background: var(--latte); color: var(--cacao)">pelle grassa</div>
+        <div class="t" id="t1"><div class="medio"><span class="riga">Con il PCA</span><span class="riga acc5">tiene a bada il sebo.</span></div></div>
+      </div>
+
+      <!-- 2 · OSSIDO: la polvere bianca, il sole, lo scudo -->
+      <div class="scena" id="sOss" style="background: var(--velo)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <circle id="sole" cx="860" cy="780" r="80" fill="#D29E78" />
+          <g id="raggi" stroke="#A8714E" stroke-width="10" stroke-linecap="round" fill="none">
+            <path d="M800 840 L 620 1080" /><path d="M840 860 L 700 1080" /><path d="M770 820 L 540 1080" />
+          </g>
+          <g id="rimbalzi" stroke="#A8714E" stroke-width="10" stroke-linecap="round" fill="none">
+            <path d="M620 1080 L 480 880 M480 880 L 510 930 M480 880 L 530 892" /><path d="M700 1080 L 600 860 M600 860 L 622 912 M600 860 L 646 878" /><path d="M540 1080 L 360 900 M360 900 L 396 944 M360 900 L 412 912" />
+          </g>
+          <g id="polvere" fill="#FFFFFF" stroke="#D9C8BC" stroke-width="3"></g>
+          <rect x="120" y="1290" width="840" height="120" rx="20" fill="#EBC3A6" />
+          <g id="rossi" fill="#C2574A"><circle cx="220" cy="1350" r="18" /><circle cx="380" cy="1336" r="14" /><circle cx="540" cy="1356" r="20" /><circle cx="700" cy="1340" r="15" /><circle cx="860" cy="1352" r="17" /></g>
+          <rect id="velocrema" x="120" y="1270" width="840" height="50" rx="25" fill="#FFFFFF" opacity="0.92" />
+        </svg>
+        <div class="chip" id="cO1" style="left: 120px; top: 1440px; background: var(--cacao); color: var(--latte)">solari: filtro minerale</div>
+        <div class="chip" id="cO2" style="left: 120px; top: 1540px; background: var(--latte); color: var(--cacao)">creme per la pelle irritata</div>
+        <div class="t" id="t2"><div class="medio"><span class="riga">Come ossido,</span><span class="riga acc5">è una polvere bianca.</span></div></div>
+      </div>
+
+      <!-- 3 · TENSIOATTIVO: lava, e basta -->
+      <div class="scena" id="sTens" style="background: var(--f1)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g id="bolle" fill="rgba(255,255,255,.55)" stroke="#D29E78" stroke-width="5"></g></svg>
+        <div class="chip" id="cT1" style="left: 120px; top: 1440px; background: var(--latte); color: var(--grigio)">Zinc Coceth Sulfate: qui non fa da attivo</div>
+        <div class="t" id="t3"><div class="medio"><span class="riga">Con un tensioattivo</span><span class="riga acc5">lava, e basta.</span></div></div>
+      </div>
+
+      <!-- 4 · PIRITIONE: vietato -->
+      <div class="scena" id="sPir" style="background: var(--cacao)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="flacone">
+            <rect x="470" y="760" width="140" height="70" rx="14" fill="#A8714E" />
+            <path d="M400 860 C 400 830, 420 820, 450 820 L 630 820 C 660 820, 680 830, 680 860 L 700 1380 C 700 1420, 680 1440, 640 1440 L 440 1440 C 400 1440, 380 1420, 380 1380 Z" fill="#7B4B33" />
+            <rect x="430" y="1000" width="220" height="220" rx="16" fill="#4A2C1F" />
+            <text x="540" y="1100" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="46" fill="#EBC3A6">Zinc</text>
+            <text x="540" y="1160" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="46" fill="#EBC3A6">Pyrithione</text>
+          </g>
+          <path id="barra1" d="M300 820 L 780 1460" stroke="#C2574A" stroke-width="30" stroke-linecap="round" />
+        </svg>
+        <div class="chip" id="timbro" style="left: 120px; top: 1500px; background: var(--rosso); color: var(--latte); font-size: 40px">vietato nei cosmetici UE dal 1° marzo 2022</div>
+        <div class="nota" id="nPir" style="top: 1620px; color: var(--f2)">Regolamento UE 2021/1902</div>
+        <div class="t" id="t4"><div class="medio chiaro"><span class="riga">Come piritione era</span><span class="riga">l'antiforfora di una volta.</span></div></div>
+      </div>
+
+      <!-- 5-6 · PER BOCCA: lo studio francese, poi il medico -->
+      <div class="scena" id="sBocca" style="background: var(--velo)">
+        <div id="studio">
+          <div class="fila" id="fZ" style="top: 840px"><div class="lab">Zinco, 30 mg al giorno</div><b class="acc5">3 su 10</b></div>
+          <div class="fila" id="fA" style="top: 1130px"><div class="lab">Antibiotico</div><b>6 su 10</b></div>
+          <div class="nota" style="top: 1340px">Brufoli calati di più di due terzi in tre mesi · 332 persone · Dreno e colleghi, Dermatology, 2001</div>
+        </div>
+        <div id="capsule"></div>
+        <div class="t" id="t5"><div class="medio"><span class="riga">E per bocca?</span><span class="riga acc5">Meno di un antibiotico.</span></div></div>
+        <div class="t" id="t6"><div class="medio"><span class="riga">Troppo zinco fa male:</span><span class="riga acc">l'integratore si decide</span><span class="riga acc">col medico.</span></div></div>
+      </div>
+
+      <!-- 7 · I PRODOTTI dalle schede -->
+      <div class="scena" id="sProd" style="background: var(--latte)">
+        <div class="t" id="t7"><div class="occhiello">Su Skinmatch, dalle schede</div><div class="medio"><span class="riga">Lo zinco</span><span class="riga acc5">sulla pelle</span></div></div>
+        <div class="scheda" id="s1" style="top: 720px"><div class="foto" style="background: #000"><img src="assets/siero.png" alt="" /></div><div class="chi">Skincyclopedia</div><div class="cosa">Niacinamide 10% + Zinco 1%</div><div class="quanto">10,10 € <small>30 ml</small></div><div class="inci">Zinc PCA</div></div>
+        <div class="scheda" id="s2" style="top: 1090px"><div class="foto"><img src="assets/cicaplast.png" alt="" /></div><div class="chi">La Roche-Posay</div><div class="cosa">Cicaplast Baume B5+</div><div class="quanto">12,32 € <small>40 ml</small></div><div class="inci">Zinc Gluconate</div></div>
+      </div>
+
+      <!-- 8 · L'INVITO -->
+      <div class="scena" id="invito" style="background: var(--f2)">
+        <div class="t"><div class="grande"><span class="riga">Nel tuo INCI,</span><span class="riga">lo zinco</span><span class="riga">con chi sta?</span></div></div>
+        <div class="pillola" id="q1" style="top: 760px; background: var(--cacao); color: var(--latte)"><i></i>PCA</div>
+        <div class="pillola" id="q2" style="top: 950px; background: var(--latte); color: var(--cacao)"><i></i>Ossido</div>
+        <div class="pillola" id="q3" style="top: 1140px; background: var(--latte); color: var(--cacao)"><i></i>Non c'è</div>
+        <div class="t" style="top: 1350px"><div class="medio" style="font-size: 50px" id="dimmelo">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- LA CHIUSURA -->
+      <div id="fondo"></div>
+      <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+        <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+        <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+      </svg>
+      <div class="t" id="t9"><div class="grande chiaro" style="font-size: 86px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga acc2">Fai il test.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      let seme = 3; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+      // la polvere: un mucchietto di granelli
+      const pol = document.getElementById("polvere");
+      for (let k = 0; k < 160; k++) {
+        const x = 540 + (rnd() - 0.5) * 2 * 300 * Math.sqrt(rnd()), h = 160 * (1 - Math.pow((x - 540) / 320, 2));
+        const y = 1100 - rnd() * h;
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", 10 + rnd() * 10); pol.appendChild(c);
+      }
+      // le bolle
+      const bo = document.getElementById("bolle");
+      for (let k = 0; k < 28; k++) {
+        const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", 120 + rnd() * 840); c.setAttribute("cy", 1500 + rnd() * 500); c.setAttribute("r", 24 + rnd() * 70); bo.appendChild(c);
+      }
+      // le due file di dieci persone
+      const fila = (id, n, col) => { const f = document.getElementById(id); for (let k = 0; k < 10; k++) { const i = document.createElement("i"); i.style.left = k * 56 + "px"; i.style.color = k < n ? col : "#D9C8BC"; i.className = k < n ? "si" : "no"; f.appendChild(i); } };
+      fila("fZ", 3, "#7B4B33"); fila("fA", 6, "#2E1C15");
+      // le capsule che si accumulano
+      const cap = document.getElementById("capsule");
+      for (let k = 0; k < 24; k++) { const i = document.createElement("i"); i.style.left = (k % 6) * 140 + "px"; i.style.top = 540 - Math.floor(k / 6) * 64 + "px"; cap.appendChild(i); }
+
+      // TEMPI della voce (voce-tempi.json) + 0,15 s
+      const V = 0.15;
+      const F = [[0, 4.291], [4.418, 9.891], [10.051, 16.436], [16.545, 21.382], [21.513, 28.436], [28.691, 40.436], [40.6, 45.091], [45.309, 53.673], [53.855, 56.582], [56.709, 60.509]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      gsap.set("#raggi path, #rimbalzi path", { opacity: 0 });
+      gsap.set("#velocrema", { scaleX: 0, svgOrigin: "120 1295" });
+      gsap.set("#barra1", { strokeDasharray: 800, strokeDashoffset: 800 });
+      gsap.set("#capsule i", { autoAlpha: 0 });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0, y: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const chip = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.6, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t);
+
+      // --- 0 · IL GANCIO: la casella dello zinco, quattro posti vuoti che girano piano
+      tl.fromTo("#zn", { scale: 0.9 }, { scale: 1, duration: 0.6, ease: "back.out(2)" }, 0);
+      tl.fromTo(".posto", { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.12 }, 0.1);
+      tl.to(".posto", { y: -14, duration: 0.5, yoyo: true, repeat: 5, ease: S, stagger: 0.12 }, 0.7);
+
+      // --- 1-4 · I QUATTRO MESTIERI: il compagno si aggancia, la camera ci entra
+      const MESTIERI = [
+        { i: 1, zx: -170, cx: 670, scena: "#sPCA" },
+        { i: 2, zx: -170, cx: 690, scena: "#sOss" },
+        { i: 3, zx: -260, cx: 600, scena: "#sTens" },
+        { i: 4, zx: -200, cx: 650, scena: "#sPir" },
+      ];
+      let prima = "#lab";
+      MESTIERI.forEach((m, k) => {
+        const t0 = F[m.i][0] - 0.3, c = "#c" + m.i, n = "#i" + m.i;
+        if (k === 0) { esce("#t0", t0); tl.to(".posto", { autoAlpha: 0, scale: 0.6, duration: 0.25 }, t0); }
+        else {
+          // si torna al laboratorio: la scena di prima si chiude in un cerchio sulla casella
+          tl.set("#lab", { autoAlpha: 1 }, t0);
+          tl.set("#mlab", camera(1, 540, 1010, 540, 960), t0);
+          tl.to(prima, { clipPath: "circle(0px at 540px 1010px)", duration: 0.35, ease: "power3.in" }, t0);
+          tl.set(prima, { autoAlpha: 0 }, t0 + 0.35);
+        }
+        tl.to("#zn", { x: m.zx, duration: 0.4, ease: M }, t0 + 0.05);
+        tl.set(c, { autoAlpha: 1, x: 560 }, t0 + 0.1);
+        tl.to(c, { x: 0, duration: 0.45, ease: "back.out(1.4)" }, t0 + 0.1);
+        tl.to("#zn", { x: m.zx + 16, duration: 0.08, yoyo: true, repeat: 1 }, t0 + 0.55);
+        tl.fromTo(n, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: E }, t0 + 0.5);
+        // la camera entra nel compagno, che ha già il colore della scena
+        tl.to(n, { autoAlpha: 0, duration: 0.15 }, t0 + 0.95);
+        tl.to("#mlab", { ...camera(30, m.cx, 1010, 540, 960), duration: 0.6, ease: "power3.in" }, t0 + 0.95);
+        tl.set(m.scena, { autoAlpha: 1, clipPath: "circle(2300px at 540px 1010px)" }, t0 + 1.5);
+        tl.set("#lab", { autoAlpha: 0 }, t0 + 1.55);
+        tl.set("#zn", { x: 0 }, t0 + 1.55);
+        tl.set(c, { autoAlpha: 0 }, t0 + 1.55);
+        entra("#t" + m.i, t0 + 1.5);
+        prima = m.scena;
+      });
+      // dentro le scene
+      const P = F[1][0] - 0.3 + 1.5;
+      tl.fromTo("#sebo", { scale: 0.3, y: 260, svgOrigin: "540 1120" }, { scale: 1.2, y: 0, duration: 0.9, ease: E }, P + 0.1);
+      tl.to("#sebo", { scale: 0.45, y: 140, duration: 1.2, ease: M, svgOrigin: "540 1120" }, P + 1.4);
+      chip("#cP1", P + 0.5); chip("#cP2", P + 0.8); chip("#cP3", P + 1.1);
+      const O = F[2][0] - 0.3 + 1.5;
+      tl.fromTo("#polvere circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.006 }, O);
+      tl.to("#raggi path", { opacity: 1, duration: 0.2, stagger: 0.12 }, O + 1.2);
+      tl.to("#rimbalzi path", { opacity: 1, duration: 0.2, stagger: 0.12 }, O + 1.6);
+      chip("#cO1", O + 1.8);
+      tl.to("#velocrema", { scaleX: 1, duration: 0.9, ease: M }, O + 3.0);
+      tl.to("#rossi circle", { opacity: 0.25, duration: 0.6, stagger: 0.1 }, O + 3.3);
+      chip("#cO2", O + 3.4);
+      const T = F[3][0] - 0.3 + 1.5;
+      tl.fromTo("#bolle circle", { y: 0 }, { y: -1500, duration: 3.6, ease: "power1.in", stagger: 0.04 }, T);
+      chip("#cT1", T + 1.6);
+      const R = F[4][0] - 0.3 + 1.5;
+      tl.fromTo("#flacone", { y: 80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: E }, R);
+      tl.to("#barra1", { strokeDashoffset: 0, duration: 0.4, ease: "power3.in" }, R + 2.0);
+      tl.fromTo("#timbro", { autoAlpha: 0, scale: 1.8 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "power4.in" }, R + 2.3);
+      tl.to("#sPir", { x: 10, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, R + 2.6);
+      tl.fromTo("#nPir", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, R + 2.8);
+
+      // --- 5 · PER BOCCA: la casella torna e diventa una capsula, che apre la scena
+      const B = F[5][0];
+      tl.set("#lab", { autoAlpha: 1 }, B - 0.4);
+      tl.set("#mlab", camera(1, 540, 1010, 540, 960), B - 0.4);
+      tl.to("#sPir", { clipPath: "circle(0px at 540px 1010px)", duration: 0.35, ease: "power3.in" }, B - 0.4);
+      tl.set("#sPir", { autoAlpha: 0 }, B - 0.05);
+      tl.to("#zn", { width: 560, height: 220, left: 260, top: 900, borderRadius: 110, duration: 0.5, ease: M }, B - 0.05);
+      tl.to("#zn .num, #zn .nome", { autoAlpha: 0, duration: 0.2 }, B - 0.05);
+      tl.to("#zn .sim", { width: 560, top: 15, fontSize: 150, duration: 0.5, ease: M }, B - 0.05);
+      tl.to("#zn", { background: "#A8714E", duration: 0.3 }, B + 0.3);
+      tl.set("#sBocca", { autoAlpha: 1, clipPath: "circle(0px at 540px 1010px)" }, B + 0.6);
+      tl.to("#sBocca", { clipPath: "circle(2300px at 540px 1010px)", duration: 0.6, ease: "power3.in" }, B + 0.6);
+      tl.set("#lab", { autoAlpha: 0 }, B + 1.25);
+      entra("#t5", B + 0.9);
+      tl.set("#studio", { autoAlpha: 1 }, B + 1.2);
+      tl.fromTo("#fZ i, #fA i", { scale: 0, transformOrigin: "50% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.03 }, B + 1.3);
+      tl.fromTo("#fZ i.si", { y: 0 }, { y: -18, duration: 0.25, yoyo: true, repeat: 1, ease: S, stagger: 0.1 }, B + 5.0);
+      tl.fromTo("#fZ b", { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(2.5)", transformOrigin: "100% 50%" }, B + 5.3);
+      tl.fromTo("#fA i.si", { y: 0 }, { y: -18, duration: 0.25, yoyo: true, repeat: 1, ease: S, stagger: 0.08 }, B + 8.4);
+      tl.fromTo("#fA b", { scale: 0.5, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(2.5)", transformOrigin: "100% 50%" }, B + 8.7);
+      // --- 6 · il medico: le capsule si accumulano oltre la riga
+      const C = F[6][0];
+      esce("#t5", C - 0.3);
+      tl.to("#studio", { autoAlpha: 0, y: -60, duration: 0.3, ease: U }, C - 0.3);
+      entra("#t6", C);
+      tl.set("#capsule", { autoAlpha: 1 }, C + 0.2);
+      tl.to("#capsule i", { autoAlpha: 1, duration: 0.01, stagger: 0.07 }, C + 0.3);
+      tl.fromTo("#capsule i", { y: -300 }, { y: 0, duration: 0.35, ease: "bounce.out", stagger: 0.07 }, C + 0.3);
+      tl.to("#capsule i:nth-child(n+13)", { background: "linear-gradient(90deg, #C2574A 50%, #FAF6F4 50%)", duration: 0.3 }, C + 2.4);
+
+      // --- 7 · I PRODOTTI: la scena scorre da destra
+      const D = F[7][0];
+      tl.set("#sProd", { autoAlpha: 1, x: 1080 }, D - 0.4);
+      tl.to("#sProd", { x: 0, duration: 0.55, ease: M }, D - 0.4);
+      tl.set("#sBocca", { autoAlpha: 0 }, D + 0.2);
+      entra("#t7", D);
+      [["#s1", 0.5, 3.0], ["#s2", 0.7, 6.0]].forEach(([s, d, p]) => {
+        tl.fromTo(s, { autoAlpha: 0, x: 200 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, D + d);
+        tl.fromTo(s + " .quanto", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)", transformOrigin: "0% 50%" }, D + p);
+        tl.fromTo(s + " .inci", { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: E }, D + p + 0.4);
+        tl.fromTo(s + " .foto", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: S }, D + p);
+      });
+      // --- 8 · L'INVITO
+      tl.set("#invito", { autoAlpha: 1, y: 1920 }, F[8][0] - 0.25);
+      tl.to("#invito", { y: 0, duration: 0.5, ease: E }, F[8][0] - 0.25);
+      tl.set("#sProd", { autoAlpha: 0 }, F[8][0] + 0.3);
+      ["#q1", "#q2", "#q3"].forEach((q, i) => tl.fromTo(q, { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[8][0] + 0.5 + i * 0.35));
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[8][0] + 1.6);
+      // --- 9 · IL TEST: le mezzelune, la striscia dei fototipi, la firma
+      tl.set("#fondo", { autoAlpha: 1 }, F[9][0] - 0.1);
+      tl.to("#invito", { autoAlpha: 0, y: 200, duration: 0.4, ease: U }, F[9][0] - 0.1);
+      tl.set("#lune", { autoAlpha: 1 }, F[9][0] + 0.2);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.2);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.28);
+      entra("#t9", F[9][0] + 0.25);
+      tl.set("#striscia", { autoAlpha: 1 }, F[9][0] + 0.4);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[9][0] + 0.4);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[9][0] + 1.1);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[9][0] + 1.3);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[9][0] + 2.2);
+      tl.to({}, { duration: 0.01 }, 61.69);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

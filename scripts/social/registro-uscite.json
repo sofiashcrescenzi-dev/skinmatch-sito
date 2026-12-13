@@ -1,6 +1,6 @@
 {
  "_nota": "Registro Skinmatch (sola lettura). Lo stesso oggetto o tema non torna prima di 60 giorni.",
- "aggiornato": "2026-12-12T21:48",
+ "aggiornato": "2026-12-13T05:45",
  "regola_giorni": 60,
  "uscite": [
   {
@@ -279,6 +279,18 @@
    "fonte": "social-post.json"
   },
   {
+   "id": "skinmatch-2026-12-23-cerotto-brufolo",
+   "marchio": "skinmatch",
+   "data": "2026-12-23",
+   "ora": "17:30",
+   "formato": "video",
+   "titolo": "Il cerotto per brufoli è parente di quello per le vesciche",
+   "tema": "cerotto-brufolo",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/brufoli-mento-fronte",
+   "fonte": "social-post.json"
+  },
+  {
    "id": "skinmatch-2026-12-04-comedone-mangione",
    "marchio": "skinmatch",
    "data": "2026-12-24",
@@ -291,6 +303,18 @@
    "fonte": "social-post.json"
   },
   {
+   "id": "skinmatch-2026-12-25-rasatura-verso",
+   "marchio": "skinmatch",
+   "data": "2026-12-25",
+   "ora": "17:30",
+   "formato": "video",
+   "titolo": "Sul collo il pelo non cresce tutto nello stesso verso",
+   "tema": "rasatura-verso",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/skincare-uomo",
+   "fonte": "social-post.json"
+  },
+  {
    "id": "skinmatch-2026-12-07-capelli-al-giorno",
    "marchio": "skinmatch",
    "data": "2026-12-27",
@@ -300,6 +324,18 @@
    "tema": "capelli-al-giorno",
    "oggetto_o_categoria": "Capelli",
    "pagina": "/test?percorso=cute",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2026-12-27-occhi-vitamina-k",
+   "marchio": "skinmatch",
+   "data": "2026-12-27",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Nel tuo contorno occhi, cerca questa parola",
+   "tema": "occhi-vitamina-k",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/contorno-occhi-vitamina-k-macchie-brufoli",
    "fonte": "social-post.json"
   },
   {
@@ -423,6 +459,18 @@
    "fonte": "social-post.json"
   },
   {
+   "id": "skinmatch-2027-01-07-zinco-mestieri",
+   "marchio": "skinmatch",
+   "data": "2027-01-07",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Lo zinco cambia mestiere a seconda di con chi sta",
+   "tema": "zinco-mestieri",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/rivista/zinco-pelle-brufoli",
+   "fonte": "social-post.json"
+  },
+  {
    "id": "skinmatch-2026-12-19-zinco-piritione-carosello",
    "marchio": "skinmatch",
    "data": "2027-01-08",
@@ -468,6 +516,18 @@
    "tema": "ialuronico-1934",
    "oggetto_o_categoria": "Sieri e attivi",
    "pagina": "/rivista/pelle-grassa-disidratata",
+   "fonte": "social-post.json"
+  },
+  {
+   "id": "skinmatch-2027-01-11-maschera-batterio",
+   "marchio": "skinmatch",
+   "data": "2027-01-11",
+   "ora": "11:00",
+   "formato": "video",
+   "titolo": "Questa maschera l'ha fatta un batterio",
+   "tema": "maschera-batterio",
+   "oggetto_o_categoria": "Altro",
+   "pagina": "/catalogo/maschere",
    "fonte": "social-post.json"
   },
   {

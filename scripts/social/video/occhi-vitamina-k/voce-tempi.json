@@ -1,0 +1,57 @@
+{
+ "durata": 65.242,
+ "tempo": 1.1,
+ "pausa": 0.24,
+ "frasi": [
+  {
+   "testo": "Nel tuo contorno occhi, cerca questa parola: fitonadione epossido. È la vitamina K ossido.",
+   "s": 0.0,
+   "e": 7.855
+  },
+  {
+   "testo": "Il comitato europeo che valuta la sicurezza dei cosmetici ha scritto che non è sicura, fino all'uno per cento.",
+   "s": 8.073,
+   "e": 14.909
+  },
+  {
+   "testo": "In uno studio spagnolo, su venti persone allergiche a un cosmetico, diciassette reagivano a lei. Tutte sulle palpebre.",
+   "s": 15.127,
+   "e": 23.273
+  },
+  {
+   "testo": "Il parere è ancora preliminare: oggi questi prodotti si vendono, e un eventuale divieto lo deciderà la Commissione.",
+   "s": 23.515,
+   "e": 30.545
+  },
+  {
+   "testo": "Nel nostro catalogo, su centosessantotto contorno occhi, ce l'hanno due.",
+   "s": 30.764,
+   "e": 35.345
+  },
+  {
+   "testo": "Senza vitamina K ossido e senza profumo: CeraVe a dodici euro e sessantotto, Bioderma a quattordici e novantadue, il roll-on di Skincyclopedia a otto e settanta.",
+   "s": 35.6,
+   "e": 47.345
+  },
+  {
+   "testo": "E ricorda: il contorno occhi idrata una pelle sottile, ma nessuna crema toglie le occhiaie.",
+   "s": 47.6,
+   "e": 53.891
+  },
+  {
+   "testo": "Hai mai letto l'INCI del tuo contorno occhi?",
+   "s": 53.964,
+   "e": 56.655
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 56.836,
+   "e": 60.582
+  },
+  {
+   "testo": "Se le palpebre prudono o si gonfiano, smetti e senti un dermatologo.",
+   "s": 60.775,
+   "e": 65.236
+  }
+ ]
+}

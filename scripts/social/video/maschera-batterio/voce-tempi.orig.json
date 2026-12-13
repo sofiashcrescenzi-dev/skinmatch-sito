@@ -1,0 +1,60 @@
+{
+ "durata": 67.44,
+ "frasi": [
+  {
+   "testo": "Questa maschera l'ha fatta un batterio.",
+   "s": 0,
+   "e": 2.56
+  },
+  {
+   "testo": "Si chiama bio-cellulosa: la produce il Komagataeibacter xylinus, mentre si nutre di zucchero.",
+   "s": 2.587,
+   "e": 9.68
+  },
+  {
+   "testo": "È lo stesso batterio della nata de coco, il dolce filippino fatto con l'acqua di cocco.",
+   "s": 10.16,
+   "e": 15.52
+  },
+  {
+   "testo": "Le sue fibre sono cento volte più sottili di quelle della cellulosa del legno.",
+   "s": 15.653,
+   "e": 20.4
+  },
+  {
+   "testo": "E trattiene fino a dieci volte il suo peso in acqua: per questo resta bagnata e aderisce al viso.",
+   "s": 20.72,
+   "e": 27.12
+  },
+  {
+   "testo": "Le altre maschere in foglio sono di tessuto o di idrogel. L'idea è la stessa: tenere il siero sulla pelle.",
+   "s": 27.387,
+   "e": 34.96
+  },
+  {
+   "testo": "Il tessuto al pantenolo di Round Lab costa un euro e settantanove, l'idrogel di COSRX sette e ottanta, la bio-cellulosa di NeoStrata undici e quaranta.",
+   "s": 35.2,
+   "e": 46.32
+  },
+  {
+   "testo": "Se è nuova, provala prima su un punto piccolo, e tienila il tempo scritto sulla confezione. Dopo, una crema senza profumo.",
+   "s": 46.427,
+   "e": 55.16
+  },
+  {
+   "testo": "Tessuto, gel o batterio: tu quale hai provato?",
+   "s": 55.264,
+   "e": 58.96
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 59.16,
+   "e": 63.52
+  },
+  {
+   "testo": "Se brucia o si arrossa, toglila subito e sciacqua.",
+   "s": 63.707,
+   "e": 67.44
+  }
+ ]
+}

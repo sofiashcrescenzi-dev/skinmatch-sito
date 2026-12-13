@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «NEL TUO CONTORNO OCCHI, CERCA QUESTA PAROLA» (Nanni, 13/12/2026; video del 27/12, 11:00).
+         Al posto di «50-100 capelli al giorno», che ripeteva il 19/12. Occhi: 168 schede vive, categoria mai uscita.
+         Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) +10% e pause corte (ritmo.py --tempo 1.1 --pausa 0.24).
+         Un'idea sola: una parola nell'INCI. Gancio (0-2 s): l'etichetta degli ingredienti a tutto schermo, la frase già scritta,
+         e un cerchio rosso che si chiude su «Phytonadione Epoxide». Transizione principale: la camera entra nel cerchio, che ha
+         già il rosso della scena dopo (il parere europeo); il rosso poi si stringe sulla palpebra del primo dei venti occhi.
+         Il cursore della linea del tempo si apre nel catalogo (168 tubetti, due rossi); la camera entra in un tubetto chiaro e
+         ne escono i tre contorno occhi senza vitamina K ossido. La pelle sottile, le cause delle occhiaie, la domanda, il test. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; --rosso: #C2574A; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--latte); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--latte); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 320px; width: 840px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f4); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .chiaro { color: var(--latte); }
+      .acc { color: var(--rosso); }
+      .acc2 { color: var(--f2); }
+      /* l'etichetta INCI */
+      #etichetta { position: absolute; left: 70px; top: 640px; width: 940px; height: 1100px; background: #FFFFFF; border-radius: 26px; box-shadow: 0 30px 60px rgba(46,28,21,.12); }
+      #etichetta .tit { position: absolute; left: 60px; top: 50px; font-weight: 700; font-size: 30px; letter-spacing: 0.12em; color: var(--grigio); }
+      #etichetta .es { position: absolute; right: 60px; top: 52px; font-size: 26px; color: #A99A90; }
+      .inci { position: absolute; left: 0; width: 940px; text-align: center; font-size: 44px; line-height: 1; color: #A99A90; white-space: nowrap; }
+      #parola { position: absolute; left: 0; width: 940px; top: 460px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.02em; color: var(--cacao); white-space: nowrap; }
+      .chip { position: absolute; padding: 12px 26px 16px; border-radius: 40px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 46px; letter-spacing: -0.02em; white-space: nowrap; }
+      /* il parere */
+      #barra { position: absolute; left: 120px; top: 1060px; width: 840px; height: 90px; border-radius: 45px; background: rgba(250,246,244,.22); overflow: hidden; }
+      #pieno { position: absolute; left: 0; top: 0; width: 840px; height: 90px; background: var(--latte); transform-origin: left center; }
+      .tacca { position: absolute; top: 1180px; font-weight: 700; font-size: 36px; color: var(--latte); transform: translateX(-50%); }
+      #timbro { position: absolute; left: 260px; top: 1300px; padding: 18px 40px 22px; border: 8px solid var(--latte); border-radius: 18px; color: var(--latte);
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 74px; letter-spacing: 0.02em; transform: rotate(-6deg); }
+      #fonte1 { position: absolute; left: 120px; top: 1520px; font-size: 30px; color: var(--f1); }
+      /* i venti occhi */
+      #conto { position: absolute; left: 120px; top: 1440px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 120px; letter-spacing: -0.04em; color: var(--rosso); }
+      #conto small { font-size: 56px; color: var(--cacao); letter-spacing: -0.02em; }
+      /* la linea del tempo */
+      #foglio { position: absolute; left: 120px; top: 560px; width: 840px; height: 300px; background: #FFFFFF; border-radius: 22px; box-shadow: 0 20px 40px rgba(46,28,21,.10); padding: 44px 50px; }
+      #foglio .r { height: 16px; border-radius: 8px; background: var(--velo); margin-bottom: 22px; }
+      #prelim { position: absolute; left: 330px; top: 640px; padding: 10px 28px 14px; border: 6px solid var(--rosso); border-radius: 12px; color: var(--rosso);
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 54px; transform: rotate(-5deg); background: rgba(255,255,255,.85); }
+      .passo { position: absolute; top: 1150px; width: 230px; transform: translateX(-50%); text-align: center; font-weight: 700; font-size: 31px; line-height: 1.18; color: var(--grigio); }
+      /* il catalogo */
+      #tubi { position: absolute; left: 156px; top: 600px; width: 768px; height: 860px; }
+      #tubi i { position: absolute; width: 38px; height: 46px; border-radius: 8px 8px 14px 14px; }
+      #tubi i::before { content: ""; position: absolute; left: 10px; top: -10px; width: 18px; height: 11px; border-radius: 4px; background: inherit; filter: brightness(0.8); }
+      /* i prodotti */
+      .scheda { position: absolute; left: 120px; width: 840px; height: 280px; }
+      .scheda .foto { position: absolute; left: 0; top: 0; width: 280px; height: 280px; background: #FFFFFF; border-radius: 26px; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(46,28,21,.10); }
+      .scheda .foto img { max-width: 240px; max-height: 240px; }
+      .scheda .chi { position: absolute; left: 320px; top: 40px; font-weight: 700; font-size: 32px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--f4); }
+      .scheda .cosa { position: absolute; left: 320px; top: 86px; font-size: 34px; color: var(--grigio); width: 520px; }
+      .scheda .quanto { position: absolute; left: 320px; top: 140px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; letter-spacing: -0.04em; }
+      .scheda .quanto small { font-size: 44px; color: var(--grigio); letter-spacing: -0.01em; }
+      /* la pelle sottile */
+      .causa { position: absolute; padding: 12px 26px 16px; border-radius: 40px; background: var(--cacao); color: var(--latte); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; white-space: nowrap; }
+      #fonte2 { position: absolute; left: 120px; top: 1590px; font-size: 28px; color: var(--grigio); }
+      .pillola { position: absolute; left: 120px; width: 840px; height: 180px; border-radius: 90px; display: flex; align-items: center; padding-left: 64px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; }
+      .pillola i { width: 58px; height: 58px; border-radius: 50%; margin-right: 36px; border: 8px solid currentColor; }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 768px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 768px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--cacao); }
+      #t1 { visibility: visible; }
+      #t2, #t3, #t3b, #t4, #t5, #t6, #t7, #t7b, #t9, #t10, #rosso, #occhi, #tempo, #catalogo, #prodotti, #sottile, #invito, #fondo, #lune, #firma, #striscia,
+      #cVit, #timbro, #prelim, #conto, .scheda, .causa, .chip2, #fonte2 { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="66.3" data-width="1080" data-height="1920">
+
+      <!-- 0 · IL GANCIO: l'etichetta degli ingredienti, una parola cerchiata -->
+      <div class="scena" id="inci" style="background: var(--latte)">
+        <div class="mondo" id="minci">
+          <div id="etichetta">
+            <div class="tit">INGREDIENTI · INCI</div><div class="es">un esempio</div>
+            <div class="inci" style="top: 150px">Aqua, Glycerin, Butylene Glycol,</div>
+            <div class="inci" style="top: 210px">Caprylic/Capric Triglyceride,</div>
+            <div class="inci" style="top: 270px">Cetearyl Alcohol, Dimethicone,</div>
+            <div class="inci" style="top: 330px">Caffeine, Tocopheryl Acetate,</div>
+            <div class="inci" style="top: 390px">Sodium Hyaluronate,</div>
+            <div id="parola">Phytonadione Epoxide,</div>
+            <div class="inci" style="top: 560px">Xanthan Gum, Carbomer,</div>
+            <div class="inci" style="top: 620px">Phenoxyethanol, Ethylhexylglycerin,</div>
+            <div class="inci" style="top: 680px">Sodium Hydroxide, Citric Acid,</div>
+            <div class="inci" style="top: 740px">Disodium EDTA, Panthenol,</div>
+            <div class="inci" style="top: 800px">Allantoin, Glyceryl Stearate,</div>
+            <div class="inci" style="top: 860px">Squalane, Ceramide NP.</div>
+          </div>
+          <!-- il cerchio rosso: si chiude sulla parola; dentro ha già il rosso della scena dopo -->
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <ellipse id="dentro" cx="540" cy="1135" rx="400" ry="62" fill="#C2574A" opacity="0" />
+            <path id="anello" d="M 160 1130 C 170 1072, 910 1066, 935 1130 C 955 1195, 175 1205, 150 1145 C 140 1110, 260 1080, 400 1076" fill="none" stroke="#C2574A" stroke-width="12" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="chip" id="cVit" data-layout-allow-overlap style="left: 300px; top: 1232px; background: var(--rosso); color: var(--latte)">= vitamina K ossido</div>
+        <div class="t" id="t1"><div class="occhiello">Il tuo contorno occhi</div><div class="grande"><span class="riga">Cerca</span><span class="riga acc">questa parola.</span></div></div>
+      </div>
+
+      <!-- 1 · IL PARERE: tutto rosso, la barra fino all'1% -->
+      <div class="scena" id="rosso" style="background: var(--rosso)">
+        <div id="barra"><div id="pieno"></div></div>
+        <div class="tacca" style="left: 165px">0%</div><div class="tacca" style="left: 330px">0,25</div><div class="tacca" style="left: 540px">0,5</div><div class="tacca" style="left: 750px">0,75</div><div class="tacca" style="left: 915px">1%</div>
+        <div id="timbro">NON SICURA</div>
+        <div id="fonte1">SCCS, comitato scientifico per la sicurezza dei consumatori · parere preliminare</div>
+        <div class="t" id="t2"><div class="occhiello" style="color: var(--f1)">Il comitato europeo dei cosmetici</div><div class="grande chiaro"><span class="riga">Non è sicura,</span><span class="riga">fino all'1%.</span></div></div>
+      </div>
+
+      <!-- 2 · VENTI OCCHI: diciassette reagiscono -->
+      <div class="scena" id="occhi" style="background: var(--latte)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g id="gocchi"></g></svg>
+        <div id="conto"><span id="n17">0</span> <small>su 20</small></div>
+        <div class="t" id="t3"><div class="medio"><span class="riga">Su 20 persone allergiche</span><span class="riga">a un cosmetico,</span><span class="riga acc">17 reagivano a lei.</span></div></div>
+        <div class="t" id="t3b"><div class="medio"><span class="riga">Tutte</span><span class="riga acc">sulle palpebre.</span></div></div>
+      </div>
+
+      <!-- 3 · LA LINEA DEL TEMPO: oggi si vendono -->
+      <div class="scena" id="tempo" style="background: var(--velo)">
+        <div id="foglio"><div class="r" style="width: 70%"></div><div class="r"></div><div class="r" style="width: 85%"></div><div class="r" style="width: 60%"></div><div class="r" style="width: 78%"></div></div>
+        <div id="prelim">PRELIMINARE</div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <line x1="180" y1="1080" x2="900" y2="1080" stroke="#D9C8BC" stroke-width="10" stroke-linecap="round" />
+          <line id="fatta" x1="180" y1="1080" x2="900" y2="1080" stroke="#2E1C15" stroke-width="10" stroke-linecap="round" />
+          <g id="nodi" fill="#FAF6F4" stroke="#2E1C15" stroke-width="8"><circle cx="180" cy="1080" r="24" /><circle cx="420" cy="1080" r="24" /><circle cx="660" cy="1080" r="24" /><circle cx="900" cy="1080" r="24" /></g>
+          <circle id="cursore" cx="180" cy="1080" r="34" fill="#2E1C15" />
+        </svg>
+        <div class="passo" id="p1" style="left: 180px">parere<br />preliminare</div>
+        <div class="passo" id="p2" style="left: 420px">commenti fino all'11 gennaio</div>
+        <div class="passo" id="p3" style="left: 660px">parere<br />definitivo</div>
+        <div class="passo" id="p4" style="left: 900px">decide la<br />Commissione</div>
+        <div class="t" id="t4"><div class="medio"><span class="riga">È un parere preliminare:</span><span class="riga acc">oggi si vendono.</span></div></div>
+      </div>
+
+      <!-- 4 · IL CATALOGO: 168 contorno occhi, due rossi -->
+      <div class="scena" id="catalogo" style="background: var(--cacao)">
+        <div class="mondo" id="mcat"><div id="tubi"></div></div>
+        <div class="t" id="t5"><div class="medio chiaro"><span class="riga">Su <span id="n168">0</span> contorno occhi</span><span class="riga" style="color: #E58A7C">ce l'hanno due.</span></div></div>
+      </div>
+
+      <!-- 5 · I PRODOTTI: senza vitamina K ossido, senza profumo -->
+      <div class="scena" id="prodotti" style="background: var(--latte)">
+        <div class="t" id="t6" style="top: 300px"><div class="medio"><span class="riga">Senza vitamina K ossido</span><span class="riga acc">e senza profumo</span></div></div>
+        <div class="scheda" id="s1" style="top: 560px"><div class="foto"><img src="assets/cerave.png" alt="" /></div><div class="chi">CeraVe</div><div class="cosa">Contorno occhi riparatrice</div><div class="quanto">12,68 € <small>14 ml</small></div></div>
+        <div class="scheda" id="s2" style="top: 890px"><div class="foto"><img src="assets/bioderma.png" alt="" /></div><div class="chi">Bioderma</div><div class="cosa">Sensibio Eye</div><div class="quanto">14,92 € <small>15 ml</small></div></div>
+        <div class="scheda" id="s3" style="top: 1220px"><div class="foto" style="background: #000"><img src="assets/skincyclopedia.png" alt="" /></div><div class="chi">Skincyclopedia</div><div class="cosa">Roll-on con caffeina e Q10</div><div class="quanto">8,70 € <small>15 ml</small></div></div>
+      </div>
+
+      <!-- 6 · LA PELLE SOTTILE e le occhiaie -->
+      <div class="scena" id="sottile" style="background: var(--f1)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="sezS">
+            <rect x="120" y="800" width="380" height="34" rx="8" fill="#EBC3A6" /><rect x="120" y="834" width="380" height="26" fill="#D29E78" /><rect x="120" y="860" width="380" height="22" rx="6" fill="#A8714E" />
+          </g>
+          <g id="sezG">
+            <rect x="580" y="800" width="380" height="80" rx="8" fill="#EBC3A6" /><rect x="580" y="880" width="380" height="150" fill="#D29E78" /><rect x="580" y="1030" width="380" height="110" rx="6" fill="#A8714E" />
+          </g>
+          <g id="gocce" fill="#FAF6F4" stroke="#7B4B33" stroke-width="4">
+            <path d="M200 640 C 200 640, 180 668, 180 682 A 20 20 0 0 0 220 682 C 220 668, 200 640, 200 640 Z" />
+            <path d="M300 610 C 300 610, 280 638, 280 652 A 20 20 0 0 0 320 652 C 320 638, 300 610, 300 610 Z" />
+            <path d="M400 640 C 400 640, 380 668, 380 682 A 20 20 0 0 0 420 682 C 420 668, 400 640, 400 640 Z" />
+          </g>
+          <text x="310" y="935" text-anchor="middle" font-family="Inclusive Sans" font-weight="700" font-size="36" fill="#7B4B33">palpebra</text>
+          <text x="770" y="1195" text-anchor="middle" font-family="Inclusive Sans" font-weight="700" font-size="36" fill="#7B4B33">guancia</text>
+        </svg>
+        <div class="causa" style="left: 120px; top: 1260px">genetica</div>
+        <div class="causa" style="left: 400px; top: 1260px">stanchezza</div>
+        <div class="causa" style="left: 120px; top: 1370px">strofinare gli occhi</div>
+        <div class="causa" style="left: 640px; top: 1370px">età</div>
+        <div class="causa" style="left: 120px; top: 1480px">ombre di borse e incavi</div>
+        <div id="fonte2">Le cause più comuni secondo la Mayo Clinic</div>
+        <div class="t" id="t7"><div class="medio"><span class="riga">Il contorno occhi</span><span class="riga" style="color: var(--f5)">idrata una pelle sottile.</span></div></div>
+        <div class="t" id="t7b"><div class="medio"><span class="riga">Nessuna crema</span><span class="riga acc">toglie le occhiaie.</span></div></div>
+      </div>
+
+      <!-- 7 · L'INVITO -->
+      <div class="scena" id="invito" style="background: var(--latte)">
+        <div class="t"><div class="grande"><span class="riga">Hai mai letto</span><span class="riga">l'INCI del tuo?</span></div></div>
+        <div class="pillola" id="q1" style="top: 640px; background: var(--f2); color: var(--cacao)"><i></i>Sì, l'ho letto</div>
+        <div class="pillola" id="q2" style="top: 860px; background: var(--cacao); color: var(--latte)"><i></i>Mai</div>
+        <div class="t" style="top: 1110px"><div class="medio" style="font-size: 50px" id="dimmelo">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- LA CHIUSURA -->
+      <div id="fondo"></div>
+      <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+        <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+        <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+      </svg>
+      <div class="t" id="t9"><div class="grande chiaro" style="font-size: 86px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga acc2">Fai il test.</span></div></div>
+      <div class="t" id="t10"><div class="grande chiaro" style="font-size: 64px"><span class="riga">Palpebre che prudono</span><span class="riga">o si gonfiano?</span><span class="riga acc2">Smetti, e senti</span><span class="riga acc2">un dermatologo.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      let seme = 7; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+      // venti occhi, 4 colonne per 5 righe; diciassette reagiranno (tutti tranne 3)
+      const OCCHI = [];
+      const g = document.getElementById("gocchi");
+      for (let r = 0; r < 5; r++) for (let c = 0; c < 4; c++) {
+        const cx = 240 + c * 200, cy = 690 + r * 150, k = r * 4 + c;
+        const o = document.createElementNS(NS, "g"); o.setAttribute("id", "oc" + k);
+        o.innerHTML = `<path class="gonfio" d="M${cx - 78} ${cy - 6} C ${cx - 40} ${cy - 62}, ${cx + 40} ${cy - 62}, ${cx + 78} ${cy - 6}" fill="none" stroke="#C2574A" stroke-width="16" stroke-linecap="round" opacity="0" />
+          <g class="occhio"><path d="M${cx - 70} ${cy} C ${cx - 35} ${cy - 44}, ${cx + 35} ${cy - 44}, ${cx + 70} ${cy} C ${cx + 35} ${cy + 40}, ${cx - 35} ${cy + 40}, ${cx - 70} ${cy} Z" fill="#FFFFFF" stroke="#2E1C15" stroke-width="6" />
+          <circle cx="${cx}" cy="${cy}" r="20" fill="#7B4B33" /><circle cx="${cx}" cy="${cy}" r="9" fill="#2E1C15" /></g>`;
+        g.appendChild(o); OCCHI.push([cx, cy]);
+      }
+      const REAGISCE = [0, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 19];
+      // 168 tubetti: 12 colonne per 14 righe; due rossi (il 61 e il 118); il 40 è quello in cui entra la camera
+      const TONI = ["#F6DDCC", "#EBC3A6", "#D29E78", "#A8714E", "#7B4B33"];
+      const tubi = document.getElementById("tubi");
+      for (let k = 0; k < 168; k++) {
+        const i = document.createElement("i"); const c = k % 12, r = Math.floor(k / 12);
+        i.style.left = c * 64 + "px"; i.style.top = r * 61 + "px";
+        i.style.background = k === 61 || k === 118 ? "#C2574A" : k === 40 ? "#FAF6F4" : TONI[Math.floor(rnd() * 5)];
+        i.id = "tu" + k; tubi.appendChild(i);
+      }
+
+      // TEMPI della voce (voce-tempi.json) + 0,15 s
+      const V = 0.15;
+      const F = [[0, 7.855], [8.073, 14.909], [15.127, 23.273], [23.515, 30.545], [30.764, 35.345], [35.6, 47.345], [47.6, 53.891], [53.964, 56.655], [56.836, 60.582], [60.775, 65.236]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      const anello = document.getElementById("anello"), LA = anello.getTotalLength();
+      gsap.set(anello, { strokeDasharray: LA, strokeDashoffset: LA, opacity: 0 });
+      gsap.set("#pieno", { scaleX: 0 });
+      gsap.set("#fatta", { attr: { x2: 180 } });
+      gsap.set("#tubi i", { scale: 0 });
+      gsap.set(".passo", { opacity: 0.35 });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0, y: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const conta = (sel, da, a, t, d) => { const o = { v: da }; tl.to(o, { v: a, duration: d, ease: "power1.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v); } }, t); };
+
+      // --- 0 · IL GANCIO: l'etichetta sale piano; il cerchio si chiude sulla parola mentre la voce la dice
+      tl.fromTo("#minci", camera(1, 540, 1135, 540, 1135), { ...camera(1.08, 540, 1135, 540, 1125), duration: F[0][1], ease: S }, 0);
+      tl.fromTo("#parola", { scale: 1 }, { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[0][0] + 0.6);
+      tl.set(anello, { opacity: 1 }, F[0][0] + 3.3);
+      tl.to(anello, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut" }, F[0][0] + 3.3);
+      tl.fromTo("#cVit", { autoAlpha: 0, scale: 0.6, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(2)" }, F[0][0] + 5.7);
+      // --- 1 · IL PARERE: la camera entra nel cerchio, che si riempie del rosso della scena dopo
+      esce("#t1", F[1][0] - 0.45); tl.to("#cVit", { autoAlpha: 0, duration: 0.2 }, F[1][0] - 0.45);
+      tl.to("#dentro", { opacity: 1, duration: 0.35 }, F[1][0] - 0.4);
+      tl.to("#minci", { ...camera(18, 540, 1135, 540, 960), duration: 0.75, ease: "power3.in" }, F[1][0] - 0.4);
+      tl.set("#rosso", { autoAlpha: 1 }, F[1][0] + 0.33);
+      tl.set("#inci", { autoAlpha: 0 }, F[1][0] + 0.4);
+      entra("#t2", F[1][0] + 0.35);
+      tl.to("#pieno", { scaleX: 1, duration: 2.6, ease: "power1.inOut" }, F[1][0] + 1.4);
+      tl.fromTo("#timbro", { autoAlpha: 0, scale: 2.2 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "power4.in" }, F[1][0] + 4.3);
+      tl.to("#rosso", { x: 10, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, F[1][0] + 4.65);
+      // --- 2 · VENTI OCCHI: il rosso si stringe sulla palpebra del primo occhio
+      tl.set("#occhi", { autoAlpha: 1 }, F[2][0] - 0.4);
+      tl.fromTo("#rosso", { clipPath: "circle(2300px at 240px 650px)" }, { clipPath: "circle(0px at 240px 650px)", duration: 0.7, ease: "power3.in" }, F[2][0] - 0.4);
+      tl.set("#rosso", { autoAlpha: 0 }, F[2][0] + 0.35);
+      tl.set("#oc0 .gonfio", { opacity: 1 }, F[2][0] + 0.25);
+      tl.fromTo("#gocchi g[id^=oc]", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.04 }, F[2][0] - 0.2);
+      entra("#t3", F[2][0] + 0.2);
+      tl.set("#conto", { autoAlpha: 1 }, F[2][0] + 2.0);
+      REAGISCE.forEach((k, i) => {
+        const t = F[2][0] + 2.0 + i * 0.2;
+        tl.to(`#oc${k} .gonfio`, { opacity: 1, duration: 0.15 }, t);
+        tl.fromTo(`#oc${k} .gonfio`, { scaleY: 0.6, transformOrigin: "50% 100%" }, { scaleY: 1.15, duration: 0.3, ease: "back.out(3)" }, t);
+      });
+      conta("#n17", 0, 17, F[2][0] + 2.0, 3.4);
+      [5, 14, 18].forEach((k) => tl.to(`#oc${k}`, { opacity: 0.3, duration: 0.3 }, F[2][0] + 5.6));
+      esce("#t3", F[2][0] + 5.9);
+      entra("#t3b", F[2][0] + 6.1);
+      tl.to("#gocchi .gonfio", { scaleY: 1.3, duration: 0.35, yoyo: true, repeat: 1, ease: S }, F[2][0] + 6.4);
+      // --- 3 · LA LINEA DEL TEMPO: gli occhi si chiudono, sale il foglio
+      tl.to("#gocchi .occhio", { scaleY: 0.05, duration: 0.18, ease: U, transformOrigin: "50% 50%" }, F[3][0] - 0.45);
+      tl.set("#tempo", { autoAlpha: 1, y: 1920 }, F[3][0] - 0.3);
+      tl.to("#tempo", { y: 0, duration: 0.55, ease: E }, F[3][0] - 0.3);
+      tl.set("#occhi", { autoAlpha: 0 }, F[3][0] + 0.3);
+      entra("#t4", F[3][0] + 0.1);
+      tl.fromTo("#foglio", { y: 80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: E }, F[3][0] + 0.2);
+      tl.fromTo("#prelim", { autoAlpha: 0, scale: 2 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "power4.in" }, F[3][0] + 1.2);
+      tl.to("#p1", { opacity: 1, duration: 0.2 }, F[3][0] + 0.4);
+      [420, 660, 900].forEach((x, i) => {
+        const t = F[3][0] + 2.4 + i * 1.4;
+        tl.to("#cursore", { attr: { cx: x }, duration: 0.6, ease: M }, t);
+        tl.to("#fatta", { attr: { x2: x }, duration: 0.6, ease: M }, t);
+        tl.to(`#p${i + 2}`, { opacity: 1, duration: 0.2 }, t + 0.5);
+      });
+      // --- 4 · IL CATALOGO: il cursore si apre in un cerchio color cacao
+      esce("#t4", F[4][0] - 0.4);
+      tl.set("#catalogo", { autoAlpha: 1 }, F[4][0] - 0.35);
+      tl.fromTo("#catalogo", { clipPath: "circle(34px at 900px 1080px)" }, { clipPath: "circle(2300px at 900px 1080px)", duration: 0.7, ease: "power3.in" }, F[4][0] - 0.35);
+      tl.set("#tempo", { autoAlpha: 0 }, F[4][0] + 0.4);
+      entra("#t5", F[4][0] + 0.1);
+      tl.to("#tubi i", { scale: 1, duration: 0.25, ease: "back.out(2)", stagger: { each: 0.008, grid: [14, 12], from: "center" } }, F[4][0] + 0.2);
+      conta("#n168", 0, 168, F[4][0] + 0.2, 1.6);
+      tl.to("#tubi i:not(#tu61):not(#tu118):not(#tu40)", { opacity: 0.3, duration: 0.3 }, F[4][0] + 2.4);
+      tl.to("#tu61, #tu118", { scale: 1.5, duration: 0.3, ease: "back.out(3)" }, F[4][0] + 2.4);
+      tl.to("#tu61, #tu118", { scale: 1.25, duration: 0.35, yoyo: true, repeat: 2, ease: S }, F[4][0] + 2.8);
+      // --- 5 · I PRODOTTI: la camera entra nel tubetto chiaro, che ha già il colore della scena dopo
+      esce("#t5", F[5][0] - 0.45);
+      tl.to("#mcat", { ...camera(30, 156 + 4 * 64 + 19, 600 + 3 * 61 + 23, 540, 960), duration: 0.75, ease: "power3.in" }, F[5][0] - 0.45);
+      tl.set("#prodotti", { autoAlpha: 1 }, F[5][0] + 0.28);
+      tl.set("#catalogo", { autoAlpha: 0 }, F[5][0] + 0.32);
+      entra("#t6", F[5][0] + 0.3);
+      [["#s1", 0.6, 2.9], ["#s2", 0.8, 5.6], ["#s3", 1.0, 8.4]].forEach(([s, d, p]) => {
+        tl.fromTo(s, { autoAlpha: 0, x: 200 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, F[5][0] + d);
+        tl.fromTo(s + " .quanto", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)", transformOrigin: "0% 50%" }, F[5][0] + p);
+        tl.fromTo(s + " .foto", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: S }, F[5][0] + p);
+      });
+      // --- 6 · LA PELLE SOTTILE: le schede scivolano via, due sezioni di pelle
+      tl.to(".scheda", { x: -1100, duration: 0.5, ease: U, stagger: 0.06 }, F[6][0] - 0.5);
+      tl.set("#sottile", { autoAlpha: 1, x: 1080 }, F[6][0] - 0.4);
+      tl.to("#sottile", { x: 0, duration: 0.55, ease: M }, F[6][0] - 0.4);
+      tl.set("#prodotti", { autoAlpha: 0 }, F[6][0] + 0.2);
+      entra("#t7", F[6][0] + 0.1);
+      tl.fromTo("#sezS rect, #sezG rect", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.45, ease: E, stagger: 0.07 }, F[6][0] + 0.4);
+      tl.fromTo("#gocce path", { y: -120, opacity: 0 }, { y: 120, opacity: 1, duration: 0.7, ease: "power2.in", stagger: 0.15 }, F[6][0] + 1.3);
+      tl.to("#gocce path", { opacity: 0, duration: 0.2 }, F[6][0] + 2.3);
+      tl.to("#sezS", { scaleY: 1.12, duration: 0.3, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 0%" }, F[6][0] + 2.3);
+      esce("#t7", F[6][0] + 3.0);
+      entra("#t7b", F[6][0] + 3.2);
+      tl.to(".causa", { autoAlpha: 1, duration: 0.01 }, F[6][0] + 3.6);
+      tl.fromTo(".causa", { scale: 0.5, y: 30 }, { scale: 1, y: 0, duration: 0.4, ease: "back.out(2.2)", stagger: 0.25 }, F[6][0] + 3.6);
+      tl.fromTo("#fonte2", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[6][0] + 4.8);
+      // --- 7 · L'INVITO
+      tl.set("#invito", { autoAlpha: 1, y: 1920 }, F[7][0] - 0.25);
+      tl.to("#invito", { y: 0, duration: 0.5, ease: E }, F[7][0] - 0.25);
+      tl.set("#sottile", { autoAlpha: 0 }, F[7][0] + 0.3);
+      tl.fromTo("#q1", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 0.6);
+      tl.fromTo("#q2", { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 1.1);
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[7][0] + 1.5);
+      // --- 8 · IL TEST: le mezzelune, la striscia dei fototipi, la firma
+      tl.set("#fondo", { autoAlpha: 1 }, F[8][0] - 0.1);
+      tl.to("#invito", { autoAlpha: 0, y: 200, duration: 0.4, ease: U }, F[8][0] - 0.1);
+      tl.set("#lune", { autoAlpha: 1 }, F[8][0] + 0.2);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[8][0] + 0.2);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[8][0] + 0.28);
+      entra("#t9", F[8][0] + 0.25);
+      tl.set("#striscia", { autoAlpha: 1 }, F[8][0] + 0.4);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[8][0] + 0.4);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[8][0] + 1.1);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[8][0] + 1.3);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[8][0] + 1.9);
+      // --- 9 · il dermatologo, in fondo
+      esce("#t9", F[9][0] - 0.2);
+      entra("#t10", F[9][0]);
+      tl.to("#lune", { scale: 1.05, duration: 1.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[9][0]);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[9][1] + 0.4);
+      tl.to({}, { duration: 0.01 }, 66.29);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

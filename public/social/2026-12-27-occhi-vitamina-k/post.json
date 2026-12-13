@@ -1,0 +1,32 @@
+{
+ "id": "skinmatch-2026-12-27-occhi-vitamina-k",
+ "data": "2026-12-27",
+ "ora": "11:00",
+ "tipo": "video",
+ "titolo": "Nel tuo contorno occhi, cerca questa parola",
+ "slug": "occhi-vitamina-k",
+ "pagina": "/rivista/contorno-occhi-vitamina-k-macchie-brufoli",
+ "didascalie": {
+  "instagram": "👀 Prendi il tuo contorno occhi e gira la confezione. Cerchiamo una parola sola: Phytonadione Epoxide, la vitamina K ossido.\n\n🇪🇺 Il comitato europeo che valuta la sicurezza dei cosmetici, in un parere ancora preliminare, ha scritto che non è sicura fino all'1%.\n🔬 In uno studio spagnolo, su 20 persone allergiche a un cosmetico, 17 reagivano a lei. Tutte sulle palpebre.\n🛒 Oggi questi prodotti si vendono ancora: un eventuale divieto lo deciderà la Commissione.\n\nSu Skinmatch, su 168 contorno occhi ce l'hanno due. Senza vitamina K ossido e senza profumo ci sono CeraVe (12,68 €, 14 ml), Bioderma Sensibio Eye (14,92 €, 15 ml) e il roll-on di Skincyclopedia (8,70 €, 15 ml) 💧\n\nE no, nessuna crema toglie le occhiaie: il contorno occhi idrata una pelle sottile, e già questo è tanto 😌\n\nTu l'INCI del tuo l'hai mai letto? 👇\nIl test della pelle è nel link in bio. Se le palpebre prudono o si gonfiano, smetti e senti un dermatologo 🩺\n\n#skinmatch #contornoocchi #skincare #skincareitalia #skincaretips",
+  "tiktok": "👀 Gira il tuo contorno occhi e cerca «Phytonadione Epoxide»: per il comitato europeo dei cosmetici non è sicura fino all'1% (parere preliminare). Su 20 persone allergiche, 17 reagivano a lei, tutte sulle palpebre. L'hai mai letto, l'INCI del tuo? 👇\n\n#skinmatch #contornoocchi #skincare #skincareitalia #skincaretips",
+  "youtube_titolo": "Nel tuo contorno occhi, cerca questa parola 👀",
+  "youtube": "Phytonadione Epoxide, la vitamina K ossido: il comitato scientifico europeo per la sicurezza dei consumatori (SCCS), in un parere preliminare, la giudica non sicura nei cosmetici fino all'1%. In uno studio spagnolo, su 20 persone allergiche a un cosmetico, 17 reagivano a lei, tutte sulle palpebre. Oggi questi prodotti si vendono ancora; un eventuale divieto lo deciderà la Commissione europea. Su Skinmatch la contengono 2 contorno occhi su 168. Senza vitamina K ossido e senza profumo: CeraVe crema contorno occhi riparatrice (12,68 €, 14 ml), Bioderma Sensibio Eye (14,92 €, 15 ml), Skincyclopedia roll-on con caffeina e Q10 (8,70 €, 15 ml). Nessuna crema toglie le occhiaie. Il test è su skinmatch.it; se le palpebre prudono o si gonfiano, smetti e senti un dermatologo.\n\n#skinmatch #contornoocchi #skincare #skincareitalia #skincaretips"
+ },
+ "hashtag": [
+  "#skinmatch",
+  "#contornoocchi",
+  "#skincare",
+  "#skincareitalia",
+  "#skincaretips"
+ ],
+ "alt": [
+  "Video di 65 secondi in animazione, con voce. Un'etichetta di ingredienti a tutto schermo e la scritta «Il tuo contorno occhi: cerca questa parola»; un cerchio rosso si chiude su «Phytonadione Epoxide», la vitamina K ossido. La camera entra nel cerchio: su fondo rosso il comitato europeo dei cosmetici scrive che non è sicura fino all'1%, e una barra si riempie fino all'1% col timbro «non sicura». Venti occhi disegnati: su diciassette la palpebra diventa rossa, «17 su 20». Un foglio con il timbro «preliminare» e una linea del tempo: parere preliminare, commenti fino all'11 gennaio, parere definitivo, decide la Commissione. 168 tubetti, due rossi. Tre contorno occhi senza vitamina K ossido e senza profumo con il prezzo: CeraVe 12,68 euro, Bioderma 14,92 euro, Skincyclopedia 8,70 euro. Due sezioni di pelle, la palpebra più sottile della guancia: il contorno occhi idrata, ma nessuna crema toglie le occhiaie; le cause più comuni secondo la Mayo Clinic. Hai mai letto l'INCI del tuo? Fai il test; se le palpebre prudono o si gonfiano, senti un dermatologo. Skinmatch."
+ ],
+ "note": "Nanni, 13/12/2026: video del 27/12, al posto di «50-100 capelli al giorno» (ripeteva il 19/12). Occhi: 168 schede vive, categoria mai uscita. Un'idea sola: una parola nell'INCI. Gancio: l'etichetta e la frase già scritta al fotogramma 0, il cerchio rosso sulla parola mentre la voce la dice. Transizione principale: la camera entra nel cerchio, che ha già il rosso della scena del parere; il rosso si stringe sulla palpebra del primo occhio; il cursore della linea del tempo si apre nel catalogo; la camera entra in un tubetto chiaro e ne escono i prodotti. Fatti dalla Rivista «contorno-occhi-vitamina-k-macchie-brufoli» (SCCS/1690/26, studio spagnolo 17 su 20, Mayo Clinic). Prezzi e formati dalle schede vive, senza date. I due prodotti con la vitamina K ossido non sono nominati nel video. Voce +10% con pause corte (ritmo.py --tempo 1.1), 932 caratteri. Sorgente: scripts/social/video/occhi-vitamina-k.\n\nInstagram: Reel, con «Mostra anche nel feed». TikTok: «Contenuto generato dall'IA». YouTube: Short. Musica: no.",
+ "sofia": "Rileggere: «non è sicura fino all'1%» (parere preliminare SCCS), «17 su 20, tutte sulle palpebre», «oggi si vendono, l'eventuale divieto lo decide la Commissione» e «nessuna crema toglie le occhiaie» (frasi dell'articolo di dicembre). Le tre alternative vengono dall'articolo (INCI controllato, senza profumo); resta fuori il gel Minéral 89 di Vichy, che oggi sulla scheda non ha prezzo.",
+ "file": [
+  "video.mp4"
+ ],
+ "base": "/social/2026-12-27-occhi-vitamina-k",
+ "copertina": "copertina.jpg"
+}

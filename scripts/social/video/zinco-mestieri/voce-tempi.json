@@ -1,0 +1,57 @@
+{
+ "durata": 60.527,
+ "tempo": 1.1,
+ "pausa": 0.24,
+ "frasi": [
+  {
+   "testo": "Sulla pelle, lo zinco cambia mestiere a seconda della molecola a cui è legato.",
+   "s": 0.0,
+   "e": 4.291
+  },
+  {
+   "testo": "Con il PCA tiene a bada il sebo: lo trovi nei sieri e nei detergenti per la pelle grassa.",
+   "s": 4.418,
+   "e": 9.891
+  },
+  {
+   "testo": "Come ossido è una polvere bianca: nei solari fa da filtro minerale, nelle creme copre la pelle irritata.",
+   "s": 10.051,
+   "e": 16.436
+  },
+  {
+   "testo": "Legato a un tensioattivo lava, e basta: lì lo zinco non fa da attivo.",
+   "s": 16.545,
+   "e": 21.382
+  },
+  {
+   "testo": "Come piritione era l'antiforfora di una volta: dal marzo duemilaventidue, in Europa, nei cosmetici è vietato.",
+   "s": 21.513,
+   "e": 28.436
+  },
+  {
+   "testo": "E per bocca? In uno studio francese su trecentotrentadue persone, i brufoli calavano di due terzi in tre persone su dieci con lo zinco, e in sei su dieci con un antibiotico.",
+   "s": 28.691,
+   "e": 40.436
+  },
+  {
+   "testo": "Troppo zinco fa male: l'integratore si decide col medico.",
+   "s": 40.6,
+   "e": 45.091
+  },
+  {
+   "testo": "Sulla pelle, il siero di Skincyclopedia con lo zinco PCA costa dieci euro e dieci, il balsamo Cicaplast dodici e trentadue.",
+   "s": 45.309,
+   "e": 53.673
+  },
+  {
+   "testo": "Nel tuo INCI, lo zinco con chi sta?",
+   "s": 53.855,
+   "e": 56.582
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 56.709,
+   "e": 60.509
+  }
+ ]
+}

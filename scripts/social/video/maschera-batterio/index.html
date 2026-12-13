@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · «QUESTA MASCHERA L'HA FATTA UN BATTERIO» (Nanni, 13/12/2026; video dell'11/1, 11:00).
+         Al posto dell'acido ialuronico 1934 (Idratanti e creme non è libero prima del 1/2). Maschere: 159 schede, mai uscite.
+         Voce di Skinmatch (yFIyzPMCVx0YH40nkloP) +10% e pause corte (ritmo.py --tempo 1.1 --pausa 0.24).
+         Un'idea sola: il materiale della maschera. Gancio (0-2 s): la maschera di bio-cellulosa a tutto schermo, fatta di
+         fibre, con i batteri che camminano sul bordo e la frase già scritta. Transizione principale: la camera entra in un
+         batterio, che ha già il colore della scena dopo; poi le fibre si stringono in un cubetto di nata de coco, e la camera
+         entra nel cubetto, che è già il bianco della scena delle fibre. Il campione beve l'acqua; i tre materiali; i prezzi
+         dalle schede vive; i consigli dell'American Academy of Dermatology; la domanda, il test. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; --rosso: #C2574A; --acqua: #D7E8EE; --acqua2: #7FA9B8; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Inclusive Sans", sans-serif; color: var(--cacao); background: var(--cacao); }
+      .scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+      .mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      svg { position: absolute; left: 0; top: 0; overflow: visible; }
+      .t { position: absolute; left: 120px; top: 320px; width: 840px; }
+      .occhiello { font-weight: 700; font-size: 32px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f4); margin-bottom: 18px; }
+      .grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; line-height: 1.0; letter-spacing: -0.03em; }
+      .medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.025em; }
+      .riga { display: block; }
+      .chiaro { color: var(--latte); }
+      .acc { color: var(--rosso); }
+      .acc2 { color: var(--f2); }
+      .acc5 { color: var(--f5); }
+      .chip { position: absolute; padding: 12px 28px 16px; border-radius: 40px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; white-space: nowrap; }
+      .nota { position: absolute; left: 120px; font-size: 30px; color: var(--grigio); width: 840px; }
+      #dieci { position: absolute; left: 150px; top: 1370px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 200px; letter-spacing: -0.05em; color: var(--acqua2); line-height: 1; }
+      .mat { position: absolute; top: 1260px; width: 260px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; }
+      .scheda { position: absolute; left: 120px; width: 840px; height: 280px; }
+      .scheda .foto { position: absolute; left: 0; top: 0; width: 280px; height: 280px; background: #FFFFFF; border-radius: 26px; display: flex; align-items: center; justify-content: center; box-shadow: 0 14px 30px rgba(46,28,21,.10); overflow: hidden; }
+      .scheda .foto img { max-width: 250px; max-height: 250px; }
+      .scheda .chi { position: absolute; left: 320px; top: 22px; font-weight: 700; font-size: 32px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--f4); }
+      .scheda .cosa { position: absolute; left: 320px; top: 66px; font-size: 34px; color: var(--grigio); width: 520px; }
+      .scheda .quanto { position: absolute; left: 320px; top: 116px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 96px; letter-spacing: -0.04em; }
+      .scheda .quanto small { font-size: 44px; color: var(--grigio); letter-spacing: -0.01em; }
+      .passo { position: absolute; left: 120px; width: 840px; height: 200px; }
+      .passo .n { position: absolute; left: 0; top: 0; width: 160px; height: 160px; border-radius: 50%; background: var(--cacao); }
+      .passo .testo { position: absolute; left: 200px; top: 18px; width: 640px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; }
+      .pillola { position: absolute; left: 120px; width: 840px; height: 160px; border-radius: 80px; display: flex; align-items: center; padding-left: 60px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 66px; letter-spacing: -0.02em; }
+      .pillola i { width: 54px; height: 54px; border-radius: 50%; margin-right: 34px; border: 8px solid currentColor; }
+      #lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+      #striscia { position: absolute; left: 120px; top: 1110px; width: 768px; height: 22px; display: flex; gap: 10px; }
+      #striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+      #firma { position: absolute; left: 120px; top: 1160px; width: 768px; }
+      #firma img { width: 460px; display: block; }
+      #firma .sotto { font-weight: 700; font-size: 40px; margin-top: 20px; color: var(--f1); }
+      #fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--cacao); }
+      #t0 { visibility: visible; }
+      #t1, #t2, #t3, #t4, #t5, #t6, #t7, #t9, #t10, #sBatt, #sCocco, #sFibre, #sAcqua, #sMat, #sProd, #sConsigli, #invito, #fondo, #lune, #firma, #striscia,
+      .chip, .nota, #dieci, .mat, .scheda, .passo { visibility: hidden; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.3" data-width="1080" data-height="1920">
+
+      <!-- 0 · IL GANCIO: la maschera fatta di fibre, i batteri sul bordo -->
+      <div class="scena" id="sMask" style="background: var(--cacao)">
+        <div class="mondo" id="mmask">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <defs>
+              <clipPath id="cMask"><path id="pMask" d="M540 700 C 760 700, 850 880, 850 1110 C 850 1390, 720 1600, 540 1600 C 360 1600, 230 1390, 230 1110 C 230 880, 320 700, 540 700 Z" /></clipPath>
+            </defs>
+            <path d="M540 700 C 760 700, 850 880, 850 1110 C 850 1390, 720 1600, 540 1600 C 360 1600, 230 1390, 230 1110 C 230 880, 320 700, 540 700 Z" fill="#F4ECE4" opacity="0.92" />
+            <g id="fibre0" clip-path="url(#cMask)" stroke="#FFFFFF" stroke-width="2" opacity="0.8" fill="none"></g>
+            <!-- i fori: occhi, naso, bocca -->
+            <ellipse cx="430" cy="1060" rx="74" ry="34" fill="#2E1C15" /><ellipse cx="650" cy="1060" rx="74" ry="34" fill="#2E1C15" />
+            <path d="M520 1240 C 530 1270, 550 1270, 560 1240" fill="none" stroke="#2E1C15" stroke-width="10" stroke-linecap="round" />
+            <path d="M440 1400 C 500 1430, 580 1430, 640 1400" fill="none" stroke="#2E1C15" stroke-width="22" stroke-linecap="round" />
+            <g id="batteri"></g>
+          </svg>
+        </div>
+        <div class="t" id="t0"><div class="grande chiaro" style="font-size: 92px"><span class="riga">Questa maschera</span><span class="riga acc2">l'ha fatta</span><span class="riga acc2">un batterio.</span></div></div>
+      </div>
+
+      <!-- 1 · IL BATTERIO: mangia zucchero, fila cellulosa -->
+      <div class="scena" id="sBatt" style="background: var(--f2)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="zuccheri" fill="#FFFFFF" stroke="#D29E78" stroke-width="4">
+            <rect x="-60" y="1060" width="56" height="56" rx="8" /><rect x="-160" y="1150" width="48" height="48" rx="8" /><rect x="-260" y="1080" width="52" height="52" rx="8" /><rect x="-360" y="1170" width="46" height="46" rx="8" /><rect x="-460" y="1100" width="54" height="54" rx="8" />
+          </g>
+          <g id="rete" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.95"></g>
+          <rect id="corpo" x="300" y="1010" width="420" height="190" rx="95" fill="#A8714E" />
+          <ellipse cx="440" cy="1070" rx="60" ry="24" fill="#FFFFFF" opacity="0.22" />
+        </svg>
+        <div class="chip" id="cNome" style="left: 120px; top: 760px; background: var(--cacao); color: var(--latte); font-style: italic">Komagataeibacter xylinus</div>
+        <div class="chip" id="cZ" style="left: 120px; top: 1300px; background: var(--latte); color: var(--cacao)">zucchero →</div>
+        <div class="chip" id="cC" style="left: 640px; top: 1300px; background: var(--latte); color: var(--cacao)">→ cellulosa</div>
+        <div class="t" id="t1"><div class="medio"><span class="riga">Si chiama</span><span class="riga acc5">bio-cellulosa.</span></div></div>
+      </div>
+
+      <!-- 2 · LA NATA DE COCO -->
+      <div class="scena" id="sCocco" style="background: var(--velo)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path id="guscio" d="M220 1000 A 320 320 0 0 0 860 1000 Z" fill="#7B4B33" />
+          <path d="M260 1000 A 280 280 0 0 0 820 1000 Z" fill="#FAF6F4" />
+          <g id="cubi" fill="rgba(255,255,255,.85)" stroke="#D9C8BC" stroke-width="4">
+            <rect x="380" y="900" width="90" height="90" rx="14" /><rect x="490" y="880" width="96" height="96" rx="14" /><rect x="606" y="905" width="86" height="86" rx="14" />
+            <rect x="436" y="800" width="92" height="92" rx="14" /><rect x="548" y="790" width="94" height="94" rx="14" />
+          </g>
+          <rect id="cuboG" x="497" y="887" width="82" height="82" rx="12" fill="#FFFFFF" />
+        </svg>
+        <div class="chip" id="cCocco" style="left: 120px; top: 1400px; background: var(--cacao); color: var(--latte)">nata de coco · Filippine</div>
+        <div class="t" id="t2"><div class="medio"><span class="riga">Lo stesso batterio</span><span class="riga acc5">della nata de coco.</span></div></div>
+      </div>
+
+      <!-- 3 · LE FIBRE: cento volte più sottili -->
+      <div class="scena" id="sFibre" style="background: #FFFFFF">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <rect id="legno" x="120" y="860" width="840" height="110" rx="12" fill="#A8714E" />
+          <g id="sottili" stroke="#2E1C15" stroke-width="0.9"></g>
+        </svg>
+        <div class="chip" id="cLegno" style="left: 120px; top: 760px; background: var(--f4); color: var(--latte)">una fibra di legno</div>
+        <div class="chip" id="cBio" style="left: 120px; top: 1260px; background: var(--cacao); color: var(--latte)">100 fibre di bio-cellulosa</div>
+        <div class="t" id="t3"><div class="medio"><span class="riga">Fibre cento volte</span><span class="riga acc5">più sottili.</span></div></div>
+      </div>
+
+      <!-- 4 · L'ACQUA: fino a dieci volte il suo peso -->
+      <div class="scena" id="sAcqua" style="background: var(--acqua)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="gocce" fill="#7FA9B8"></g>
+          <rect id="campione" x="160" y="1040" width="300" height="300" rx="24" fill="#FFFFFF" stroke="#7FA9B8" stroke-width="6" />
+          <g id="viso"><g transform="translate(790 1190) scale(0.42) translate(-540 -1150)">
+            <path d="M540 700 C 760 700, 850 880, 850 1110 C 850 1390, 720 1600, 540 1600 C 360 1600, 230 1390, 230 1110 C 230 880, 320 700, 540 700 Z" fill="#BFD9E1" stroke="#7FA9B8" stroke-width="10" />
+            <ellipse cx="430" cy="1060" rx="74" ry="34" fill="#D7E8EE" /><ellipse cx="650" cy="1060" rx="74" ry="34" fill="#D7E8EE" />
+            <path d="M440 1400 C 500 1430, 580 1430, 640 1400" fill="none" stroke="#D7E8EE" stroke-width="22" stroke-linecap="round" />
+            <ellipse id="lucido" cx="420" cy="860" rx="90" ry="34" fill="#FFFFFF" opacity="0.7" transform="rotate(-30 420 860)" />
+          </g></g>
+        </svg>
+        <div id="dieci">×<span id="n10">1</span></div>
+        <div class="nota" id="nAcqua" style="top: 1610px">Trattiene acqua fino a dieci volte il suo peso: la cellulosa delle piante, molto meno.</div>
+        <div class="t" id="t4"><div class="medio"><span class="riga">Trattiene acqua</span><span class="riga" style="color: #4F7F90">fino a dieci volte</span><span class="riga" style="color: #4F7F90">il suo peso.</span></div></div>
+      </div>
+
+      <!-- 5 · I TRE MATERIALI -->
+      <div class="scena" id="sMat" style="background: var(--latte)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <defs>
+            <pattern id="trama" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#F6DDCC" /><path d="M0 11 H22 M11 0 V22" stroke="#D29E78" stroke-width="3" /></pattern>
+            <radialGradient id="gel" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FFFFFF" /><stop offset="0.5" stop-color="#E6F0F2" /><stop offset="1" stop-color="#B7D2DA" /></radialGradient>
+            <clipPath id="cBC"><rect x="790" y="900" width="230" height="300" rx="26" /></clipPath>
+          </defs>
+          <g id="m1"><rect x="60" y="900" width="230" height="300" rx="26" fill="url(#trama)" stroke="#D29E78" stroke-width="4" /></g>
+          <g id="m2"><rect x="425" y="900" width="230" height="300" rx="26" fill="url(#gel)" stroke="#9CC0CA" stroke-width="4" /></g>
+          <g id="m3"><rect x="790" y="900" width="230" height="300" rx="26" fill="#F4ECE4" stroke="#D9C8BC" stroke-width="4" /><g id="fibre3" clip-path="url(#cBC)" stroke="#FFFFFF" stroke-width="2" fill="none"></g></g>
+          <g id="sieri" fill="#F3D98B" stroke="#C9A64E" stroke-width="3">
+            <circle cx="175" cy="860" r="14" /><circle cx="540" cy="860" r="14" /><circle cx="905" cy="860" r="14" />
+          </g>
+        </svg>
+        <div class="mat" style="left: 45px">tessuto</div><div class="mat" style="left: 410px">idrogel</div><div class="mat" style="left: 775px">bio-cellulosa</div>
+        <div class="t" id="t5"><div class="medio"><span class="riga">Tessuto, idrogel</span><span class="riga">o bio-cellulosa:</span><span class="riga acc5">tengono il siero sulla pelle.</span></div></div>
+      </div>
+
+      <!-- 6 · I PREZZI dalle schede -->
+      <div class="scena" id="sProd" style="background: var(--latte)">
+        <div class="t" id="t6"><div class="occhiello">Su Skinmatch, dalle schede</div><div class="medio"><span class="riga">Tre materiali,</span><span class="riga acc5">tre prezzi</span></div></div>
+        <div class="scheda" id="s1" style="top: 640px"><div class="foto"><img src="assets/roundlab.png" alt="" /></div><div class="chi">Round Lab · tessuto</div><div class="cosa">Soybean Panthenol Mask</div><div class="quanto">1,79 € <small>25 ml</small></div></div>
+        <div class="scheda" id="s2" style="top: 960px"><div class="foto"><img src="assets/cosrx.png" alt="" /></div><div class="chi">COSRX · idrogel</div><div class="cosa">PDRN e acido ialuronico</div><div class="quanto">7,80 € <small>34 g</small></div></div>
+        <div class="scheda" id="s3" style="top: 1280px"><div class="foto"><img src="assets/neostrata.png" alt="" /></div><div class="chi">NeoStrata · bio-cellulosa</div><div class="cosa">Restore</div><div class="quanto">11,40 € <small>20 g</small></div></div>
+      </div>
+
+      <!-- 7 · I CONSIGLI dei dermatologi -->
+      <div class="scena" id="sConsigli" style="background: var(--f1)">
+        <div class="t" id="t7"><div class="occhiello" style="color: var(--f5)">I consigli dei dermatologi</div><div class="medio"><span class="riga">Prima di usarla</span></div></div>
+        <div class="passo" id="pa1" style="top: 640px"><div class="n"></div><svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="16" fill="#EBC3A6" /><circle cx="80" cy="80" r="40" fill="none" stroke="#EBC3A6" stroke-width="5" stroke-dasharray="8 10" /></svg><div class="testo">Se è nuova, provala su un punto piccolo.</div></div>
+        <div class="passo" id="pa2" style="top: 880px"><div class="n"></div><svg width="160" height="160" viewBox="0 0 160 160"><circle cx="80" cy="80" r="46" fill="none" stroke="#4A2C1F" stroke-width="10" /><circle id="timer" cx="80" cy="80" r="46" fill="none" stroke="#EBC3A6" stroke-width="10" stroke-linecap="round" transform="rotate(-90 80 80)" /><path d="M80 80 L80 50" stroke="#EBC3A6" stroke-width="6" stroke-linecap="round" /></svg><div class="testo">Tienila il tempo scritto sulla confezione.</div></div>
+        <div class="passo" id="pa3" style="top: 1120px"><div class="n"></div><svg width="160" height="160" viewBox="0 0 160 160"><rect x="44" y="70" width="72" height="54" rx="10" fill="#EBC3A6" /><rect x="40" y="52" width="80" height="22" rx="6" fill="#D29E78" /></svg><div class="testo">Dopo, una crema senza profumo.</div></div>
+        <div class="nota" id="nAad" style="top: 1400px">American Academy of Dermatology</div>
+      </div>
+
+      <!-- 8 · L'INVITO -->
+      <div class="scena" id="invito" style="background: var(--f2)">
+        <div class="t"><div class="grande"><span class="riga">Tessuto, gel</span><span class="riga">o batterio?</span></div></div>
+        <div class="pillola" id="q1" style="top: 660px; background: var(--latte); color: var(--cacao)"><i></i>Tessuto</div>
+        <div class="pillola" id="q2" style="top: 850px; background: var(--latte); color: var(--cacao)"><i></i>Gel</div>
+        <div class="pillola" id="q3" style="top: 1040px; background: var(--cacao); color: var(--latte)"><i></i>Batterio</div>
+        <div class="t" style="top: 1250px"><div class="medio" style="font-size: 50px" id="dimmelo">Quale hai provato? Dimmelo ↓</div></div>
+      </div>
+
+      <!-- LA CHIUSURA -->
+      <div id="fondo"></div>
+      <svg id="lune" width="400" height="400" viewBox="-1 -75.79 86 83">
+        <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+        <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+      </svg>
+      <div class="t" id="t9"><div class="grande chiaro" style="font-size: 86px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga acc2">Fai il test.</span></div></div>
+      <div class="t" id="t10"><div class="grande chiaro" style="font-size: 66px"><span class="riga">Brucia o si arrossa?</span><span class="riga acc2">Toglila subito</span><span class="riga acc2">e sciacqua.</span></div></div>
+      <div id="striscia"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #66574F"></i></div>
+      <div id="firma"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="5" data-volume="1"></audio>
+    </div>
+    <script>
+      const NS = "http://www.w3.org/2000/svg";
+      let seme = 19; const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+      const linea = (g, x1, y1, x2, y2) => { const l = document.createElementNS(NS, "path"); l.setAttribute("d", `M${x1} ${y1} Q ${(x1 + x2) / 2 + (rnd() - 0.5) * 80} ${(y1 + y2) / 2 + (rnd() - 0.5) * 80}, ${x2} ${y2}`); g.appendChild(l); return l; };
+      // le fibre della maschera e del campione: curve fini in tutte le direzioni
+      const f0 = document.getElementById("fibre0");
+      for (let k = 0; k < 140; k++) { const x = 230 + rnd() * 620, y = 700 + rnd() * 900, a = rnd() * Math.PI, r = 120 + rnd() * 260; linea(f0, x - Math.cos(a) * r, y - Math.sin(a) * r, x + Math.cos(a) * r, y + Math.sin(a) * r); }
+      const f3 = document.getElementById("fibre3");
+      for (let k = 0; k < 60; k++) { const x = 790 + rnd() * 230, y = 900 + rnd() * 300, a = rnd() * Math.PI, r = 60 + rnd() * 120; linea(f3, x - Math.cos(a) * r, y - Math.sin(a) * r, x + Math.cos(a) * r, y + Math.sin(a) * r); }
+      // la rete che esce dal batterio
+      const rete = document.getElementById("rete");
+      for (let k = 0; k < 46; k++) { const y = 1030 + rnd() * 150; linea(rete, 700, y, 1120 + rnd() * 200, 760 + rnd() * 700); }
+      // i batteri sul bordo della maschera
+      const bat = document.getElementById("batteri");
+      for (let k = 0; k < 6; k++) { const r = document.createElementNS(NS, "rect"); r.setAttribute("width", 64); r.setAttribute("height", 28); r.setAttribute("rx", 14); r.setAttribute("x", -32); r.setAttribute("y", -14); r.setAttribute("fill", k === 0 ? "#A8714E" : "#D29E78"); r.setAttribute("class", "b" + k); bat.appendChild(r); }
+      // le cento fibre sottili, nello spessore di quella di legno
+      const sot = document.getElementById("sottili");
+      for (let k = 0; k < 100; k++) { const y = 1100 + k * 1.1; const l = document.createElementNS(NS, "line"); l.setAttribute("x1", 120); l.setAttribute("x2", 960); l.setAttribute("y1", y); l.setAttribute("y2", y); sot.appendChild(l); }
+      // le gocce
+      const go = document.getElementById("gocce");
+      for (let k = 0; k < 10; k++) { const p = document.createElementNS(NS, "path"); const x = 200 + (k % 5) * 55, y = 700 + Math.floor(k / 5) * 90; p.setAttribute("d", `M${x} ${y} C ${x} ${y}, ${x - 22} ${y + 30}, ${x - 22} ${y + 44} A 22 22 0 0 0 ${x + 22} ${y + 44} C ${x + 22} ${y + 30}, ${x} ${y}, ${x} ${y} Z`); go.appendChild(p); }
+
+      // TEMPI della voce (voce-tempi.json) + 0,15 s
+      const V = 0.15;
+      const F = [[0, 2.327], [2.352, 8.8], [9.055, 13.927], [14.048, 18.364], [18.618, 24.436], [24.679, 31.564], [31.782, 41.891], [41.988, 49.927], [50.022, 53.382], [53.564, 57.527], [57.697, 61.091]].map(([s, e]) => [s + V, e + V]);
+      gsap.set("#striscia i", { scaleX: 0 });
+      const mp = document.getElementById("pMask");
+      const L = mp.getTotalLength();
+      // i batteri camminano sul bordo: posizione dal tracciato, a ogni istante (deterministico)
+      const passo = { v: 0 };
+      const muovi = () => { for (let k = 0; k < 6; k++) { const d = ((passo.v + k / 6) % 1) * L, p = mp.getPointAtLength(d), q = mp.getPointAtLength((d + 4) % L); const a = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI; bat.children[k].setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${a})`); } };
+      muovi();
+      gsap.set("#rete path", { strokeDasharray: 1400, strokeDashoffset: 1400 });
+      gsap.set("#sottili line", { opacity: 0 });
+      const tc = document.getElementById("timer"), TL = 2 * Math.PI * 46;
+      gsap.set(tc, { strokeDasharray: TL, strokeDashoffset: TL });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const entra = (sel, t) => {
+        tl.fromTo(sel, { autoAlpha: 0, y: 0 }, { autoAlpha: 1, duration: 0.18 }, t);
+        tl.fromTo(sel + " .riga", { y: 70, rotation: 2 }, { y: 0, rotation: 0, duration: 0.45, ease: E, stagger: 0.06 }, t);
+      };
+      const esce = (sel, t) => tl.to(sel, { autoAlpha: 0, y: -50, duration: 0.25, ease: U }, t);
+      const chip = (sel, t) => tl.fromTo(sel, { autoAlpha: 0, scale: 0.6, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t);
+      const conta = (sel, da, a, t, d) => { const o = { v: da }; tl.to(o, { v: a, duration: d, ease: "power1.out", onUpdate: () => { document.querySelector(sel).textContent = Math.round(o.v); } }, t); };
+
+      // --- 0 · IL GANCIO: la camera spinge piano, i batteri girano sul bordo
+      tl.fromTo("#mmask", camera(1, 540, 1150, 540, 1150), { ...camera(1.12, 540, 1150, 540, 1180), duration: F[1][0], ease: S }, 0);
+      tl.to(passo, { v: 0.35, duration: F[1][0] + 0.6, ease: "none", onUpdate: muovi }, 0);
+      tl.fromTo("#fibre0 path", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.008 }, 0);
+      // --- 1 · IL BATTERIO: la camera entra nel batterio scuro, che ha già il colore della scena
+      esce("#t0", F[1][0] - 0.3);
+      const B0 = F[1][0] - 0.3;
+      tl.add(() => {}, B0);
+      // il batterio 0 è in passo.v=0.35 a quell'istante: la camera lo segue
+      const p0 = mp.getPointAtLength(0.35 * L);
+      tl.to("#mmask", { ...camera(40, p0.x, p0.y, 540, 960), duration: 0.7, ease: "power3.in" }, B0);
+      tl.set("#sBatt", { autoAlpha: 1, clipPath: "circle(0px at 540px 960px)" }, B0 + 0.5);
+      tl.to("#sBatt", { clipPath: "circle(2300px at 540px 960px)", duration: 0.35, ease: "power2.in" }, B0 + 0.5);
+      tl.set("#sMask", { autoAlpha: 0 }, B0 + 0.9);
+      entra("#t1", F[1][0] + 0.3);
+      tl.fromTo("#corpo", { scale: 2.4, svgOrigin: "510 1105" }, { scale: 1, duration: 0.7, ease: E }, B0 + 0.5);
+      chip("#cNome", F[1][0] + 1.6);
+      tl.to("#zuccheri rect", { x: (i) => 760 + i * 100, duration: 1.6, ease: "power1.in", stagger: 0.2 }, F[1][0] + 2.4);
+      tl.to("#zuccheri rect", { opacity: 0, duration: 0.15, stagger: 0.2 }, F[1][0] + 3.85);
+      chip("#cZ", F[1][0] + 2.6);
+      tl.to("#rete path", { strokeDashoffset: 0, duration: 1.8, ease: "power1.out", stagger: 0.03 }, F[1][0] + 3.2);
+      tl.to("#corpo", { scaleX: 1.04, scaleY: 0.96, duration: 0.25, yoyo: true, repeat: 5, ease: S, svgOrigin: "510 1105" }, F[1][0] + 3.2);
+      chip("#cC", F[1][0] + 3.8);
+      // --- 2 · LA NATA DE COCO: la rete si stringe e cade nel cocco
+      esce("#t1", F[2][0] - 0.3);
+      tl.to("#sBatt .chip", { autoAlpha: 0, duration: 0.2 }, F[2][0] - 0.3);
+      tl.set("#sCocco", { autoAlpha: 1, y: -1920 }, F[2][0] - 0.3);
+      tl.to("#sCocco", { y: 0, duration: 0.6, ease: "power3.inOut" }, F[2][0] - 0.3);
+      tl.set("#sBatt", { autoAlpha: 0 }, F[2][0] + 0.35);
+      entra("#t2", F[2][0] + 0.1);
+      tl.fromTo("#cubi rect, #cuboG", { y: -500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "bounce.out", stagger: 0.12 }, F[2][0] + 0.4);
+      chip("#cCocco", F[2][0] + 2.0);
+      tl.to("#cuboG", { scale: 1.08, duration: 0.3, yoyo: true, repeat: 3, ease: S, svgOrigin: "538 928" }, F[2][0] + 2.6);
+      // --- 3 · LE FIBRE: la camera entra nel cubetto bianco, che è già il bianco della scena
+      esce("#t2", F[3][0] - 0.4); tl.to("#cCocco", { autoAlpha: 0, duration: 0.2 }, F[3][0] - 0.4);
+      tl.to("#sCocco svg", { scale: 28, transformOrigin: "538px 928px", duration: 0.7, ease: "power3.in" }, F[3][0] - 0.4);
+      tl.set("#sFibre", { autoAlpha: 1 }, F[3][0] + 0.28);
+      tl.set("#sCocco", { autoAlpha: 0 }, F[3][0] + 0.3);
+      entra("#t3", F[3][0] + 0.3);
+      tl.fromTo("#legno", { scaleX: 0, svgOrigin: "120 915" }, { scaleX: 1, duration: 0.6, ease: E }, F[3][0] + 0.5);
+      chip("#cLegno", F[3][0] + 0.8);
+      tl.to("#sottili line", { opacity: 1, duration: 0.05, stagger: 0.018 }, F[3][0] + 1.6);
+      chip("#cBio", F[3][0] + 2.4);
+      tl.to("#legno", { y: 240, duration: 0.6, ease: M }, F[3][0] + 2.6);
+      tl.to("#sottili", { y: -10, duration: 0.6, ease: M }, F[3][0] + 2.6);
+      // --- 4 · L'ACQUA: il bianco scende come un foglio e diventa il campione che beve
+      esce("#t3", F[4][0] - 0.3);
+      tl.set("#sAcqua", { autoAlpha: 1, clipPath: "inset(100% 0 0 0)" }, F[4][0] - 0.3);
+      tl.to("#sAcqua", { clipPath: "inset(0% 0 0 0)", duration: 0.6, ease: "power3.inOut" }, F[4][0] - 0.3);
+      tl.set("#sFibre", { autoAlpha: 0 }, F[4][0] + 0.35);
+      entra("#t4", F[4][0] + 0.15);
+      tl.fromTo("#campione", { scale: 0.6, svgOrigin: "310 1190" }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, F[4][0] + 0.3);
+      tl.set("#dieci", { autoAlpha: 1 }, F[4][0] + 0.8);
+      tl.fromTo("#gocce path", { y: 0, opacity: 1 }, { y: 420, opacity: 0, duration: 0.45, ease: "power2.in", stagger: 0.22 }, F[4][0] + 0.9);
+      tl.to("#campione", { attr: { fill: "#BFD9E1" }, duration: 2.2, ease: "none" }, F[4][0] + 1.1);
+      tl.to("#campione", { scale: 1.14, svgOrigin: "310 1190", duration: 2.2, ease: "power1.out" }, F[4][0] + 1.1);
+      conta("#n10", 1, 10, F[4][0] + 0.9, 2.3);
+      tl.fromTo("#viso", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, F[4][0] + 3.4);
+      tl.fromTo("#lucido", { opacity: 0 }, { opacity: 0.8, duration: 0.4, yoyo: true, repeat: 2, ease: S }, F[4][0] + 3.9);
+      tl.fromTo("#nAcqua", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[4][0] + 3.8);
+      // --- 5 · I TRE MATERIALI: il campione bagnato si sposta al terzo posto, entrano gli altri due
+      esce("#t4", F[5][0] - 0.35);
+      tl.set("#sMat", { autoAlpha: 1, x: 1080 }, F[5][0] - 0.35);
+      tl.to("#sMat", { x: 0, duration: 0.55, ease: M }, F[5][0] - 0.35);
+      tl.to("#sAcqua", { x: -1080, duration: 0.55, ease: M }, F[5][0] - 0.35);
+      tl.set("#sAcqua", { autoAlpha: 0 }, F[5][0] + 0.25);
+      entra("#t5", F[5][0] + 0.1);
+      ["#m1", "#m2", "#m3"].forEach((m, i) => tl.fromTo(m, { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, F[5][0] + 0.4 + i * 0.5));
+      tl.to(".mat", { autoAlpha: 1, duration: 0.3, stagger: 0.5 }, F[5][0] + 0.6);
+      tl.fromTo("#sieri circle", { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.in", stagger: 0.15 }, F[5][0] + 3.4);
+      tl.to("#sieri circle", { y: 90, scale: 3, opacity: 0.0, duration: 0.6, ease: "power2.out", stagger: 0.15, transformOrigin: "50% 50%" }, F[5][0] + 3.9);
+      tl.to("#m1, #m2, #m3", { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%", stagger: 0.15 }, F[5][0] + 4.3);
+      // --- 6 · I PREZZI: i materiali salgono e diventano le foto
+      esce("#t5", F[6][0] - 0.35);
+      tl.set("#sProd", { autoAlpha: 1, y: 1920 }, F[6][0] - 0.35);
+      tl.to("#sProd", { y: 0, duration: 0.55, ease: E }, F[6][0] - 0.35);
+      tl.to("#sMat", { y: -500, autoAlpha: 0, duration: 0.5, ease: U }, F[6][0] - 0.35);
+      entra("#t6", F[6][0] + 0.1);
+      [["#s1", 0.4, 1.4], ["#s2", 0.6, 4.6], ["#s3", 0.8, 7.0]].forEach(([s, d, p]) => {
+        tl.fromTo(s, { autoAlpha: 0, x: 200 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, F[6][0] + d);
+        tl.fromTo(s + " .quanto", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: "back.out(2.5)", transformOrigin: "0% 50%" }, F[6][0] + p);
+        tl.fromTo(s + " .foto", { scale: 1 }, { scale: 1.08, duration: 0.25, yoyo: true, repeat: 1, ease: S }, F[6][0] + p);
+      });
+      // --- 7 · I CONSIGLI
+      tl.set("#sConsigli", { autoAlpha: 1, x: 1080 }, F[7][0] - 0.35);
+      tl.to("#sConsigli", { x: 0, duration: 0.55, ease: M }, F[7][0] - 0.35);
+      tl.to("#sProd", { x: -1080, duration: 0.55, ease: M }, F[7][0] - 0.35);
+      tl.set("#sProd", { autoAlpha: 0 }, F[7][0] + 0.25);
+      entra("#t7", F[7][0] + 0.1);
+      [["#pa1", 0.4], ["#pa2", 3.0], ["#pa3", 5.6]].forEach(([s, d]) => {
+        tl.fromTo(s, { autoAlpha: 0, x: 120 }, { autoAlpha: 1, x: 0, duration: 0.45, ease: E }, F[7][0] + d);
+        tl.fromTo(s + " .n, " + s + " svg", { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2.2)", transformOrigin: "80px 80px" }, F[7][0] + d);
+      });
+      tl.to(tc, { strokeDashoffset: 0, duration: 2.2, ease: "none" }, F[7][0] + 3.3);
+      tl.fromTo("#nAad", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[7][0] + 1.0);
+      // --- 8 · L'INVITO
+      tl.set("#invito", { autoAlpha: 1, y: 1920 }, F[8][0] - 0.25);
+      tl.to("#invito", { y: 0, duration: 0.5, ease: E }, F[8][0] - 0.25);
+      tl.set("#sConsigli", { autoAlpha: 0 }, F[8][0] + 0.3);
+      ["#q1", "#q2", "#q3"].forEach((q, i) => tl.fromTo(q, { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, F[8][0] + 0.4 + i * 0.35));
+      tl.fromTo("#dimmelo", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, F[8][0] + 1.6);
+      // --- 9 · IL TEST: le mezzelune, la striscia dei fototipi, la firma
+      tl.set("#fondo", { autoAlpha: 1 }, F[9][0] - 0.1);
+      tl.to("#invito", { autoAlpha: 0, y: 200, duration: 0.4, ease: U }, F[9][0] - 0.1);
+      tl.set("#lune", { autoAlpha: 1 }, F[9][0] + 0.2);
+      tl.fromTo("#lunaS", { x: -60, y: -20, rotation: -40, transformOrigin: "37px -37px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.2);
+      tl.fromTo("#lunaD", { x: 60, y: 20, rotation: 40, transformOrigin: "41px -31px" }, { x: 0, y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.8)" }, F[9][0] + 0.28);
+      entra("#t9", F[9][0] + 0.25);
+      tl.set("#striscia", { autoAlpha: 1 }, F[9][0] + 0.4);
+      tl.to("#striscia i", { scaleX: 1, duration: 0.35, ease: E, stagger: 0.07 }, F[9][0] + 0.4);
+      tl.fromTo("#firma", { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, F[9][0] + 1.1);
+      tl.to("#lune", { rotation: 360, duration: 1.0, ease: "power3.inOut", transformOrigin: "50% 50%" }, F[9][0] + 1.3);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[9][0] + 1.9);
+      // --- 10 · la sicurezza, in fondo
+      esce("#t9", F[10][0] - 0.2);
+      entra("#t10", F[10][0]);
+      tl.to("#lune", { scale: 1.05, duration: 1.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, F[10][0]);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, F[10][1] + 0.3);
+      tl.to({}, { duration: 0.01 }, 62.29);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
