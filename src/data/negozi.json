@@ -62,7 +62,7 @@
    "id": "astonfarma",
    "nome": "Astonfarma",
    "rete": "Awin",
-   "commissione": null,
+   "commissione": 4.41,
    "attivo": true,
    "spedizione": {
     "costo": 7,
@@ -71,7 +71,7 @@
     "nota": "Da 7 € secondo peso e volume; gratis da 59,90 € (condizioni sul sito, 30/10/2026)."
    },
    "codici": [],
-   "nota": "Awin, unito a Skinmatch. Dal 23/10/2026: solo integratori scelti uno per uno (Metagenics, Norsan Zreen), con ingredienti e quantità per dose."
+   "nota": "Awin, unito a Skinmatch. Dal 23/10/2026: solo integratori scelti uno per uno (Metagenics, Norsan Zreen), con ingredienti e quantità per dose. Commissione riletta all'API Awin il 13/12/2026 (programma 29949): 4,41% gruppo Default, che vale per gli integratori; 5,15% solo per il gruppo Cosmetici."
   },
   {
    "id": "stylevana",
