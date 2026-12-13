@@ -149,7 +149,9 @@ async function esegui(env, nome, a = {}) {
     const b = await trovaBiotipo(env, a.id || '');
     if (!b) return uscita(`Biotipo «${a.id}» non trovato: usa elenca_biotipi per gli id.`);
     const tutti = await dati(env, 'prodotti.json');
-    const prodotti = b.prodotti.map((id) => tutti.find((p) => p.id === id)).filter(Boolean);
+    // dal più adatto, non dal più economico (13/12/2026, Federico: «si»): l'acneica e la mista aprivano tutte e due con lo
+    // stesso siero da 3,19 €. perValore mette prima il valore della scheda, poi il prezzo.
+    const prodotti = b.prodotti.map((id) => tutti.find((p) => p.id === id)).filter(Boolean).sort(perValore);
     const testo = `# ${b.titolo}\n${b.motto}\n\n${b.descrizione}\n\nCome si riconosce:\n${b.caratteristiche.map((x) => `- ${x}`).join('\n')}\n\nCosa cercare:\n${b.cerca.map((x) => `- ${x}`).join('\n')}\n\nCosa evitare:\n${b.evita.map((x) => `- ${x}`).join('\n')}${b.consiglio_medico ? `\n\nIl consiglio del medico (rivisto da Sofia Crescenzi):\n${b.consiglio_medico}` : ''}${prodotti.length ? `\n\nProdotti scelti da Skinmatch:\n${prodotti.map((p) => `- ${riassuntoProdotto(p)}`).join('\n')}` : ''}\n\nPagina: ${conUtm(b.url)} · Per un risultato personale: ${conUtm('https://skinmatch.it/test')}`;
     // test: il link al test per il widget (il testo lo ha già in fondo)
     return uscita(testo, { ...b, url: conUtm(b.url), prodotti: prodotti.map((p) => ({ ...p, url: conUtm(p.url) })), test: conUtm('https://skinmatch.it/test') });
@@ -161,7 +163,15 @@ async function esegui(env, nome, a = {}) {
   if (nome === 'biotipi_da_segni') {
     const ww = parole(a.descrizione).filter((w) => !VUOTE.has(w));
     if (!ww.length) return uscita('Descrivi qualche segno (es. «lucida sulla fronte, tira sulle guance»).');
-    const biotipi = (await dati(env, 'biotipi.json')).filter((b) => b.tipo === 'biotipo' && (!a.area || b.area === a.area));
+    // ⚠️ 13/12/2026 (Federico: «si»): senza un'area chiesta, la stima guarda pelle e cuoio capelluto. Gli integratori non
+    // si riconoscono dall'aspetto: comparivano fra «i biotipi più vicini» a «lucida sul naso, tira sulle guance».
+    // Allo stesso modo, se la descrizione parla solo del viso non propone i capelli, e viceversa.
+    const detto = String(a.descrizione || '');
+    const integrazione = /integrator|integrazion|vitamin|collagen/i.test(detto);
+    const viso = /pelle|viso|faccia|naso|fronte|guance|mento|pori|brufol|punti neri|rughe|macchie|rossor/i.test(detto);
+    const capelli = /capell|cuoio|cute|forfora|doppie punte|calvizi|diradament/i.test(detto);
+    const aree = a.area ? [a.area] : [...(viso || !capelli ? ['pelle'] : []), ...(capelli || !viso ? ['cute'] : []), ...(integrazione ? ['integrazione'] : [])];
+    const biotipi = (await dati(env, 'biotipi.json')).filter((b) => b.tipo === 'biotipo' && aree.includes(b.area));
     const voti = biotipi.map((b) => {
       const corpo = norm([b.titolo, b.descrizione, ...b.caratteristiche].join(' '));
       return { b, v: ww.reduce((s, w) => s + (corpo.includes(w.slice(0, Math.max(4, w.length - 2))) ? 1 : 0), 0) };

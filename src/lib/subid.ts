@@ -11,6 +11,8 @@ export const CODICE_FONTE: Record<string, string> = {
   altro_sito: 's', diretto: 'd',
   // dal 6/12/2026 (src/lib/arrivo.ts): nuove lettere, le vecchie non si toccano. «robot» non ne ha: non compra.
   linkedin: 'q', snapchat: 'z', telegram: 'r', whatsapp: 'w', email: 'v', avviso: 'u', condiviso: 'j', app_installata: '1',
+  // dal 13/12/2026: il server MCP, dal testo della risposta o dal widget
+  mcp_testo: '2', mcp_widget: '3',
 };
 const FONTE_DEL_CODICE = Object.fromEntries(Object.entries(CODICE_FONTE).map(([f, c]) => [c, f]));
 

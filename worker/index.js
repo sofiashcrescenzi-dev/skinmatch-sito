@@ -31,7 +31,9 @@ const OPZIONI = new Map(test.domande.filter((d) => !NON_CONTARE.has(d.id)).map((
 // della fonte e la sezione d'ingresso, decise nel telefono (src/components/Arrivi.tsx). Niente indirizzi interi.
 const FONTI = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia', 'google', 'bing', 'altro_motore', 'instagram', 'tiktok', 'facebook', 'youtube', 'threads', 'pinterest', 'link_in_bio', 'altro_sito', 'diretto',
   // dal 6/12/2026 (src/lib/arrivo.ts): il diretto classificato
-  'linkedin', 'snapchat', 'telegram', 'whatsapp', 'email', 'avviso', 'condiviso', 'app_installata', 'robot']);
+  'linkedin', 'snapchat', 'telegram', 'whatsapp', 'email', 'avviso', 'condiviso', 'app_installata', 'robot',
+  // dal 13/12/2026: i clic dalle risposte che usano il nostro server MCP, dal widget o dal testo
+  'mcp_widget', 'mcp_testo']);
 const SEZIONI = new Set(['home', 'test', 'risultato', 'biotipi', 'catalogo', 'rivista', 'glossario', 'integratori', 'chi-siamo', 'link', 'altro']);
 // solo percorsi e biotipi che esistono: nessuno scrive righe a caso nel Traffico (Friday, 15/10)
 const PERCORSI = new Set(test.percorsi.map((p) => p.id));

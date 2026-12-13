@@ -76,6 +76,9 @@ export function famigliaDi({ search, referrer, hostname, ua, webdriver, standalo
   const da = DA[(q.get('da') || '').toLowerCase()];
   if (da) return da;
   const utm = (q.get('utm_source') || '').toLowerCase();
+  // dal nostro server MCP (13/12/2026, Federico: «si»): i link escono con utm_source=mcp, e quelli toccati nel widget dentro
+  // ChatGPT o Claude hanno anche utm_content=widget. Così si vede se la gente clicca la carta o il testo della risposta.
+  if (utm === 'mcp') return (q.get('utm_content') || '').toLowerCase() === 'widget' ? 'mcp_widget' : 'mcp_testo';
   // dalla pagina /link e dalla bio: utm_source è la piattaforma (instagram, tiktok…), utm_medium=linkinbio o bio
   if (['linkinbio', 'bio'].includes((q.get('utm_medium') || '').toLowerCase())) return PIATTAFORME.includes(utm) ? utm : 'link_in_bio';
   if (UTM[utm]) return UTM[utm];

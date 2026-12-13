@@ -41,7 +41,7 @@ const LINGUETTE: { k: string; nome: string; famiglie: string[]; colore: string; 
     spiega: ['Il link sta sul canale e nella descrizione degli Short.', 'Chi arriva dall’app senza dirlo finisce in «Diretto».'] },
   { k: 'instagram', nome: 'Instagram', famiglie: ['instagram'], colore: 'var(--f3)', social: 'instagram', vede: 'visualizzazioni dei post',
     spiega: ['Il link sta nella bio (skinmatch.it/link) e nelle storie.', 'Riconosciamo chi arriva dal browser dentro l’app di Instagram.'] },
-  { k: 'ia', nome: 'IA', famiglie: ['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia'], colore: 'var(--f2)', vede: 'pagine aperte dagli assistenti per rispondere',
+  { k: 'ia', nome: 'IA', famiglie: ['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia', 'mcp_testo', 'mcp_widget'], colore: 'var(--f2)', vede: 'pagine aperte dagli assistenti per rispondere',
     spiega: ['ChatGPT, Perplexity, Claude e gli altri aprono le nostre pagine (o chiamano il server MCP) mentre rispondono a qualcuno.',
       'Chi poi tocca la fonte nella risposta arriva su Skinmatch, e da lì il percorso è lo stesso degli altri.'] },
 ];

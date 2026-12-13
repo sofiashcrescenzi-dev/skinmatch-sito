@@ -268,7 +268,13 @@ const JS = String.raw`
 
   // ── i link: solo verso skinmatch.it, aperti dall'host quando può (ui/open-link), altrimenti dal link stesso ──
   function sicuro(u) {
-    try { var x = new URL(String(u)); return x.protocol === 'https:' && (x.hostname === 'skinmatch.it' || x.hostname === 'www.skinmatch.it') ? x.href : null; }
+    // i link toccati nel widget portano anche utm_content=widget (13/12/2026): in Traffico si distinguono da quelli del testo
+    try {
+      var x = new URL(String(u));
+      if (x.protocol !== 'https:' || (x.hostname !== 'skinmatch.it' && x.hostname !== 'www.skinmatch.it')) return null;
+      if (x.searchParams.get('utm_source') === 'mcp') x.searchParams.set('utm_content', 'widget');
+      return x.href;
+    }
     catch (e) { return null; }
   }
   function apri(ev) {

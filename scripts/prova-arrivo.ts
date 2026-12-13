@@ -15,6 +15,8 @@ const casi: [string, Partial<typeof base> & { webdriver?: boolean; standalone?: 
   ['copia link', { search: '?da=cp' }, 'condiviso'],
   ['promemoria', { search: '?da=pe' }, 'avviso'],
   ['chatgpt', { search: '?utm_source=chatgpt.com' }, 'chatgpt'],
+  ['server MCP, testo', { search: '?utm_source=mcp&utm_medium=assistente', referrer: 'https://chatgpt.com/' }, 'mcp_testo'],
+  ['server MCP, widget', { search: '?utm_source=mcp&utm_medium=assistente&utm_content=widget', referrer: 'https://claude.ai/' }, 'mcp_widget'],
   ['bio instagram', { search: '?utm_source=instagram&utm_medium=bio' }, 'instagram'],
   ['bio senza piattaforma', { search: '?utm_source=boh&utm_medium=bio' }, 'link_in_bio'],
   ['google', { referrer: 'https://www.google.com/' }, 'google'],

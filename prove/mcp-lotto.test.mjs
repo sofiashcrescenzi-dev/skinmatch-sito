@@ -6,7 +6,8 @@ import { mcp } from '../worker/mcp.js';
 
 const finto = () => {
   const scritture = [];
-  const env = { DB: { prepare: () => ({ bind: (...v) => ({ run: async () => { scritture.push(v); } }) }) } };
+  // batch serve ad annota (dal 13/12/2026 le domande si registrano in un colpo solo)
+  const env = { DB: { prepare: () => ({ bind: (...v) => ({ run: async () => { scritture.push(v); } }) }), batch: async (righe) => { for (const r of righe) await r.run(); } } };
   const attese = [];
   const ctx = { waitUntil: (p) => attese.push(p) };
   return { env, ctx, scritture, attese };
