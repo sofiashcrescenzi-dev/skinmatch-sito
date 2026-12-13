@@ -154,8 +154,101 @@ def _concentrazioni(testo):
 MASSIMI = {'acido salicilico': 3.0}
 
 
-def attivi(testo, inci=None):
-    """Gli attivi riconosciuti, con la concentrazione quando il testo la dice."""
+# ── GLI ATTIVI DEGLI INTEGRATORI (13/12/2026, S10 della strategia sull'integrazione) ──────────────────────────────────
+# ⚠️ PERCHÉ: il vocabolario sopra è quello della pelle. Melatonina, magnesio, zinco nei suoi sali alimentari, selenio,
+# vitamine B6, B12, D e K, EPA, DHA, ferro e calcio non li riconosceva: 51 integratori su 121 restavano senza attivi e il
+# punteggio degli attivi voluti (ATTIVI_INTEGRAZIONE in src/lib/motore.ts) non si accendeva mai. Valgono SOLO per gli
+# integratori: in una crema «magnesio» o «ferro» non sono attivi.
+# ⚠️ GLI ECCIPIENTI NON SONO ATTIVI: il magnesio stearato e i «sali di magnesio degli acidi grassi» (antiagglomeranti), il
+# fosfato e il carbonato di calcio messi come agenti di carica, gli ossidi di ferro (colorante E172), i tocoferoli
+# (antiossidante) stanno in quasi ogni compressa. Si tolgono dal testo prima di cercare.
+# ⚠️ I NOMI CHE I TESTI CITANO SENZA AVERLI: «la vitamina C accresce l'assorbimento del ferro», «la vitamina D contribuisce
+# al normale assorbimento del calcio», «favorisce la produzione naturale di melatonina», «la vitamina C contribuisce alla
+# formazione del collagene». Questi (DOSE) contano solo nel titolo, con una dose accanto («Magnesio 400 mg», «1 mg di
+# melatonina») o nell'elenco degli ingredienti; gli altri anche quando il testo li nomina.
+ATTIVI_INTEGRATORI = [
+    ('melatonina', r'melatonin'),
+    ('magnesio', r'\bmagnesi(?:o|um)\b'),
+    ('zinco', r'\bzinc(?:o|um)?\b'),
+    ('selenio', r'\bselen(?:io|ium)\b|selenometionin|selenit[oe]\b|seleniat[oe]\b'),
+    ('ferro', r'\bferr(?:o|os[oa]|ic[oa])\b|\biron\b'),
+    ('calcio', r'\bcalci(?:o|um)\b'),
+    ('vitamina D', r'vitamin[ae]?\s*d\s*[23]?(?![a-z])|\bvit\.?\s*d\s*[23]?(?![a-z])|\bd3\b|colecalcifer|cholecalcifer|ergocalcifer'),
+    ('vitamina K', r'vitamin[ae]?\s*k\s*[12]?(?![a-z])|\bk2\b|menachinon|menaquinon|fillochinon|phylloquinon|\bmk-?7\b'),
+    ('vitamina B6', r'vitamin[ae]?\s*b\s*6(?!\d)|\bb6\b|piridossin|pyridoxin|piridossal'),
+    ('vitamina B12', r'vitamin[ae]?\s*b\s*12|\bb\s?12\b|cobalamin'),
+    ('acido folico', r'acido folico|\bfolat[oie]\b|folic acid|metilfolat|\bb9\b'),
+    # nelle tabelle dei negozi i nomi arrivano attaccati: «EPADHA 1640 mg», «omega-3DHAEPA 660 mg»
+    ('EPA', r'(?:\b|(?<=dha))epa(?![a-z])|eicosapentaeno'),
+    ('DHA', r'(?:\b|(?<=epa))dha(?![a-z])|docosaesaeno|docosahexaeno'),
+    ('rame', r'\brame\b|\bcopper\b'),
+    # al singolare: «vitamine e minerali» non è la vitamina E
+    ('vitamina A', r'\bvitamina?\s+a(?![a-z])|\bretinol[oe]?\b|retinil'),
+    ('vitamina E', r'\bvitamina?\s+e(?![a-z])|alfa-?tocoferil|alpha-?tocopheryl'),
+    ('beta-carotene', r'beta-?caroten'),
+    ('collagene', r'collagen'),
+    ('lattoferrina', r'lattoferrin|lactoferrin'),
+    ('Polypodium leucotomos', r'polypodium|leucotomos|fernblock'),
+]
+_RX_INT = [(n, re.compile(r, re.I)) for n, r in ATTIVI_INTEGRATORI]
+# questi il testo li cita anche quando non ci sono (le frasi delle indicazioni di un altro nutriente, gli eccipienti)
+DOSE = {'melatonina', 'magnesio', 'ferro', 'calcio', 'rame', 'vitamina A', 'vitamina E', 'beta-carotene', 'collagene', 'lattoferrina',
+        'acido folico'}  # «aiuta la sintesi del DNA in associazione all'acido folico» (Nutriva B12)
+# «il tè verde, ricco di zinco, ferro…»: la pianta, non il prodotto (CRLAB)
+_DI_UN_ALTRO = re.compile(r"(?:ricc[oa]|ricchi|ricche|fonte|fonti)\s+(?:naturale\s+)?di\s+(?:[\w'’-]+,?\s+(?:e\s+)?){0,3}$", re.I)
+# un sale di calcio, magnesio o zinco senza una dose subito dopo è un eccipiente (agente di carica, antiagglomerante):
+# «calcio fosfato bibasico», «carbonato di magnesio», «stearato di magnesio»; con la dose è la fonte del minerale
+# («carbonato di calcio 2000 mg»)
+_SALE = r'(?:fosfat[oi]|carbonat[oi]|silicat[oi]|s\s?tearat[oi]|ossid[oi])'
+_SENZA_DOSE = r'(?![^,;]{0,25}?\d[\d.,]*\s*(?:mg|g)\b)'
+_ECCIPIENTI = re.compile(
+    r'(?:' + _SALE + r'\s+(?:(?:bi|di|tri)basico\s+)?di\s+(?:calcio|magnesio|zinco)'
+    r'|(?:calcio|magnesio|zinco|calcium|magnesium|zinc)\s+' + _SALE + r'(?:\s+(?:bi|di|tri)basico)?'
+    r'|(?:calcium|magnesium|zinc)\s+(?:phosphates?|carbonates?|silicates?|stearates?|oxides?)'
+    r'|fosfat[oi]\s+(?:bi|di|tri)calcic[oi]|(?:di|tri)calcium\s+phosphate)' + _SENZA_DOSE +
+    r'|sali\s+di\s+magnesio\s+(?:degli|di)\s+acidi\s+grassi|magnesium\s+salts\s+of\s+fatty\s+acids'
+    r'|ossid[oi]\s+(?:e\s+idrossidi\s+)?di\s+ferro|iron\s+oxides?|\be\s?172\b'
+    # il calcio che porta una vitamina: «L-ascorbato di calcio» è vitamina C, «pantotenato di calcio» è vitamina B5
+    r'|(?:l-)?(?:ascorbato|d-?pantotenato|pantotenato|folinato|(?:l-)?metilfolato)\s+di\s+calcio'
+    r'|calci(?:o|um)\s+(?:l-)?(?:ascorbato|d-?pantotenato|pantotenato|folinato|metilfolato|ascorbate|d-?pantothenate|pantothenate)'
+    r'|tocoferol[oi]\b(?!\s*(?:acetato|succinato))|tocopherols?\b(?!\s*(?:acetate|succinate))'
+    # la condizione d'uso dell'indicazione degli omega-3 («si ottiene con 250 mg di EPA e DHA al giorno»), che i negozi
+    # copiano anche su un olio di alga con il solo DHA (Nutriva Algalin)
+    r'|\d+\s*mg\s+di\s+epa\s+e\s+dha|\bepa\s+e\s+dha\s+(?=contribuisc)', re.I)
+# una dose subito dopo il nome («Magnesio 400 mg», «Vitamina D3 25 mcg», «Selenio 83 mcg», «Ferro: 14 mg») o subito prima
+# («1 mg di melatonina», «21 mg di zinco»): fra il nome e il numero niente virgole, punti e virgola o fine frase
+_UNITA = r'(?:mg|mcg|µg|μg|ug|ui|iu|u\.i\.|ie)\b'
+_DOSE_DOPO = re.compile(r'^[^,;\n]{0,40}?(?<![a-z])\d[\d.,]*\s*' + _UNITA, re.I)
+_DOSE_PRIMA = re.compile(r'\d[\d.,]*\s*' + _UNITA + r"\s*(?:di\s+|d['’]\s*|of\s+)?$", re.I)
+
+
+def _con_dose(testo, m):
+    dopo = testo[m.end():m.end() + 60]
+    taglio = re.search(r'\.\s+[A-ZÀ-Ý]', dopo)
+    dopo = dopo[:taglio.start()] if taglio else dopo
+    return bool(_DOSE_DOPO.search(dopo) or _DOSE_PRIMA.search(testo[max(0, m.start() - 25):m.start()]))
+
+
+def attivi_integratore(testo, titolo=None, inci=None):
+    """Gli attivi di un integratore (vitamine, minerali, omega-3, melatonina), senza gli eccipienti. Il titolo vale da
+    solo; il testo con le regole sopra (DOSE); l'elenco degli ingredienti, tolti gli eccipienti, vale per tutti."""
+    pulito = _ECCIPIENTI.sub(' ', testo or '')
+    elenco = _ECCIPIENTI.sub(' ', ' , '.join(inci or []))
+    out = []
+    for nome, rx in _RX_INT:
+        nel_titolo = bool(titolo and rx.search(_ECCIPIENTI.sub(' ', titolo)))
+        nell_elenco = bool(elenco and rx.search(elenco))
+        nel_testo = any(((nome not in DOSE) or _con_dose(pulito, m)) and not _DI_UN_ALTRO.search(pulito[max(0, m.start() - 45):m.start()])
+                        for m in rx.finditer(pulito))
+        if nel_titolo or nell_elenco or nel_testo:
+            out.append(nome)
+    return out
+
+
+def attivi(testo, inci=None, integratore=False, titolo=None):
+    """Gli attivi riconosciuti, con la concentrazione quando il testo la dice. Per un integratore anche vitamine,
+    minerali, omega-3 e melatonina (attivi_integratore), e i retinoidi sono la vitamina A: per bocca non c'è il retinolo
+    della pelle, che rende sensibili al sole."""
     trovati = {}
     sorgente_inci = ' , '.join(inci or [])
     for nome, rx in _RX:
@@ -166,6 +259,12 @@ def attivi(testo, inci=None):
         if sorgente_inci and nome in SOLO_DA_INCI_SE_C_E and nome not in trovati:
             continue
         trovati[nome] = None if (nome in MASSIMI and v > MASSIMI[nome]) else v
+    if integratore:
+        # il retinolo di una capsula è la vitamina A; lo zinco e il collagene si cercano con le regole degli integratori
+        for r in ('retinolo', 'retinale', 'retinoide estere', 'zinco', 'collagene', 'vitamina E'):
+            trovati.pop(r, None)
+        for nome in attivi_integratore(testo, titolo, inci):
+            trovati.setdefault(nome, None)
     return [{'nome': n, 'perc': p} for n, p in trovati.items()]
 
 

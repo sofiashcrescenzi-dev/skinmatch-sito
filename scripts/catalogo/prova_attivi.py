@@ -6,6 +6,10 @@
   faceva credere che proteggessero dal sole. Resta solo se il prodotto dichiara un SPF o e un solare.
 - «centella»: «Cica» nel nome la faceva comparire anche dove l'INCI intero non ce l'ha (Dermalibour+ di A-Derma, Hyseac
   3 Regul+ di Uriage). Dal nome solo se l'INCI manca, come il retinolo e il pantenolo (segnalazione 51).
+- GLI INTEGRATORI (13/12/2026, S10): il vocabolario della pelle non riconosceva melatonina, magnesio, zinco nei sali
+  alimentari, selenio, vitamine B6, B12, D e K, EPA, DHA, ferro e calcio (51 integratori su 121 senza attivi). Ora sì, ma
+  senza gli eccipienti (magnesio stearato, calcio fosfato come agente di carica, ossidi di ferro) e senza i nomi che il
+  testo cita per un altro nutriente («la vitamina C accresce l'assorbimento del ferro»). I casi sono testi veri dei negozi.
 Bloccante come prova_esclusi.py: la gira aggiorna.py prima delle schede.
 """
 import sys
@@ -29,6 +33,50 @@ CASI = [
 ]
 
 
+# (titolo, descrizione, attivo, atteso[, attivi dichiarati in admin]): la scheda intera, come la fa il catalogo
+INTEGRATORI = [
+    # il minerale vero e gli eccipienti dello stesso minerale
+    ('Principium Magnesio Completo 90 compresse', 'Ingredienti: magnesio pidolato; agente di carica: cellulosa; antiagglomerante: sali di magnesio degli '
+     'acidi grassi; colecalciferolo. Contenuti per 4 compresse: Magnesio 400 mg 107%', 'magnesio', True),
+    ('Principium Magnesio Completo 90 compresse', 'Ingredienti: magnesio pidolato; colecalciferolo.', 'vitamina D', True),
+    ('Dr. Giorgini Vitamina D Vegana Integratore Ossa 60 Pastiglie', 'Ingredienti: agente di carica: calcio fosfato bibasico, cellulosa; '
+     'antiagglomerante: magnesio stearato. Vitamina D3 50 mcg (1000% VNR)', 'calcio', False),
+    ('Dr. Giorgini Vitamina D Vegana Integratore Ossa 60 Pastiglie', 'Antiagglomerante: magnesio stearato. Vitamina D3 50 mcg', 'magnesio', False),
+    ('Dr. Giorgini Vitamina D Vegana Integratore Ossa 60 Pastiglie', 'Vitamina D3 50 mcg (1000% VNR)', 'vitamina D', True),
+    ('Collagene idrolizzato di Vita 550 mg x 200 capsule', 'Altri ingredienti: s tearato di magnesio', 'magnesio', False),
+    ('Ialuronic Formula Integratore antiossidante, 30 tavolette', 'Vitamina C (L-ascorbato di calcio) 100 mg 125%', 'calcio', False),
+    ('Ialuronic Formula Integratore antiossidante, 30 tavolette', 'Vitamina C (L-ascorbato di calcio) 100 mg 125%', 'vitamina C', True),
+    ('Forcapil Anticaduta, 30 compresse', 'Ingredienti: biotina, gluconato di zinco, vitamina B5/pantotenato di calcio, vitamina B6/cloridrato di piridossina', 'calcio', False),
+    # i nomi che una frase cita per un altro nutriente
+    ('Sideral Oro Integratore Vitamine E Ferro 20 Stick', "La Vitamina C accresce l'assorbimento del ferro. La Vitamina B2 contribuisce al normale metabolismo del ferro.", 'vitamina E', False),
+    ('Sideral Oro Integratore Vitamine E Ferro 20 Stick', 'Ferro 14,00 mg 100%', 'ferro', True),
+    ('Arkopharma Vitamina D3 Vegetale Integratore Difese 45 Capsule', 'La vitamina D contribuisce al normale assorbimento del calcio e del fosforo.', 'calcio', False),
+    ('Nutriva Vegan B12 1000 Mcg Integratore Alimentare 60 Compresse', "Aiuta nella sintesi di DNA e RNA in associazione all'acido folico.", 'acido folico', False),
+    ('Valeriana e melissa integratore 30 compresse', 'Favorisce il rilassamento e la produzione naturale di melatonina.', 'melatonina', False),
+    ('CRLAB Integratore Capelli donna - 60 compresse', 'Il Thè verde - ricco di zinco, ferro, vitamine antiossidanti - ha funzioni antinfiammatorie.', 'zinco', False),
+    ('Nutriva Algalin Dha Vegan 30 softgel Vegetali', "EPA e DHA contribuiscono al normale funzionamento del cuore. L'effetto benefico si ottiene con "
+     "l'assunzione giornaliera di 250 mg di EPA e DHA. Olio algale, di cui DHA 250 mg", 'EPA', False),
+    ('Nutriva Algalin Dha Vegan 30 softgel Vegetali', 'Olio algale, di cui DHA 250 mg', 'DHA', True),
+    # le tabelle dei negozi, coi nomi attaccati ai numeri
+    ('Norsan Omega 3 120 capsule', 'acidi grassi omega 3, di cui: · EPA · DPA; · DHA1,0 g*1,0 g*856 mg*84 mg*368 mg*', 'DHA', True),
+    ("Moller's Omega 3 Cardio 60 capsule", 'Acidi grassi omega-3DHAEPA 660 mg320 mg', 'EPA', True),
+    ('Vitamina b12 90 compresse Masticabili', 'NRV per 1 compressaNRV*Vitamina B12100 mcg4000%2,5 mcg', 'vitamina B12', True),
+    ('Vitamina b12 90 compresse Masticabili', 'NRV per 1 compressaNRV*Vitamina B12100 mcg4000%2,5 mcg', 'vitamina A', False),  # la «a» di «vitamina»
+    ('Zreen Vitamina d3 2000 15 ml', 'Contenuto per goccia %VNR* Vitamina D350 mcg', 'vitamina D', True),
+    ('Zincodyn 56 compresse', 'Valori per compressa: Selenio 83 mcg (L-selenometionina 200 mcg), Zinco 15 mg (bisglicinato di zinco 50 mg)', 'selenio', True),
+    ('Kos Zinco Bisglicinato Integratore Sistema Immunitario 60 Compresse', 'Valori medi 1 compressa: Zinco 15 mg', 'zinco', True),
+    ('Melatonina Liquida 1mg/0,5ml Pierpaoli 30 ml', '', 'melatonina', True),
+    # il retinolo di una capsula è la vitamina A, non il retinolo della pelle
+    ('Zreen Vitamina D3 Plus 1000 Integratore Ossa 30 Compresse', 'Ingredienti: MCT, colecalciferolo, D-alfa-tocoferolo, retinolo, MK-7. Vitamina A 150 mcg', 'retinolo', False),
+    ('Zreen Vitamina D3 Plus 1000 Integratore Ossa 30 Compresse', 'Ingredienti: MCT, colecalciferolo, D-alfa-tocoferolo, retinolo, MK-7. Vitamina A 150 mcg', 'vitamina K', True),
+    # in una crema i nutrienti non sono attivi
+    ('Crema viso al magnesio 50 ml', 'Con magnesio 2 mg e vitamina D3 per la pelle', 'magnesio', False),
+    # gli attivi dichiarati in admin (S10): la voce vale come un titolo
+    ('Metagenics Metagenetics Zincodyn 112 Compresse', '', 'selenio', True, 'zinco 15 mg; selenio 83 mcg'),
+    ('Arkorelax Melatonyl 120 compresse', '', 'melatonina', True, 'melatonina 1 mg (per compressa)'),
+]
+
+
 def main():
     sbagli = 0
     for tit, inci, pas, attivo, atteso in CASI:
@@ -37,7 +85,22 @@ def main():
         if avuto != atteso:
             sbagli += 1
             print(f'✗ {tit!r}: «{attivo}» atteso {atteso}, avuto {avuto}')
-    print(f'attivi: {len(CASI) - sbagli}/{len(CASI)} casi giusti')
+    for caso in INTEGRATORI:
+        tit, desc, attivo, atteso = caso[:4]
+        r = {'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': tit, 'descrizione': desc, 'prezzo': 10}
+        s = traduci.scheda(r, segmento='Integrazione', dichiarati=caso[4] if len(caso) > 4 else None)
+        avuto = any(x['nome'] == attivo for x in s['attivi'])
+        if avuto != atteso:
+            sbagli += 1
+            print(f'✗ {tit!r}: «{attivo}» atteso {atteso}, avuto {avuto} ({[x["nome"] for x in s["attivi"]]})')
+    # il retinolo (vitamina A) di un integratore non rende sensibili al sole
+    z = traduci.scheda({'id': 'prova', 'negozio': 'prova', 'marca': 'Zreen', 'titolo': 'Zreen Vitamina D3 Plus 1000 Integratore Ossa 30 Compresse',
+                        'descrizione': 'Ingredienti: MCT, colecalciferolo, retinolo.', 'prezzo': 10}, segmento='Integrazione')
+    if z['fotosensibilizzante']:
+        sbagli += 1
+        print('✗ un integratore con vitamina A risulta fotosensibilizzante')
+    n = len(CASI) + len(INTEGRATORI) + 1
+    print(f'attivi: {n - sbagli}/{n} casi giusti')
     return 1 if sbagli else 0
 
 

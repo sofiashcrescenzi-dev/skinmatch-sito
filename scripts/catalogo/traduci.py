@@ -21,7 +21,17 @@ def _c(t):
 
 # ── il passaggio della routine ────────────────────────────────────────────────
 PASSAGGI = [
-    ('integratore', r'^(?!.*\b(shampo\w*|lozione|crema|siero|serum|sérum|balsamo|maschera|gel|spray|fiale|cerott\w*|patch\w*)\b).*(\b(compresse|capsule|bustine|softgel|perle|tavolette|gomme|cps|cpr|caps|film or\w+)\b|\bintegratore\b|\bcollagene\b.*\b(polvere|complex|\d+(?:[.,]\d+)?\s*g)\b|\b(omega[- ]?3|vitamin[ae]? d3?)\b.*\b\d+\s*ml\b)'),  # 23/10/2026: il collagene in polvere (Zreen) senza «capsule» nel titolo; i film orali (IBSA), l'olio di omega-3 e la vitamina D in gocce
+    # 23/10/2026: il collagene in polvere (Zreen) senza «capsule» nel titolo; i film orali (IBSA), l'olio di omega-3 e la vitamina D in gocce.
+    # ⚠️ LE «CAPSULE» DEI COSMETICI (13/12/2026, S10): «Vita Toning Capsule Cream», «Capsule Cleansing Oil», «Collagen Hydrogel
+    # Mask», «Vital Capsule Sun Essence SPF50+» di d'Alba e Centellian 24 erano integratori, perché i nomi coreani e inglesi
+    # non erano fra le forme da escludere. Ora ci sono; e le gocce di melatonina, B12 e D3 sono integratori anche senza la
+    # parola (la melatonina liquida Pierpaoli, la D3 Principium in gocce). Chi dice «integratore» nel titolo resta
+    # integratore con la regola di prima («Whey cookies&cream Integratore»). Prova: prova_passaggi.py.
+    ('integratore', r'^(?!.*\b(shampo\w*|lozione|crema|siero|serum|sérum|balsamo|maschera|gel|spray|fiale|cerott\w*|patch\w*)\b).*\bintegratore\b'),
+    ('integratore', r'^(?!.*\b(shampo\w*|lozione|crema|siero|serum|sérum|balsamo|maschera|gel|spray|fiale|cerott\w*|patch\w*'
+                    r'|cream|crème|creme|mask|masque|hydrogel|essence|ampoule|toner|cleansing|cleanser|detergente|struccante|lotion|balm|baume|mist|spf\s*\d+)\b)'
+                    r'.*(\b(compresse|capsule|bustine|softgel|perle|tavolette|gomme|cps|cpr|caps|film or\w+)\b|\bcollagene\b.*\b(polvere|complex|\d+(?:[.,]\d+)?\s*g)\b'
+                    r'|\b(omega[- ]?3|vitamin[ae]? d3?|d3|melatonin\w*)\b.*\b\d+\s*ml\b)'),
     ('spf', r'\bspf ?\d+|protezione solare|solare viso|sunscreen|sun stick|fotoprotett|anthelios|photoderm|fusion water|heliocare 360|uv defense|uv mune'),
     # ciglia e sopracciglia non sono la cute né i capelli (il test proponeva un siero per sopracciglia al posto di un tonico per la cute, 15/10)
     ('ciglia e sopracciglia', r'sopraccigli\w*|\bciglia\b|\bciglie\b|\blash\w*|\bbrow\w*|mascara'),
@@ -138,9 +148,28 @@ BENESSERE = {
     'stress': r'\bstress|magnesio|magnesium|b[- ]?dyn(?! ?b12)|vitamin[ae] b\b|complesso b|metaviva',
     'difese': r'immun|difes|ester[- ]?c|vitamin[ae]? c\b|\bzinco\b|zincodyn|picozinco',
     'vitamina-d': r'vitamin[ae]? d\b|vit\.? ?d3|\bd3\b|colecalciferol',
-    'omega-3': r'omega[- ]?3|\bepa\b|\bdha\b|olio di (?:pesce|fegato)|krill',
+    'omega-3': r'omega[- ]?3|\bepa\b|\bdha\b|olio di (?:pesce|fegato)|krill|fish oil|pesce light',
     'b12': r'\bb ?12\b|cobalamin',
+    # S7 (13/12/2026): il ferro, solo con le analisi che dicono che manca; il calcio con la vitamina D, per le ossa dopo la
+    # menopausa (src/lib/integratori.ts). Si aprono solo con le domande sulla salute, quindi valgono SOLO per il loro bisogno.
+    'ferro': r'\bferr(?:o|os[oa]|ic[oa])\b|\biron\b',
+    'ossa': r'^(?=.*\bcalci(?:o|um)\b)(?=.*(?:vitamin[ae]? ?d\b|vitamine\s+k2?\s+e\s+d\b|vit\.? ?d3|\bd3\b|colecalciferol))',  # «Calcio Magnesio Vitamine K2 E D» (Caldyn)
 }
+# i bisogni che un prodotto serve da solo: un ferro non è un integratore per la stanchezza, un calcio con la vitamina D non
+# è la vitamina D di chi prende poco sole (il calcio senza una ragione no)
+SOLO_LORO = ('ferro', 'ossa')
+
+
+_SI_MANGIA = r'integrator\w*|alimentar\w*|supplement\w*|\boral\w*|\bcompresse\b|\bbustine\b|softgel|\bperle\b|tavolette|gommos\w*|\bcpr\b|film or\w+|\bstick\b'
+_SI_APPLICA = r'siero|serum|non comedogen\w*|viso e collo|sul viso|sulla pelle del viso|da applicare|applicar\w*|olio (?:setoso|concentrato|viso)|trattamento in capsule|dermatologicamente'
+
+
+def capsule_da_applicare(titolo, desc):
+    """Capsule che si aprono e si stendono sulla pelle: il titolo non dice che si mangiano, la descrizione parla da cosmetico
+    e non dice mai integratore, assumere o deglutire."""
+    t, d = _c(titolo), _c(desc)
+    return (not re.search(_SI_MANGIA, t) and re.search(_SI_APPLICA, d) is not None
+            and not re.search(r'integrator\w*|alimentar\w*|assumer\w*|deglut\w*|ingerir\w*|bicchiere|per bocca|\borale\b|fotoprotezione interna', d))
 
 
 def attivi_veri(att, pas, testo):
@@ -191,7 +220,14 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
         # anche in inglese (Beautycos, 16/10): «Intense Hydrating Mask», «Leave-in», «Hair Oil», «Frizz»
         pas = 'balsamo e maschera capelli' if re.search(r'lunghezz|punte|balsamo|maschera|conditioner|olio|crespo|\bmask|masque|\boil\b|leave[- ]in|frizz|discipline|split ends', _c(tit)) else 'trattamento cute'
         fonti['passaggio'] = 'regola: marca per capelli'
-    att = attivi_veri(I.attivi(testo, lista), pas, tit + ' ' + desc[:300])
+    # ⚠️ LE CAPSULE DA APPLICARE (13/12/2026, S10): Darphin Éclat Sublime («trattamento in capsule per viso e collo», «non
+    # comedogenico»), Elizabeth Arden Ceramide Capsules («siero ultraleggero») sono sieri monodose, non integratori. Solo per
+    # le marche che non sono d'integrazione, quando il titolo non dice che si mangia e la descrizione parla da cosmetico
+    # senza mai dire «integratore» o «assumere».
+    if pas == 'integratore' and segmento != 'Integrazione' and capsule_da_applicare(tit, desc):
+        pas = 'siero'
+        fonti['passaggio'] = 'regola: capsule da applicare sulla pelle (descrizione)'
+    att = attivi_veri(I.attivi(testo, lista, integratore=pas == 'integratore', titolo=tit), pas, tit + ' ' + desc[:300])
     # ⚠️ Negli integratori la «vitamina B5» è il pantotenato, non il pantenolo della pelle, e per la UE (Reg. 432/2012) non
     # ha indicazioni su pelle e capelli: nella pagina del pantenolo nove integratori sotto «lenisce e aiuta la barriera»
     # suggerivano un effetto che un alimento non può dichiarare (segnalazione 52 di Zeno, 29/11/2026).
@@ -208,15 +244,21 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
             m = re.match(r'(.+?)\s*(?:(\d+(?:[.,]\d+)?)\s*%)?\s*$', voce.strip())
             if not m or not m.group(1):
                 continue
-            nome = next((x['nome'] for x in I.attivi(m.group(1))), None)
-            if not nome:
+            # per un integratore la voce dichiarata vale come un titolo: «zinco 15 mg; selenio 83 mcg» (S10, 13/12/2026)
+            nomi_voce = [x['nome'] for x in I.attivi(m.group(1), integratore=pas == 'integratore', titolo=m.group(1) if pas == 'integratore' else None)]
+            if not nomi_voce:
                 continue
+            if pas != 'integratore':
+                nomi_voce = nomi_voce[:1]  # per la pelle resta la regola di prima: un attivo per voce
             perc = float(m.group(2).replace(',', '.')) if m.group(2) else None
-            gia = next((x for x in att if x['nome'] == nome), None)
-            if gia:
-                gia['perc'] = perc if perc is not None else gia['perc']
-            else:
-                att.append({'nome': nome, 'perc': perc})
+            # la percentuale va al primo nome della voce; gli altri nomi della stessa voce entrano senza
+            for j, nome in enumerate(nomi_voce):
+                p_ = perc if j == 0 else None
+                gia = next((x for x in att if x['nome'] == nome), None)
+                if gia:
+                    gia['perc'] = p_ if p_ is not None else gia['perc']
+                else:
+                    att.append({'nome': nome, 'perc': p_})
     if not att:
         mancano.append('attivi')
     fonti['attivi'] = 'inci' if lista else 'titolo e descrizione'
@@ -319,12 +361,15 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     if pas == 'integratore':
         t = _c(testo)
         ben = [c for c, rx in BENESSERE.items() if re.search(rx, _c(tit))]
+        solo = next((c for c in SOLO_LORO if c in ben), None)
+        if solo:
+            ben = [solo]
         # gli omega-3 per la pelle non hanno indicazioni autorizzate (src/lib/integratori.ts): niente bisogni della pelle,
         # anche se la descrizione parla di pelle o di sole (Norsan, 23/10)
-        s['integrazione'] = ([] if 'omega-3' in ben else [c for c, rx in INTEGRAZIONE.items() if re.search(rx, t)]) + ben
+        s['integrazione'] = ([] if 'omega-3' in ben or solo else [c for c, rx in INTEGRAZIONE.items() if re.search(rx, t)]) + ben
         # lo zinco nel NOME vale per le imperfezioni: l'indicazione UE è «mantenimento di una pelle normale» (decisione 17,
         # 25/10/2026); dentro un complesso anti-età no, lì è un ingrediente fra tanti
-        if re.search(r'\bzinc', _c(tit)) and 'imperfezioni' not in s['integrazione'] and 'omega-3' not in ben:
+        if re.search(r'\bzinc', _c(tit)) and 'imperfezioni' not in s['integrazione'] and 'omega-3' not in ben and not solo:
             s['integrazione'].append('imperfezioni')
         # vegano o vegetariano solo se lo dichiara; l'olio di pesce e le perle di gelatina mai (il test lo chiede, 23/10)
         # ⚠️ SOLO SE LO DICHIARA (7/11/2026, b-integratori): «vegetale» non vuol dire vegano (magnesio stearato vegetale,
@@ -474,7 +519,8 @@ def pezzi(titolo):
 
 # i nomi con cui il negozio scrive marche e produttori dentro i titoli (anche tradotti per sbaglio)
 ALIAS = [r"bellezza di joseon", r"beauty of joseon", r"pierre fabre( it\.?( s\.?p\.?a\.?)?)?", r"l'or[ée]al( italia)?( s\.?p\.?a\.?)?", r"cantabria( labs)?",
-         r"\blabo\b", r"galderma", r"beiersdorf", r"\bpierre\b", r"laboratoires?", r"esthederm institute", r"institut esthederm", r"istituto esthederm", r"\besthederm\b", r"\bhada(?: labo)?(?: tokyo)?\b", r"\balcuni da mi\b"]
+         r"\blabo\b", r"galderma", r"beiersdorf", r"\bpierre\b", r"laboratoires?", r"esthederm institute", r"institut esthederm", r"istituto esthederm", r"\besthederm\b", r"\bhada(?: labo)?(?: tokyo)?\b", r"\balcuni da mi\b",
+         r"\bbios line\b"]  # la società di Principium e Vitacalm (Top Farmacia, 13/12/2026)
 
 
 def _senza_accenti(t):
@@ -531,7 +577,8 @@ def nome_pulito(titolo, marca):
         if x.strip() and x.strip().lower() not in [y.lower() for y in pezzi]:
             pezzi.append(x.strip())
     t = ', '.join(pezzi)
-    t = re.sub(r'(?:[\s,]+(?:da|x|di|con|per|e|a|in|al|alla|del|della))+\s*$', '', t, flags=re.I).strip(' ,.-')
+    # («Melatonina Liquida 1mg/0,5ml»: tolta la misura, la barra resta appesa)
+    t = re.sub(r'(?:[\s,]+(?:da|x|di|con|per|e|a|in|al|alla|del|della))+\s*$', '', t, flags=re.I).strip(' ,.-/')
     # le parole urlate in maiuscolo diventano normali; le sigle restano («SPF», «AHA», «B5», «NCEF»)
     SIGLE = {'SPF', 'AHA', 'BHA', 'PHA', 'LHA', 'UV', 'UVA', 'UVB', 'PDRN', 'NCEF', 'HFSC', 'RGN', 'CE', 'HA', 'DS', 'AC', 'AP', 'AR', 'XL', 'PM', 'AM', 'SA', 'BB', 'CC', 'II', 'III', 'IV', 'H2O', 'MD', 'DNA', 'ATP', 'KR', 'TXA', 'HA', 'PDRN', 'EGF', 'NAD', 'CBD', 'UVB', 'PH'}
     t = re.sub(r"\b[A-ZÀ-Ý][A-ZÀ-Ý'’]{2,}\b", lambda m: m.group(0) if m.group(0) in SIGLE else m.group(0).capitalize(), t)

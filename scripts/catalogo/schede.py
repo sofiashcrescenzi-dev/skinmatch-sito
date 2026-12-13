@@ -139,8 +139,10 @@ def scegli(r, dec, negozio=None):
         if not pelle:
             if not (scelto and any(re.search(rx, traduci._c(r['titolo'])) for rx in traduci.BENESSERE.values())):
                 return False, 'integratore non per pelle, capelli o unghie', None
-            if dose_fuori(r):
-                return False, dose_fuori(r), None
+        # ⚠️ I LIMITI DI DOSE VALGONO PER OGNI INTEGRATORE (13/12/2026): le gocce di vitamina D e di melatonina ora sono
+        # integratori anche senza la parola nel titolo, e una vitamina D da 4000 UI «per la pelle» non deve entrare
+        if dose_fuori(r):
+            return False, dose_fuori(r), None
     nota = (x.get('nota') or '').lower()
     ruolo = 'alternativa' if 'alternativa' in nota else ('premium' if x['segmento'] in ('Medicale premium', 'Premium e lusso') else None)
     # ⚠️ I PRODOTTI TOLTI UNO PER UNO (25/10/2026, decisione 22 di Federico): «escludi» nella decisione della marca,
