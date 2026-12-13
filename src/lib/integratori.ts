@@ -25,7 +25,7 @@ export type Bisogno = {
   interruttore?: string;    // spento finché Sofia e Federico non dicono sì (src/lib/interruttori.ts)
 };
 
-const PELLE = 'contribuisce al mantenimento di pelle normale';
+const PELLE = 'contribuisce al mantenimento di una pelle normale';
 
 const IMMUNITARIO = 'contribuisce alla normale funzione del sistema immunitario';
 const STANCHEZZA = "contribuisce alla riduzione della stanchezza e dell'affaticamento";

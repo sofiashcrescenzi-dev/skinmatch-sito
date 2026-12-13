@@ -12,10 +12,11 @@
 //   s7-ossa        la domanda sulle ossa, il passaggio, il biotipo e il bisogno «calcio e vitamina D» (S7)
 // Il testo da approvare è nelle segnalazioni 120 (S5), 121 (ferro) e 122 (ossa) di admin › To do list, e sul Mac in
 // squadra/lavoro/mario/integratori-20261213/da-approvare.md. Per questi testi sulla salute non vale il tacito assenso.
+// 13/12/2026 sera: accesi tutti e tre col sì di Federico e di Sofia (Federico in chat: «ti do il sì mio e di Sofia»).
 export const INTERRUTTORI: Record<string, boolean> = {
-  's5-non-esiste': false,
-  's7-ferro': false,
-  's7-ossa': false,
+  's5-non-esiste': true,
+  's7-ferro': true,
+  's7-ossa': true,
 };
 
 // senza interruttore una cosa è sempre accesa; con un interruttore sconosciuto è spenta

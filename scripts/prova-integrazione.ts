@@ -1,7 +1,7 @@
 // LE PROVE DELL'INTEGRAZIONE NEL MOTORE (13/12/2026): S4, S5, S6 e S7 di strategia/integrazione-e-test-2026-12-13.md.
 // Uso: npx tsx scripts/prova-integrazione.ts  (la lancia anche `npm run prove`, prove/integrazione.test.mjs)
 //
-// Prima con gli interruttori come sono nel sito (S5 e S7 spenti), poi con i dati interi e gli interruttori accesi, come
+// Prima con gli interruttori come sono nel sito (dal 13/12/2026 sera S5 e S7 accesi; S5 si spegne a mano per provare lo spento), poi con i dati interi e gli interruttori accesi, come
 // sarà dopo il sì di Sofia e Federico. I prodotti di S2 e S7 non sono ancora nel catalogo: un passaggio senza prodotto
 // conta come aperto se è fra i «vuoti».
 import { TEST, TEST_TUTTO, BIOTIPI_TUTTI, type Percorso } from '../src/lib/dati';
@@ -39,13 +39,13 @@ function frasiGiuste(r: Risultato, caso: string) {
   }
 }
 
-console.log('Interruttori come nel sito');
-ok('S5 e S7 spenti', !INTERRUTTORI['s5-non-esiste'] && !INTERRUTTORI['s7-ferro'] && !INTERRUTTORI['s7-ossa']);
-ok('le domande spente non ci sono', !TEST.domande.some((d) => ['ferro_analisi', 'ossa_medico'].includes(d.id)) && TEST_TUTTO.domande.some((d) => d.id === 'ferro_analisi'));
-ok('i passaggi spenti non ci sono', !TEST.passaggi.some((x) => ['ferro', 'ossa'].includes(x.id)));
+console.log('Interruttori come nel sito (accesi il 13/12/2026 col sì di Sofia e Federico)');
+ok('S5 e S7 accesi', INTERRUTTORI['s5-non-esiste'] && INTERRUTTORI['s7-ferro'] && INTERRUTTORI['s7-ossa']);
+ok('le domande accese ci sono', TEST.domande.some((d) => d.id === 'ferro_analisi') && TEST.domande.some((d) => d.id === 'ossa_medico'));
+ok('i passaggi accesi ci sono', TEST.passaggi.some((x) => x.id === 'ferro') && TEST.passaggi.some((x) => x.id === 'ossa'));
 {
   const r = con({ stanchezza: 'scarica', genere: 'donna', eta: '55-piu', menopausa: 'si' });
-  ok('nessuna domanda sul ferro o sulle ossa', !domande('integrazione', r).some((d) => ['ferro_analisi', 'ossa_medico'].includes(d)));
+  ok('le domande sul ferro e sulle ossa si fanno quando servono', domande('integrazione', r).some((d) => ['ferro_analisi', 'ossa_medico'].includes(d)));
 }
 
 console.log('S6: ogni scelta conta, al massimo tre');
@@ -86,11 +86,13 @@ console.log('S4: la caduta del test cute');
   ok('test cute: l\'integrazione arriva con S1, non ora', !cute.aree.some((a) => a.area === 'integrazione'));
 }
 
-console.log('S5 spento');
+console.log('S5 spento (prova)');
+prova('s5-non-esiste', false);
 {
   const r = consiglia(percorso('completo'), con({ forfora: 'secca', macchie: 'molte', rossore: 'sempre' }));
   ok('nessuna frase del «non esiste» con l\'interruttore spento', !integ(r).nonEsiste?.length);
 }
+prova('s5-non-esiste', true);
 
 console.log('Le risposte sulla salute restano nel telefono');
 ok('non si contano', !risposteDaContare({ ferro_analisi: 'bassi', ossa_medico: 'si', sonno: 'bene' }).some((x) => /ferro|ossa/.test(x)));
@@ -150,7 +152,7 @@ console.log('S5 acceso');
   ok('senza quei problemi, niente frasi', !(integ(r2).nonEsiste || []).length);
 }
 
-prova('s5-non-esiste', false); prova('s7-ferro', false); prova('s7-ossa', false);
+prova('s5-non-esiste', true); prova('s7-ferro', true); prova('s7-ossa', true);
 usaDati();
 console.log(falliti ? `\n${falliti} prove fallite` : '\nTutte le prove passano');
 process.exit(falliti ? 1 : 0);
