@@ -303,7 +303,24 @@ def cocunat(file=None):
 # rifà con l'ID publisher di Skinmatch (AWIN_PUBLISHER_ID), così la vendita è di Skinmatch. Entrano solo le marche
 # scelte e, per quelle nuove, solo i prodotti scelti uno per uno (decisioni_negozi.json).
 # ⚠️ La «Biogena» di Astonfarma è l'italiana (Valetudo, dermocosmesi), non l'austriaca degli integratori.
-_MARCA_AF = [(r'metagenics', 'Metagenics'), (r'^norsan|san omega', 'Norsan'), (r'^solgar', 'Solgar'), (r'^arkofarm|arkopharma', 'Arkopharma'), (r'^ibsa', 'IBSA')]
+_MARCA_AF = [(r'metagenics', 'Metagenics'), (r'^norsan|san omega', 'Norsan'), (r'^solgar', 'Solgar'), (r'^arkofarm|arkopharma', 'Arkopharma'), (r'^ibsa', 'IBSA'),
+             # le società che arrivano al posto della marca (13/12/2026, S2): il nome che sta sulla confezione
+             (r'^erbamea', 'Erbamea'), (r'^pierpaoli', 'Pierpaoli'), (r'^boiron', 'Boiron'), (r'longlife', 'LongLife')]
+# ⚠️ LA STESSA SOCIETÀ, PIÙ MARCHE (13/12/2026, S2): Astonfarma scrive la società, e la marca si legge nel titolo. «norsan
+# srl» vende anche Zreen (tre Zreen erano sul sito come «Norsan»), «BIOS LINE SpA» vende Principium, Vitacalm e Bios Line,
+# Paladin Pharma vende Sanavita, Giuriati Nutriva, Difar Möller's. Prima la marca del titolo, poi quella della società.
+_MARCA_AF_TITOLO = [(r'^norsan', r'^zreen\b', 'Zreen'), (r'^bios line', r'\bprincipium\b', 'Principium'), (r'^bios line', r'\bvitacalm\b', 'Vitacalm'),
+                    (r'^bios line', None, 'Bios Line'), (r'^paladin', r'\bsanavita\b', 'Sanavita'), (r'^giuriati', r'\bnutriva\b', 'Nutriva'),
+                    (r'^difar', r"\bm[oö]ller'?s\b", "Möller's")]
+
+
+def marca_astonfarma(societa, titolo):
+    """La marca di un prodotto di Astonfarma: dal titolo quando la società ne ha più d'una, poi dalla società."""
+    societa, titolo = societa or '', titolo or ''
+    for rx, rx_t, m in _MARCA_AF_TITOLO:
+        if re.search(rx, societa, re.I) and (rx_t is None or re.search(rx_t, titolo, re.I)):
+            return m
+    return next((m for rx, m in _MARCA_AF if re.search(rx, societa, re.I)), societa)
 
 
 _MINUSCOLE_AF = set('e di da del della con per al alla in a il la lo gli le senza ml g mg mcg cps cpr x compresse capsule bustine perle softgel tavolette'.split())
@@ -331,7 +348,7 @@ def astonfarma(file=None):
     for r in csv.DictReader(io.StringIO(grezzo.decode('utf-8', 'replace'))):
         if r.get('in_stock', '1') == '0':
             continue
-        marca = next((m for rx, m in _MARCA_AF if re.search(rx, r.get('brand_name') or '', re.I)), r.get('brand_name') or '')
+        marca = marca_astonfarma(r.get('brand_name'), r.get('product_name'))
         u = urlsplit(r.get('merchant_deep_link') or '')
         pagina = urlunsplit((u.scheme, u.netloc, u.path, '', '')) if u.netloc else None
         link = f"https://www.awin1.com/cread.php?awinmid={r.get('merchant_id') or 29949}&awinaffid={pub}&clickref=skinmatch&ued={quote(pagina, safe='')}" if pagina and pub else None
@@ -352,6 +369,11 @@ def astonfarma(file=None):
 # prodotti scelti uno per uno dal PO (decisioni_negozi.json), come per gli altri negozi.
 # ⚠️ Stylevana scrive i titoli in inglese, «Marca - Prodotto - 100ml»; Clubfarma lascia la marca vuota («false») su un
 # quinto del feed, e quei prodotti restano fuori perché nessuna marca decisa li riconosce.
+# le società scritte al posto della marca nei feed Awin (Top Farmacia, 13/12/2026, S2): sulla confezione c'è la marca
+# («Giorgini» è la marca «Dr. Giorgini»: senza il «Dr.» il nome del prodotto restava «Dr. Vitamina D Vegana»)
+_MARCA_SOCIETA = {'dietmed italia srl': 'Dietmed', 'kos - laboratorio di erboristeria': 'Kos', 'giorgini': 'Dr. Giorgini'}
+
+
 def _awin(negozio, prefisso, mid, nome_feed, file=None, titolo=lambda t: t):
     import csv, gzip, io
     from urllib.parse import quote, urlsplit, urlunsplit
@@ -370,6 +392,7 @@ def _awin(negozio, prefisso, mid, nome_feed, file=None, titolo=lambda t: t):
         marca = (r.get('brand_name') or '').strip()
         if marca.lower() in ('', 'false', 'none', 'null'):
             continue
+        marca = _MARCA_SOCIETA.get(marca.lower(), marca)
         u = urlsplit(r.get('merchant_deep_link') or '')
         pagina = urlunsplit((u.scheme, u.netloc, u.path, '', '')) if u.netloc else None
         link = f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid={pub}&clickref=skinmatch&ued={quote(pagina, safe='')}" if pagina and pub else None

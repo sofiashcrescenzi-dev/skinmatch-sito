@@ -783,7 +783,7 @@
    "segmento": "Integrazione",
    "proposta": "si",
    "decisione": "si",
-   "nota": "Astonfarma, 23/10: la linea Zreen Collagene; dal giro integrativo (23/10) anche gli omega-3 e Zreen Magnesio e Vitamina D3, scelti uno per uno con le dosi verificate",
+   "nota": "Astonfarma, 23/10: la linea Zreen Collagene; dal giro integrativo (23/10) anche gli omega-3 e Zreen Magnesio e Vitamina D3, scelti uno per uno con le dosi verificate; dal 13/12/2026 Zreen ha la sua voce (stessa società, «norsan srl» in Astonfarma)",
    "linee": [],
    "prodotti_uno_per_uno": true
   },
@@ -2036,6 +2036,204 @@
    "nota": "4/12/2026, Federico: «ottimo» (marche nuove di Saninforma, analisi strategia/feed-nuovi-2026-12.md). In catalogo; nei test solo dopo che Sofia le ha guardate (fuori_test finché non dice sì).",
    "linee": [],
    "fuori_test": true
+  },
+  {
+   "marca": "Principium",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json); anche in Top Farmacia. Astonfarma scrive la società «BIOS LINE SpA», la marca si legge nel titolo (fonti.marca_astonfarma)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Vitacalm",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json). Marca di Bios Line",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "LongLife",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json); anche in Top Farmacia",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Erbamea",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Nutriva",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json); anche in Top Farmacia. Astonfarma scrive la società «GIURIATI GROUP Srl»",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Pierpaoli",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Boiron",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Möller's",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata (decisioni_negozi.json). Astonfarma scrive la società «DIFAR DISTRIBUZIONE Srl»",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Sanavita",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S7 della strategia sull'integrazione (13/12/2026, sì di Federico): calcio con vitamina D per le ossa, solo i prodotti scelti uno per uno in Astonfarma con la dose verificata; nel test resta spento finché Sofia e Federico non approvano i testi (src/data/interruttori.json). Astonfarma scrive la società «PALADIN PHARMA SpA»",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Zreen",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json); in Astonfarma la società è «norsan srl»: fino al 13/12/2026 i tre Zreen di Astonfarma erano sul sito come «Norsan»",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Marco Viti",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "ESI",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Equilibra",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Dietmed",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json). Il feed scrive la società «Dietmed Italia Srl» (fonti._MARCA_SOCIETA)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Dr. Giorgini",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json). Il feed scrive «Giorgini» (fonti._MARCA_SOCIETA)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Santiveri",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Kos",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json). Il feed scrive «Kos - Laboratorio Di Erboristeria» (fonti._MARCA_SOCIETA)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Erba Vita",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S2 della strategia sull'integrazione (13/12/2026, sì di Federico): giro integrativo, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata sulla pagina (decisioni_negozi.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Floradix",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S7 della strategia sull'integrazione (13/12/2026, sì di Federico): il ferro, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata; nel test resta spento finché Sofia e Federico non approvano i testi (src/data/interruttori.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Colours of Life",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S7 della strategia sull'integrazione (13/12/2026, sì di Federico): il ferro, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata; nel test resta spento finché Sofia e Federico non approvano i testi (src/data/interruttori.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Sideral",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S7 della strategia sull'integrazione (13/12/2026, sì di Federico): il ferro, solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata; nel test resta spento finché Sofia e Federico non approvano i testi (src/data/interruttori.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "F&F",
+   "segmento": "Integrazione",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "S7 della strategia sull'integrazione (13/12/2026, sì di Federico): calcio con vitamina D per le ossa (linea Vita Act), solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata; nel test resta spento finché Sofia e Federico non approvano i testi (src/data/interruttori.json)",
+   "linee": [],
+   "prodotti_uno_per_uno": true
   }
  ],
  "_nota_segmenti_1611": "16/11/2026 (Federico: «i filtri come alta cosmesi: elimina quelli che non servono e riempi quelli che ne hanno»): le marche capelli da farmacia e Acnemy in «Dermocosmesi da farmacia»; Kérastase e Lazartigue in «Premium e lusso»; Olaplex, Moroccanoil e Nioxin in «Professionale da salone»; Kao, Rohto e Hada Labo (giapponesi) in «J-beauty», non più K-beauty; Annemarie Börlind in «Naturale e clean». «vegana»: la marca dichiara vegana tutta la linea (con la fonte e le eccezioni): vale per ogni suo prodotto (al_sito.py)."

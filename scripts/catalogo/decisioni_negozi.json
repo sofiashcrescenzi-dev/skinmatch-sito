@@ -402,11 +402,20 @@
    "af-983696612": "si",
    "af-989391154": "si",
    "af-983742976": "si",
-   "af-987681727": "si"
+   "af-987681727": "si",
+   "af-982410363": "si",
+   "af-944910153": "si",
+   "af-974774616": "si",
+   "af-943372843": "si",
+   "af-975189085": "si",
+   "af-988901841": "si",
+   "af-934545423": "si",
+   "af-938841879": "si"
   },
   "deciso_il": "2026-10-23",
   "spedizione_nel_confronto": false,
-  "nota_giro_integrativo": "23/10/2026: af-987681727 Melatonina IBSA film orali, 1 mg; af-985833387 Arkorelax Melatonyl, 1 mg; af-988129286 MetaViva magnesio, potassio, vitamina C; af-951160466 Zreen Magnesio Taurato; af-945254744 Solgar Immuno Ester-C Plus; af-947434914 Solgar Ester-C Plus 1000 mg; af-947414621 Solgar Natural Vita D3 (2000 UI in 2 perle); af-984845925 IBSA D3 1000 UI; af-985826243 IBSA D3 2000 UI; af-951330657 Metagenics D3 50 mcg + K2; af-987867759 Zreen D3 2000 UI gocce; af-976294417 Norsan Omega 3 Total; af-976294393 Norsan Omega 3 capsule; af-981499054 Norsan Arktis capsule; af-976294405 Norsan Omega 3 Vegano; af-983696612 B-Dyn B12 IF 84; af-989391154 B-Dyn B12 IF 28; af-983742976 IBSA B12 500 mcg"
+  "nota_giro_integrativo": "23/10/2026: af-987681727 Melatonina IBSA film orali, 1 mg; af-985833387 Arkorelax Melatonyl, 1 mg; af-988129286 MetaViva magnesio, potassio, vitamina C; af-951160466 Zreen Magnesio Taurato; af-945254744 Solgar Immuno Ester-C Plus; af-947434914 Solgar Ester-C Plus 1000 mg; af-947414621 Solgar Natural Vita D3 (2000 UI in 2 perle); af-984845925 IBSA D3 1000 UI; af-985826243 IBSA D3 2000 UI; af-951330657 Metagenics D3 50 mcg + K2; af-987867759 Zreen D3 2000 UI gocce; af-976294417 Norsan Omega 3 Total; af-976294393 Norsan Omega 3 capsule; af-981499054 Norsan Arktis capsule; af-976294405 Norsan Omega 3 Vegano; af-983696612 B-Dyn B12 IF 84; af-989391154 B-Dyn B12 IF 28; af-983742976 IBSA B12 500 mcg",
+  "nota_s2_s7_1312": "13/12/2026, S2 e S7 della strategia sull'integrazione (sì di Federico; scelta di Mattia in squadra/lavoro/zeno/integratori-20261213/): entrano i prodotti con la dose dichiarata nel titolo, nel feed o sulla pagina (campione di 10 pagine di Top Farmacia letto da Mario, prezzo e disponibilità uguali al feed). Fuori perché la pagina non dichiara la dose: nessuno. In attesa di leggere la pagina (né titolo né feed dicono la dose): af-924972868 Sanavita Calcio vitD3 30 compresse (S7 ossa); af-984558179 Boiron Nutri'magnesium 300+ 80 compresse."
  },
  "nahrin": {
   "prodotti": {
@@ -1816,11 +1825,29 @@
    "tf-982172619-2": "no",
    "tf-973293006-2": "no",
    "tf-981937372-2": "no",
-   "tf-951852932-2": "no"
+   "tf-951852932-2": "no",
+   "tf-933532677": "si",
+   "tf-924846494": "si",
+   "tf-933633378": "si",
+   "tf-950992901": "si",
+   "tf-974887743": "si",
+   "tf-987867708": "si",
+   "tf-974887731": "si",
+   "tf-980296242": "si",
+   "tf-987778406": "si",
+   "tf-941190718": "si",
+   "tf-983276003": "si",
+   "tf-951385362": "si",
+   "tf-933784783": "si",
+   "tf-925386435": "si",
+   "tf-942224445": "si",
+   "tf-971752112": "si",
+   "tf-987867785": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
-  "nota": "4/12/2026, Federico: «solo i brand che ci sono già o i famosi K-beauty e J-beauty sempre buono per le alternative». Scelti con al_sito --candidati nei posti liberi; fuori le taglie mini."
+  "nota": "4/12/2026, Federico: «solo i brand che ci sono già o i famosi K-beauty e J-beauty sempre buono per le alternative». Scelti con al_sito --candidati nei posti liberi; fuori le taglie mini.",
+  "nota_s2_s7_1312": "13/12/2026, S2 e S7 della strategia sull'integrazione (sì di Federico; scelta di Mattia in squadra/lavoro/zeno/integratori-20261213/): entrano i prodotti con la dose dichiarata nel titolo, nel feed o sulla pagina (campione di 10 pagine di Top Farmacia letto da Mario, prezzo e disponibilità uguali al feed). Fuori perché la pagina non dichiara la dose: tf-950066872 Arkomag Triplo Magnesio: la pagina elenca gli ingredienti ma non i mg di magnesio; tf-982750996 Arkopharma Vitamina D3 Vegetale: «altamente dosata», ma i mcg di vitamina D non ci sono; tf-939929788 Erba Vita Zinco: «zinco L-pidolato», una capsula al giorno, ma i mg di zinco non ci sono. In attesa di leggere la pagina (né titolo né feed dicono la dose): tf-906706027 Floradix Ferro E Vitamine 250 ml (S7 ferro); tf-924060128 Metagenics Caldyn 21 bustine (S7 ossa); tf-924587239 Equilibra Magnesio e Vitamine Gruppo B 30 compresse; tf-950835607 Equilibra Magnesio Triplo Strato 30 compresse; tf-943511992 Solgar Picozinco 100 tavolette. Già deciso prima: tf-945293431 Solgar Vita B8 Biotina: resta «no», la scelta del 4/12 sui candidati di Top Farmacia (da richiedere al PO)."
  },
  "ideabellezza": {
   "prodotti": {
