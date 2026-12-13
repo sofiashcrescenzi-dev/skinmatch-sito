@@ -51,3 +51,10 @@ __pycache__/
 
 # il lavoro della squadra sul Mac (brief, log, bacheca): non va nel repository (22/11/2026)
 /squadra/
+
+# I video costruiti e le loro cache (13/12/2026): un file non registrato sotto scripts/ ferma la pubblicazione
+# (scripts/admin/pubblica.py, pulito()). Le voci restano registrate, i video finiti e le cache no.
+scripts/social/video/**/.hyperframes/
+scripts/social/video/**/renders/
+scripts/social/video/**/video.mp4
+scripts/social/video/*.mp4
