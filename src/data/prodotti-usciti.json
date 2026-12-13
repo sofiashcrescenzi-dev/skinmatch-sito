@@ -265,6 +265,12 @@
    "slug": "olio-ultra-facial-free-schiumogeno",
    "uscito": "2026-12-01"
   },
+  "lk-115906": {
+   "brand": "Klorane",
+   "name": "Shampoo All'Ortica",
+   "slug": "shampoo-ortica",
+   "uscito": "2026-12-13"
+  },
   "lk-144527": {
    "brand": "A-Derma",
    "name": "Dermalibour+ Crema",
@@ -319,6 +325,12 @@
    "slug": "crema-hydrotenseur-antirughe-matt",
    "uscito": "2026-12-02"
   },
+  "lk-155762": {
+   "brand": "Rilastil",
+   "name": "Intense C - Gel Serum Siero Illuminante e Antiox",
+   "slug": "siero-intense-illuminante-antiox",
+   "uscito": "2026-12-13"
+  },
   "lk-157163": {
    "brand": "SVR",
    "name": "Abc",
@@ -336,6 +348,12 @@
    "name": "Xerial",
    "slug": "gel-xerial-40-ongles-attivo",
    "uscito": "2026-12-03"
+  },
+  "lk-157589": {
+   "brand": "Uriage",
+   "name": "Roséliane Anti-Rossori",
+   "slug": "crema-roseliane-anti-rossori",
+   "uscito": "2026-12-13"
   },
   "lk-157847": {
    "brand": "Vichy",
@@ -481,6 +499,12 @@
    "slug": "acqua-micellare-acqua-biology",
    "uscito": "2026-12-01"
   },
+  "lk-257102": {
+   "brand": "Klorane",
+   "name": "Siero bio calmante con estratto di peonia",
+   "slug": "siero-bio-calmante",
+   "uscito": "2026-12-13"
+  },
   "lk-308707": {
    "brand": "Solgar",
    "name": "L-cisteina",
@@ -583,6 +607,12 @@
    "slug": "siero-dermabsolu",
    "uscito": "2026-12-03"
   },
+  "lk-452695": {
+   "brand": "La Roche-Posay",
+   "name": "Toleriane",
+   "slug": "detergente-toleriane",
+   "uscito": "2026-12-13"
+  },
   "lk-465212": {
    "brand": "Arkopharma",
    "name": "Forcapil Shampoo",
@@ -606,6 +636,12 @@
    "name": "Hyseac 3-Regul+",
    "slug": "crema-hyseac-3-regul",
    "uscito": "2026-12-03"
+  },
+  "lk-498030": {
+   "brand": "Pyunkang Yul",
+   "name": "Crema viso antirughe al tè nero",
+   "slug": "crema-antirughe-te",
+   "uscito": "2026-12-13"
   },
   "lk-505502": {
    "brand": "Cetaphil",
@@ -673,11 +709,23 @@
    "slug": "fluido-resveratrol-lift",
    "uscito": "2026-12-06"
   },
+  "lk-521748": {
+   "brand": "Cetaphil",
+   "name": "Lozione detergente",
+   "slug": "lozione-detergente",
+   "uscito": "2026-12-13"
+  },
   "lk-529205": {
    "brand": "Sesderma",
    "name": "Oceanskin",
    "slug": "detergente-oceanskin",
    "uscito": "2026-12-01"
+  },
+  "lk-553162": {
+   "brand": "Lierac",
+   "name": "Sebologie",
+   "slug": "gel-sebologie",
+   "uscito": "2026-12-13"
   },
   "lk-554109": {
    "brand": "Rilastil",
@@ -775,6 +823,12 @@
    "slug": "siero-hydrabio",
    "uscito": "2026-12-11"
   },
+  "lk-755439": {
+   "brand": "La Roche-Posay",
+   "name": "Mela B3, crema occhi per correggere le discromie",
+   "slug": "crema-mela-b3",
+   "uscito": "2026-12-13"
+  },
   "lk-768443": {
    "brand": "Vichy",
    "name": "Dercos Aminexil Lozione",
@@ -853,6 +907,12 @@
    "slug": "shampoo-clear-ds",
    "uscito": "2026-12-11"
   },
+  "lk-886331": {
+   "brand": "Klorane",
+   "name": "Crema-gel idratante e rimpolpante 24 ore",
+   "slug": "crema-24",
+   "uscito": "2026-12-13"
+  },
   "lk-886722": {
    "brand": "SkinCeuticals",
    "name": "Prevent Aox+",
@@ -877,11 +937,23 @@
    "slug": "shampoo-clear",
    "uscito": "2026-12-11"
   },
+  "lk-887437": {
+   "brand": "SkinCeuticals",
+   "name": "Cleanse",
+   "slug": "crema-cleanse",
+   "uscito": "2026-12-13"
+  },
   "lk-888264": {
    "brand": "Eucerin",
    "name": "Gel detergente anti-pigmentazione",
    "slug": "detergente-anti-pigmentazione",
    "uscito": "2026-12-11"
+  },
+  "lk-890956": {
+   "brand": "Darphin",
+   "name": "Prédermine",
+   "slug": "crema-predermine",
+   "uscito": "2026-12-13"
   },
   "lk-891418": {
    "brand": "Topicrem",
@@ -918,6 +990,12 @@
    "name": "Sebiaclear Pure",
    "slug": "integratore-sebiaclear-pure",
    "uscito": "2026-12-01"
+  },
+  "lk-904481": {
+   "brand": "Filorga",
+   "name": "NCEF Maschera Rivitalizzante",
+   "slug": "maschera-ncef-rivitalizzante",
+   "uscito": "2026-12-13"
   },
   "lk-904808": {
    "brand": "Ducray",
@@ -960,6 +1038,18 @@
    "name": "Age Lift Contorno occhi",
    "slug": "crema-age-lift",
    "uscito": "2026-12-05"
+  },
+  "lk-927825": {
+   "brand": "Institut Esthederm",
+   "name": "Italia Div.",
+   "slug": "siero-italia-div-intensive-aha",
+   "uscito": "2026-12-13"
+  },
+  "lk-928482": {
+   "brand": "Cosmetici Magistrali",
+   "name": "Zinka",
+   "slug": "crema-zinka-lenitiva-protettiva",
+   "uscito": "2026-12-13"
   },
   "nh-590": {
    "brand": "Swisscare",
@@ -1284,6 +1374,12 @@
    "name": "Rcube",
    "slug": "contorno-occhi-rcube-contorno-liftante",
    "uscito": "2026-12-11"
+  },
+  "tf-990858971": {
+   "brand": "Olaplex",
+   "name": "Shine",
+   "slug": "siero-7-shine-mist",
+   "uscito": "2026-12-13"
   },
   "tf-990860241": {
    "brand": "Caudalie",
