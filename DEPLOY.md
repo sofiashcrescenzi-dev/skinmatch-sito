@@ -59,15 +59,19 @@ l'accesso. In sintesi: GitHub, Cloudflare e Aruba sono di Sofia; le chiavi dei p
 - `/api/evento`: i conteggi del sito (test iniziati e finiti, biotipi usciti, clic verso i negozi), per giorno,
   senza dati personali.
 - `/admin` e `/api/admin/*`: aperti solo a chi passa da **Cloudflare Access** ed è in `ADMIN_EMAILS`
-  (`hello@agoranomos.cloud`, `sofiashcrescenzi@gmail.com`). Il Worker ricontrolla il gettone di Access: finché
+  (`hello@agoranomos.cloud`, `sofiashcrescenzi@gmail.com`, `federico.greco@skinmatch.it`, `sofia.crescenzi@skinmatch.it`).
+  Il Worker ricontrolla il gettone di Access: finché
   Access non è configurato, l'admin risponde «Area riservata» a tutti.
 
 ### Cloudflare Access — attivo dal 2026-10-16
 
 - Team: `fragrant-dawn-e18a` (`fragrant-dawn-e18a.cloudflareaccess.com`), nome assegnato da Cloudflare.
 - Applicazione **Admin Skinmatch** (self-hosted): `skinmatch.it/admin` e `skinmatch.it/api/admin`, con tutte le
-  sottopagine; sessione di 24 ore; accesso solo con **codice via email** (One-time PIN).
-- Policy **Federico e Sofia** (Allow): `sofiashcrescenzi@gmail.com`, `hello@agoranomos.cloud`. Per aggiungere una
+  sottopagine; sessione di 24 ore. Dal 13/12/2026 (il PO) due modi di entrare: **Cloudflare** (il login del pannello
+  Cloudflare: chi è già dentro col suo account entra senza codice, come negli admin di Agoranomos) e il **codice via
+  email** (One-time PIN), che resta per chi non ha un account Cloudflare.
+- Policy **Federico e Sofia** (Allow, solo di questa app): `sofiashcrescenzi@gmail.com`, `hello@agoranomos.cloud`,
+  `federico.greco@skinmatch.it`, `sofia.crescenzi@skinmatch.it` (le ultime due dal 13/12). Per aggiungere una
   persona: Zero Trust → Access → Applications → Admin Skinmatch → Policies, e la stessa email in `ADMIN_EMAILS`.
 - In `wrangler.jsonc` → `vars`: `ACCESS_TEAM` e `ACCESS_AUD` (l'Application Audience tag) già impostati: il Worker
   ricontrolla il gettone di Access anche su workers.dev, dove Access non c'è.

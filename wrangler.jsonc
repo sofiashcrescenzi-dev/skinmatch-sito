@@ -44,7 +44,7 @@
   ],
   "vars": {
     // chi può aprire l'admin (oltre a passare da Cloudflare Access)
-    "ADMIN_EMAILS": "hello@agoranomos.cloud,sofiashcrescenzi@gmail.com",
+    "ADMIN_EMAILS": "hello@agoranomos.cloud,sofiashcrescenzi@gmail.com,federico.greco@skinmatch.it,sofia.crescenzi@skinmatch.it",
     // Chiuso il 16/10 su richiesta di Sofia; dal 7/11 niente più chiave temporanea (ADMIN_CHIAVE); dal 23/11 niente più
     // interruttore ADMIN_APERTO: si entra solo con Access.
     // Cloudflare Access attivo dal 16/10: team fragrant-dawn-e18a (fragrant-dawn-e18a.cloudflareaccess.com),
