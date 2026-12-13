@@ -14,7 +14,7 @@ export const APERTO_A_TUTTI = true;
 export const PROVA = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 
 // le risposte sanitarie restano nel telefono (le stesse di worker/conto.js, SANITARIE)
-export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta']);
+export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta', 'ferro_analisi', 'ossa_medico']);
 // i profili medici non si salvano: nell'account resta il profilo calcolato senza le risposte sanitarie
 export const MEDICI = new Set(['atopica', 'psoriasica', 'rosacea', 'menopausa', 'psoriasi-cuoio-capelluto', 'diradamento', 'caduta-reattiva']);
 export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];

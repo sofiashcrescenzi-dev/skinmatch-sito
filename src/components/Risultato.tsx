@@ -16,7 +16,7 @@ import { GuardaInSovrimpressione } from '@/components/GuardaRoutine';
 import { Condivisioni } from '@/components/Condividi';
 import ConsiglioMedico from '@/components/ConsiglioMedico';
 import { percheSimile } from '@/lib/simili';
-import { BISOGNI } from '@/lib/integratori';
+import { BISOGNI_TUTTI } from '@/lib/integratori';
 import { giornataDi, MOMENTI, type Passo } from '@/lib/giornata';
 import { negozio, euro } from '@/lib/formato';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
@@ -290,13 +290,19 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
         <div key={`note-${a.area}`} className="pila" style={{ ['--gap' as string]: '10px' }}>
           {/* ⚠️ UN BISOGNO DEL GIRO SENZA PRODOTTO (23/10/2026): il consiglio resta, con la sua indicazione. Succede a
               chi mangia vegano quando nessun integratore è dichiarato vegano: la B12 gli serve comunque. */}
-          {vuotiGiro(a).map((ps) => (
-            <p key={ps.id} className="avviso">
-              <strong>{ps.nome}.</strong> {BISOGNI.find((x) => x.chiave === ps.con_bisogno)?.principale?.replace(/^./, (c) => c.toUpperCase())}.{' '}
-              {vegano ? 'Per ora nel catalogo non abbiamo un prodotto dichiarato vegano o vegetariano: chiedine uno in farmacia.' : 'Per ora nel catalogo non abbiamo un prodotto adatto alle tue risposte: chiedine uno in farmacia.'}
-            </p>
-          ))}
+          {vuotiGiro(a).map((ps) => {
+            // i passaggi di pelle, capelli e unghie (13/12/2026, S6) non hanno un'indicazione del bisogno: solo il nome
+            const ind = BISOGNI_TUTTI.find((x) => x.chiave === ps.con_bisogno)?.principale;
+            return (
+              <p key={ps.id} className="avviso">
+                <strong>{ps.nome}.</strong> {ind ? `${ind.replace(/^./, (c) => c.toUpperCase())}. ` : ''}
+                {vegano ? 'Per ora nel catalogo non abbiamo un prodotto dichiarato vegano o vegetariano: chiedine uno in farmacia.' : 'Per ora nel catalogo non abbiamo un prodotto adatto alle tue risposte: chiedine uno in farmacia.'}
+              </p>
+            );
+          })}
           {a.area === 'integrazione' && gravidanza && <p className="avviso">In gravidanza e in allattamento gli integratori li sceglie il medico: per questo qui non ne trovi.</p>}
+          {/* ⚠️ DOVE UN INTEGRATORE NON ESISTE (13/12/2026, S5): lo diciamo, invece di agganciarne uno a forza (lib/integratori.ts) */}
+          {(a.nonEsiste || []).map((n) => <p key={`non-${n.id}`} className="avviso"><strong>{n.titolo}.</strong> {n.testo}</p>)}
           {a.area !== 'integrazione' && !a.passaggi.length && (
             <p className="avviso">{gravidanza ? `${NOMI_AREA[a.area]}: in gravidanza ti mostriamo solo i prodotti senza gli ingredienti della nostra lista di attenzione, e per questa parte non ne abbiamo ancora. Chiedi al tuo medico o in farmacia.` : `${NOMI_AREA[a.area]}: per questa parte non abbiamo ancora un prodotto adatto alle tue risposte. Stiamo ampliando il catalogo.`}</p>
           )}

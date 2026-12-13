@@ -15,6 +15,7 @@ import negozi from '@/data/negozi.json';
 import nozioni from '@/data/nozioni.json';
 import chisiamo from '@/data/chisiamo.json';
 import revisioni from '@/data/revisioni.json';
+import { acceso } from './interruttori';
 
 export type Area = 'pelle' | 'cute' | 'integrazione';
 export type AreaDomanda = Area | 'comune';
@@ -52,6 +53,8 @@ export type Domanda = {
   saltabile?: boolean;
   se?: Condizione[];
   opzioni: Opzione[];
+  // spenta finché il suo interruttore non è acceso (src/lib/interruttori.ts, 13/12/2026)
+  interruttore?: string;
 };
 export type Percorso = {
   id: string;
@@ -63,7 +66,9 @@ export type Percorso = {
   minuti: number;
   domande: string[];
 };
-export type Limite = { id: string; area: Area; titolo: string; testo: string; solo_delicati: boolean };
+// senza_attivi (13/12/2026, S7): con questo limite i prodotti che contengono uno di questi attivi non si consigliano
+// (con una diagnosi alle ossa niente calcio né vitamina D, senza analisi niente ferro, nemmeno dentro un multivitaminico)
+export type Limite = { id: string; area: Area; titolo: string; testo: string; solo_delicati: boolean; senza_attivi?: string[] };
 export type Passaggio = {
   id: string;
   area: Area;
@@ -76,6 +81,10 @@ export type Passaggio = {
   se?: Condizione[];
   // perché il passaggio è nella routine, in una frase (7/11/2026, voto l-dossier): si legge nel risultato
   perche?: string;
+  // i passaggi che questo prende il posto di, quando si apre (13/12/2026, S7: il calcio con la vitamina D sostituisce la
+  // vitamina D da sola, così nessuno ne prende due)
+  sostituisce?: string[];
+  interruttore?: string;
 };
 export type Persona = {
   nome: string;
@@ -116,6 +125,7 @@ export type Biotipo = {
   // per i profili medici (7/11/2026, voto b-delicati): il titolo dell'elenco dei prodotti, che dice cosa hai indicato
   // («Hai indicato una psoriasi diagnosticata: qui trovi prodotti delicati che accompagnano la cura»); il titolo resta corto
   titolo_elenco?: string;
+  interruttore?: string;
 };
 export type TagBiotipo = { id: string; nome: string; area: Area | 'tutti' };
 
@@ -184,8 +194,22 @@ export type Articolo = {
   aggiornato_il?: string;
 };
 
-export const TEST = test as unknown as Test;
-export const BIOTIPI = (biotipi as unknown as { biotipi: Biotipo[] }).biotipi;
+// ⚠️ GLI INTERRUTTORI (13/12/2026): domande, passaggi e biotipi con un interruttore spento (src/lib/interruttori.ts) non
+// arrivano al sito. TEST_TUTTO e BIOTIPI_TUTTI sono i dati interi, per le prove e per chi rilegge.
+export const TEST_TUTTO = test as unknown as Test;
+export const BIOTIPI_TUTTI = (biotipi as unknown as { biotipi: Biotipo[] }).biotipi;
+export function soloAccesi(t: Test): Test {
+  const domande = t.domande.filter((d) => acceso(d.interruttore));
+  const ci = new Set(domande.map((d) => d.id));
+  const spente = new Set(t.domande.filter((d) => !ci.has(d.id)).map((d) => d.id));
+  return {
+    ...t, domande,
+    percorsi: t.percorsi.map((p) => ({ ...p, domande: p.domande.filter((d) => !spente.has(d)) })),
+    passaggi: t.passaggi.filter((x) => acceso(x.interruttore)),
+  };
+}
+export const TEST = soloAccesi(TEST_TUTTO);
+export const BIOTIPI = BIOTIPI_TUTTI.filter((b) => acceso(b.interruttore));
 // LA DATA DEL METODO (7/11/2026, voto l-dossier): l'ultima volta che sono cambiate le regole del test o dei biotipi.
 // La scrive la pubblicazione dall'admin (scripts/admin/pubblica.py, scrivi) nel campo _versione dei due file.
 export const DATA_METODO: string | null = [(test as { _versione?: string })._versione, (biotipi as { _versione?: string })._versione]

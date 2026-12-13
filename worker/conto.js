@@ -44,7 +44,7 @@ import { avvisiAttivi, assicuraTabelle, prezziAlSalvataggio, firmaAvviso, COSE_A
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
 
-export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta']);
+export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta', 'ferro_analisi', 'ossa_medico']);
 const MEDICI = new Set(['atopica', 'psoriasica', 'rosacea', 'menopausa', 'psoriasi-cuoio-capelluto', 'diradamento', 'caduta-reattiva']);
 const PERCORSI = new Map(test.percorsi.filter((p) => p.id === 'viso' || p.id === 'cute').map((p) => [p.id, new Set(p.domande.filter((d) => !SANITARIE.has(d)))]));
 const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));

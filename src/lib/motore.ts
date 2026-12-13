@@ -17,7 +17,8 @@
 import { TEST, BIOTIPI, type Area, type Biotipo, type Condizione, type Domanda, type Limite, type Passaggio, type Percorso, type Test, type Valore } from './dati';
 import { PRODOTTI, rispetta, type Prodotto } from './catalogo';
 import { simili, menoCaro, zonaDi, formaDi } from './simili';
-import { BISOGNI } from './integratori';
+import { serveA, indicazioneDi, NON_ESISTE, type NonEsiste } from './integratori';
+import { acceso } from './interruttori';
 
 // dove si mette un prodotto, per area del test (la zona la legge scripts/catalogo/traduci.py zona()): la crema per il
 // pannolino finita tra i trattamenti per capelli, il contorno occhi con SPF tra i solari, il gel per le unghie tra le
@@ -131,6 +132,17 @@ const ATTIVI_INTEGRAZIONE: Record<string, string[]> = {
   'vitamina-d': ['vitamina D'],
   'omega-3': ['EPA', 'DHA'],
   b12: ['vitamina B12'],
+  // pelle, capelli e unghie, uno per uno (13/12/2026, S6): solo gli attivi con un'indicazione autorizzata per quel bisogno
+  // (src/lib/integratori.ts); collagene, cheratina e acido ialuronico non ne hanno e non danno punti
+  capelli: ['biotina', 'zinco', 'selenio'],
+  unghie: ['zinco', 'selenio'],
+  'pelle-secca': ['biotina', 'zinco', 'vitamina A', 'niacinamide'],
+  tono: ['vitamina C'],
+  sole: ['vitamina C', 'vitamina E', 'selenio', 'rame'],
+  imperfezioni: ['zinco', 'vitamina A', 'niacinamide'],
+  // S7 (spenti finché non arriva il sì)
+  ferro: ['ferro'],
+  ossa: ['calcio', 'vitamina D'],
 };
 
 // ⚠️ IL GIRO INTEGRATIVO (23/10/2026, Federico: «mancanza di sonno, vitamina C, cose per cui serve un giro
@@ -160,7 +172,8 @@ export type PassaggioScelto = {
   candidati?: Scelto[];
 };
 export type Peso = { domanda: string; risposta: string };
-export type RisultatoArea = { area: Area; biotipo: Biotipo | null; tratti: Biotipo[]; passaggi: PassaggioScelto[]; vuoti: Passaggio[]; peso: Peso[] };
+// nonEsiste (13/12/2026, S5): solo nell'area integrazione, i problemi per cui un integratore autorizzato non c'è
+export type RisultatoArea = { area: Area; biotipo: Biotipo | null; tratti: Biotipo[]; passaggi: PassaggioScelto[]; vuoti: Passaggio[]; peso: Peso[]; nonEsiste?: NonEsiste[] };
 export type Budget = { tetto: number; totale: number; dentro: boolean };
 export type Risultato = { percorso: Percorso; profilo: Profilo; domande: Domanda[]; aree: RisultatoArea[]; limiti: Limite[]; budget?: Budget };
 
@@ -243,7 +256,9 @@ function percheDi(x: Prodotto, area: Area, b: Bisogni, p: Profilo, biotipo: Biot
   // per i profili medici non si ripete il titolo («adatto a: psoriasi, indicata da te»): si dice perché è nell'elenco
   if (biotipo && area !== 'integrazione') r.push(biotipo.titolo_elenco ? 'delicato, per quello che hai indicato' : 'adatto a: ' + biotipo.titolo.toLowerCase());
   // i bisogni del giro hanno già la loro indicazione autorizzata come primo «perché» (scegli)
-  const aiuti = [...(x.concerns || []), ...(x.hairConcerns || [])].filter((k) => !GIRO.has(k) && (b.concerns.has(k) || b.capelli.has(k))).slice(0, 2);
+  // ⚠️ NEGLI INTEGRATORI NIENTE «AIUTA A» (13/12/2026): «aiuta a sostenere i capelli che cadono» o «aiuta a trattare i segni
+  // del tempo» non sono frasi del Reg. (UE) 432/2012. Al loro posto l'indicazione autorizzata del suo attivo (indicazioneDi)
+  const aiuti = area === 'integrazione' ? [] : [...(x.concerns || []), ...(x.hairConcerns || [])].filter((k) => !GIRO.has(k) && (b.concerns.has(k) || b.capelli.has(k))).slice(0, 2);
   if (aiuti.length) r.push('aiuta a ' + aiuti.map((k) => AIUTA[k] || k).join(' e '));
   const att = (x.scheda?.attivi || []).filter((a) => ATTIVI_CHIAVE.has(a.nome)).slice(0, 2);
   if (att.length) r.push('con ' + att.map((a) => a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')).join(' e '));
@@ -263,7 +278,14 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   const re = p.punti.re || 0;
   // ⚠️ IN CATALOGO MA FUORI DAI TEST (4/12/2026, Federico su CRLAB e Laevia: «mettili in catalogo ma per il momento non
   // proporli con i test»): «fuoriTest» viene da decisioni_marche.json (fuori_test), via al_sito.py
-  const pool = PRODOTTI.filter((x) => !x.fuoriTest && !usati.has(x.id) && rispetta(x, { categoria: ps.categoria, con_bisogno: ps.con_bisogno, senza_bisogno: ps.senza_bisogno }))
+  // ⚠️ GLI INTEGRATORI PER BISOGNO (13/12/2026, S6): un passaggio dell'integrazione prende i prodotti che servono al suo
+  // bisogno (serveA: il lavoro letto nel titolo, o i concerns per il giro). Prima il passaggio di pelle, capelli e unghie
+  // era uno solo e prendeva tutto il reparto. Un limite con «senza_attivi» toglie i prodotti con quegli attivi (S7).
+  const vietati = new Set(T.limiti.filter((l) => p.limiti.includes(l.id)).flatMap((l) => l.senza_attivi || []));
+  const pool = PRODOTTI.filter((x) => !x.fuoriTest && !usati.has(x.id) && (area === 'integrazione' && ps.con_bisogno
+    ? rispetta(x, { categoria: ps.categoria, senza_bisogno: ps.senza_bisogno }) && serveA(x, ps.con_bisogno)
+    : rispetta(x, { categoria: ps.categoria, con_bisogno: ps.con_bisogno, senza_bisogno: ps.senza_bisogno })))
+    .filter((x) => !vietati.size || !(x.scheda?.attivi || []).some((a) => vietati.has(a.nome)))
     .filter((x) => !zonaDi(x) || !ZONE[area] || ZONE[area]!.includes(zonaDi(x)!))
     // un detergente finito tra le creme o i trattamenti della sera non è una crema
     .filter((x) => !['creme', 'attivi'].includes(ps.categoria) || formaDi(x) !== 'detergente')
@@ -327,10 +349,14 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   const top = [...fascia].sort((u, v) => centrato(v.x) - centrato(u.x) || (RANGO[v.x.tier] || 0) - (RANGO[u.x.tier] || 0) || ordine(v) - ordine(u)
     || ricchezza(v.x) - ricchezza(u.x) || linkPronto(v.x) - linkPronto(u.x) || v.x.price - u.x.price)[0];
   const livello = (c: number): 'alta' | 'media' => (c >= 70 ? 'alta' : 'media');
-  // nel giro integrativo il primo «perché» è l'indicazione autorizzata del bisogno, parola per parola (integratori.ts)
-  const indicazione = area === 'integrazione' && ps.con_bisogno ? BISOGNI.find((x) => x.chiave === ps.con_bisogno)?.principale : undefined;
+  // nel giro integrativo il primo «perché» è l'indicazione autorizzata del bisogno, parola per parola (integratori.ts);
+  // per pelle, capelli e unghie quella del primo attivo autorizzato che il prodotto contiene (13/12/2026)
+  const indicazione = (x: Prodotto) => (area === 'integrazione' && ps.con_bisogno ? indicazioneDi(ps.con_bisogno, (x.scheda?.attivi || []).map((a) => a.nome)) : undefined);
   const avvisoVegano = nonVegano ? [p.scelte.dieta === 'vegana' ? 'non è dichiarato vegano: controlla l\'etichetta prima di comprarlo' : 'non è dichiarato vegetariano: controlla l\'etichetta prima di comprarlo'] : [];
-  const scelto = (v: { x: Prodotto; c: number }): Scelto => ({ prodotto: v.x, compat: v.c, livello: livello(v.c), perche: [...avvisoVegano, ...(indicazione ? [indicazione] : []), ...percheDi(v.x, area, b, p, biotipo)] });
+  const scelto = (v: { x: Prodotto; c: number }): Scelto => {
+    const ind = indicazione(v.x);
+    return { prodotto: v.x, compat: v.c, livello: livello(v.c), perche: [...avvisoVegano, ...(ind ? [ind] : []), ...percheDi(v.x, area, b, p, biotipo)] };
+  };
   // ⚠️ L'ALTERNATIVA FA LO STESSO LAVORO (Friday, 15/10: una crema per i brufoli proposta come alternativa a una crema
   // lenitiva su pelle secca): almeno un bisogno in comune con quelli per cui la top è stata scelta.
   const lavoro = (x: Prodotto) => [...(x.concerns || []), ...(x.hairConcerns || [])].filter((k) => b.concerns.has(k) || b.capelli.has(k));
@@ -448,6 +474,9 @@ export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
     const passaggi: PassaggioScelto[] = [];
     const vuoti: Passaggio[] = [];
     let da = T.passaggi.filter((x) => x.area === area && valgonoTutte(x.se, p));
+    // un passaggio può prendere il posto di altri (13/12/2026, S7: il calcio con la vitamina D al posto della vitamina D)
+    const via = new Set(da.flatMap((x) => x.sostituisce || []));
+    if (via.size) da = da.filter((x) => !via.has(x.id));
     if (area === 'integrazione') da = da.map((ps, i) => ({ ps, i, f: forzaDi(ps, p) })).sort((u, v) => v.f - u.f || u.i - v.i).map((x) => x.ps);
     for (const ps of da) {
       // anche un bisogno senza prodotto conta: il consiglio si mostra lo stesso (la B12 per chi mangia vegano)
@@ -456,7 +485,9 @@ export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
       if (s) passaggi.push(s);
       else vuoti.push(ps);
     }
-    return { area, biotipo, tratti, passaggi, vuoti, peso: pesoDi(area, biotipo, p, risposte, domande) };
+    // S5 (13/12/2026): dove per un problema delle risposte un integratore autorizzato non esiste, il risultato lo dice
+    const nonEsiste = area === 'integrazione' ? NON_ESISTE.filter((n) => acceso(n.interruttore) && (p.punti[n.asse] || 0) >= n.min) : [];
+    return { area, biotipo, tratti, passaggi, vuoti, peso: pesoDi(area, biotipo, p, risposte, domande), ...(nonEsiste.length ? { nonEsiste } : {}) };
   });
   const budget = dentroIlBudget(aree.flatMap((a) => a.passaggi), Number(p.scelte.budget) || 0);
   return { percorso, profilo: p, domande, aree, limiti, ...(budget ? { budget } : {}) };

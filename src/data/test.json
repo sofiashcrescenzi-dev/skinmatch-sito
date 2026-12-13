@@ -1,6 +1,6 @@
 {
  "_nota": "L'architettura del test. Si modifica da skinmatch.it/admin/domande: questo file lo riscrive la pubblicazione dell'admin (scripts/admin/pubblica.py). Le regole del gioco sono in src/lib/motore.ts.",
- "_versione": "2026-12-06",
+ "_versione": "2026-12-13",
  "assi": [
   {
    "id": "sebo",
@@ -124,6 +124,54 @@
    "nome": "Vitamina B12",
    "area": "integrazione",
    "soglie": "il passaggio si apre da 2"
+  },
+  {
+   "id": "icap",
+   "nome": "Integratore per i capelli",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 1: scelto nella domanda sull'integrazione (3) o caduta acuta o da mesi (2)"
+  },
+  {
+   "id": "ipel",
+   "nome": "Integratore per la pelle secca",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 1: scelto nella domanda sull'integrazione"
+  },
+  {
+   "id": "iton",
+   "nome": "Integratore per il tono della pelle",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 1: scelto nella domanda sull'integrazione"
+  },
+  {
+   "id": "isol",
+   "nome": "Integratore prima del sole",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 1: scelto nella domanda sull'integrazione"
+  },
+  {
+   "id": "iung",
+   "nome": "Integratore per le unghie",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 1: scelto nella domanda sull'integrazione"
+  },
+  {
+   "id": "iimp",
+   "nome": "Integratore per le imperfezioni",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 1: scelto nella domanda sull'integrazione"
+  },
+  {
+   "id": "ferro",
+   "nome": "Ferro basso alle analisi",
+   "area": "integrazione",
+   "soglie": "il passaggio si apre da 2: solo con le analisi che lo mostrano basso (S7, spento finché non arriva il sì)"
+  },
+  {
+   "id": "ossa",
+   "nome": "Ossa",
+   "area": "integrazione",
+   "soglie": "da 2: menopausa con 45 anni o più, oppure 55 anni o più (S7, spento finché non arriva il sì)"
   }
  ],
  "scelte": [
@@ -296,6 +344,13 @@
     150,
     250
    ]
+  },
+  {
+   "id": "ossa_medico",
+   "nome": "Nessuna diagnosi o cura per le ossa",
+   "valori": [
+    "no"
+   ]
   }
  ],
  "percorsi": [
@@ -373,6 +428,7 @@
     "eta",
     "sonno",
     "stanchezza",
+    "ferro_analisi",
     "stress",
     "raffreddori",
     "frutta",
@@ -382,7 +438,8 @@
     "int_obiettivo",
     "farmaci",
     "gravidanza",
-    "menopausa"
+    "menopausa",
+    "ossa_medico"
    ]
   },
   {
@@ -427,6 +484,7 @@
     "farmaci",
     "gravidanza",
     "menopausa",
+    "ossa_medico",
     "evitare",
     "budget"
    ]
@@ -501,7 +559,8 @@
      "id": "45-54",
      "testo": "Da 45 a 54",
      "punti": {
-      "tem": 3
+      "tem": 3,
+      "ossa": 1
      },
      "scelte": {
       "eta": "45-54"
@@ -511,7 +570,8 @@
      "id": "55-piu",
      "testo": "55 o più",
      "punti": {
-      "tem": 4
+      "tem": 4,
+      "ossa": 2
      },
      "scelte": {
       "eta": "55-piu"
@@ -958,8 +1018,54 @@
       "menopausa": true
      },
      "punti": {
-      "tem": 1
+      "tem": 1,
+      "ossa": 1
      }
+    }
+   ]
+  },
+  {
+   "id": "ossa_medico",
+   "area": "integrazione",
+   "interruttore": "s7-ossa",
+   "testo": "Un medico ti ha parlato di osteoporosi, di calcoli ai reni o ti ha prescritto una cura per le ossa?",
+   "aiuto": "Con una diagnosi o una cura per le ossa, il calcio e la vitamina D li decide il medico che ti segue. La risposta resta sul tuo telefono.",
+   "se": [
+    {
+     "asse": "ossa",
+     "min": 2
+    },
+    {
+     "scelta": "genere",
+     "valori": [
+      "donna"
+     ]
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "opzioni": [
+    {
+     "id": "no",
+     "testo": "No",
+     "scelte": {
+      "ossa_medico": "no"
+     }
+    },
+    {
+     "id": "si",
+     "testo": "Sì",
+     "limite": "ossa-medico"
+    },
+    {
+     "id": "non-so",
+     "testo": "Non so",
+     "limite": "ossa-chiedere"
     }
    ]
   },
@@ -1250,7 +1356,8 @@
      "id": "acuta",
      "testo": "Più del solito da qualche settimana, su tutta la testa",
      "punti": {
-      "cad": 2
+      "cad": 2,
+      "icap": 2
      },
      "scelte": {
       "caduta": "acuta"
@@ -1260,7 +1367,8 @@
      "id": "progressiva",
      "testo": "Da mesi, si stanno diradando visibilmente",
      "punti": {
-      "cad": 3
+      "cad": 3,
+      "icap": 2
      },
      "scelte": {
       "caduta": "progressiva"
@@ -1371,13 +1479,16 @@
    "id": "int_obiettivo",
    "area": "integrazione",
    "testo": "Oltre a quanto indicato finora, vorresti un integratore per pelle, capelli o unghie?",
-   "aiuto": "Scegli l'aspetto più importante per te in questo momento, oppure rispondi di no.",
+   "aiuto": "Puoi sceglierne più di uno, oppure rispondere di no. In tutto ti consigliamo al massimo tre integratori, prima quelli per i bisogni più forti.",
    "opzioni": [
     {
      "id": "capelli",
      "testo": "Capelli che cadono o deboli",
      "scelte": {
       "integrazione": "capelli"
+     },
+     "punti": {
+      "icap": 3
      }
     },
     {
@@ -1385,6 +1496,9 @@
      "testo": "Pelle secca o spenta",
      "scelte": {
       "integrazione": "pelle-secca"
+     },
+     "punti": {
+      "ipel": 3
      }
     },
     {
@@ -1392,6 +1506,9 @@
      "testo": "Tono ed elasticità della pelle",
      "scelte": {
       "integrazione": "tono"
+     },
+     "punti": {
+      "iton": 3
      }
     },
     {
@@ -1399,6 +1516,9 @@
      "testo": "Preparare la pelle al sole",
      "scelte": {
       "integrazione": "sole"
+     },
+     "punti": {
+      "isol": 3
      }
     },
     {
@@ -1406,6 +1526,9 @@
      "testo": "Unghie fragili",
      "scelte": {
       "integrazione": "unghie"
+     },
+     "punti": {
+      "iung": 3
      }
     },
     {
@@ -1413,6 +1536,9 @@
      "testo": "Imperfezioni",
      "scelte": {
       "integrazione": "imperfezioni"
+     },
+     "punti": {
+      "iimp": 3
      }
     },
     {
@@ -1420,7 +1546,8 @@
      "testo": "No, va bene così",
      "scelte": {
       "integrazione": "nessuno"
-     }
+     },
+     "esclusiva": true
     }
    ],
    "multipla": true
@@ -1565,6 +1692,37 @@
      "punti": {
       "energia": 2
      }
+    }
+   ]
+  },
+  {
+   "id": "ferro_analisi",
+   "area": "integrazione",
+   "interruttore": "s7-ferro",
+   "testo": "Hai fatto le analisi del sangue per il ferro, di recente?",
+   "aiuto": "Il ferro si consiglia solo a chi ha le analisi che lo mostrano basso: in eccesso non si smaltisce e può fare male. La risposta resta sul tuo telefono.",
+   "se": [
+    {
+     "asse": "energia",
+     "min": 1
+    }
+   ],
+   "opzioni": [
+    {
+     "id": "bassi",
+     "testo": "Sì, il medico mi ha detto che il ferro o la ferritina sono bassi",
+     "punti": {
+      "ferro": 4
+     }
+    },
+    {
+     "id": "norma",
+     "testo": "Sì, sono nella norma"
+    },
+    {
+     "id": "no",
+     "testo": "No, non le ho fatte",
+     "limite": "ferro-analisi"
     }
    ]
   },
@@ -1833,6 +1991,38 @@
    "titolo": "Gravidanza o allattamento",
    "testo": "In gravidanza e in allattamento gli integratori li sceglie il medico o l'ostetrica: per questo qui non te ne consigliamo nessuno.",
    "solo_delicati": false
+  },
+  {
+   "id": "ferro-analisi",
+   "area": "integrazione",
+   "titolo": "Il ferro, prima le analisi",
+   "testo": "Con una stanchezza che dura da settimane, prima di un integratore di ferro servono le analisi: un medico le prescrive. Il ferro in eccesso non si smaltisce e può fare male.",
+   "solo_delicati": false,
+   "senza_attivi": [
+    "ferro"
+   ]
+  },
+  {
+   "id": "ossa-medico",
+   "area": "integrazione",
+   "titolo": "Una diagnosi o una cura per le ossa",
+   "testo": "Con una diagnosi o una cura per le ossa il calcio e la vitamina D li decide il medico che ti segue.",
+   "solo_delicati": false,
+   "senza_attivi": [
+    "calcio",
+    "vitamina D"
+   ]
+  },
+  {
+   "id": "ossa-chiedere",
+   "area": "integrazione",
+   "titolo": "Calcio e vitamina D, prima chiedi al medico",
+   "testo": "Se non sai se un medico ti ha parlato di osteoporosi, di calcoli ai reni o di una cura per le ossa, chiediglielo prima di prendere calcio e vitamina D.",
+   "solo_delicati": false,
+   "senza_attivi": [
+    "calcio",
+    "vitamina D"
+   ]
   }
  ],
  "passaggi": [
@@ -1959,28 +2149,143 @@
    "perche": "Lavora sul bisogno principale della tua cute, dove lo shampoo da solo non arriva perché resta in posa pochi secondi."
   },
   {
-   "id": "integratore",
+   "id": "int-capelli",
    "area": "integrazione",
-   "nome": "Pelle, capelli e unghie",
+   "nome": "Per i capelli",
    "quando": "per un ciclo di due o tre mesi, poi una pausa",
    "categoria": "integratori",
+   "con_bisogno": "capelli",
    "se": [
+    {
+     "asse": "icap",
+     "min": 1
+    },
+    {
+     "scelta": "caduta",
+     "valori": [
+      "chiazze"
+     ],
+     "no": true
+    },
     {
      "scelta": "gravidanza",
      "valori": [
       true
      ],
      "no": true
+    }
+   ],
+   "perche": "Hai chiesto un integratore per i capelli, o hai detto che ne perdi più del solito: un ciclo di qualche mese, poi una pausa. Se la caduta dura da mesi, prima di tutto un dermatologo."
+  },
+  {
+   "id": "int-pelle-secca",
+   "area": "integrazione",
+   "nome": "Per la pelle secca",
+   "quando": "per un ciclo di due o tre mesi, poi una pausa",
+   "categoria": "integratori",
+   "con_bisogno": "pelle-secca",
+   "se": [
+    {
+     "asse": "ipel",
+     "min": 1
     },
     {
-     "scelta": "integrazione",
+     "scelta": "gravidanza",
      "valori": [
-      "nessuno"
+      true
      ],
      "no": true
     }
    ],
-   "perche": "Hai chiesto un aiuto per pelle, capelli o unghie: un ciclo di qualche mese, poi una pausa."
+   "perche": "Hai chiesto un integratore per la pelle secca o spenta: un ciclo di qualche mese, poi una pausa."
+  },
+  {
+   "id": "int-tono",
+   "area": "integrazione",
+   "nome": "Per il tono della pelle",
+   "quando": "per un ciclo di due o tre mesi, poi una pausa",
+   "categoria": "integratori",
+   "con_bisogno": "tono",
+   "se": [
+    {
+     "asse": "iton",
+     "min": 1
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "perche": "Hai chiesto un integratore per il tono e l’elasticità della pelle: un ciclo di qualche mese, poi una pausa."
+  },
+  {
+   "id": "int-sole",
+   "area": "integrazione",
+   "nome": "Prima del sole",
+   "quando": "da un mese prima dell'estate, ai pasti",
+   "categoria": "integratori",
+   "con_bisogno": "sole",
+   "se": [
+    {
+     "asse": "isol",
+     "min": 1
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "perche": "Hai chiesto un integratore per preparare la pelle al sole: si aggiunge alla crema solare, non la sostituisce."
+  },
+  {
+   "id": "int-unghie",
+   "area": "integrazione",
+   "nome": "Per le unghie",
+   "quando": "per un ciclo di due o tre mesi, poi una pausa",
+   "categoria": "integratori",
+   "con_bisogno": "unghie",
+   "se": [
+    {
+     "asse": "iung",
+     "min": 1
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "perche": "Hai chiesto un integratore per le unghie fragili: un ciclo di qualche mese, poi una pausa."
+  },
+  {
+   "id": "int-imperfezioni",
+   "area": "integrazione",
+   "nome": "Per le imperfezioni",
+   "quando": "per un ciclo di due o tre mesi, poi una pausa",
+   "categoria": "integratori",
+   "con_bisogno": "imperfezioni",
+   "se": [
+    {
+     "asse": "iimp",
+     "min": 1
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "perche": "Hai chiesto un integratore per le imperfezioni: un ciclo di qualche mese, poi una pausa. Con brufoli grossi o profondi serve il dermatologo."
   },
   {
    "id": "b12",
@@ -2025,6 +2330,29 @@
     }
    ],
    "perche": "Dalle tue risposte fai fatica ad addormentarti."
+  },
+  {
+   "id": "ferro",
+   "area": "integrazione",
+   "nome": "Ferro",
+   "quando": "la mattina, per il tempo deciso dal medico",
+   "categoria": "integratori",
+   "con_bisogno": "ferro",
+   "se": [
+    {
+     "asse": "ferro",
+     "min": 2
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "interruttore": "s7-ferro",
+   "perche": "Hai detto che le analisi mostrano il ferro o la ferritina bassi. La dose e la durata le decide il medico che ha letto le tue analisi. Non superare la dose in etichetta. Chi ha un accumulo di ferro non lo prende."
   },
   {
    "id": "energia",
@@ -2093,6 +2421,44 @@
    "perche": "Dalle tue risposte nei mesi freddi i raffreddori sono frequenti."
   },
   {
+   "id": "ossa",
+   "area": "integrazione",
+   "nome": "Calcio e vitamina D",
+   "quando": "con il pasto principale",
+   "categoria": "integratori",
+   "con_bisogno": "ossa",
+   "se": [
+    {
+     "asse": "ossa",
+     "min": 2
+    },
+    {
+     "scelta": "ossa_medico",
+     "valori": [
+      "no"
+     ]
+    },
+    {
+     "scelta": "genere",
+     "valori": [
+      "donna"
+     ]
+    },
+    {
+     "scelta": "gravidanza",
+     "valori": [
+      true
+     ],
+     "no": true
+    }
+   ],
+   "sostituisce": [
+    "vitamina-d"
+   ],
+   "interruttore": "s7-ossa",
+   "perche": "Sei in menopausa o hai 55 anni o più, e nessun medico ti ha parlato di una cura per le ossa. Gli alimenti (latticini, acque minerali ricche di calcio, verdure a foglia) contano più dell’integratore: prima si guarda quanto calcio si mangia. Chi ha calcoli renali o prende farmaci per il cuore lo chiede al medico."
+  },
+  {
    "id": "vitamina-d",
    "area": "integrazione",
    "nome": "Vitamina D",
@@ -2109,6 +2475,14 @@
      "valori": [
       true
      ],
+     "no": true
+    },
+    {
+     "limite": "ossa-medico",
+     "no": true
+    },
+    {
+     "limite": "ossa-chiedere",
      "no": true
     }
    ],

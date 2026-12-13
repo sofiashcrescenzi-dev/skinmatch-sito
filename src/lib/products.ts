@@ -54,7 +54,10 @@ export type Concern =
   | 'difese'
   | 'vitamina-d'
   | 'omega-3'
-  | 'b12';
+  | 'b12'
+  // S7 (13/12/2026): il ferro con le analisi, il calcio con la vitamina D per le ossa
+  | 'ferro'
+  | 'ossa';
 export type HairConcern = 'caduta' | 'forfora' | 'secchi-crespi' | 'mantenimento';
 export type BeardConcern = 'irritazione' | 'mantenimento';
 export type ScalpType = 'grasso' | 'secco' | 'normale' | 'sensibile';

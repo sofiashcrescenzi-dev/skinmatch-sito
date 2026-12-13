@@ -8,7 +8,8 @@
 // Mai una persona: il Worker aggiunge 1 a dei contatori e butta il resto. Le risposte sulla salute (condizioni della
 // pelle e della cute, gravidanza, menopausa, farmaci) non partono mai: si tolgono qui, nel telefono (NON_CONTARE).
 // I clic per prodotto c'erano già: «clic» ha l'id del prodotto.
-export const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci']);
+// dal 13/12/2026 anche le analisi del ferro e la diagnosi alle ossa (S7): restano nel telefono
+export const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'ferro_analisi', 'ossa_medico']);
 export type Evento =
   | { e: 'test_inizio'; p: string; f?: string } // f: la fonte della visita, dal 6/12/2026 (per «fanno il test» di ogni canale)
   | { e: 'test_fine'; p: string; b: string[]; s?: number; r?: string[]; f?: string } // s: i secondi dalla prima risposta al risultato

@@ -29,6 +29,16 @@ const ORARI: Record<string, Orario> = {
   shampoo: { momenti: [], ordine: 1, ogni: 'a ogni lavaggio' },
   trattamento: { momenti: [], ordine: 2, ogni: 'come indica la confezione' },
   integratore: { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
+  // dal 13/12/2026 (S6) il passaggio di pelle, capelli e unghie è uno per bisogno
+  'int-capelli': { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
+  'int-pelle-secca': { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
+  'int-tono': { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
+  'int-sole': { momenti: ['pranzo'], ordine: 8, ogni: 'da un mese prima dell\'estate' },
+  'int-unghie': { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
+  'int-imperfezioni': { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
+  // S7, spenti finché non arriva il sì
+  ferro: { momenti: ['mattina'], ordine: 8, ogni: 'per il tempo deciso dal medico' },
+  ossa: { momenti: ['pranzo'], ordine: 8 },
   b12: { momenti: ['mattina'], ordine: 8 },
   energia: { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },
   stress: { momenti: ['mattina'], ordine: 8, ogni: 'cicli di due o tre mesi' },

@@ -252,6 +252,18 @@
    "card": "Poco pesce, omega-3.",
    "sotto": "Il sushi una volta al mese non conta.",
    "testo": "Skinmatch ha scoperto che il pesce lo vedo solo al sushi. Ora so cosa guardare. Fai il test: {link}"
+  },
+  "ferro": {
+   "neutra": true,
+   "card": "Prima le analisi, poi il resto.",
+   "sotto": "Il mio profilo di Skinmatch.",
+   "testo": "Ho fatto il test di Skinmatch sull'integrazione: prima le cose sensate, poi il resto. E tu? {link}"
+  },
+  "ossa": {
+   "neutra": true,
+   "card": "Un passo alla volta.",
+   "sotto": "Il mio profilo di Skinmatch.",
+   "testo": "Ho fatto il test di Skinmatch sull'integrazione: un passo alla volta. E tu? {link}"
   }
  },
  "generica": {

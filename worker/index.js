@@ -25,7 +25,7 @@ const TIPI_EVENTO = new Set(['test_inizio', 'test_fine', 'proposti', 'clic', 'gu
 // ⚠️ LE RISPOSTE E I PRODOTTI PROPOSTI (23/11/2026, Federico: «sì inizia a registrare»): solo coppie «domanda:opzione»
 // che esistono nel test, mai quelle sulla salute (le toglie già il telefono, src/lib/eventi.ts; qui si ricontrolla), e
 // «biotipo|prodotto» per i prodotti proposti. Si somma 1 per giorno; l'evento non si salva.
-const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci']);
+const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'ferro_analisi', 'ossa_medico']);
 const OPZIONI = new Map(test.domande.filter((d) => !NON_CONTARE.has(d.id)).map((d) => [d.id, new Set((d.opzioni || []).map((o) => o.id))]));
 // da dove arriva chi entra (13/11/2026, Federico: «dashboard … dati search console e IA»): solo la famiglia
 // della fonte e la sezione d'ingresso, decise nel telefono (src/components/Arrivi.tsx). Niente indirizzi interi.

@@ -11,6 +11,7 @@
 //   - I PRODOTTI. Quelli del catalogo col bisogno nel loro `lavoro` (lo scrive scripts/catalogo/al_sito.py), prima
 //     i più completi e poi i più costosi: è la richiesta del 23/10, «i più validi e i più costosi».
 import { PRODOTTI, type Prodotto } from './catalogo';
+import { acceso } from './interruttori';
 
 export type Attivo = { nome: string; indicazione: string };
 export type Bisogno = {
@@ -21,6 +22,7 @@ export type Bisogno = {
   senza: string[];          // attivi frequenti senza indicazione autorizzata
   nota?: string;
   principale?: string;      // l'indicazione che il test scrive accanto al prodotto («Perché questo»)
+  interruttore?: string;    // spento finché Sofia e Federico non dicono sì (src/lib/interruttori.ts)
 };
 
 const PELLE = 'contribuisce al mantenimento di pelle normale';
@@ -29,7 +31,7 @@ const IMMUNITARIO = 'contribuisce alla normale funzione del sistema immunitario'
 const STANCHEZZA = "contribuisce alla riduzione della stanchezza e dell'affaticamento";
 const PSICOLOGICA = 'contribuisce alla normale funzione psicologica';
 
-export const BISOGNI: Bisogno[] = [
+export const BISOGNI_TUTTI: Bisogno[] = [
   // IL GIRO INTEGRATIVO (23/10/2026): i bisogni di tutti i giorni, prima di quelli della pelle
   {
     chiave: 'sonno', biotipo: 'riposo', domanda: 'Fatico ad addormentarmi',
@@ -169,13 +171,79 @@ export const BISOGNI: Bisogno[] = [
     senza: ['lievito di birra', 'fermenti lattici', 'bardana'],
     nota: 'Con brufoli grossi, profondi o che lasciano cicatrici serve il dermatologo: un integratore non basta.',
   },
+  // ⚠️ S7 (13/12/2026, Federico: «ferro, e calcio con vitamina D per la menopausa, costruiti e preparati per
+  // l'approvazione»). Spenti finché Sofia e Federico non dicono sì (segnalazioni 121 e 122, src/lib/interruttori.ts).
+  // Il ferro solo a chi ha le analisi che lo mostrano basso;
+  // il calcio con la vitamina D mai con una diagnosi o una cura per le ossa (le domande sono in src/data/test.json).
+  {
+    chiave: 'ferro', biotipo: 'ferro', domanda: 'Le analisi dicono che il ferro è basso', interruttore: 's7-ferro',
+    principale: 'il ferro contribuisce alla riduzione della stanchezza e dell\'affaticamento (dalle tue analisi)',
+    autorizzati: [
+      { nome: 'Ferro', indicazione: STANCHEZZA },
+      { nome: 'Ferro', indicazione: 'contribuisce alla normale formazione dei globuli rossi e dell\'emoglobina' },
+      { nome: 'Ferro', indicazione: 'contribuisce al normale trasporto di ossigeno nell\'organismo' },
+    ],
+    senza: ['lattoferrina', 'estratti di piante come fonte di ferro'],
+    nota: 'Il ferro si prende solo se le analisi (emocromo e ferritina) lo mostrano basso: la dose e la durata le decide il medico che le ha lette. Non superare la dose in etichetta. Chi ha un accumulo di ferro non lo prende.',
+  },
+  {
+    chiave: 'ossa', biotipo: 'ossa', domanda: 'Menopausa, e le ossa', interruttore: 's7-ossa',
+    principale: 'il calcio è necessario per il mantenimento di ossa normali, e la vitamina D contribuisce al mantenimento di ossa normali',
+    autorizzati: [
+      { nome: 'Calcio', indicazione: 'è necessario per il mantenimento di ossa normali' },
+      { nome: 'Vitamina D', indicazione: 'contribuisce al mantenimento di ossa normali' },
+      { nome: 'Vitamina D', indicazione: 'contribuisce al normale assorbimento/utilizzo del calcio e del fosforo' },
+      { nome: 'Vitamina D', indicazione: 'contribuisce al mantenimento della normale funzione muscolare' },
+    ],
+    senza: ['collagene', 'boro', 'silicio'],
+    nota: 'Gli alimenti (latticini, acque minerali ricche di calcio, verdure a foglia) contano più dell\'integratore: prima si guarda quanto calcio si mangia. Chi ha calcoli renali o prende farmaci per il cuore lo chiede al medico. Per la vitamina D, oltre 50 mcg (2000 UI) al giorno solo su indicazione del medico.',
+  },
 ];
+export const BISOGNI = BISOGNI_TUTTI.filter((b) => acceso(b.interruttore));
 
 export const bisognoPerBiotipo = (id: string) => BISOGNI.find((b) => b.biotipo === id);
 
+// UN INTEGRATORE SERVE A UN BISOGNO (13/12/2026, S6): se il bisogno è nel suo `lavoro` (letto nel titolo da
+// scripts/catalogo/al_sito.py: «capelli e unghie» serve ai capelli e alle unghie, un collagene «pelle e capelli» anche ai
+// capelli) o, per i bisogni del giro, nei suoi `concerns`. Lo usano le pagine dei bisogni e i passaggi del test.
+export const serveA = (p: Prodotto, chiave: string) =>
+  (p.scheda?.lavoro || []).some((l) => l.split('+').includes(chiave)) || (p.concerns || []).includes(chiave as never);
+
+// L'INDICAZIONE ACCANTO AL PRODOTTO (13/12/2026). I bisogni del giro hanno la loro (principale). Per pelle, capelli e
+// unghie si scrive quella del primo attivo autorizzato che il prodotto contiene davvero, parola per parola: «lo zinco
+// contribuisce al mantenimento di capelli normali». Se il prodotto non ne contiene nessuno, non si scrive niente: prima
+// il test diceva «aiuta a sostenere i capelli che cadono», che il regolamento non permette.
+const NOME_SCHEDA: Record<string, string> = { 'niacina (vitamina b3)': 'niacinamide', 'riboflavina (vitamina b2)': 'riboflavina' };
+const nomeBase = (n: string) => n.replace(/\s*\(.*\)\s*$/, '');
+const articolo = (n: string) => (/^(vitamina|biotina|niacina|riboflavina|melatonina)/i.test(n) ? 'la' : /^zinco/i.test(n) ? 'lo' : 'il');
+export function indicazioneDi(chiave: string, attivi: string[]): string | undefined {
+  const b = BISOGNI_TUTTI.find((x) => x.chiave === chiave);
+  if (!b) return undefined;
+  if (b.principale) return b.principale;
+  const ha = new Set(attivi.map((a) => a.toLowerCase()));
+  const a = b.autorizzati.find((x) => ha.has(NOME_SCHEDA[x.nome.toLowerCase()] || nomeBase(x.nome).toLowerCase()));
+  if (!a) return undefined;
+  const n = nomeBase(a.nome);
+  return `${articolo(n)} ${n[0].toLowerCase()}${n.slice(1)} ${a.indicazione}`;
+}
+
+// ⚠️ DOVE UN INTEGRATORE NON ESISTE (13/12/2026, S5; Federico: «sì, a meno che la ricerca non trovi un'indicazione
+// autorizzata che si possa usare onestamente»). Nel Reg. (UE) 432/2012 nessuna indicazione riguarda forfora, rossori,
+// reattività o macchie: invece di agganciare un integratore a forza, il risultato lo dice. Si legge nell'area
+// «integrazione» quando l'asse del problema è acceso. Spente finché Sofia e Federico non dicono sì.
+export type NonEsiste = { id: string; titolo: string; asse: string; min: number; testo: string; interruttore: string };
+export const NON_ESISTE: NonEsiste[] = [
+  { id: 'forfora', titolo: 'Forfora', asse: 'desq', min: 2, interruttore: 's5-non-esiste',
+    testo: 'Per la forfora non esiste un integratore con un’indicazione autorizzata dall’Unione europea. Lavora lo shampoo; se le scaglie restano o la cute si arrossa, parlane con un dermatologo.' },
+  { id: 'rossori', titolo: 'Rossori e pelle reattiva', asse: 're', min: 2, interruttore: 's5-non-esiste',
+    testo: 'Per i rossori e per la pelle reattiva nessun integratore ha un’indicazione autorizzata. Contano una detersione delicata e la protezione solare; se il rossore dura ore, fallo vedere a un medico.' },
+  { id: 'macchie', titolo: 'Macchie', asse: 'mac', min: 1, interruttore: 's5-non-esiste',
+    testo: 'Per le macchie non c’è un integratore con un’indicazione autorizzata: l’unica sul rame riguarda la normale pigmentazione della pelle, e non la colleghiamo alle macchie. Quello che serve ogni giorno è la protezione solare.' },
+];
+
 // Prima i più completi (il «valore» della scheda: quanto sappiamo e quanto contiene), poi i più costosi.
 export function prodottiDelBisogno(chiave: string, quanti = 12): Prodotto[] {
-  return PRODOTTI.filter((p) => p.category === 'integratori' && (p.scheda?.lavoro || []).some((l) => l.split('+').includes(chiave)))
+  return PRODOTTI.filter((p) => p.category === 'integratori' && serveA(p, chiave))
     .sort((a, b) => ((b.scheda?.valore ?? 0) - (a.scheda?.valore ?? 0)) || (b.price - a.price))
     .slice(0, quanti);
 }

@@ -1,6 +1,6 @@
 {
  "_nota": "I biotipi e i tratti. Si modificano da skinmatch.it/admin/biotipi. regole: gruppi in alternativa (basta che uno sia vero), ogni gruppo vale se tutte le sue condizioni sono vere; un gruppo vuoto vale sempre. Il biotipo di un'area e il primo per priorita che vale; i tratti sono tutti quelli che valgono.",
- "_versione": "2026-11-07",
+ "_versione": "2026-12-13",
  "tag": [
   {
    "id": "sebo-basso",
@@ -1588,10 +1588,15 @@
    "regole": [
     [
      {
-      "scelta": "integrazione",
+      "asse": "icap",
+      "min": 1
+     },
+     {
+      "scelta": "caduta",
       "valori": [
-       "capelli"
-      ]
+       "chiazze"
+      ],
+      "no": true
      }
     ]
    ],
@@ -1631,10 +1636,8 @@
    "regole": [
     [
      {
-      "scelta": "integrazione",
-      "valori": [
-       "pelle-secca"
-      ]
+      "asse": "ipel",
+      "min": 1
      }
     ]
    ],
@@ -1675,10 +1678,8 @@
    "regole": [
     [
      {
-      "scelta": "integrazione",
-      "valori": [
-       "tono"
-      ]
+      "asse": "iton",
+      "min": 1
      }
     ]
    ],
@@ -1717,10 +1718,8 @@
    "regole": [
     [
      {
-      "scelta": "integrazione",
-      "valori": [
-       "sole"
-      ]
+      "asse": "isol",
+      "min": 1
      }
     ]
    ],
@@ -1758,10 +1757,8 @@
    "regole": [
     [
      {
-      "scelta": "integrazione",
-      "valori": [
-       "unghie"
-      ]
+      "asse": "iung",
+      "min": 1
      }
     ]
    ],
@@ -1800,10 +1797,8 @@
    "regole": [
     [
      {
-      "scelta": "integrazione",
-      "valori": [
-       "imperfezioni"
-      ]
+      "asse": "iimp",
+      "min": 1
      }
     ]
    ],
@@ -1916,6 +1911,48 @@
     ]
    },
    "consiglio_medico": "Prima di un integratore, le abitudini: orari regolari, niente schermi nell'ultima ora, camera fresca e buia. Se il sonno manca per settimane, parlane con il medico."
+  },
+  {
+   "id": "ferro",
+   "area": "integrazione",
+   "tipo": "biotipo",
+   "interruttore": "s7-ferro",
+   "titolo": "Ferro, con le analisi",
+   "motto": "Quando le analisi dicono che il ferro è basso.",
+   "famiglia": "integratori",
+   "tag": [
+    "dall-interno"
+   ],
+   "priorita": 72,
+   "descrizione": "Le tue analisi mostrano il ferro o la ferritina bassi. Il ferro contribuisce alla riduzione della stanchezza e dell'affaticamento, alla normale formazione dei globuli rossi e dell'emoglobina e al normale trasporto di ossigeno nell'organismo. La dose e la durata le decide il medico che ha letto le tue analisi: il ferro in eccesso non si smaltisce e può fare male. Chi ha un accumulo di ferro non lo prende.",
+   "caratteristiche": [
+    "Analisi del sangue con il ferro o la ferritina bassi",
+    "Stanchezza che torna spesso",
+    "Un medico che ha letto le analisi"
+   ],
+   "cerca": [
+    "Un integratore di ferro, alla dose e per il tempo che dice il medico",
+    "Le analisi di controllo quando le chiede il medico"
+   ],
+   "evita": [
+    "Il ferro senza analisi, solo perché ci si sente stanchi",
+    "Più integratori con il ferro insieme",
+    "Una dose più alta di quella in etichetta"
+   ],
+   "regole": [
+    [
+     {
+      "asse": "ferro",
+      "min": 2
+     }
+    ]
+   ],
+   "bisogni": {
+    "concerns": [
+     "ferro"
+    ]
+   },
+   "consiglio_medico": "Il ferro si prende solo dopo le analisi, alla dose e per il tempo che decide il medico: in eccesso non si smaltisce e può fare male."
   },
   {
    "id": "energia",
@@ -2041,6 +2078,56 @@
    "consiglio_medico": "Sonno, frutta e verdura ogni giorno e attività all'aperto sono la base. Raffreddori molto frequenti vanno raccontati al medico."
   },
   {
+   "id": "ossa",
+   "area": "integrazione",
+   "tipo": "biotipo",
+   "interruttore": "s7-ossa",
+   "titolo": "Calcio e vitamina D, per le ossa",
+   "motto": "Con la menopausa, uno sguardo alle ossa.",
+   "famiglia": "integratori",
+   "tag": [
+    "dall-interno",
+    "ormoni"
+   ],
+   "priorita": 88,
+   "descrizione": "Con la menopausa, o dopo i 55 anni, le ossa diventano un tema. Il calcio è necessario per il mantenimento di ossa normali; la vitamina D contribuisce al mantenimento di ossa normali e al normale assorbimento/utilizzo del calcio e del fosforo. Prima dell'integratore contano gli alimenti: latticini, acque minerali ricche di calcio, verdure a foglia. Chi ha calcoli renali o prende farmaci per il cuore lo chiede al medico.",
+   "caratteristiche": [
+    "Perimenopausa o menopausa",
+    "Oppure 55 anni o più",
+    "Nessuna diagnosi o cura per le ossa"
+   ],
+   "cerca": [
+    "Prima gli alimenti: latticini, acque minerali ricche di calcio, verdure a foglia",
+    "Un integratore di calcio e vitamina D, se il calcio nel piatto non basta",
+    "La vitamina D entro 50 mcg (2000 UI) al giorno, salvo indicazione del medico"
+   ],
+   "evita": [
+    "Calcio e vitamina D con una diagnosi o una cura per le ossa, senza il medico",
+    "Due integratori con la vitamina D insieme",
+    "Il calcio con i calcoli renali, senza averne parlato col medico"
+   ],
+   "regole": [
+    [
+     {
+      "asse": "ossa",
+      "min": 2
+     },
+     {
+      "scelta": "ossa_medico",
+      "valori": [
+       "no"
+      ]
+     }
+    ]
+   ],
+   "bisogni": {
+    "concerns": [
+     "ossa"
+    ]
+   },
+   "consiglio_medico": "Prima dell'integratore, quanto calcio c'è nel piatto. Con una diagnosi di osteoporosi, calcoli ai reni o farmaci per il cuore, calcio e vitamina D li decide il medico."
+  },
+  {
    "id": "vitamina-d",
    "area": "integrazione",
    "tipo": "biotipo",
@@ -2072,6 +2159,14 @@
      {
       "asse": "vitd",
       "min": 2
+     },
+     {
+      "limite": "ossa-medico",
+      "no": true
+     },
+     {
+      "limite": "ossa-chiedere",
+      "no": true
      }
     ]
    ],
