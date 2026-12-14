@@ -40,7 +40,8 @@ SEGRETI = Path.home() / '.skinmatch-segreti.env'
 SERVER = [('imappro.zoho.eu', 'smtppro.zoho.eu'), ('imap.zoho.eu', 'smtp.zoho.eu')]
 NOME = 'Federico Greco · Skinmatch'
 PAUSA = 45  # secondi fra un invio e l'altro: una casella nuova che manda a raffica finisce nello spam
-GIA_SCRITTE = ('contattata', 'risposto', 'decisa')
+GIA_SCRITTE = ('contattata', 'risposto', 'nel_catalogo', 'rimandata', 'scartata')   # 14/12/2026: «decisa» non c'è più
+GIA_DENTRO = ('Nel catalogo', 'Dai negozi del catalogo')
 
 
 def segreti():
@@ -58,14 +59,15 @@ def segreti():
 
 # stessa regola dell'admin (Marche.tsx, italiana): sito o email italiani, oppure origine italiana
 def italiana(m):
-    return bool(re.search(r'\.it(/|$)|/it([-/]|$)', m.get('sito') or '', re.I) or re.search(r'\.it$', m.get('email') or '', re.I)
+    # le IT-beauty sono italiane anche col sito .com (14/12/2026: LeLang, Milanesi, Reizia, Skean)
+    return bool(m.get('gruppo') == 'IT-beauty' or re.search(r'\.it(/|$)|/it([-/]|$)', m.get('sito') or '', re.I) or re.search(r'\.it$', m.get('email') or '', re.I)
                 or re.search(r'itali', m.get('origine') or '', re.I))
 
 
 def testo(m):
     t = MAIL['it'] if italiana(m) else MAIL['en']
     metti = lambda x: x.replace('{marca}', m['marca'])
-    catalogo = metti(t['gia'] if m['gruppo'] == 'Nel catalogo' else t['nuova'])
+    catalogo = metti(t['gia'] if m['gruppo'] in GIA_DENTRO or m.get('stato') == 'nel_catalogo' else t['nuova'])
     corpo = '\n'.join(catalogo if r == '{catalogo}' else metti(r) for r in t['righe'])
     return metti(t['oggetto']), corpo, 'it' if t is MAIL['it'] else 'en'
 
@@ -119,8 +121,8 @@ def scelte(args):
         if len(gruppo) > 1:
             nomi = sorted({x['marca'] for x in gruppo})
             m['marca'] = ', '.join(nomi[:-1]) + ' e ' + nomi[-1]
-            if any(x['gruppo'] == 'Nel catalogo' for x in gruppo):
-                m['gruppo'] = 'Nel catalogo'
+            if any(x['gruppo'] in GIA_DENTRO for x in gruppo):
+                m['gruppo'] = 'Dai negozi del catalogo'
         tenute.append(m)
     return tenute[: args.max] if args.max else tenute
 

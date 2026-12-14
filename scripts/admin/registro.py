@@ -11,6 +11,8 @@
                                            domande/<id>/opzioni/<id>/testo, percorsi/<id>/descrizione, limiti/<id>/testo…)
   elenco riscritture [--stato proposta]    le riscritture e le scelte di Federico e Sofia
   marca --nome M --gruppo G [--perche] [--origine] [--sito] [--email] [--email-fonte URL] [--contatto-nota] [--note]
+      --gruppo è la strategia (dal 14/12/2026): IT-beauty, K-beauty, Integratori e alta cosmesi, Alta cosmesi e lusso,
+      Nuove da valutare, Dai negozi del catalogo. Lo stato si cambia in admin › Marche.
                                            una marca da conoscere (admin › Marche); se c'è già, aggiorna i campi dati
   arricchimento --prodotto ID --campo C --valore V --fonte URL [--chi zeno]
       --campo inci: l'elenco intero, come sulla confezione; --campo attivi: quelli con la percentuale dichiarata dal

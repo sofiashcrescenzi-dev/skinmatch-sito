@@ -43,7 +43,8 @@ const BIOTIPI = new Set(biotipi.biotipi.map((b) => b.id));
 const DOCUMENTI = new Set(['test', 'biotipi', 'glossario', 'catalogo', 'negozi', 'nozioni', 'chisiamo', 'social', 'cruscotto']);
 const STATI_ARTICOLO = new Set(['in_approvazione', 'da_correggere', 'approvato', 'online', 'scartato']);
 const STATI_SEGNALAZIONE = new Set(['aperta', 'in_lavoro', 'dopo', 'fatta', 'scartata', 'vista']);
-const STATI_MARCA = new Set(['da_studiare', 'da_contattare', 'contattata', 'risposto', 'decisa']);
+// 14/12/2026: «decisa» è diventata nel catalogo, rimandata o scartata (vedi components/admin/Marche.tsx)
+const STATI_MARCA = new Set(['da_studiare', 'da_contattare', 'contattata', 'risposto', 'nel_catalogo', 'rimandata', 'scartata']);
 const breve = (s, n = 80) => String(s ?? '').replace(/[^\p{L}\p{N}_.\- ]/gu, '').slice(0, n);
 const json = (dati, stato = 200) => new Response(JSON.stringify(dati), { status: stato, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const oggi = () => new Date().toISOString().slice(0, 10);

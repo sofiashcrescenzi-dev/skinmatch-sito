@@ -50,24 +50,26 @@ function ParereZeno({ m }: { m: M }) {
 // nella maniera più veloce dalla mia mail»). «Scrivi» apre la posta di chi guarda con la mail già pronta: italiano per le
 // marche italiane, inglese per le altre; per quelle già nel catalogo dice che ci sono già. Sofia compare solo come chi
 // rivede il metodo: un medico non promuove prodotti (vedi chi-siamo/page.tsx), e l'ordine nel test non si compra.
-const italiana = (m: M) => /\.it(\/|$)|\/it([-/]|$)/i.test(m.sito || '') || /\.it$/i.test(m.email || '') || /itali/i.test(m.origine || '');
+// ⚠️ LE IT-BEAUTY SONO ITALIANE ANCHE COL SITO .COM (14/12/2026): LeLang, Milanesi, Reizia e Skean avrebbero ricevuto la
+// mail in inglese. La strategia «IT-beauty» vale da sola: si scrive in italiano.
+const italiana = (m: M) => m.gruppo === 'IT-beauty' || /\.it(\/|$)|\/it([-/]|$)/i.test(m.sito || '') || /\.it$/i.test(m.email || '') || /itali/i.test(m.origine || '');
 // il testo sta in src/data/mail-marche.json, letto anche da scripts/admin/mail_marche.py (bozze e invio da Zoho)
-function mailPer(m: Pick<M, 'marca' | 'gruppo' | 'sito' | 'email' | 'origine'>) {
+function mailPer(m: Pick<M, 'marca' | 'gruppo' | 'sito' | 'email' | 'origine'>, giaDentro = false) {
   const t = italiana(m as M) ? MAIL.it : MAIL.en;
   const metti = (x: string) => x.split('{marca}').join(m.marca);
-  const catalogo = metti(m.gruppo === 'Nel catalogo' ? t.gia : t.nuova);
+  const catalogo = metti(giaDentro ? t.gia : t.nuova);
   return { oggetto: metti(t.oggetto), corpo: t.righe.map((r) => (r === '{catalogo}' ? catalogo : metti(r))).join('\n') };
 }
-const mailto = (m: M) => { const x = mailPer(m); return `mailto:${m.email}?subject=${encodeURIComponent(x.oggetto)}&body=${encodeURIComponent(x.corpo)}`; };
+const mailto = (m: M, giaDentro: boolean) => { const x = mailPer(m, giaDentro); return `mailto:${m.email}?subject=${encodeURIComponent(x.oggetto)}&body=${encodeURIComponent(x.corpo)}`; };
 function LaMail() {
   const [msg, setMsg] = useState('');
-  const esempi: [string, M][] = [['Italiano', { marca: 'NomeMarca', gruppo: 'Nel catalogo', sito: 'https://x.it', email: null, origine: null } as M], ['English', { marca: 'BrandName', gruppo: 'Potenziali', sito: 'https://x.com', email: null, origine: null } as M]];
+  const esempi: [string, M][] = [['Italiano', { marca: 'NomeMarca', gruppo: 'IT-beauty', sito: 'https://x.it', email: null, origine: null } as M], ['English', { marca: 'BrandName', gruppo: 'K-beauty', sito: 'https://x.com', email: null, origine: null } as M]];
   const copia = async (m: M) => { const x = mailPer(m); try { await navigator.clipboard.writeText(`${x.oggetto}\n\n${x.corpo}`); setMsg('Testo copiato.'); } catch { setMsg('Copia non riuscita.'); } };
   return (
     <details className="carta">
       <summary style={{ cursor: 'pointer' }}><b>La mail ai brand</b> <span className="piccolo">· «Scrivi» la apre già pronta, col nome della marca</span></summary>
       <div className="pila" style={{ ['--gap' as string]: '12px', marginTop: 12 }}>
-        <p className="piccolo">Italiano per le marche con sito o email italiani, inglese per le altre. Alle marche già nel catalogo dice che ci sono già; alle altre che vorremmo averle. Dopo l’invio, «Contattata» segna lo stato e la data.</p>
+        <p className="piccolo">Italiano per le IT-beauty e per le marche con sito o email italiani, inglese per le altre. Alle marche che hanno già prodotti nel catalogo dice che ci sono già; alle altre che vorremmo averle. Dopo l’invio, «Contattata» segna lo stato e la data.</p>
         {esempi.map(([n, m]) => { const x = mailPer(m); return (
           <div key={n} className="pila" style={{ ['--gap' as string]: '6px' }}>
             <span className="adm-etichetta">{n}</span>
@@ -80,13 +82,42 @@ function LaMail() {
     </details>
   );
 }
-const STATI: [string, string][] = [['da_studiare', 'Da studiare'], ['da_contattare', 'Da contattare'], ['contattata', 'Contattata'], ['risposto', 'Ha risposto'], ['decisa', 'Decisa']];
+// ⚠️ DUE COSE DIVERSE, DUE CAMPI (14/12/2026, il PO: «la parte marca va un po' rifatta… quelli che abbiamo già all'interno,
+// quelli già contattati, ma anche quelli scartati o rimandati… organizzati anche per tipologia di strategia»).
+// · LO STATO dice a che punto siamo. Fino al 14/12 «Decisa» metteva insieme tre cose: le marche nel catalogo, quelle
+//   scartate e quelle rimandate. Ora sono tre stati (la copia di prima: squadra/lavoro/mario/marche-studio-prima-20261214.json).
+// · LA STRATEGIA (la colonna «gruppo») dice perché la marca è nella lista. I gruppi vecchi che erano stati, come «Nel
+//   catalogo», «Da studiare» o «Idee per dopo», sono diventati la strategia da cui venivano (vedi VECCHI).
+const STATI: [string, string, string][] = [
+  ['da_contattare', 'Da contattare', 'Le marche scelte per una mail o per il modulo del loro sito.'],
+  ['contattata', 'In attesa', 'Le abbiamo scritto e non hanno ancora risposto.'],
+  ['risposto', 'Hanno risposto', 'Hanno risposto: nelle note cosa hanno detto e cosa resta da fare.'],
+  ['nel_catalogo', 'Nel catalogo', 'Hanno già prodotti sul sito e non c’è un contatto in corso.'],
+  ['da_studiare', 'Da studiare', 'Da guardare meglio prima di decidere.'],
+  ['rimandata', 'Rimandate', 'Interessanti, ma per più avanti.'],
+  ['scartata', 'Scartate', 'Non entrano: nelle note e nel parere di Mattia il perché.'],
+];
 const nomeStato = (s: string) => STATI.find(([k]) => k === s)?.[1] || s;
+const STRATEGIE: [string, string][] = [
+  ['IT-beauty', 'Marche italiane giovani, con gli attivi dichiarati: da far entrare nel catalogo con un rapporto diretto.'],
+  ['K-beauty', 'Le marche coreane più cercate, da confrontare con quelle che abbiamo già.'],
+  ['Integratori e alta cosmesi', 'Integratori per pelle e capelli, e qualche marca di alta cosmesi.'],
+  ['Alta cosmesi e lusso', 'Marche di fascia alta da studiare o da trovare in un negozio.'],
+  ['Nuove da valutare', 'Trovate da Mattia nei negozi e nelle ricerche, da valutare una per una.'],
+  ['Dai negozi del catalogo', 'Sono entrate perché le vendono i negozi da cui prendiamo il catalogo.'],
+];
+const VECCHI: Record<string, string> = {
+  'Nel catalogo': 'Dai negozi del catalogo', 'Linee da rivedere': 'Dai negozi del catalogo', 'Confronto K-beauty': 'K-beauty',
+  'Da studiare': 'Alta cosmesi e lusso', 'Da trovare in un negozio': 'Alta cosmesi e lusso', Potenziali: 'Nuove da valutare', 'Idee per dopo': 'Nuove da valutare',
+};
+const strategia = (g: string) => VECCHI[g] || g;
+// stessa regola di slugMarca (lib/percorsi.ts), copiata qui per non portare il catalogo nel codice del browser
+const slug = (m: string) => m.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, ' e ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ⚠️ GESTIONE LEGGERA (13/11/2026, Federico: «Marche: da rifare; lista di brand con email di contatto; trovare nuovi brand
 // potenziali; gestione più leggera»). Una riga per marca: nome, stato che si salva appena cambia, email da copiare o
 // aprire. Il resto (perché, parere di Zeno, note, fonte dell'email) si apre solo se serve.
-function Riga({ m, poi }: { m: M; poi: () => void }) {
+function Riga({ m, n, poi }: { m: M; n: number; poi: () => void }) {
   const [note, setNote] = useState(m.note || '');
   const [email, setEmail] = useState(m.email || '');
   const [msg, setMsg] = useState('');
@@ -106,9 +137,9 @@ function Riga({ m, poi }: { m: M; poi: () => void }) {
     <details className="adm-marca-riga">
       <summary>
         <b>{m.marca}</b>
-        <span className="piccolo" style={{ color: c?.testo, fontWeight: 700 }}>{c?.nome || m.gruppo}</span>
+        <span className="piccolo" style={{ color: c?.testo, fontWeight: 700 }}>{[n ? `${n} ${n === 1 ? 'prodotto' : 'prodotti'} nel catalogo` : '', c ? `Mattia: ${c.nome.toLowerCase()}` : ''].filter(Boolean).join(' · ') || 'nessun prodotto nel catalogo'}</span>
         <span className="piccolo adm-marca-email">{m.email || 'email da trovare'}</span>
-        <select className="adm-input adm-marca-stato" aria-label={`Stato di ${m.marca}`} value={m.stato} onClick={(e) => e.stopPropagation()} onChange={(e) => salva({ stato: e.target.value })}>{STATI.map(([k, n]) => <option key={k} value={k}>{n}</option>)}</select>
+        <select className="adm-input adm-marca-stato" aria-label={`Stato di ${m.marca}`} value={m.stato} onClick={(e) => e.stopPropagation()} onChange={(e) => salva({ stato: e.target.value })}>{STATI.map(([k, nome]) => <option key={k} value={k}>{nome}</option>)}</select>
       </summary>
       <div className="pila" style={{ ['--gap' as string]: '10px', padding: '4px 0 14px' }}>
         {m.perche && <p style={{ fontSize: 15 }}>{m.perche}</p>}
@@ -116,7 +147,7 @@ function Riga({ m, poi }: { m: M; poi: () => void }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
           <input className="adm-input" style={{ flex: '1 1 220px' }} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="email da contattare" aria-label={`Email di ${m.marca}`} />
           {email !== (m.email || '') && <button type="button" className="chip" onClick={() => salva({ email: email.trim() || null })}>Salva email</button>}
-          {m.email && <><button type="button" className="chip" onClick={copia}>Copia</button><a className="chip" href={mailto(m)} title="Apre la posta con la mail ai brand già pronta">Scrivi</a>
+          {m.email && <><button type="button" className="chip" onClick={copia}>Copia</button><a className="chip" href={mailto(m, n > 0 || m.stato === 'nel_catalogo')} title="Apre la posta con la mail ai brand già pronta">Scrivi</a>
             {m.stato !== 'contattata' && m.stato !== 'risposto' && <button type="button" className="chip" onClick={() => salva({ stato: 'contattata', note: `${note ? note + '\n' : ''}Scritta il ${new Date().toLocaleDateString('it-IT')}.` })}>Contattata</button>}</>}
         </div>
         {(m.email_fonte || m.sito || m.contatto_nota) && (
@@ -140,7 +171,7 @@ function Riga({ m, poi }: { m: M; poi: () => void }) {
 
 function Nuova({ gruppi, poi }: { gruppi: string[]; poi: () => void }) {
   const [marca, setMarca] = useState('');
-  const [gruppo, setGruppo] = useState(gruppi[0] || 'Da studiare');
+  const [gruppo, setGruppo] = useState('Nuove da valutare');
   const [perche, setPerche] = useState('');
   const [msg, setMsg] = useState('');
   const aggiungi = async () => {
@@ -155,7 +186,7 @@ function Nuova({ gruppi, poi }: { gruppi: string[]; poi: () => void }) {
       <summary style={{ cursor: 'pointer' }}><b>Aggiungi una marca</b></summary>
       <div className="adm-due" style={{ marginTop: 12 }}>
         <label className="adm-campo"><span className="adm-etichetta">Marca</span><input className="adm-input" id="nuova-marca" value={marca} onChange={(e) => setMarca(e.target.value)} /></label>
-        <label className="adm-campo"><span className="adm-etichetta">Gruppo</span>
+        <label className="adm-campo"><span className="adm-etichetta">Strategia</span>
           <input className="adm-input" id="nuova-gruppo" list="gruppi-marche" value={gruppo} onChange={(e) => setGruppo(e.target.value)} />
           <datalist id="gruppi-marche">{gruppi.map((g) => <option key={g} value={g} />)}</datalist>
         </label>
@@ -169,57 +200,69 @@ function Nuova({ gruppi, poi }: { gruppi: string[]; poi: () => void }) {
   );
 }
 
-export default function Marche() {
+export default function Marche({ prodotti = {} }: { prodotti?: Record<string, number> }) {
   const api = useApi<{ marche: M[] }>('/api/admin/marche');
-  const [filtro, setFiltro] = useState('');
+  const [filtro, setFiltro] = useState('da_contattare');
+  const [scelta, setScelta] = useState('');
   const [q, setQ] = useState('');
   const [soloEmail, setSoloEmail] = useState(false);
-  const tutte = useMemo(() => api.dati?.marche || [], [api.dati]);
-  const gruppi = [...new Set(tutte.map((m) => m.gruppo))];
   const [consiglio, setConsiglio] = useState('');
+  const tutte = useMemo(() => (api.dati?.marche || []).map((m) => ({ ...m, gruppo: strategia(m.gruppo) })), [api.dati]);
+  const nDi = (m: M) => prodotti[slug(m.marca)] || 0;
+  const strategie = [...STRATEGIE.map(([k]) => k), ...[...new Set(tutte.map((m) => m.gruppo))].filter((g) => !STRATEGIE.some(([k]) => k === g)).sort()];
   const w = q.trim().toLowerCase();
-  const viste = tutte.filter((m) => (!filtro || m.stato === filtro) && (!consiglio || m.zeno_consiglio === consiglio) && (!soloEmail || !!m.email) && (!w || `${m.marca} ${m.gruppo} ${m.email || ''}`.toLowerCase().includes(w)));
-  const conEmail = tutte.filter((m) => m.email).length;
+  const nelloStato = tutte.filter((m) => !filtro || m.stato === filtro);
+  const viste = nelloStato.filter((m) => (!scelta || m.gruppo === scelta) && (!consiglio || m.zeno_consiglio === consiglio) && (!soloEmail || !!m.email) && (!w || `${m.marca} ${m.gruppo} ${m.email || ''}`.toLowerCase().includes(w)));
   const copiaTutte = async () => {
-    const righe = viste.filter((m) => m.email).map((m) => `${m.marca}\t${m.email}\t${nomeStato(m.stato)}`).join('\n');
+    const righe = viste.filter((m) => m.email).map((m) => `${m.marca}\t${m.email}\t${nomeStato(m.stato)}\t${m.gruppo}`).join('\n');
     try { await navigator.clipboard.writeText(righe); } catch { /* niente */ }
   };
+  const quante = (s: string) => tutte.filter((m) => m.stato === s).length;
+  const descrizione = STATI.find(([k]) => k === filtro)?.[2];
   return (
     <div className="pila" style={{ ['--gap' as string]: '18px' }}>
-      <Titolo sotto="Una riga per marca: lo stato si salva appena lo cambi, l’email si copia o si apre con un tocco. Tocca il nome per il perché, il parere di Zeno e le note. Le marche nuove da valutare stanno nel gruppo «Potenziali».">Marche</Titolo>
+      <Titolo sotto="Sopra scegli a che punto siamo; sotto le marche sono divise per strategia, cioè per il motivo per cui sono nella lista. Lo stato si salva appena lo cambi. Tocca il nome per il perché, il parere di Mattia, l’email e le note.">Marche</Titolo>
       <div className="adm-numeri">
-        <div><span className="piccolo">Marche</span><b>{tutte.length}</b></div>
-        <div><span className="piccolo">Con email</span><b>{conEmail}</b></div>
-        <div><span className="piccolo">Da contattare</span><b>{tutte.filter((m) => m.stato === 'da_contattare').length}</b></div>
-        <div><span className="piccolo">Hanno risposto</span><b>{tutte.filter((m) => m.stato === 'risposto').length}</b></div>
+        <div><span className="piccolo">Con prodotti sul sito</span><b>{tutte.filter((m) => nDi(m) > 0).length}</b></div>
+        <div><span className="piccolo">Da contattare</span><b>{quante('da_contattare')}</b></div>
+        <div><span className="piccolo">In attesa di risposta</span><b>{quante('contattata')}</b></div>
+        <div><span className="piccolo">Hanno risposto</span><b>{quante('risposto')}</b></div>
+      </div>
+      <div className="riga-chip" role="group" aria-label="A che punto siamo">
+        {STATI.map(([k, nome]) => <button key={k} type="button" className="chip" aria-pressed={filtro === k} onClick={() => { setFiltro(k); setScelta(''); }}>{nome} · {quante(k)}</button>)}
+        <button type="button" className="chip" aria-pressed={!filtro} onClick={() => { setFiltro(''); setScelta(''); }}>Tutte · {tutte.length}</button>
+      </div>
+      {descrizione && <p className="piccolo" style={{ marginTop: -8 }}>{descrizione}</p>}
+      <div className="riga-chip" role="group" aria-label="Strategia">
+        <button type="button" className="chip" aria-pressed={!scelta} onClick={() => setScelta('')}>Ogni strategia · {nelloStato.length}</button>
+        {strategie.map((g) => { const n = nelloStato.filter((m) => m.gruppo === g).length; return n ? <button key={g} type="button" className="chip" aria-pressed={scelta === g} onClick={() => setScelta(scelta === g ? '' : g)}>{g} · {n}</button> : null; })}
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
         <input className="adm-input" style={{ maxWidth: 320 }} type="search" placeholder="Cerca una marca o un’email" value={q} onChange={(e) => setQ(e.target.value)} />
+        <select className="adm-input" style={{ width: 'auto' }} aria-label="Il parere di Mattia" value={consiglio} onChange={(e) => setConsiglio(e.target.value)}>
+          <option value="">Ogni parere di Mattia</option>
+          {Object.entries(CONSIGLI).map(([k, c]) => { const n = nelloStato.filter((m) => m.zeno_consiglio === k).length; return n ? <option key={k} value={k}>{c.nome} · {n}</option> : null; })}
+        </select>
         <button type="button" className="chip" aria-pressed={soloEmail} onClick={() => setSoloEmail(!soloEmail)}>Solo con email</button>
-        <button type="button" className="chip" onClick={copiaTutte} title="Marca, email e stato delle righe visibili, da incollare in un foglio">Copia la lista</button>
+        <button type="button" className="chip" onClick={copiaTutte} title="Marca, email, stato e strategia delle righe visibili, da incollare in un foglio">Copia la lista</button>
       </div>
-      <div className="riga-chip" role="group" aria-label="Stato">
-        <button type="button" className="chip" aria-pressed={!filtro} onClick={() => setFiltro('')}>Tutte · {tutte.length}</button>
-        {STATI.map(([k, n]) => { const c = tutte.filter((m) => m.stato === k).length; return c ? <button key={k} type="button" className="chip" aria-pressed={filtro === k} onClick={() => setFiltro(filtro === k ? '' : k)}>{n} · {c}</button> : null; })}
-      </div>
-      <div className="riga-chip" role="group" aria-label="Il consiglio di Zeno">
-        <span className="piccolo" style={{ alignSelf: 'center' }}>Zeno consiglia:</span>
-        {Object.entries(CONSIGLI).map(([k, c]) => { const n = tutte.filter((m) => m.zeno_consiglio === k).length; return n ? <button key={k} type="button" className="chip" aria-pressed={consiglio === k} onClick={() => setConsiglio(consiglio === k ? '' : k)}>{c.nome} · {n}</button> : null; })}
-      </div>
-      <LaMail />
-      <Nuova gruppi={gruppi} poi={api.ricarica} />
       {api.errore && <Vuoto>Non riesco a leggere le marche: {api.errore}</Vuoto>}
       {!api.caricando && !tutte.length && <Vuoto>Ancora nessuna marca.</Vuoto>}
-      {gruppi.map((g) => {
+      {!api.caricando && tutte.length > 0 && !viste.length && <Vuoto>Nessuna marca qui.</Vuoto>}
+      {strategie.map((g) => {
         const xs = viste.filter((m) => m.gruppo === g);
         if (!xs.length) return null;
+        const perche = STRATEGIE.find(([k]) => k === g)?.[1];
         return (
           <section key={g} className="pila" style={{ ['--gap' as string]: '6px' }}>
             <h2 className="titolo-3">{g} · {xs.length}</h2>
-            <div className="adm-marche-lista">{xs.map((m) => <Riga key={m.id} m={m} poi={api.ricarica} />)}</div>
+            {perche && <p className="piccolo">{perche}</p>}
+            <div className="adm-marche-lista">{xs.map((m) => <Riga key={m.id} m={m} n={nDi(m)} poi={api.ricarica} />)}</div>
           </section>
         );
       })}
+      <LaMail />
+      <Nuova gruppi={strategie} poi={api.ricarica} />
     </div>
   );
 }
