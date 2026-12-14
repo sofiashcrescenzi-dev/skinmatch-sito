@@ -193,6 +193,12 @@
    "slug": "integratore-mito-ricrescita-uomo",
    "uscito": "2026-12-08"
   },
+  "fs-986584326": {
+   "brand": "Crescina",
+   "name": "Mito Isole Follicolari 1700",
+   "slug": "shampoo-mito-isole-follicolari-1700",
+   "uscito": "2026-12-14"
+  },
   "fs-986584338": {
    "brand": "Crescina",
    "name": "Transdermic Mito Isole Follicolari 1700",
@@ -378,6 +384,12 @@
    "name": "Normaderm Detergente",
    "slug": "detergente-normaderm-anti-imperfezioni",
    "uscito": "2026-12-04"
+  },
+  "lk-180861": {
+   "brand": "Solgar",
+   "name": "Amino 75",
+   "slug": "integratore-amino-75",
+   "uscito": "2026-12-14"
   },
   "lk-184243": {
    "brand": "Klorane",
@@ -613,6 +625,12 @@
    "slug": "detergente-toleriane",
    "uscito": "2026-12-13"
   },
+  "lk-463961": {
+   "brand": "Granions",
+   "name": "Collagene marino 180 compresse",
+   "slug": "integratore-collagene",
+   "uscito": "2026-12-14"
+  },
   "lk-465212": {
    "brand": "Arkopharma",
    "name": "Forcapil Shampoo",
@@ -690,6 +708,12 @@
    "name": "Siero anticaduta per capelli biologico con chinino e stella alpina",
    "slug": "siero-anticaduta-biologico",
    "uscito": "2026-12-07"
+  },
+  "lk-508713": {
+   "brand": "Ducray",
+   "name": "Keracnyl Siero",
+   "slug": "siero-keracnyl",
+   "uscito": "2026-12-14"
   },
   "lk-509701": {
    "brand": "Medik8",
@@ -811,6 +835,12 @@
    "slug": "crema-vinoperfect-ricarica",
    "uscito": "2026-11-30"
   },
+  "lk-748855": {
+   "brand": "Lierac",
+   "name": "Hydragenist The Rehydrating Care",
+   "slug": "crema-hydragenist-rehydrating-eye-care",
+   "uscito": "2026-12-14"
+  },
   "lk-748928": {
    "brand": "Lierac",
    "name": "Lift Integral Crema",
@@ -901,6 +931,12 @@
    "slug": "lozione-rinforzante-anticaduta",
    "uscito": "2026-12-11"
   },
+  "lk-883931": {
+   "brand": "Darphin",
+   "name": "Éclat Sublime Vitality",
+   "slug": "integratore-eclat-sublime-vitality-capsules",
+   "uscito": "2026-12-14"
+  },
   "lk-884638": {
    "brand": "Lazartigue",
    "name": "Clear DS Shampoo",
@@ -918,6 +954,12 @@
    "name": "Prevent Aox+",
    "slug": "contorno-occhi-prevent-aox",
    "uscito": "2026-12-11"
+  },
+  "lk-886813": {
+   "brand": "Oenobiol",
+   "name": "Hair Expert Integratore",
+   "slug": "integratore-hair-expert",
+   "uscito": "2026-12-14"
   },
   "lk-887098": {
    "brand": "Lazartigue",
@@ -1051,6 +1093,12 @@
    "slug": "crema-zinka-lenitiva-protettiva",
    "uscito": "2026-12-13"
   },
+  "lk-935623": {
+   "brand": "Darphin",
+   "name": "Eclat Sublime Wrinkle Corrective",
+   "slug": "integratore-eclat-sublime-wrinkle-corrective",
+   "uscito": "2026-12-14"
+  },
   "nh-590": {
    "brand": "Swisscare",
    "name": "Urban Hydra",
@@ -1146,6 +1194,12 @@
    "name": "Heartleaf Hyaluron Soothing Pore",
    "slug": "detergente-heartleaf-hyaluron-soothing-pore",
    "uscito": "2026-12-09"
+  },
+  "sv-30407": {
+   "brand": "Dear, Klairs",
+   "name": "Gentle Black",
+   "slug": "detergente-gentle-black-fresh",
+   "uscito": "2026-12-14"
   },
   "sv-31758": {
    "brand": "Dear, Klairs",
@@ -1410,6 +1464,12 @@
    "name": "Ultra Light Invisible Sunscreen",
    "slug": "protezione-solare-ultra-light-invisible-niacinamide",
    "uscito": "2026-12-04"
+  },
+  "ys-1131629621": {
+   "brand": "Kérastase",
+   "name": "Blond Absolu Bain Lumiere Hydrating Illuminating",
+   "slug": "shampoo-blond-absolu-bain-lumiere",
+   "uscito": "2026-12-14"
   },
   "ys-1137994770": {
    "brand": "Dear, Klairs",

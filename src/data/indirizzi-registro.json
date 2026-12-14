@@ -1885,6 +1885,10 @@
 "id": "sv-32366",
 "primo": "2026-12-04"
 },
+"crema-rich-moist-barrier": {
+"id": "ys-1137965404",
+"primo": "2026-12-14"
+},
 "crema-rich-moist-jumbo": {
 "id": "ys-1100346056",
 "primo": "2026-12-04"
@@ -2561,6 +2565,14 @@
 "id": "sv-33719",
 "primo": "2026-12-04"
 },
+"crema-vita-niacinamide-glow": {
+"id": "ys-1136315107",
+"primo": "2026-12-14"
+},
+"crema-vita-toning-tube": {
+"id": "sv-94968",
+"primo": "2026-12-14"
+},
 "crema-vitamin-toning-barrier": {
 "id": "ys-1136155465",
 "primo": "2026-12-04"
@@ -2624,6 +2636,10 @@
 "detergente-3-1": {
 "id": "nh-899",
 "primo": "2026-12-04"
+},
+"detergente-345-relief-milky": {
+"id": "ys-1138027392",
+"primo": "2026-12-14"
 },
 "detergente-ac-control": {
 "id": "lk-884308",
@@ -3293,6 +3309,10 @@
 "id": "bc-3522930003465",
 "primo": "2026-12-04"
 },
+"detergente-vita-toning": {
+"id": "sv-106426",
+"primo": "2026-12-14"
+},
 "detergente-water-bank-blue-hyaluronic-oil": {
 "id": "sv-113285",
 "primo": "2026-12-04"
@@ -3660,6 +3680,10 @@
 "essenza-solare-blue-supple-tone-up": {
 "id": "sv-114400",
 "primo": "2026-12-04"
+},
+"essenza-solare-madeca-derma-shield-vital": {
+"id": "sv-113301",
+"primo": "2026-12-14"
 },
 "essenza-solare-skin-aqua-tone-up-blue": {
 "id": "sv-109030",
@@ -4069,6 +4093,10 @@
 "id": "tf-978577841",
 "primo": "2026-12-04"
 },
+"integratore-algalin-dha-vegan-vegetali": {
+"id": "af-975189085",
+"primo": "2026-12-14"
+},
 "integratore-amino-75": {
 "id": "lk-180861",
 "primo": "2026-12-04"
@@ -4129,13 +4157,25 @@
 "id": "af-983696612",
 "primo": "2026-12-04"
 },
+"integratore-b12-1000-sublinguali": {
+"id": "af-943372843",
+"primo": "2026-12-14"
+},
 "integratore-bio-selenio-zinco": {
 "id": "lk-185261",
 "primo": "2026-12-04"
 },
+"integratore-biotin-900": {
+"id": "af-938841879",
+"primo": "2026-12-14"
+},
 "integratore-biotina": {
 "id": "lk-324600",
 "primo": "2026-12-04"
+},
+"integratore-bisglicinato-magnesio-stanchezza": {
+"id": "tf-950992901",
+"primo": "2026-12-14"
 },
 "integratore-citrato": {
 "id": "lk-242072",
@@ -4177,6 +4217,10 @@
 "id": "lk-935850",
 "primo": "2026-12-11"
 },
+"integratore-d3-2000-vegetale": {
+"id": "tf-941190718",
+"primo": "2026-12-14"
+},
 "integratore-defence-anagenix-k": {
 "id": "lk-946681",
 "primo": "2026-12-11"
@@ -4201,6 +4245,10 @@
 "id": "lk-463184",
 "primo": "2026-12-04"
 },
+"integratore-derma-expert-omega-3": {
+"id": "lk-457501",
+"primo": "2026-12-14"
+},
 "integratore-donna": {
 "id": "cr-791020-Integratore-capelli-donna-Singolo",
 "primo": "2026-12-04"
@@ -4212,6 +4260,10 @@
 "integratore-eclat-sublime-wrinkle-corrective": {
 "id": "lk-935623",
 "primo": "2026-12-11"
+},
+"integratore-eclat-sublime-wrinkle-corrective-retinol": {
+"id": "lk-946931",
+"primo": "2026-12-14"
 },
 "integratore-effervescente-phanere": {
 "id": "lk-695328",
@@ -4229,6 +4281,10 @@
 "id": "fs-974898621",
 "primo": "2026-12-05"
 },
+"integratore-epa-3-fish": {
+"id": "af-934545423",
+"primo": "2026-12-14"
+},
 "integratore-ester-plus-1000": {
 "id": "af-947434914",
 "primo": "2026-12-04"
@@ -4240,6 +4296,10 @@
 "integratore-expert-preparazione": {
 "id": "lk-456234",
 "primo": "2026-12-04"
+},
+"integratore-ferro-plus": {
+"id": "tf-925386435",
+"primo": "2026-12-14"
 },
 "integratore-forcapil": {
 "id": "lk-189012",
@@ -4301,9 +4361,29 @@
 "id": "sv-98187",
 "primo": "2026-12-04"
 },
+"integratore-magnesio-completo": {
+"id": "af-944910153",
+"primo": "2026-12-14"
+},
+"integratore-melatonin-pura-addormentamento": {
+"id": "tf-924846494",
+"primo": "2026-12-14"
+},
+"integratore-melatonina": {
+"id": "tf-933633378",
+"primo": "2026-12-14"
+},
 "integratore-melatonina-30-film-orali": {
 "id": "af-987681727",
 "primo": "2026-12-04"
+},
+"integratore-melatonina-liquida": {
+"id": "af-982410363",
+"primo": "2026-12-14"
+},
+"integratore-melatonina-viti-fast": {
+"id": "tf-933532677",
+"primo": "2026-12-14"
 },
 "integratore-metagenetics-zincodyn": {
 "id": "tf-979279243",
@@ -4345,9 +4425,17 @@
 "id": "af-976294393",
 "primo": "2026-12-04"
 },
+"integratore-omega-3-alga-dha": {
+"id": "tf-983276003",
+"primo": "2026-12-14"
+},
 "integratore-omega-3-arktis": {
 "id": "af-981499054",
 "primo": "2026-12-04"
+},
+"integratore-omega-3-cardio": {
+"id": "af-988901841",
+"primo": "2026-12-14"
 },
 "integratore-omega-3-total-gusto": {
 "id": "af-976294417",
@@ -4360,6 +4448,10 @@
 "integratore-oral": {
 "id": "lk-644415",
 "primo": "2026-12-04"
+},
+"integratore-oro-vitamine-ferro": {
+"id": "tf-942224445",
+"primo": "2026-12-14"
 },
 "integratore-perfectil": {
 "id": "lk-192448",
@@ -4477,6 +4569,10 @@
 "id": "sb-21474_25330",
 "primo": "2026-12-04"
 },
+"integratore-tripeptidi-collagene-gusto": {
+"id": "lk-905193",
+"primo": "2026-12-14"
+},
 "integratore-triphasic-forza-crescita": {
 "id": "tf-950423828",
 "primo": "2026-12-04"
@@ -4501,9 +4597,21 @@
 "id": "cr-791019-Integratore-capelli-uomo-Singolo",
 "primo": "2026-12-04"
 },
+"integratore-vegan-b12-1000-mcg": {
+"id": "tf-974887743",
+"primo": "2026-12-14"
+},
+"integratore-vegan-d3-2000-ui": {
+"id": "tf-974887731",
+"primo": "2026-12-14"
+},
 "integratore-vit-masticabili": {
 "id": "af-951330657",
 "primo": "2026-12-04"
+},
+"integratore-vita-act-calcio": {
+"id": "tf-971752112",
+"primo": "2026-12-14"
 },
 "integratore-vita-niacinamide-glow": {
 "id": "ys-1136315107",
@@ -4533,6 +4641,30 @@
 "id": "af-983742976",
 "primo": "2026-12-04"
 },
+"integratore-vitamina-b12-liquida": {
+"id": "tf-987867708",
+"primo": "2026-12-14"
+},
+"integratore-vitamina-d3-2000ui-salute": {
+"id": "tf-987778406",
+"primo": "2026-12-14"
+},
+"integratore-vitamina-d3-plus-1000": {
+"id": "tf-987867785",
+"primo": "2026-12-14"
+},
+"integratore-vitamina-masticabili": {
+"id": "af-974774616",
+"primo": "2026-12-14"
+},
+"integratore-vitamina-selenio-250iu": {
+"id": "lk-537792",
+"primo": "2026-12-14"
+},
+"integratore-vitamina-vegana-ossa-60": {
+"id": "tf-980296242",
+"primo": "2026-12-14"
+},
 "integratore-vitamine-pro-keracys-cheveux": {
 "id": "lk-753361",
 "primo": "2026-12-04"
@@ -4545,6 +4677,10 @@
 "id": "lk-662338",
 "primo": "2026-12-04"
 },
+"integratore-zinc-difese-immunitarie": {
+"id": "tf-933784783",
+"primo": "2026-12-14"
+},
 "integratore-zinc-picolinate-capsules": {
 "id": "lk-714821",
 "primo": "2026-12-04"
@@ -4556,6 +4692,10 @@
 "integratore-zinco-15": {
 "id": "lk-466015",
 "primo": "2026-12-04"
+},
+"integratore-zinco-bisglicinato-sistema": {
+"id": "tf-951385362",
+"primo": "2026-12-14"
 },
 "integratore-zinco-immunea-visione-acne": {
 "id": "lk-460401",
@@ -5293,6 +5433,10 @@
 "id": "sv-45218",
 "primo": "2026-12-04"
 },
+"maschera-no-5-radiance-boosting-bubble": {
+"id": "sv-117082",
+"primo": "2026-12-14"
+},
 "maschera-no-5-vitamin-spotlight-sheet": {
 "id": "fm-67131",
 "primo": "2026-12-04"
@@ -5408,6 +5552,14 @@
 "maschera-sensifine": {
 "id": "lk-727304",
 "primo": "2026-12-04"
+},
+"maschera-signature-vita-anti-aging-collagen-2ea": {
+"id": "sv-116443",
+"primo": "2026-12-14"
+},
+"maschera-signature-vita-anti-aging-collagen-vitamina-c": {
+"id": "sv-106422",
+"primo": "2026-12-14"
 },
 "maschera-skin-caviar-luxe-sleep": {
 "id": "sv-100580",
@@ -6529,6 +6681,10 @@
 "id": "sv-49407",
 "primo": "2026-12-04"
 },
+"siero-advanced-ceramide-light": {
+"id": "ib-GM_179365",
+"primo": "2026-12-14"
+},
 "siero-advanced-defense": {
 "id": "lk-755620",
 "primo": "2026-12-04"
@@ -7189,6 +7345,10 @@
 "id": "lk-508713",
 "primo": "2026-12-04"
 },
+"siero-keracnyl-regolatore": {
+"id": "lk-917006",
+"primo": "2026-12-14"
+},
 "siero-leave-in-tonucia-filler": {
 "id": "lk-256071",
 "primo": "2026-12-04"
@@ -7236,6 +7396,10 @@
 "siero-madagascar-centella": {
 "id": "sv-29654",
 "primo": "2026-12-04"
+},
+"siero-madeca-mela-capture": {
+"id": "sv-98187",
+"primo": "2026-12-14"
 },
 "siero-maple-energy-infusing": {
 "id": "sv-49324",
@@ -7656,6 +7820,10 @@
 "siero-trattamenti-double-light-texture": {
 "id": "sb-32998_38575",
 "primo": "2026-12-04"
+},
+"siero-trattamenti-eclat-sublime": {
+"id": "sb-21474_25330",
+"primo": "2026-12-14"
 },
 "siero-trattamenti-eyelift-peptides": {
 "id": "sb-19567_23886",
