@@ -1,0 +1,249 @@
+{
+ "sito": "skinmatch",
+ "versione": 1,
+ "aggiornato": "2026-12-14T14:13:50.803Z",
+ "titolo": "skinmatch",
+ "frase": "La pelle spiegata.",
+ "link": [
+  {
+   "codice": "test-pelle",
+   "etichetta": "Fai il test della pelle",
+   "url": "/test?percorso=viso",
+   "attivo": true,
+   "stile": "pieno",
+   "fino_al": null
+  },
+  {
+   "codice": "ultimo-video",
+   "etichetta": "L'ultimo video, spiegato",
+   "url": "/ultimo-video",
+   "attivo": true,
+   "stile": "segno",
+   "fino_al": null
+  },
+  {
+   "codice": "biotipi",
+   "etichetta": "Che pelle ho? I biotipi",
+   "url": "/biotipi",
+   "attivo": true,
+   "stile": "contorno",
+   "fino_al": null
+  },
+  {
+   "codice": "rivista",
+   "etichetta": "Scopri come prenderti cura di te",
+   "url": "/rivista",
+   "attivo": true,
+   "stile": "scuro",
+   "fino_al": null
+  },
+  {
+   "codice": "glossario",
+   "etichetta": "Gli attivi, spiegati",
+   "url": "/glossario",
+   "attivo": true,
+   "stile": "velo",
+   "fino_al": null
+  },
+  {
+   "codice": "chi-siamo",
+   "etichetta": "Chi è Skinmatch",
+   "url": "/chi-siamo",
+   "attivo": true,
+   "stile": "velo",
+   "fino_al": null
+  }
+ ],
+ "social": {
+  "instagram": "https://www.instagram.com/skinmatch.it/",
+  "tiktok": "https://www.tiktok.com/@skinmatch.it",
+  "youtube": "https://www.youtube.com/@Skinmatch-it",
+  "threads": "https://www.threads.com/@skinmatch.it"
+ },
+ "vetrina": {
+  "mostra": false,
+  "post": []
+ },
+ "slug": null,
+ "aspetto": {
+  "sfondo": "#FAF6F4",
+  "accento": "#A8714E",
+  "testo": "#2E1C15",
+  "forma": "pillola",
+  "foto": null,
+  "tasti": "#2E1C15",
+  "testo_tasti": "#FAF6F4",
+  "sfondo_tipo": "colore",
+  "sfondo_2": "#FAF6F4",
+  "angolo": 160,
+  "sfondo_immagine": null,
+  "velo": 35,
+  "raggio": 32,
+  "ombra": "nessuna",
+  "carattere": "sistema",
+  "logo": null,
+  "logo_altezza": 56,
+  "foto_forma": "cerchio"
+ },
+ "nome": "Skinmatch",
+ "indirizzo": "https://wavly.dev/skinmatch/card",
+ "intestazione": {
+  "logo": null,
+  "logo_altezza": 56,
+  "foto": null,
+  "foto_forma": "cerchio",
+  "lettera": "S"
+ },
+ "blocchi": [
+  {
+   "tipo": "social",
+   "voci": [
+    {
+     "rete": "instagram",
+     "nome": "Instagram",
+     "url": "https://www.instagram.com/skinmatch.it/",
+     "icona_path": [
+      "M8.5 3.8h7a4.7 4.7 0 0 1 4.7 4.7v7a4.7 4.7 0 0 1-4.7 4.7h-7a4.7 4.7 0 0 1-4.7-4.7v-7a4.7 4.7 0 0 1 4.7-4.7z",
+      "M12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z",
+      "M16.9 7.1h.01"
+     ]
+    },
+    {
+     "rete": "tiktok",
+     "nome": "TikTok",
+     "url": "https://www.tiktok.com/@skinmatch.it",
+     "icona_path": [
+      "M14 4v10.5a3.5 3.5 0 1 1-3.5-3.5",
+      "M14 4c.5 2.6 2.2 4.2 5 4.5"
+     ]
+    },
+    {
+     "rete": "youtube",
+     "nome": "YouTube",
+     "url": "https://www.youtube.com/@Skinmatch-it",
+     "icona_path": [
+      "M7 6h10a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4z",
+      "M10.5 9.6v4.8l4.1-2.4z"
+     ]
+    },
+    {
+     "rete": "threads",
+     "nome": "Threads",
+     "url": "https://www.threads.com/@skinmatch.it",
+     "icona_path": [
+      "M16.4 11.2c-.6-2.6-2.4-3.7-4.4-3.7c-3 0-4.8 2.3-4.8 4.6c0 2.9 2 4.7 4.8 4.7c2.4 0 3.9-1.4 3.9-3.2c0-1.9-1.6-2.9-3.6-2.9c-1.6 0-2.6.8-2.6 1.9",
+      "M12 3a9 9 0 1 0 0 18"
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "post",
+   "titolo": "Da guardare",
+   "voci": [
+    {
+     "id": "skinmatch-2026-12-13-lezione-azelaico",
+     "titolo": "L'acido azelaico l'ha suggerito un lievito",
+     "url": "https://www.instagram.com/reel/Dg5XmKion3e/",
+     "rete": "instagram",
+     "immagine": "https://wavly.dev/c-post/skinmatch/skinmatch-2026-12-13-lezione-azelaico?v=69e43b2c",
+     "icona_path": [
+      "M8.5 3.8h7a4.7 4.7 0 0 1 4.7 4.7v7a4.7 4.7 0 0 1-4.7 4.7h-7a4.7 4.7 0 0 1-4.7-4.7v-7a4.7 4.7 0 0 1 4.7-4.7z",
+      "M12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z",
+      "M16.9 7.1h.01"
+     ]
+    },
+    {
+     "id": "skinmatch-2026-12-11-mensola-ordine",
+     "titolo": "La mensola: l'ordine giusto",
+     "url": "https://www.instagram.com/reel/Dg3GroAIQT3/",
+     "rete": "instagram",
+     "immagine": "https://wavly.dev/c-post/skinmatch/skinmatch-2026-12-11-mensola-ordine?v=4ffaa934",
+     "icona_path": [
+      "M8.5 3.8h7a4.7 4.7 0 0 1 4.7 4.7v7a4.7 4.7 0 0 1-4.7 4.7h-7a4.7 4.7 0 0 1-4.7-4.7v-7a4.7 4.7 0 0 1 4.7-4.7z",
+      "M12 8.4a3.6 3.6 0 1 0 0 7.2a3.6 3.6 0 1 0 0-7.2z",
+      "M16.9 7.1h.01"
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "link",
+   "codice": "test-pelle",
+   "etichetta": "Fai il test della pelle",
+   "url": "/test?percorso=viso",
+   "stile": "pieno"
+  },
+  {
+   "tipo": "link",
+   "codice": "ultimo-video",
+   "etichetta": "L'ultimo video, spiegato",
+   "url": "/ultimo-video",
+   "stile": "segno"
+  },
+  {
+   "tipo": "link",
+   "codice": "biotipi",
+   "etichetta": "Che pelle ho? I biotipi",
+   "url": "/biotipi",
+   "stile": "contorno"
+  },
+  {
+   "tipo": "link",
+   "codice": "rivista",
+   "etichetta": "Scopri come prenderti cura di te",
+   "url": "/rivista",
+   "stile": "scuro"
+  },
+  {
+   "tipo": "link",
+   "codice": "glossario",
+   "etichetta": "Gli attivi, spiegati",
+   "url": "/glossario",
+   "stile": "velo"
+  },
+  {
+   "tipo": "link",
+   "codice": "chi-siamo",
+   "etichetta": "Chi è Skinmatch",
+   "url": "/chi-siamo",
+   "stile": "velo"
+  }
+ ],
+ "condivisione": {
+  "titolo": "skinmatch",
+  "descrizione": "La pelle spiegata.",
+  "immagine": null
+ },
+ "social_riga": {
+  "mostra": true,
+  "auto": false,
+  "ordine": [
+   "instagram",
+   "tiktok",
+   "youtube",
+   "threads",
+   "facebook"
+  ],
+  "nascoste": []
+ },
+ "post_recenti": {
+  "mostra": true,
+  "quanti": 2,
+  "titolo": "Da guardare"
+ },
+ "titoletti": [],
+ "ordine": [
+  "social",
+  "post",
+  "link:test-pelle",
+  "link:ultimo-video",
+  "link:test-cute",
+  "link:biotipi",
+  "link:rivista",
+  "link:glossario",
+  "link:chi-siamo"
+ ],
+ "codici": [],
+ "post_reti": {}
+}

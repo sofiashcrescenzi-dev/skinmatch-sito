@@ -5,7 +5,7 @@
 import social from '@/data/social.json';
 import indice from '@/data/social-post.json';
 import RETI_JSON from '@/lib/reti-social.json';
-import { ARTICOLI } from '@/lib/dati';
+import type { Stile } from '@/lib/stili-tasti';
 
 export type Rete = 'instagram' | 'tiktok' | 'threads' | 'youtube';
 export type Profilo = { nome: string; handle: string; bio: string; url: string; categoria: string };
@@ -30,38 +30,9 @@ export const LIMITI: Record<Rete, { nome: number; bio: number; handle: number }>
   youtube: { nome: 100, bio: 1000, handle: 30 },
 };
 
-// I CINQUE COLORI DEI BOTTONI, dalla palette Fototipi (media/brand/IDENTITA.md): cacao pieno, fototipo II, velo,
-// contorno su latte, fototipo V. Il primo bottone di solito è il pieno.
-export type Stile = 'pieno' | 'pesca' | 'velo' | 'contorno' | 'terra';
-export const STILI: Record<Stile, { nome: string; fondo: string; testo: string; bordo: string }> = {
-  pieno: { nome: 'Cacao', fondo: '#2E1C15', testo: '#FAF6F4', bordo: '#2E1C15' },
-  pesca: { nome: 'Fototipo II', fondo: '#EBC3A6', testo: '#2E1C15', bordo: '#EBC3A6' },
-  velo: { nome: 'Velo', fondo: '#F1E9E4', testo: '#2E1C15', bordo: '#F1E9E4' },
-  contorno: { nome: 'Contorno', fondo: '#FFFFFF', testo: '#2E1C15', bordo: 'rgba(46, 28, 21, 0.28)' },
-  terra: { nome: 'Fototipo V', fondo: '#7B4B33', testo: '#FAF6F4', bordo: '#7B4B33' },
-};
+// I CINQUE COLORI DEI BOTTONI, dalla palette Fototipi: stanno in lib/stili-tasti.ts (li usa anche la card dei social).
+export { STILI, type Stile } from '@/lib/stili-tasti';
 
-// Oggi, alla build: i post compaiono dal giorno di uscita (la pagina si rifà a ogni pubblicazione, tutti i giorni)
-const oggi = () => new Date().toISOString().slice(0, 10);
-export const usciti = () => POST.filter((p) => p.data <= oggi());
-
-// LA VETRINA DI /link: i post usciti e gli articoli della Rivista. Il PO sceglie in admin quali e in che ordine, o la
-// spegne; senza scelta, i quattro più recenti (due righe da due).
-export type Box = { tipo: string; titolo: string; href: string; immagine: string | null; data: string };
-export function candidati(): Box[] {
-  const post = usciti().map((p) => ({ tipo: p.tipo === 'video' ? 'Video' : 'Carosello', titolo: p.titolo, href: p.pagina, immagine: `${p.base}/${p.copertina}`, data: p.data }));
-  const articoli = ARTICOLI.map((a) => ({ tipo: 'Rivista', titolo: a.titolo, href: `/rivista/${a.slug}`, immagine: a.immagine?.file ? `/immagini/${a.immagine.file}-800.webp` : null, data: a.pubblicato_il }));
-  // un post e il suo articolo portano allo stesso posto: resta il post, che ha la copertina del video
-  const visti = new Set(post.map((p) => p.href));
-  return [...post, ...articoli.filter((a) => !visti.has(a.href))].sort((a, b) => b.data.localeCompare(a.data));
-}
-export function vetrina(conf: Vetrina = SOCIAL.link.vetrina): Box[] {
-  if (conf?.mostra === false) return [];
-  const tutti = candidati();
-  if (Array.isArray(conf?.scelti)) return conf.scelti.map((h) => tutti.find((x) => x.href === h)).filter((x): x is Box => !!x);
-  return tutti.slice(0, 4);
-}
-
-// «L'ultimo video, spiegato» (bottone @ultimo-video): la pagina d'arrivo dell'ultimo post uscito; senza post, il bottone non c'è
-export const ultimoVideo = () => usciti()[0]?.pagina || null;
-export const indirizzoBottone = (b: Bottone) => (b.url === '@ultimo-video' ? ultimoVideo() : b.url);
+// ⚠️ LA VETRINA E «@ultimo-video» DI /link SONO FINITE NELLA CARD (14/12/2026): skinmatch.it/link va in 301 a /card, i tasti
+// e «Da guardare» si scrivono in Wavly (src/components/CardSocial.tsx) e «L'ultimo video, spiegato» porta a /ultimo-video, che
+// il Worker rimanda all'ultimo post uscito (worker/card.js). In social.json restano i campi di prima: li riscrive l'admin.

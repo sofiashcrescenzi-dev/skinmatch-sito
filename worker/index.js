@@ -18,7 +18,9 @@ import { giroAvvisiExtra } from './avvisi-utenti.js';
 import { salone, discussionePubblica, sitemapSalone } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
+import { rimandoLink, rimandoUltimoVideo } from './card.js';
 import test from '../src/data/test.json';
+import postSocial from '../src/data/social-post.json';
 import biotipi from '../src/data/biotipi.json';
 
 const TIPI_EVENTO = new Set(['test_inizio', 'test_fine', 'proposti', 'clic', 'guasto', 'arrivo']);
@@ -39,7 +41,7 @@ const SEZIONI = new Set(['home', 'test', 'risultato', 'biotipi', 'catalogo', 'ri
 const PERCORSI = new Set(test.percorsi.map((p) => p.id));
 const BIOTIPI = new Set(biotipi.biotipi.map((b) => b.id));
 // chisiamo (7/11/2026, d-nome): le persone della pagina Chi siamo, con le foto caricate dall'admin
-// social (8/11/2026): i profili e la pagina skinmatch.it/link, da admin › Social
+// social (8/11/2026): i profili e la nota in fondo alla card dei social, da admin › Social (i tasti della card, dal 14/12, in Wavly)
 const DOCUMENTI = new Set(['test', 'biotipi', 'glossario', 'catalogo', 'negozi', 'nozioni', 'chisiamo', 'social', 'cruscotto']);
 const STATI_ARTICOLO = new Set(['in_approvazione', 'da_correggere', 'approvato', 'online', 'scartato']);
 const STATI_SEGNALAZIONE = new Set(['aperta', 'in_lavoro', 'dopo', 'fatta', 'scartata', 'vista']);
@@ -112,6 +114,10 @@ async function servi(req, env, ctx) {
     if (p === '/admin' || p.startsWith('/admin/')) return Response.redirect(`https://${env.ADMIN_HOST}${p}${url.search}`, 301);
     if (p.startsWith('/api/admin/')) return json({ errore: `L'admin si è spostato su https://${env.ADMIN_HOST}` }, 410);
   }
+  // LA CARD DEI SOCIAL (14/12/2026, worker/card.js): /link è diventata /card (301, tenendo il social) e il tasto
+  // «L'ultimo video, spiegato» porta sempre all'ultimo post uscito (302)
+  if (p === '/link' || p === '/link/') return rimandoLink(url);
+  if (p === '/ultimo-video' || p === '/ultimo-video/') return rimandoUltimoVideo(url, postSocial.post);
   // ⚠️ LE PAGINE DELLA PERSONA SI APRONO SOLO CON LA SESSIONE (5/12/2026, Federico: «tutte le pagine utente non devono
   // essere arrivabili dall'esterno»). Il mio Skinmatch, con i suoi file per la navigazione interna, senza una sessione
   // valida rimanda a /accedi; mai in cache condivise, mai nei motori.

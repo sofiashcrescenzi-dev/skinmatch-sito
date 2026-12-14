@@ -15,13 +15,13 @@ function fonte(): string {
   return famigliaDi({ search: location.search, referrer: document.referrer, hostname: location.hostname, ua: navigator.userAgent || '', webdriver: navigator.webdriver === true, standalone });
 }
 
-// ⚠️ IL PARAMETRO SI TOGLIE DALLA BARRA (6/12/2026): «da» e, fuori dalla pagina /link (che li riusa per i suoi bottoni), gli
+// ⚠️ IL PARAMETRO SI TOGLIE DALLA BARRA (6/12/2026): «da» e, fuori dalla card dei social (/card, prima /link, che li riusa per i suoi tasti), gli
 // utm_*. Così il link che la persona copia dopo non porta la nostra etichetta (un amico che apre un link con
 // utm_source=chatgpt.com non è una visita da ChatGPT). Il «#» con le risposte del risultato resta com'è.
 function pulisciBarra() {
   try {
     const u = new URL(location.href);
-    const via = ['da', ...(location.pathname.startsWith('/link') ? [] : ['utm_source', 'utm_medium', 'utm_campaign'])].filter((k) => u.searchParams.has(k));
+    const via = ['da', ...(location.pathname.startsWith('/card') ? [] : ['utm_source', 'utm_medium', 'utm_campaign'])].filter((k) => u.searchParams.has(k));
     if (!via.length) return;
     via.forEach((k) => u.searchParams.delete(k));
     history.replaceState(history.state, '', u.pathname + u.search + u.hash);
