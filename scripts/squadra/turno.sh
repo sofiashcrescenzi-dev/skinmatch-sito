@@ -13,6 +13,7 @@
 #   turno.sh zeno schede     lunedì, mercoledì e venerdì: l'INCI che manca alle schede
 #   turno.sh zeno testi      martedì e venerdì: i testi del test, più autorevoli e meno da IA
 #   turno.sh friday seo      nel giro del sabato: la ricercabilità di Skinmatch (Friday, dal 22/11/2026)
+#   turno.sh friday citazioni un sabato ogni due (dal 19/12/2026): le stesse 15 domande, per vedere se le IA ci citano
 #   turno.sh settimana       il sabato pomeriggio: i turni con agente rimasti in coda, in fila
 #
 # ⚠️ UN AGENTE ALLA VOLTA SUL MAC, ANCHE FRA PROGETTI: il lucchetto sta fuori da tutti e due, in
@@ -40,6 +41,12 @@ echo "── $(date '+%d/%m %H:%M') turno $AGENTE $COMPITO"
 if [ "$AGENTE-$COMPITO" = zeno-rivista ]; then
   GIORNI=$(( ( $(date +%s) - $(date -j -f %Y-%m-%d 2026-10-16 +%s) + 43200 ) / 86400 ))
   [ -n "${DENTRO_SETTIMANA:-}" ] || [ $(( GIORNI % 2 )) -eq 0 ] || { echo "oggi non tocca alla Rivista ($GIORNI giorni dal 16/10)"; exit 0; }
+fi
+
+# ⚠️ LA PROVA DELLE CITAZIONI (14/12/2026, scelta S6 di Luigi, il PO: «si»): un sabato ogni due, a partire dal 19/12
+if [ "$AGENTE-$COMPITO" = friday-citazioni ]; then
+  SETTIMANE=$(( ( $(date +%s) - $(date -j -f %Y-%m-%d 2026-12-19 +%s) + 43200 ) / 604800 ))
+  [ $(( SETTIMANE % 2 )) -eq 0 ] || { echo "questa settimana non tocca alla prova delle citazioni"; exit 0; }
 fi
 
 FINESTRA="${FINESTRA:-}"
@@ -108,13 +115,15 @@ case "$AGENTE${COMPITO:+-$COMPITO}" in
     lancia zeno "Testi del test di Skinmatch, $OGGI. Brief: $Q/lavoro/zeno/testi-test.md (leggilo tutto). Le riscritture con $SM/registro.py riscrittura, il rapporto con $SM/registro.py rapporto. Niente modifiche ai file del sito. Una riga in $BACHECA." ;;
   friday-seo)
     lancia friday "Giro di ricercabilità di Skinmatch, $OGGI. Segui «Tutta la ricercabilità è tua» e «Skinmatch» delle tue istruzioni: Search Console con la chiave di Skinmatch (~/.skinmatch-gsc.json), rapporto e una segnalazione per ogni cosa da fare col registro di Skinmatch ($SM/registro.py), scelte Sì / Dopo / No. Niente modifiche al sito. Una riga in $BACHECA." ;;
+  friday-citazioni)
+    lancia friday "Prova delle citazioni di Skinmatch, $OGGI (scelta S6, una ogni due settimane). Segui $Q/lavoro/friday/domande-citazioni.md alla lettera: le stesse 15 domande, Bing senza account e la tua ricerca web, Search Console con la chiave di Skinmatch (~/.skinmatch-gsc.json). Confronta con la prova precedente nella stessa cartella. Niente account, niente servizi a pagamento, niente modifiche al sito. Se qualcosa peggiora o migliora di molto, una segnalazione col registro di Skinmatch ($SM/registro.py), con scelte Sì / Dopo / No. Una riga in $BACHECA." ;;
   settimana)
     # IL GIRO DEL SABATO: la coda della settimana più i turni fissi, uno dopo l'altro, col lucchetto tenuto per tutti.
     # Aspetta fino a 12 ore che finisca il giro di Agoranomos. Ogni turno fatto si segna, così la ripresa della domenica
     # mattina riparte da dove era.
     prendi_lucchetto 144 || { salta "lucchetto occupato da 12 ore"; exit 3; }
     FATTI="$Q/settimana-$(date +%G-%V).fatti"; touch "$FATTI"
-    FISSI="zeno-rivista zeno-schede zeno-testi zeno-novita friday-seo"
+    FISSI="zeno-rivista zeno-schede zeno-testi zeno-novita friday-seo friday-citazioni"
     for k in $(cut -f1 "$CODA" 2>/dev/null) $FISSI; do
       grep -qx "$k" "$FATTI" && continue
       echo "════ $k ($(date '+%a %H:%M'))"
