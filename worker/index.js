@@ -210,6 +210,10 @@ const ROBOT_IA = [
   [/meta-externalfetcher/i, 'Meta AI', 'utente'], [/meta-externalagent/i, 'Meta AI', 'addestramento'],
   [/Google-CloudVertexBot|Gemini/i, 'Gemini', 'ricerca'], [/Amazonbot/i, 'Amazon', 'ricerca'], [/Applebot/i, 'Apple', 'ricerca'],
   [/Bytespider/i, 'ByteDance', 'addestramento'], [/CCBot/i, 'Common Crawl', 'addestramento'], [/cohere-ai/i, 'Cohere', 'addestramento'],
+  // ⚠️ ANCHE GOOGLE E BING (14/12/2026, scelta S2 di Luigi, il PO: «si»): AI Overviews, AI Mode e Gemini leggono l'indice di
+  // Google, Copilot e DuckDuckGo quello di Bing, e Perplexity forse anche lui. Si contano a parte («motore»), fuori dai
+  // numeri degli assistenti. Come per le IA vale il nome che il robot dichiara: uno finto conta uguale.
+  [/Googlebot/i, 'Google', 'motore'], [/bingbot/i, 'Bing', 'motore'],
 ];
 function sezioneDi(p) {
   if (p === '/' || p === '') return 'home';
@@ -520,16 +524,19 @@ async function admin(req, env, url, email, ctx) {
     const giorni = { '7g': 7, '30g': 30, '90g': 90 }[q.get('periodo')] || 30;
     const da = new Date(Date.now() - giorni * 864e5).toISOString().slice(0, 10);
     const vuoto = () => [];
-    const [perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande] = await Promise.all([
-      tutti('SELECT robot, tipo, SUM(n) AS n FROM ia_visite WHERE giorno >= ?1 GROUP BY robot, tipo ORDER BY n DESC', da).catch(vuoto),
-      tutti("SELECT sezione, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 GROUP BY sezione ORDER BY citazioni DESC, tutte DESC", da).catch(vuoto),
-      tutti("SELECT giorno, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(CASE WHEN tipo <> 'utente' THEN n ELSE 0 END) AS letture FROM ia_visite WHERE giorno >= ?1 GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
+    const [perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande, motoriGiorni, motoriSezioni] = await Promise.all([
+      tutti("SELECT robot, tipo, SUM(n) AS n FROM ia_visite WHERE giorno >= ?1 AND tipo <> 'motore' GROUP BY robot, tipo ORDER BY n DESC", da).catch(vuoto),
+      tutti("SELECT sezione, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 AND tipo <> 'motore' GROUP BY sezione ORDER BY citazioni DESC, tutte DESC", da).catch(vuoto),
+      tutti("SELECT giorno, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(CASE WHEN tipo <> 'utente' THEN n ELSE 0 END) AS letture FROM ia_visite WHERE giorno >= ?1 AND tipo <> 'motore' GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
       tutti("SELECT strumento, SUM(n) AS n FROM mcp_chiamate WHERE giorno >= ?1 AND strumento <> 'initialize' GROUP BY strumento ORDER BY n DESC", da).catch(vuoto),
       tutti("SELECT giorno, SUM(CASE WHEN strumento = 'initialize' THEN n ELSE 0 END) AS collegamenti, SUM(CASE WHEN strumento <> 'initialize' THEN n ELSE 0 END) AS chiamate FROM mcp_chiamate WHERE giorno >= ?1 GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
       // cosa chiedono (13/12/2026): i valori più frequenti per strumento e campo; prima del deploy la tabella può non esserci
       tutti('SELECT strumento, campo, valore, SUM(n) AS n FROM mcp_domande WHERE giorno >= ?1 GROUP BY strumento, campo, valore ORDER BY n DESC LIMIT 400', da).catch(vuoto),
+      // Google e Bing (14/12/2026), a parte dagli assistenti: giorno per giorno e le sezioni che leggono di più
+      tutti("SELECT giorno, SUM(CASE WHEN robot = 'Google' THEN n ELSE 0 END) AS google, SUM(CASE WHEN robot = 'Bing' THEN n ELSE 0 END) AS bing FROM ia_visite WHERE giorno >= ?1 AND tipo = 'motore' GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
+      tutti("SELECT sezione, SUM(CASE WHEN robot = 'Google' THEN n ELSE 0 END) AS google, SUM(CASE WHEN robot = 'Bing' THEN n ELSE 0 END) AS bing, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 AND tipo = 'motore' GROUP BY sezione ORDER BY tutte DESC LIMIT 15", da).catch(vuoto),
     ]);
-    return json({ giorni, da, perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande });
+    return json({ giorni, da, perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande, motoriGiorni, motoriSezioni });
   }
 
   if (via === 'traffico') {

@@ -15,14 +15,18 @@ import { Colonne, Barre, numero } from './grafici';
 // · mcp_domande (dal 13/12/2026, Federico: «anche registrare, importantissimo»): cosa chiedono gli assistenti al server MCP,
 //   contato per giorno: ricerche senza risultati, parole, attivi, filtri, biotipi e l'app che si collega. Mai il testo libero
 //   delle persone (di biotipi_da_segni si conta solo il biotipo stimato), mai IP o sessioni.
+// · Google e Bing (dal 14/12/2026, scelta S2 di Luigi): stessa tabella ia_visite col tipo «motore», mostrati a parte in
+//   fondo e tolti da tutti i numeri degli assistenti. Le risposte delle IA di Google e di Copilot partono dai loro indici.
 
-type Robot = { robot: string; tipo: 'utente' | 'ricerca' | 'addestramento'; n: number };
+type Robot = { robot: string; tipo: 'utente' | 'ricerca' | 'addestramento' | 'motore'; n: number };
 type Sezione = { sezione: string; citazioni: number; tutte: number };
 type Giorno = { giorno: string; citazioni: number; letture: number };
 type Strumento = { strumento: string; n: number };
 type GiornoMcp = { giorno: string; collegamenti: number; chiamate: number };
 type Domanda = { strumento: string; campo: string; valore: string; n: number };
-type Dati = { giorni: number; da: string; perRobot: Robot[]; perSezione: Sezione[]; perGiorno: Giorno[]; mcpStrumenti: Strumento[]; mcpGiorni: GiornoMcp[]; mcpDomande?: Domanda[] };
+type GiornoMotori = { giorno: string; google: number; bing: number };
+type SezioneMotori = { sezione: string; google: number; bing: number; tutte: number };
+type Dati = { giorni: number; da: string; perRobot: Robot[]; perSezione: Sezione[]; perGiorno: Giorno[]; mcpStrumenti: Strumento[]; mcpGiorni: GiornoMcp[]; mcpDomande?: Domanda[]; motoriGiorni?: GiornoMotori[]; motoriSezioni?: SezioneMotori[] };
 
 const PERIODI = [['7g', '7 giorni'], ['30g', '30 giorni'], ['90g', '90 giorni']] as const;
 type Periodo = (typeof PERIODI)[number][0];
@@ -84,9 +88,9 @@ export default function AssistentiIA() {
   const collegamenti = (d?.mcpGiorni || []).reduce((t, r) => t + r.collegamenti, 0);
 
   // un assistente per riga, coi tre tipi di visita nel dettaglio; prima chi ci apre per rispondere
-  const assistenti = Object.values((d?.perRobot || []).reduce<Record<string, { nome: string; utente: number; ricerca: number; addestramento: number }>>((acc, r) => {
+  const assistenti = Object.values((d?.perRobot || []).filter((r) => r.tipo !== 'motore').reduce<Record<string, { nome: string; utente: number; ricerca: number; addestramento: number }>>((acc, r) => {
     const a = (acc[r.robot] ||= { nome: r.robot, utente: 0, ricerca: 0, addestramento: 0 });
-    a[r.tipo] += r.n;
+    if (r.tipo !== 'motore') a[r.tipo] += r.n;
     return acc;
   }, {})).sort((a, b) => b.utente - a.utente || (b.utente + b.ricerca + b.addestramento) - (a.utente + a.ricerca + a.addestramento));
 
@@ -94,6 +98,8 @@ export default function AssistentiIA() {
   const perGiorno = new Map((d?.perGiorno || []).map((g) => [g.giorno, g]));
   const mcpGiorno = new Map((d?.mcpGiorni || []).map((g) => [g.giorno, g]));
   const ogni = d && d.giorni <= 7 ? 1 : 7;
+  const motoriGiorno = new Map((d?.motoriGiorni || []).map((g) => [g.giorno, g]));
+  const google = (d?.motoriGiorni || []).reduce((t, g) => t + g.google, 0), bing = (d?.motoriGiorni || []).reduce((t, g) => t + g.bing, 0);
 
   return (
     <section className="pila vis" style={{ ['--gap' as string]: '14px' }}>
@@ -169,6 +175,23 @@ export default function AssistentiIA() {
                 })}
               </div>
             </>
+          )}
+          <h2 className="titolo-3">Google e Bing</h2>
+          <p className="piccolo">Dal 14 dicembre 2026. Le pagine lette da Googlebot e da Bingbot. Contano anche per le IA: le risposte di Google (AI Overviews, AI Mode, Gemini) partono dall’indice di Google, quelle di Copilot e DuckDuckGo da Bing. Si riconoscono dal nome che il robot dichiara, come gli assistenti.</p>
+          {!google && !bing ? (
+            <Vuoto>Ancora nessuna visita di Google o di Bing, in questo periodo.</Vuoto>
+          ) : (
+            <div className="adm-due">
+              <div className="carta">
+                <Colonne titolo={`Pagine lette: ${numero(google)} da Google, ${numero(bing)} da Bing`} impilate ogni={ogni}
+                  dati={giorni.filter((g) => g >= '2026-12-14').map((g) => ({ k: g, etichetta: etichetta(g, d.giorni), lunga: etichetta(g, d.giorni, true), google: motoriGiorno.get(g)?.google || 0, bing: motoriGiorno.get(g)?.bing || 0 }))}
+                  serie={[{ chiave: 'google', nome: 'Google', colore: 'var(--f2)' }, { chiave: 'bing', nome: 'Bing', colore: 'var(--f5)' }]} />
+              </div>
+              <div className="carta">
+                <Barre titolo="Quali pagine leggono" vuoto="Ancora nessuna." colore="var(--f4)"
+                  righe={(d.motoriSezioni || []).map((s) => ({ k: s.sezione, nome: sezione(s.sezione), valore: s.tutte, sotto: [s.google && `${numero(s.google)} Google`, s.bing && `${numero(s.bing)} Bing`].filter(Boolean).join(' · ') }))} />
+              </div>
+            </div>
           )}
           <p className="piccolo vis-sitemap">Server MCP: <a className="link" href="/.well-known/mcp.json" target="_blank" rel="noopener">skinmatch.it/mcp</a> · guida per le IA: <a className="link" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a> · conteggio dal 19 novembre 2026</p>
         </>
