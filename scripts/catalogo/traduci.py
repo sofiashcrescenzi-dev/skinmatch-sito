@@ -32,6 +32,8 @@ PASSAGGI = [
                     r'|cream|crème|creme|mask|masque|hydrogel|essence|ampoule|toner|cleansing|cleanser|detergente|struccante|lotion|balm|baume|mist|spf\s*\d+)\b)'
                     r'.*(\b(compresse|capsule|bustine|softgel|perle|tavolette|gomme|cps|cpr|caps|film or\w+)\b|\bcollagene\b.*\b(polvere|complex|\d+(?:[.,]\d+)?\s*g)\b'
                     r'|\b(omega[- ]?3|vitamin[ae]? d3?|d3|melatonin\w*)\b.*\b\d+\s*ml\b)'),
+    # «Aprés-Soleil UV Defense – Maschere professionali» di Kérastase è una maschera per i capelli, non una protezione solare (14/12)
+    ('balsamo e maschera capelli', r'apr[eèé]s[- ]soleil.*(masque|maschera|maschere)|(masque|maschera|maschere).*apr[eèé]s[- ]soleil'),
     ('spf', r'\bspf ?\d+|protezione solare|solare viso|sunscreen|sun stick|fotoprotett|anthelios|photoderm|fusion water|heliocare 360|uv defense|uv mune'),
     # ciglia e sopracciglia non sono la cute né i capelli (il test proponeva un siero per sopracciglia al posto di un tonico per la cute, 15/10)
     ('ciglia e sopracciglia', r'sopraccigli\w*|\bciglia\b|\bciglie\b|\blash\w*|\bbrow\w*|mascara'),

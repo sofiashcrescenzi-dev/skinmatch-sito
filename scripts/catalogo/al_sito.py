@@ -99,6 +99,15 @@ def prodotto(s):
     if oo:
         out.update({'price': oo[0]['prezzo'], 'affiliateUrl': oo[0]['link'], 'merchant': oo[0]['negozio']})
         out['offerte'] = [{k_: v for k_, v in o.items() if k_ != 'id' and v is not None} for o in oo]
+        # ⚠️ IL PREZZO OGNI 10 ML E QUELLO DELL'OFFERTA PIU BASSA (14/12/2026, Mattia → Aurora, edith-14, il PO: «sì, correggi»). `al_10`
+        # nasceva dal prezzo del negozio della riga principale (traduci.py) e restava quello anche dopo l'unione delle offerte: su 491
+        # schede con piu negozi solo 61 lo avevano dall'offerta piu bassa, e 298 dalla piu alta («soluzione-bha»: 1,84 invece di 1,51).
+        # Si prendono solo le offerte fra meta e il doppio del prezzo della riga: un prezzo lontano di piu e quasi sempre un'altra
+        # misura sotto lo stesso codice (18 schede), e non si usa per questo conto.
+        m_ = s.get('misura')
+        if m_ and m_.get('valore') and s.get('al_10') and s.get('prezzo'):
+            vicini_ = [o['prezzo'] for o in oo if 0.5 * s['prezzo'] <= o['prezzo'] <= 2.0 * s['prezzo']] + [s['prezzo']]
+            out['scheda']['al_10'] = round(min(vicini_) / m_['valore'] * 10, 2)
     g = re.sub(r'\D', '', str(s.get('gtin') or '')).lstrip('0')
     if len(g) >= 7:
         out['gtin'] = g
