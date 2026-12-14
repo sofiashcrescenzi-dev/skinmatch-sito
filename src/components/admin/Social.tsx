@@ -56,11 +56,15 @@ const VOCI = [
 // ⚠️ UNA DIDASCALIA SOLA (19/11/2026, Federico: «togliere le caption su Threads, uniformare caption TikTok e Instagram,
 // anche YouTube, ma mettermi comunque il titolo per YT a parte; per i caroselli eliminare YouTube oltre che Threads»).
 // La didascalia di Instagram vale per TikTok e YouTube; il titolo YouTube a parte, solo nei video.
+// ⚠️ IL TITOLO DEI CAROSELLI SU TIKTOK (14/12/2026, Federico: «sui caroselli tiktok fa mettere un titolo, va creato anche quello e
+// da copiare come fatto per titolo youtube»): TikTok chiede un titolo ai post foto, al massimo 90 caratteri. Sta in
+// didascalie.tiktok_titolo del post.json; se manca si usa il titolo del post.
 const didascalieDi = (p: Post): [string, string, number][] => {
   const d = p.didascalie as Record<string, string>;
   const una = d.instagram || d.tiktok || '';
   const out: [string, string, number][] = [[p.tipo === 'video' ? 'Instagram, TikTok e YouTube' : 'Instagram e TikTok', una, 2200]];
   if (p.tipo === 'video' && d.youtube_titolo) out.push(['YouTube, titolo', d.youtube_titolo, 100]);
+  if (p.tipo === 'carosello') out.push(['TikTok, titolo', (d.tiktok_titolo || p.titolo || '').slice(0, 90), 90]);
   return out.filter(([, t]) => t);
 };
 

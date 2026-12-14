@@ -797,7 +797,7 @@ async function passoTiktok(env, p, r, salva, resta = () => 0) {
         .map((m) => url(p, /png/i.test(m[2]) ? `tiktok-${m[1]}.jpg` : m[0]));
       if (!foto.length) return { stato: 'errore', esito: 'Nessuna slide da mandare a TikTok' };
       const init = await tt(env, t.token, '/post/publish/content/init/', {
-        post_info: { title: String(p.titolo || '').slice(0, 90), description: didascalia(p, 'tiktok').slice(0, 4000) },
+        post_info: { title: String(p.didascalie?.tiktok_titolo || p.titolo || '').slice(0, 90), description: didascalia(p, 'tiktok').slice(0, 4000) },   // 14/12/2026: il titolo TikTok del carosello
         source_info: { source: 'PULL_FROM_URL', photo_cover_index: 0, photo_images: foto },
         post_mode: 'MEDIA_UPLOAD', media_type: 'PHOTO',
       });
