@@ -241,6 +241,12 @@
    "slug": "integratore-ricrescita-neo-mito-donna",
    "uscito": "2026-12-08"
   },
+  "ib-GM_132970": {
+   "brand": "Biotherm",
+   "name": "Life Plankton Elixir",
+   "slug": "siero-life-plankton-elixir",
+   "uscito": "2026-12-15"
+  },
   "ib-GM_136639": {
    "brand": "Sisley",
    "name": "Phyto Hydra Teint",
@@ -1111,6 +1117,18 @@
    "slug": "crema-rinova-derm",
    "uscito": "2026-12-04"
   },
+  "sb-14629_39099": {
+   "brand": "Darphin",
+   "name": "Professional Care Dermabrasion",
+   "slug": "esfoliante-trattamenti-professional-care",
+   "uscito": "2026-12-15"
+  },
+  "sb-9703_14025": {
+   "brand": "La Mer",
+   "name": "Trattamenti Viso Creme de Crema anti-età",
+   "slug": "crema-trattamenti",
+   "uscito": "2026-12-15"
+  },
   "sn-120004140": {
    "brand": "Cosmetici Magistrali",
    "name": "Kamilla",
@@ -1470,6 +1488,12 @@
    "name": "Blond Absolu Bain Lumiere Hydrating Illuminating",
    "slug": "shampoo-blond-absolu-bain-lumiere",
    "uscito": "2026-12-14"
+  },
+  "ys-1135053141": {
+   "brand": "Dear, Klairs",
+   "name": "EGF Blue AC",
+   "slug": "siero-egf-blue-ac-calming",
+   "uscito": "2026-12-15"
   },
   "ys-1137994770": {
    "brand": "Dear, Klairs",
