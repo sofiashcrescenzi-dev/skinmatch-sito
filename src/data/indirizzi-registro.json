@@ -321,6 +321,10 @@
 "id": "lk-920787",
 "primo": "2026-12-11"
 },
+"booster-mineral-89-hyaluron": {
+"id": "lk-384625",
+"primo": "2026-12-17"
+},
 "booster-mixage-lift-fill-rimodellante": {
 "id": "lk-942895",
 "primo": "2026-12-11"
@@ -1997,6 +2001,10 @@
 "id": "lk-755090",
 "primo": "2026-12-04"
 },
+"crema-sespanthenol": {
+"id": "lk-914940",
+"primo": "2026-12-17"
+},
 "crema-sinogel-siringa-introarticolare-2": {
 "id": "tf-982951446",
 "primo": "2026-12-04"
@@ -2445,6 +2453,10 @@
 "id": "lk-458029",
 "primo": "2026-12-04"
 },
+"crema-topialyse": {
+"id": "lk-187571",
+"primo": "2026-12-17"
+},
 "crema-topialyse-barriere-riparatrice": {
 "id": "lk-157252",
 "primo": "2026-12-04"
@@ -2788,6 +2800,10 @@
 "detergente-cleanse-blemish-age": {
 "id": "lk-889639",
 "primo": "2026-12-04"
+},
+"detergente-cleanse-soothing": {
+"id": "lk-882096",
+"primo": "2026-12-17"
 },
 "detergente-clear-face": {
 "id": "lk-195139",
@@ -4680,6 +4696,10 @@
 "integratore-xerolact": {
 "id": "lk-799494",
 "primo": "2026-12-04"
+},
+"integratore-zinc-citrate-capsules": {
+"id": "lk-719605",
+"primo": "2026-12-17"
 },
 "integratore-zinc-complex": {
 "id": "lk-662338",
@@ -6769,6 +6789,10 @@
 "id": "lk-524519",
 "primo": "2026-12-04"
 },
+"siero-anticaduta-rinforzante": {
+"id": "lk-677572",
+"primo": "2026-12-17"
+},
 "siero-apricot-clear": {
 "id": "ys-1137393226",
 "primo": "2026-12-04"
@@ -6812,6 +6836,10 @@
 "siero-biologico-vitamina": {
 "id": "lk-892040",
 "primo": "2026-12-04"
+},
+"siero-biology-ac": {
+"id": "lk-457564",
+"primo": "2026-12-17"
 },
 "siero-birch-juice-moisturizing": {
 "id": "fm-58254",
@@ -7256,6 +7284,10 @@
 "siero-hydra-hyal-rassodante": {
 "id": "lk-507853",
 "primo": "2026-12-04"
+},
+"siero-hydra-rimpolpante": {
+"id": "lk-889795",
+"primo": "2026-12-17"
 },
 "siero-hydrabio": {
 "id": "lk-749569",

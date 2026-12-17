@@ -367,6 +367,12 @@
    "slug": "protezione-solare-secure-ecran-mineral-secche",
    "uscito": "2026-12-03"
   },
+  "lk-157252": {
+   "brand": "SVR",
+   "name": "Topialyse Crema",
+   "slug": "crema-topialyse-barriere-riparatrice",
+   "uscito": "2026-12-17"
+  },
   "lk-157268": {
    "brand": "SVR",
    "name": "Xerial",
@@ -523,6 +529,12 @@
    "slug": "cerotti-mighty-original",
    "uscito": "2026-12-11"
   },
+  "lk-254715": {
+   "brand": "Sesderma",
+   "name": "Sebovalis Crema",
+   "slug": "gel-sebovalis",
+   "uscito": "2026-12-17"
+  },
   "lk-255680": {
    "brand": "Rilastil",
    "name": "Touch Color",
@@ -595,6 +607,12 @@
    "slug": "detergente-toleriane",
    "uscito": "2026-11-30"
   },
+  "lk-328944": {
+   "brand": "Biokap",
+   "name": "Anticaduta, lozione contro la caduta dei capelli",
+   "slug": "lozione-anticaduta",
+   "uscito": "2026-12-17"
+  },
   "lk-334451": {
    "brand": "La Roche-Posay",
    "name": "Cicaplast B5+ Crema",
@@ -642,6 +660,12 @@
    "name": "Dermabsolu Siero",
    "slug": "siero-dermabsolu",
    "uscito": "2026-12-03"
+  },
+  "lk-451482": {
+   "brand": "Murad",
+   "name": "Spot",
+   "slug": "crema-spot",
+   "uscito": "2026-12-17"
   },
   "lk-452695": {
    "brand": "La Roche-Posay",
@@ -757,6 +781,12 @@
    "slug": "contorno-occhi-crystal-retinal-ceramide-eye-6",
    "uscito": "2026-12-11"
   },
+  "lk-510119": {
+   "brand": "Vichy",
+   "name": "Mineral 89 Siero",
+   "slug": "siero-mineral-89-concentrato-fortificante",
+   "uscito": "2026-12-17"
+  },
   "lk-512749": {
    "brand": "Caudalie",
    "name": "Resveratrol-Lift Siero",
@@ -822,6 +852,12 @@
    "name": "Gel Occhi Ialuronico",
    "slug": "gel-ialuronico",
    "uscito": "2026-12-16"
+  },
+  "lk-674801": {
+   "brand": "Pure Encapsulations",
+   "name": "Zinco 15 Capsule di zinco picolinato 30 Capsule",
+   "slug": "integratore-zinco",
+   "uscito": "2026-12-17"
   },
   "lk-677572": {
    "brand": "Biokap",
@@ -1075,6 +1111,12 @@
    "slug": "detergente-anti-pigmentazione",
    "uscito": "2026-12-11"
   },
+  "lk-888787": {
+   "brand": "RoC",
+   "name": "Hydra+",
+   "slug": "siero-hydra",
+   "uscito": "2026-12-17"
+  },
   "lk-890956": {
    "brand": "Darphin",
    "name": "Prédermine",
@@ -1086,6 +1128,12 @@
    "name": "AC Hydra Balancing",
    "slug": "crema-ac-hydra-balancing",
    "uscito": "2026-12-03"
+  },
+  "lk-892151": {
+   "brand": "SkinCeuticals",
+   "name": "Gentle Cleanser - Detergente cremoso delicato",
+   "slug": "detergente-gentle",
+   "uscito": "2026-12-17"
   },
   "lk-897344": {
    "brand": "Institut Esthederm",
@@ -1140,6 +1188,12 @@
    "name": "Crema contorno occhi con retinal e bakuchiol",
    "slug": "crema-contorno-retinal",
    "uscito": "2026-12-04"
+  },
+  "lk-908646": {
+   "brand": "Aestura",
+   "name": "Atobarrier 365",
+   "slug": "crema-atobarrier-365",
+   "uscito": "2026-12-17"
   },
   "lk-909972": {
    "brand": "Eucerin",
@@ -1398,6 +1452,12 @@
    "name": "Sun Capsule Integratore Pelle Antiossidante Vitamina D 30 Capsule",
    "slug": "integratore-antiossidante-vitamina",
    "uscito": "2026-12-11"
+  },
+  "tf-943287464": {
+   "brand": "Biokap",
+   "name": "Bellezza Bio Shampoo Fortificante",
+   "slug": "shampoo-bellezza-bio-fortificante",
+   "uscito": "2026-12-17"
   },
   "tf-950150553": {
    "brand": "Bioscalin",
