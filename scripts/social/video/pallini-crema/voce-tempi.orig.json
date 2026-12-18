@@ -1,0 +1,50 @@
+{
+ "durata": 66.323,
+ "frasi": [
+  {
+   "testo": "[excited] Crema, poi solare, e sulla guancia spuntano i pallini bianchi.",
+   "s": 0,
+   "e": 4.64
+  },
+  {
+   "testo": "Non è la crema sbagliata: sono tre gesti, e il terzo non lo fa quasi nessuno.",
+   "s": 4.76,
+   "e": 10.56
+  },
+  {
+   "testo": "I pallini sono prodotto che non è entrato. Sotto il dito si arrotola, come la gomma sul foglio.",
+   "s": 10.6,
+   "e": 16.64
+  },
+  {
+   "testo": "Primo: troppa crema. Ne basta poco, quella che avanza resta sopra. La solare invece no: quella non si risparmia.",
+   "s": 16.773,
+   "e": 24.8
+  },
+  {
+   "testo": "Secondo: strati che non si legano. Sotto una crema all'acqua, sopra una solare piena di siliconi, e a volte non si attaccano.",
+   "s": 24.903,
+   "e": 33.04
+  },
+  {
+   "testo": "Allora togli uno strato. La crema idratante CeraVe con SPF trenta fa le due cose: dodici euro e cinquanta, ventiquattro centesimi al millilitro.",
+   "s": 33.12,
+   "e": 43.2
+  },
+  {
+   "testo": "Ti serve il cinquanta? Il fluido invisibile CeraVe parte da tredici e novantuno: ventotto centesimi al millilitro.",
+   "s": 43.413,
+   "e": 51.999
+  },
+  {
+   "testo": "[excited] E il terzo gesto? Aspettare. Un minuto fra crema e solare. E la solare si picchietta, non si strofina.",
+   "s": 52,
+   "e": 60.083
+  },
+  {
+   "testo": "Quale crema va con la tua pelle te lo dice il test di Skinmatch: lo trovi nel link in bio.",
+   "s": 60.136,
+   "e": 66.323
+  }
+ ]
+}

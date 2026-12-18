@@ -58,5 +58,52 @@
   "pexels": "https://www.pexels.com/video/a-woman-touching-her-face-4722882/",
   "autore": "olia danilevich",
   "stile": "texture"
+ },
+ "video/pallini-crema/clip/guancia-crema.mp4": {
+  "pexels": "https://www.pexels.com/video/close-up-video-of-woman-applying-cream-on-her-face-8131885/",
+  "autore": "Ron Lach",
+  "licenza": "Pexels",
+  "da": "5,6 s per 6,1 s",
+  "video": "pallini-crema (giro 2027, 18/12)"
+ },
+ "video/pallini-crema/clip/dito-tubo.mp4": {
+  "pexels": "https://www.pexels.com/video/a-person-squeezing-a-beauty-product-on-her-finger-8995586/",
+  "autore": "Alena Darmel",
+  "licenza": "Pexels",
+  "da": "0 s per 4,6 s",
+  "video": "pallini-crema (giro 2027, 18/12)"
+ },
+ "video/pallini-crema/clip/picchietta.mp4": {
+  "pexels": "https://www.pexels.com/video/woman-using-face-cream-5937383/",
+  "autore": "Sora Shimazaki",
+  "licenza": "Pexels",
+  "da": "3,6 s per 3,6 s",
+  "video": "pallini-crema (giro 2027, 18/12)"
+ },
+ "video/pallini-crema/clip/pelle-macro.mp4": {
+  "pexels": "https://www.pexels.com/video/close-up-video-of-a-skin-7477545/",
+  "autore": "Angela Roma",
+  "licenza": "Pexels",
+  "da": "0 s per 10 s",
+  "video": "pallini-crema (giro 2027, 18/12)"
+ },
+ "video/pallini-crema/clip/strofina.mp4": {
+  "pexels": "https://www.pexels.com/video/a-woman-applying-facial-cream-6975312/",
+  "autore": "Monstera Production",
+  "licenza": "Pexels",
+  "da": "2 s per 6 s",
+  "video": "pallini-crema (giro 2027, 18/12)"
+ },
+ "video/pallini-crema/foto/cerave-crema-spf30.png": {
+  "prodotto": "lk-317707",
+  "marca": "CeraVe",
+  "fonte": "foto prodotto del negozio (Saninforma), scontornata",
+  "video": "pallini-crema (giro 2027, 18/12)"
+ },
+ "video/pallini-crema/foto/cerave-fluido-spf50.png": {
+  "prodotto": "lk-755677",
+  "marca": "CeraVe",
+  "fonte": "foto prodotto del negozio (Saninforma), scontornata",
+  "video": "pallini-crema (giro 2027, 18/12)"
  }
 }
