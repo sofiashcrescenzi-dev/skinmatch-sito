@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { biotipoPerId } from '@/lib/dati';
+import { biotipoPerId, ATTIVI } from '@/lib/dati';
+import { TIPI, TIPO_DI_CATEGORIA } from '@/lib/tipologie';
 import { ConTermini } from '@/components/Termini';
 import SchedaProdotto from '@/components/SchedaProdotto';
 import { Invito } from '@/components/Inviti';
@@ -19,6 +20,30 @@ export function generateStaticParams() {
 export const dynamicParams = false;
 
 const TEST_DI: Record<string, string> = { pelle: 'viso', cute: 'cute' };
+
+// ⚠️ LA RISPOSTA IN BREVE (18/12/2026, T8, il PO: «t8 si»). Chi cerca «crema viso pelle grassa» vuole sapere subito quante
+// ce ne sono, da quanto, di che tipo e con quali attivi: lo si dice in due righe, coi numeri della lista qui sotto, e la
+// lista si divide per tipo (gel o crema, l'attivo del siero, il bisogno dello shampoo) dalle tipologie di ogni mattina
+// (scripts/catalogo/tipologie.py). Nessuna pagina nuova per ogni variante (regola del 6/12): per sfogliare un tipo c'è la
+// seconda fila del catalogo (?sottotipo=). Solo fatti sui prodotti, mai promesse di risultato.
+const nomeAttivo = (id: string) => (ATTIVI.find((a) => a.id === id)?.nome || id).split(' (')[0];
+const elenco = (v: string[]) => (v.length < 2 ? v.join('') : `${v.slice(0, -1).join(', ')} e ${v[v.length - 1]}`);
+function inBreve(prodotti: { price: number; tipologia?: { tipo: string; sottotipo?: string | null; attivi?: string[] } }[], categoria: string) {
+  const tipo = TIPO_DI_CATEGORIA[categoria];
+  const sotto = new Map<string, { n: number; da: number }>();
+  const attivi = new Map<string, number>();
+  for (const p of prodotti) {
+    const t = p.tipologia;
+    if (t?.tipo === tipo && t.sottotipo && TIPI[tipo]?.sottotipi[t.sottotipo]) {
+      const x = sotto.get(t.sottotipo) || { n: 0, da: Infinity };
+      sotto.set(t.sottotipo, { n: x.n + 1, da: p.price > 0 ? Math.min(x.da, p.price) : x.da });
+    }
+    for (const a of t?.attivi || []) attivi.set(a, (attivi.get(a) || 0) + 1);
+  }
+  const tipi = [...sotto].sort((a, b) => b[1].n - a[1].n).map(([id, x]) => ({ id, nome: TIPI[tipo].sottotipi[id], ...x }));
+  const frequenti = [...attivi].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([id, n]) => `${nomeAttivo(id).toLowerCase()} (${n})`);
+  return { tipi, frequenti };
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string; categoria: string }> }): Promise<Metadata> {
   const { id, categoria } = await params;
@@ -39,6 +64,9 @@ export default async function IncrocioPage({ params }: { params: Promise<{ id: s
   const b = biotipoPerId(id);
   if (!x || !b) notFound();
   const altreCategorie = incrociDelBiotipo(id).filter((y) => y.categoria !== categoria);
+  const breve = inBreve(x.prodotti, categoria);
+  const prezzi = x.prodotti.map((p) => p.price).filter((n) => n > 0);
+  const cosa = x.titolo.split(' per ')[0];
   const altriTipi = incrociDellaCategoria(categoria).filter((y) => y.biotipo !== id).map((y) => ({ y, b: biotipoPerId(y.biotipo)! }))
     .filter(({ b: z }) => z.area === b.area);
   return (
@@ -49,6 +77,26 @@ export default async function IncrocioPage({ params }: { params: Promise<{ id: s
         <h1 className="sopratitolo" style={{ fontSize: 'clamp(30px, 5vw, 50px)' }}>{x.titolo}</h1>
         <p className="intro"><ConTermini testo={b.motto} /> Li abbiamo scelti sui bisogni di questa {b.area === 'cute' ? 'cute' : 'pelle'}: prima i più adatti, poi i meno cari. Ognuno ha la sua scheda con l&apos;INCI e i prezzi nei negozi.</p>
       </header>
+
+      <section className="carta pila in-breve" style={{ ['--gap' as string]: '12px' }}>
+        <h2 className="titolo-3">In breve</h2>
+        <p style={{ maxWidth: '68ch' }}>
+          Per {PER[id]} ci sono {x.prodotti.length} prodotti{prezzi.length ? `, da ${euro(Math.min(...prezzi))}` : ''}.
+          {breve.tipi.length > 1 && <> I più presenti: {elenco(breve.tipi.slice(0, 3).map((t) => `${t.nome.toLowerCase()} (${t.n})`))}.</>}
+          {breve.frequenti.length > 0 && <> Gli attivi che tornano più spesso: {elenco(breve.frequenti)}.</>}
+        </p>
+        {breve.tipi.length > 1 && (
+          <div className="pila" style={{ ['--gap' as string]: '8px' }}>
+            <span className="passo-filtri">{cosa}, per tipo</span>
+            <div className="riga-chip">
+              {breve.tipi.map((t) => (
+                <span key={t.id} className="chip tenue">{t.nome} · {t.n}{Number.isFinite(t.da) ? `, da ${euro(t.da)}` : ''}</span>
+              ))}
+            </div>
+            <Link href={`/catalogo/${categoria}`} className="piccolo">Tutti i tipi, per ogni pelle, nel catalogo →</Link>
+          </div>
+        )}
+      </section>
 
       <section className="griglia" style={{ ['--min' as string]: '260px' }}>
         <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
