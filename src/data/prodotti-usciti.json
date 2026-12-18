@@ -7,6 +7,12 @@
    "slug": "integratore-zincodyn",
    "uscito": "2026-12-16"
   },
+  "af-985833387": {
+   "brand": "Arkopharma",
+   "name": "Arkorelax Melatonyl",
+   "slug": "integratore-arkorelax-melatonyl",
+   "uscito": "2026-12-18"
+  },
   "af-991169816": {
    "brand": "Norsan",
    "name": "Zreen Collagene Complex",
@@ -1261,6 +1267,18 @@
    "slug": "esfoliante-trattamenti-professional-care",
    "uscito": "2026-12-15"
   },
+  "sb-30797_35399": {
+   "brand": "Laneige",
+   "name": "Sleeping",
+   "slug": "maschera-trattamenti-water-sleeping",
+   "uscito": "2026-12-18"
+  },
+  "sb-9663_13988": {
+   "brand": "Kérastase",
+   "name": "Densifique Densimorphose Soin-en-mousse",
+   "slug": "schiuma-densifique-densimorphose",
+   "uscito": "2026-12-18"
+  },
   "sb-9703_14025": {
    "brand": "La Mer",
    "name": "Trattamenti Viso Creme de Crema anti-età",
@@ -1338,6 +1356,12 @@
    "name": "Madeca Lab",
    "slug": "maschera-madeca-lab-mela-brightening",
    "uscito": "2026-12-03"
+  },
+  "sv-28233": {
+   "brand": "Dear, Klairs",
+   "name": "Gentle Black Facial",
+   "slug": "detergente-gentle-black-facial",
+   "uscito": "2026-12-18"
   },
   "sv-28238": {
    "brand": "Dear, Klairs",
@@ -1494,6 +1518,12 @@
    "name": "Skin Renewing",
    "slug": "crema-skin-renewing-contorno-peptidi",
    "uscito": "2026-12-07"
+  },
+  "tf-951385362": {
+   "brand": "Kos",
+   "name": "Zinco Bisglicinato Integratore Sistema Immunitario 60 Compresse",
+   "slug": "integratore-zinco-bisglicinato-sistema",
+   "uscito": "2026-12-18"
   },
   "tf-971170624": {
    "brand": "BioNike",
