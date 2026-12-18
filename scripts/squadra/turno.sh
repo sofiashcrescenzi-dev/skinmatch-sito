@@ -102,6 +102,9 @@ case "$AGENTE${COMPITO:+-$COMPITO}" in
     # il lunedì, prima del catalogo, gli INCI contro gli allegati II e III di CosIng (segnalazione 61, 5/12/2026): i
     # vietati senza condizioni fermano il prodotto nel giro (al_sito.py), il resto va in una segnalazione in admin
     [ "$(date +%u)" = 1 ] && python3 "$SM_DIR/scripts/catalogo/ingredienti_ue.py"
+    # dal 18/12/2026 (il PO: «dobbiamo arrivare al 100% o vicino lì dove possiamo») gli INCI che mancano, dalle pagine dei
+    # negozi che li mostrano: 150 prodotti a giro, proposte in admin come quelle di Mattia (cerca_inci.py)
+    python3 "$SM_DIR/scripts/catalogo/cerca_inci.py" --quanti 150
     $SM/vendite.py; $SM/social_facebook.py; $SM/controllo_social.py; python3 "$SM_DIR/scripts/catalogo/aggiorna.py" ;;
   pubblica)
     echo "turno pubblica: dal 24/11/2026 pubblica GitHub (flusso Redazione), qui non si fa niente" ;;
