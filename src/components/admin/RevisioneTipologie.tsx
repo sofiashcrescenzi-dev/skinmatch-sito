@@ -18,7 +18,7 @@ import { useDocumento, BarraSalva, Vuoto } from './base';
 // Poi «Salva» e «Pubblica», come nel resto dell'admin: il catalogo va online coi controlli dei guardiani.
 const NOME_CAT = Object.fromEntries(CATALOGO.categorie.map((c) => [c.id, c.nome]));
 const TONICI: CategoriaCatalogo = {
-  id: 'tonici', nome: 'Tonico viso ed essenze', regola: { categoria: 'tonici' }, immagine: '', // la foto sua arriva dopo: mai una foto ripetuta (guardiani)
+  id: 'tonici', nome: 'Tonico viso ed essenze', regola: { categoria: 'tonici' }, immagine: 'tonici', // la foto sua (Pexels 8131574, TP1 del 18/12/2026): mai una foto ripetuta (guardiani)
   descrizione: 'Dopo il detergente e prima del siero: tonici delicati, essenze idratanti e mist da spruzzare. Un passaggio leggero in più, non indispensabile.',
 };
 const ATTIVI_NOME = 'Esfolianti e trattamenti mirati';

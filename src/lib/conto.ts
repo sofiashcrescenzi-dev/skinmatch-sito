@@ -31,6 +31,8 @@ export async function api<T>(via: string, corpo?: unknown): Promise<T & Partial<
       method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo),
     });
     const j = await r.json().catch(() => ({ errore: 'Risposta non valida dal server.' }));
+    // un 404 col corpo «404» si legge come il numero 404: chi chiama si aspetta sempre un oggetto (TP5, 18/12/2026)
+    if (!j || typeof j !== 'object' || Array.isArray(j)) return { errore: 'Risposta non valida dal server.' } as T & Partial<Errore>;
     return j;
   } catch {
     return { errore: 'Sei offline o il server non risponde: riprova fra poco.' } as T & Partial<Errore>;
