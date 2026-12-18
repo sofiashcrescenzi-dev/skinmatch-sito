@@ -495,6 +495,13 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .adm-scatola { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; min-width: 0; text-align: left; font: inherit; color: var(--testo); }
 .adm-scatola.aperta { grid-column: 1 / -1; }
 .adm-scatola.nuova { border-style: dashed; background: transparent; }
+/* le categorie dei prodotti in admin › Revisioni (18/12/2026, T3): un gruppo «da → a» per riga, Sì / No per prodotto */
+.adm-gruppo { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0; border: 0;
+  background: none; font: inherit; color: var(--testo); text-align: left; cursor: pointer; }
+.adm-riga-tipologia { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 10px 0; border-top: 1px solid var(--riga); }
+.adm-riga-tipologia > .pila { flex: 1 1 260px; }
+.adm-scelta { display: flex; gap: 6px; }
+.adm-scelta .chip { min-height: 40px; padding: 6px 14px; }
 .adm-scatola-testa { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .adm-scatola-testa b { font-size: 16px; }
 .adm-regola { overflow-wrap: anywhere; }
@@ -910,6 +917,23 @@ details.carta > summary::-webkit-details-marker { display: none; }
   .tipologie.scorri-x { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
   .tipologie .tipologia .conta { margin-left: auto; }
 }
+/* LA SECONDA FILA (18/12/2026, T1): i sottotipi della tipologia scelta. Scorre di lato a ogni larghezza e non va mai a
+   capo: sul computer resta una riga sola, con la barra sottile per chi usa il mouse. */
+.sottotipo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--riga);
+  background: transparent; color: var(--testo); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease; }
+.sottotipo .conta { font-size: 12.5px; font-weight: 500; color: var(--grigio); font-variant-numeric: tabular-nums; }
+.sottotipo[aria-pressed='true'] { background: var(--accento-tenue); border-color: var(--terra); }
+.sottotipo[aria-pressed='true'] .conta { color: var(--testo); }
+@media (hover: hover) { .sottotipo:not([aria-pressed='true']):hover { border-color: var(--cacao); } }
+.sottotipo:focus-visible { outline: 3px solid var(--f2); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .sottotipi.scorri-x { flex-wrap: nowrap; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; scrollbar-color: var(--riga-forte) transparent; }
+  .sottotipi.scorri-x::-webkit-scrollbar { display: block; height: 6px; }
+  .sottotipi.scorri-x::-webkit-scrollbar-thumb { background: var(--riga-forte); border-radius: 999px; }
+}
+.lettura-ricerca { color: var(--grigio); }
+.lettura-ricerca b { color: var(--testo); }
 .pannello-piede { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 @media (prefers-reduced-motion: no-preference) {
   #pannello-filtri { animation: pannello-entra .22s cubic-bezier(.2, 0, 0, 1); }
