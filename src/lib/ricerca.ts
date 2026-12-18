@@ -38,6 +38,8 @@ const tipo = (...t: string[]) => (p: P) => !!p.tipologia && t.includes(p.tipolog
 const sotto = (t: string, ...s: string[]) => (p: P) => p.tipologia?.tipo === t && s.includes(p.tipologia.sottotipo || '');
 const attivo = (id: string) => {
   const a = ATTIVI.find((x) => x.id === id);
+  // i retinoidi solo dalle tipologie, che non li leggono in «alternativa al retinolo» (S1): la scheda li vedeva anche lì
+  if (id === 'retinoidi') return (p: P) => (p.tipologia ? !!p.tipologia.attivi?.includes(id) : !!a && conAttivo(p, a));
   return (p: P) => !!p.tipologia?.attivi?.includes(id) || (!!a && conAttivo(p, a));
 };
 const pelle = (t: string, ...c: string[]) => (p: P) => !!p.skinTypes?.includes(t as never) || c.some((k) => p.concerns?.includes(k as never));
@@ -88,7 +90,8 @@ const CONCETTI: Concetto[] = [
   { id: 'a-antimacchia', frasi: ['acido tranexamico', 'tranexamico', 'thiamidol', 'arbutina', 'antimacchia', 'anti macchia'], ha: o(attivo('antimacchia'), sotto('sieri', 'antimacchia'), bisogno('macchie-luminosita')), peso: 3 },
   { id: 'a-pantenolo', frasi: ['pantenolo', 'panthenol', 'vitamina b5'], ha: attivo('pantenolo'), peso: 3 },
   { id: 'a-urea', frasi: ['urea'], ha: attivo('urea'), peso: 3 },
-  { id: 'a-bakuchiol', frasi: ['bakuchiol'], ha: attivo('bakuchiol'), peso: 3 },
+  // il bakuchiol è l'alternativa al retinolo, non un retinoide (S1, 18/12/2026)
+  { id: 'a-bakuchiol', frasi: ['bakuchiol', 'alternativa al retinolo', 'alternative al retinolo', 'alternativa retinolo', 'retinolo vegetale', 'retinolo naturale', 'retinol alternative'], ha: attivo('bakuchiol'), peso: 3 },
   // la pelle e i bisogni
   { id: 'p-grassa', frasi: ['pelle grassa', 'pelli grasse', 'pelle oleosa', 'grassa', 'grasse'], ha: pelle('grassa', 'acne-sebo'), peso: 2 },
   { id: 'p-secca', frasi: ['pelle secca', 'pelli secche', 'pelle molto secca', 'secca', 'secche'], ha: pelle('secca'), peso: 2 },
@@ -277,9 +280,13 @@ export function leggi(q: string, prodotti: P[]): Ricerca {
         const c = t.concetto!;
         if (c.ha(p)) { s += c.peso ?? 2; continue; }
         // senza il dato, vale la parola nel nome (forte) o, per i bisogni e la pelle, anche nella descrizione
-        const nelNome = c.frasi.some((f) => (` ${x.forte} `).includes(` ${f} `) || (f.length > 4 && !f.includes(' ') && x.radici.has(radice(f)) && x.forte.includes(radice(f))));
+        // per gli attivi conta il nome del prodotto, non l'elenco della scheda (che li legge anche dove sono una traccia)
+        const campo = c.id.startsWith('a-') ? x.nome : x.forte;
+        const nelNome = c.frasi.some((f) => (` ${campo} `).includes(` ${f} `) || (f.length > 4 && !f.includes(' ') && x.radici.has(radice(f)) && campo.includes(radice(f))));
         if (nelNome) { s += 1.5; continue; }
         const nelTesto = !c.id.match(/^(solari|sieri|creme|detergenti|tonici|maschere|cerotti|cerotti-brufoli|shampoo|integratori|contorno-occhi|micellare|olio-struccante|balsamo-struccante|fiale|esfolianti|maschere-capelli|patch-occhi|crema-notte|balsamo-capelli|barba)$/)
+          // un attivo nominato solo nella descrizione non basta («alternativa al retinolo», «da non usare con la vitamina C»)
+          && !(c.id.startsWith('a-') && p.tipologia)
           && c.frasi.some((f) => x.testo.includes(f));
         if (nelTesto) { s += 0.5; continue; }
         return 0;

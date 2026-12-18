@@ -18,6 +18,8 @@ const P = PRODOTTI.filter((p) => !p.sottoEsame);
 const tipo = (...t: string[]) => (p: Prodotto) => !!p.tipologia && t.includes(p.tipologia.tipo);
 const sotto = (t: string, ...s: string[]) => (p: Prodotto) => p.tipologia?.tipo === t && s.includes(p.tipologia.sottotipo || '');
 const att = (id: string) => (p: Prodotto) => !!p.tipologia?.attivi?.includes(id) || conAttivo(p, ATTIVI.find((a) => a.id === id)!);
+// i retinoidi solo dalle tipologie: la scheda li leggeva anche in «alternativa al retinolo» (S1, 18/12/2026)
+const retinoidi = (p: Prodotto) => (p.tipologia ? !!p.tipologia.attivi?.includes('retinoidi') : att('retinoidi')(p));
 const marca = (m: string) => (p: Prodotto) => p.brand === m;
 const e = (...f: ((p: Prodotto) => boolean)[]) => (p: Prodotto) => f.every((g) => g(p));
 const o = (...f: ((p: Prodotto) => boolean)[]) => (p: Prodotto) => f.some((g) => g(p));
@@ -46,8 +48,9 @@ const PROVE: [string, (p: Prodotto) => boolean, string][] = [
   ['siero acido ialuronico', e(tipo('sieri'), att('ialuronico')), 'Search Console'],
   ['acido ialuronico', att('ialuronico'), 'Search Console'],
   ['ialuronco', att('ialuronico'), 'errore'],
-  ['siero retinolo', e(tipo('sieri'), att('retinoidi')), 'Search Console'],
-  ['crema retinolo', e(tipo('creme', 'occhi'), att('retinoidi')), 'Search Console'],
+  ['siero retinolo', e(tipo('sieri'), retinoidi), 'Search Console'],
+  ['crema retinolo', e(tipo('creme', 'occhi'), retinoidi), 'Search Console'],
+  ['alternativa al retinolo', att('bakuchiol'), 'decisione del PO (S1)'],
   ['crema acido azelaico', e(tipo('creme', 'esfolianti'), att('azelaico')), 'Search Console'],
   ['crema ceramidi', e(tipo('creme'), att('ceramidi')), 'Search Console'],
   ['siero viso pelle grassa', e(tipo('sieri'), pelle('grassa', 'acne-sebo')), 'Search Console'],

@@ -100,6 +100,16 @@ SOLO_DA_INCI = {'collagene', 'filtri solari', 'vitamina E', 'allantoina', 'bisab
 # ⚠️ la centella anche (5/12/2026, segnalazione 78): «Cica» nel nome la metteva su Dermalibour+ e Hyseac 3 Regul+, che
 # nell'INCI intero non ce l'hanno.
 SOLO_DA_INCI_SE_C_E = {'retinolo', 'retinale', 'retinoide estere', 'pantenolo', 'centella'}
+# ⚠️ IL BAKUCHIOL NON È UN RETINOIDE (18/12/2026, S1, il PO: «no alternativa al retinolo»). Senza INCI il retinolo si
+# leggeva anche in «alternativa vegetale al retinolo», «retinolo naturale», «per chi non può usare il retinolo»: sei
+# prodotti al bakuchiol (Medik8 Bakuchiol Peptides, Avène DermAbsolu, Vitamin Activ Cg, The Cure) finivano fra i
+# retinoidi. Queste frasi parlano del retinolo per dire che non c'è: dal testo non contano.
+_SENZA_RETINOLO = re.compile(
+    r"alternativ\w*\s+(?:\w+\s+){0,2}(?:al|a|to|for)\s+(?:del\s+|the\s+)?retin\w*"
+    r"|retin\w*\s+(?:naturale|vegetale|natural|plant-?based|alternative|vegetal)\b|retin\w*-like|simile al retin\w*|come il retin\w*"
+    r"|(?:senza|without|free from)\s+(?:il\s+)?retin\w*|retin\w*[- ]free"
+    r"|non\s+(?:pu[oò]|possono|puoi|potete|tollera\w*)\s+(?:usare\s+|utilizzare\s+)?(?:il\s+)?retin\w*", re.I)
+RETINOIDI_TESTO = {'retinolo', 'retinale', 'retinoide estere'}
 
 # concentrazioni scritte nei testi: «niacinamide 10%», «10% di niacinamide», «retinolo 0,3%». Ogni
 # percentuale va all'attivo più vicino, prima dopo e poi prima, entro poche parole.
@@ -251,9 +261,11 @@ def attivi(testo, inci=None, integratore=False, titolo=None):
     della pelle, che rende sensibili al sole."""
     trovati = {}
     sorgente_inci = ' , '.join(inci or [])
+    senza_alternative = _SENZA_RETINOLO.sub(' ', testo) if testo else testo
     for nome, rx in _RX:
-        if (sorgente_inci and rx.search(sorgente_inci)) or (testo and nome not in SOLO_DA_INCI
-                                                          and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(testo)):
+        t = senza_alternative if nome in RETINOIDI_TESTO else testo
+        if (sorgente_inci and rx.search(sorgente_inci)) or (t and nome not in SOLO_DA_INCI
+                                                          and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(t)):
             trovati.setdefault(nome, None)
     for nome, v in _concentrazioni(testo).items():
         if sorgente_inci and nome in SOLO_DA_INCI_SE_C_E and nome not in trovati:

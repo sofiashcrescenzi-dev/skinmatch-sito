@@ -32,6 +32,8 @@ from datetime import date
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).parent))
+from inci import _SENZA_RETINOLO  # noqa: E402  la stessa regola delle schede
 DATI = R / 'src' / 'data'
 
 # ── LA TASSONOMIA ─────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -46,7 +48,7 @@ TIPI = {
         'lozione': 'Tonici e lozioni con acidi', 'siero': 'Sieri esfolianti', 'crema-gel': 'Creme e gel esfolianti',
         'risciacquo': 'Peeling da risciacquare', 'scrub': 'Scrub ed enzimi', 'dischetti': 'Dischetti', 'localizzato': 'Da mettere sul brufolo'}),
     'sieri': ('Sieri', 'sieri', {
-        'vitamina-c': 'Vitamina C', 'niacinamide': 'Niacinamide', 'retinoidi': 'Retinolo e retinoidi', 'peptidi': 'Peptidi',
+        'vitamina-c': 'Vitamina C', 'niacinamide': 'Niacinamide', 'retinoidi': 'Retinolo e retinoidi', 'alternative-retinolo': 'Alternative al retinolo', 'peptidi': 'Peptidi',
         'ialuronico': 'Acido ialuronico', 'acidi': 'Con acidi esfolianti', 'antimacchia': 'Antimacchia e illuminanti', 'azelaico': 'Acido azelaico',
         'lenitivi': 'Centella e pantenolo', 'ceramidi': 'Ceramidi', 'olio': 'Olio viso', 'altri': 'Altri attivi'}),
     'creme': ('Creme viso', 'creme', {
@@ -368,6 +370,9 @@ def sottotipo_di(tipo, p, tit, dneg, desc, att):
             return 'olio', '«olio» nel titolo'
         if att:
             gruppo = SIERI_DA_ATTIVO.get(att[0]['id'])
+            # un siero col retinoide non è un'alternativa al retinolo, anche se il bakuchiol viene prima
+            if gruppo == 'alternative-retinolo' and any(a['id'] == 'retinoidi' for a in att):
+                gruppo = 'retinoidi'
             if gruppo:
                 return gruppo, f"attivo principale: {att[0]['id']} ({att[0]['fonte']})"
         # senza un attivo riconosciuto, i sieri per le macchie e la luminosità si riconoscono dal nome
@@ -438,13 +443,16 @@ NEL_TITOLO = {
     'azelaico': r'azelai|azelac|\baz\b', 'antimacchia': r'tranexam|\btxa\b|thiamidol|tiamidol|arbutin', 'ceramidi': r'ceramid',
     'peptidi': r'peptid|matrixyl|argirelin|collagen booster|pdrn', 'pantenolo': r'pantenol|panthenol|\bb5\b|pantothenic', 'centella': r'centella|\bcica\b|madeca|cicaplast|cicalfate',
     'urea': r'\burea\b|ureadin', 'zinco': r'\bzinc', }
-SIERI_DA_ATTIVO = {'vitamina-c': 'vitamina-c', 'niacinamide': 'niacinamide', 'retinoidi': 'retinoidi', 'bakuchiol': 'retinoidi', 'peptidi': 'peptidi',
+SIERI_DA_ATTIVO = {'vitamina-c': 'vitamina-c', 'niacinamide': 'niacinamide', 'retinoidi': 'retinoidi', 'bakuchiol': 'alternative-retinolo', 'peptidi': 'peptidi',
                    'ialuronico': 'ialuronico', 'salicilico': 'acidi', 'aha-pha': 'acidi', 'antimacchia': 'antimacchia', 'azelaico': 'azelaico',
                    'centella': 'lenitivi', 'pantenolo': 'lenitivi', 'ceramidi': 'ceramidi', 'urea': 'altri', 'zinco': 'altri'}
 
 
-def attivi_chiave(p, scheda, tit, attivi_sito):
+def attivi_chiave(p, scheda, tit, attivi_sito, desc=''):
     """Gli attivi chiave in ordine d'importanza: [{id, fonte, perc?}]. Il primo è il principale."""
+    # il bakuchiol non è un retinoide (S1, 18/12/2026): «retinol alternative» nel titolo e «alternativa al retinolo» nella
+    # descrizione non fanno un retinoide (la regola è una sola, in inci.py)
+    tit_r = _SENZA_RETINOLO.sub(' ', tit)
     peso = {a['id']: a.get('peso', 1) for a in attivi_sito}
     gruppo_di = {n: a['id'] for a in attivi_sito for n in a['nomi']}
     perc = {}
@@ -461,10 +469,10 @@ def attivi_chiave(p, scheda, tit, attivi_sito):
         if i is not None:
             pos[g] = i
     out = []
-    for g in set(dati) | set(pos) | {g for g, rx in NEL_TITOLO.items() if re.search(rx, tit)}:
+    for g in set(dati) | set(pos) | {g for g, rx in NEL_TITOLO.items() if re.search(rx, tit_r if g == 'retinoidi' else tit)}:
         if g not in peso:
             continue
-        nominato = bool(re.search(NEL_TITOLO.get(g, r'$^'), tit))
+        nominato = bool(re.search(NEL_TITOLO.get(g, r'$^'), tit_r if g == 'retinoidi' else tit))
         if nominato:
             fonte, rango = 'nel titolo', 0
         elif g in perc:
@@ -474,6 +482,8 @@ def attivi_chiave(p, scheda, tit, attivi_sito):
         elif g in pos and g in DOSE_BASSA and pos[g] < riga + 6:
             fonte, rango = f'{pos[g] + 1}° nell\'INCI, sotto l\'1%', 3
         elif not inci and g in dati:
+            if g == 'retinoidi' and desc and not re.search(r'retin', _SENZA_RETINOLO.sub(' ', desc), re.I):
+                continue  # la scheda l'ha letto in «alternativa al retinolo»: si rifà giusta al prossimo giro delle schede
             fonte, rango = 'nella descrizione', 4
         else:
             continue  # una traccia in fondo all'INCI non è un attivo chiave
@@ -533,7 +543,7 @@ def classifica(prodotti, schede, feed, attivi_sito):
         s = schede.get(p['id'], {})
         tit, dneg, desc, cat = testi(p, s, feed)
         tipo, sotto, perche_t = tipo_di(p, s, tit, dneg, desc, cat, cap_marche)
-        att = attivi_chiave(p, s, tit, attivi_sito) if tipo not in ('integratori', 'fuori') else []
+        att = attivi_chiave(p, s, tit, attivi_sito, desc) if tipo not in ('integratori', 'fuori') else []
         perche_s = None
         if sotto is None and tipo != 'fuori':
             sotto, perche_s = sottotipo_di(tipo, p, tit, dneg, desc, att)

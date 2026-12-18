@@ -30,6 +30,12 @@ CASI = [
     ('Uriage Hyseac 3 Regul+ Cica', ['AQUA', 'GLYCOLIC ACID'], 'crema', 'centella', False),
     ('COSRX Cica crema lenitiva 50 ml', None, 'crema', 'centella', True),       # senza INCI vale il nome
     ('Purito Centella Unscented Serum', ['WATER', 'CENTELLA ASIATICA EXTRACT'], 'siero', 'centella', True),
+    # il bakuchiol non è un retinoide (18/12/2026, S1): «alternativa al retinolo» dice che il retinolo non c'è (testi veri)
+    ("Avène Vitamin Activ Cg siero. Il bakuchiol, considerato un'alternativa vegetale al retinolo, corregge le rughe", None, 'siero', 'retinolo', False),
+    ('The Cure olio viso con bakuchiol, noto per le sue proprietà di retinolo naturale', None, 'siero', 'retinolo', False),
+    ('Medik8 Bakuchiol Peptides, per coloro che non possono utilizzare il retinolo, ad esempio durante la gravidanza', None, 'siero', 'retinolo', False),
+    ('Isdin crema contorno occhi con retinal e bakuchiol', None, 'contorno occhi', 'retinale', True),
+    ('Siero al retinolo 0,3% e bakuchiol', None, 'siero', 'retinolo', True),
 ]
 
 
