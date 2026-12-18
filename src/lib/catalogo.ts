@@ -7,10 +7,10 @@
 
 import { PRODUCTS, type Product } from './products';
 import { CATALOGO, type Modifica } from './dati';
-import { rispetta, inCategoria } from './indirizzo';
+import { rispetta, inCategoria, inElenco } from './indirizzo';
 import { tipologiaDi, type Tipologia } from './tipologie';
 
-export { rispetta, categoriaDi, inCategoria, indirizzo } from './indirizzo';
+export { rispetta, categoriaDi, inCategoria, inElenco, indirizzo } from './indirizzo';
 
 export type Prodotto = Product & { tag: string[]; tipologia?: Tipologia };
 
@@ -53,7 +53,7 @@ export const PRODOTTI: Prodotto[] = PRODUCTS.filter((p) => p.affiliateUrl !== '#
 export const prodottoPerId = (id: string) => PRODOTTI.find((p) => p.id === id);
 export const nelGruppo = (slug: string) => {
   const c = CATALOGO.categorie.find((x) => x.id === slug);
-  if (c) return PRODOTTI.filter((p) => inCategoria(p, c));
+  if (c) return PRODOTTI.filter((p) => inElenco(p, c));
   return PRODOTTI.filter((p) => p.tag.includes(slug));
 };
 
@@ -107,7 +107,7 @@ export function prodottiPerCategoria(b: ConBisogni, categoria: string, quanti = 
   const c = CATALOGO.categorie.find((x) => x.id === categoria);
   if (!c) return [];
   const delicato = eDelicato(b);
-  return PRODOTTI.filter((p) => inCategoria(p, c) && !p.sottoEsame)
+  return PRODOTTI.filter((p) => inElenco(p, c) && !p.sottoEsame)
     .filter((p) => (delicato ? delicatoPer(p, b.id!) !== undefined : !(b.bisogni.pelle?.includes('sensibile') && p.sensitiveSafe === false)))
     .map((p) => ({ p, v: voto(p, b) + (delicato ? delicatoPer(p, b.id!)! : 0) }))
     .filter((x) => (delicato ? voto(x.p, b) >= 1 || delicatoPer(x.p, b.id!)! >= 4 : x.v >= 2))

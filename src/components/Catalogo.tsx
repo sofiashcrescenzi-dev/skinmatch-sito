@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { CATALOGO, ATTIVI, conAttivo } from '@/lib/dati';
 import IconaAttivo from '@/components/IconaAttivo';
 
-import { PRODOTTI, inCategoria, type Prodotto } from '@/lib/catalogo';
+import { PRODOTTI, inElenco, type Prodotto } from '@/lib/catalogo';
 import { SENZA, type Senza } from '@/lib/products';
 import SchedaProdotto from '@/components/SchedaProdotto';
 import Icona from '@/components/Icona';
@@ -172,7 +172,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
   const tipoCat = cat ? TIPO_DI_CATEGORIA[cat.id] || '' : '';
   // ogni filtro, da solo: così ogni menu conta i prodotti tenendo conto degli altri filtri
   const regole: Record<string, (p: Prodotto) => boolean> = {
-    categoria: (p) => (cat ? inCategoria(p, cat) : !area || areaCat.includes(p.category)),
+    categoria: (p) => (cat ? inElenco(p, cat) : !area || areaCat.includes(p.category)),
     sottotipo: (p) => !f.sottotipo || (p.tipologia?.tipo === tipoCat && p.tipologia.sottotipo === f.sottotipo),
     // i solari: l'SPF dichiarato e i filtri letti nell'INCI (chi non ha l'INCI non ha il dato e non compare: mai indovinati)
     spf: (p) => !f.spf || p.tipologia?.spf === f.spf,
@@ -376,7 +376,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
               </button>
               {ORDINE_TIPOLOGIE.map((id) => {
                 const c = CATALOGO.categorie.find((x) => x.id === id);
-                const n = c ? contaTipologia((p) => inCategoria(p, c)) : 0;
+                const n = c ? contaTipologia((p) => inElenco(p, c)) : 0;
                 if (!c || !TIPOLOGIE[id] || !(n || f.categoria === id)) return null;
                 return (
                   <button key={id} type="button" className="tipologia" aria-pressed={f.categoria === id} title={c.nome} onClick={() => scegliTipologia(f.categoria === id ? '' : id)}>
