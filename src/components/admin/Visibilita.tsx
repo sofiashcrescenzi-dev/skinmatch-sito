@@ -21,7 +21,7 @@ type Punto = { t: string; impressioni: number; clic: number };
 type Sitemap = { indirizzo: string; inviata: string | null; letta: string | null; in_attesa: boolean; errori: number; avvisi: number; indirizzi: number | null };
 type Dati = {
   collegato: boolean; errore?: string; chiave?: string; da?: string; a?: string; giorni?: number; aggiornato?: string;
-  totali?: Somma; prima?: Somma; serie?: Punto[]; ricerche?: Riga[]; pagine?: Riga[]; pagine_viste?: number; dispositivi?: Riga[]; sitemap?: Sitemap[];
+  totali?: Somma; prima?: Somma; prima_parole?: string | null; serie?: Punto[]; ricerche?: Riga[]; pagine?: Riga[]; pagine_viste?: number; dispositivi?: Riga[]; sitemap?: Sitemap[];
 };
 
 const NOMI_DISPOSITIVO: Record<string, string> = { MOBILE: 'Telefono', DESKTOP: 'Computer', TABLET: 'Tablet' };
@@ -37,8 +37,8 @@ function etichetta(t: string, giorni: number, lunga = false) {
   return giorni <= 7 ? `${d.toLocaleDateString('it-IT', { weekday: 'short', timeZone: 'UTC' })}\n${d.getUTCDate()}` : d.toLocaleDateString('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 }
 
-function Confronto({ ora, prima, tipo, giorni }: { ora: number | null; prima: number | null; tipo: 'numero' | 'ctr' | 'posizione'; giorni: number }) {
-  const dopo = <span className="vis-prima">{sulPrima(giorni)}</span>;
+function Confronto({ ora, prima, tipo, giorni, parole }: { ora: number | null; prima: number | null; tipo: 'numero' | 'ctr' | 'posizione'; giorni: number; parole?: string | null }) {
+  const dopo = <span className="vis-prima">{parole || sulPrima(giorni)}</span>;
   if (ora == null || prima == null) return <span className="vis-delta">— {dopo}</span>;
   if (tipo === 'posizione') {
     const d = prima - ora;
@@ -121,10 +121,10 @@ export default function Visibilita() {
       {d && d.giorni !== 0 && t && p && (
         <>
           <div className="adm-numeri vis-numeri">
-            <div><span className="piccolo">Impressioni</span><b>{intero(t.impressioni)}</b><Confronto ora={t.impressioni} prima={p.impressioni} tipo="numero" giorni={giorni} /></div>
-            <div><span className="piccolo">Clic</span><b>{intero(t.clic)}</b><Confronto ora={t.clic} prima={p.clic} tipo="numero" giorni={giorni} /></div>
-            <div><span className="piccolo">CTR</span><b>{t.impressioni ? percento(t.ctr) : '—'}</b><Confronto ora={t.impressioni ? t.ctr : null} prima={p.impressioni ? p.ctr : null} tipo="ctr" giorni={giorni} /></div>
-            <div><span className="piccolo">Posizione media</span><b>{t.posizione == null ? '—' : decimale(t.posizione)}</b><Confronto ora={t.posizione} prima={p.posizione} tipo="posizione" giorni={giorni} /></div>
+            <div><span className="piccolo">Impressioni</span><b>{intero(t.impressioni)}</b><Confronto ora={t.impressioni} prima={p.impressioni} tipo="numero" giorni={giorni} parole={d.prima_parole} /></div>
+            <div><span className="piccolo">Clic</span><b>{intero(t.clic)}</b><Confronto ora={t.clic} prima={p.clic} tipo="numero" giorni={giorni} parole={d.prima_parole} /></div>
+            <div><span className="piccolo">CTR</span><b>{t.impressioni ? percento(t.ctr) : '—'}</b><Confronto ora={t.impressioni ? t.ctr : null} prima={p.impressioni ? p.ctr : null} tipo="ctr" giorni={giorni} parole={d.prima_parole} /></div>
+            <div><span className="piccolo">Posizione media</span><b>{t.posizione == null ? '—' : decimale(t.posizione)}</b><Confronto ora={t.posizione} prima={p.posizione} tipo="posizione" giorni={giorni} parole={d.prima_parole} /></div>
             <div><span className="piccolo">Pagine viste da Google</span><b>{intero(d.pagine_viste || 0)}</b><span className="vis-delta"><span className="vis-prima">con almeno un’impressione</span></span></div>
           </div>
 

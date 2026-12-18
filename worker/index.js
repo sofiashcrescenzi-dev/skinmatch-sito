@@ -407,7 +407,36 @@ function periodoAdmin(q, predefinito = 30) {
   if (!giornoValido(aGrezza)) return { errore: 'La data di fine del periodo non è valida: serve AAAA-MM-GG.' };
   if (!Number.isFinite(grezzo) || grezzo < 1 || grezzo > MAX_GIORNI) return { errore: `Il periodo va da 1 a ${MAX_GIORNI} giorni.` };
   const a = aGrezza > oggi ? oggi : aGrezza;
-  return { giorni: grezzo, da: piuGiorni(a, -(grezzo - 1)), a, mobile: false, ora: a >= oggi, chiave: `${grezzo}@${aGrezza}` };
+  const da = piuGiorni(a, -(grezzo - 1));
+  const c = q.get('c');
+  const prima = periodoPrima(c, da, a);
+  return { giorni: grezzo, da, a, mobile: false, ora: a >= oggi, chiave: `${grezzo}@${aGrezza}${prima ? `:${c}` : ''}`, prima };
+}
+// ⚠️ IL PERIODO DI CONFRONTO DEI MESI E DELL'ANNO (18/12/2026, voto p2 del PO: «Mese scorso confrontato col mese di
+// calendario prima», Sì; la stessa regola dell'admin di Agoranomos, scritta qui perché Skinmatch è separato).
+//   · Mese scorso, un mese intero → il mese intero prima (novembre → ottobre);
+//   · Questo mese, dal 1° a oggi → gli stessi giorni del mese prima (1-18/12 → 1-18/11; il 31/3 → fino a fine febbraio);
+//   · Quest'anno, dal 1/1 a oggi → l'anno prima fino allo stesso giorno (il 29/2 → il 28/2).
+// 7, 30, 90 giorni e Su misura: gli stessi giorni subito prima, come prima. Torna anche le parole per la pagina.
+const MESI_IT = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+function periodoPrima(c, da, a) {
+  if (!da || !a || (c !== 'mese' && c !== 'anno')) return null;
+  const [Y, M, D] = a.split('-').map(Number);
+  const ultimo = (y, m) => new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+  const g2 = (x) => String(x).padStart(2, '0');
+  const tieni = (y, m, d) => Math.min(d, Number(ultimo(y, m).slice(8, 10)));
+  if (c === 'anno') {
+    if (da !== `${Y}-01-01`) return null;
+    return { da: `${Y - 1}-01-01`, a: `${Y - 1}-${g2(M)}-${g2(tieni(Y - 1, M, D))}`, parole: `sullo stesso periodo del ${Y - 1}` };
+  }
+  if (da !== `${a.slice(0, 8)}01`) return null;
+  const Mp = M === 1 ? 12 : M - 1, Yp = M === 1 ? Y - 1 : Y;
+  const intero = a === ultimo(Y, M);
+  const mese = `${MESI_IT[Mp - 1]} ${Yp}`;
+  return {
+    da: `${Yp}-${g2(Mp)}-01`, a: intero ? ultimo(Yp, Mp) : `${Yp}-${g2(Mp)}-${g2(tieni(Yp, Mp, D))}`,
+    parole: intero ? `su ${mese}` : `sugli stessi giorni di ${mese}`,
+  };
 }
 
 // ── VISIBILITÀ SU GOOGLE (15/11/2026, Federico: «una dashboard ben fatta sull'admin … visibilità 24h 7gg 30gg») ──
@@ -478,16 +507,22 @@ async function visibilita(env, per) {
   const n = Math.round((Date.parse(`${fine}T12:00:00Z`) - Date.parse(`${da}T12:00:00Z`)) / 864e5) + 1;
   Object.assign(out, { da, a: fine, giorni: n });
   const base = { startDate: da, endDate: fine, dataState: 'all', rowLimit: 25000 };
+  // il periodo del confronto: gli stessi giorni subito prima, o (voto p2, 18/12/2026) il mese prima, gli stessi giorni del
+  // mese prima, l'anno prima fino allo stesso giorno. Se in California è ancora ieri, il confronto finisce un giorno prima.
+  const corto = per.prima ? Math.round((Date.parse(`${per.a}T12:00:00Z`) - Date.parse(`${fine}T12:00:00Z`)) / 864e5) : 0;
+  const pDa = per.prima ? per.prima.da : piuGiorni(da, -n);
+  const pA = per.prima ? piuGiorni(per.prima.a, -corto) : piuGiorni(da, -1);
+  out.prima_parole = per.prima ? per.prima.parole : null;
   const [giorni, q, p, d] = await Promise.all([
-    // gli stessi giorni subito prima, per il confronto: una lettura sola da da-n a fine
-    gsc(env, '/searchAnalytics/query', { ...base, startDate: piuGiorni(da, -n), dimensions: ['date'] }),
+    // il periodo del confronto e quello scelto in una lettura sola, da pDa a fine
+    gsc(env, '/searchAnalytics/query', { ...base, startDate: pDa < da ? pDa : da, dimensions: ['date'] }),
     gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['query'], rowLimit: 100 }),
     gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['page'] }),
     gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['device'] }),
   ]);
   const righe = giorni.rows || [];
   out.totali = somma(righe.filter((r) => r.keys[0] >= da));
-  out.prima = somma(righe.filter((r) => r.keys[0] < da));
+  out.prima = somma(righe.filter((r) => r.keys[0] >= pDa && r.keys[0] <= pA));
   const perGiorno = new Map(righe.map((r) => [r.keys[0], r]));
   out.serie = Array.from({ length: n }, (_, i) => { const g = piuGiorni(da, i), r = perGiorno.get(g); return { t: g, impressioni: r?.impressions || 0, clic: r?.clicks || 0 }; });
   out.ricerche = perChiave(q.rows || [], 0);

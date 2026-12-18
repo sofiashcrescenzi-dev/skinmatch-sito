@@ -94,7 +94,11 @@ export function scegliPeriodo(scelta: SceltaPeriodo, oggi = oggiUtc()): Periodo 
   const date = dateDette(da, a, oggi);
   const etichetta = k === 'mese' ? 'questo mese' : k === 'mesePrima' ? nomeMese(da) : k === 'anno' ? 'quest’anno' : date;
   const nel = k === 'mese' ? 'questo mese' : k === 'mesePrima' ? `a ${nomeMese(da)}` : k === 'anno' ? 'quest’anno' : date;
-  return { k, giorni, da, a, mobile: false, ora: a >= oggi, q: `giorni=${giorni}&a=${a}`, chiave: `${giorni}@${a}`, etichetta, nel, date };
+  // ⚠️ IL CONFRONTO DEI MESI E DELL'ANNO (18/12/2026, voto p2 del PO, come su Agoranomos): Mese scorso e Questo mese si
+  // confrontano col mese di calendario prima (intero, o gli stessi giorni), Quest'anno con l'anno prima fino allo stesso
+  // giorno. Lo decide il Worker (periodoPrima); la pagina gli dice solo che tipo di periodo è, con `c`.
+  const c = k === 'mese' || k === 'mesePrima' ? 'mese' : k === 'anno' ? 'anno' : null;
+  return { k, giorni, da, a, mobile: false, ora: a >= oggi, q: `giorni=${giorni}&a=${a}${c ? `&c=${c}` : ''}`, chiave: `${giorni}@${a}${c ? `:${c}` : ''}`, etichetta, nel, date };
 }
 
 // Il periodo sempre valido: se la scelta non va, i 30 giorni di partenza.
