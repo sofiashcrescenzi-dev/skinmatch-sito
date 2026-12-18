@@ -81,8 +81,8 @@ export default async function IncrocioPage({ params }: { params: Promise<{ id: s
       <section className="carta pila in-breve" style={{ ['--gap' as string]: '12px' }}>
         <h2 className="titolo-3">In breve</h2>
         <p style={{ maxWidth: '68ch' }}>
-          Per {PER[id]} ci sono {x.prodotti.length} prodotti{prezzi.length ? `, da ${euro(Math.min(...prezzi))}` : ''}.
-          {breve.tipi.length > 1 && <> I più presenti: {elenco(breve.tipi.slice(0, 3).map((t) => `${t.nome.toLowerCase()} (${t.n})`))}.</>}
+          Qui ci sono {x.prodotti.length} prodotti scelti per {PER[id]}{prezzi.length ? `, da ${euro(Math.min(...prezzi))}` : ''}.
+          {breve.tipi.length > 1 && <> I tipi più presenti: {elenco(breve.tipi.slice(0, 3).map((t) => `${t.nome.toLowerCase()} (${t.n})`))}.</>}
           {breve.frequenti.length > 0 && <> Gli attivi che tornano più spesso: {elenco(breve.frequenti)}.</>}
         </p>
         {breve.tipi.length > 1 && (
