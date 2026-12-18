@@ -6,6 +6,7 @@ import { BIOTIPI } from '@/lib/dati';
 import Icona, { type NomeIcona } from '@/components/Icona';
 import { fonteDalSubid } from '@/lib/subid';
 import { useApi } from './base';
+import type { Periodo } from '@/lib/periodo';
 import { Barre } from './grafici';
 
 // QUANTI CI VEDONO, QUANTI ARRIVANO, QUANTI FANNO IL TEST, QUANTI COMPRANO (24/11/2026, Federico: «voglio che lo adegui anche
@@ -69,14 +70,13 @@ const circa = (x: number) => (x > 0 && x < 1 ? '<1' : n(x));
 const pct = (a: number, b: number | null | undefined) => (b ? Math.round((a / b) * 1000) / 10 : null);
 const pc = (x: number | null) => (x == null ? '—' : `${x.toLocaleString('it-IT', { maximumFractionDigits: 1 })}%`);
 
-export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; vendite: Vendita[]; giorni: number }) {
+export default function Percorso({ righe, vendite, per }: { righe: Riga[]; vendite: Vendita[]; per: Periodo }) {
   const [aperta, setAperta] = useState<string | null>(null);
-  const google = useApi<{ collegato: boolean; totali?: { impressioni: number } }>(`/api/admin/google?periodo=${giorni <= 7 ? '7g' : '30g'}`);
-  const ia = useApi<{ perRobot: { tipo: string; n: number }[] }>(`/api/admin/ia?periodo=${giorni}g`);
+  const google = useApi<{ collegato: boolean; totali?: { impressioni: number } }>(`/api/admin/google?${per.q}`);
+  const ia = useApi<{ perRobot: { tipo: string; n: number }[] }>(`/api/admin/ia?${per.q}`);
   const wavly = useApi<Wavly>('/api/admin/wavly');
   // ripiego: i numeri che i script del Mac scrivono in D1 (admin › Social), per le reti che Wavly non ha (TikTok)
   const proprio = useApi<{ profili: { piattaforma: string }[]; video: { piattaforma: string; creato: string; visualizzazioni: number | null }[] }>('/api/admin/social-numeri');
-  const daISO = new Date(Date.now() - giorni * 864e5).toISOString().slice(0, 10);
   // le visualizzazioni dei post pubblicati nel periodo (non «le visualizzazioni del periodo»: la rete le dà per post, da
   // sempre). null = non lo misuriamo: rete non collegata in Wavly, Wavly che non risponde, nessun post coi numeri.
   const vedeSocial = (rete: string): number | null => {
@@ -84,7 +84,7 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
       if (!profili || !post || !profili.some((p) => p.piattaforma === rete)) return null;
       const suoi = post.filter((p) => p.piattaforma === rete && p.visualizzazioni != null);
       if (!suoi.length) return null;
-      return suoi.filter((p) => String(p.creato).slice(0, 10) >= daISO).reduce((t, p) => t + (p.visualizzazioni || 0), 0);
+      return suoi.filter((p) => String(p.creato).slice(0, 10) >= per.da && String(p.creato).slice(0, 10) <= per.a).reduce((t, p) => t + (p.visualizzazioni || 0), 0);
     };
     return da(wavly.dati?.profili, wavly.dati?.post) ?? da(proprio.dati?.profili, proprio.dati?.video);
   };
@@ -157,7 +157,7 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
   const nonMisurato = 'non lo misuriamo';
   const vedeTotale = [vedeGoogle, vedeTikTok, vedeYoutube, vedeInstagram, vedeIa].reduce((t: number, x) => t + (x || 0), 0);
   const senzaNumero = [['Google', vedeGoogle], ['TikTok', vedeTikTok], ['YouTube', vedeYoutube], ['Instagram', vedeInstagram]].filter(([, v]) => v == null).map(([k]) => k as string);
-  const socialSotto = (v: number | null, nome: string) => v != null ? `post pubblicati negli ultimi ${giorni} giorni (Wavly o admin › Social)` : wavly.errore ? 'Wavly non risponde' : `${nonMisurato}: nessun numero da ${nome}`;
+  const socialSotto = (v: number | null, nome: string) => v != null ? `post pubblicati ${per.nel} (Wavly o admin › Social)` : wavly.errore ? 'Wavly non risponde' : `${nonMisurato}: nessun numero da ${nome}`;
   const barraVede = (k: string, nome: string, v: number | null, colore: string, sotto: string) => ({ k, nome, valore: v || 0, colore, testo: v == null ? nonMisurato : undefined, sotto });
   // il diretto, scomposto: arrivi per famiglia e pagina d'ingresso del diretto rimasto
   const perFamiglia: Record<string, number> = {};
@@ -170,7 +170,7 @@ export default function Percorso({ righe, vendite, giorni }: { righe: Riga[]; ve
   return (
     <section className="pila" style={{ ['--gap' as string]: '12px' }}>
       <h2 className="titolo-2">Quanti ci vedono, quanti arrivano, quanti fanno il test, quanti comprano</h2>
-      <p className="piccolo" style={{ margin: 0 }}>Google, i social e gli assistenti per chi ci vede; il nostro conteggio senza cookie per chi arriva, fa il test e clicca; le reti di affiliazione per chi compra. Ultimi {giorni} giorni.</p>
+      <p className="piccolo" style={{ margin: 0 }}>Google, i social e gli assistenti per chi ci vede; il nostro conteggio senza cookie per chi arriva, fa il test e clicca; le reti di affiliazione per chi compra. {per.etichetta.charAt(0).toUpperCase() + per.etichetta.slice(1)}.</p>
       <div className="riga-chip" role="tablist" aria-label="Il percorso di una fonte">
         <button type="button" role="tab" className="chip" aria-pressed={aperta === null} aria-selected={aperta === null} onClick={() => setAperta(null)}>Tutte le fonti</button>
         {LINGUETTE.map((l) => (

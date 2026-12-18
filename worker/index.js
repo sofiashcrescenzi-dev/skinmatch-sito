@@ -386,12 +386,38 @@ async function accesso(req, env, { tutti = false } = {}) {
 }
 
 // ── 3. le API dell'admin ──────────────────────────────────────────────────────
+// ── IL PERIODO DELL'ADMIN (18/12/2026, il PO: «filtri di tempo strutturati come mese corrente, mese precedente, full
+// year [...] da fare anche su skinmatch, e ti direi togli i filtri 24h») ──────────────────────────────────────────────────
+// La pagina (src/lib/periodo.ts) manda `giorni=N` per gli ultimi N giorni compreso oggi, o `giorni=N&a=AAAA-MM-GG` per N
+// giorni che finiscono il giorno `a` (Questo mese, Mese scorso, Quest'anno, Su misura). Giorni UTC, come le tabelle.
+// Ogni lettura ha ora anche il limite alto (`giorno <= a`): novembre non deve contare le visite di dicembre.
+// `chiave` torna nella risposta, così la pagina riconosce la risposta del periodo che ha chiesto.
+const MAX_GIORNI = 366;
+const giornoValido = (g) => typeof g === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(g) && new Date(`${g}T00:00:00Z`).toISOString().slice(0, 10) === g;
+function periodoAdmin(q, predefinito = 30) {
+  const oggi = new Date().toISOString().slice(0, 10);
+  const aGrezza = q.get('a');
+  // i vecchi indirizzi (?periodo=7g) valgono ancora: una pagina aperta prima dell'aggiornamento non si rompe
+  const vecchio = { '7g': 7, '30g': 30, '90g': 90 }[q.get('periodo')];
+  const grezzo = parseInt(q.get('giorni') || String(vecchio || predefinito), 10);
+  if (!aGrezza) {
+    const giorni = Math.min(MAX_GIORNI, Math.max(1, Number.isFinite(grezzo) ? grezzo : predefinito));
+    return { giorni, da: piuGiorni(oggi, -(giorni - 1)), a: oggi, mobile: true, ora: true, chiave: String(giorni) };
+  }
+  if (!giornoValido(aGrezza)) return { errore: 'La data di fine del periodo non è valida: serve AAAA-MM-GG.' };
+  if (!Number.isFinite(grezzo) || grezzo < 1 || grezzo > MAX_GIORNI) return { errore: `Il periodo va da 1 a ${MAX_GIORNI} giorni.` };
+  const a = aGrezza > oggi ? oggi : aGrezza;
+  return { giorni: grezzo, da: piuGiorni(a, -(grezzo - 1)), a, mobile: false, ora: a >= oggi, chiave: `${grezzo}@${aGrezza}` };
+}
+
 // ── VISIBILITÀ SU GOOGLE (15/11/2026, Federico: «una dashboard ben fatta sull'admin … visibilità 24h 7gg 30gg») ──
 // Il Worker legge Search Console in diretta con l'account di servizio di Skinmatch (skinmatch123@gmail.com, niente
 // di Agoranomos): la chiave è il segreto GSC_CHIAVE del Worker (wrangler secret put), mai nel codice. Solo lettura.
-// Le date di Search Console sono in ora del Pacifico; le 24 ore sono le ultime 24 ore con i dati orari (hourly_all),
-// 7 e 30 giorni sono giorni interi fino a oggi (dataState all, i dati freschi compresi). Ogni periodo ha il suo
-// confronto col periodo prima. La risposta resta in cache 30 minuti («Aggiorna» la rifà).
+// Le date di Search Console sono in ora del Pacifico; i periodi sono giorni interi (dataState all, i dati freschi
+// compresi). Ogni periodo ha il suo confronto con gli stessi giorni subito prima. Cache 30 minuti («Aggiorna» la rifà).
+// ⚠️ NIENTE PIÙ 24 ORE (18/12/2026, il PO: «togli i filtri 24h»): il ramo coi dati orari (hourly_all) è tolto.
+// Gli ultimi N giorni finiscono oggi in ora del Pacifico, come prima; un periodo di calendario finisce il giorno `a`, o
+// oggi in ora del Pacifico se `a` è già oggi in UTC ma non ancora in California (nelle prime ore del mattino in Italia).
 const SITO_GSC = 'sc-domain:skinmatch.it';
 const API_GSC = `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(SITO_GSC)}`;
 let gettoneGoogle = null;
@@ -437,41 +463,24 @@ function perChiave(righe, i, n = 25) {
   for (const r of righe) { const k = r.keys[i]; if (!m.has(k)) m.set(k, []); m.get(k).push(r); }
   return [...m].map(([k, rr]) => ({ k, ...somma(rr) })).sort((a, b) => b.impressioni - a.impressioni || b.clic - a.clic).slice(0, n);
 }
-async function visibilita(env, periodo) {
+async function visibilita(env, per) {
   const oggiPT = giornoPT();
   const sitemap = (await gsc(env, '/sitemaps')).sitemap || [];
-  const out = { periodo, aggiornato: new Date().toISOString(), sitemap: sitemap.map((x) => ({
+  const out = { chiave: per.chiave, aggiornato: new Date().toISOString(), sitemap: sitemap.map((x) => ({
     indirizzo: x.path, inviata: x.lastSubmitted || null, letta: x.lastDownloaded || null, in_attesa: !!x.isPending,
     errori: +x.errors || 0, avvisi: +x.warnings || 0, indirizzi: (x.contents || []).reduce((t, c) => t + (+c.submitted || 0), 0) || null,
   })) };
-  if (periodo === '24h') {
-    const base = { startDate: piuGiorni(oggiPT, -3), endDate: oggiPT, dataState: 'hourly_all', rowLimit: 25000 };
-    const [ore, oreQ, oreP, oreD] = await Promise.all([
-      gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['hour'] }),
-      gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['hour', 'query'] }),
-      gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['hour', 'page'] }),
-      gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['hour', 'device'] }),
-    ]);
-    const adesso = Date.now(), dentro = (r, da, a) => { const t = Date.parse(r.keys[0]); return t > adesso - a * 36e5 && t <= adesso - da * 36e5; };
-    const ultime = (d) => (d.rows || []).filter((r) => dentro(r, 0, 24));
-    out.totali = somma(ultime(ore));
-    out.prima = somma((ore.rows || []).filter((r) => dentro(r, 24, 48)));
-    const perOra = new Map((ore.rows || []).map((r) => [Math.floor(Date.parse(r.keys[0]) / 36e5), r]));
-    const ultimaOra = Math.floor(adesso / 36e5);
-    out.serie = Array.from({ length: 24 }, (_, i) => {
-      const h = ultimaOra - 23 + i, r = perOra.get(h);
-      return { t: new Date(h * 36e5).toISOString(), impressioni: r?.impressions || 0, clic: r?.clicks || 0 };
-    });
-    out.ricerche = perChiave(ultime(oreQ), 1);
-    out.pagine = perChiave(ultime(oreP), 1);
-    out.pagine_viste = new Set(ultime(oreP).filter((r) => r.impressions > 0).map((r) => r.keys[1])).size;
-    out.dispositivi = perChiave(ultime(oreD), 1, 5);
-    return out;
-  }
-  const n = periodo === '7g' ? 7 : 30, da = piuGiorni(oggiPT, -(n - 1));
-  const base = { startDate: da, endDate: oggiPT, dataState: 'all', rowLimit: 25000 };
+  // i giorni letti: gli ultimi N fino a oggi (ora del Pacifico), o da `da` ad `a` senza andare oltre oggi in California
+  const fine = per.a < oggiPT ? per.a : oggiPT;
+  const da = per.mobile ? piuGiorni(oggiPT, -(per.giorni - 1)) : per.da;
+  const vuoto = { impressioni: 0, clic: 0, ctr: 0, posizione: null };
+  if (fine < da) return { ...out, da, a: fine, giorni: 0, totali: vuoto, prima: vuoto, serie: [], ricerche: [], pagine: [], pagine_viste: 0, dispositivi: [] };
+  const n = Math.round((Date.parse(`${fine}T12:00:00Z`) - Date.parse(`${da}T12:00:00Z`)) / 864e5) + 1;
+  Object.assign(out, { da, a: fine, giorni: n });
+  const base = { startDate: da, endDate: fine, dataState: 'all', rowLimit: 25000 };
   const [giorni, q, p, d] = await Promise.all([
-    gsc(env, '/searchAnalytics/query', { ...base, startDate: piuGiorni(oggiPT, -(2 * n - 1)), dimensions: ['date'] }),
+    // gli stessi giorni subito prima, per il confronto: una lettura sola da da-n a fine
+    gsc(env, '/searchAnalytics/query', { ...base, startDate: piuGiorni(da, -n), dimensions: ['date'] }),
     gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['query'], rowLimit: 100 }),
     gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['page'] }),
     gsc(env, '/searchAnalytics/query', { ...base, dimensions: ['device'] }),
@@ -533,50 +542,59 @@ async function admin(req, env, url, email, ctx) {
   if (via === 'facebook-collega' && req.method === 'POST') return collegaFacebook(env, email);
 
   if (via === 'google') {
-    const periodo = ['24h', '7g', '30g'].includes(q.get('periodo')) ? q.get('periodo') : '7g';
-    if (!env.GSC_CHIAVE) return json({ collegato: false });
-    // la cache sta sotto /api/admin/, dove ogni richiesta da fuori passa da Access: nessuno la legge senza entrare
-    const chiave = new Request(`https://skinmatch.it/api/admin/__cache/google/${periodo}`);
+    const per = periodoAdmin(q, 7);
+    if (per.errore) return json({ errore: per.errore }, 400);
+    if (!env.GSC_CHIAVE) return json({ collegato: false, chiave: per.chiave });
+    // la cache sta sotto /api/admin/, dove ogni richiesta da fuori passa da Access: nessuno la legge senza entrare.
+    // Nella chiave ci sono i giorni e la fine (`per.a`, che per gli ultimi N giorni è oggi): «mese scorso» e «30 giorni»
+    // non si scambiano la risposta, e gli ultimi 7 giorni di ieri non valgono oggi.
+    const chiave = new Request(`https://skinmatch.it/api/admin/__cache/google/${per.chiave}/${per.a}`);
     const cache = caches.default;
     if (q.get('aggiorna') !== '1') { const c = await cache.match(chiave); if (c) return json(await c.json()); }
     try {
-      const dati = { collegato: true, ...(await visibilita(env, periodo)) };
+      const dati = { collegato: true, ...(await visibilita(env, per)) };
       await cache.put(chiave, new Response(JSON.stringify(dati), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=1800' } }));
       return json(dati);
     } catch (e) {
-      return json({ collegato: true, errore: String(e.message || e).slice(0, 300) }, 502);
+      return json({ collegato: true, chiave: per.chiave, errore: String(e.message || e).slice(0, 300) }, 502);
     }
   }
 
   if (via === 'ia') {
     // GLI ASSISTENTI (19/11/2026): le visite dei robot delle IA (ia_visite, contate dal Worker) e le chiamate al server MCP
-    const giorni = { '7g': 7, '30g': 30, '90g': 90 }[q.get('periodo')] || 30;
-    const da = new Date(Date.now() - giorni * 864e5).toISOString().slice(0, 10);
+    // dal 18/12/2026 il periodo dell'admin (periodoAdmin): N giorni compreso l'ultimo, e il limite alto `giorno <= a`.
+    // Prima i 30 giorni partivano da adesso meno 30 giorni, cioè 31 giorni di calendario: ora sono 30, come il Traffico.
+    const per = periodoAdmin(q);
+    if (per.errore) return json({ errore: per.errore }, 400);
+    const { giorni, da, a } = per;
     const vuoto = () => [];
     const [perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande, motoriGiorni, motoriSezioni] = await Promise.all([
-      tutti("SELECT robot, tipo, SUM(n) AS n FROM ia_visite WHERE giorno >= ?1 AND tipo <> 'motore' GROUP BY robot, tipo ORDER BY n DESC", da).catch(vuoto),
-      tutti("SELECT sezione, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 AND tipo <> 'motore' GROUP BY sezione ORDER BY citazioni DESC, tutte DESC", da).catch(vuoto),
-      tutti("SELECT giorno, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(CASE WHEN tipo <> 'utente' THEN n ELSE 0 END) AS letture FROM ia_visite WHERE giorno >= ?1 AND tipo <> 'motore' GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
-      tutti("SELECT strumento, SUM(n) AS n FROM mcp_chiamate WHERE giorno >= ?1 AND strumento <> 'initialize' GROUP BY strumento ORDER BY n DESC", da).catch(vuoto),
-      tutti("SELECT giorno, SUM(CASE WHEN strumento = 'initialize' THEN n ELSE 0 END) AS collegamenti, SUM(CASE WHEN strumento <> 'initialize' THEN n ELSE 0 END) AS chiamate FROM mcp_chiamate WHERE giorno >= ?1 GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
+      tutti("SELECT robot, tipo, SUM(n) AS n FROM ia_visite WHERE giorno >= ?1 AND giorno <= ?2 AND tipo <> 'motore' GROUP BY robot, tipo ORDER BY n DESC", da, a).catch(vuoto),
+      tutti("SELECT sezione, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 AND giorno <= ?2 AND tipo <> 'motore' GROUP BY sezione ORDER BY citazioni DESC, tutte DESC", da, a).catch(vuoto),
+      tutti("SELECT giorno, SUM(CASE WHEN tipo = 'utente' THEN n ELSE 0 END) AS citazioni, SUM(CASE WHEN tipo <> 'utente' THEN n ELSE 0 END) AS letture FROM ia_visite WHERE giorno >= ?1 AND giorno <= ?2 AND tipo <> 'motore' GROUP BY giorno ORDER BY giorno", da, a).catch(vuoto),
+      tutti("SELECT strumento, SUM(n) AS n FROM mcp_chiamate WHERE giorno >= ?1 AND giorno <= ?2 AND strumento <> 'initialize' GROUP BY strumento ORDER BY n DESC", da, a).catch(vuoto),
+      tutti("SELECT giorno, SUM(CASE WHEN strumento = 'initialize' THEN n ELSE 0 END) AS collegamenti, SUM(CASE WHEN strumento <> 'initialize' THEN n ELSE 0 END) AS chiamate FROM mcp_chiamate WHERE giorno >= ?1 AND giorno <= ?2 GROUP BY giorno ORDER BY giorno", da, a).catch(vuoto),
       // cosa chiedono (13/12/2026): i valori più frequenti per strumento e campo; prima del deploy la tabella può non esserci
-      tutti('SELECT strumento, campo, valore, SUM(n) AS n FROM mcp_domande WHERE giorno >= ?1 GROUP BY strumento, campo, valore ORDER BY n DESC LIMIT 400', da).catch(vuoto),
+      tutti('SELECT strumento, campo, valore, SUM(n) AS n FROM mcp_domande WHERE giorno >= ?1 AND giorno <= ?2 GROUP BY strumento, campo, valore ORDER BY n DESC LIMIT 400', da, a).catch(vuoto),
       // Google e Bing (14/12/2026), a parte dagli assistenti: giorno per giorno e le sezioni che leggono di più
-      tutti("SELECT giorno, SUM(CASE WHEN robot = 'Google' THEN n ELSE 0 END) AS google, SUM(CASE WHEN robot = 'Bing' THEN n ELSE 0 END) AS bing FROM ia_visite WHERE giorno >= ?1 AND tipo = 'motore' GROUP BY giorno ORDER BY giorno", da).catch(vuoto),
-      tutti("SELECT sezione, SUM(CASE WHEN robot = 'Google' THEN n ELSE 0 END) AS google, SUM(CASE WHEN robot = 'Bing' THEN n ELSE 0 END) AS bing, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 AND tipo = 'motore' GROUP BY sezione ORDER BY tutte DESC LIMIT 15", da).catch(vuoto),
+      tutti("SELECT giorno, SUM(CASE WHEN robot = 'Google' THEN n ELSE 0 END) AS google, SUM(CASE WHEN robot = 'Bing' THEN n ELSE 0 END) AS bing FROM ia_visite WHERE giorno >= ?1 AND giorno <= ?2 AND tipo = 'motore' GROUP BY giorno ORDER BY giorno", da, a).catch(vuoto),
+      tutti("SELECT sezione, SUM(CASE WHEN robot = 'Google' THEN n ELSE 0 END) AS google, SUM(CASE WHEN robot = 'Bing' THEN n ELSE 0 END) AS bing, SUM(n) AS tutte FROM ia_visite WHERE giorno >= ?1 AND giorno <= ?2 AND tipo = 'motore' GROUP BY sezione ORDER BY tutte DESC LIMIT 15", da, a).catch(vuoto),
     ]);
-    return json({ giorni, da, perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande, motoriGiorni, motoriSezioni });
+    return json({ giorni, da, a, chiave: per.chiave, perRobot, perSezione, perGiorno, mcpStrumenti, mcpGiorni, mcpDomande, motoriGiorni, motoriSezioni });
   }
 
   if (via === 'traffico') {
-    const giorni = Math.min(365, Math.max(1, +q.get('giorni') || 30));
-    const da = new Date(Date.now() - (giorni - 1) * 864e5).toISOString().slice(0, 10);
-    const righe = await tutti('SELECT giorno, tipo, chiave, n FROM eventi_giorno WHERE giorno >= ?1 ORDER BY giorno', da);
-    const vendite = await tutti('SELECT id, rete, negozio, data, importo, commissione, stato, subid FROM vendite WHERE data >= ?1 ORDER BY data DESC LIMIT 200', da);
+    // il periodo dell'admin (periodoAdmin, 18/12/2026): da `da` ad `a` compresi; prima finiva sempre oggi
+    const per = periodoAdmin(q);
+    if (per.errore) return json({ errore: per.errore }, 400);
+    const { giorni, da, a } = per;
+    const righe = await tutti('SELECT giorno, tipo, chiave, n FROM eventi_giorno WHERE giorno >= ?1 AND giorno <= ?2 ORDER BY giorno', da, a);
+    // `data` delle vendite è AAAA-MM-GG (scripts/admin/vendite.py), ma substr tiene anche una data con l'ora
+    const vendite = await tutti('SELECT id, rete, negozio, data, importo, commissione, stato, subid FROM vendite WHERE data >= ?1 AND substr(data, 1, 10) <= ?2 ORDER BY data DESC LIMIT 200', da, a);
     // ⚠️ I CLIC CONTATI DALLE RETI (4/12/2026, il PO: «sì, nell'admin di Skinmatch»): clic_reti, scritta ogni mattina da
     // scripts/admin/vendite.py (Awin, TradeTracker, Adtraction). Prima del primo giro la tabella può non esserci: [].
-    const clicReti = await tutti('SELECT rete, negozio, SUM(clic) AS clic, SUM(vendite) AS vendite, SUM(commissione) AS commissione FROM clic_reti WHERE giorno >= ?1 GROUP BY rete, negozio ORDER BY clic DESC LIMIT 100', da).catch(() => []);
-    return json({ da, giorni, righe, vendite, clicReti });
+    const clicReti = await tutti('SELECT rete, negozio, SUM(clic) AS clic, SUM(vendite) AS vendite, SUM(commissione) AS commissione FROM clic_reti WHERE giorno >= ?1 AND giorno <= ?2 GROUP BY rete, negozio ORDER BY clic DESC LIMIT 100', da, a).catch(() => []);
+    return json({ da, a, giorni, chiave: per.chiave, righe, vendite, clicReti });
   }
 
   if (via === 'documento') {

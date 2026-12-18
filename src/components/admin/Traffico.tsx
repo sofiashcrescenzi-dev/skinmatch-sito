@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { TEST, BIOTIPI } from '@/lib/dati';
 import { PRODOTTI, euro } from '@/lib/catalogo';
 import USCITI from '@/data/prodotti-usciti.json';
@@ -10,6 +10,8 @@ import Visibilita from './Visibilita';
 import AssistentiIA from './AssistentiIA';
 import Percorso from './Percorso';
 import { fonteDalSubid } from '@/lib/subid';
+import { giorniDelPeriodo } from '@/lib/periodo';
+import SceltaPeriodo, { usePeriodo } from './Periodo';
 
 // TRAFFICO E TEST FATTI (15/10/2026). I numeri vengono dai conteggi del sito (worker/index.js,
 // tabella eventi_giorno: niente dati personali) e dalle vendite che il Mac scarica ogni mattina
@@ -17,7 +19,7 @@ import { fonteDalSubid } from '@/lib/subid';
 type Riga = { giorno: string; tipo: string; chiave: string; n: number };
 type Vendita = { id: string; rete: string; negozio: string; data: string; importo: number; commissione: number; stato: string; subid: string };
 type ClicRete = { rete: string; negozio: string; clic: number; vendite: number; commissione: number };
-type Dati = { da: string; giorni: number; righe: Riga[]; vendite: Vendita[]; clicReti?: ClicRete[] };
+type Dati = { da: string; a?: string; giorni: number; chiave?: string; righe: Riga[]; vendite: Vendita[]; clicReti?: ClicRete[] };
 
 const somma = (r: Riga[], tipo: string) => r.filter((x) => x.tipo === tipo).reduce((s, x) => s + x.n, 0);
 const perChiave = (r: Riga[], tipo: string) => {
@@ -27,10 +29,10 @@ const perChiave = (r: Riga[], tipo: string) => {
 };
 
 // le colonne per giorno, col dato al passaggio (19/11/2026: components/admin/grafici.tsx, gemello di Agoranomos)
-function Colonne({ righe, tipo, giorni, da, nome = tipo, colore = 'var(--f4)' }: { righe: Riga[]; tipo: string; giorni: number; da: string; nome?: string; colore?: string }) {
-  const dati = Array.from({ length: giorni }, (_, i) => {
-    const g = new Date(new Date(da).getTime() + i * 864e5);
-    const k = g.toISOString().slice(0, 10);
+// dal 18/12/2026 i giorni sono quelli del periodo scelto, dal primo all'ultimo (anche novembre, o dal 3/12 al 15/12)
+function Colonne({ righe, tipo, giorni, nome = tipo, colore = 'var(--f4)' }: { righe: Riga[]; tipo: string; giorni: string[]; nome?: string; colore?: string }) {
+  const dati = giorni.map((k) => {
+    const g = new Date(`${k}T12:00:00Z`);
     return { k, etichetta: g.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' }), lunga: g.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' }),
       v: righe.filter((x) => x.tipo === tipo && x.giorno === k).reduce((s, x) => s + x.n, 0) };
   });
@@ -46,7 +48,6 @@ function Tabella({ titolo, righe, nome, colonna = 'Clic', link }: { titolo: stri
 const USCITI_ID = (USCITI as { usciti: Record<string, { brand?: string; name?: string; slug?: string }> }).usciti;
 const prodottoDi = (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? { nome: `${p.brand} · ${p.name}`, slug: p.slug } : USCITI_ID[id] ? { nome: `${USCITI_ID[id].brand} · ${USCITI_ID[id].name} (non più in catalogo)`, slug: USCITI_ID[id].slug } : null; };
 
-const GIORNI = [7, 30, 90];
 // le famiglie delle fonti (src/components/Arrivi.tsx, worker FONTI)
 const IA = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia']);
 const MOTORI = new Set(['google', 'bing', 'altro_motore']);
@@ -56,18 +57,20 @@ const NOMI_FONTE: Record<string, string> = { chatgpt: 'ChatGPT', perplexity: 'Pe
 // sono collegati con account di Skinmatch. Finché non c'è, la Dashboard dice cosa manca.
 type Cruscotto = { aggiornato?: string; search_console?: { clic: number; impressioni: number; posizione: number; indicizzate?: number; ricerche?: [string, number][]; pagine?: [string, number][] }; posthog?: { visitatori: number; pagine_viste: number; tempo_medio?: string } };
 export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' | 'ricerca' }) {
-  const [giorni, setGiorni] = useState(30);
-  const api = useApi<Dati>(`/api/admin/traffico?giorni=${giorni}`);
+  // il periodo (Periodo.tsx, dal 18/12/2026): lo stesso per Panoramica, Traffico e ricerche, Ricerche IA e Test fatti
+  const { per } = usePeriodo();
+  const api = useApi<Dati>(`/api/admin/traffico?${per.q}`);
+  // la risposta di un altro periodo non si mostra sotto il nome di questo (si aspetta quella giusta)
+  const giusti = api.dati && (api.dati.chiave == null || api.dati.chiave === per.chiave) ? api.dati : null;
+  const giorni = giorniDelPeriodo(per);
   const cruscotto = useApi<{ ultimo: { dati: Cruscotto } | null }>(vista === 'traffico' ? '/api/admin/documento?tipo=cruscotto' : null);
   // gli iscritti di Il mio Skinmatch, per la Dashboard (5/12/2026: «dentro più numeri possibili»)
   const wavly = useApi<{ aggiornato: string; profili: { piattaforma: string; follower: number | null }[]; post: { visualizzazioni: number | null }[] }>(vista === 'traffico' ? '/api/admin/wavly' : null);
   const conto = useApi<{ numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number }; stati: { stato: string; n: number }[]; extra?: { nuove_7: number; con_google: number; con_telegram: number; promemoria_30: number } }>(vista === 'traffico' ? '/api/admin/conto/riepilogo' : null);
-  const r = api.dati?.righe || [];
-  const vendite = api.dati?.vendite || [];
+  const r = giusti?.righe || [];
+  const vendite = giusti?.vendite || [];
   const nomeProdotto = useMemo(() => (id: string) => prodottoDi(id)?.nome || `Prodotto non più in catalogo (${id})`, []);
-  const scelta = (
-    <div className="riga-chip">{GIORNI.map((g) => <button key={g} type="button" className="chip" aria-pressed={giorni === g} onClick={() => setGiorni(g)}>Ultimi {g} giorni</button>)}</div>
-  );
+  const scelta = <SceltaPeriodo />;
   if (vista === 'test') {
     const iniziati = perChiave(r, 'test_inizio'), finiti = Object.fromEntries(perChiave(r, 'test_fine'));
     // il tempo medio misurato (la mediana, a mezzi minuti): il «circa N minuti» della scelta si corregge in admin › Domande
@@ -85,7 +88,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
           <div><span className="piccolo">Arrivati al risultato</span><b>{somma(r, 'test_fine')}</b></div>
           <div><span className="piccolo">Completati</span><b>{somma(r, 'test_inizio') ? Math.round((somma(r, 'test_fine') / somma(r, 'test_inizio')) * 100) : 0}%</b></div>
         </div>
-        <div className="carta pila"> <h2 className="titolo-3">Risultati per giorno</h2><Colonne nome="test finiti" righe={r} tipo="test_fine" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
+        <div className="carta pila"> <h2 className="titolo-3">Risultati per giorno</h2><Colonne nome="test finiti" righe={r} tipo="test_fine" giorni={giorni} /></div>
         <div className="adm-tabella"><table><thead><tr><th>Percorso</th><th className="num">Iniziati</th><th className="num">Finiti</th><th className="num">Completati</th><th className="num">Tempo medio</th><th className="num">Sul sito</th></tr></thead>
           <tbody>{TEST.percorsi.map((p) => { const i = iniziati.find(([k]) => k === p.id)?.[1] || 0, f = finiti[p.id] || 0; return <tr key={p.id}><td>{p.nome}</td><td className="num">{i}</td><td className="num">{f}</td><td className="num">{i ? Math.round((f / i) * 100) : 0}%</td><td className="num">{tempo(p.id)}</td><td className="num">circa {p.minuti} min</td></tr>; })}</tbody></table></div>
         <Tabella titolo="Biotipi usciti" righe={perChiave(r, 'biotipo')} nome={(k) => BIOTIPI.find((b) => b.id === k)?.titolo || k} colonna="Volte" />
@@ -114,7 +117,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
           <div><span className="piccolo">{vista === 'ia' ? 'Visite dalle IA' : 'Visite dai motori'}</span><b>{tot}</b><span className="piccolo">{arriviV ? `${Math.round((tot / arriviV) * 100)}% delle visite` : '—'}</span></div>
           {suoi.slice(0, 4).map(([k, n]) => <div key={k}><span className="piccolo">{NOMI_FONTE[k] || k}</span><b>{n}</b></div>)}
         </div>
-        <div className="carta pila"><h2 className="titolo-3">Per giorno</h2><Colonne nome={vista === 'ia' ? 'visite dalle IA' : 'visite dai motori'} righe={perGiorno} tipo="scelte" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
+        <div className="carta pila"><h2 className="titolo-3">Per giorno</h2><Colonne nome={vista === 'ia' ? 'visite dalle IA' : 'visite dai motori'} righe={perGiorno} tipo="scelte" giorni={giorni} /></div>
         <Tabella titolo={vista === 'ia' ? 'Pagine d’arrivo dalle IA' : 'Pagine d’arrivo dai motori'} righe={pagine} colonna="Visite" />
         {/* le ricerche fatte nel catalogo, dal 18/12/2026 (Catalogo.tsx → «ricerca» e «ricerca_vuota»): parole ripulite, contate per giorno */}
         {vista === 'ricerca' && <Tabella titolo="Cosa si cerca nel catalogo" righe={perChiave(r, 'ricerca')} colonna="Volte" />}
@@ -145,10 +148,10 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
       {scelta}
       {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
       {/* ci vedono → arrivano → comprano, con le cinque linguette (24/11/2026): vedi Percorso.tsx */}
-      {api.dati && <Percorso righe={r} vendite={vendite} giorni={giorni} />}
+      {giusti && <Percorso righe={r} vendite={vendite} per={per} />}
       <div className="adm-due">
-        <div className="carta pila"><h2 className="titolo-3">Visite per giorno</h2><Colonne nome="visite" righe={r} tipo="arrivo" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
-        <div className="carta pila"><h2 className="titolo-3">Clic per giorno</h2><Colonne nome="clic verso i negozi" colore="var(--cacao)" righe={r} tipo="clic" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
+        <div className="carta pila"><h2 className="titolo-3">Visite per giorno</h2><Colonne nome="visite" righe={r} tipo="arrivo" giorni={giorni} /></div>
+        <div className="carta pila"><h2 className="titolo-3">Clic per giorno</h2><Colonne nome="clic verso i negozi" colore="var(--cacao)" righe={r} tipo="clic" giorni={giorni} /></div>
       </div>
 
       <section className="pila" style={{ ['--gap' as string]: '12px' }}>
@@ -205,11 +208,11 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
         <h2 className="titolo-2">Clic contati dalle reti</h2>
         {/* ⚠️ 4/12/2026: i clic che contano le reti stesse (clic_reti), accanto ai nostri («Negozi» qui sopra). Se le reti
             ne contano molti di più dei nostri, sono robot che aprono i link; se ne contano meno, link senza tracciamento. */}
-        {!(api.dati?.clicReti || []).length ? <Vuoto>Nessun clic contato dalle reti nel periodo. Si leggono ogni mattina da Awin (conto SKINMATCH), TradeTracker (sito 519005) e Adtraction.</Vuoto> : (
+        {!(giusti?.clicReti || []).length ? <Vuoto>Nessun clic contato dalle reti nel periodo. Si leggono ogni mattina da Awin (conto SKINMATCH), TradeTracker (sito 519005) e Adtraction.</Vuoto> : (
           <>
-            <div className="adm-numeri">{Object.entries((api.dati?.clicReti || []).reduce((o: Record<string, number>, x) => { o[x.rete] = (o[x.rete] || 0) + (x.clic || 0); return o; }, {})).map(([k, n]) => <div key={k}><span className="piccolo">{k}</span><b>{n}</b><span className="piccolo">clic contati dalla rete</span></div>)}</div>
+            <div className="adm-numeri">{Object.entries((giusti?.clicReti || []).reduce((o: Record<string, number>, x) => { o[x.rete] = (o[x.rete] || 0) + (x.clic || 0); return o; }, {})).map(([k, n]) => <div key={k}><span className="piccolo">{k}</span><b>{n}</b><span className="piccolo">clic contati dalla rete</span></div>)}</div>
             <div className="adm-tabella"><table><thead><tr><th>Rete</th><th>Negozio</th><th className="num">Clic</th><th className="num">Vendite</th><th className="num">Commissione</th></tr></thead>
-              <tbody>{(api.dati?.clicReti || []).map((x) => <tr key={x.rete + x.negozio}><td>{x.rete}</td><td>{x.negozio}</td><td className="num">{x.clic}</td><td className="num">{x.vendite || 0}</td><td className="num">{euro(x.commissione || 0)}</td></tr>)}</tbody></table></div>
+              <tbody>{(giusti?.clicReti || []).map((x) => <tr key={x.rete + x.negozio}><td>{x.rete}</td><td>{x.negozio}</td><td className="num">{x.clic}</td><td className="num">{x.vendite || 0}</td><td className="num">{euro(x.commissione || 0)}</td></tr>)}</tbody></table></div>
           </>
         )}
       </section>

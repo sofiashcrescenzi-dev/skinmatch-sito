@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import { useApi, Vuoto } from './base';
 import { Colonne, Barre, numero } from './grafici';
+import { giorniDelPeriodo, ogniQuanti } from '@/lib/periodo';
+import { usePeriodo } from './Periodo';
 
 // GLI ASSISTENTI IA (19/11/2026, Federico: «registra l'mcp e tracciamo le chiamate e citazioni sull'admin»).
 // Due fonti, tutte e due contate dal Worker in D1 (/api/admin/ia):
@@ -26,10 +27,8 @@ type GiornoMcp = { giorno: string; collegamenti: number; chiamate: number };
 type Domanda = { strumento: string; campo: string; valore: string; n: number };
 type GiornoMotori = { giorno: string; google: number; bing: number };
 type SezioneMotori = { sezione: string; google: number; bing: number; tutte: number };
-type Dati = { giorni: number; da: string; perRobot: Robot[]; perSezione: Sezione[]; perGiorno: Giorno[]; mcpStrumenti: Strumento[]; mcpGiorni: GiornoMcp[]; mcpDomande?: Domanda[]; motoriGiorni?: GiornoMotori[]; motoriSezioni?: SezioneMotori[] };
+type Dati = { giorni: number; da: string; a?: string; chiave?: string; perRobot: Robot[]; perSezione: Sezione[]; perGiorno: Giorno[]; mcpStrumenti: Strumento[]; mcpGiorni: GiornoMcp[]; mcpDomande?: Domanda[]; motoriGiorni?: GiornoMotori[]; motoriSezioni?: SezioneMotori[] };
 
-const PERIODI = [['7g', '7 giorni'], ['30g', '30 giorni'], ['90g', '90 giorni']] as const;
-type Periodo = (typeof PERIODI)[number][0];
 const INIZIO = '2026-11-19';
 
 const STRUMENTI: Record<string, string> = {
@@ -64,12 +63,6 @@ function valoreDomanda(d: Domanda) {
   return d.valore;
 }
 
-// tutti i giorni del periodo, anche quelli a zero, dal più vecchio a oggi
-function calendario(da: string) {
-  const out: string[] = [];
-  for (let t = Date.parse(`${da}T12:00:00Z`), oggi = Date.now(); t <= oggi; t += 864e5) out.push(new Date(t).toISOString().slice(0, 10));
-  return out;
-}
 function etichetta(g: string, giorni: number, lunga = false) {
   const d = new Date(`${g}T12:00:00Z`);
   if (lunga) return d.toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
@@ -77,10 +70,11 @@ function etichetta(g: string, giorni: number, lunga = false) {
 }
 
 export default function AssistentiIA() {
-  const [periodo, setPeriodo] = useState<Periodo>('30g');
-  const api = useApi<Dati>(`/api/admin/ia?periodo=${periodo}`);
+  // il periodo di tutta la pagina (Periodo.tsx, dal 18/12/2026): niente più un selettore suo
+  const { per } = usePeriodo();
+  const api = useApi<Dati>(`/api/admin/ia?${per.q}`);
   // al cambio di periodo, i numeri vecchi spariscono finché non arrivano i nuovi
-  const d = api.dati?.giorni === { '7g': 7, '30g': 30, '90g': 90 }[periodo] ? api.dati : null;
+  const d = api.dati?.chiave === per.chiave ? api.dati : null;
 
   const somma = (tipo: Robot['tipo']) => (d?.perRobot || []).filter((r) => r.tipo === tipo).reduce((t, r) => t + r.n, 0);
   const risposte = somma('utente'), indice = somma('ricerca'), addestramento = somma('addestramento');
@@ -94,10 +88,11 @@ export default function AssistentiIA() {
     return acc;
   }, {})).sort((a, b) => b.utente - a.utente || (b.utente + b.ricerca + b.addestramento) - (a.utente + a.ricerca + a.addestramento));
 
-  const giorni = d ? calendario(d.da > INIZIO ? d.da : INIZIO) : [];
+  // tutti i giorni del periodo, anche quelli a zero, dal primo all'ultimo (ma non prima del 19/11, quando si è cominciato a contare)
+  const giorni = d ? giorniDelPeriodo({ da: d.da > INIZIO ? d.da : INIZIO, a: d.a || per.a }).filter((g) => g <= (d.a || per.a)) : [];
   const perGiorno = new Map((d?.perGiorno || []).map((g) => [g.giorno, g]));
   const mcpGiorno = new Map((d?.mcpGiorni || []).map((g) => [g.giorno, g]));
-  const ogni = d && d.giorni <= 7 ? 1 : 7;
+  const ogni = ogniQuanti(giorni.length);
   const motoriGiorno = new Map((d?.motoriGiorni || []).map((g) => [g.giorno, g]));
   const google = (d?.motoriGiorni || []).reduce((t, g) => t + g.google, 0), bing = (d?.motoriGiorni || []).reduce((t, g) => t + g.bing, 0);
 
@@ -107,9 +102,6 @@ export default function AssistentiIA() {
         <div className="pila" style={{ ['--gap' as string]: '4px' }}>
           <h2 className="titolo-2">Assistenti IA</h2>
           <p className="piccolo">Quando ChatGPT, Claude, Perplexity e gli altri aprono Skinmatch, e quando usano gli strumenti del nostro server MCP. Una visita «per una risposta» vuol dire che l’assistente ha letto la pagina mentre rispondeva a qualcuno: è il segnale più vicino a una citazione.</p>
-        </div>
-        <div className="riga-chip" role="group" aria-label="Periodo">
-          {PERIODI.map(([k, nome]) => <button key={k} type="button" className="chip" aria-pressed={periodo === k} onClick={() => setPeriodo(k)}>{nome}</button>)}
         </div>
       </div>
 

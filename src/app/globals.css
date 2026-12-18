@@ -1601,6 +1601,18 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .adm .riga-chip:has(> [aria-pressed])::-webkit-scrollbar, .adm .riga-chip:has(> [role='tab'])::-webkit-scrollbar { display: none; }
 .adm .riga-chip:has(> [aria-pressed]) > *, .adm .riga-chip:has(> [role='tab']) > * { flex: none; white-space: nowrap; scroll-snap-align: start; }
 
+/* ── Il periodo dell'admin (18/12/2026, Periodo.tsx): la fila delle voci, accanto le date dette a parole, sotto la scheda
+   «Su misura». La scheda va a capo sotto la fila ma su uno schermo largo non si allunga fino al bordo. */
+.periodo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; max-width: 100%; }
+.periodo > .riga-chip { min-width: 0; }
+.periodo-date { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: var(--velo); color: var(--testo); white-space: nowrap; }
+.periodo-misura { flex: 1 1 100%; max-width: 560px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 12px; padding: 12px 14px;
+  border: 1px solid var(--riga); border-radius: var(--raggio-piccolo); background: var(--foglio); box-sizing: border-box; min-width: 0; }
+.periodo-misura .campo-filtro { flex: 1 1 150px; }
+.periodo-azioni { display: flex; gap: 8px; flex: none; }
+.periodo-azioni .bottone { min-height: 46px; padding: 9px 18px; font-size: 14.5px; }
+.periodo-errore { flex-basis: 100%; font-size: 14px; color: var(--attenzione); }
+
 /* Niente deve uscire dallo schermo (6/12/2026, /admin/catalogo a 390 px era largo 483): le celle possono restringersi e gli
    indirizzi lunghi vanno a capo; una tabella larga scorre dentro il suo riquadro (.adm-tabella), mai la pagina. */
 .adm .pila, .adm .carta, .adm .adm-colonne-guscio > * { min-width: 0; }

@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useApi } from './base';
+import { PeriodoProvider } from './Periodo';
 
 // Le schede dell'admin, nell'ordine chiesto dal PO il 15/10/2026.
 // ⚠️ 13/11/2026, Federico: «Traffico diventa Dashboard», «l'admin strutturalo con le tab in verticale». Sul telefono le
@@ -108,7 +109,8 @@ export default function Guscio({ children }: { children: React.ReactNode }) {
       <div className="adm-corpo">
         <nav className="adm-lato adm-schede-v" aria-label="Schede dell'admin">{elenco}</nav>
         <main className="pila adm-principale" style={{ ['--gap' as string]: '24px', paddingBlock: '24px 120px' }}>
-          {chi.errore ? <div className="consulto"><b>L&apos;admin non risponde</b><span>{chi.errore}</span></div> : <>{sotto}{children}</>}
+          {/* il periodo scelto (Periodo.tsx) resta cambiando scheda: lo tiene il Guscio, che non si rimonta */}
+          {chi.errore ? <div className="consulto"><b>L&apos;admin non risponde</b><span>{chi.errore}</span></div> : <PeriodoProvider>{sotto}{children}</PeriodoProvider>}
         </main>
       </div>
     </div>
