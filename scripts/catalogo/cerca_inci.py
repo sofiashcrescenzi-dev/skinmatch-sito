@@ -21,7 +21,14 @@ Cosa fa, ogni notte:
 Stylevana, Top Farmacia e Liki24 bloccano i programmi: non si aggirano. Quei prodotti si cercano negli altri negozi che li
 vendono; il resto (siti dei marchi) è il secondo passo.
 
-Uso: python3 scripts/catalogo/cerca_inci.py [--quanti 150] [--prova]
+5. SECONDA FONTE, OPEN BEAUTY FACTS (18/12/2026, il PO: «proviamo a trovare l'inci degli altri prodotti da qualche altra
+   parte»): per i prodotti col codice a barre che le pagine dei negozi non hanno dato, si chiede l'elenco a Open Beauty
+   Facts (API pubblica, banca dati aperta ODbL, un prodotto ogni 0,7 secondi). Copre poco: nel campione del 18/12 2
+   prodotti su 60. ⚠️ Queste proposte NON si approvano da sole: l'elenco lo scrivono i volontari e può essere di una
+   formula vecchia, quindi restano «proposto» per il PO (fonte = la pagina del prodotto su Open Beauty Facts, da citare
+   se l'elenco si mostra). Ogni codice si richiede al massimo ogni 30 giorni (chiave «obf» nel registro dei tentativi).
+
+Uso: python3 scripts/catalogo/cerca_inci.py [--quanti 150] [--quanti-obf 200] [--prova]
 """
 import argparse
 import html
@@ -50,6 +57,10 @@ CON_INCI = {'yesstyle.com', '50-ml.it', 'saninforma.it', 'clubfarma.it', 'crlab.
             'beautycos.it', 'astonfarma.it', 'cocunat.com', 'nahrin.it', 'laevia.it'}
 # bloccano i programmi (403): non si aggirano
 BLOCCATI = {'stylevana.com', 'topfarmacia.it', 'liki24.it'}
+OBF = 'https://world.openbeautyfacts.org'
+OBF_UA = 'SkinmatchBot/1.0 (+https://skinmatch.it)'   # Open Beauty Facts chiede un nome riconoscibile
+OBF_PAUSA = 0.7
+CHI_OBF = 'giro-inci · Open Beauty Facts (da approvare: elenco dei volontari)'
 TRACCIAMENTO = re.compile(r'^(utm_|gclid|fbclid|nlr$|pvf$|setcountry$|setcurrency$|id_product_attribute$)')
 
 
@@ -120,9 +131,23 @@ def valuta(s, voc):
     return voci, noti / len(voci)
 
 
+def chiedi_obf(gtin):
+    """L'elenco degli ingredienti di Open Beauty Facts per un codice a barre, o None (prodotto assente o senza elenco)."""
+    req = urllib.request.Request(f'{OBF}/api/v2/product/{gtin}.json?fields=ingredients_text,product_name,brands',
+                                 headers={'User-Agent': OBF_UA})
+    try:
+        d = json.loads(urllib.request.urlopen(req, timeout=20).read())
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+    return ((d.get('product') or {}).get('ingredients_text') or '').strip() or None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--quanti', type=int, default=150)
+    ap.add_argument('--quanti-obf', type=int, default=200, help='quanti codici a barre chiedere a Open Beauty Facts')
     ap.add_argument('--prova', action='store_true', help='cerca e stampa, senza scrivere in D1 né nel registro')
     a = ap.parse_args()
 
@@ -178,9 +203,39 @@ def main():
                 break
         if esito['esito'] == 'niente':
             niente += 1
-        tentativi[p['id']] = esito
+        tentativi[p['id']] = {**(tentativi.get(p['id']) or {}), **esito}   # tiene la data di Open Beauty Facts
 
     print(f"cercati {min(len(da_fare), a.quanti)}: trovati {len(trovati)}, niente {niente}, errori di pagina {errori}")
+
+    # 5. Open Beauty Facts per chi ha il codice a barre e non ha avuto l'INCI da un negozio
+    presi = {x['prodotto'] for x in trovati}
+    da_obf = []
+    for p in prodotti:
+        g = str(p.get('gtin') or '').strip()
+        if not g.isdigit() or len(g) not in (8, 12, 13, 14):
+            continue
+        if (p.get('scheda') or {}).get('inci') or p['id'] in gia or p['id'] in presi:
+            continue
+        if ((tentativi.get(p['id']) or {}).get('obf') or '') > limite:
+            continue
+        da_obf.append((clic.get(p['id'], 0), p, g))
+    da_obf.sort(key=lambda x: -x[0])
+    obf, obf_errori = [], 0
+    for _, p, g in da_obf[:a.quanti_obf]:
+        time.sleep(OBF_PAUSA)
+        try:
+            s = chiedi_obf(g)
+        except (urllib.error.URLError, TimeoutError, ConnectionError, ValueError):
+            obf_errori += 1
+            continue
+        tentativi.setdefault(p['id'], {})['obf'] = date.today().isoformat()
+        voci, quota = valuta(s, voc) if s else (None, 0.0)
+        if voci and quota >= 0.5:
+            obf.append({'prodotto': p['id'], 'marca': p.get('brand'), 'nome': p.get('name'), 'url': f'{OBF}/product/{g}',
+                        'n': len(voci), 'noti': round(quota, 2), 'inci': ', '.join(voci), 'auto': False, 'obf': True})
+    print(f"Open Beauty Facts: chiesti {min(len(da_obf), a.quanti_obf)} codici, trovati {len(obf)}, errori {obf_errori}")
+    for x in obf[:5]:
+        print(f"  {x['marca']} · {x['nome'][:40]} · {x['n']} ingredienti, {int(x['noti'] * 100)}% noti")
     for x in trovati[:8]:
         print(f"  {x['marca']} · {x['nome'][:40]} · {x['n']} ingredienti, {int(x['noti'] * 100)}% noti · {dominio(x['url'])}")
     if a.prova:
@@ -188,12 +243,14 @@ def main():
         return 0
     for x in trovati:
         x['auto'] = x['n'] >= SICURO_MIN_VOCI and x['noti'] >= SICURO_MIN_NOTI
+    trovati += obf
     for i in range(0, len(trovati), 25):
         blocco = trovati[i:i + 25]
         sql(';\n'.join(
             "INSERT INTO arricchimenti (prodotto, campo, valore, fonte, stato, chi) VALUES "
             f"({L(x['prodotto'])}, 'inci', {L(x['inci'])}, {L(x['url'])}, "
-            f"{L('approvato' if x['auto'] else 'proposto')}, {L('giro-inci · ' + CHI_AUTOMATICO if x['auto'] else 'giro-inci')})"
+            f"{L('approvato' if x['auto'] else 'proposto')}, "
+            f"{L('giro-inci · ' + CHI_AUTOMATICO if x['auto'] else (CHI_OBF if x.get('obf') else 'giro-inci'))})"
             for x in blocco))
     TENTATIVI.write_text(json.dumps(tentativi, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
     auto = sum(1 for x in trovati if x['auto'])
