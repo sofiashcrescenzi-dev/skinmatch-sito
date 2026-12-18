@@ -6,7 +6,8 @@
 2. le schede con l'arricchimento (Open Beauty Facts, stesso prodotto in altro formato, INCI approvati in admin),
    e quelle degli altri negozi attivi in admin (Farmaself, Beautycos), che completano Liki24: entrano solo i prodotti
    scelti dal PO, e lo stesso prodotto passa al negozio nuovo solo se costa almeno il 10% in meno;
-3. la selezione per il sito (src/data/prodotti.json) e la lista di lavoro per Zeno;
+3. la selezione per il sito (src/data/prodotti.json) e la lista di lavoro per Zeno; poi le tipologie dei prodotti
+   (src/data/tipologie.json: tipo, sottotipo, attivi chiave, con le descrizioni dei negozi lette dai feed in feeds-out);
 4. i clic degli ultimi 90 giorni per prodotto (l'ordine «Più scelti» del catalogo);
 5. se qualcosa è cambiato, mette in coda la pubblicazione (la esegue scripts/admin/pubblica.py).
 """
@@ -25,9 +26,11 @@ if url:
         print('feed Liki24 aggiornato')
     except Exception as e:
         print('feed Liki24 non scaricato, uso la copia:', type(e).__name__)
-FILE = [R / 'src/data' / n for n in ('prodotti.json', 'schede.json', 'clic.json', 'esauriti.json')]
+FILE = [R / 'src/data' / n for n in ('prodotti.json', 'schede.json', 'clic.json', 'esauriti.json', 'tipologie.json')]
 # i file che il giro scrive e registra (4/12/2026: anche le pagine esaurite, il registro degli indirizzi e l'archivio degli usciti)
-GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json', 'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json']
+GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json', 'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json',
+            # 18/12/2026 (T4, sì del PO): le tipologie, rifatte dopo la selezione
+            'src/data/tipologie.json']
 impronta = lambda: hashlib.md5(b''.join(f.read_bytes() for f in FILE if f.exists())).hexdigest()
 prima = impronta()
 subprocess.run([sys.executable, str(Path(__file__).parent / 'clic.py')], cwd=R)
@@ -75,6 +78,11 @@ for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altr
     r = subprocess.run([sys.executable, str(Path(__file__).parent / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=R)
     if r.returncode:
         sys.exit(f'{cmd[0]}: {r.stderr[-800:]}')
+# ⚠️ LE TIPOLOGIE OGNI MATTINA (18/12/2026, T4, il PO: «si»): dopo la selezione, tipologie.py rilegge ogni prodotto (titolo
+# del negozio, INCI, e la descrizione dai feed di feeds-out) e riscrive src/data/tipologie.json solo se cambia qualcosa.
+# Se si rompe, il catalogo va avanti con le tipologie di ieri: un prodotto nuovo resta solo senza sottotipo.
+r = subprocess.run([sys.executable, str(Path(__file__).parent / 'tipologie.py'), '--dai-feed', str(R / 'feeds-out')], capture_output=True, text=True, cwd=R)
+print(r.stdout.splitlines()[0] if not r.returncode and r.stdout else f'tipologie non rifatte: {r.stderr[-300:]}')
 dopo = impronta()
 # ⚠️ IL GUARDIANO FERMA IL GIRO (4/12/2026, Federico: «il guardiano deve fermare il giro se qualcosa sfugge»). Prima di
 # registrare il catalogo nuovo girano i guardiani (scripts/guardiani.ts): se una regola del catalogo blocca (codici a

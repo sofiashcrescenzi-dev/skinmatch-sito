@@ -34,7 +34,9 @@ export type Category =
   // le maschere e il contorno occhi (14/11/2026, Federico: «aggiungiamo una parte relativa a trattamenti secondari tipo
   // le patch, maschere»): nel catalogo, non nella routine del test
   | 'maschere'
-  | 'occhi';
+  | 'occhi'
+  // i tonici e le essenze (18/12/2026, T6): entrano quando l'admin aggiunge la categoria «tonici» (scripts/catalogo/al_sito.py)
+  | 'tonici';
 export type Tier = 'base' | 'top' | 'premium';
 
 export type SkinType = 'secca' | 'grassa' | 'mista' | 'normale' | 'sensibile';
@@ -80,6 +82,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   cerotti: 'Cerotti per brufoli',
   maschere: 'Maschere viso',
   occhi: 'Contorno occhi e patch',
+  tonici: 'Tonici ed essenze',
 };
 
 export const TIER_LABELS: Record<Tier, string> = {

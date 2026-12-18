@@ -32,6 +32,11 @@ CATEGORIA = {'detergente': 'detergenti', 'siero': 'sieri', 'esfoliante': 'attivi
              'shampoo': 'shampoo', 'trattamento cute': 'capelli', 'balsamo e maschera capelli': 'capelli', 'barba': 'barba', 'integratore': 'integratori', 'cerotti': 'cerotti',
              # 14/11/2026: le maschere e il contorno occhi (con le patch) entrano nel catalogo, non nella routine del test
              'maschera': 'maschere', 'contorno occhi': 'occhi'}
+# ⚠️ I TONICI (18/12/2026, T6, il PO: «se sono corretti si»): entrano solo quando la categoria «tonici» c'è nel catalogo
+# dell'admin (src/data/catalogo.json, la aggiunge admin › Revisioni › Tipologie). Prima, senza una categoria, un tonico
+# non avrebbe avuto né pagina né posto nel catalogo. Il campione controllato a mano è nel commit del 18/12.
+if any(c.get('id') == 'tonici' for c in json.loads((R / 'src' / 'data' / 'catalogo.json').read_text()).get('categorie', [])):
+    CATEGORIA['tonico'] = 'tonici'
 BISOGNO = {'idratazione': 'idratazione', 'imperfezioni': 'acne-sebo', 'macchie': 'macchie-luminosita', 'tempo': 'anti-age',
            'calmare': 'rossori-sensibilita', 'barriera': 'barriera-cutanea', 'pori': 'pori-dilatati'}
 # i nomi delle marche come le scrive la marca, non come arrivano dal feed
@@ -182,7 +187,7 @@ TIPI = [('contorno-occhi', r'contorno (?:occhi|degli occhi)|eye (?:cream|serum|g
         ('soluzione', r'soluzione|solution'), ('booster', r'booster'), ('cerotti', r'cerott|patch'), ('spray', r'\bspray\b'), ('stick', r'\bstick\b'),
         ('gel', r'\bgel\b'), ('schiuma', r'schiuma|\bfoam\b|mousse')]
 DEBOLI = {'gel', 'schiuma', 'spray', 'stick'}  # perdono contro un tipo vero («gel detergente» → detergente)
-RIPIEGO = {'detergente': 'detergente', 'siero': 'siero', 'crema': 'crema', 'spf': 'protezione-solare', 'esfoliante': 'esfoliante',
+RIPIEGO = {'detergente': 'detergente', 'tonico': 'tonico', 'siero': 'siero', 'crema': 'crema', 'spf': 'protezione-solare', 'esfoliante': 'esfoliante',
            'shampoo': 'shampoo', 'trattamento cute': 'trattamento', 'balsamo e maschera capelli': 'balsamo', 'barba': 'barba',
            'integratore': 'integratore', 'cerotti': 'cerotti', 'maschera': 'maschera', 'contorno occhi': 'contorno-occhi'}
 VUOTE = set('con il lo la le i gli di da del dello della delle dei degli per e ed o a ad al allo alla ai agli alle in nel nella su sul sulla '

@@ -41,7 +41,7 @@ TIPI = {
     'detergenti': ('Detergenti e struccanti', 'detergenti', {
         'gel': 'Gel', 'schiuma': 'Schiuma e mousse', 'olio': 'Olio struccante', 'balsamo': 'Balsamo struccante',
         'latte-crema': 'Latte e crema', 'micellare': 'Acqua micellare e lozioni', 'esfoliante': 'Scrub ed enzimi', 'solido': 'Solido'}),
-    'tonici': ('Tonici, essenze e mist', None, {'tonico': 'Tonico', 'essenza': 'Essenza', 'mist': 'Mist e spray'}),
+    'tonici': ('Tonici, essenze e mist', 'tonici', {'tonico': 'Tonico', 'essenza': 'Essenza', 'mist': 'Mist e spray'}),
     'esfolianti': ('Esfolianti e trattamenti mirati', 'attivi', {
         'lozione': 'Tonici e lozioni con acidi', 'siero': 'Sieri esfolianti', 'crema-gel': 'Creme e gel esfolianti',
         'risciacquo': 'Peeling da risciacquare', 'scrub': 'Scrub ed enzimi', 'dischetti': 'Dischetti', 'localizzato': 'Da mettere sul brufolo'}),
@@ -111,8 +111,8 @@ def testi(p, scheda, feed):
 # ── FUORI DAL CATALOGO ────────────────────────────────────────────────────────────────────────────────────────────────
 FUORI = [
     ('presidio', r'siringa|intra-?articolar|piaghe|ulcer[ae]|ustion|emorroid|perineal|zona perianale|ragadi|medicazion|\bferit[ae]\b'),
-    ('trucco', r'matit\w* (per )?occhi|\bkh?ol\b|eyeliner|mascara|fondotinta|foundat|\bbb cream\b|\bcc cream\b|schiarente capelli|\btinta\b|colorazione'),
-    ('corpo', r'\b(mani|hand|piedi|feet|foot|gambe|braccia|gomiti|ginocchia|talloni|calze|calzini|socks)\b|anti-?sfregamento|smagliatur|cellulit|\bbody\b(?! ?(and|e) face)|\bcorpo\b(?! e viso)(?!.*\bviso\b)'),
+    ('trucco', r'matit\w* (per )?occhi|\bkh?ol\b|eyeliner|mascara|fondotinta|foundat|\bbb cream\b|\bcc cream\b|schiarente capelli|\bnutric(olor)?\b|\btinta\b|colorazione'),
+    ('corpo', r'\b(mani|hand|piedi|feet|foot|gambe|braccia|gomiti|ginocchia|talloni|calze|calzini|socks)\b|anti-?(sfregamento|attrito)|smagliatur|cellulit|\bbody\b(?! ?(and|e) face)|\bcorpo\b(?! e viso)(?!.*\bviso\b)'),
     # due prodotti in una confezione: «50 ml + Maschera», «(1ea) + Cleansing Foam»; mai la «&» dei nomi (Geek & Gorgeous)
     ('cofanetto', r'\bpromo\b.*&|&\s*promo\b|\bset\b|\bkit\b|cofanett|pacchetto|\d+ ?(ml|g)\b[^+&]{0,8}\s\+\s?[a-z]'),
 ]
@@ -167,7 +167,8 @@ def tipo_di(p, scheda, tit, dneg, desc, cat, capelli_marche):
         m = cerca(rx, tit)
         if m and not (sotto == 'corpo' and re.search(r'\bviso\b|\bface\b|visage', tit) and not re.search(r'\bmani\b|\bhand\b|\bpiedi\b', tit)):
             return 'fuori', sotto, f'titolo: «{m.group(0)}»'
-    if re.search(r'body butter|bagno e corpo|igiene corpo', cat) and not re.search(r'\bviso\b|\bface\b|atopic|\bato\b', tit):
+    # (la categoria del negozio non basta se la descrizione dice «viso e corpo»: l'olio Triderm di BioNike)
+    if re.search(r'body butter|bagno e corpo|igiene corpo', cat) and not re.search(r'\bviso\b|\bface\b|atopic|\bato\b', tit) and not re.search(r'\bviso\b|\bface\b', desc):
         return 'fuori', 'corpo', f'categoria del negozio: «{cat[-40:]}»'
     # 3. capelli: le parole, o una marca per capelli con un prodotto che può essere per capelli, o la descrizione
     m = cerca(CAPELLI_PAROLE, tit)
@@ -507,6 +508,11 @@ def momento_di(tipo, sotto, tit):
     return None
 
 
+# gli INCI dei solari letti sui siti ufficiali dei marchi (18/12/2026), per chi non ha l'INCI nella scheda
+_SM = Path(__file__).resolve().parent / 'inci-solari-marche.json'
+SOLARI_MARCHE = json.loads(_SM.read_text())['solari'] if _SM.exists() else {}
+
+
 def filtri_solari(scheda):
     """Solo minerali, solo chimici o misti: dall'INCI intero, quando c'è."""
     inci = [x.upper() for x in scheda.get('inci') or []]
@@ -538,7 +544,7 @@ def classifica(prodotti, schede, feed, attivi_sito):
             spf = spf_di(p, tit)
             if spf:
                 r['spf'] = '50+' if spf >= 50 else '30' if spf >= 30 else 'sotto 30'
-            fs = filtri_solari(s)
+            fs = filtri_solari(s) or filtri_solari(SOLARI_MARCHE.get(p['id']) or {})
             if fs:
                 r['filtri'] = fs
         mo = momento_di(tipo, sotto, tit)
@@ -548,7 +554,7 @@ def classifica(prodotti, schede, feed, attivi_sito):
         if fo:
             r['formato'] = fo
         cat_tipo = TIPI[tipo][1]
-        if cat_tipo and cat_tipo != (p['category'] if not (p['category'] == 'creme' and 'protezione-solare' in (p.get('concerns') or [])) else 'solari'):
+        if cat_tipo and cat_tipo != categoria_sito(p):
             r['diverso'] = True  # la categoria del sito dice un'altra cosa: da rivedere
         parti = [perche_t]
         if perche_s:
@@ -558,6 +564,24 @@ def classifica(prodotti, schede, feed, attivi_sito):
         r['perche'] = ' · '.join(parti)
         out[p['id']] = r
     return out
+
+
+# le correzioni dell'admin (src/data/catalogo.json, scritto dalla pubblicazione): la categoria scelta a mano vince sulla
+# regola; «tipologie_no» sono gli spostamenti che il presidente ha detto di no in admin › Revisioni (id → «da>a»)
+try:
+    _CATALOGO = json.loads((DATI / 'catalogo.json').read_text())
+except (OSError, ValueError):
+    _CATALOGO = {}
+MANO = {i: m['categoria'] for i, m in (_CATALOGO.get('modifiche') or {}).items() if m.get('categoria')}
+NO = _CATALOGO.get('tipologie_no') or {}
+
+
+def categoria_sito(p):
+    """La categoria del catalogo in cui il prodotto sta oggi: quella scelta a mano in admin o, se no, quella della regola
+    (i solari sono le creme con la protezione solare)."""
+    if p['id'] in MANO:
+        return MANO[p['id']]
+    return 'solari' if p['category'] == 'creme' and 'protezione-solare' in (p.get('concerns') or []) else p['category']
 
 
 def dai_feed(cartella, ids):
@@ -611,15 +635,36 @@ def main():
     else:
         feed = json.loads(cache.read_text()) if cache.exists() else {}
     cl = classifica(prodotti, schede, feed, attivi_sito)
+    # ⚠️ DUE FILE (18/12/2026, T1-T4): il sito legge src/data/tipologie.json (leggero: niente «perché», che finirebbe nel
+    # codice del catalogo al telefono); il «perché» resta solo per le proposte da rivedere in admin › Revisioni e, per
+    # tutti, in feeds-out/tipologie-perche.json sul Mac. Il file del sito si riscrive solo se cambia qualcosa, così un
+    # giro del mattino senza novità non mette in coda una pubblicazione.
+    per_id = {p['id']: p for p in prodotti}
+    proposte, fuori = {}, {}
+    for i, r in cl.items():
+        if r['tipo'] == 'fuori':
+            fuori[i] = {'sottotipo': r['sottotipo'], 'perche': r['perche']}
+        elif r.get('diverso'):
+            da, verso = categoria_sito(per_id[i]), TIPI[r['tipo']][1]
+            if NO.get(i) != f'{da}>{verso}':  # detto di no una volta, la stessa proposta non torna
+                proposte[i] = {'da': da, 'a': verso, 'perche': r['perche']}
+    sito = {i: {k: v for k, v in r.items() if k not in ('perche', 'diverso')} for i, r in cl.items()}
     doc = {
-        '_nota': ("Le tipologie dei prodotti (scripts/catalogo/tipologie.py): tipo → sottotipo, attivi chiave, momento, formato e da dove "
-                  "viene la classe. File derivato da prodotti.json e schede.json: non si modifica a mano, si rifà con lo script."),
-        '_aggiornato': str(date.today()),
-        '_fonti': {'descrizioni_dei_negozi': len(feed), 'prodotti': len(prodotti)},
+        '_nota': ("Le tipologie dei prodotti (scripts/catalogo/tipologie.py, ogni mattina dopo al_sito.py): tipo → sottotipo, attivi chiave, "
+                  "SPF e filtri dei solari, momento, formato. «proposte»: i prodotti che stanno in una categoria del sito diversa dal loro "
+                  "tipo, da rivedere in admin › Revisioni; «fuori»: quelli che non sono viso, capelli o integratori. Non si modifica a mano."),
         'tipi': {k: {'nome': v[0], 'categoria': v[1], 'sottotipi': v[2]} for k, v in TIPI.items()},
-        'prodotti': dict(sorted(cl.items())),
+        'prodotti': dict(sorted(sito.items())),
+        'proposte': dict(sorted(proposte.items())),
+        'fuori': dict(sorted(fuori.items())),
     }
-    Path(a.uscita).write_text(json.dumps(doc, ensure_ascii=False, indent=0, separators=(',', ':')) + '\n')
+    testo = json.dumps(doc, ensure_ascii=False, indent=0, separators=(',', ':')) + '\n'
+    uscita = Path(a.uscita)
+    if not uscita.exists() or uscita.read_text() != testo:
+        uscita.write_text(testo)
+    perche = R / 'feeds-out' / 'tipologie-perche.json'
+    if perche.parent.exists():
+        perche.write_text(json.dumps({'_aggiornato': str(date.today()), 'prodotti': dict(sorted(cl.items()))}, ensure_ascii=False, indent=0))
     print(f"{len(cl)} prodotti · descrizioni dei negozi per {len(feed)}")
     for r in conta(cl):
         print(' ', r)
