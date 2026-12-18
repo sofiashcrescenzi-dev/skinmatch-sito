@@ -10,6 +10,7 @@ import SchedaProdotto from '@/components/SchedaProdotto';
 import Icona from '@/components/Icona';
 import FiltroPrezzo, { eur } from '@/components/FiltroPrezzo';
 import CLIC from '@/data/clic.json';
+import { segna } from '@/lib/eventi';
 
 // Il catalogo per informarsi da soli (Federico, 15/10: «tutti i filtri che funzionano con i tag e
 // ordina per prezzo, consigliati in base ai clic e agli attivi»). Filtri: categoria, selezioni (i tag
@@ -197,6 +198,16 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
     return [...tranne('')].sort((a, b) => ord(a, b) || a.brand.localeCompare(b.brand));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [f]);
+  // ⚠️ LE RICERCHE CONTATE (18/12/2026, il PO: «continuiamo a tracciare tutti i dati di ricerca»): quando la mano si ferma
+  // (1,2 secondi) la parola e quanti prodotti ha trovato vanno al conteggio anonimo (worker/index.js, «ricerca»), una
+  // volta per parola in questa visita. Digitando si passa per «c», «cr», «cre»: contarle direbbe che si cercano lettere.
+  const cercate = useRef(new Set<string>());
+  useEffect(() => {
+    const q = String(f.q || '').trim().toLowerCase();
+    if (q.length < 2 || cercate.current.has(q)) return;
+    const t = setTimeout(() => { cercate.current.add(q); segna({ e: 'ricerca', q: q.slice(0, 120), n: lista.length }); }, 1200);
+    return () => clearTimeout(t);
+  }, [f.q, lista.length]);
   const conta = (k: string, fn: (p: Prodotto) => boolean) => tranne(k).filter(fn).length;
   const conPrezzo = f.pmin != null || f.pmax != null;
   const attivi = f.tag.length + f.senza.length + [f.attivo, f.pelle, f.problema, f.marca, f.q].filter(Boolean).length + (conPrezzo ? 1 : 0) - (t0 ? 1 : 0) + ((f.categoria || f.area) && !c0 ? 1 : 0);

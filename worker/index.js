@@ -23,7 +23,22 @@ import test from '../src/data/test.json';
 import postSocial from '../src/data/social-post.json';
 import biotipi from '../src/data/biotipi.json';
 
-const TIPI_EVENTO = new Set(['test_inizio', 'test_fine', 'proposti', 'clic', 'guasto', 'arrivo']);
+const TIPI_EVENTO = new Set(['test_inizio', 'test_fine', 'proposti', 'clic', 'guasto', 'arrivo', 'ricerca']);
+// Le parole cercate nel catalogo, senza niente che possa dire chi le ha scritte (18/12/2026): via link, indirizzi email,
+// numeri di sei cifre o più (telefoni, codici, documenti) e sigle lunghe con cifre (codice fiscale, IBAN); 8 parole, 60
+// caratteri. La stessa regola del registro delle ricerche di Agoranomos, scritta qui perché Skinmatch resta separato.
+function ricercaPulita(q) {
+  let t = String(q == null ? '' : q).slice(0, 200).normalize('NFKC').toLowerCase();
+  t = t.replace(/[\u0000-\u001f]/g, ' ')
+    .replace(/https?:\/\/\S+|www\.\S+/g, ' ')
+    .replace(/\S+@\S+/g, ' ')
+    .replace(/(?:\d[\s.\-/]?){6,}/g, ' ')
+    .replace(/[^\p{L}\p{N}\s'’&+%.,\-]/gu, ' ')
+    .replace(/\s+/g, ' ').trim();
+  const parole = t.split(' ').filter((p) => !(p.length >= 11 && /\d/.test(p) && /\p{L}/u.test(p)));
+  t = parole.slice(0, 8).join(' ').slice(0, 60).trim();
+  return t.length >= 2 ? t : '';
+}
 // ⚠️ LE RISPOSTE E I PRODOTTI PROPOSTI (23/11/2026, Federico: «sì inizia a registrare»): solo coppie «domanda:opzione»
 // che esistono nel test, mai quelle sulla salute (le toglie già il telefono, src/lib/eventi.ts; qui si ricontrolla), e
 // «biotipo|prodotto» per i prodotti proposti. Si somma 1 per giorno; l'evento non si salva.
@@ -313,6 +328,13 @@ async function evento(req, env) {
     const pagina = (String(e.pg || '').match(/^\/[a-z0-9/-]{0,60}/) || ['/'])[0].replace(/\/(catalogo|rivista|biotipi)\/.+/, '/$1/…');
     const m = String(e.m || '').replace(/https?:\/\/\S+/g, '').replace(/[^\p{L}\p{N}_.,:;'()\- ]/gu, '').trim().slice(0, 120);
     if (m) righe.push(['guasto', `${pagina} · ${m}`]);
+  }
+  // ⚠️ LE RICERCHE NEL CATALOGO (18/12/2026, il PO: «continuiamo a tracciare tutti i dati di ricerca e richieste che fanno
+  // gli utenti in modo da continuare a creare le pagine strutturate di risposta»; voto «2 Sì»). Come per il server MCP:
+  // le parole ripulite contate per giorno, e a parte quelle che non hanno trovato niente. Mai chi cerca.
+  if (e.e === 'ricerca') {
+    const t = ricercaPulita(e.q);
+    if (t) { righe.push(['ricerca', t]); if (Math.trunc(Number(e.n)) === 0) righe.push(['ricerca_vuota', t]); }
   }
   if (e.e === 'arrivo' && FONTI.has(e.f)) righe.push(['arrivo', e.f], ['arrivo_pagina', `${e.f}:${SEZIONI.has(e.pg) ? e.pg : 'altro'}`]);
   if (!righe.length) return new Response(null, { status: 400 });

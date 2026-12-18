@@ -116,6 +116,9 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
         </div>
         <div className="carta pila"><h2 className="titolo-3">Per giorno</h2><Colonne nome={vista === 'ia' ? 'visite dalle IA' : 'visite dai motori'} righe={perGiorno} tipo="scelte" giorni={giorni} da={api.dati?.da || new Date().toISOString().slice(0, 10)} /></div>
         <Tabella titolo={vista === 'ia' ? 'Pagine d’arrivo dalle IA' : 'Pagine d’arrivo dai motori'} righe={pagine} colonna="Visite" />
+        {/* le ricerche fatte nel catalogo, dal 18/12/2026 (Catalogo.tsx → «ricerca» e «ricerca_vuota»): parole ripulite, contate per giorno */}
+        {vista === 'ricerca' && <Tabella titolo="Cosa si cerca nel catalogo" righe={perChiave(r, 'ricerca')} colonna="Volte" />}
+        {vista === 'ricerca' && <Tabella titolo="Ricerche senza risultati: cosa manca" righe={perChiave(r, 'ricerca_vuota')} colonna="Volte" />}
         {vista === 'ia' ? <AssistentiIA /> : <Visibilita />}
       </div>
     );
