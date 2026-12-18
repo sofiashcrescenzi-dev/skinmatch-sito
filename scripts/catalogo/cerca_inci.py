@@ -12,8 +12,11 @@ Cosa fa, ogni notte:
    mostrano l'INCI nella pagina e non bloccano i programmi, una pagina ogni 2 secondi, col nome SkinmatchBot;
 3. cerca l'elenco con inci.trova e lo legge con inci.leggi; lo tiene solo se ha almeno 5 ingredienti e se almeno metà
    dei nomi è già noto (il vocabolario degli INCI che abbiamo già);
-4. scrive la proposta in arricchimenti (campo inci, fonte = la pagina, chi = giro-inci, stato «proposto»): si approva in
-   admin come quelle di Mattia, e dopo l'approvazione schede.py --arricchisci la usa e gli attivi si estraggono da soli.
+4. scrive la proposta in arricchimenti (campo inci, fonte = la pagina, chi = giro-inci): dopo l'approvazione
+   schede.py --arricchisci la usa e gli attivi si estraggono da soli.
+   ⚠️ DAL 18/12/2026 GLI INCI SICURI SI APPROVANO DA SOLI (il PO: «vai automatico in approvazione l'inci [...] approva
+   quelli sicuri ma fallo direttamente»): almeno 10 ingredienti, almeno il 90% già noto, da una pagina (sicuro(), qui
+   sotto; la usa anche registro.py per le proposte di Mattia). Gli altri restano «proposto» e li approva il PO in admin.
 
 Stylevana, Top Farmacia e Liki24 bloccano i programmi: non si aggirano. Quei prodotti si cercano negli altri negozi che li
 vendono; il resto (siti dei marchi) è il secondo passo.
@@ -94,6 +97,21 @@ def testo_pagina(url):
     return re.sub(r'[ \t\r\f\v]+', ' ', t)
 
 
+SICURO_MIN_VOCI, SICURO_MIN_NOTI = 10, 0.9
+CHI_AUTOMATICO = 'automatico: INCI sicuro (almeno 10 ingredienti, almeno 90% noti, dalla pagina del prodotto), sì del PO 18/12/2026'
+
+
+def sicuro(valore, fonte, voc=None):
+    """Vero se l'INCI si può approvare da solo: almeno 10 ingredienti, almeno il 90% già noto, preso da una pagina."""
+    if not str(fonte or '').startswith('http'):
+        return False
+    voci = I.leggi(valore) or []
+    if len(voci) < SICURO_MIN_VOCI:
+        return False
+    voc = vocabolario() if voc is None else voc
+    return sum(1 for x in voci if norma(x) in voc) / len(voci) >= SICURO_MIN_NOTI
+
+
 def valuta(s, voc):
     voci = I.leggi(s)
     if len(voci) < 5:
@@ -168,13 +186,18 @@ def main():
     if a.prova:
         print('Prova: niente scritto.')
         return 0
+    for x in trovati:
+        x['auto'] = x['n'] >= SICURO_MIN_VOCI and x['noti'] >= SICURO_MIN_NOTI
     for i in range(0, len(trovati), 25):
         blocco = trovati[i:i + 25]
         sql(';\n'.join(
             "INSERT INTO arricchimenti (prodotto, campo, valore, fonte, stato, chi) VALUES "
-            f"({L(x['prodotto'])}, 'inci', {L(x['inci'])}, {L(x['url'])}, 'proposto', 'giro-inci')" for x in blocco))
+            f"({L(x['prodotto'])}, 'inci', {L(x['inci'])}, {L(x['url'])}, "
+            f"{L('approvato' if x['auto'] else 'proposto')}, {L('giro-inci · ' + CHI_AUTOMATICO if x['auto'] else 'giro-inci')})"
+            for x in blocco))
     TENTATIVI.write_text(json.dumps(tentativi, ensure_ascii=False, indent=0, sort_keys=True) + '\n')
-    print(f"{len(trovati)} proposte scritte in arricchimenti (da approvare in admin).")
+    auto = sum(1 for x in trovati if x['auto'])
+    print(f"{len(trovati)} INCI scritti in arricchimenti: {auto} sicuri, approvati da soli; {len(trovati) - auto} da approvare in admin.")
     return 0
 
 

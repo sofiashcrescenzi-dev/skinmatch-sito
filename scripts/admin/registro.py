@@ -190,8 +190,17 @@ def marca(a):
 def arricchimento(a):
     if a.campo not in CAMPI:
         sys.exit(f'campo sconosciuto: {a.campo} (vanno bene: {", ".join(sorted(CAMPI))})')
-    sql(f"INSERT INTO arricchimenti (prodotto, campo, valore, fonte, chi) VALUES ({L(a.prodotto)}, {L(a.campo)}, {L(a.valore)}, {L(a.fonte)}, {L(a.chi)})")
-    print('proposta registrata: da approvare in skinmatch.it/admin/catalogo')
+    # ⚠️ GLI INCI SICURI SI APPROVANO DA SOLI (18/12/2026, il PO: «vai automatico in approvazione l'inci [...] approva quelli
+    # sicuri»): la regola sta in scripts/catalogo/cerca_inci.py, sicuro(); solo se il prodotto non ha già un INCI approvato.
+    stato, chi = 'proposto', a.chi
+    if a.campo == 'inci':
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'catalogo'))
+        import cerca_inci
+        gia = sql(f"SELECT id FROM arricchimenti WHERE prodotto = {L(a.prodotto)} AND campo = 'inci' AND stato = 'approvato'")
+        if not gia and cerca_inci.sicuro(a.valore, a.fonte):
+            stato, chi = 'approvato', f'{a.chi} · {cerca_inci.CHI_AUTOMATICO}'
+    sql(f"INSERT INTO arricchimenti (prodotto, campo, valore, fonte, stato, chi) VALUES ({L(a.prodotto)}, {L(a.campo)}, {L(a.valore)}, {L(a.fonte)}, {L(stato)}, {L(chi)})")
+    print('INCI sicuro: approvato da solo' if stato == 'approvato' else 'proposta registrata: da approvare in skinmatch.it/admin/catalogo')
 
 
 def elenco(a):
