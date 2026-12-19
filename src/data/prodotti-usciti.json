@@ -61,6 +61,12 @@
    "slug": "detergente-liquido",
    "uscito": "2026-12-11"
   },
+  "cf-172208": {
+   "brand": "Biokap",
+   "name": "Rinf 12f",
+   "slug": "trattamento-anticaduta-rinf-12f",
+   "uscito": "2026-12-19"
+  },
   "cf-30157": {
    "brand": "Uriage",
    "name": "Depiderm Contorno Occhi",
@@ -78,6 +84,12 @@
    "name": "Color",
    "slug": "shampoo-bio-color",
    "uscito": "2026-12-11"
+  },
+  "cr-780172-Leniskin-Acquisto Singolo": {
+   "brand": "CRLAB",
+   "name": "Leniskin",
+   "slug": "trattamento-leniskin",
+   "uscito": "2026-12-19"
   },
   "fm-25440": {
    "brand": "Institut Esthederm",
@@ -631,6 +643,12 @@
    "slug": "siero-men-concentrato-massimo",
    "uscito": "2026-12-05"
   },
+  "lk-354970": {
+   "brand": "Olaplex",
+   "name": "N.6 Crema ristrutturante per capelli",
+   "slug": "crema-no-6",
+   "uscito": "2026-12-19"
+  },
   "lk-370111": {
    "brand": "Filorga",
    "name": "Ncef",
@@ -847,6 +865,12 @@
    "slug": "shampoo-defence",
    "uscito": "2026-12-11"
   },
+  "lk-630007": {
+   "brand": "Bioscalin",
+   "name": "Pro density man shampoo rinforzante",
+   "slug": "shampoo-pro-density",
+   "uscito": "2026-12-19"
+  },
   "lk-635855": {
    "brand": "Bioscalin",
    "name": "Pro density man shampoo rinforzante",
@@ -930,6 +954,12 @@
    "name": "Reti Age Contour",
    "slug": "crema-reti-age-eye-contour",
    "uscito": "2026-12-03"
+  },
+  "lk-744589": {
+   "brand": "Pyunkang Yul",
+   "name": "Siero illuminante per la cura delle imperfezioni (P)",
+   "slug": "siero-illuminante-cura",
+   "uscito": "2026-12-19"
   },
   "lk-747205": {
    "brand": "Caudalie",
@@ -1243,11 +1273,29 @@
    "slug": "crema-zinka-lenitiva-protettiva",
    "uscito": "2026-12-13"
   },
+  "lk-930982": {
+   "brand": "SkinCeuticals",
+   "name": "Renew Overnight Crema",
+   "slug": "fluido-correct-glycolic-10-renew",
+   "uscito": "2026-12-19"
+  },
+  "lk-931342": {
+   "brand": "Bioscalin",
+   "name": "Menopausa - Booster Capillare Trattamento Anticaduta Capelli",
+   "slug": "booster-menopausa-capillare-anticaduta",
+   "uscito": "2026-12-19"
+  },
   "lk-935623": {
    "brand": "Darphin",
    "name": "Eclat Sublime Wrinkle Corrective",
    "slug": "integratore-eclat-sublime-wrinkle-corrective",
    "uscito": "2026-12-14"
+  },
+  "lk-942895": {
+   "brand": "Cosmetici Magistrali",
+   "name": "Lift & Fill",
+   "slug": "booster-mixage-lift-fill-rimodellante",
+   "uscito": "2026-12-19"
   },
   "nh-590": {
    "brand": "Swisscare",
@@ -1272,6 +1320,18 @@
    "name": "Sleeping",
    "slug": "maschera-trattamenti-water-sleeping",
    "uscito": "2026-12-18"
+  },
+  "sb-41503_48923": {
+   "brand": "Dr.Althea",
+   "name": "Trattamenti Viso 345 Relief Cream Crema intensiva e riparatrice",
+   "slug": "crema-trattamenti-345-relief",
+   "uscito": "2026-12-19"
+  },
+  "sb-48923_56070": {
+   "brand": "Medik8",
+   "name": "Crystal Retinal 24",
+   "slug": "siero-trattamenti-crystal-retinal-24",
+   "uscito": "2026-12-19"
   },
   "sb-9663_13988": {
    "brand": "Kérastase",
@@ -1356,6 +1416,12 @@
    "name": "Madeca Lab",
    "slug": "maschera-madeca-lab-mela-brightening",
    "uscito": "2026-12-03"
+  },
+  "sv-114400": {
+   "brand": "Dear, Klairs",
+   "name": "Blue Supple Tone Up Solare",
+   "slug": "essenza-solare-blue-supple-tone-up",
+   "uscito": "2026-12-19"
   },
   "sv-28233": {
    "brand": "Dear, Klairs",
@@ -1543,6 +1609,12 @@
    "slug": "fluido-glycolic-10-renew-overnight",
    "uscito": "2026-12-11"
   },
+  "tf-980296242": {
+   "brand": "Dr. Giorgini",
+   "name": "Vitamina D Vegana Integratore Ossa 60 Pastiglie",
+   "slug": "integratore-vitamina-vegana-ossa-60",
+   "uscito": "2026-12-19"
+  },
   "tf-981498847": {
    "brand": "RoC",
    "name": "Comfort",
@@ -1657,6 +1729,12 @@
    "slug": "detergente-senka-perfect-whip-yuzu",
    "uscito": "2026-12-01"
   },
+  "ys-1125029518": {
+   "brand": "Beplain",
+   "name": "Sunmuse Moisture",
+   "slug": "protezione-solare-sunmuse-moisture",
+   "uscito": "2026-12-19"
+  },
   "ys-1128819058": {
    "brand": "COSRX",
    "name": "Ultra Light Invisible Sunscreen",
@@ -1674,6 +1752,12 @@
    "name": "EGF Blue AC",
    "slug": "siero-egf-blue-ac-calming",
    "uscito": "2026-12-15"
+  },
+  "ys-1137070774": {
+   "brand": "Rovectin",
+   "name": "Jumbo Aqua Hydration",
+   "slug": "essenza-jumbo-aqua-hydration-hyaluronic",
+   "uscito": "2026-12-19"
   },
   "ys-1137994770": {
    "brand": "Dear, Klairs",
