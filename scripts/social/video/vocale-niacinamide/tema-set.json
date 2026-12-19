@@ -1,0 +1,146 @@
+{
+ "mondo": "#F3E7E3",
+ "mondo_forza": 0.3,
+ "parete": {
+  "tipo": "piastrelle",
+  "c1": "#E3BDB4",
+  "c2": "#DDB3AA",
+  "fuga": "#F5EDEA",
+  "scala": 9,
+  "largo": 0.25,
+  "alto": 0.25,
+  "sfalsa": 0.0,
+  "fuga_mm": 0.01,
+  "rough": 0.12,
+  "rilievo": 0.25
+ },
+ "piano": {
+  "tipo": "pietra",
+  "c1": "#E9E1DA",
+  "c2": "#CFC2B6",
+  "rough": 0.3
+ },
+ "telefono": "#2E1C15",
+ "supporto": "#7B4B33",
+ "oggetti": [
+  {
+   "forma": "cil",
+   "loc": [
+    -0.1,
+    0.02,
+    0.004
+   ],
+   "r": 0.06,
+   "h": 0.008,
+   "col": "#B8925A",
+   "rough": 0.25,
+   "metal": 1.0
+  },
+  {
+   "forma": "cil",
+   "loc": [
+    -0.11,
+    0.045,
+    0.048
+   ],
+   "r": 0.022,
+   "h": 0.08,
+   "col": "#F7F0EC",
+   "rough": 0.04,
+   "trasm": 0.9
+  },
+  {
+   "forma": "sfera",
+   "loc": [
+    -0.075,
+    -0.01,
+    0.024
+   ],
+   "r": 0.016,
+   "schiaccia": 1.0,
+   "col": "#FAF6F4",
+   "rough": 0.3
+  },
+  {
+   "forma": "box",
+   "loc": [
+    0.115,
+    0.045,
+    0.03
+   ],
+   "dim": [
+    0.08,
+    0.08,
+    0.06
+   ],
+   "col": "#F6DDCC",
+   "rough": 0.6,
+   "bev": 0.006
+  },
+  {
+   "forma": "sfera",
+   "loc": [
+    0.082,
+    -0.055,
+    0.009
+   ],
+   "r": 0.02,
+   "schiaccia": 0.4,
+   "col": "#A8714E",
+   "rough": 0.35
+  }
+ ],
+ "luci": [
+  {
+   "tipo": "area",
+   "nome": "chiave",
+   "loc": [
+    -0.6,
+    -0.4,
+    0.55
+   ],
+   "rot": [
+    60,
+    0,
+    -55
+   ],
+   "size": 0.6,
+   "col": "#FFF1E6",
+   "en": 15
+  },
+  {
+   "tipo": "area",
+   "nome": "riempi",
+   "loc": [
+    0.6,
+    -0.6,
+    0.35
+   ],
+   "rot": [
+    72,
+    0,
+    48
+   ],
+   "size": 0.7,
+   "col": "#FFF7F2",
+   "en": 4
+  },
+  {
+   "tipo": "area",
+   "nome": "alto",
+   "loc": [
+    0,
+    -0.2,
+    0.8
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "size": 0.6,
+   "col": "#FFFFFF",
+   "en": 1.6
+  }
+ ]
+}

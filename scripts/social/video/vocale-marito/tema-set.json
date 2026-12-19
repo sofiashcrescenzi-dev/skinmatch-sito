@@ -1,0 +1,15 @@
+{"mondo": "#E9ECE6", "mondo_forza": 0.25,
+ "parete": {"tipo": "piastrelle", "c1": "#C7CEC4", "c2": "#BEC6BB", "fuga": "#98A094", "scala": 5.2, "largo": 0.25, "alto": 0.5, "sfalsa": 0.0, "fuga_mm": 0.018, "rough": 0.15, "rilievo": 0.3},
+ "piano": {"tipo": "pietra", "c1": "#45413E", "c2": "#5C5753", "rough": 0.32},
+ "telefono": "#2E1C15", "supporto": "#A8714E",
+ "oggetti": [
+  {"forma": "box", "loc": [0.165, 0.05, 0.013], "dim": [0.17, 0.11, 0.026], "col": "#8F8B85", "rough": 0.95, "bev": 0.01},
+  {"forma": "box", "loc": [0.165, 0.05, 0.039], "dim": [0.16, 0.105, 0.024], "col": "#A39E97", "rough": 0.95, "bev": 0.01},
+  {"forma": "sfera", "loc": [-0.15, -0.02, 0.012], "r": 0.03, "schiaccia": 0.42, "col": "#EBC3A6", "rough": 0.35},
+  {"forma": "cil", "loc": [-0.2, 0.07, 0.045], "r": 0.028, "h": 0.09, "col": "#F2F4F0", "rough": 0.04, "trasm": 0.92}
+ ],
+ "luci": [
+  {"tipo": "area", "nome": "finestra", "loc": [0.7, -0.35, 0.55], "rot": [60, 0, 55], "size": 0.5, "sy": 0.8, "col": "#FFF1DE", "en": 15},
+  {"tipo": "area", "nome": "riempi", "loc": [-0.6, -0.5, 0.3], "rot": [75, 0, -50], "size": 0.6, "col": "#F2F5FF", "en": 2.5},
+  {"tipo": "area", "nome": "alto", "loc": [0, -0.1, 0.8], "rot": [0, 0, 0], "size": 0.6, "col": "#FFFFFF", "en": 1.5}
+ ]}

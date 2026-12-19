@@ -1,0 +1,222 @@
+{
+ "commento": "«LA STESSA CREMA» (19/12): Chiara ha finito la crema della notte (Eucerin Hyaluron-Filler + Elasticità, 50 ml), l'ha pagata più di 40 € e la sorella dice che la trova a metà. Sul sito vero: la ricerca, la scheda, i cinque negozi dal più caro al più conveniente (42,50 → 19,20 €). Seconda domanda: «è giusta per la mia pelle?», la risposta è il test.",
+ "durata": 35.5,
+ "off": 0.3,
+ "ang": 2.5,
+ "v2da": 24.9,
+ "nome": "Chiara",
+ "iniziale": "C",
+ "ora": "21:40",
+ "ora_tel": "21:41",
+ "mia": "Ehi! Tutto bene? 🌙<small>21:32</small>",
+ "titolo": [
+  {
+   "testo": "Ha finito la crema"
+  },
+  {
+   "testo": "da 42 euro."
+  },
+  {
+   "testo": "Poi, il vocale.",
+   "box": true
+  }
+ ],
+ "richiesta": {
+  "titolo": "Cosa chiede Chiara",
+  "chips": [
+   {
+    "testo": "Crema notte Eucerin",
+    "t": 8.0
+   },
+   {
+    "testo": "Il prezzo più basso",
+    "t": 13.6
+   },
+   {
+    "testo": "La stessa, 50 ml",
+    "t": 14.6
+   },
+   {
+    "testo": "Dove la prendo",
+    "t": 15.6
+   }
+  ],
+  "conta": {
+   "v0": "?",
+   "et0": "dove costa meno",
+   "passi": [
+    {
+     "t": 8.05,
+     "v": "5",
+     "et": "negozi"
+    },
+    {
+     "t": 11.2,
+     "v": "42,50 €",
+     "et": "il più caro"
+    },
+    {
+     "t": 11.75,
+     "da": 42.5,
+     "a": 19.2,
+     "d": 1.75,
+     "euro": true,
+     "et": "scende…"
+    },
+    {
+     "t": 13.55,
+     "v": "19,20 €",
+     "et": "il più conveniente",
+     "colore": "#A8714E"
+    }
+   ]
+  },
+  "via": 16.5
+ },
+ "camera": [
+  {
+   "t": 2.9,
+   "s": 1.28,
+   "x": 195,
+   "y": 360
+  },
+  {
+   "t": 7.8,
+   "s": 1.22,
+   "x": 195,
+   "y": 420
+  },
+  {
+   "t": 10.6,
+   "s": 1.3,
+   "x": 195,
+   "y": 470
+  },
+  {
+   "t": 12.6,
+   "s": 1.36,
+   "x": 195,
+   "y": 300
+  },
+  {
+   "t": 16.2,
+   "intero": true,
+   "d": 0.6
+  }
+ ],
+ "barre": {
+  "da": 16.7,
+  "a": 20.9,
+  "titolo": "La stessa crema, 50 ml",
+  "sotto": "Cinque negozi, dal più conveniente al più caro",
+  "nota": "Prezzi dei negozi all'ultimo aggiornamento, spedizione a parte.",
+  "tag": "23,30 € di differenza",
+  "tagX": 44,
+  "tagY": 200,
+  "voci": [
+   {
+    "nome": "Top Farmacia",
+    "prezzo": 19.2,
+    "testo": "19,20 €"
+   },
+   {
+    "nome": "Farmaself",
+    "prezzo": 22.33,
+    "testo": "22,33 €"
+   },
+   {
+    "nome": "Clubfarma",
+    "prezzo": 30.83,
+    "testo": "30,83 €"
+   },
+   {
+    "nome": "Liki24",
+    "prezzo": 39.6,
+    "testo": "39,60 €"
+   },
+   {
+    "nome": "Sabina Store",
+    "prezzo": 42.5,
+    "testo": "42,50 €"
+   }
+  ]
+ },
+ "cartelli": [
+  {
+   "testo": "Con la spedizione: 24,10 €",
+   "small": "Top Farmacia, 19,20 € + 4,90 € (gratis da 19,90 €)",
+   "scuro": true,
+   "da": 21.0,
+   "a": 23.1,
+   "x": 300,
+   "y": 1420
+  }
+ ],
+ "bollino": {
+  "testo": "19,20 €",
+  "small": "Top Farmacia",
+  "da": 20.95,
+  "a": 23.1,
+  "x": 770,
+  "y": 1080
+ },
+ "link": {
+  "t": 23.2,
+  "titolo": "Hyaluron Filler + Elasticità · Eucerin",
+  "testo": "La stessa: 19,20 € su Top Farmacia, più 4,90 di spedizione 😉",
+  "ora": "21:42",
+  "ora2": "21:43"
+ },
+ "fine": {
+  "t": 31.25,
+  "q": "È giusta per la tua pelle?",
+  "a": "Te lo dice il test: <b>tre minuti, gratis</b>. Poi i prodotti adatti a te, con tutti i prezzi.",
+  "bottone": "Fai il test · skinmatch.it"
+ },
+ "chiavi": [
+  "crema",
+  "notte",
+  "eucerin",
+  "finita",
+  "quaranta",
+  "euro",
+  "metà",
+  "stessa",
+  "prendo",
+  "davvero",
+  "giusta",
+  "pelle"
+ ],
+ "suoni": [
+  [
+   2.4,
+   "soffio",
+   0.3
+  ],
+  [
+   16.6,
+   "soffio",
+   0.3
+  ],
+  [
+   23.8,
+   "notifica",
+   0.35
+  ],
+  [
+   24.7,
+   "notifica",
+   0.35
+  ],
+  [
+   23.1,
+   "soffio",
+   0.3
+  ],
+  [
+   31.15,
+   "soffio",
+   0.3
+  ]
+ ]
+}

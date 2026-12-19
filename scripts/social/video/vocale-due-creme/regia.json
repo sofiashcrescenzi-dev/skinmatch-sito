@@ -1,0 +1,300 @@
+{
+ "commento": "«DUE CREME?» (19/12): Chiara ha la fronte che brilla e le guance che tirano; con la crema per pelle grassa le guance tirano ancora di più e si chiede se deve comprare due creme. Sul sito vero: il test, il biotipo «Pelle mista», cosa evitare (i prodotti solo per pelli grasse possono seccare le guance), una crema bilanciata da 11,60 €. Seconda domanda: «e d'estate cambia?», la risposta è rifare il test.",
+ "durata": 44.3,
+ "off": 0.3,
+ "ang": 2.5,
+ "v2da": 32.8,
+ "nome": "Chiara",
+ "iniziale": "C",
+ "ora": "11:02",
+ "ora_tel": "11:03",
+ "mia": "Allora, com'è la crema nuova? 😄<small>10:58</small>",
+ "titolo": [
+  {
+   "testo": "Fronte che brilla,"
+  },
+  {
+   "testo": "guance che tirano."
+  },
+  {
+   "testo": "Due creme?",
+   "box": true
+  }
+ ],
+ "richiesta": {
+  "titolo": "Cosa chiede Chiara",
+  "chips": [
+   {
+    "testo": "Fronte che brilla",
+    "t": 3.6
+   },
+   {
+    "testo": "Guance che tirano",
+    "t": 6.0
+   },
+   {
+    "testo": "Crema per pelle grassa",
+    "t": 8.4
+   },
+   {
+    "testo": "Due creme?",
+    "t": 13.6
+   }
+  ],
+  "conta": {
+   "v0": "0",
+   "et0": "domande",
+   "passi": [
+    {
+     "t": 3.76,
+     "v": "1",
+     "et": "domanda"
+    },
+    {
+     "t": 4.08,
+     "v": "2",
+     "et": "domande"
+    },
+    {
+     "t": 4.44,
+     "v": "3",
+     "et": "domande"
+    },
+    {
+     "t": 6.04,
+     "v": "4",
+     "et": "domande"
+    },
+    {
+     "t": 6.39,
+     "v": "5",
+     "et": "domande"
+    },
+    {
+     "t": 7.34,
+     "v": "6",
+     "et": "domande"
+    },
+    {
+     "t": 7.67,
+     "v": "7",
+     "et": "domande"
+    },
+    {
+     "t": 8.57,
+     "v": "8",
+     "et": "domande"
+    },
+    {
+     "t": 8.92,
+     "v": "9",
+     "et": "domande"
+    },
+    {
+     "t": 9.28,
+     "v": "10",
+     "et": "domande"
+    },
+    {
+     "t": 10.24,
+     "v": "11",
+     "et": "domande"
+    },
+    {
+     "t": 10.56,
+     "v": "12",
+     "et": "domande"
+    },
+    {
+     "t": 11.47,
+     "v": "13",
+     "et": "domande"
+    },
+    {
+     "t": 12.44,
+     "v": "14",
+     "et": "domande"
+    },
+    {
+     "t": 12.82,
+     "v": "15",
+     "et": "domande"
+    },
+    {
+     "t": 13.73,
+     "v": "16",
+     "et": "domande"
+    },
+    {
+     "t": 14.05,
+     "v": "17",
+     "et": "domande"
+    },
+    {
+     "t": 14.41,
+     "v": "18",
+     "et": "domande"
+    },
+    {
+     "t": 15.95,
+     "v": "19",
+     "et": "domande"
+    },
+    {
+     "t": 16.55,
+     "v": "✓",
+     "et": "il suo risultato",
+     "colore": "#A8714E"
+    }
+   ]
+  },
+  "via": 17.0
+ },
+ "camera": [
+  {
+   "t": 3.0,
+   "s": 1.2,
+   "x": 195,
+   "y": 540
+  },
+  {
+   "t": 16.6,
+   "s": 1.3,
+   "x": 195,
+   "y": 330
+  },
+  {
+   "t": 20.7,
+   "s": 1.45,
+   "x": 195,
+   "y": 440
+  },
+  {
+   "t": 26.5,
+   "s": 1.4,
+   "x": 195,
+   "y": 170
+  },
+  {
+   "t": 28.8,
+   "s": 1.4,
+   "x": 195,
+   "y": 330
+  },
+  {
+   "t": 30.8,
+   "intero": true,
+   "d": 0.6
+  }
+ ],
+ "unione": {
+  "da": 17.1,
+  "a": 20.7,
+  "nome": "Pelle mista",
+  "small": "Due zone, una routine che le mette d'accordo.",
+  "sx": {
+   "et": "Zona T",
+   "v": "lucida",
+   "small": "fronte e naso a metà giornata"
+  },
+  "dx": {
+   "et": "Guance",
+   "v": "secche",
+   "small": "tirano, dice Chiara"
+  }
+ },
+ "cartelli": [
+  {
+   "testo": "Da evitare",
+   "small": "i prodotti solo per pelli grasse:<br>possono seccare le guance",
+   "scuro": true,
+   "da": 21.0,
+   "a": 23.9,
+   "x": 300,
+   "y": 1420
+  },
+  {
+   "testo": "Una crema bilanciata",
+   "small": "non troppo ricca né troppo leggera",
+   "da": 24.1,
+   "a": 26.6,
+   "x": 300,
+   "y": 1420
+  },
+  {
+   "testo": "Skincyclopedia",
+   "small": "crema con ceramidi, 50 ml",
+   "da": 29.0,
+   "a": 31.0,
+   "x": 300,
+   "y": 1420
+  }
+ ],
+ "bollino": {
+  "testo": "11,60 €",
+  "small": "la crema",
+  "da": 28.9,
+  "a": 31.0,
+  "x": 770,
+  "y": 1080
+ },
+ "link": {
+  "t": 31.1,
+  "titolo": "Il tuo risultato · test della pelle",
+  "testo": "Eccola: una crema sola, bilanciata, 11,60 € 😉",
+  "ora": "11:05",
+  "ora2": "11:06"
+ },
+ "fine": {
+  "t": 40.0,
+  "q": "E d'estate?",
+  "a": "Quando cambia la stagione, rifai il test: <b>tre minuti, gratis</b>. La routine si aggiorna con le tue risposte.",
+  "bottone": "Fai il test · skinmatch.it"
+ },
+ "chiavi": [
+  "brilla",
+  "specchio",
+  "guance",
+  "tirano",
+  "grassa",
+  "due",
+  "creme",
+  "fronte",
+  "sola",
+  "carrello",
+  "destate"
+ ],
+ "suoni": [
+  [
+   2.4,
+   "soffio",
+   0.3
+  ],
+  [
+   17.0,
+   "soffio",
+   0.3
+  ],
+  [
+   31.0,
+   "soffio",
+   0.3
+  ],
+  [
+   31.7,
+   "notifica",
+   0.35
+  ],
+  [
+   32.6,
+   "notifica",
+   0.35
+  ],
+  [
+   39.9,
+   "soffio",
+   0.3
+  ]
+ ],
+ "buio": 0.3
+}

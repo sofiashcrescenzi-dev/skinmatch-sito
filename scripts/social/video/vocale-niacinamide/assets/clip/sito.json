@@ -1,0 +1,75 @@
+{
+ "cursore": [],
+ "tocchi": [
+  {
+   "t": 14.967,
+   "x": 195,
+   "y": 695.5,
+   "cosa": "articolo"
+  },
+  {
+   "t": 28.596,
+   "x": 91.8,
+   "y": 340.2,
+   "cosa": "tocca-axisy"
+  }
+ ],
+ "ancore": [
+  {
+   "t": 2.6,
+   "cosa": "inizio"
+  },
+  {
+   "t": 4.2,
+   "cosa": "lista"
+  },
+  {
+   "t": 9.6,
+   "cosa": "mille"
+  },
+  {
+   "t": 12.2,
+   "cosa": "attenzione"
+  },
+  {
+   "t": 15.0,
+   "cosa": "articolo"
+  },
+  {
+   "t": 15.029,
+   "cosa": "art"
+  },
+  {
+   "t": 17.0,
+   "cosa": "nonecosi"
+  },
+  {
+   "t": 24.2,
+   "cosa": "quanta"
+  },
+  {
+   "t": 25.0,
+   "cosa": "regola"
+  },
+  {
+   "t": 27.6,
+   "cosa": "axisy"
+  },
+  {
+   "t": 28.6,
+   "cosa": "tocca-axisy"
+  },
+  {
+   "t": 28.607,
+   "cosa": "scheda"
+  },
+  {
+   "t": 30.2,
+   "cosa": "lascheda"
+  },
+  {
+   "t": 32.0,
+   "cosa": "forza"
+  }
+ ]
+}

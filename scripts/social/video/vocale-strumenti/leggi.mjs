@@ -1,0 +1,10 @@
+import { chromium } from '/Users/greeko/Skinmatch/node_modules/playwright-core/index.mjs';
+const b = await chromium.launch({ executablePath: '/Users/greeko/Library/Caches/ms-playwright/chromium-1234/chrome-mac-x64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing' });
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+const url = process.argv[2];
+await p.goto(url, { waitUntil: 'networkidle' });
+const sel = process.argv[3] || 'main';
+console.log(p.url());
+console.log((await p.evaluate((s) => document.querySelector(s)?.innerText, sel) || '').slice(0, +process.argv[4] || 4000));
+if (process.argv[5]) await p.screenshot({ path: process.argv[5], fullPage: true });
+await b.close();

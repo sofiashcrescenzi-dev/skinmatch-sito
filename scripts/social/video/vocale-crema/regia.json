@@ -1,0 +1,197 @@
+{
+ "commento": "«LA PELLE MI TIRA» (prova rifatta il 19/12): Chiara chiede una crema per la pelle che tira col freddo, senza profumo e senza spendere troppo; ogni frase diventa un filtro del catalogo vero, fino alla Bariéderm a 8 €. Seconda domanda: «e la sera?», la risposta è il test.",
+ "durata": 31.9,
+ "off": 0.3,
+ "ang": 2.5,
+ "v2da": 23.3,
+ "nome": "Chiara",
+ "iniziale": "C",
+ "ora": "8:11",
+ "ora_tel": "8:12",
+ "mia": "Come va col freddo? 🥶<small>8:05</small>",
+ "titolo": [
+  {
+   "testo": "Ogni inverno"
+  },
+  {
+   "testo": "mi arriva"
+  },
+  {
+   "testo": "questo vocale.",
+   "box": true
+  }
+ ],
+ "richiesta": {
+  "titolo": "Cosa chiede Chiara",
+  "chips": [
+   {
+    "testo": "Pelle secca",
+    "t": 5.9
+   },
+   {
+    "testo": "Idratazione",
+    "t": 7.3
+   },
+   {
+    "testo": "Senza profumo",
+    "t": 10.4
+   },
+   {
+    "testo": "Fino a 20 €",
+    "t": 13.6
+   }
+  ],
+  "conta": {
+   "v0": "307",
+   "et0": "creme viso",
+   "passi": [
+    {
+     "t": 5.95,
+     "v": "229"
+    },
+    {
+     "t": 7.95,
+     "v": "140"
+    },
+    {
+     "t": 11.25,
+     "v": "43"
+    },
+    {
+     "t": 14.1,
+     "v": "19"
+    },
+    {
+     "t": 15.5,
+     "v": "1",
+     "et": "la sua crema",
+     "colore": "#A8714E"
+    }
+   ]
+  },
+  "via": 15.6
+ },
+ "camera": [
+  {
+   "t": 4.6,
+   "s": 1.3,
+   "x": 195,
+   "y": 340
+  },
+  {
+   "t": 7.5,
+   "s": 1.3,
+   "x": 195,
+   "y": 470
+  },
+  {
+   "t": 9.3,
+   "s": 1.3,
+   "x": 195,
+   "y": 380
+  },
+  {
+   "t": 11.6,
+   "s": 1.3,
+   "x": 195,
+   "y": 470
+  },
+  {
+   "t": 14.2,
+   "s": 1.38,
+   "x": 195,
+   "y": 330
+  },
+  {
+   "t": 17.2,
+   "intero": true,
+   "d": 0.7
+  }
+ ],
+ "cartelli": [
+  {
+   "testo": "Bariéderm Crema",
+   "small": "Uriage · crema viso in gel, 40 ml",
+   "da": 15.7,
+   "a": 17.9,
+   "y": 1420
+  },
+  {
+   "testo": "Il più conveniente",
+   "small": "Clubfarma 8,00 € · Liki24 21,40 €",
+   "scuro": true,
+   "da": 18.45,
+   "a": 20.3,
+   "y": 1420
+  },
+  {
+   "testo": "Senza profumo",
+   "small": "senza alcol, senza oli essenziali",
+   "da": 20.6,
+   "a": 21.9,
+   "y": 1420
+  }
+ ],
+ "bollino": {
+  "testo": "8,00 €",
+  "small": "da Clubfarma",
+  "da": 18.3,
+  "a": 20.3,
+  "x": 770,
+  "y": 1050
+ },
+ "link": {
+  "t": 21.75,
+  "titolo": "Bariéderm Crema · Uriage",
+  "testo": "Questa: senza profumo, e la prendi a 8 € 😉",
+  "ora": "8:13",
+  "ora2": "8:14"
+ },
+ "fine": {
+  "t": 27.5,
+  "q": "E la sera?",
+  "a": "La routine di <b>mattina e sera</b>, passo per passo, te la dà il test: tre minuti, gratis.",
+  "bottone": "Fai il test · skinmatch.it"
+ },
+ "chiavi": [
+  "crema",
+  "faccia",
+  "freddo",
+  "tira",
+  "lavo",
+  "semplice",
+  "profumo",
+  "pizzica",
+  "patrimonio",
+  "prendo",
+  "sera",
+  "grazie"
+ ],
+ "suoni": [
+  [
+   2.4,
+   "soffio",
+   0.3
+  ],
+  [
+   22.2,
+   "notifica",
+   0.35
+  ],
+  [
+   23.1,
+   "notifica",
+   0.35
+  ],
+  [
+   21.5,
+   "soffio",
+   0.3
+  ],
+  [
+   27.4,
+   "soffio",
+   0.3
+  ]
+ ]
+}

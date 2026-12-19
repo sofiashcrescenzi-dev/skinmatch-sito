@@ -1,0 +1,302 @@
+{
+ "commento": "«IL BAGNOSCHIUMA» (19/12): Chiara racconta che il marito si lava la faccia col bagnoschiuma, poi si lamenta che gli tira, soprattutto quando si fa la barba; vuole fargli una routine, ma sopra i 50 € lui non la usa. Sul sito vero: il test fatto per lui, il biotipo («sembra a posto, ma a fine giornata tira»), le scelte top contro le alternative (176,33 € contro 42,44 €). Seconda domanda: «e io, che pelle ho?», la risposta è il test.",
+ "durata": 42.3,
+ "off": 0.3,
+ "ang": 2.5,
+ "v2da": 31.9,
+ "nome": "Chiara",
+ "iniziale": "C",
+ "ora": "19:05",
+ "ora_tel": "19:06",
+ "mia": "Allora, come va a casa? 😄<small>18:58</small>",
+ "titolo": [
+  {
+   "testo": "Il marito di Chiara"
+  },
+  {
+   "testo": "si lava la faccia"
+  },
+  {
+   "testo": "col bagnoschiuma.",
+   "box": true
+  }
+ ],
+ "richiesta": {
+  "titolo": "Cosa chiede Chiara (per lui)",
+  "chips": [
+   {
+    "testo": "Per un uomo",
+    "t": 3.9
+   },
+   {
+    "testo": "Gli tira",
+    "t": 8.0
+   },
+   {
+    "testo": "Si fa la barba",
+    "t": 9.8
+   },
+   {
+    "testo": "Una routine vera",
+    "t": 12.4
+   },
+   {
+    "testo": "Fino a 50 €",
+    "t": 15.0
+   }
+  ],
+  "conta": {
+   "v0": "0",
+   "et0": "domande",
+   "passi": [
+    {
+     "t": 3.94,
+     "v": "1",
+     "et": "domanda"
+    },
+    {
+     "t": 4.4,
+     "v": "2",
+     "et": "domande"
+    },
+    {
+     "t": 4.83,
+     "v": "3",
+     "et": "domande"
+    },
+    {
+     "t": 6.23,
+     "v": "4",
+     "et": "domande"
+    },
+    {
+     "t": 6.67,
+     "v": "5",
+     "et": "domande"
+    },
+    {
+     "t": 8.04,
+     "v": "6",
+     "et": "domande"
+    },
+    {
+     "t": 8.2,
+     "v": "7",
+     "et": "domande"
+    },
+    {
+     "t": 8.66,
+     "v": "8",
+     "et": "domande"
+    },
+    {
+     "t": 8.8,
+     "v": "9",
+     "et": "domande"
+    },
+    {
+     "t": 8.95,
+     "v": "10",
+     "et": "domande"
+    },
+    {
+     "t": 9.39,
+     "v": "11",
+     "et": "domande"
+    },
+    {
+     "t": 9.54,
+     "v": "12",
+     "et": "domande"
+    },
+    {
+     "t": 10.0,
+     "v": "13",
+     "et": "domande"
+    },
+    {
+     "t": 10.46,
+     "v": "14",
+     "et": "domande"
+    },
+    {
+     "t": 10.9,
+     "v": "15",
+     "et": "domande"
+    },
+    {
+     "t": 11.05,
+     "v": "16",
+     "et": "domande"
+    },
+    {
+     "t": 12.44,
+     "v": "17",
+     "et": "domande"
+    },
+    {
+     "t": 12.9,
+     "v": "18",
+     "et": "domande"
+    },
+    {
+     "t": 15.05,
+     "v": "19",
+     "et": "domande"
+    },
+    {
+     "t": 15.8,
+     "v": "✓",
+     "et": "il suo risultato",
+     "colore": "#A8714E"
+    }
+   ]
+  },
+  "via": 17.7
+ },
+ "camera": [
+  {
+   "t": 3.0,
+   "s": 1.2,
+   "x": 195,
+   "y": 540
+  },
+  {
+   "t": 15.6,
+   "s": 1.3,
+   "x": 195,
+   "y": 330
+  },
+  {
+   "t": 19.8,
+   "s": 1.6,
+   "x": 195,
+   "y": 210,
+   "sy": 1060
+  },
+  {
+   "t": 23.0,
+   "s": 1.32,
+   "x": 195,
+   "y": 360
+  },
+  {
+   "t": 26.2,
+   "s": 1.32,
+   "x": 195,
+   "y": 300
+  },
+  {
+   "t": 29.9,
+   "intero": true,
+   "d": 0.6
+  }
+ ],
+ "duello": {
+  "da": 20.9,
+  "a": 24.7,
+  "passo": 0.9,
+  "lati": [
+   {
+    "et": "Con le scelte top",
+    "v": 176.33,
+    "testo": "176,33 €",
+    "small": "i prodotti più completi"
+   },
+   {
+    "et": "Con le alternative",
+    "v": 42.44,
+    "testo": "42,44 €",
+    "small": "stesso lavoro, nel suo budget",
+    "forte": true
+   }
+  ]
+ },
+ "cartelli": [
+  {
+   "testo": "Pelle normale disidratata",
+   "small": "«Sembra a posto, ma a fine giornata tira.»",
+   "da": 18.1,
+   "a": 20.4,
+   "x": 300,
+   "y": 1420
+  },
+  {
+   "testo": "Detergente: 30,00 € o 7,12 €",
+   "small": "la scelta top e l'alternativa, stesso lavoro",
+   "scuro": true,
+   "da": 25.2,
+   "a": 27.9,
+   "x": 300,
+   "y": 1420
+  },
+  {
+   "testo": "E la barba: 17,50 €",
+   "small": "schiuma da barba Biotherm Homme, 200 ml",
+   "da": 28.3,
+   "a": 30.2,
+   "x": 300,
+   "y": 1420
+  }
+ ],
+ "link": {
+  "t": 30.3,
+  "titolo": "Il suo risultato · test della pelle",
+  "testo": "Eccola: 42,44 € di prodotti, barba compresa 😉",
+  "ora": "19:09",
+  "ora2": "19:10"
+ },
+ "fine": {
+  "t": 38.0,
+  "q": "E tu, che pelle hai?",
+  "a": "Il test di Skinmatch: <b>tre minuti, gratis</b>. Poi la routine, dentro il tuo budget.",
+  "bottone": "Fai il test · skinmatch.it"
+ },
+ "chiavi": [
+  "marito",
+  "faccia",
+  "bagnoschiuma",
+  "tira",
+  "barba",
+  "routine",
+  "cinquanta",
+  "euro",
+  "principio",
+  "quarantadue",
+  "convinco",
+  "pelle",
+  "io"
+ ],
+ "suoni": [
+  [
+   2.4,
+   "soffio",
+   0.3
+  ],
+  [
+   20.8,
+   "soffio",
+   0.3
+  ],
+  [
+   30.9,
+   "notifica",
+   0.35
+  ],
+  [
+   31.7,
+   "notifica",
+   0.35
+  ],
+  [
+   30.2,
+   "soffio",
+   0.3
+  ],
+  [
+   37.9,
+   "soffio",
+   0.3
+  ]
+ ]
+}

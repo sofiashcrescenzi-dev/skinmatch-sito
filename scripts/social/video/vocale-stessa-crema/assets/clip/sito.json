@@ -1,0 +1,59 @@
+{
+ "cursore": [],
+ "tocchi": [
+  {
+   "t": 3.393,
+   "x": 195,
+   "y": 353.1,
+   "cosa": "cerca"
+  },
+  {
+   "t": 7.803,
+   "x": 248.8,
+   "y": 292.5,
+   "cosa": "prodotto"
+  }
+ ],
+ "ancore": [
+  {
+   "t": 3.083,
+   "cosa": "inizio"
+  },
+  {
+   "t": 3.384,
+   "cosa": "pronto"
+  },
+  {
+   "t": 3.4,
+   "cosa": "cerca"
+  },
+  {
+   "t": 6.2,
+   "cosa": "scritto"
+  },
+  {
+   "t": 6.9,
+   "cosa": "risultati"
+  },
+  {
+   "t": 7.6,
+   "cosa": "vista"
+  },
+  {
+   "t": 7.95,
+   "cosa": "prodotto"
+  },
+  {
+   "t": 7.98,
+   "cosa": "scheda"
+  },
+  {
+   "t": 11.2,
+   "cosa": "fondo lista"
+  },
+  {
+   "t": 13.5,
+   "cosa": "su"
+  }
+ ]
+}

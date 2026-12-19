@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* SKINMATCH · SERIE «IL VOCALE» (Nanni, 18-19/12/2026). «LA STESSA CREMA» (19/12): Chiara ha finito la crema della notte (Eucerin Hyaluron-Filler + Elasticità, 50 ml), l'ha pagata più di 40 € e la sorella dice che la trova a metà. Sul sito vero: la ricerca, la scheda, i cinque negozi dal più caro al più conveniente (42,50 → 19,20 €). Seconda domanda: «è giusta per la mia pelle?», la risposta è il test.
+         Il modello della serie: si apre col solo vocale a tutto schermo (la bolla con l'onda che avanza, l'iniziale e la
+         durata); la bolla vola nell'angolo e diventa il messaggio nel telefono, il set dietro si mette a fuoco e il sito
+         vero obbedisce frase per frase. Poi il link, il secondo vocale con la domanda aperta e la firma di Skinmatch.
+         Composizione a 1080 × 1920 dentro #palco, ingrandita di 4/3: la resa esce a 1440 × 2560. Generato da costruisci.py
+         con regia.json. */
+      @font-face { font-family: "Familjen Grotesk"; src: url("assets/fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+      @font-face { font-family: "Inclusive Sans"; src: url("assets/fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+      :root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+        --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1440px; height: 2560px; overflow: hidden; background: var(--cacao); }
+      #root { position: relative; width: 1440px; height: 2560px; overflow: hidden; background: var(--cacao); }
+      #palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.33333); transform-origin: 0 0; overflow: hidden;
+        font-family: "Inclusive Sans", sans-serif; color: var(--latte); background: var(--cacao); }
+      #mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+      #set { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #schermo { position: absolute; overflow: hidden; background: #FAF6F4; border-radius: 30px; }
+      #sito { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform-origin: 0 0; }
+      #sitoV { position: absolute; left: 0; top: 0; width: 390px; height: 844px; }
+      #sitoV video { position: absolute; left: 0; top: 0; width: 390px; height: 844px; }
+      .onda-tocco { position: absolute; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 4px solid #A8714E; background: rgba(235,195,166,.35); opacity: 0; }
+      #riflesso { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,.14), rgba(255,255,255,0) 32%); pointer-events: none; }
+      #velo { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 45%, rgba(46,28,21,0) 30%, rgba(46,28,21,.55) 100%); pointer-events: none; }
+
+      /* IL VOCALE IN GRANDE (apertura) */
+      #vgrande { position: absolute; left: 60px; top: 720px; width: 960px; transform-origin: 0 0; }
+      #vgTesta { display: flex; align-items: center; gap: 26px; margin: 0 0 26px 8px; }
+      #vgAvatar { position: relative; width: 132px; height: 132px; border-radius: 50%; background: var(--f5); color: var(--latte); display: grid; place-items: center;
+        font-family: "Familjen Grotesk"; font-weight: 700; font-size: 70px; box-shadow: 0 0 0 6px rgba(250,246,244,.9); }
+      #vgAlone { position: absolute; left: -14px; top: -14px; width: 160px; height: 160px; border-radius: 50%; border: 5px solid var(--f2); opacity: .0; }
+      #vgNome { font-family: "Familjen Grotesk"; font-weight: 700; font-size: 66px; letter-spacing: -0.03em; color: var(--latte); line-height: 1; }
+      #vgStato { font-size: 32px; color: var(--f1); margin-top: 8px; font-weight: 700; text-shadow: 0 2px 12px rgba(46,28,21,.8); }
+      #vgBolla { position: relative; width: 960px; display: flex; align-items: center; gap: 30px; padding: 34px 44px 30px 34px; border-radius: 20px 64px 64px 64px;
+        background: var(--latte); box-shadow: 0 40px 100px rgba(20,10,6,.55); color: var(--cacao); }
+      #vgPlay { position: relative; flex: none; width: 136px; height: 136px; border-radius: 50%; background: var(--cacao); display: grid; place-items: center; }
+      #vgPlay i { display: block; width: 0; height: 0; border-top: 26px solid transparent; border-bottom: 26px solid transparent; border-left: 40px solid var(--f2); margin-left: 10px; }
+      #vgPlay b { position: absolute; display: none; width: 40px; height: 48px; border-left: 13px solid var(--f2); border-right: 13px solid var(--f2); }
+      #vgDestra { flex: 1; }
+      #vgOnde { position: relative; height: 190px; }
+      #vgOnde .b { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px; height: 190px; }
+      #vgOnde .b i { display: block; width: 11px; border-radius: 6px; background: rgba(46,28,21,.2); }
+      #vgOnde .b.su i { background: var(--f4); }
+      #vgTesta2 { position: absolute; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--f5); box-shadow: 0 0 0 6px rgba(168,113,78,.25); }
+      #vgSotto { display: flex; justify-content: space-between; margin-top: 10px; font-size: 32px; font-weight: 700; color: var(--grigio); }
+      #vgSotto span:last-child { color: var(--f4); }
+
+      /* il gancio */
+      #titolo { position: absolute; left: 70px; right: 70px; top: 250px; text-align: left; }
+      #titolo .r { display: block; font-family: "Familjen Grotesk"; font-weight: 700; font-size: 96px; line-height: 0.98; letter-spacing: -0.04em; color: var(--latte); text-shadow: 0 6px 30px rgba(46,28,21,.5); }
+      #titolo .box { display: inline-block; margin-top: 12px; padding: 2px 24px 12px; border-radius: 20px; background: var(--f2); color: var(--cacao); text-shadow: none; }
+
+      /* la richiesta in alto */
+      #richiesta { position: absolute; left: 60px; top: 140px; width: 960px; padding: 22px 30px 26px; border-radius: 34px; background: rgba(250,246,244,.86); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1.5px solid rgba(255,255,255,.7); box-shadow: 0 24px 60px rgba(46,28,21,.35); color: var(--cacao); }
+      #richiesta .su { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px; color: var(--grigio); letter-spacing: 0.06em; text-transform: uppercase; }
+      #richiesta .su i { width: 13px; height: 13px; border-radius: 50%; background: var(--f3); }
+      #richiesta .su i:nth-child(2) { background: var(--f4); } #richiesta .su i:nth-child(3) { background: var(--f5); }
+      #richiesta .su span { margin-left: 8px; }
+      #richiesta .corpo { display: flex; align-items: center; margin-top: 16px; gap: 20px; }
+      #chips { flex: 1; display: flex; flex-wrap: wrap; gap: 10px; }
+      .chip { display: flex; align-items: center; gap: 8px; padding: 8px 18px 10px; border-radius: 999px; border: 2px solid rgba(46,28,21,.18); font-weight: 700; font-size: 27px; color: rgba(46,28,21,.45); background: transparent; }
+      .chip em { display: inline-block; width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(46,28,21,.25); font-style: normal; font-size: 15px; line-height: 18px; text-align: center; }
+      #conta { width: 230px; text-align: right; }
+      #conta b { display: block; font-family: "Familjen Grotesk"; font-size: 84px; line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; }
+      #conta span { display: block; font-size: 22px; font-weight: 700; color: var(--grigio); margin-top: 4px; }
+
+      /* le parole della voce */
+      #scritte { position: absolute; left: 40px; right: 40px; top: 0; height: 200px; }
+      .gruppo { position: absolute; left: 50%; translate: -50% 0; top: 0; width: max-content; max-width: 700px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 14px; visibility: hidden;
+        padding: 8px 22px 14px; border-radius: 24px; background: rgba(46,28,21,.9); box-shadow: 0 16px 40px rgba(46,28,21,.35); }
+      .gruppo span { display: none; font-family: "Familjen Grotesk"; font-weight: 700; font-size: 64px; line-height: 1.08; letter-spacing: -0.03em; color: var(--latte); }
+      .gruppo span.k { background: var(--f2); color: var(--cacao); padding: 0 14px 6px; border-radius: 14px; }
+      .cartello { position: absolute; padding: 12px 26px 16px; border-radius: 16px; background: var(--latte); color: var(--cacao); font-family: "Familjen Grotesk"; font-weight: 700; font-size: 50px;
+        letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 20px 50px rgba(46,28,21,.4); visibility: hidden; }
+      .cartello small { display: block; font-family: "Inclusive Sans"; font-size: 28px; color: var(--grigio); letter-spacing: 0; margin-top: 2px; font-weight: 400; }
+      .cartello.scuro { background: var(--cacao); color: var(--latte); }
+      .cartello.scuro small { color: var(--f2); }
+      #bollino { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: var(--f2); color: var(--cacao); display: grid; place-items: center; text-align: center;
+        box-shadow: 0 24px 50px rgba(46,28,21,.45); visibility: hidden; }
+      #bollino b { display: block; font-family: "Familjen Grotesk"; font-size: 66px; letter-spacing: -0.04em; line-height: 0.9; }
+      #bollino span { display: block; font-size: 22px; font-weight: 700; margin-top: 6px; }
+
+      /* il grafico dei prezzi: una barra per negozio, nei colori dei fototipi */
+      #barre { position: absolute; left: 60px; top: 300px; width: 960px; height: 1060px; padding: 40px 44px 40px; border-radius: 44px; background: var(--latte); color: var(--cacao);
+        box-shadow: 0 40px 110px rgba(20,10,6,.55); visibility: hidden; }
+      #barre h3 { font-family: "Familjen Grotesk"; font-weight: 700; font-size: 58px; letter-spacing: -0.03em; line-height: 1; }
+      #barre p { font-size: 30px; color: var(--grigio); margin-top: 10px; }
+      #barreArea { position: absolute; left: 44px; right: 44px; bottom: 190px; height: 640px; display: flex; align-items: flex-end; gap: 22px; }
+      .colonna { position: relative; flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; }
+      .colonna .barra { border-radius: 18px 18px 6px 6px; transform-origin: 50% 100%; }
+      .colonna .prezzo { font-family: "Familjen Grotesk"; font-weight: 700; font-size: 40px; letter-spacing: -0.03em; text-align: center; margin-bottom: 10px; }
+      .colonna .negozio { position: absolute; left: -10px; right: -10px; bottom: -64px; text-align: center; font-size: 24px; font-weight: 700; color: var(--grigio); line-height: 1.1; }
+      #barreSegno { position: absolute; left: 44px; right: 44px; bottom: 44px; font-size: 26px; color: var(--grigio); }
+      #barreTag { position: absolute; padding: 10px 24px 14px; border-radius: 999px; background: var(--cacao); color: var(--latte); font-weight: 700; font-size: 34px; white-space: nowrap; visibility: hidden; }
+
+      /* il duello: due cifre affiancate, mai barrate */
+      #duello { position: absolute; left: 60px; top: 560px; width: 960px; display: flex; gap: 24px; visibility: hidden; }
+      .lato { flex: 1; padding: 34px 34px 40px; border-radius: 40px; background: var(--latte); color: var(--cacao); box-shadow: 0 30px 80px rgba(20,10,6,.5); }
+      .lato.forte { background: var(--f2); }
+      .lato span { display: block; font-size: 30px; font-weight: 700; color: var(--grigio); }
+      .lato.forte span { color: var(--f6); }
+      .lato b { display: block; font-family: "Familjen Grotesk"; font-weight: 700; font-size: 104px; letter-spacing: -0.05em; line-height: 1; margin-top: 14px; white-space: nowrap; }
+      .lato small { display: block; font-size: 28px; color: var(--grigio); margin-top: 12px; line-height: 1.25; }
+
+      /* il telefono col vocale */
+      #chat { position: absolute; left: 260px; top: 640px; width: 560px; height: 1188px; transform-origin: 0 0; border-radius: 82px;
+        background: linear-gradient(140deg, #8A7466, #3A2A22 30%, #1E1410 70%, #6A564A); padding: 15px; box-shadow: 0 50px 110px rgba(20,10,6,.6), inset 0 0 0 2px rgba(255,255,255,.2); }
+      #chatSchermo { position: relative; width: 100%; height: 100%; border-radius: 68px; overflow: hidden; background: var(--velo); }
+      #isola { position: absolute; left: 50%; top: 16px; width: 150px; height: 42px; margin-left: -75px; border-radius: 22px; background: #000; z-index: 5; }
+      .ora { position: absolute; left: 0; right: 0; top: 0; height: 74px; display: flex; align-items: center; justify-content: space-between; padding: 0 52px; font-weight: 700; font-size: 22px; color: var(--cacao); }
+      .testa { position: absolute; left: 0; right: 0; top: 74px; height: 100px; display: flex; align-items: center; gap: 18px; padding: 0 28px; background: var(--latte); border-bottom: 1px solid rgba(46,28,21,.08); }
+      .avatar { width: 62px; height: 62px; border-radius: 50%; background: var(--f5); color: var(--latte); display: grid; place-items: center; font-family: "Familjen Grotesk"; font-weight: 700; font-size: 30px; }
+      .nome { font-weight: 700; font-size: 26px; color: var(--cacao); }
+      .stato { font-size: 19px; color: var(--grigio); }
+      #bolle { position: absolute; left: 24px; right: 24px; bottom: 120px; display: flex; flex-direction: column; gap: 16px; }
+      .giorno { align-self: center; padding: 6px 18px; border-radius: 12px; background: rgba(46,28,21,.08); color: var(--grigio); font-size: 18px; font-weight: 700; }
+      .mia { align-self: flex-end; max-width: 80%; padding: 14px 18px 10px; border-radius: 28px 10px 28px 28px; background: var(--cacao); color: var(--latte); font-size: 23px; line-height: 1.3; }
+      .mia small { display: block; text-align: right; font-size: 16px; color: var(--f2); margin-top: 4px; }
+      .vocale { align-self: flex-start; display: flex; align-items: center; gap: 16px; padding: 14px 20px 12px 14px; border-radius: 10px 28px 28px 28px; background: var(--latte); box-shadow: 0 2px 0 rgba(46,28,21,.08); }
+      .play { width: 0; height: 0; border-top: 14px solid transparent; border-bottom: 14px solid transparent; border-left: 22px solid var(--cacao); margin-left: 6px; }
+      .barre { position: relative; height: 46px; }
+      .barre .b { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 4px; height: 46px; }
+      .barre .b i { display: block; width: 5px; border-radius: 3px; background: rgba(46,28,21,.22); }
+      .barre .b.su i { background: var(--f4); }
+      .durata { display: flex; justify-content: space-between; font-size: 17px; color: var(--grigio); margin-top: 4px; font-weight: 700; }
+      .linkcard { align-self: flex-end; width: 82%; border-radius: 28px 10px 28px 28px; background: var(--cacao); color: var(--latte); overflow: hidden; }
+      .linkcard .anteprima { display: flex; gap: 14px; align-items: center; padding: 14px; background: #3E2A21; }
+      .linkcard .anteprima b { display: block; font-size: 21px; }
+      .linkcard .anteprima span { display: block; font-size: 17px; color: var(--f2); }
+      .linkcard .tubo { width: 64px; height: 64px; border-radius: 14px; background: var(--latte); display: grid; place-items: center; flex: none; }
+      .linkcard p { padding: 12px 18px 10px; font-size: 21px; line-height: 1.3; }
+      .linkcard small { display: block; text-align: right; padding: 0 18px 10px; font-size: 16px; color: var(--f2); }
+      .scrivi { position: absolute; left: 20px; right: 20px; bottom: 34px; height: 70px; border-radius: 35px; background: var(--latte); display: flex; align-items: center; padding: 0 28px; color: #A3958C; font-size: 22px; }
+      #chatRifl { position: absolute; inset: 0; border-radius: 68px; background: linear-gradient(120deg, rgba(255,255,255,.18), rgba(255,255,255,0) 30%); pointer-events: none; }
+
+      /* la firma */
+      #fine { position: absolute; left: 70px; right: 70px; top: 470px; padding: 56px 56px 60px; border-radius: 48px; background: var(--latte); color: var(--cacao); box-shadow: 0 40px 120px rgba(20,10,6,.6); visibility: hidden; }
+      #fine img { width: 420px; display: block; }
+      #fine .q { font-family: "Familjen Grotesk"; font-weight: 700; font-size: 94px; line-height: 0.98; letter-spacing: -0.04em; margin-top: 42px; }
+      #fine .a { font-size: 40px; line-height: 1.25; margin-top: 22px; color: var(--grigio); }
+      #fine .a b { color: var(--cacao); }
+      #fine .bottone { display: inline-block; margin-top: 34px; padding: 18px 34px 22px; border-radius: 999px; background: var(--cacao); color: var(--latte); font-family: "Familjen Grotesk"; font-weight: 700; font-size: 44px; }
+      #fine .striscia { display: flex; gap: 8px; margin-top: 38px; height: 16px; }
+      #fine .striscia i { flex: 1; border-radius: 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.50" data-width="1440" data-height="2560">
+      <div id="palco">
+        <div id="mondo">
+          <img id="set" src="assets/set.jpg" alt="" />
+          <div id="schermo">
+            <div id="sito">
+              <div id="sitoV"><video id="v-sito" class="clip" src="assets/clip/sito.mp4" data-start="0" data-duration="35.50" data-media-start="0" data-track-index="0" muted playsinline></video></div>
+              <div id="tocchi"></div>
+            </div>
+            <div id="riflesso"></div>
+          </div>
+          <div id="velo"></div>
+        </div>
+
+        <div id="titolo"></div>
+
+        <div id="richiesta">
+          <div class="su"><i></i><i></i><i></i><span id="richT"></span></div>
+          <div class="corpo"><div id="chips"></div><div id="conta"><b id="n"></b><span id="nEt"></span></div></div>
+        </div>
+
+        <div id="barre"><h3 id="barreT"></h3><p id="barreP"></p><div id="barreArea"></div><div id="barreSegno"></div><div id="barreTag"></div></div>
+        <div id="duello"></div>
+        <div id="bollino"><div><b id="bolB"></b><span id="bolS"></span></div></div>
+        <div id="cartelli"></div>
+        <div id="scritte"></div>
+
+        <div id="chat">
+          <div id="chatSchermo">
+            <div class="ora"><span id="oraTel"></span><span>▮▮▮ ◔</span></div>
+            <div class="testa"><span style="font-size: 40px; color: var(--f4); font-weight: 700">‹</span><div class="avatar" id="avI"></div><div><div class="nome" id="avN"></div><div class="stato" id="stato">sta registrando…</div></div></div>
+            <div id="bolle">
+              <div class="giorno">Oggi</div>
+              <div class="mia" id="mia"></div>
+              <div class="vocale" id="vv1"><div class="play"></div><div><div class="barre" id="b1"></div><div class="durata"><span id="d1">0:00</span><span id="o1"></span></div></div></div>
+              <div class="linkcard" id="link">
+                <div class="anteprima"><div class="tubo"><svg viewBox="0 0 20 40" width="18" height="40"><rect x="4" y="0" width="12" height="8" rx="2" fill="#7B4B33"/><rect x="2" y="7" width="16" height="33" rx="3" fill="#EBC3A6"/></svg></div><div><b id="linkT"></b><span>skinmatch.it</span></div></div>
+                <p id="linkP"></p><small id="linkO"></small>
+              </div>
+              <div class="vocale" id="vv2"><div class="play"></div><div><div class="barre" id="b2"></div><div class="durata"><span id="d2">0:00</span><span id="o2"></span></div></div></div>
+            </div>
+            <div class="scrivi">Messaggio</div>
+            <div id="isola"></div>
+            <div id="chatRifl"></div>
+          </div>
+        </div>
+
+        <div id="vgrande">
+          <div id="vgTesta"><div id="vgAvatar"><div id="vgAlone"></div><span id="vgI"></span></div><div><div id="vgNome"></div><div id="vgStato">messaggio vocale</div></div></div>
+          <div id="vgBolla">
+            <div id="vgPlay"><i></i><b></b></div>
+            <div id="vgDestra"><div id="vgOnde"><div id="vgTesta2"></div></div><div id="vgSotto"><span id="vgT">0:00</span><span id="vgOra"></span></div></div>
+          </div>
+        </div>
+
+        <div id="fine">
+          <img src="assets/logo.svg" alt="Skinmatch" />
+          <div class="q" id="fineQ"></div>
+          <div class="a" id="fineA"></div>
+          <div class="bottone" id="fineB"></div>
+          <div class="striscia"><i style="background:#F6DDCC"></i><i style="background:#EBC3A6"></i><i style="background:#D29E78"></i><i style="background:#A8714E"></i><i style="background:#7B4B33"></i><i style="background:#4A2C1F"></i></div>
+        </div>
+      </div>
+
+      <audio id="a1" class="clip" src="assets/vocale-1-tel.wav" data-start="0.300" data-track-index="1" data-volume="1"></audio>
+      <audio id="a2" class="clip" src="assets/vocale-2-tel.wav" data-start="24.900" data-track-index="2" data-volume="1"></audio>
+      <audio id="tocco0" class="clip" src="assets/suoni/tocco.wav" data-start="3.39" data-track-index="3" data-volume="0.22"></audio>
+      <audio id="tocco1" class="clip" src="assets/suoni/tocco.wav" data-start="7.80" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="suono0" class="clip" src="assets/suoni/soffio.wav" data-start="2.40" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="suono1" class="clip" src="assets/suoni/soffio.wav" data-start="16.60" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="suono2" class="clip" src="assets/suoni/notifica.wav" data-start="23.80" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="suono3" class="clip" src="assets/suoni/notifica.wav" data-start="24.70" data-track-index="6" data-volume="0.35"></audio>
+      <audio id="suono4" class="clip" src="assets/suoni/soffio.wav" data-start="23.10" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="suono5" class="clip" src="assets/suoni/soffio.wav" data-start="31.15" data-track-index="7" data-volume="0.3"></audio>
+    </div>
+    <script>
+      const C = {"R":{"commento":"«LA STESSA CREMA» (19/12): Chiara ha finito la crema della notte (Eucerin Hyaluron-Filler + Elasticità, 50 ml), l'ha pagata più di 40 € e la sorella dice che la trova a metà. Sul sito vero: la ricerca, la scheda, i cinque negozi dal più caro al più conveniente (42,50 → 19,20 €). Seconda domanda: «è giusta per la mia pelle?», la risposta è il test.","durata":35.5,"off":0.3,"ang":2.5,"v2da":24.9,"nome":"Chiara","iniziale":"C","ora":"21:40","ora_tel":"21:41","mia":"Ehi! Tutto bene? 🌙<small>21:32</small>","titolo":[{"testo":"Ha finito la crema"},{"testo":"da 42 euro."},{"testo":"Poi, il vocale.","box":true}],"richiesta":{"titolo":"Cosa chiede Chiara","chips":[{"testo":"Crema notte Eucerin","t":8.0},{"testo":"Il prezzo più basso","t":13.6},{"testo":"La stessa, 50 ml","t":14.6},{"testo":"Dove la prendo","t":15.6}],"conta":{"v0":"?","et0":"dove costa meno","passi":[{"t":8.05,"v":"5","et":"negozi"},{"t":11.2,"v":"42,50 €","et":"il più caro"},{"t":11.75,"da":42.5,"a":19.2,"d":1.75,"euro":true,"et":"scende…"},{"t":13.55,"v":"19,20 €","et":"il più conveniente","colore":"#A8714E"}]},"via":16.5},"camera":[{"t":2.9,"s":1.28,"x":195,"y":360},{"t":7.8,"s":1.22,"x":195,"y":420},{"t":10.6,"s":1.3,"x":195,"y":470},{"t":12.6,"s":1.36,"x":195,"y":300},{"t":16.2,"intero":true,"d":0.6}],"barre":{"da":16.7,"a":20.9,"titolo":"La stessa crema, 50 ml","sotto":"Cinque negozi, dal più conveniente al più caro","nota":"Prezzi dei negozi all'ultimo aggiornamento, spedizione a parte.","tag":"23,30 € di differenza","tagX":44,"tagY":200,"voci":[{"nome":"Top Farmacia","prezzo":19.2,"testo":"19,20 €"},{"nome":"Farmaself","prezzo":22.33,"testo":"22,33 €"},{"nome":"Clubfarma","prezzo":30.83,"testo":"30,83 €"},{"nome":"Liki24","prezzo":39.6,"testo":"39,60 €"},{"nome":"Sabina Store","prezzo":42.5,"testo":"42,50 €"}]},"cartelli":[{"testo":"Con la spedizione: 24,10 €","small":"Top Farmacia, 19,20 € + 4,90 € (gratis da 19,90 €)","scuro":true,"da":21.0,"a":23.1,"x":300,"y":1420}],"bollino":{"testo":"19,20 €","small":"Top Farmacia","da":20.95,"a":23.1,"x":770,"y":1080},"link":{"t":23.2,"titolo":"Hyaluron Filler + Elasticità · Eucerin","testo":"La stessa: 19,20 € su Top Farmacia, più 4,90 di spedizione 😉","ora":"21:42","ora2":"21:43"},"fine":{"t":31.25,"q":"È giusta per la tua pelle?","a":"Te lo dice il test: <b>tre minuti, gratis</b>. Poi i prodotti adatti a te, con tutti i prezzi.","bottone":"Fai il test · skinmatch.it"},"chiavi":["crema","notte","eucerin","finita","quaranta","euro","metà","stessa","prendo","davvero","giusta","pelle"],"suoni":[[2.4,"soffio",0.3],[16.6,"soffio",0.3],[23.8,"notifica",0.35],[24.7,"notifica",0.35],[23.1,"soffio",0.3],[31.15,"soffio",0.3]]},"V1":{"durata":16.08,"taglio":16.13,"parole":[{"w":"Ciao!","s":0.251,"e":0.52},{"w":"Ti","s":0.587,"e":0.72},{"w":"devo","s":0.747,"e":0.88},{"w":"chiedere","s":0.933,"e":1.2},{"w":"una","s":1.26,"e":1.44},{"w":"cosa.","s":1.52,"e":2.16},{"w":"La","s":2.267,"e":2.48},{"w":"mia","s":2.52,"e":2.64},{"w":"crema","s":2.7,"e":2.96},{"w":"della","s":3.0,"e":3.2},{"w":"notte,","s":3.3,"e":4.08},{"w":"quella","s":4.126,"e":4.4},{"w":"della","s":4.44,"e":4.64},{"w":"Eucerin","s":4.68,"e":5.2},{"w":"all'acido","s":5.22,"e":5.6},{"w":"ialuronico...","s":5.68,"e":6.96},{"w":"l'ho","s":7.0,"e":7.12},{"w":"finita.","s":7.2,"e":7.84},{"w":"L'ultima","s":8.78,"e":9.12},{"w":"volta","s":9.16,"e":9.36},{"w":"l'ho","s":9.44,"e":9.6},{"w":"pagata","s":9.64,"e":9.92},{"w":"più","s":9.98,"e":10.16},{"w":"di","s":10.213,"e":10.32},{"w":"quaranta","s":10.352,"e":10.8},{"w":"euro!","s":10.912,"e":11.44},{"w":"E","s":11.6,"e":11.76},{"w":"mia","s":11.8,"e":11.92},{"w":"sorella","s":11.968,"e":12.24},{"w":"dice","s":12.288,"e":12.48},{"w":"che","s":12.52,"e":12.64},{"w":"la","s":12.667,"e":12.72},{"w":"trova","s":12.76,"e":12.96},{"w":"a","s":13.0,"e":13.04},{"w":"metà.","s":13.1,"e":13.52},{"w":"Ma","s":13.68,"e":14.0},{"w":"è","s":14.04,"e":14.08},{"w":"la","s":14.107,"e":14.16},{"w":"stessa?","s":14.213,"e":14.8},{"w":"Dove","s":14.896,"e":15.28},{"w":"la","s":15.307,"e":15.36},{"w":"prendo?","s":15.44,"e":16.08}]},"V2":{"durata":6.16,"taglio":6.48,"parole":[{"w":"A","s":0.28,"e":0.32},{"w":"metà,","s":0.4,"e":0.8},{"w":"davvero!","s":0.86,"e":1.36},{"w":"Grazie.","s":1.456,"e":2.0},{"w":"Però...","s":2.2,"e":3.6},{"w":"è","s":3.68,"e":3.76},{"w":"giusta","s":3.787,"e":4.08},{"w":"per","s":4.12,"e":4.24},{"w":"la","s":4.267,"e":4.32},{"w":"mia","s":4.36,"e":4.48},{"w":"pelle?","s":4.56,"e":6.16}]},"O1":[0.83,0.73,0.87,0.59,0.93,0.91,0.66,0.66,0.97,0.95,0.85,0.62,0.54,0.68,0.45,0.16,1.0,0.86,0.79,0.93,0.88,0.61,0.9,0.88,0.6,0.74,0.47,0.69,0.69,0.27],"OG":[0.93,0.54,0.86,0.87,0.66,0.69,0.97,0.98,0.62,0.56,0.93,0.95,1.0,0.87,0.83,0.55,0.17,0.74,0.72,0.3,0.16,0.8,0.99,0.94,0.77,0.99,0.92,0.84,0.6,0.91,0.79,0.93,0.68,0.58,0.72,0.53,0.61,0.8,0.59,0.16],"O2":[0.72,0.78,0.79,1.0,0.83,0.84,0.88,0.71,0.44,0.16,0.16,0.16,0.93,0.92,0.25,0.16,0.71,0.59,0.6,0.63,0.82,0.58,0.29,0.16,0.16,0.16,0.16,0.16,0.16,0.16],"SET":{"larghezza":2160,"altezza":3840,"schermo":[[575.4,972.0],[1584.6,972.0],[1584.6,3156.4],[575.4,3156.4]]},"TOCCHI":[{"t":3.393,"x":195,"y":353.1,"cosa":"cerca"},{"t":7.803,"x":248.8,"y":292.5,"cosa":"prodotto"}]};
+      const R = C.R, PS = 1.33333;
+      const $ = (id) => document.getElementById(id);
+      const mm = (s) => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
+      // il set e lo schermo del telefono (angoli dal render di Blender, 2160 × 3840)
+      const K = 1080 / C.SET.larghezza, Q = C.SET.schermo;
+      const SX = Q[0][0] * K, SY = Q[0][1] * K, SW = (Q[1][0] - Q[0][0]) * K, SH = (Q[2][1] - Q[1][1]) * K, SU = SW / 390;
+      Object.assign($("schermo").style, { left: SX + "px", top: SY + "px", width: SW + "px", height: SH + "px" });
+      $("sito").style.transform = `scale(${SU})`;
+      const OFF = R.off, V2DA = R.v2da;
+      const T = (v) => v + OFF;
+
+      // testi
+      R.titolo.forEach((l) => { const s = document.createElement("span"); s.className = "r" + (l.box ? " box" : ""); s.textContent = l.testo; $("titolo").appendChild(s); });
+      $("richT").textContent = R.richiesta.titolo;
+      R.richiesta.chips.forEach((c, i) => { const d = document.createElement("div"); d.className = "chip"; d.id = "c" + i; d.innerHTML = "<em></em>" + c.testo; $("chips").appendChild(d); });
+      $("n").textContent = R.richiesta.conta.v0; $("nEt").textContent = R.richiesta.conta.et0;
+      $("vgI").textContent = R.iniziale; $("vgNome").textContent = R.nome; $("vgOra").textContent = R.ora;
+      $("avI").textContent = R.iniziale; $("avN").textContent = R.nome; $("oraTel").textContent = R.ora_tel; $("mia").innerHTML = R.mia;
+      $("o1").textContent = R.ora; $("o2").textContent = R.link.ora2;
+      $("linkT").textContent = R.link.titolo; $("linkP").textContent = R.link.testo; $("linkO").textContent = R.link.ora + " ✓✓";
+      $("fineQ").textContent = R.fine.q; $("fineA").innerHTML = R.fine.a; $("fineB").textContent = R.fine.bottone;
+      (R.cartelli || []).forEach((k, i) => { const d = document.createElement("div"); d.className = "cartello" + (k.scuro ? " scuro" : ""); d.id = "k" + i; d.style.left = (k.x ?? 330) + "px"; d.style.top = (k.y ?? 1290) + "px"; d.innerHTML = k.testo + (k.small ? `<small>${k.small}</small>` : ""); $("cartelli").appendChild(d); });
+      if (R.bollino) { $("bolB").textContent = R.bollino.testo; $("bolS").textContent = R.bollino.small; Object.assign($("bollino").style, { left: (R.bollino.x ?? 780) + "px", top: (R.bollino.y ?? 1040) + "px" }); }
+
+      // le onde: quella grande dell'apertura e le due del telefono
+      const onde = (box, o, h, w, gap, cls) => {
+        for (const c of ["b", "b su"]) { const d = document.createElement("div"); d.className = c; o.forEach((v) => { const i = document.createElement("i"); i.style.height = (h * v).toFixed(0) + "px"; d.appendChild(i); }); box.appendChild(d); }
+        box.style.width = (o.length * (w + gap) - gap) + "px";
+      };
+      onde($("vgOnde"), C.OG, 190, 11, 7); onde($("b1"), C.O1, 46, 5, 4); onde($("b2"), C.O2, 46, 5, 4);
+      const LARGO_G = C.OG.length * 18 - 7;
+
+      // i tocchi sul sito
+      C.TOCCHI.forEach((k, i) => { const d = document.createElement("div"); d.className = "onda-tocco"; d.id = "o" + i; d.style.left = k.x + "px"; d.style.top = k.y + "px"; $("tocchi").appendChild(d); });
+
+      // le scritte: gruppi di 2-4 parole, la parola chiave in un riquadro
+      const CHIAVI = new Set(R.chiavi);
+      const gruppi = [];
+      const fai = (parole, sp) => { let g = []; parole.forEach((p, i) => { g.push({ w: p.w, s: p.s + sp, e: p.e + sp }); if (/[.,:?!…]$/.test(p.w) || g.length >= 4 || i === parole.length - 1) { gruppi.push({ parole: g, da: g[0].s - 0.03, a: g[g.length - 1].e }); g = []; } }); };
+      fai(C.V1.parole, OFF); fai(C.V2.parole, V2DA);
+      gruppi.forEach((g, i) => { g.a = i + 1 < gruppi.length ? Math.min(gruppi[i + 1].da, g.a + 0.45) : g.a + 0.45; });
+      gruppi.forEach((g, i) => {
+        const d = document.createElement("div"); d.className = "gruppo"; d.id = "g" + i;
+        g.parole.forEach((p, j) => { const s = document.createElement("span"); s.id = `g${i}w${j}`; s.textContent = p.w.replace(/\.\.\.$/, "…"); if (CHIAVI.has(p.w.replace(/[.,:?!…']/g, "").toLowerCase())) s.className = "k"; d.appendChild(s); });
+        $("scritte").appendChild(d);
+      });
+
+      // il grafico dei prezzi
+      if (R.barre) {
+        $("barreT").textContent = R.barre.titolo; $("barreP").textContent = R.barre.sotto; $("barreSegno").textContent = R.barre.nota || "";
+        const MAX = Math.max(...R.barre.voci.map((v) => v.prezzo)), COL = ["#EBC3A6", "#D29E78", "#A8714E", "#7B4B33", "#4A2C1F"];
+        R.barre.voci.forEach((v, i) => {
+          const c = document.createElement("div"); c.className = "colonna"; c.id = "col" + i;
+          c.innerHTML = `<div class="prezzo" id="colP${i}">${v.testo}</div><div class="barra" id="colB${i}" style="height:${(520 * v.prezzo / MAX).toFixed(0)}px;background:${COL[i % 5]}"></div><div class="negozio">${v.nome}</div>`;
+          $("barreArea").appendChild(c);
+        });
+      }
+      if (R.duello) {
+        $("duello").innerHTML = R.duello.lati.map((l, i) => `<div class="lato${l.forte ? " forte" : ""}" id="lato${i}"><span>${l.et}</span><b id="latoN${i}">${l.testo}</b><small>${l.small}</small></div>`).join("");
+      }
+
+      gsap.set("#fine, .cartello, #bollino, #barre, #barreTag, #duello", { autoAlpha: 0 });
+      gsap.set("#link, #vv2", { display: "none" });
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out", U = "power2.in", M = "power2.inOut", S = "sine.inOut";
+      const camera = (s, cx, cy, sx = 540, sy = 960) => ({ scale: s, x: sx - s * cx, y: sy - s * cy });
+      const CS = (x, y) => [SX + x * SU, SY + y * SU];
+
+      // --- 0 · IL GANCIO: solo il vocale, a tutto schermo; il set dietro, sfocato e scuro
+      tl.set("#mondo", { ...camera(1.06, 540, 980), filter: "blur(18px) brightness(0.5)" }, 0);
+      tl.set("#chat", { x: 24 - 260, y: 1330 - 640, scale: 0.43, rotation: -8, autoAlpha: 0 }, 0);
+      tl.set("#richiesta", { autoAlpha: 0 }, 0);
+      tl.fromTo("#vgrande", { y: 90, scale: 0.94, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.42, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#vgTesta", { x: -40, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35, ease: E }, 0.08);
+      tl.fromTo("#titolo .r", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.38, ease: E, stagger: 0.1 }, 0.05);
+      tl.fromTo("#titolo .box", { scale: 0.6, transformOrigin: "0 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2.4)" }, 0.3);
+      // il play diventa pausa, l'onda si riempie, la testina corre, il tempo conta
+      tl.set("#vgPlay i", { display: "none" }, T(0) - 0.05); tl.set("#vgPlay b", { display: "block" }, T(0) - 0.05);
+      tl.fromTo("#vgPlay", { scale: 0.85 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, T(0) - 0.05);
+      const DUR1 = C.V1.taglio;
+      tl.fromTo("#vgOnde .su", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: DUR1, ease: "none" }, T(0));
+      tl.fromTo("#vgTesta2", { x: 0 }, { x: LARGO_G, duration: DUR1, ease: "none" }, T(0));
+      const cg = { n: 0 };
+      tl.to(cg, { n: DUR1, duration: DUR1, ease: "none", onUpdate: () => { $("vgT").textContent = mm(cg.n) + " / " + mm(DUR1); } }, T(0));
+      // l'alone dell'avatar respira con la voce
+      C.OG.forEach((v, i) => { tl.to("#vgAlone", { scale: 1 + 0.3 * v, opacity: 0.25 + 0.6 * v, duration: DUR1 / C.OG.length, ease: S }, T(0) + i * DUR1 / C.OG.length); });
+      tl.fromTo("#b1 .su", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: DUR1, ease: "none" }, T(0));
+      const c1 = { n: 0 };
+      tl.to(c1, { n: DUR1, duration: DUR1, ease: "none", onUpdate: () => { $("d1").textContent = mm(c1.n); } }, T(0));
+      tl.set(".play", { borderLeftColor: "#A8714E" }, T(0));
+
+      // --- LA SVOLTA: la bolla vola nell'angolo e diventa il messaggio nel telefono; il set si mette a fuoco
+      const ANG = R.ang;
+      // dove sta il vocale nel telefono, quando il telefono è nell'angolo
+      const pr = $("palco").getBoundingClientRect();
+      const rr = (el) => { const r = el.getBoundingClientRect(); return { x: (r.left - pr.left) / PS, y: (r.top - pr.top) / PS, w: r.width / PS, h: r.height / PS }; };
+      gsap.set("#chat", { x: 24 - 260, y: 1330 - 640, scale: 0.43, rotation: -8 });
+      const dest = rr($("vv1"));
+      gsap.set("#chat", { x: 0, y: 0, scale: 1, rotation: 0 });
+      const vgB = $("vgBolla"), ox = vgB.offsetLeft, oy = vgB.offsetTop;
+      const kk = dest.w / 960;
+      tl.to("#titolo", { autoAlpha: 0, y: -70, duration: 0.3, ease: U }, ANG - 0.15);
+      tl.to("#vgTesta", { autoAlpha: 0, duration: 0.25 }, ANG);
+      tl.to("#vgrande", { x: dest.x - 60 - kk * ox, y: dest.y - 720 - kk * oy, scale: kk, rotation: -8, duration: 0.75, ease: M }, ANG);
+      tl.to("#vgrande", { autoAlpha: 0, duration: 0.2 }, ANG + 0.6);
+      tl.fromTo("#chat", { autoAlpha: 0, scale: 0.36 }, { autoAlpha: 1, scale: 0.43, duration: 0.45, ease: E }, ANG + 0.42);
+      tl.to("#mondo", { ...camera(1.12, 540, 1032, 540, 1010), filter: "blur(0px) brightness(1)", duration: 0.8, ease: M }, ANG);
+      tl.to("#velo", { autoAlpha: 0.35, duration: 0.8 }, ANG);
+      tl.fromTo("#richiesta", { autoAlpha: 0, y: -80 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, ANG + 0.35);
+      tl.set("#stato", { textContent: "online" }, T(C.V1.taglio) + 0.1);
+
+      // la richiesta si spunta mentre il sito lavora
+      R.richiesta.chips.forEach((c, i) => {
+        tl.to(`#c${i}`, { backgroundColor: "#EBC3A6", borderColor: "#EBC3A6", color: "#2E1C15", duration: 0.2 }, c.t);
+        tl.set(`#c${i} em`, { textContent: "✓", backgroundColor: "#2E1C15", borderColor: "#2E1C15", color: "#FAF6F4" }, c.t);
+        tl.fromTo(`#c${i}`, { scale: 1 }, { scale: 1.12, duration: 0.14, yoyo: true, repeat: 1, ease: S }, c.t);
+      });
+      R.richiesta.conta.passi.forEach((p) => {
+        if (p.da != null) {  // una cifra che scorre (prezzi): da → a
+          const o = { n: p.da };
+          tl.to(o, { n: p.a, duration: p.d, ease: "power1.inOut", onUpdate: () => { $("n").textContent = o.n.toFixed(2).replace(".", ",") + (p.euro ? " €" : ""); } }, p.t);
+          if (p.et) tl.set("#nEt", { textContent: p.et }, p.t);
+        } else {
+          tl.set("#n", { textContent: p.v }, p.t);
+          if (p.et) tl.set("#nEt", { textContent: p.et }, p.t);
+          tl.fromTo("#n", { y: -30, autoAlpha: 0.2 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: "back.out(2)" }, p.t);
+        }
+        if (p.colore) tl.to("#conta b", { color: p.colore, duration: 0.3 }, p.t);
+      });
+
+      // i tocchi
+      C.TOCCHI.forEach((k, i) => { tl.fromTo("#o" + i, { scale: 0.3, autoAlpha: 0.9 }, { scale: 1.6, autoAlpha: 0, duration: 0.5, ease: "power2.out", immediateRender: false }, k.t - 0.05); });
+
+      // la camera segue il dito (coordinate del sito) o torna al set intero
+      R.camera.forEach((c) => {
+        const v = c.intero ? camera(c.s ?? 1.12, 540, 1032, 540, 1010) : camera(c.s, ...CS(c.x, c.y), c.sx ?? 540, c.sy ?? 980);
+        tl.to("#mondo", { ...v, duration: c.d ?? 0.6, ease: M }, c.t);
+      });
+
+      // la richiesta se ne va quando parlano i dati
+      if (R.richiesta.via) tl.to("#richiesta", { y: -40, autoAlpha: 0, duration: 0.35, ease: U }, R.richiesta.via);
+
+      // cartelli e bollino
+      (R.cartelli || []).forEach((k, i) => {
+        const r0 = k.rot ?? (i % 2 ? 2 : -2);
+        tl.fromTo("#k" + i, { autoAlpha: 0, y: 40, rotation: r0 * 1.6 }, { autoAlpha: 1, y: 0, rotation: r0, duration: 0.45, ease: "back.out(2)" }, k.da);
+        tl.to("#k" + i, { autoAlpha: 0, x: i % 2 ? 200 : -200, duration: 0.3, ease: U }, k.a);
+      });
+      if (R.bollino) {
+        tl.fromTo("#bollino", { autoAlpha: 0, scale: 0.3, rotation: -30 }, { autoAlpha: 1, scale: 1, rotation: 8, duration: 0.5, ease: "back.out(2.2)" }, R.bollino.da);
+        tl.to("#bollino", { autoAlpha: 0, scale: 0.6, duration: 0.3, ease: U }, R.bollino.a);
+      }
+
+      // il grafico dei prezzi: la camera entra nel prezzo più basso, che ha già il colore della barra
+      if (R.barre) {
+        const B = R.barre;
+        tl.to("#mondo", { filter: "blur(12px) brightness(0.55)", duration: 0.5 }, B.da - 0.1);
+        tl.fromTo("#barre", { autoAlpha: 0, y: 120, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: E }, B.da);
+        B.voci.forEach((v, i) => {
+          const t = B.da + 0.45 + i * 0.32;
+          tl.fromTo("#colB" + i, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "back.out(1.4)" }, t);
+          tl.fromTo("#colP" + i, { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: E }, t + 0.25);
+        });
+        const tTag = B.da + 0.45 + B.voci.length * 0.32 + 0.3;
+        tl.set("#barreTag", { textContent: B.tag, left: B.tagX ?? 44, top: B.tagY ?? 300 }, 0);
+        tl.fromTo("#barreTag", { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2.5)" }, tTag);
+        tl.fromTo("#col0", { scale: 1 }, { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 100%" }, tTag);
+        tl.to("#barre", { autoAlpha: 0, y: -80, duration: 0.35, ease: U }, B.a);
+        tl.to("#mondo", { filter: "blur(0px) brightness(1)", duration: 0.5 }, B.a);
+      }
+      if (R.duello) {
+        const Dd = R.duello;
+        tl.fromTo("#duello", { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: E }, Dd.da);
+        Dd.lati.forEach((l, i) => {
+          const o = { n: 0 };
+          tl.fromTo("#lato" + i, { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, Dd.da + i * Dd.passo);
+          tl.to(o, { n: l.v, duration: 0.9, ease: "power2.out", onUpdate: () => { $("latoN" + i).textContent = o.n.toFixed(2).replace(".", ",") + " €"; } }, Dd.da + i * Dd.passo);
+        });
+        tl.fromTo("#lato1", { scale: 1 }, { scale: 1.07, duration: 0.22, yoyo: true, repeat: 1, ease: S }, Dd.da + Dd.passo + 1.0);
+        tl.to("#duello", { autoAlpha: 0, y: -60, duration: 0.35, ease: U }, Dd.a);
+      }
+
+      // il link: il telefono torna su, il messaggio parte
+      const SU2 = R.link.t;
+      tl.to("#chat", { x: 150 - 260, y: 300 - 640, scale: 0.78, rotation: 0, duration: 0.6, ease: M }, SU2);
+      tl.to("#mondo", { filter: "blur(10px) brightness(0.62)", duration: 0.6 }, SU2);
+      tl.set("#link", { display: "block" }, SU2 + 0.6);
+      tl.fromTo("#link", { y: 80, autoAlpha: 0, scale: 0.9, transformOrigin: "100% 100%" }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, SU2 + 0.6);
+      tl.set("#stato", { textContent: "sta registrando…" }, V2DA - 0.9);
+      tl.set("#vv2", { display: "flex" }, V2DA - 0.2);
+      tl.fromTo("#vv2", { y: 60, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.3, ease: E }, V2DA - 0.2);
+      tl.fromTo("#b2 .su", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: C.V2.taglio, ease: "none" }, V2DA);
+      const c2 = { n: 0 };
+      tl.to(c2, { n: C.V2.taglio, duration: C.V2.taglio, ease: "none", onUpdate: () => { $("d2").textContent = mm(c2.n); } }, V2DA);
+      tl.to("#chat", { scale: 0.86, x: 110 - 260, y: 250 - 640, duration: 0.5, ease: M }, V2DA - 0.2);
+      tl.set("#stato", { textContent: "online" }, V2DA + C.V2.taglio);
+
+      // le scritte: nell'apertura sotto la bolla, poi in basso a destra del telefono, col secondo vocale sotto la chat
+      gruppi.forEach((g, i) => {
+        tl.set("#g" + i, { visibility: "visible" }, g.da);
+        tl.set("#g" + i, { visibility: "hidden" }, g.a);
+        g.parole.forEach((p, j) => {
+          tl.set(`#g${i}w${j}`, { display: "inline-block" }, p.s - 0.03);
+          tl.fromTo(`#g${i}w${j}`, { scale: 0.7, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.18, ease: "back.out(3)", immediateRender: false }, p.s - 0.03);
+        });
+      });
+      tl.set("#scritte", { x: 0, y: 1330 }, 0);
+      tl.set("#scritte", { x: 110, y: R.scritte_y ?? 1430 }, ANG + 0.5);
+      tl.set("#scritte", { x: 0, y: 1500 }, V2DA - 0.3);
+
+      // --- LA FIRMA: la voce ha finito, poi la domanda aperta e la risposta del marchio
+      const FINE = R.fine.t;
+      tl.to("#chat", { y: 900, rotation: 10, autoAlpha: 0, duration: 0.5, ease: U }, FINE - 0.1);
+      tl.to("#mondo", { filter: "blur(18px) brightness(0.45)", duration: 0.5 }, FINE - 0.1);
+      tl.fromTo("#fine", { autoAlpha: 0, y: 120, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: E }, FINE);
+      tl.fromTo("#fine .q, #fine .a, #fine .bottone", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: E, stagger: 0.22 }, FINE + 0.2);
+      tl.fromTo("#fine .striscia i", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.3, ease: E, stagger: 0.06 }, FINE + 0.9);
+      tl.fromTo("#fine .bottone", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0 50%" }, FINE + 1.9);
+      tl.to({}, { duration: 0.01 }, R.durata - 0.01);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

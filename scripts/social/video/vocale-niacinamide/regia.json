@@ -1,0 +1,374 @@
+{
+ "commento": "«AL VENTI PER CENTO» (19/12): Chiara ha visto su TikTok il siero alla niacinamide al 10 e al 20%, ce ne sono mille, lei ha la pelle che si arrossa con niente e vuole prenderlo al 20 per fare prima. Sul sito vero: la pagina della niacinamide (340 prodotti, «sopra il 10% può arrossare le pelli che reagiscono»), la guida della Rivista (2-5% per cominciare e per la pelle sensibile), un siero al 5% da 9,50 €, forza delicata. Seconda domanda: «prima o dopo la crema?», la risposta è prima.",
+ "durata": 48.0,
+ "off": 0.3,
+ "ang": 2.5,
+ "v2da": 35.3,
+ "buio": 0.3,
+ "nome": "Chiara",
+ "iniziale": "C",
+ "ora": "18:44",
+ "ora_tel": "18:45",
+ "mia": "Che fai stasera? 😄<small>18:40</small>",
+ "titolo": [
+  {
+   "testo": "Il siero di TikTok"
+  },
+  {
+   "testo": "al 20%."
+  },
+  {
+   "testo": "Più è alto, meglio è?",
+   "box": true
+  }
+ ],
+ "richiesta": {
+  "titolo": "Cosa chiede Chiara",
+  "chips": [
+   {
+    "testo": "Siero alla niacinamide",
+    "t": 3.0
+   },
+   {
+    "testo": "Al 10 o al 20%?",
+    "t": 7.6
+   },
+   {
+    "testo": "Pelle che si arrossa",
+    "t": 12.4
+   },
+   {
+    "testo": "Al 20 per fare prima?",
+    "t": 15.9
+   }
+  ],
+  "conta": {
+   "v0": "0",
+   "et0": "prodotti con niacinamide",
+   "passi": [
+    {
+     "t": 4.45,
+     "v": "30",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 4.69,
+     "v": "59",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 4.94,
+     "v": "86",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 5.18,
+     "v": "112",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 5.43,
+     "v": "137",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 5.67,
+     "v": "160",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 5.92,
+     "v": "182",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 6.16,
+     "v": "202",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 6.41,
+     "v": "221",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 6.65,
+     "v": "239",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 6.89,
+     "v": "255",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 7.14,
+     "v": "270",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 7.38,
+     "v": "283",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 7.63,
+     "v": "295",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 7.88,
+     "v": "306",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 8.12,
+     "v": "315",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 8.37,
+     "v": "322",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 8.61,
+     "v": "329",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 8.86,
+     "v": "334",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 9.1,
+     "v": "337",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 9.34,
+     "v": "339",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 9.59,
+     "v": "340",
+     "et": "prodotti con niacinamide"
+    },
+    {
+     "t": 15.0,
+     "v": "20%",
+     "et": "la scelta di Chiara",
+     "colore": "#7B4B33"
+    }
+   ]
+  },
+  "via": 17.6
+ },
+ "camera": [
+  {
+   "t": 3.0,
+   "s": 1.25,
+   "x": 195,
+   "y": 300
+  },
+  {
+   "t": 4.4,
+   "s": 1.2,
+   "x": 195,
+   "y": 450
+  },
+  {
+   "t": 10.0,
+   "s": 1.45,
+   "x": 195,
+   "y": 290
+  },
+  {
+   "t": 15.2,
+   "s": 1.25,
+   "x": 195,
+   "y": 330
+  },
+  {
+   "t": 17.0,
+   "s": 1.6,
+   "x": 195,
+   "y": 300,
+   "sy": 1060
+  },
+  {
+   "t": 24.4,
+   "s": 1.45,
+   "x": 195,
+   "y": 300
+  },
+  {
+   "t": 27.7,
+   "s": 1.3,
+   "x": 195,
+   "y": 400
+  },
+  {
+   "t": 28.9,
+   "s": 1.25,
+   "x": 195,
+   "y": 420
+  },
+  {
+   "t": 30.3,
+   "s": 1.45,
+   "x": 195,
+   "y": 250
+  },
+  {
+   "t": 32.0,
+   "s": 1.5,
+   "x": 195,
+   "y": 360
+  },
+  {
+   "t": 33.4,
+   "intero": true,
+   "d": 0.6
+  }
+ ],
+ "scala": {
+  "da": 18.7,
+  "a": 24.3,
+  "max": 20,
+  "titolo": "Niacinamide: quanta ne serve",
+  "sotto": "la regola della guida di Skinmatch",
+  "fasce": [
+   {
+    "da": 2,
+    "a": 5,
+    "col": "#EBC3A6",
+    "testo": "2-5%",
+    "small": "per cominciare e per la pelle sensibile"
+   },
+   {
+    "da": 5,
+    "a": 10,
+    "col": "#D29E78",
+    "testo": "fino al 10%",
+    "small": "se la pelle lo tollera"
+   },
+   {
+    "da": 10,
+    "a": 20,
+    "col": "#7B4B33",
+    "testo": "oltre il 10%",
+    "small": "non ci sono prove che funzioni di più"
+   }
+  ],
+  "tacche": [
+   2,
+   5,
+   10,
+   15,
+   20
+  ],
+  "segno": {
+   "t": 20.3,
+   "v1": 20,
+   "v2": 3.5,
+   "t1": "20%?",
+   "t2": "per lei"
+  }
+ },
+ "cartelli": [
+  {
+   "testo": "Pelle sensibile: 2-5%",
+   "small": "per cominciare, dice la guida",
+   "da": 24.6,
+   "a": 27.3,
+   "x": 300,
+   "y": 1420
+  },
+  {
+   "testo": "Axis-Y, niacinamide 5%",
+   "small": "Dark Spot Correcting, 50 ml",
+   "scuro": true,
+   "da": 27.7,
+   "a": 30.0,
+   "x": 300,
+   "y": 1420
+  },
+  {
+   "testo": "Forza: delicato",
+   "small": "va bene anche se non hai mai<br>usato prodotti con attivi",
+   "da": 32.0,
+   "a": 34.6,
+   "x": 300,
+   "y": 1420
+  }
+ ],
+ "bollino": {
+  "testo": "9,50 €",
+  "small": "Stylevana",
+  "da": 28.9,
+  "a": 31.6,
+  "x": 770,
+  "y": 1080
+ },
+ "link": {
+  "t": 33.8,
+  "titolo": "Niacinamide 5% · Axis-Y",
+  "testo": "Questo: 5%, delicato, 9,50 € 😉",
+  "ora": "18:48",
+  "ora2": "18:49"
+ },
+ "fine": {
+  "t": 43.0,
+  "q": "Prima o dopo la crema?",
+  "a": "Prima: dopo la detersione, due o tre gocce. La routine intera te la dà il test: <b>tre minuti, gratis</b>.",
+  "bottone": "Fai il test · skinmatch.it"
+ },
+ "chiavi": [
+  "niacinamide",
+  "tiktok",
+  "dieci",
+  "venti",
+  "mille",
+  "arrossa",
+  "prima",
+  "cinque",
+  "nove",
+  "crema",
+  "dopo"
+ ],
+ "suoni": [
+  [
+   2.4,
+   "soffio",
+   0.3
+  ],
+  [
+   18.6,
+   "soffio",
+   0.3
+  ],
+  [
+   33.7,
+   "soffio",
+   0.3
+  ],
+  [
+   34.4,
+   "notifica",
+   0.35
+  ],
+  [
+   35.2,
+   "notifica",
+   0.35
+  ],
+  [
+   42.9,
+   "soffio",
+   0.3
+  ]
+ ]
+}

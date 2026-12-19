@@ -1,0 +1,339 @@
+{
+ "cursore": [],
+ "tocchi": [
+  {
+   "t": 2.955,
+   "x": 195,
+   "y": 353.3,
+   "cosa": "viso"
+  },
+  {
+   "t": 3.89,
+   "x": 195,
+   "y": 591.5,
+   "cosa": "r:Per chi"
+  },
+  {
+   "t": 4.35,
+   "x": 196.8,
+   "y": 629.6,
+   "cosa": "r:fascia d.et"
+  },
+  {
+   "t": 4.777,
+   "x": 198.3,
+   "y": 620.1,
+   "cosa": "r:zona T"
+  },
+  {
+   "t": 5.707,
+   "x": 291.9,
+   "y": 481,
+   "cosa": "continua"
+  },
+  {
+   "t": 6.182,
+   "x": 195,
+   "y": 542.6,
+   "cosa": "r:Le guance"
+  },
+  {
+   "t": 6.625,
+   "x": 196.8,
+   "y": 542.6,
+   "cosa": "r:visibili i pori"
+  },
+  {
+   "t": 7.522,
+   "x": 291.9,
+   "y": 731.8,
+   "cosa": "continua"
+  },
+  {
+   "t": 7.989,
+   "x": 195,
+   "y": 551.3,
+   "cosa": "r:Dopo aver lavato"
+  },
+  {
+   "t": 8.151,
+   "x": 196.1,
+   "y": 599.8,
+   "cosa": "r:desquamano"
+  },
+  {
+   "t": 8.451,
+   "x": 291.9,
+   "y": 558.4,
+   "cosa": "continua"
+  },
+  {
+   "t": 8.605,
+   "x": 195,
+   "y": 637,
+   "cosa": "r:crema idratante"
+  },
+  {
+   "t": 8.751,
+   "x": 197.5,
+   "y": 533.1,
+   "cosa": "r:prodotto nuovo"
+  },
+  {
+   "t": 8.898,
+   "x": 196.8,
+   "y": 504.5,
+   "cosa": "r:si arrossi"
+  },
+  {
+   "t": 9.19,
+   "x": 291.9,
+   "y": 509.6,
+   "cosa": "continua"
+  },
+  {
+   "t": 9.335,
+   "x": 195,
+   "y": 571.2,
+   "cosa": "r:punti neri o brufoli"
+  },
+  {
+   "t": 9.492,
+   "x": 195.6,
+   "y": 496.1,
+   "cosa": "r:macchie scure"
+  },
+  {
+   "t": 9.798,
+   "x": 291.9,
+   "y": 752.1,
+   "cosa": "continua"
+  },
+  {
+   "t": 9.95,
+   "x": 195,
+   "y": 753.6,
+   "cosa": "r:diagnosticato"
+  },
+  {
+   "t": 10.263,
+   "x": 325.6,
+   "y": 355.6,
+   "cosa": "avanti"
+  },
+  {
+   "t": 10.409,
+   "x": 195,
+   "y": 504.5,
+   "cosa": "r:migliorare"
+  },
+  {
+   "t": 10.696,
+   "x": 291.9,
+   "y": 481,
+   "cosa": "continua"
+  },
+  {
+   "t": 10.85,
+   "x": 195,
+   "y": 561.7,
+   "cosa": "r:retinolo o acidi"
+  },
+  {
+   "t": 10.998,
+   "x": 196.1,
+   "y": 475.9,
+   "cosa": "r:ti radi"
+  },
+  {
+   "t": 11.903,
+   "x": 291.9,
+   "y": 457,
+   "cosa": "continua"
+  },
+  {
+   "t": 12.394,
+   "x": 195,
+   "y": 537.1,
+   "cosa": "r:Quanto tempo vuoi"
+  },
+  {
+   "t": 12.847,
+   "x": 195.3,
+   "y": 504.5,
+   "cosa": "r:evitare"
+  },
+  {
+   "t": 13.754,
+   "x": 325.6,
+   "y": 355.7,
+   "cosa": "avanti"
+  },
+  {
+   "t": 14.582,
+   "x": 291.9,
+   "y": 529.8,
+   "cosa": "continua"
+  },
+  {
+   "t": 14.997,
+   "x": 195,
+   "y": 524.7,
+   "cosa": "r:spendere"
+  }
+ ],
+ "ancore": [
+  {
+   "t": 2.943,
+   "cosa": "inizio"
+  },
+  {
+   "t": 3.0,
+   "cosa": "viso"
+  },
+  {
+   "t": 3.9,
+   "cosa": "r:Per chi"
+  },
+  {
+   "t": 4.355,
+   "cosa": "r:fascia d.et"
+  },
+  {
+   "t": 4.783,
+   "cosa": "r:zona T"
+  },
+  {
+   "t": 5.73,
+   "cosa": "continua"
+  },
+  {
+   "t": 6.187,
+   "cosa": "r:Le guance"
+  },
+  {
+   "t": 6.636,
+   "cosa": "r:visibili i pori"
+  },
+  {
+   "t": 7.536,
+   "cosa": "continua"
+  },
+  {
+   "t": 8.0,
+   "cosa": "r:Dopo aver lavato"
+  },
+  {
+   "t": 8.153,
+   "cosa": "r:desquamano"
+  },
+  {
+   "t": 8.455,
+   "cosa": "continua"
+  },
+  {
+   "t": 8.607,
+   "cosa": "r:crema idratante"
+  },
+  {
+   "t": 8.753,
+   "cosa": "r:prodotto nuovo"
+  },
+  {
+   "t": 8.9,
+   "cosa": "r:si arrossi"
+  },
+  {
+   "t": 9.194,
+   "cosa": "continua"
+  },
+  {
+   "t": 9.337,
+   "cosa": "r:punti neri o brufoli"
+  },
+  {
+   "t": 9.497,
+   "cosa": "r:macchie scure"
+  },
+  {
+   "t": 9.804,
+   "cosa": "continua"
+  },
+  {
+   "t": 9.954,
+   "cosa": "r:diagnosticato"
+  },
+  {
+   "t": 10.268,
+   "cosa": "avanti"
+  },
+  {
+   "t": 10.411,
+   "cosa": "r:migliorare"
+  },
+  {
+   "t": 10.699,
+   "cosa": "continua"
+  },
+  {
+   "t": 10.855,
+   "cosa": "r:retinolo o acidi"
+  },
+  {
+   "t": 11.0,
+   "cosa": "r:ti radi"
+  },
+  {
+   "t": 11.948,
+   "cosa": "continua"
+  },
+  {
+   "t": 12.4,
+   "cosa": "r:Quanto tempo vuoi"
+  },
+  {
+   "t": 12.939,
+   "cosa": "r:evitare"
+  },
+  {
+   "t": 13.759,
+   "cosa": "avanti"
+  },
+  {
+   "t": 14.594,
+   "cosa": "continua"
+  },
+  {
+   "t": 15.0,
+   "cosa": "r:spendere"
+  },
+  {
+   "t": 15.8,
+   "cosa": "risultato"
+  },
+  {
+   "t": 17.9,
+   "cosa": "biotipo"
+  },
+  {
+   "t": 20.6,
+   "cosa": "resoconto"
+  },
+  {
+   "t": 23.4,
+   "cosa": "budget"
+  },
+  {
+   "t": 25.0,
+   "cosa": "top"
+  },
+  {
+   "t": 26.6,
+   "cosa": "alternativa"
+  },
+  {
+   "t": 28.4,
+   "cosa": "barba"
+  }
+ ]
+}

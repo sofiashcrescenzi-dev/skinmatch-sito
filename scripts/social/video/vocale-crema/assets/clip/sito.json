@@ -1,0 +1,153 @@
+{
+ "cursore": [],
+ "tocchi": [
+  {
+   "t": 5.37,
+   "x": 304.4,
+   "y": 322.1,
+   "cosa": "la tua pelle"
+  },
+  {
+   "t": 5.867,
+   "x": 82.7,
+   "y": 395.1,
+   "cosa": "secca"
+  },
+  {
+   "t": 6.702,
+   "x": 175.8,
+   "y": 322.1,
+   "cosa": "per cosa"
+  },
+  {
+   "t": 7.276,
+   "x": 102.5,
+   "y": 395.1,
+   "cosa": "idratazione"
+  },
+  {
+   "t": 7.879,
+   "x": 130.5,
+   "y": 664.7,
+   "cosa": "mostra1"
+  },
+  {
+   "t": 9.824,
+   "x": 174.8,
+   "y": 322.1,
+   "cosa": "senza"
+  },
+  {
+   "t": 10.365,
+   "x": 88.4,
+   "y": 395.1,
+   "cosa": "profumo"
+  },
+  {
+   "t": 11.171,
+   "x": 126.4,
+   "y": 508.7,
+   "cosa": "mostra2"
+  },
+  {
+   "t": 12.235,
+   "x": 64.3,
+   "y": 322.1,
+   "cosa": "prezzo"
+  },
+  {
+   "t": 14.036,
+   "x": 124.7,
+   "y": 623.2,
+   "cosa": "mostra3"
+  },
+  {
+   "t": 15.445,
+   "x": 248.8,
+   "y": 270.4,
+   "cosa": "prodotto"
+  }
+ ],
+ "ancore": [
+  {
+   "t": 4.938,
+   "cosa": "inizio"
+  },
+  {
+   "t": 5.339,
+   "cosa": "pronto"
+  },
+  {
+   "t": 5.4,
+   "cosa": "la tua pelle"
+  },
+  {
+   "t": 5.9,
+   "cosa": "secca"
+  },
+  {
+   "t": 6.75,
+   "cosa": "per cosa"
+  },
+  {
+   "t": 7.3,
+   "cosa": "idratazione"
+  },
+  {
+   "t": 7.9,
+   "cosa": "mostra1"
+  },
+  {
+   "t": 9.85,
+   "cosa": "senza"
+  },
+  {
+   "t": 10.4,
+   "cosa": "profumo"
+  },
+  {
+   "t": 11.2,
+   "cosa": "mostra2"
+  },
+  {
+   "t": 12.25,
+   "cosa": "prezzo"
+  },
+  {
+   "t": 12.75,
+   "cosa": "trascina"
+  },
+  {
+   "t": 13.6,
+   "cosa": "prezzo 20 €"
+  },
+  {
+   "t": 14.05,
+   "cosa": "mostra3"
+  },
+  {
+   "t": 14.5,
+   "cosa": "ordina"
+  },
+  {
+   "t": 15.05,
+   "cosa": "vista crema"
+  },
+  {
+   "t": 15.45,
+   "cosa": "prodotto"
+  },
+  {
+   "t": 15.485,
+   "cosa": "scheda"
+  },
+  {
+   "t": 18.2,
+   "cosa": "negozi"
+  },
+  {
+   "t": 20.6,
+   "cosa": "senza profumo"
+  }
+ ]
+}
