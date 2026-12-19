@@ -68,10 +68,10 @@
     "costo": 7,
     "gratis_da": 59.9,
     "tempi": "",
-    "nota": "Da 7 € secondo peso e volume; gratis da 59,90 € (condizioni sul sito, 30/10/2026)."
+    "nota": "Il costo sale col peso e il volume del pacco."
    },
    "codici": [],
-   "nota": "Awin, unito a Skinmatch. Dal 23/10/2026: solo integratori scelti uno per uno (Metagenics, Norsan Zreen), con ingredienti e quantità per dose. Commissione riletta all'API Awin il 13/12/2026 (programma 29949): 4,41% gruppo Default, che vale per gli integratori; 5,15% solo per il gruppo Cosmetici."
+   "nota": "Awin, unito a Skinmatch. Dal 23/10/2026: solo integratori scelti uno per uno (Metagenics, Norsan Zreen), con ingredienti e quantità per dose. Commissione riletta all'API Awin il 13/12/2026 (programma 29949): 4,41% gruppo Default, che vale per gli integratori; 5,15% solo per il gruppo Cosmetici. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Da 7 € secondo peso e volume; gratis da 59,90 € (condizioni sul sito, 30/10/2026)."
   },
   {
    "id": "stylevana",
@@ -98,10 +98,10 @@
     "costo": 5.99,
     "gratis_da": 59.9,
     "tempi": "",
-    "nota": "Corriere 5,99 € sotto i 59,90 €, InPost 3,99 €; gratis sopra i 59,90 € (condizioni sul sito, 30/10/2026)."
+    "nota": "Con InPost costa 3,99 €."
    },
    "codici": [],
-   "nota": "Awin, programma 113792 (Clubfarma IT), 7%. Dal 4/12/2026 il feed Awin non è più fermo: prezzi uguali a TradeTracker e alle pagine controllate (523 su 523). Entrano Bioclin, Eubos e le marche decise (Federico, 4/12); nel confronto conta anche la spedizione."
+   "nota": "Awin, programma 113792 (Clubfarma IT), 7%. Dal 4/12/2026 il feed Awin non è più fermo: prezzi uguali a TradeTracker e alle pagine controllate (523 su 523). Entrano Bioclin, Eubos e le marche decise (Federico, 4/12); nel confronto conta anche la spedizione. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Corriere 5,99 € sotto i 59,90 €, InPost 3,99 €; gratis sopra i 59,90 € (condizioni sul sito, 30/10/2026)."
   },
   {
    "id": "nahrin",
@@ -113,10 +113,10 @@
     "costo": 9.5,
     "gratis_da": null,
     "tempi": "entro 7 giorni lavorativi",
-    "nota": "Corriere nazionale: 9,50 € con un prodotto da 31 €, poi scende con la spesa (7,50 € a 62 €, 5,50 € a 93 €) fino a 3 € da circa 120 € (è il costo di gestione). Mai gratis. Stima dal carrello del sito, 14/11/2026."
+    "nota": "Scende con la spesa: 7,50 € da 62 €, 5,50 € da 93 €, 3 € da circa 120 €. Mai gratis."
    },
    "codici": [],
-   "nota": "Approvato su Adtraction per il canale di Skinmatch (14/11/2026), 11%. Monomarca Swisscare: entrano solo i prodotti scelti uno per uno (decisioni_negozi.json)."
+   "nota": "Approvato su Adtraction per il canale di Skinmatch (14/11/2026), 11%. Monomarca Swisscare: entrano solo i prodotti scelti uno per uno (decisioni_negozi.json). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Corriere nazionale: 9,50 € con un prodotto da 31 €, poi scende con la spesa (7,50 € a 62 €, 5,50 € a 93 €) fino a 3 € da circa 120 € (è il costo di gestione). Mai gratis. Stima dal carrello del sito, 14/11/2026."
   },
   {
    "id": "cocunat",
@@ -128,10 +128,10 @@
     "costo": null,
     "gratis_da": 49,
     "tempi": "2-3 giorni",
-    "nota": "Gratis sopra i 49 € (spedizione standard in Europa, Italia in 2-3 giorni); sotto i 49 € il costo si vede solo alla cassa. Pagina «Consegne e resi» del sito, 14/11/2026."
+    "nota": "In Italia in 2-3 giorni; sotto i 49 € il costo si vede alla cassa."
    },
    "codici": [],
-   "nota": "Approvato su Adtraction per il canale di Skinmatch (14/11/2026), 10%. Monomarca: entrano solo i prodotti scelti uno per uno (decisioni_negozi.json)."
+   "nota": "Approvato su Adtraction per il canale di Skinmatch (14/11/2026), 10%. Monomarca: entrano solo i prodotti scelti uno per uno (decisioni_negozi.json). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Gratis sopra i 49 € (spedizione standard in Europa, Italia in 2-3 giorni); sotto i 49 € il costo si vede solo alla cassa. Pagina «Consegne e resi» del sito, 14/11/2026."
   },
   {
    "id": "kiehls",
@@ -143,10 +143,10 @@
     "costo": null,
     "gratis_da": 49,
     "tempi": "",
-    "nota": "Gratis sopra i 49 € secondo più siti di codici sconto (14/11/2026): il sito di Kiehl's non si lascia leggere in automatico, da verificare a mano."
+    "nota": "Sotto i 49 € il costo si vede alla cassa."
    },
    "codici": [],
-   "nota": "Awin, programma 22230 (Kiehl's IT), 13,23% dall'API Awin (14/11/2026); approva il 96% delle vendite. Negozio ufficiale: le linee decise per Kiehl's (Retinol Skin-Renewing, Clearly Corrective, Ultra Facial, Calendula, Better Screen), prodotti scelti uno per uno. Feed con la chiave di Skinmatch (FEED_KIEHLS)."
+   "nota": "Awin, programma 22230 (Kiehl's IT), 13,23% dall'API Awin (14/11/2026); approva il 96% delle vendite. Negozio ufficiale: le linee decise per Kiehl's (Retinol Skin-Renewing, Clearly Corrective, Ultra Facial, Calendula, Better Screen), prodotti scelti uno per uno. Feed con la chiave di Skinmatch (FEED_KIEHLS). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Gratis sopra i 49 € secondo più siti di codici sconto (14/11/2026): il sito di Kiehl's non si lascia leggere in automatico, da verificare a mano."
   },
   {
    "id": "yesstyle",
@@ -158,10 +158,10 @@
     "costo": 4.7,
     "gratis_da": 45,
     "tempi": "",
-    "nota": "4,70 € dal feed Awin; gratis sopra i 45 € (striscia del sito italiano, 14/11/2026). La tassa UE sui piccoli pacchi la paga YesStyle."
+    "nota": "La tassa UE sui piccoli pacchi la paga YesStyle."
    },
    "codici": [],
-   "nota": "Awin, programma 25699 (YesStyle IT), 5-10% dall'API Awin (14/11/2026); approva l'86% delle vendite. K-beauty e J-beauty: secondo prezzo accanto a Stylevana, solo le marche decise e i prodotti scelti uno per uno. Metà dei titoli è in spagnolo: fonti.yesstyle() riporta in italiano le parole del tipo di prodotto. Feed bellezza 101597 (FEED_YESSTYLE)."
+   "nota": "Awin, programma 25699 (YesStyle IT), 5-10% dall'API Awin (14/11/2026); approva l'86% delle vendite. K-beauty e J-beauty: secondo prezzo accanto a Stylevana, solo le marche decise e i prodotti scelti uno per uno. Metà dei titoli è in spagnolo: fonti.yesstyle() riporta in italiano le parole del tipo di prodotto. Feed bellezza 101597 (FEED_YESSTYLE). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 4,70 € dal feed Awin; gratis sopra i 45 € (striscia del sito italiano, 14/11/2026). La tassa UE sui piccoli pacchi la paga YesStyle."
   },
   {
    "id": "cinquantaml",
@@ -173,10 +173,10 @@
     "costo": null,
     "gratis_da": 60,
     "tempi": "",
-    "nota": "Consegna espressa gratis da 60 € (striscia della home, 14/11/2026); sotto i 60 € il costo si vede alla cassa."
+    "nota": "Consegna espressa; sotto i 60 € il costo si vede alla cassa."
    },
    "codici": [],
-   "nota": "Awin, programma 62723 (50 ml IT), 6-12% dall'API Awin (14/11/2026); approva solo il 42% delle vendite. Profumeria di nicchia e cosmesi: da qui Institut Esthederm, Bakel e Dermalogica, che avevamo deciso e non trovavamo, più alcune K-beauty. Prodotti scelti uno per uno (FEED_CINQUANTAML)."
+   "nota": "Awin, programma 62723 (50 ml IT), 6-12% dall'API Awin (14/11/2026); approva solo il 42% delle vendite. Profumeria di nicchia e cosmesi: da qui Institut Esthederm, Bakel e Dermalogica, che avevamo deciso e non trovavamo, più alcune K-beauty. Prodotti scelti uno per uno (FEED_CINQUANTAML). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Consegna espressa gratis da 60 € (striscia della home, 14/11/2026); sotto i 60 € il costo si vede alla cassa."
   },
   {
    "id": "saninforma",
@@ -188,10 +188,10 @@
     "costo": null,
     "gratis_da": 39,
     "tempi": "",
-    "nota": "Gratis sopra i 39 € (pagina Spedizioni del negozio, 4/12/2026); il costo sotto soglia il sito non lo scrive."
+    "nota": "Sotto i 39 € il costo si vede alla cassa."
    },
    "codici": [],
-   "nota": "TradeTracker, campagna 23875, 5%, cookie 60 giorni (4/12/2026). Entrano le marche decise; le marche nuove di qualità vanno al PO come proposta. Link riscritti su tc.tradetracker.net col sito 519005."
+   "nota": "TradeTracker, campagna 23875, 5%, cookie 60 giorni (4/12/2026). Entrano le marche decise; le marche nuove di qualità vanno al PO come proposta. Link riscritti su tc.tradetracker.net col sito 519005. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Gratis sopra i 39 € (pagina Spedizioni del negozio, 4/12/2026); il costo sotto soglia il sito non lo scrive."
   },
   {
    "id": "topfarmacia",
@@ -203,10 +203,10 @@
     "costo": 4.9,
     "gratis_da": 19.9,
     "tempi": "48/72 ore",
-    "nota": "4,90 € sotto i 19,90 €, gratis sopra (feed Awin e profilo del programma, 4/12/2026)."
+    "nota": ""
    },
    "codici": [],
-   "nota": "Awin, programma 19342 (Top Farmacia IT), 4,62% su tutti i gruppi, approva il 98,6% (4/12/2026). Federico: «solo i brand che ci sono già o i famosi K-beauty e J-beauty»."
+   "nota": "Awin, programma 19342 (Top Farmacia IT), 4,62% su tutti i gruppi, approva il 98,6% (4/12/2026). Federico: «solo i brand che ci sono già o i famosi K-beauty e J-beauty». Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 4,90 € sotto i 19,90 €, gratis sopra (feed Awin e profilo del programma, 4/12/2026)."
   },
   {
    "id": "ideabellezza",
@@ -218,10 +218,10 @@
     "costo": 4.99,
     "gratis_da": 25,
     "tempi": "2/3 giorni lavorativi",
-    "nota": "4,99 € sotto i 25 €, gratis sopra (feed del negozio, 4/12/2026)."
+    "nota": ""
    },
    "codici": [],
-   "nota": "TradeTracker, campagna 22210, 7% (4/12/2026). Solo le marche di lusso decise: un sostituto più economico o più prodotti della marca (Federico, 4/12/2026)."
+   "nota": "TradeTracker, campagna 22210, 7% (4/12/2026). Solo le marche di lusso decise: un sostituto più economico o più prodotti della marca (Federico, 4/12/2026). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 4,99 € sotto i 25 €, gratis sopra (feed del negozio, 4/12/2026)."
   },
   {
    "id": "sabina",
@@ -233,10 +233,10 @@
     "costo": 7.5,
     "gratis_da": 59,
     "tempi": "4-8 giorni feriali",
-    "nota": "7,50 € sotto i 59 €, gratis sopra (feed del negozio, 4/12/2026)."
+    "nota": ""
    },
    "codici": [],
-   "nota": "TradeTracker, campagna 33938, 3,5% (4/12/2026). «Solo allargamento della linea e alternative e dove costa meno» (Federico, 4/12/2026). Prezzi del feed fino al 5% diversi dalla pagina."
+   "nota": "TradeTracker, campagna 33938, 3,5% (4/12/2026). «Solo allargamento della linea e alternative e dove costa meno» (Federico, 4/12/2026). Prezzi del feed fino al 5% diversi dalla pagina. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 7,50 € sotto i 59 €, gratis sopra (feed del negozio, 4/12/2026)."
   },
   {
    "id": "crlab",
@@ -248,10 +248,10 @@
     "costo": 5.99,
     "gratis_da": null,
     "tempi": "",
-    "nota": "5,99 € (feed del negozio, 4/12/2026); la soglia della spedizione gratis non è dichiarata."
+    "nota": ""
    },
    "codici": [],
-   "nota": "TradeTracker, campagna 38588, 10,5% (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Il prezzo del feed è il listino meno il 30%, che sulla pagina non si vede: da chiarire col negozio."
+   "nota": "TradeTracker, campagna 38588, 10,5% (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Il prezzo del feed è il listino meno il 30%, che sulla pagina non si vede: da chiarire col negozio. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 5,99 € (feed del negozio, 4/12/2026); la soglia della spedizione gratis non è dichiarata."
   },
   {
    "id": "laevia",
@@ -263,10 +263,10 @@
     "costo": null,
     "gratis_da": null,
     "tempi": "",
-    "nota": "Non dichiarata nel feed (4/12/2026)."
+    "nota": ""
    },
    "codici": [],
-   "nota": "TradeTracker, campagna 38172, 5,6%, cookie 15 giorni (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Fuori coprimaterassi e voci di servizio."
+   "nota": "TradeTracker, campagna 38172, 5,6%, cookie 15 giorni (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Fuori coprimaterassi e voci di servizio. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Non dichiarata nel feed (4/12/2026)."
   },
   {
    "id": "fragrance",
@@ -278,10 +278,10 @@
     "costo": 6.95,
     "gratis_da": 60,
     "tempi": "3-5 giorni lavorativi",
-    "nota": "6,95 € sotto i 60 €, gratis sopra (feed del negozio, 12/12/2026)."
+    "nota": ""
    },
    "codici": [],
-   "nota": "TradeTracker, campagna 40327, 7% (12/12/2026). Solo la cura della pelle, con le marche già decise (Federico, 12/12/2026: «solo la cura della pelle, scelta a mano»); profumi, trucco e capelli fuori. Negozio olandese."
+   "nota": "TradeTracker, campagna 40327, 7% (12/12/2026). Solo la cura della pelle, con le marche già decise (Federico, 12/12/2026: «solo la cura della pelle, scelta a mano»); profumi, trucco e capelli fuori. Negozio olandese. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 6,95 € sotto i 60 €, gratis sopra (feed del negozio, 12/12/2026)."
   }
  ]
 }
