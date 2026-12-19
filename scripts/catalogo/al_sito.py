@@ -514,7 +514,9 @@ def principale(s):
     """L'attivo principale, con la percentuale più alta dichiarata (None se non c'è): tra gli attivi della scheda, quello
     che il titolo nomina; se il titolo ne nomina più d'uno o nessuno, il più pesante (src/data/attivi.json, «peso»).
     ⚠️ Prima vinceva sempre il più pesante: un siero all'acido ialuronico con una traccia di retinale nell'INCI
-    (Hidraderm Hyal) finiva confrontato con i sieri al retinolo (Friday, 15/10)."""
+    (Hidraderm Hyal) finiva confrontato con i sieri al retinolo (Friday, 15/10).
+    ⚠️ Gli acidi in traccia (dopo il primo conservante, 19/12/2026) qui non arrivano: traduci.py li toglie dagli attivi
+    prima (inci.py, acidi_in_traccia), salvo titolo, percentuale o arricchimento approvato che li dichiarano."""
     gruppi = {g['id']: g for a in s['attivi'] for g in ATTIVI if a['nome'] in g['nomi']}
     t = s['titolo'].lower()
     nominati = [g for i, g in gruppi.items() if re.search(NEL_TITOLO.get(i, r'$^'), t)]

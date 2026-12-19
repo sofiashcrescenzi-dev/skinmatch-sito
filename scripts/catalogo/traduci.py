@@ -237,6 +237,7 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
         att = [x for x in att if x['nome'] != 'pantenolo']
     # gli attivi con la percentuale dichiarata dal produttore, trovati da Zeno e approvati in admin («niacinamide 10%;
     # acido salicilico 2%»): la percentuale vale più di quella letta nel testo del negozio (16/10)
+    dich_nomi = set()
     if dichiarati:
         # ⚠️ Con gli attivi dichiarati le percentuali vengono solo da lì: il testo del negozio può sbagliare
         # (Liki24 scrive «acido ialuronico al 3%» per Avène Cleanance Comedomed, che ha il 3% di acido succinico, 23/10)
@@ -254,6 +255,7 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
                 nomi_voce = nomi_voce[:1]  # per la pelle resta la regola di prima: un attivo per voce
             perc = float(m.group(2).replace(',', '.')) if m.group(2) else None
             # la percentuale va al primo nome della voce; gli altri nomi della stessa voce entrano senza
+            dich_nomi.update(nomi_voce)
             for j, nome in enumerate(nomi_voce):
                 p_ = perc if j == 0 else None
                 gia = next((x for x in att if x['nome'] == nome), None)
@@ -264,11 +266,19 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     if not att:
         mancano.append('attivi')
     fonti['attivi'] = 'inci' if lista else 'titolo e descrizione'
+    # ⚠️ GLI ACIDI IN TRACCIA (19/12/2026, regola approvata da Federico e da Sofia; inci.py, acidi_in_traccia): un acido
+    # esfoliante dopo il primo conservante non è un attivo. Esce dagli attivi (attivo principale, forza, momento, bisogni,
+    # descrizione) e resta in «in_traccia»; per gli avvisi prudenti (sole e gravidanza, qui sotto) conta ancora. La
+    # completezza non cambia: l'INCI l'abbiamo letto lo stesso.
+    traccia = I.acidi_in_traccia(att, lista, tit, dich_nomi) if lista else []
+    if traccia:
+        att = [x for x in att if x['nome'] not in traccia]
+        fonti['in_traccia'] = 'regola: acido dopo il primo conservante (' + ', '.join(traccia) + ')'
     seg = I.segnali(lista)
     s = {'id': f"{r.get('prefisso', 'lk')}-{r['id']}", 'negozio': r['negozio'], 'id_negozio': r['id'], 'marca': r['marca'], 'titolo': tit,
          'nome': _corregge(nome_pulito(tit, r['marca']), pas, r['marca']), 'gtin': r.get('gtin'), 'immagine': r.get('immagine'), 'link': r.get('link'), 'url_negozio': r.get('url_negozio'),
          'prezzo': r.get('prezzo'), 'prezzo_pieno': r.get('prezzo_pieno'), 'passaggio': pas, 'categoria_test': PASSAGGIO_TEST.get(pas),
-         'attivi': att, 'inci': lista or None}
+         'attivi': att, 'inci': lista or None, **({'in_traccia': traccia} if traccia else {})}
     # misura e prezzo ogni 10 ml (o 10 g)
     m = re.search(r'(\d+(?:[.,]\d+)?)\s*(ml|g)\b', _c(tit)) or re.search(r'(\d+(?:[.,]\d+)?)\s*(ml|g)\b', _c(r.get('misura_feed')))
     if m and float(m.group(1).replace(',', '.')) > 0:  # «0 ml» nei feed vuol dire misura sconosciuta
@@ -306,10 +316,12 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     # forza, sole, gravidanza
     s['forza'] = forza(att, pas)
     lascia = pas not in ('detergente', 'shampoo', 'maschera')
-    s['fotosensibilizzante'] = bool(lascia and (nomi & RETINOIDI or nomi & {'acido glicolico', 'acido lattico', 'acido mandelico'}))
+    # gli avvisi prudenti contano anche gli acidi in traccia (19/12/2026): cambiarli lo decide Sofia
+    prudenti = nomi | set(traccia)
+    s['fotosensibilizzante'] = bool(lascia and (nomi & RETINOIDI or prudenti & {'acido glicolico', 'acido lattico', 'acido mandelico'}))
     if nomi & RETINOIDI or re.search(r'HYDROQUINONE', ' '.join(lista)):
         s['gravidanza'] = False; fonti['gravidanza'] = 'regola: retinoidi'
-    elif lascia and 'acido salicilico' in nomi:
+    elif lascia and 'acido salicilico' in prudenti:
         s['gravidanza'] = None; fonti['gravidanza'] = 'da verificare: acido salicilico da lasciare sulla pelle'
     elif pas == 'integratore':
         s['gravidanza'] = None; fonti['gravidanza'] = 'integratore: decide il medico'

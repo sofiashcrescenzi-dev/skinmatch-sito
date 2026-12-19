@@ -245,6 +245,83 @@ def attivi_integratore(testo, titolo=None, inci=None):
     return out
 
 
+# ── GLI ACIDI IN TRACCIA (19/12/2026, regola approvata da Federico e da Sofia) ─────────────────────────────────────────────
+# ⚠️ PERCHÉ. L'INCI va dal più al meno presente, e i conservanti stanno quasi sempre sotto l'1%: quello che viene dopo il
+# primo conservante è in quantità ancora più piccola. Un acido lì corregge il pH o protegge la formula, non esfolia. La
+# Ultra Facial Cream di Kiehl's ha «… Chlorphenesin … Salicylic Acid» in coda: diventava una crema all'acido salicilico,
+# con attivo principale, forza media e bisogni delle imperfezioni. Lo stesso ragionamento c'era già nei profili delicati
+# (delicati.py: «in coda all'elenco correggono il pH e non contano»).
+# LA REGOLA. Un acido esfoliante (salicilico, AHA come glicolico, lattico e mandelico, PHA) che nell'INCI compare DOPO il
+# primo conservante è in traccia e non conta come attivo: niente attivo principale, forza, momento della giornata,
+# bisogni né descrizione da lui. Resta nell'INCI della pagina, e conta ancora per gli avvisi prudenti (sole e gravidanza,
+# in traduci.py). Resta attivo vero se:
+#   - il titolo lo dichiara («CeraVe SA», «salicylic», «AHA», «glycolic»…: DICHIARATO_NEL_TITOLO);
+#   - c'è la sua percentuale dichiarata (nel testo del negozio o negli arricchimenti approvati);
+#   - un arricchimento approvato in admin lo elenca fra gli attivi (gli arricchimenti aggiungono attivi o fissano
+#     percentuali, mai li tolgono).
+# Senza un conservante nell'elenco non si può dire niente: l'acido resta com'è. L'LHA (capryloyl salicylic acid) non è
+# nella regola approvata e resta com'era.
+# I CONSERVANTI che fanno da confine, voce per voce (INCI in inglese e le traduzioni italiane dei negozi):
+#   phenoxyethanol, ethylhexylglycerin (non conserva da sola: aiuta il conservante, e sta alla stessa altezza), sodium
+#   benzoate e benzoic acid, potassium sorbate e sorbic acid, dehydroacetic acid e sodium dehydroacetate, i parabeni
+#   (methyl-, ethyl-, propyl-, butyl-, isobutylparaben e i loro sali), benzyl alcohol, chlorphenesin, methylisothiazolinone
+#   e methylchloroisothiazolinone, i cessori di formaldeide (DMDM hydantoin, imidazolidinyl e diazolidinyl urea, sodium
+#   hydroxymethylglycinate) e benzethonium chloride. La piroctone olamine no: in uno shampoo è l'attivo antiforfora.
+# Fuori di proposito: caprylyl glycol, 1,2-hexanediol, pentylene glycol, glyceryl caprylate e simili, che rinforzano il
+# conservante ma fanno anche da umettanti e da emollienti, e possono stare molto in alto nell'elenco.
+CONSERVANTI = re.compile(
+    r'^(?:PHENOXYETHANOL|FENOSSIETANOLO|ETHYLHEXYLGLYCERIN|ETILESILGLICERINA'
+    r'|SODIUM BENZOATE|SODIO BENZOATO|BENZOATO DI SODIO|BENZOIC ACID|ACIDO BENZOICO'
+    r'|POTASSIUM SORBATE|POTASSIO SORBATO|SORBATO DI POTASSIO|SORBIC ACID|ACIDO SORBICO'
+    r'|DEHYDROACETIC ACID|ACIDO DEIDROACETICO|SODIUM DEHYDROACETATE|SODIO DEIDROACETATO'
+    r'|(?:SODIUM |POTASSIUM )?(?:METHYL|ETHYL|PROPYL|BUTYL|ISOBUTYL|ISOPROPYL)PARABEN|(?:METIL|ETIL|PROPIL|BUTIL)PARABENE?'
+    r'|BENZYL ALCOHOL|ALCOO?L BENZILICO|CHLORPHENESIN|CLORFENESINA'
+    r'|METHYLCHLOROISOTHIAZOLINONE|METHYLISOTHIAZOLINONE|METILCLOROISOTIAZOLINONE|METILISOTIAZOLINONE'
+    r'|DMDM HYDANTOIN|IMIDAZOLIDINYL UREA|DIAZOLIDINYL UREA|SODIUM HYDROXYMETHYLGLYCINATE|BENZETHONIUM CHLORIDE)\b')
+# l'acido, voce per voce (non l'LHA: «CAPRYLOYL SALICYLIC ACID» è un'altra cosa; non l'acido poliglicolico)
+VOCE_ACIDO = {
+    'acido salicilico': re.compile(r'^(?:SALICYLIC ACID|ACIDO SALICILICO)\b'),
+    'acido glicolico': re.compile(r'^(?:GLYCOLIC ACID|ACIDO GLICOLICO)\b'),
+    'acido lattico': re.compile(r'^(?:LACTIC ACID|ACIDO LATTICO)\b'),
+    'acido mandelico': re.compile(r'^(?:MANDELIC ACID|ACIDO MANDELICO)\b'),
+    'PHA': re.compile(r'^(?:GLUCONOLACTONE|GLUCONOLATTONE|LACTOBIONIC ACID|ACIDO LATTOBIONICO)\b'),
+}
+# il titolo che dichiara l'acido: allora è un attivo voluto anche se l'INCI lo mette in fondo
+DICHIARATO_NEL_TITOLO = {
+    'acido salicilico': r'salicil|salicyl|\bbha\b|\bsa\b',
+    'acido glicolico': r'glicolic|glycolic|\baha\b',
+    'acido lattico': r'lattic|lactic|\baha\b',
+    'acido mandelico': r'mandelic|\baha\b',
+    'PHA': r'\bpha\b|gluconolact|lactobion|lattobion',
+}
+
+
+def primo_conservante(inci):
+    """La posizione del primo conservante nell'elenco INCI (CONSERVANTI), o None se non ce n'è."""
+    for i, v in enumerate(inci or []):
+        if CONSERVANTI.search(re.sub(r'\s+', ' ', v.upper()).strip(' .*')):
+            return i
+    return None
+
+
+def acidi_in_traccia(att, inci, titolo='', dichiarati=()):
+    """Gli acidi della scheda che sono in traccia (vedi sopra): nell'INCI dopo il primo conservante, senza percentuale,
+    senza il titolo che li dichiara e senza un arricchimento approvato che li elenca. Restituisce i loro nomi."""
+    c = primo_conservante(inci)
+    if c is None:
+        return []
+    voci = [re.sub(r'\s+', ' ', v.upper()).strip(' .*') for v in inci]
+    out = []
+    for a in att:
+        rx = VOCE_ACIDO.get(a['nome'])
+        if not rx or a.get('perc') or a['nome'] in dichiarati or re.search(DICHIARATO_NEL_TITOLO[a['nome']], titolo or '', re.I):
+            continue
+        pos = next((i for i, v in enumerate(voci) if rx.search(v)), None)
+        if pos is not None and pos > c:
+            out.append(a['nome'])
+    return out
+
+
 def attivi(testo, inci=None, integratore=False, titolo=None):
     """Gli attivi riconosciuti, con la concentrazione quando il testo la dice. Per un integratore anche vitamine,
     minerali, omega-3 e melatonina (attivi_integratore), e i retinoidi sono la vitamina A: per bocca non c'è il retinolo

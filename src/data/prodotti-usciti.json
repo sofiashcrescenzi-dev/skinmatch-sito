@@ -493,6 +493,12 @@
    "slug": "lozione-sensyses",
    "uscito": "2026-11-30"
   },
+  "lk-199151": {
+   "brand": "ISDIN",
+   "name": "Ceutics Flavo-C Forte",
+   "slug": "siero-ceutics-flavo-c-forte-antiossidante",
+   "uscito": "2026-12-19"
+  },
   "lk-206304": {
    "brand": "Institut Esthederm",
    "name": "Gel-crema",
@@ -684,6 +690,12 @@
    "name": "Dermabsolu Siero",
    "slug": "siero-dermabsolu",
    "uscito": "2026-12-03"
+  },
+  "lk-43625": {
+   "brand": "Vichy",
+   "name": "Dercos Technique Shampoo",
+   "slug": "shampoo-dercos-technique-dermatologico",
+   "uscito": "2026-12-19"
   },
   "lk-451482": {
    "brand": "Murad",
@@ -1295,6 +1307,12 @@
    "brand": "Cosmetici Magistrali",
    "name": "Lift & Fill",
    "slug": "booster-mixage-lift-fill-rimodellante",
+   "uscito": "2026-12-19"
+  },
+  "lk-948685": {
+   "brand": "La Roche-Posay",
+   "name": "Effaclar Supramolecular",
+   "slug": "detergente-effaclar-supramolecular",
    "uscito": "2026-12-19"
   },
   "nh-590": {

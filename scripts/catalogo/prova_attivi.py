@@ -10,6 +10,9 @@
   alimentari, selenio, vitamine B6, B12, D e K, EPA, DHA, ferro e calcio (51 integratori su 121 senza attivi). Ora sì, ma
   senza gli eccipienti (magnesio stearato, calcio fosfato come agente di carica, ossidi di ferro) e senza i nomi che il
   testo cita per un altro nutriente («la vitamina C accresce l'assorbimento del ferro»). I casi sono testi veri dei negozi.
+- GLI ACIDI IN TRACCIA (19/12/2026, regola approvata da Federico e da Sofia): un acido esfoliante dopo il primo conservante
+  non è un attivo (inci.py, acidi_in_traccia). La Ultra Facial Cream di Kiehl's sembrava una crema all'acido salicilico.
+  Restano attivi se il titolo li dichiara (CeraVe SA), se hanno la percentuale o se un arricchimento approvato li elenca.
 Bloccante come prova_esclusi.py: la gira aggiorna.py prima delle schede.
 """
 import sys
@@ -30,6 +33,29 @@ CASI = [
     ('Uriage Hyseac 3 Regul+ Cica', ['AQUA', 'GLYCOLIC ACID'], 'crema', 'centella', False),
     ('COSRX Cica crema lenitiva 50 ml', None, 'crema', 'centella', True),       # senza INCI vale il nome
     ('Purito Centella Unscented Serum', ['WATER', 'CENTELLA ASIATICA EXTRACT'], 'siero', 'centella', True),
+]
+
+
+# GLI ACIDI IN TRACCIA: (titolo, descrizione, inci, attivo, atteso fra gli attivi[, attivi dichiarati in admin]). INCI veri.
+KIEHLS = ['AQUA/WATER', 'GLYCERIN', 'DIMETHICONE', 'SQUALANE', 'SUCROSE STEARATE', 'STEARYL ALCOHOL', 'PHENOXYETHANOL', 'PERSEA GRATISSIMA OIL',
+          'CETYL ALCOHOL', 'CHLORPHENESIN', 'STEARIC ACID', 'CARBOMER', 'XANTHAN GUM', 'ETHYLHEXYLGLYCERIN', 'SODIUM HYDROXIDE', 'TOCOPHEROL',
+          'HYDROXYPALMITOYL SPHINGANINE', 'SALICYLIC ACID', 'HELIANTHUS ANNUUS SEED OIL', 'CITRIC ACID']
+CERAVE_SA = ['AQUA / WATER', 'UREA', 'CETYL ALCOHOL', 'NIACINAMIDE', 'GLYCERIN', 'CERAMIDE NP', 'CARBOMER', 'SODIUM LACTATE', 'SALICYLIC ACID',
+             'SODIUM HYDROXIDE', 'CHOLESTEROL', 'PHENOXYETHANOL', 'DISODIUM EDTA', 'CAPRYLOYL SALICYLIC ACID', 'CITRIC ACID', 'LACTIC ACID', 'ETHYLHEXYLGLYCERIN']
+UREADIN = ['AQUA (WATER)', 'UREA', 'PARAFFINUM LIQUIDUM (MINERAL OIL)', 'ISOPROPYL PALMITATE', 'GLYCERYL STEARATE', 'CETYL ALCOHOL', 'DIMETHICONE',
+           'ARGININE', 'PHENOXYETHANOL', 'LACTIC ACID', 'ALLANTOIN', 'PARFUM (FRAGRANCE)', 'STEARIC ACID', 'DISODIUM EDTA', 'ETHYLHEXYLGLYCERIN']
+TONICO = ['AQUA', 'GLYCOLIC ACID', 'SODIUM HYDROXIDE', 'GLYCERIN', 'PHENOXYETHANOL', 'ETHYLHEXYLGLYCERIN']
+TRACCIA = [
+    ("Kiehl's Ultra Facial Cream Crema Viso Idratante Con Effetto 72h", '', KIEHLS, 'acido salicilico', False),
+    ("Kiehl's Ultra Facial Cream Crema Viso Idratante Con Effetto 72h", '', KIEHLS, 'squalano', True),   # gli altri attivi restano
+    ("Kiehl's Ultra Facial Cream Crema Viso Idratante Con Effetto 72h", '', KIEHLS, 'acido salicilico', True, 'acido salicilico'),  # arricchimento
+    ("Kiehl's Ultra Facial Cream Crema Viso Idratante Con Effetto 72h", 'Con acido salicilico 0,5%.', KIEHLS, 'acido salicilico', True),  # percentuale
+    ("CeraVe SA Crema Levigante per Pelle Secca e Ruvida, 177 ml", '', CERAVE_SA, 'acido salicilico', True),   # prima dei conservanti, e nel titolo
+    ("CeraVe SA Crema Levigante per Pelle Secca e Ruvida, 177 ml", '', CERAVE_SA, 'acido lattico', False),     # in coda, dopo il fenossietanolo
+    ('Isdin Ureadin Ultra30 Crema esfoliante 50 ml', '', UREADIN, 'acido lattico', False),
+    ('Isdin Ureadin Ultra30 Crema esfoliante 50 ml', '', UREADIN, 'urea', True),
+    ('Tonico esfoliante al 7% di acido glicolico 100 ml', '', TONICO, 'acido glicolico', True),              # prima dei conservanti
+    ('Lozione tonica AHA 100 ml', '', ['AQUA', 'GLYCERIN', 'PHENOXYETHANOL', 'LACTIC ACID'], 'acido lattico', True),  # «AHA» nel titolo
 ]
 
 
@@ -93,13 +119,27 @@ def main():
         if avuto != atteso:
             sbagli += 1
             print(f'✗ {tit!r}: «{attivo}» atteso {atteso}, avuto {avuto} ({[x["nome"] for x in s["attivi"]]})')
+    for caso in TRACCIA:
+        tit, desc, inci_, attivo, atteso = caso[:5]
+        r = {'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': tit, 'descrizione': (desc + ' Ingredienti: ' + ', '.join(inci_) + '.'), 'prezzo': 10}
+        s = traduci.scheda(r, segmento='Dermocosmesi', dichiarati=caso[5] if len(caso) > 5 else None)
+        avuto = any(x['nome'] == attivo for x in s['attivi'])
+        if avuto != atteso:
+            sbagli += 1
+            print(f'✗ traccia {tit!r}: «{attivo}» atteso {atteso}, avuto {avuto} ({[x["nome"] for x in s["attivi"]]}, in traccia {s.get("in_traccia")})')
+    # l'acido in traccia resta per l'avviso prudente sulla gravidanza (una crema da lasciare sulla pelle)
+    k = traduci.scheda({'id': 'prova', 'negozio': 'prova', 'marca': "Kiehl's", 'titolo': TRACCIA[0][0], 'descrizione': 'Ingredienti: ' + ', '.join(KIEHLS) + '.', 'prezzo': 10},
+                       segmento='Premium e lusso')
+    if k['gravidanza'] is True or k['forza'] != 1:
+        sbagli += 1
+        print(f"✗ Kiehl's: gravidanza {k['gravidanza']} (atteso da verificare), forza {k['forza']} (attesa 1)")
     # il retinolo (vitamina A) di un integratore non rende sensibili al sole
     z = traduci.scheda({'id': 'prova', 'negozio': 'prova', 'marca': 'Zreen', 'titolo': 'Zreen Vitamina D3 Plus 1000 Integratore Ossa 30 Compresse',
                         'descrizione': 'Ingredienti: MCT, colecalciferolo, retinolo.', 'prezzo': 10}, segmento='Integrazione')
     if z['fotosensibilizzante']:
         sbagli += 1
         print('✗ un integratore con vitamina A risulta fotosensibilizzante')
-    n = len(CASI) + len(INTEGRATORI) + 1
+    n = len(CASI) + len(INTEGRATORI) + len(TRACCIA) + 2
     print(f'attivi: {n - sbagli}/{n} casi giusti')
     return 1 if sbagli else 0
 
