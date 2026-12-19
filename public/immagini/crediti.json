@@ -2426,5 +2426,21 @@
     "larghezza": 1600,
     "altezza": 1067,
     "originale": "media/foto/rivista-unghie-che-si-sfaldano.jpg"
+  },
+  {
+    "nome": "tonici",
+    "alt": "Mani che versano il tonico su un dischetto di cotone, su fondo rosa",
+    "autore": "Ron Lach",
+    "autore_pagina": "https://www.pexels.com/@ron-lach",
+    "pagina": "https://www.pexels.com/photo/woman-in-purple-tank-top-putting-tonic-on-cotton-pad-8131574/",
+    "pexels_id": 8131574,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "catalogo: categoria tonici"
+    ],
+    "fuoco": "50% 55%",
+    "larghezza": 1600,
+    "altezza": 2400,
+    "originale": "media/foto/tonici.jpg"
   }
 ]

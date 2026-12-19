@@ -13,7 +13,12 @@
 // Cloudflare (request.cf), letta per la richiesta e poi persa.
 import prova from '../src/data/meteo-prova.json';
 
+// ⚠️ IL METEO VERO SU INTEGRATION (19/12/2026, scelta 30: il PO dice sì ai termini di MET Norway). La fonte la decide
+// l'ambiente: METEO_FONTE='met-norway' e METEO_TERMINI='accettati' in wrangler.jsonc (oggi solo in integration). Una giornata
+// di prova chiesta a mano (la fascia «Prova» dell'armadietto) resta una prova; se MET Norway non risponde o mancano le
+// coordinate, si torna alla prova, che l'interfaccia dichiara come tale.
 export const FONTE = 'prova';
+const fonteDi = (env) => (env?.METEO_FONTE === 'met-norway' && env?.METEO_TERMINI === 'accettati' ? 'met-norway' : FONTE);
 
 const GIORNATE = Object.keys(prova.giornate);
 
@@ -41,7 +46,9 @@ async function diMetNorway(env, lat, lon) {
 
 /** Il tempo di oggi. `luogo`: { citta, lat, lon } (dalla scelta della persona o da request.cf); `scenario` solo in prova. */
 export async function meteoDi(env, luogo = {}, scenario = null) {
-  if (FONTE === 'met-norway' && luogo.lat != null && luogo.lon != null) return diMetNorway(env, luogo.lat, luogo.lon);
+  if (!scenario && fonteDi(env) === 'met-norway' && luogo.lat != null && luogo.lon != null) {
+    try { return await diMetNorway(env, luogo.lat, luogo.lon); } catch (e) { console.log('meteo:', e.message); }
+  }
   return diProva(scenario);
 }
 

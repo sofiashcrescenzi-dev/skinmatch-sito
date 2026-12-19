@@ -103,7 +103,11 @@
         // scan con l'IA al giorno, per tutti insieme e per persona, sta dentro la quota gratuita di Workers AI.
         "ABBONAMENTO": "prova",
         "SCAN_AL_GIORNO": "200",
-        "SCAN_A_PERSONA": "30"
+        "SCAN_A_PERSONA": "30",
+        // Il meteo vero di MET Norway (scelta 30 del 19/12/2026: il PO accetta i termini, api.met.no/doc/TermsOfService):
+        // attribuzione CC BY 4.0 nell'armadietto, coordinate a due decimali, mai salvate (worker/meteo.js).
+        "METEO_FONTE": "met-norway",
+        "METEO_TERMINI": "accettati"
       },
       // Workers AI per leggere le foto delle confezioni (solo l'abbonamento in prova): le foto non si salvano mai
       "ai": { "binding": "AI" },

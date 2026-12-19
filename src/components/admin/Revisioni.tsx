@@ -5,6 +5,7 @@ import { BIOTIPI, NOMI_AREA, VERSIONI_METODO, contenutoBiotipo, contenutoMetodo,
 import { invia, quando, useApi, Titolo, Vuoto } from './base';
 import { Voce, type Riga } from './VoceRevisione';
 import TESTI_ABBONAMENTO from '@/data/abbonamento-testi.json';
+import RevisioneTipologie from './RevisioneTipologie';
 
 // LE REVISIONI DI SOFIA (7/11/2026, voto l-revisione: «per profili, regole e articoli: chi ha rivisto, quando, cosa»).
 // Ogni approvazione porta il testo letto, e la pubblicazione la mette sul sito solo se il testo online è ancora quello
@@ -120,7 +121,7 @@ export default function Revisioni() {
   ];
   return (
     <div className="pila" style={{ ['--gap' as string]: '20px' }}>
-      <Titolo sotto="La revisione medica: il metodo e i biotipi, coi loro consigli. In cima le tue note con la nostra risposta; poi quello che va letto, area per area. Un’approvazione vale per il testo che hai letto e conta come revisione medica solo quella di Sofia. Gli articoli si controllano nella loro scheda, in admin › Rivista.">Le revisioni</Titolo>
+      <Titolo sotto="La revisione medica: il metodo e i biotipi, coi loro consigli. In cima le tue note con la nostra risposta; poi quello che va letto, area per area. Un’approvazione vale per il testo che hai letto e conta come revisione medica solo quella di Sofia. Gli articoli si controllano nella loro scheda, in admin › Rivista. In fondo, le categorie dei prodotti da decidere.">Le revisioni</Titolo>
       {conRisposta.length > 0 && doc && (
         <section className="pila" style={{ ['--gap' as string]: '10px' }}>
           <h2 className="titolo-3">Le tue note e le nostre risposte · {conRisposta.length}</h2>
@@ -137,6 +138,7 @@ export default function Revisioni() {
           <div className="pila" style={{ ['--gap' as string]: '8px', marginTop: 10 }}>{perArea(fatti)}</div>
         </details>
       )}
+      <RevisioneTipologie />
     </div>
   );
 }

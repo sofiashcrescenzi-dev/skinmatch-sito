@@ -7,11 +7,12 @@
 
 import { PRODUCTS, type Product } from './products';
 import { CATALOGO, type Modifica } from './dati';
-import { rispetta, inCategoria } from './indirizzo';
+import { rispetta, inCategoria, inElenco } from './indirizzo';
+import { tipologiaDi, type Tipologia } from './tipologie';
 
-export { rispetta, categoriaDi, inCategoria, indirizzo } from './indirizzo';
+export { rispetta, categoriaDi, inCategoria, inElenco, indirizzo } from './indirizzo';
 
-export type Prodotto = Product & { tag: string[] };
+export type Prodotto = Product & { tag: string[]; tipologia?: Tipologia };
 
 export function applica(p: Product, m?: Modifica): Product {
   if (!m) return p;
@@ -26,7 +27,14 @@ export function applica(p: Product, m?: Modifica): Product {
   if (m.scalpTypes) q.scalpTypes = m.scalpTypes as Product['scalpTypes'];
   if (m.pregnancySafe !== undefined) q.pregnancySafe = m.pregnancySafe;
   if (m.sensitiveSafe !== undefined) q.sensitiveSafe = m.sensitiveSafe;
-  if (m.categoria) q.categoriaSito = m.categoria;
+  if (m.categoria) {
+    q.categoriaSito = m.categoria;
+    // ⚠️ LA CATEGORIA SCELTA IN ADMIN VALE ANCHE PER IL TEST (18/12/2026, T3): un balsamo per capelli spostato da «creme» a
+    // «capelli» restava una crema per il motore del test, le pagine dei biotipi e le alternative (che leggono «category»).
+    // I solari sono le creme con la protezione solare: lì la categoria di base resta «creme».
+    const base = m.categoria === 'solari' ? 'creme' : m.categoria;
+    if (CATALOGO.categorie.some((c) => c.id === m.categoria && c.regola.categoria === base)) q.category = base as Product['category'];
+  }
   return q;
 }
 
@@ -39,13 +47,13 @@ export const PRODOTTI: Prodotto[] = PRODUCTS.filter((p) => p.affiliateUrl !== '#
     const q = applica(p, m);
     const tag = CATALOGO.tag.filter((t) => rispetta(q, t.regola)).map((t) => t.id);
     const piu = (m?.tag_piu || []).filter((t) => !tag.includes(t));
-    return { ...q, tag: [...tag, ...piu].filter((t) => !(m?.tag_meno || []).includes(t)) };
+    return { ...q, tag: [...tag, ...piu].filter((t) => !(m?.tag_meno || []).includes(t)), tipologia: tipologiaDi(p.id) };
   });
 
 export const prodottoPerId = (id: string) => PRODOTTI.find((p) => p.id === id);
 export const nelGruppo = (slug: string) => {
   const c = CATALOGO.categorie.find((x) => x.id === slug);
-  if (c) return PRODOTTI.filter((p) => inCategoria(p, c));
+  if (c) return PRODOTTI.filter((p) => inElenco(p, c));
   return PRODOTTI.filter((p) => p.tag.includes(slug));
 };
 
@@ -99,7 +107,7 @@ export function prodottiPerCategoria(b: ConBisogni, categoria: string, quanti = 
   const c = CATALOGO.categorie.find((x) => x.id === categoria);
   if (!c) return [];
   const delicato = eDelicato(b);
-  return PRODOTTI.filter((p) => inCategoria(p, c) && !p.sottoEsame)
+  return PRODOTTI.filter((p) => inElenco(p, c) && !p.sottoEsame)
     .filter((p) => (delicato ? delicatoPer(p, b.id!) !== undefined : !(b.bisogni.pelle?.includes('sensibile') && p.sensitiveSafe === false)))
     .map((p) => ({ p, v: voto(p, b) + (delicato ? delicatoPer(p, b.id!)! : 0) }))
     .filter((x) => (delicato ? voto(x.p, b) >= 1 || delicatoPer(x.p, b.id!)! >= 4 : x.v >= 2))

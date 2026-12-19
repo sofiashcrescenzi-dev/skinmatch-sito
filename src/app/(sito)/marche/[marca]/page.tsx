@@ -5,7 +5,7 @@ import { BIOTIPI, CATALOGO } from '@/lib/dati';
 import SchedaProdotto from '@/components/SchedaProdotto';
 import { Invito } from '@/components/Inviti';
 import { marche, marcaPerSlug } from '@/lib/percorsi';
-import { inCategoria, biotipiPer, euro } from '@/lib/catalogo';
+import { inElenco, biotipiPer, euro } from '@/lib/catalogo';
 
 // UNA MARCA (19/11/2026, voto r-marche): «la roche posay», «cerave», «avene», «the ordinary» si cercano più di «pelle
 // grassa». La pagina mette insieme i prodotti della marca nel catalogo, divisi per categoria, con i tipi di pelle a cui
@@ -33,7 +33,7 @@ export default async function MarcaPage({ params }: { params: Promise<{ marca: s
   const { marca } = await params;
   const m = marcaPerSlug(marca);
   if (!m) notFound();
-  const gruppi = CATALOGO.categorie.map((c) => ({ c, prodotti: m.prodotti.filter((p) => inCategoria(p, c)).sort((a, b) => a.price - b.price) })).filter((g) => g.prodotti.length);
+  const gruppi = CATALOGO.categorie.map((c) => ({ c, prodotti: m.prodotti.filter((p) => inElenco(p, c)).sort((a, b) => a.price - b.price) })).filter((g) => g.prodotti.length);
   // i tipi di pelle e di cute a cui rispondono più prodotti della marca
   const conta = new Map<string, number>();
   for (const p of m.prodotti) for (const b of biotipiPer(p, BIOTIPI.filter((x) => x.area !== 'integrazione'))) conta.set(b.id, (conta.get(b.id) || 0) + 1);

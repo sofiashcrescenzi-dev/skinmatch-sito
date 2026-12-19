@@ -141,7 +141,7 @@ export async function armadietto(req, env, url) {
     const meteo = await meteoDi(env, luogoDaRichiesta(req, url.searchParams.get('citta')), scenario).catch(() => null);
     return json({
       prodotti: righe.map((r) => ({ ...r, letto: r.letto ? perId.get(r.letto) || null : null })),
-      meteo: meteo && { ...meteo, citta: luogoDaRichiesta(req, url.searchParams.get('citta')).citta }, scenari: SCENARI, fonteMeteo: FONTE,
+      meteo: meteo && { ...meteo, citta: luogoDaRichiesta(req, url.searchParams.get('citta')).citta }, scenari: SCENARI, fonteMeteo: meteo?.fonte || FONTE,
       scan: { oggi: uso?.n || 0, aPersona: Number(env.SCAN_A_PERSONA || 30) },
     });
   }

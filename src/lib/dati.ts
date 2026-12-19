@@ -176,7 +176,9 @@ export type Modifica = {
   // Sofia in admin › Catalogo, solo sui prodotti che ha provato; la scheda dice che il prodotto è arrivato dal marchio.
   recensione_medico?: { prodotto: string; marca?: string; data?: string };
 };
-export type Catalogo = { categorie: CategoriaCatalogo[]; tag: TagCatalogo[]; modifiche: Record<string, Modifica> };
+// «tipologie_no» (18/12/2026, T3): gli spostamenti di categoria proposti da scripts/catalogo/tipologie.py a cui in admin ›
+// Revisioni si è detto di no (id → «da>a», o «fuori»): la stessa proposta non torna
+export type Catalogo = { categorie: CategoriaCatalogo[]; tag: TagCatalogo[]; modifiche: Record<string, Modifica>; tipologie_no?: Record<string, string> };
 
 export type Articolo = {
   slug: string;

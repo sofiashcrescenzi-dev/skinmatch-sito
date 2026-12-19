@@ -142,8 +142,11 @@ export default function Armadietto({ io }: { io: Io }) {
             {dati?.meteo && <span className="ms-stato">{dati.meteo.temperatura}°{dati.meteo.percepita != null && Math.abs(dati.meteo.percepita - dati.meteo.temperatura) >= 3 ? ` (percepiti ${dati.meteo.percepita}°)` : ''} · {dati.meteo.umidita}% · vento {dati.meteo.vento} km/h{dati.meteo.uv != null ? ` · UV ${dati.meteo.uv}` : ''}</span>}
           </div>
           {dati?.meteo?.prova && <p className="ar-nota-prova">{testo('meteo', 'prova')}</p>}
-          {dati?.meteo?.prova && (
+          {/* Le giornate di prova restano anche col meteo vero (19/12/2026): l'abbonamento esiste solo su integration, e gli
+              UAT devono poter provare freddo, caldo, vento e umido in ogni stagione. «Oggi» torna al tempo vero. */}
+          {!!dati?.scenari?.length && (
             <div className="ms-riga" role="group" aria-label="Giornata di prova">
+              {dati.fonteMeteo === 'met-norway' || scenario ? <button type="button" className="chip" aria-pressed={!scenario} onClick={() => setScenario('')}>Oggi</button> : null}
               {dati.scenari.map((s) => <button key={s.id} type="button" className="chip" aria-pressed={(scenario || dati.meteo?.scenario) === s.id} onClick={() => setScenario(s.id)}>{s.nome}</button>)}
             </div>
           )}

@@ -24,6 +24,14 @@ export function rispetta(p: Product, r: RegolaProdotti, categorie = CATALOGO.cat
 
 // Un prodotto sta in una categoria se ce l'ha messo l'admin (correzione «categoria») o, se no, per regola.
 export const inCategoria = (p: Product, c: { id: string; regola: RegolaProdotti }) => (p.categoriaSito ? p.categoriaSito === c.id : rispetta(p, c.regola));
+// ⚠️ LE LISTE DEL VISO SENZA I PRODOTTI PER IL CORPO (18/12/2026). Una correzione «zona: corpo» approvata in admin (le CeraVe SA
+// per braccia e gambe, dal 28/11) arriva nella scheda ma la categoria resta «creme»: senza questo filtro il prodotto restava
+// in «Crema viso». Esce dalle liste del viso (pagine di categoria, filtri, marche, conteggi) e la sua pagina resta dov'è
+// (indirizzi congelati: categoriaDi non cambia). Il test lo esclude già per zona (motore.ts). Vince la categoria messa dall'admin.
+const CATEGORIE_VISO = ['detergenti', 'sieri', 'creme', 'solari', 'attivi', 'maschere', 'tonici'];
+const FUORI_VISO = ['corpo', 'unghie'];
+export const inElenco = (p: Product, c: { id: string; regola: RegolaProdotti }) =>
+  inCategoria(p, c) && (Boolean(p.categoriaSito) || !CATEGORIE_VISO.includes(c.id) || !FUORI_VISO.includes(p.scheda?.zona || ''));
 export const categoriaDi = (p: Product, categorie = CATALOGO.categorie) => categorie.find((c) => p.categoriaSito === c.id) || (p.categoriaSito ? undefined : categorie.find((c) => rispetta(p, c.regola)));
 
 export function indirizzo(p: Product): string | null {

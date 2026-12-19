@@ -16,7 +16,8 @@ export default function RecensioniProdotto({ prodotto, nome }: { prodotto: strin
   const [pelle, setPelle] = useState('');
   const carica = useCallback(async () => {
     const r = await api<Dati>(`/api/recensioni?prodotto=${encodeURIComponent(prodotto)}`);
-    if (!r.errore && !r.chiuso) setD(r);
+    // la scheda regge anche quando le recensioni non rispondono: senza un elenco vero la sezione non compare (TP5)
+    if (!r.errore && !r.chiuso && Array.isArray(r.recensioni)) setD({ ...r, n: Number(r.n) || 0, media: typeof r.media === 'number' ? r.media : null });
   }, [prodotto]);
   useEffect(() => { const v = visibile(); setSi(v); if (v) carica(); }, [carica]);
   const pelli = useMemo(() => {

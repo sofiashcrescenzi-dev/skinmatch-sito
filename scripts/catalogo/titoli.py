@@ -63,6 +63,8 @@ def vocabolario():
 # parole comuni che nei titoli hanno spesso la maiuscola ma non sono mai il nome di una linea (Friday, 16/10: tre carte
 # «Complesso» nello stesso risultato)
 COMUNI = set('complesso formula linea gamma collezione edizione nuovo nuova new classic original originale extra maxi mini'.split())
+# «asiatica» viene sempre da «centella asiatica»: non è mai il nome di una linea (COSRX, tonico «Asiatica», TP3 del 18/12/2026)
+COMUNI |= {'asiatica'}
 
 
 def _comune(w):
@@ -102,6 +104,42 @@ def _ripulisci(t):
     t = re.sub(r'\s+', ' ', t)
     t = re.sub(r'\s+([,;])', r'\1', t)
     return t
+
+
+# in coda a un titolo una preposizione o un articolo vuol dire che il resto è finito nel titolo (COSRX, «Tonico esfoliante
+# con», TP3 del 18/12/2026); solo in minuscolo, così «Vitamina E» resta
+CODA_VUOTA = re.compile(r'(?:\s+(?:di|da|del|della|delle|dei|degli|con|per|e|ed|al|alla|ai|alle|in|nel|nella|su|sul|sulla|il|lo|la|le|gli|un|una|uno))+$')
+
+
+def _senza_ripetuti(t):
+    """La stessa frase due volte nel nome del negozio (TP3 del 18/12/2026):
+    «Tampone illuminante Tonico viso Tonico viso» → «… Tonico viso»; «77% tonico lenitivo tonico lenitivo» → «77% tonico
+    lenitivo»; «Tonico idratante alla betulla Tonico idratante al succo di betulla…» (il tipo detto di nuovo da capo) →
+    «Tonico idratante alla betulla»."""
+    if not t:
+        return t
+    w = t.split()
+    low = [x.lower().strip('.,;:()') for x in w]
+    cambiato = True
+    while cambiato:
+        cambiato = False
+        for k in range(len(w) // 2, 0, -1):
+            for i in range(len(w) - 2 * k + 1):
+                # una parola sola si toglie solo se è un tipo di prodotto o è scritta diversa («Pastello pastello»):
+                # «Agar Agar» e «Ylang Ylang» restano
+                if low[i:i + k] == low[i + k:i + 2 * k] and (k > 1 or (len(low[i]) > 2 and (w[i] != w[i + 1] or low[i] in TIPO))):
+                    del w[i + k:i + 2 * k], low[i + k:i + 2 * k]
+                    cambiato = True
+                    break
+            if cambiato:
+                break
+    if len(low) >= 4 and low[0] in TIPO:
+        # non quando la ripetizione è un ingrediente («… con olio di macadamia»)
+        p = next((j for j in range(2, len(low) - 1) if low[j:j + 2] == low[0:2]
+                  and low[j - 1] not in ('con', 'e', 'ed', 'di', 'al', 'alla', 'allo', 'ai', 'alle', 'with', 'and')), None)
+        if p:
+            w = w[:p]
+    return CODA_VUOTA.sub('', ' '.join(w)).strip(' ,;:-–')
 
 
 def _senza_doppioni(parole):
@@ -177,6 +215,8 @@ def sottotitolo_integratore(s):
 
 def titolo_e_sottotitolo(nome, s):
     tit, sotto = _titolo_e_sottotitolo(nome, s)
+    tit, sotto = _senza_ripetuti(tit) or tit, _senza_ripetuti(sotto)
+    sotto = sotto[:1].upper() + sotto[1:] if sotto else sotto
     if s and s.get('passaggio') == 'integratore':
         sotto = sottotitolo_integratore(s)
     return tit, sotto

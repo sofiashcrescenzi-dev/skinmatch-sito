@@ -38,7 +38,9 @@ TIPI = ['test', 'biotipi', 'glossario', 'catalogo', 'negozi', 'nozioni', 'chisia
 # per sempre (17/10, dalle 8:41).
 CATALOGO_GENERATO = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json',
                      # 4/12/2026: le pagine esaurite, il registro degli indirizzi, l'archivio dei prodotti usciti
-                     'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json']
+                     'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json',
+                     # 18/12/2026: le tipologie dei prodotti (scripts/catalogo/tipologie.py, nel giro del mattino)
+                     'src/data/tipologie.json']
 
 
 def run(*cmd, ok=True, **kw):
