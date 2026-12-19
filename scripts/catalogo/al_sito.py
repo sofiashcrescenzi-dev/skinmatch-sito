@@ -852,15 +852,15 @@ def main(candidati=None):
         if tolto in vecchi and resta in dentro and vecchi[tolto] not in vivi:
             ALIAS[vecchi[tolto]] = resta
     prodotti = [prodotto(s) | {'slug': slug[s['id']]} for s in scelti]
-    # lo stesso titolo per più prodotti della stessa marca (5 «Vinoperfect»): si aggiunge il tipo, così la carta li
-    # distingue anche prima del sottotitolo (Friday, 16/10)
-    TIPO_BREVE = {'detergente': 'Detergente', 'tonico': 'Tonico', 'siero': 'Siero', 'crema': 'Crema', 'spf': 'Solare', 'esfoliante': 'Esfoliante',
-                  'shampoo': 'Shampoo', 'trattamento cute': 'Lozione', 'balsamo e maschera capelli': 'Balsamo', 'barba': 'Barba', 'integratore': 'Integratore', 'cerotti': 'Cerotti', 'maschera': 'Maschera', 'contorno occhi': 'Contorno occhi'}
-    doppi = Counter((p['brand'], p['name']) for p in prodotti)
-    for p in prodotti:
-        tb = TIPO_BREVE.get(p['scheda']['passaggio'])
-        if doppi[(p['brand'], p['name'])] > 1 and tb and tb.lower() not in p['name'].lower():
-            p['name'] = f"{p['name']} {tb}"
+    # lo stesso titolo per più prodotti della stessa marca (5 «Vinoperfect»): si aggiungeva il tipo (Friday, 16/10). Dal
+    # 19/12/2026 (scelta 92 del PO: «sistemare i titoli doppi e troppo lunghi») ci pensa titoli.rifinisci, sul catalogo
+    # intero: accorcia i titoli di più di 6 parole e distingue i doppi con le parole del nome del negozio (la forma, la
+    # variante, la confezione…); senza niente di meglio resta il tipo di prima. Gli indirizzi sono già fatti qui sopra
+    # dal nome, e il titolo non li tocca.
+    rifiniti = titoli.rifinisci([{'marca': p['brand'], 'titolo': p['name'], 'sottotitolo': p['subtitle'], 'a_mano': bool(s.get('sottotitolo')),
+                                  'passaggio': s['passaggio'], 'nome': s['nome']} for p, s in zip(prodotti, scelti)])
+    for p, (tit, sotto) in zip(prodotti, rifiniti):
+        p['name'], p['subtitle'] = tit, sotto
     esauriti = pagine_esaurite(prodotti, prima, esau_prima, TUTTE, set(esclusi) | ricariche)
     registra_indirizzi(prodotti, esauriti)
     if ALIAS:
