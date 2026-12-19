@@ -13,10 +13,14 @@
 // Il testo da approvare è nelle segnalazioni 120 (S5), 121 (ferro) e 122 (ossa) di admin › To do list, e sul Mac in
 // squadra/lavoro/mario/integratori-20261213/da-approvare.md. Per questi testi sulla salute non vale il tacito assenso.
 // 13/12/2026 sera: accesi tutti e tre col sì di Federico e di Sofia (Federico in chat: «ti do il sì mio e di Sofia»).
+//   abbonamento    l'armadietto dell'abbonamento in prova (scan, routine da quello che hai, meteo, stagione, anno di pelle,
+//                  scadenze; 19/12/2026): acceso solo nella build di integration, spento sul sito vero. Le API lo
+//                  ricontrollano col loro interruttore (ABBONAMENTO=prova in wrangler.jsonc, worker/armadietto.js).
 export const INTERRUTTORI: Record<string, boolean> = {
   's5-non-esiste': true,
   's7-ferro': true,
   's7-ossa': true,
+  abbonamento: process.env.NEXT_PUBLIC_AMBIENTE === 'integration',
 };
 
 // senza interruttore una cosa è sempre accesa; con un interruttore sconosciuto è spenta

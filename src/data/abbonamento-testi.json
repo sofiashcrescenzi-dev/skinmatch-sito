@@ -1,0 +1,111 @@
+{
+ "_nota": "I TESTI NUOVI DELL'ABBONAMENTO IN PROVA (19/12/2026): scan, armadietto, routine da quello che hai, meteo, cambio di stagione, anno di pelle, scadenze. Sono tutti da rivedere da Sofia: si leggono in admin › Revisioni di integration (sezione «Abbonamento in prova») e valgono solo lì finché non sono approvati. Le parti fra graffe le riempie la pagina: {prodotto} è un prodotto dell'armadietto o del catalogo, {aiuta} una frase già approvata del motore («ridurre brufoli e sebo»). Le frasi del catalogo già approvate (quando si usa, «la mattina dopo, protezione solare», «adatto a: …», «aiuta a …», cerca ed evita dei biotipi) non sono qui: si riusano come sono.",
+ "versione": "2026-12-19",
+ "gruppi": [
+  {
+   "id": "scan",
+   "titolo": "Lo scan: quando un prodotto non va bene per la tua pelle",
+   "testi": {
+    "forte": "È un prodotto forte: è pensato per chi usa già gli attivi da qualche mese.",
+    "reattiva": "Non è adatto alle pelli reattive come la tua.",
+    "profumo": "Contiene profumo, che con una pelle molto reattiva come la tua è meglio evitare.",
+    "evita-profumo": "Contiene profumo, che nel test hai detto di voler evitare.",
+    "evita-alcol": "Contiene alcol, che nel test hai detto di voler evitare.",
+    "evita-oli_essenziali": "Contiene oli essenziali, che nel test hai detto di voler evitare.",
+    "tipo": "Non è pensato per il tuo tipo di pelle.",
+    "senza-test": "Per dirti se va d'accordo con la tua pelle ci serve il tuo test: fallo una volta e l'armadietto se lo ricorda.",
+    "in-traccia": "C'è anche {acido}, ma in quantità minima (dopo i conservanti nell'elenco): non conta come attivo.",
+    "inci-parziale": "L'elenco letto sembra incompleto: quello che diciamo vale per gli ingredienti che abbiamo letto."
+   }
+  },
+  {
+   "id": "messaggi-scan",
+   "titolo": "Lo scan: i messaggi quando qualcosa non va (scritti nel Worker e nella pagina; se Sofia li cambia, li riporto io nel codice)",
+   "testi": {
+    "codice-illeggibile": "Nella foto non trovo un codice a barre leggibile. Avvicinati, tieni il telefono dritto, oppure scrivi le cifre qui sotto.",
+    "codice-sconosciuto": "Questo codice non lo conosciamo ancora. Fotografa il davanti e poi il retro della confezione: lo leggiamo dalle foto.",
+    "codice-senza-inci": "Abbiamo trovato {prodotto}, ma non l'elenco degli ingredienti: fotografa il retro della confezione.",
+    "davanti-letto": "Ho letto «{prodotto}». È uno di questi?",
+    "davanti-fuori-catalogo": "Ho letto «{prodotto}». Non è nel nostro catalogo: ora fotografa il retro, con l'elenco degli ingredienti.",
+    "davanti-illeggibile": "Dalla foto non riesco a leggere marca e nome. Prova con più luce, la confezione dritta e vicina, oppure inquadra il codice a barre.",
+    "retro-illeggibile": "Dalla foto non riesco a leggere l'elenco degli ingredienti. Rifai la foto all'elenco intero, con più luce e senza riflessi.",
+    "retro-troppo-poco": "Dalla foto si leggono solo {n} ingredienti: è troppo poco per dire qualcosa di giusto. Rifai la foto all'elenco intero, con più luce e senza riflessi.",
+    "retro-di-un-altro": "Questo elenco non è quello di {prodotto}: forse hai fotografato il retro di un altro prodotto. Rifai la foto del davanti, poi quella del retro dello stesso prodotto.",
+    "foto-privata": "La foto si usa solo per leggere e poi si butta: salviamo soltanto quale prodotto è."
+   }
+  },
+  {
+   "id": "routine",
+   "titolo": "La routine da quello che hai",
+   "testi": {
+    "retinoidi-acidi": "{a} e {b} la stessa sera sono troppo insieme: alternali, una sera l'uno e una sera l'altro.",
+    "due-acidi": "{a} e {b} sono due esfolianti: la stessa sera è troppo, alternali.",
+    "doppione": "{a} e {b} fanno lo stesso passaggio nello stesso momento: ne basta uno.",
+    "manca-detergente": "Manca un detergente: è il primo passaggio, mattina e sera.",
+    "manca-crema": "Manca una crema idratante, da mettere mattina e sera.",
+    "manca-spf": "Manca la protezione solare, che va messa ogni mattina, anche in città.",
+    "manca-spf-urgente": "Usi {prodotto}, che rende la pelle più sensibile al sole, e non hai una protezione solare: è la prima cosa da aggiungere.",
+    "manca-bisogno": "Per {aiuta} nel tuo armadietto non c'è niente che lavori: {prodotto} è quello che ti consigliamo.",
+    "a-settimana": "una o due volte a settimana",
+    "fuori-viso": "Questi non fanno parte della routine del viso: {prodotti}."
+   }
+  },
+  {
+   "id": "meteo",
+   "titolo": "Il consiglio col meteo di oggi",
+   "testi": {
+    "freddo": "Giornate come oggi, che fa freddo, per la tua pelle è congeniale {prodotto}: ha una texture ricca, adatta quando l'aria è fredda e secca.",
+    "freddo-barriera": "Giornate come oggi, che fa freddo, per la tua pelle è congeniale {prodotto}: aiuta la barriera cutanea, che con il freddo si secca di più.",
+    "vento": "Oggi c'è vento: per la tua pelle è congeniale {prodotto}, che fa da schermo e non lascia la pelle che tira.",
+    "caldo": "Giornate come oggi, che fa caldo, per la tua pelle è congeniale {prodotto}: ha una texture leggera, che non appesantisce.",
+    "umido": "Con tanta umidità nell'aria per la tua pelle è congeniale {prodotto}: ha una texture leggera, che si assorbe in fretta.",
+    "sole": "Il sole oggi è forte (indice UV {uv}): la mattina {prodotto} è il passaggio da non saltare.",
+    "sole-senza-spf": "Il sole oggi è forte (indice UV {uv}) e nel tuo armadietto non c'è una protezione solare: ti consigliamo {prodotto}.",
+    "niente": "Oggi il tempo non chiede niente di diverso dal solito: segui la tua routine.",
+    "dal-catalogo": "Non è nel tuo armadietto: è quello che ti consigliamo dal catalogo.",
+    "prova": "Meteo di prova: non è il tempo di oggi. Quello vero arriverà da MET Norway, dopo il sì ai suoi termini."
+   }
+  },
+  {
+   "id": "stagione",
+   "titolo": "Il cambio di stagione",
+   "testi": {
+    "freddo-titolo": "Arriva il freddo: ricontrolla la routine",
+    "caldo-titolo": "Arriva il caldo: ricontrolla la routine",
+    "freddo-ricca": "Per l'inverno una crema più ricca di quella estiva aiuta la pelle che si secca, e nel tuo armadietto non c'è: ti consigliamo {prodotto}.",
+    "freddo-spf": "La protezione solare resta ogni mattina anche d'inverno: i raggi UVA ci sono tutto l'anno.",
+    "freddo-attivi": "L'autunno è un buon momento per {prodotto}, che rende la pelle più sensibile al sole: il sole è più debole.",
+    "caldo-spf": "Con le giornate lunghe la protezione solare ogni mattina viene prima di tutto, e nel tuo armadietto non c'è: ti consigliamo {prodotto}.",
+    "caldo-ricca": "{prodotto} ha una texture ricca: con il caldo potresti preferire qualcosa di più leggero.",
+    "caldo-attivi": "{prodotto} rende la pelle più sensibile al sole: d'estate usalo solo la sera, e la mattina dopo metti la protezione solare.",
+    "tutto-ok": "Per questa stagione la tua routine va già bene così.",
+    "prossimo": "Il prossimo controllo di stagione è il {data}."
+   }
+  },
+  {
+   "id": "anno",
+   "titolo": "Il tuo anno di pelle",
+   "testi": {
+    "titolo": "Il tuo anno di pelle {anno}",
+    "provati": "Hai provato {n} prodotti.",
+    "finiti": "Ne hai finiti {n} fino in fondo.",
+    "durata": "In media un prodotto ti è durato {giorni} giorni.",
+    "risparmio": "Comprando al prezzo migliore hai risparmiato {euro} rispetto al negozio più caro.",
+    "attivo": "L'attivo che hai usato di più: {attivo}.",
+    "passaggio": "Il passaggio su cui hai provato più prodotti: {passaggio}.",
+    "pochi-dati": "Per ora i dati sono pochi: l'anno di pelle si riempie man mano che aggiungi e finisci prodotti."
+   }
+  },
+  {
+   "id": "scadenze",
+   "titolo": "Le scadenze dopo l'apertura",
+   "testi": {
+    "entro": "Aperto il {aperto}: da usare entro il {scade}.",
+    "fra": "Fra {giorni} giorni finisce il periodo dopo l'apertura.",
+    "oggi": "Oggi finisce il periodo dopo l'apertura.",
+    "passata": "È aperto da più tempo di quanto dice la confezione: meglio sostituirlo.",
+    "senza-data": "Scrivi quando l'hai aperto e ti avvisiamo prima che scada."
+   }
+  }
+ ]
+}

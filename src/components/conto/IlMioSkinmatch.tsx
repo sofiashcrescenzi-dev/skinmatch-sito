@@ -12,6 +12,10 @@ import { leggiSalvati } from '@/lib/salvati';
 import { Pallini, SceltaPallini } from '@/components/conto/Pallini';
 import { RoutineVista, DaRecensire, biotipoDellIo } from '@/components/conto/AreaRoutine';
 import { ioEsempio } from '@/lib/conto-esempio';
+import dynamic from 'next/dynamic';
+import { acceso } from '@/lib/interruttori';
+// l'armadietto dell'abbonamento in prova (19/12/2026): solo dove l'interruttore è acceso (integration), caricato a parte
+const Armadietto = dynamic(() => import('@/components/conto/Armadietto'), { ssr: false });
 
 // IL MIO SKINMATCH (27/11/2026; voti di Federico nella pagina «Area riservata Skinmatch», roadmap per Sofia).
 // Una pagina sola che cambia con chi la apre:
@@ -345,9 +349,10 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
       )}
       <ProfiloTesta io={io} ricarica={ricarica} esempio={!!esempio} esci={esci} vediEsempio={vediEsempio} />
       <nav className="ms-indice" aria-label="Le sezioni di Il mio Skinmatch">
-        <a href="#routine">Routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a>{!esempio && <a href="#discussioni">Discussioni</a>}<a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
+        <a href="#routine">Routine</a>{acceso('abbonamento') && !esempio && <a href="#armadietto">Armadietto</a>}<a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a>{!esempio && <a href="#discussioni">Discussioni</a>}<a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
       </nav>
       <RoutineVista io={io} ricarica={ricarica} esempio={!!esempio} />
+      {acceso('abbonamento') && !esempio && <Armadietto io={io} />}
       <Diario io={io} ricarica={ricarica} />
       <DaRecensire io={io} ricarica={ricarica} esempio={!!esempio} />
       <MieRecensioni io={io} />

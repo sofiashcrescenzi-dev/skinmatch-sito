@@ -425,6 +425,16 @@ export function datiIa(): Record<string, () => unknown> {
     // i prezzi di oggi, solo id → euro: li legge il Worker per gli avvisi sui cali di prezzo (worker/avvisi-utenti.js)
     'prezzi.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => (indirizzo(p) && typeof p.price === 'number' ? [[p.id, p.price]] : []))),
     'inci.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => { const i = estesa(p.id)?.inci; return i?.length ? [[p.id, i.join(', ')]] : []; })),
+    // L'ABBONAMENTO IN PROVA (19/12/2026, solo nella build di integration): per ogni prodotto il nome e il prezzo più basso e
+    // più alto fra le offerte di oggi. Lo legge worker/armadietto.js quando un prodotto entra nell'armadietto: il risparmio
+    // dell'«anno di pelle» è la differenza vera fra i due, mai una stima.
+    ...(process.env.NEXT_PUBLIC_AMBIENTE === 'integration' ? {
+      'offerte.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => {
+        if (!indirizzo(p) || typeof p.price !== 'number') return [];
+        const prezzi = [p.price, ...(p.offerte || []).map((o) => o.prezzo)].filter((x) => typeof x === 'number' && x > 0);
+        return [[p.id, { nome: `${p.brand} ${p.name}`, min: Math.min(...prezzi), max: Math.max(...prezzi) }]];
+      })),
+    } : {}),
     'termini.json': () => [
       ...ATTIVI.map((a) => ({ id: a.id, nome: a.nome, nomi: a.nomi, tipo: 'attivo', testo: a.cosa, per_chi: a.per_chi || null, attenzione: a.attenzione || null, url: abs('/glossario') })),
       ...TERMINI.map((t) => ({ id: t.id, nome: t.nome, nomi: t.parole, tipo: t.categoria, testo: t.testo, url: abs('/glossario') })),

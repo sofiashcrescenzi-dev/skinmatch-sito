@@ -97,8 +97,16 @@
         "ACCESS_TEAM": "fragrant-dawn-e18a",
         "ACCESS_AUD": "5f2651231ba0ac06b5981256089732ec6ffa817e79d440ff925f63ff411c6bb5",
         "SMTP_HOST": "smtppro.zoho.eu",
-        "MITTENTE": "info@skinmatch.it"
+        "MITTENTE": "info@skinmatch.it",
+        // L'ABBONAMENTO IN PROVA (19/12/2026: scan, armadietto, routine, meteo, anno di pelle, scadenze; worker/armadietto.js).
+        // Solo qui in integration: sul sito vero non c'è la variabile e le API rispondono «non ancora attivo». Il tetto degli
+        // scan con l'IA al giorno, per tutti insieme e per persona, sta dentro la quota gratuita di Workers AI.
+        "ABBONAMENTO": "prova",
+        "SCAN_AL_GIORNO": "200",
+        "SCAN_A_PERSONA": "30"
       },
+      // Workers AI per leggere le foto delle confezioni (solo l'abbonamento in prova): le foto non si salvano mai
+      "ai": { "binding": "AI" },
       "observability": { "enabled": true }
     }
   }

@@ -19,6 +19,7 @@ import { salone, discussionePubblica, sitemapSalone } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import { rimandoLink, rimandoUltimoVideo } from './card.js';
+import { armadietto } from './armadietto.js';
 import test from '../src/data/test.json';
 import postSocial from '../src/data/social-post.json';
 import biotipi from '../src/data/biotipi.json';
@@ -171,6 +172,10 @@ async function servi(req, env, ctx) {
   // la chiave pubblica sta nella variabile MCP_REGISTRY_AUTH di wrangler.jsonc, la privata solo sul Mac
   if (p === '/.well-known/mcp-registry-auth' && env.MCP_REGISTRY_AUTH) return new Response(env.MCP_REGISTRY_AUTH, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (p === '/api/evento') return evento(req, env);
+  // L'armadietto e lo scan dell'abbonamento in prova (worker/armadietto.js, 19/12/2026): solo in integration
+  if (p === '/api/armadietto' || p.startsWith('/api/armadietto/')) {
+    try { return await armadietto(req, env, url); } catch (e) { console.log('armadietto', String(e && e.message || e).slice(0, 300)); return json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
+  }
   // Il mio Skinmatch: iscrizione, area riservata, recensioni (worker/conto.js, 27/11/2026)
   if (p.startsWith('/api/conto/') || p === '/api/recensioni') {
     try { return await conto(req, env, url); } catch (e) { return e && e.sospeso ? json({ errore: 'Questo account è sospeso. Per sapere perché, o per riattivarlo, scrivi a info@skinmatch.it.' }, 403) : json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }

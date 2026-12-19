@@ -462,6 +462,29 @@ export function improntaMetodo(): string {
   return h.toString(36).slice(-4);
 }
 
+// ⚠️ L'ARMADIETTO (19/12/2026, abbonamento in prova): un prodotto qualsiasi, del catalogo o letto dallo scan, giudicato con
+// le regole del risultato del test, senza scrivere niente di nuovo: la compatibilità di compatibilita(), i «perché» già
+// approvati di percheDi() e, in «fuori», i motivi per cui scegli() non lo proporrebbe (gli stessi filtri). Solo la pelle.
+export type Giudizio = { compat: number; livello: 'alta' | 'media'; perche: string[]; fuori: string[]; biotipo: Biotipo | null };
+export function giudica(x: Prodotto, percorso: Percorso, risposte: Risposte): Giudizio {
+  const domande = domandeDi(percorso, risposte);
+  const p = profiloDi(risposte, domande);
+  const { biotipo, tratti } = biotipoDi('pelle', p);
+  const b = bisogniDi(biotipo, tratti, p);
+  const ps = T.passaggi.find((s) => s.area === 'pelle' && s.categoria === x.category) || ({ id: x.scheda?.passaggio || 'crema', area: 'pelle', categoria: x.category } as unknown as Passaggio);
+  const compat = compatibilita(x, 'pelle', ps, b, p, biotipo);
+  const re = p.punti.re || 0;
+  const fuori: string[] = [];
+  if (x.scheda && x.scheda.forza >= 3 && Number(p.scelte.esperienza ?? 0) < 2) fuori.push('forte');
+  if (re >= 2 && x.sensitiveSafe === false) fuori.push('reattiva');
+  if (re >= 3 && x.scheda?.profumo === true) fuori.push('profumo');
+  for (const k of evitaDi(p)) if (x.scheda?.con?.includes(k)) fuori.push(`evita-${k}`);
+  if (b.pelle.size && x.skinTypes?.length && !x.skinTypes.some((t) => b.pelle.has(t))) fuori.push('tipo');
+  return { compat, livello: compat >= 70 ? 'alta' : 'media', perche: percheDi(x, 'pelle', b, p, biotipo), fuori, biotipo };
+}
+// per l'armadietto: cosa vuol dire un bisogno, con le parole già usate nei «perché»
+export const aiutaA = (k: string) => AIUTA[k] || null;
+
 export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
   const domande = domandeDi(percorso, risposte);
   const p = profiloDi(risposte, domande);

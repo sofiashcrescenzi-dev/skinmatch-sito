@@ -198,14 +198,14 @@ async function personaDellEmail(env, email, extra = {}) {
 }
 
 // la stessa regola dell'admin: un POST vale solo se parte da una pagina di skinmatch.it (contro le richieste da altri siti)
-function daFuori(req, url) {
+export function daFuori(req, url) {
   const sito = req.headers.get('sec-fetch-site'), origine = req.headers.get('origin');
   let fuori = !!sito && sito !== 'same-origin';
   if (origine) { try { if (new URL(origine).host !== url.host) fuori = true; } catch { fuori = true; } }
   return fuori;
 }
 
-async function limite(env, req, quanto = 'conto') {
+export async function limite(env, req, quanto = 'conto') {
   if (!env.LIMITE_CONTO) return false;
   const ip = req.headers.get('cf-connecting-ip') || 'x';
   const { success } = await env.LIMITE_CONTO.limit({ key: `${quanto}:${ip}` });

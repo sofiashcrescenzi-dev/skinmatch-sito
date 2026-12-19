@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { BIOTIPI, NOMI_AREA, VERSIONI_METODO, contenutoBiotipo, contenutoMetodo, type Area, type Biotipo } from '@/lib/dati';
 import { invia, quando, useApi, Titolo, Vuoto } from './base';
 import { Voce, type Riga } from './VoceRevisione';
+import TESTI_ABBONAMENTO from '@/data/abbonamento-testi.json';
 
 // LE REVISIONI DI SOFIA (7/11/2026, voto l-revisione: «per profili, regole e articoli: chi ha rivisto, quando, cosa»).
 // Ogni approvazione porta il testo letto, e la pubblicazione la mette sul sito solo se il testo online è ancora quello
@@ -97,6 +98,11 @@ export default function Revisioni() {
   const elementi: Elemento[] = [
     { chiave: 'metodo', titolo: 'Il metodo: domande, punti, soglie, limiti e regole dei biotipi', contenuto: contenutoMetodo(VERSIONI_METODO),
       figli: <p className="testo" style={{ fontSize: 15 }}>Il test com’è online: le domande e le regole sono in admin › Domande e admin › Biotipi. Versione del test del {VERSIONI_METODO.test || '—'}, dei biotipi del {VERSIONI_METODO.biotipi || '—'}: se una delle due cambia, la revisione decade.</p> },
+    // L'ABBONAMENTO IN PROVA (19/12/2026): le frasi nuove di scan, routine, meteo, stagione, anno di pelle e scadenze, un
+    // gruppo per voce. Solo nell'admin di integration, dove l'abbonamento si prova (src/data/abbonamento-testi.json).
+    ...(process.env.NEXT_PUBLIC_AMBIENTE === 'integration' ? TESTI_ABBONAMENTO.gruppi.map((g) => ({
+      chiave: `abbonamento:${g.id}`, titolo: `Abbonamento in prova · ${g.titolo}`, contenuto: Object.values(g.testi as unknown as Record<string, string>).join('\n'),
+    })) : []),
     ...biotipi.filter((b) => !proposte[b.id]?.length).flatMap((b) => [
       { chiave: `biotipo:${b.id}`, titolo: b.titolo, contenuto: contenutoBiotipo(b), area: b.area as Area },
       ...(b.consiglio_medico ? [{ chiave: `consiglio:${b.id}`, titolo: `${b.titolo} · consiglio del medico`, contenuto: b.consiglio_medico, area: b.area as Area }] : []),

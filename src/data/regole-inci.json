@@ -1,0 +1,410 @@
+{
+ "_nota": "Copiate da scripts/catalogo/inci.py e traduci.py con scripts/catalogo/regole_js.py: non si cambiano a mano. Le usa worker/regole-inci.js (scan e armadietto dell'abbonamento in prova).",
+ "attivi": [
+  [
+   "retinale",
+   "\\bRETINAL\\b|RETINALDEHYDE|RETINALDEIDE|\\bretinal[ea]?\\b"
+  ],
+  [
+   "retinolo",
+   "\\bRETINOL\\b|\\bretinolo\\b"
+  ],
+  [
+   "retinoide estere",
+   "RETINYL (PALMITATE|PROPIONATE|RETINOATE|ACETATE)|HYDROXYPINACOLONE RETINOATE|GRANACTIVE RETINOID"
+  ],
+  [
+   "bakuchiol",
+   "BAKUCHIOL"
+  ],
+  [
+   "niacinamide",
+   "NIACINAMIDE|niacinamide|vitamina b3"
+  ],
+  [
+   "vitamina C",
+   "ASCORBIC ACID|ASCORBYL|ASCORBATE|vitamina c\\b|vitamin c\\b"
+  ],
+  [
+   "acido ialuronico",
+   "HYALURON|ialuronic"
+  ],
+  [
+   "acido salicilico",
+   "SALICYLIC ACID|salicilic|\\bBHA\\b"
+  ],
+  [
+   "LHA",
+   "CAPRYLOYL SALICYLIC ACID|\\bLHA\\b"
+  ],
+  [
+   "acido glicolico",
+   "(?<!POLY)GLYCOLIC ACID|(?<!poli)glicolic"
+  ],
+  [
+   "acido lattico",
+   "LACTIC ACID|acido lattico"
+  ],
+  [
+   "acido mandelico",
+   "MANDELIC ACID|mandelic"
+  ],
+  [
+   "PHA",
+   "GLUCONOLACTONE|LACTOBIONIC ACID|\\bPHA\\b"
+  ],
+  [
+   "acido azelaico",
+   "AZELAIC ACID|AZELOYL|azelaic"
+  ],
+  [
+   "acido tranexamico",
+   "TRANEXAMIC|tranexamic|\\bTXA\\b"
+  ],
+  [
+   "thiamidol",
+   "ISOBUTYLAMIDO THIAZOLYL RESORCINOL|thiamidol|tiamidolo"
+  ],
+  [
+   "arbutina",
+   "ARBUTIN|arbutin"
+  ],
+  [
+   "acido ferulico",
+   "FERULIC ACID|ferulic"
+  ],
+  [
+   "vitamina E",
+   "TOCOPHEROL|vitamina e\\b"
+  ],
+  [
+   "ceramidi",
+   "CERAMIDE|ceramid"
+  ],
+  [
+   "peptidi",
+   "PEPTIDE|PALMITOYL (TRI|TETRA|PENTA|HEXA|OLIGO)|peptid"
+  ],
+  [
+   "pantenolo",
+   "PANTHENOL|pantenolo|vitamina b5|\\bB5\\b"
+  ],
+  [
+   "centella",
+   "CENTELLA|MADECASSOSIDE|ASIATICOSIDE|\\bcica\\b"
+  ],
+  [
+   "urea",
+   "\\bUREA\\b"
+  ],
+  [
+   "zinco",
+   "ZINC (PCA|GLUCONATE|SULFATE)|zinco pca"
+  ],
+  [
+   "acido azelaico",
+   "acido azelaico"
+  ],
+  [
+   "caffeina",
+   "CAFFEINE|caffeina"
+  ],
+  [
+   "squalano",
+   "SQUALANE|squalano"
+  ],
+  [
+   "mucina di lumaca",
+   "SNAIL SECRETION|mucin"
+  ],
+  [
+   "allantoina",
+   "ALLANTOIN"
+  ],
+  [
+   "bisabololo",
+   "BISABOLOL"
+  ],
+  [
+   "propoli",
+   "PROPOLIS|propoli"
+  ],
+  [
+   "acqua termale",
+   "THERMAL SPRING WATER|AVENE THERMAL|acqua termale"
+  ],
+  [
+   "biotina",
+   "\\bBIOTIN|biotina"
+  ],
+  [
+   "collagene",
+   "COLLAGEN|collagene"
+  ],
+  [
+   "filtri solari",
+   "ETHYLHEXYL TRIAZONE|BIS-ETHYLHEXYLOXYPHENOL|DROMETRIZOLE|BUTYL METHOXYDIBENZOYLMETHANE|TINOSORB|MEXORYL|DIETHYLAMINO HYDROXYBENZOYL|OCTOCRYLENE|TITANIUM DIOXIDE|ZINC OXIDE"
+  ]
+ ],
+ "solo_da_inci": [
+  "allantoina",
+  "bisabololo",
+  "collagene",
+  "filtri solari",
+  "squalano",
+  "vitamina E"
+ ],
+ "solo_da_inci_se_c_e": [
+  "centella",
+  "pantenolo",
+  "retinale",
+  "retinoide estere",
+  "retinolo"
+ ],
+ "conservanti": "^(?:PHENOXYETHANOL|FENOSSIETANOLO|ETHYLHEXYLGLYCERIN|ETILESILGLICERINA|SODIUM BENZOATE|SODIO BENZOATO|BENZOATO DI SODIO|BENZOIC ACID|ACIDO BENZOICO|POTASSIUM SORBATE|POTASSIO SORBATO|SORBATO DI POTASSIO|SORBIC ACID|ACIDO SORBICO|DEHYDROACETIC ACID|ACIDO DEIDROACETICO|SODIUM DEHYDROACETATE|SODIO DEIDROACETATO|(?:SODIUM |POTASSIUM )?(?:METHYL|ETHYL|PROPYL|BUTYL|ISOBUTYL|ISOPROPYL)PARABEN|(?:METIL|ETIL|PROPIL|BUTIL)PARABENE?|BENZYL ALCOHOL|ALCOO?L BENZILICO|CHLORPHENESIN|CLORFENESINA|METHYLCHLOROISOTHIAZOLINONE|METHYLISOTHIAZOLINONE|METILCLOROISOTIAZOLINONE|METILISOTIAZOLINONE|DMDM HYDANTOIN|IMIDAZOLIDINYL UREA|DIAZOLIDINYL UREA|SODIUM HYDROXYMETHYLGLYCINATE|BENZETHONIUM CHLORIDE)\\b",
+ "voce_acido": {
+  "acido salicilico": "^(?:SALICYLIC ACID|ACIDO SALICILICO)\\b",
+  "acido glicolico": "^(?:GLYCOLIC ACID|ACIDO GLICOLICO)\\b",
+  "acido lattico": "^(?:LACTIC ACID|ACIDO LATTICO)\\b",
+  "acido mandelico": "^(?:MANDELIC ACID|ACIDO MANDELICO)\\b",
+  "PHA": "^(?:GLUCONOLACTONE|GLUCONOLATTONE|LACTOBIONIC ACID|ACIDO LATTOBIONICO)\\b"
+ },
+ "dichiarato_nel_titolo": {
+  "acido salicilico": "salicil|salicyl|\\bbha\\b|\\bsa\\b",
+  "acido glicolico": "glicolic|glycolic|\\baha\\b",
+  "acido lattico": "lattic|lactic|\\baha\\b",
+  "acido mandelico": "mandelic|\\baha\\b",
+  "PHA": "\\bpha\\b|gluconolact|lactobion|lattobion"
+ },
+ "fine": "\\b(?:modo d['’]uso|modalit[àa] d['’]uso|precauzioni|presentazione|avvertenz[ae]|conservazione|come si usa|istruzioni|indicazioni|non contiene|paese di origine|uk eu rp|acl\\s*:|code f\\.?\\s?i\\.?\\s?l)\\b",
+ "funzione": "^(?:INGREDIENT[SI]|INCI|(?:AGENT[EI]|CAPSULA|INVOLUCRO|REGOLATOR[EI]|ADDENSANT[EI]|EMULSIONANT[EI]|CONSERVANT[EI]|ANTIAGGLOMERANT[EI]|EDULCORANT[EI]|COLORANT[EI]|STABILIZZANT[EI]|UMIDIFICANT[EI]|GELIFICANT[EI]|ANTIOSSIDANT[EI])\\b[^:]{0,40}):\\s*",
+ "frase": "\\b(?:TESTAT[OA]|SENZA|IDEALE|FORMULAT[OA]|UTILIZZANDO|MASSAGG|APPLICA|PELLE|CON L[\\\"'’]AIUTO|ML|ESTERE EMOLLIENTE)\\b",
+ "profumo": "PARFUM|FRAGRAN|PROFUM|PERFUME|^AROMA\\b",
+ "alcol": "ALCOHOL DENAT|DENAT\\w*\\.? ALCOHOL|ALCOO?L(?:E)? DENAT|^(?:SD )?ALCOHOL(?: [\\w-]*\\d[\\w-]*)?(?: \\(.*)?$|^ALCOO?L(?: \\(.*)?$|^ETHANOL|^ETANOLO|ISOPROPYL ALCOHOL|ALCOO?L ISOPROPILICO|^ISOPROPANOL|ALCOO?L T-BUTILICO|T-BUTYL ALCOHOL",
+ "allergeni_oli": "LIMONENE|LINALOO?L|LINALOLO|CITRALE?\\b|GERANIOL|EUGENOL|CITRONELL?OL|FARNESOL",
+ "olio": "\\bOIL\\b|\\bOLI[OI]\\b|\\bHUILE\\b",
+ "parte": "\\b(?:LEAF|LEAVES|FOGLI[AE]|PEEL|SCORZA|BUCCIA|FLOWER|FIOR[EI]|BARK|CORTECCIA|RESIN|RESINA|ROOT|RADICE|RHIZOME|TWIG|RAMOSCELL\\w*|HERB|ERBA|WOOD|LEGNO|NEEDLE|AGHI|BUD|GEMM\\w*)\\b",
+ "piante": "\\b(?:MENTHA|MENTA|PEPPERMINT|SPEARMINT|MELALEUCA|TEA TREE|LAVANDULA|LAVANDA|LAVENDER|CITRUS|LIMONE|LEMON|ARANCI[AO]|ORANGE|BERGAM\\w*|MANDARIN\\w*|EUCALYPTUS|ROSMARIN\\w*|ROSEMARY|SALVIA|PELARGONIUM|GERANIUM|CYMBOPOGON|CANANGA|YLANG|JASMINUM|GELSOMINO|CEDRUS|JUNIPERUS|ORIGANUM|THYMUS|TIMO|CINNAMOMUM|CANNELLA|EUGENIA|SYZYGIUM|BOSWELLIA|POGOSTEMON|PATCHOULI|VETIVER\\w*|SANTALUM|SANDAL\\w*|CUPRESSUS|PINUS|ABIES|OCIMUM|BASILIC\\w*|MYRTUS|LAURUS|ANIBA|CISTUS|ANTHEMIS|CHAMOMILLA|CAMOMILLA|MATRICARIA|ZINGIBER|ZENZERO|FOENICULUM|FINOCCHIO|CORIANDRUM|ILLICIUM|CARUM|PIMPINELLA|LITSEA|LEPTOSPERMUM|AMYRIS|ANGELICA|FERULA|GALBAN\\w*|ROSA DAMASCENA|ROSA CENTIFOLIA|TAGETES|COMMIPHORA|STYRAX|ELETTARIA|LIPPIA|VERBENA|MELISSA|NEROLI|PETITGRAIN|HELICHRYSUM|ELICRISO|RAVENSARA|COPAIFERA)\\b",
+ "oli_di_frutto": "\\b(?:CITRUS|BERGAM\\w*|LIMON\\w*|LEMON|ARANCI\\w*|ORANGE|MANDARIN\\w*|LIME|CORIANDRUM|CARUM|FOENICULUM|PIMPINELLA|ELETTARIA|ILLICIUM)\\b",
+ "passaggi": [
+  [
+   "integratore",
+   "^(?!.*\\b(shampo\\w*|lozione|crema|siero|serum|sérum|balsamo|maschera|gel|spray|fiale|cerott\\w*|patch\\w*)\\b).*\\bintegratore\\b"
+  ],
+  [
+   "integratore",
+   "^(?!.*\\b(shampo\\w*|lozione|crema|siero|serum|sérum|balsamo|maschera|gel|spray|fiale|cerott\\w*|patch\\w*|cream|crème|creme|mask|masque|hydrogel|essence|ampoule|toner|cleansing|cleanser|detergente|struccante|lotion|balm|baume|mist|spf\\s*\\d+)\\b).*(\\b(compresse|capsule|bustine|softgel|perle|tavolette|gomme|cps|cpr|caps|film or\\w+)\\b|\\bcollagene\\b.*\\b(polvere|complex|\\d+(?:[.,]\\d+)?\\s*g)\\b|\\b(omega[- ]?3|vitamin[ae]? d3?|d3|melatonin\\w*)\\b.*\\b\\d+\\s*ml\\b)"
+  ],
+  [
+   "balsamo e maschera capelli",
+   "apr[eèé]s[- ]soleil.*(masque|maschera|maschere)|(masque|maschera|maschere).*apr[eèé]s[- ]soleil"
+  ],
+  [
+   "spf",
+   "\\bspf ?\\d+|protezione solare|solare viso|sunscreen|sun stick|fotoprotett|anthelios|photoderm|fusion water|heliocare 360|uv defense|uv mune"
+  ],
+  [
+   "ciglia e sopracciglia",
+   "sopraccigli\\w*|\\bciglia\\b|\\bciglie\\b|\\blash\\w*|\\bbrow\\w*|mascara"
+  ],
+  [
+   "shampoo",
+   "\\bshampo+\\w*"
+  ],
+  [
+   "trattamento cute",
+   "\\b(lozione|fiale|siero|spray|tonico)\\b.*\\b(anticaduta|caduta|diradamento|cuoio capelluto|cute|capelli)\\b|\\b(caduta|diradamento)\\b.*\\b(lozione|fiale|siero|spray|trattamento)\\b|\\banticaduta\\b|\\bcuoio capelluto\\b"
+  ],
+  [
+   "balsamo e maschera capelli",
+   "\\b(balsamo|maschera|conditioner|olio|siero|crema)\\b.*\\bcapell\\w*|\\bcapelli\\b"
+  ],
+  [
+   "barba",
+   "\\bbarba\\b|dopobarba|after ?shave|rasatura"
+  ],
+  [
+   "struccante occhi",
+   "(struccant\\w*|d[ée]maquillant|make-?up remover|bifasico).{0,40}\\b(occhi|yeux|eyes?|labbra)\\b|\\b(occhi|yeux|eyes?)\\b.{0,25}(struccant|d[ée]maquillant)|palpebral"
+  ],
+  [
+   "detergente",
+   "detergente|struccante|micellare|latte detergente|olio detergente|mousse detergente|gel detergente|schiuma|cleanser|cleansing|syndet|pane dermatologico|balsamo detergente|saponetta"
+  ],
+  [
+   "tonico",
+   "\\btonico\\b|\\btoner\\b|\\bessence toner\\b|lozione tonica"
+  ],
+  [
+   "esfoliante",
+   "peeling|esfoliant|scrub|gommage|\\baha\\b|\\bbha\\b|acido glicolico|acido salicilico|acido mandelico"
+  ],
+  [
+   "contorno occhi",
+   "contorno occhi|occhi|eye\\b|palpebr"
+  ],
+  [
+   "cerotti",
+   "(cerott|patch).{0,45}(brufol|acne|imperfezion|spot|pimple|zit)|(brufol|acne|imperfezion|antibrufol).{0,45}(cerott|patch)|mighty patch|master patch|clear ?spot|zitproof"
+  ],
+  [
+   "maschera",
+   "maschera|mask\\b|patch"
+  ],
+  [
+   "siero",
+   "siero|serum|sérum|essenza|essence|ampoule|fiala|fiale|concentrato|booster|olio viso"
+  ],
+  [
+   "crema",
+   "crema|cream|gel-crema|emulsione|fluido|balsamo|baume|lozione|latte|gel\\b"
+  ]
+ ],
+ "texture": [
+  [
+   "acqua micellare",
+   "micellare"
+  ],
+  [
+   "olio",
+   "\\bolio\\b|\\boil\\b"
+  ],
+  [
+   "balsamo",
+   "balsamo|baume|balm"
+  ],
+  [
+   "gel",
+   "\\bgel\\b(?!-crema)"
+  ],
+  [
+   "gel-crema",
+   "gel-crema|crema-gel|gel crema"
+  ],
+  [
+   "mousse",
+   "mousse|schiuma|foam"
+  ],
+  [
+   "latte",
+   "\\blatte\\b|milk"
+  ],
+  [
+   "fluido",
+   "fluido|fluid"
+  ],
+  [
+   "siero",
+   "siero|serum"
+  ],
+  [
+   "lozione",
+   "lozione|lotion"
+  ],
+  [
+   "stick",
+   "\\bstick\\b"
+  ],
+  [
+   "crema ricca",
+   "ricca|rich|nutriente|riche"
+  ],
+  [
+   "crema",
+   "crema|cream"
+  ]
+ ],
+ "bisogni": {
+  "imperfezioni": [
+   "imperfezion|acne|brufol|punti neri|comedon|sebo|opacizzant|purificant|anti-?imperfezioni",
+   [
+    "LHA",
+    "acido azelaico",
+    "acido salicilico",
+    "zinco"
+   ]
+  ],
+  "macchie": [
+   "macchie|iperpigment|discromi|uniformant|luminosit|illuminant|schiarent|incarnato|depigment|sbiancant|brighten|dark spot",
+   [
+    "acido azelaico",
+    "acido tranexamico",
+    "arbutina",
+    "thiamidol",
+    "vitamina C"
+   ]
+  ],
+  "tempo": [
+   "rughe|antirughe|anti-?età|antietà|anti-?age|rassodant|lifting|\\blift\\b|liftant|ridensific|rivitaliz|revitaliz|renewal|elasticit|tonicit|ringiovanent|anti-?ossidant",
+   [
+    "bakuchiol",
+    "peptidi",
+    "retinale",
+    "retinoide estere",
+    "retinolo"
+   ]
+  ],
+  "idratazione": [
+   "idratan|idratazion|disidratat|hydra|hydrat",
+   [
+    "acido ialuronico",
+    "urea"
+   ]
+  ],
+  "calmare": [
+   "lenitiv|calmant|rossori|arrossament|irritazion|sensibil|cica\\b|riparatric",
+   [
+    "allantoina",
+    "bisabololo",
+    "centella",
+    "pantenolo"
+   ]
+  ],
+  "barriera": [
+   "barriera|riparatric|ristrutturant|secchezza|atopic|xerosi|ceramid",
+   [
+    "ceramidi"
+   ]
+  ],
+  "pori": [
+   "\\bpori\\b|pori dilatati|grana",
+   [
+    "acido salicilico",
+    "niacinamide"
+   ]
+  ]
+ },
+ "pelle": {
+  "grassa": "pelle grassa|pelli grasse|pelle mista|pelli miste|seborr|oily|sebo|opacizzant|purificant|imperfezion|acne|pori",
+  "secca": "pelle secca|pelli secche|molto secca|xerosi|atopic|nutrient|ricca|riche|ristrutturante|dry skin",
+  "disidratata": "disidratat|dehydrat|idratazione intensa|tira",
+  "sensibile": "sensibil|intolleran|reattiv|iper-?reattiv|arrossament|rossori|lenitiv|calmant|sensitive|ipoallergenic",
+  "tutte": "tutti i tipi di pelle|ogni tipo di pelle|tutte le pelli|all skin types"
+ },
+ "retinoidi": [
+  "retinale",
+  "retinoide estere",
+  "retinolo"
+ ],
+ "acidi": [
+  "LHA",
+  "PHA",
+  "acido glicolico",
+  "acido lattico",
+  "acido mandelico",
+  "acido salicilico"
+ ],
+ "perc": "(?<![\\d.,])(\\d{1,2}(?:[.,]\\d{1,4})?)\\s*%",
+ "massimi": {
+  "acido salicilico": 3.0
+ },
+ "bisogno_sito": {
+  "idratazione": "idratazione",
+  "imperfezioni": "acne-sebo",
+  "macchie": "macchie-luminosita",
+  "tempo": "anti-age",
+  "calmare": "rossori-sensibilita",
+  "barriera": "barriera-cutanea",
+  "pori": "pori-dilatati"
+ }
+}

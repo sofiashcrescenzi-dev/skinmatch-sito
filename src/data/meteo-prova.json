@@ -1,0 +1,9 @@
+{
+ "_nota": "IL METEO DI PROVA (19/12/2026): quattro giornate fisse per gli UAT dell'abbonamento in integration (worker/meteo.js). Non è il tempo vero: l'interfaccia lo dice. La fonte vera (MET Norway) si accende solo dopo il sì del PO ai suoi termini.",
+ "giornate": {
+  "freddo": { "nome": "Freddo", "temperatura": 2, "percepita": -1, "umidita": 72, "vento": 12, "uv": 1, "cielo": "sereno" },
+  "caldo": { "nome": "Caldo", "temperatura": 31, "percepita": 33, "umidita": 48, "vento": 8, "uv": 8, "cielo": "sereno" },
+  "vento": { "nome": "Vento", "temperatura": 9, "percepita": 4, "umidita": 60, "vento": 46, "uv": 2, "cielo": "nuvoloso" },
+  "umido": { "nome": "Umido", "temperatura": 24, "percepita": 27, "umidita": 91, "vento": 6, "uv": 4, "cielo": "coperto" }
+ }
+}
