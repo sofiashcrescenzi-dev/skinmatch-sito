@@ -278,10 +278,13 @@ export function NotaSoloPersone({ dati, cosa }: { dati: Dati | null; cosa: 'tutt
   const dal = dati.soloPersoneDal, prima = dati.da < dal;
   const st = dati.esclusi?.storico || {};
   const testStorico = (st.test_inizio || 0) + (st.test_fine || 0);
+  // di ogni scheda si dice quello che la riguarda: i test nella scheda Test, le visite in IA e Ricerca, tutto in Panoramica
+  const storicoDi: Record<string, number> = cosa === 'test' ? { test_inizio: st.test_inizio || 0, test_fine: st.test_fine || 0 }
+    : cosa === 'tutto' ? { arrivo: st.arrivo || 0, test_inizio: st.test_inizio || 0, test_fine: st.test_fine || 0, clic: st.clic || 0 } : { arrivo: st.arrivo || 0 };
   return (
     <p className="piccolo" style={{ margin: 0 }}>
       Solo persone dall&apos;Italia: robot e conteggi da fuori Italia non entrano in nessun numero{cosa === 'tutto' ? ' (sono qui sotto, a parte)' : ' (sono in Panoramica, «Fuori dal conto»)'}.
-      {prima && <> Il conto «solo persone» vale dal {giornoIt(dal)}: prima il sito non guardava né il paese né il programma, e dallo storico escono solo i robot che il browser aveva già riconosciuto{(st.arrivo || testStorico) ? ` (${elenco({ arrivo: st.arrivo || 0, test_inizio: st.test_inizio || 0, test_fine: st.test_fine || 0, clic: st.clic || 0 }, NOMI_EVENTO)} in questo periodo)` : ''}.</>}
+      {prima && <> Il conto «solo persone» vale dal {giornoIt(dal)}: prima il sito non guardava né il paese né il programma, e dallo storico escono solo i robot che il browser aveva già riconosciuto{elenco(storicoDi, NOMI_EVENTO) ? ` (${elenco(storicoDi, NOMI_EVENTO)} in questo periodo)` : ''}.</>}
       {prima && (cosa === 'tutto' || cosa === 'test') && testStorico > 0 && <> I totali dei test li tolgono già; percorsi, biotipi, tempi e risposte di quei giorni li contano ancora, perché non si sa quali fossero.</>}
       {prima && cosa === 'ricerca' && <> Le ricerche nel catalogo di prima del {giornoIt(dal)} possono contenere anche prove automatiche.</>}
     </p>
@@ -296,7 +299,7 @@ function Esclusi({ dati }: { dati: Dati | null }) {
   return (
     <section className="pila" style={{ ['--gap' as string]: '12px' }}>
       <h2 className="titolo-2">Fuori dal conto: robot e conteggi da fuori Italia</h2>
-      <NotaSoloPersone dati={dati} cosa="tutto" />
+      <p className="piccolo" style={{ margin: 0 }}>Riconosciuti e contati a parte: non sono sommati a nessun numero di questa pagina{dati?.soloPersoneDal && dati.da < dati.soloPersoneDal ? ` (prima del ${giornoIt(dati.soloPersoneDal)} solo i robot già riconosciuti dal browser; nessun paese)` : ''}.</p>
       <div className="adm-numeri">
         <div><span className="piccolo">Visite di robot</span><b>{e.robot.arrivo || 0}</b><span className="piccolo">non sono persone</span></div>
         <div><span className="piccolo">Clic di robot</span><b>{e.robot.clic || 0}</b><span className="piccolo">verso i negozi</span></div>
