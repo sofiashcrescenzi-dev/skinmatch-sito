@@ -2426,5 +2426,38 @@
     "larghezza": 1600,
     "altezza": 1067,
     "originale": "media/foto/rivista-unghie-che-si-sfaldano.jpg"
+  },
+  {
+    "nome": "rivista-acido-gliossilico-lisciante",
+    "alt": "Parrucchiera che stira con la piastra i capelli di una cliente in un salone",
+    "autore": "Ron Lach",
+    "autore_pagina": "https://www.pexels.com/@ron-lach",
+    "pagina": "https://www.pexels.com/photo/hairdresser-curling-hair-with-straightener-10318055/",
+    "pexels_id": 10318055,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "Rivista: acido gliossilico e lisciature"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-acido-gliossilico-lisciante.jpg"
+  },
+  {
+    "nome": "rivista-pelle-secca-inverno",
+    "alt": "Una donna stende la crema sul dorso della mano",
+    "autore": "Karola G",
+    "autore_pagina": "https://www.pexels.com/@karola-g",
+    "pagina": "https://www.pexels.com/photo/close-up-of-woman-spreading-cream-on-the-back-of-her-hand-7321657/",
+    "pexels_id": 7321657,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo pelle-secca-inverno",
+      "social"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-pelle-secca-inverno.jpg"
   }
 ]

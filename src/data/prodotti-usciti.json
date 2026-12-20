@@ -91,6 +91,12 @@
    "slug": "trattamento-leniskin",
    "uscito": "2026-12-19"
   },
+  "fm-19451": {
+   "brand": "Institut Esthederm",
+   "name": "Intensive Hyaluronic Masque, Maschera Viso Idratante Per Tutti I Tipi Di Pelle",
+   "slug": "maschera-intensive-hyaluronic-masque",
+   "uscito": "2026-12-20"
+  },
   "fm-25440": {
    "brand": "Institut Esthederm",
    "name": "Intensive Aha Peel Doux",
@@ -102,6 +108,12 @@
    "name": "Face Cream - Crema Leggera a Tripla Azione Correttiva",
    "slug": "crema-face-leggera-tripla-azione",
    "uscito": "2026-12-08"
+  },
+  "fs-913231611": {
+   "brand": "SkinCeuticals",
+   "name": "Phloretin CF Siero",
+   "slug": "siero-phloretin-cf",
+   "uscito": "2026-12-20"
   },
   "fs-921668214": {
    "brand": "SkinCeuticals",
@@ -342,6 +354,12 @@
    "name": "Age Repair Crema Protettiva Antirughe SPF50+",
    "slug": "crema-solare-age-repair-protettiva-antirughe",
    "uscito": "2026-12-11"
+  },
+  "lk-155708": {
+   "brand": "Rilastil",
+   "name": "Daily Care - Soluzione Micellare Lenitiva",
+   "slug": "soluzione-daily-care-micellare-lenitiva",
+   "uscito": "2026-12-20"
   },
   "lk-155721": {
    "brand": "Rilastil",
@@ -661,6 +679,12 @@
    "slug": "crema-ncef",
    "uscito": "2026-12-05"
   },
+  "lk-385081": {
+   "brand": "Institut Esthederm",
+   "name": "Osmoclean Esfoliante",
+   "slug": "maschera-osmoclean",
+   "uscito": "2026-12-20"
+  },
   "lk-386658": {
    "brand": "Eucerin",
    "name": "Anti-Pigment Contorno occhi",
@@ -738,6 +762,18 @@
    "name": "Hyseac 3-Regul+",
    "slug": "crema-hyseac-3-regul",
    "uscito": "2026-12-03"
+  },
+  "lk-495333": {
+   "brand": "Heliocare",
+   "name": "Beige 360",
+   "slug": "olio-solare-polvere-beige-360",
+   "uscito": "2026-12-20"
+  },
+  "lk-497547": {
+   "brand": "Shiseido",
+   "name": "Essential Energy",
+   "slug": "crema-essential-energy",
+   "uscito": "2026-12-20"
   },
   "lk-498030": {
    "brand": "Pyunkang Yul",
@@ -853,6 +889,12 @@
    "slug": "detergente-oceanskin",
    "uscito": "2026-12-01"
   },
+  "lk-537792": {
+   "brand": "Solgar",
+   "name": "Selenio",
+   "slug": "integratore-vitamina-selenio-250iu",
+   "uscito": "2026-12-20"
+  },
   "lk-553162": {
    "brand": "Lierac",
    "name": "Sebologie",
@@ -864,6 +906,12 @@
    "name": "Acnestil Micropeeling",
    "slug": "esfoliante-acnestil",
    "uscito": "2026-12-03"
+  },
+  "lk-580133": {
+   "brand": "Skincyclopedia",
+   "name": "Maschera esfoliante per il viso",
+   "slug": "maschera-esfoliante",
+   "uscito": "2026-12-20"
   },
   "lk-595751": {
    "brand": "Heliocare",
@@ -960,6 +1008,12 @@
    "name": "Tè nero Siero rassodante Siero rassodante",
    "slug": "siero-te",
    "uscito": "2026-12-16"
+  },
+  "lk-741879": {
+   "brand": "Pyunkang Yul",
+   "name": "Crema illuminante di luminosità",
+   "slug": "crema-illuminante-luminosita",
+   "uscito": "2026-12-20"
   },
   "lk-742305": {
    "brand": "Sesderma",
@@ -1303,6 +1357,12 @@
    "slug": "integratore-eclat-sublime-wrinkle-corrective",
    "uscito": "2026-12-14"
   },
+  "lk-937685": {
+   "brand": "Hero",
+   "name": "Mighty The",
+   "slug": "cerotti-mighty-original-patch",
+   "uscito": "2026-12-20"
+  },
   "lk-942895": {
    "brand": "Cosmetici Magistrali",
    "name": "Lift & Fill",
@@ -1500,6 +1560,12 @@
    "name": "Dear, Klairs Rich Moist Soothing Sheet",
    "slug": "maschera-rich-moist-soothing-sheet",
    "uscito": "2026-12-04"
+  },
+  "sv-43155": {
+   "brand": "I'm From",
+   "name": "Mugwort Sheet Maschera",
+   "slug": "maschera-mugwort-sheet-1pezzo",
+   "uscito": "2026-12-20"
   },
   "sv-50936": {
    "brand": "Dear, Klairs",
@@ -1770,6 +1836,18 @@
    "name": "EGF Blue AC",
    "slug": "siero-egf-blue-ac-calming",
    "uscito": "2026-12-15"
+  },
+  "ys-1136584233": {
+   "brand": "Beplain",
+   "name": "Cicaterol",
+   "slug": "detergente-cicaterol-hyaluronic-deep",
+   "uscito": "2026-12-20"
+  },
+  "ys-1136584239": {
+   "brand": "Beplain",
+   "name": "Crema idratante Milk Ceramide",
+   "slug": "crema-ceramide",
+   "uscito": "2026-12-20"
   },
   "ys-1137070774": {
    "brand": "Rovectin",
