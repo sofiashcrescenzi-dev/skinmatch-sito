@@ -1,0 +1,45 @@
+{
+ "durata": 51.6,
+ "frasi": [
+  {
+   "testo": "[excited] L'acido ialuronico del tuo siero è stato trovato in un occhio di mucca.",
+   "s": 0,
+   "e": 4.16
+  },
+  {
+   "testo": "New York, 1934. Karl Meyer e John Palmer studiano il gel trasparente che riempie l'occhio dei bovini.",
+   "s": 4.38,
+   "e": 12.96
+  },
+  {
+   "testo": "Ci trovano una sostanza che nessuno aveva mai descritto, e le danno un nome: ialuronica, da hyalos, che in greco vuol dire vetro.",
+   "s": 13.253,
+   "e": 22.96
+  },
+  {
+   "testo": "[curious] Nel 1942 arriva il primo brevetto, e non riguarda la pelle: serve a sostituire l'albume nei dolci.",
+   "s": 23.48,
+   "e": 31.28
+  },
+  {
+   "testo": "Poi entra in sala operatoria, nella chirurgia degli occhi.",
+   "s": 31.64,
+   "e": 35.12
+  },
+  {
+   "testo": "E oggi è nei sieri, perché trattiene l'acqua sulla pelle.",
+   "s": 35.4,
+   "e": 39.52
+  },
+  {
+   "testo": "Su Skinmatch trovi i sieri all'acido ialuronico coi negozi a confronto, e il test ti dice se fanno per te.",
+   "s": 39.813,
+   "e": 47.6
+  },
+  {
+   "testo": "Quale ingrediente vuoi vedere in carta la prossima volta?",
+   "s": 47.893,
+   "e": 51.6
+  }
+ ]
+}

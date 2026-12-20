@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «SULLA NEVE IL SOLE TI ARRIVA DUE VOLTE» (Nanni, 20/12/2026). Il video sul sole chiesto dal PO.
+         Voce di Skinmatch un po' più veloce (velocità 1,07 e ritmo ×1,10, come chiesto il 20/12).
+         Un'idea sola: il sole arriva due volte, dall'alto e rimbalzato dalla neve. Gancio (0-2 s): la montagna, il sole,
+         i raggi che scendono e risalgono dalla neve, «due volte». Poi l'80% della neve fresca, l'altitudine (+10% ogni
+         1000 m). Transizione principale: la camera entra nel sole, che ha già il giallo della scena dopo, il viso, dove i
+         raggi arrivano da sotto (naso, mento, orecchie, labbra). Il freddo che inganna, cosa fare, lo stick vero col prezzo
+         al grammo, la domanda, il test.
+         Fonti: OMS, Global Solar UV Index (la neve fresca rimanda fino all'80% dei raggi UV; +10-12% ogni 1000 m);
+         OMS, Ultraviolet radiation (protezione ad ampio spettro, da rimettere ogni 2 ore). */
+      #neve { background: linear-gradient(#BFD9DF, #E6F0F2 55%); }
+      #viso { background: var(--sebo); }
+      #freddo { background: var(--cacao); }
+      #aiuta { background: var(--velo); }
+      #scheda1 { background: #4F7F88; }
+      #ottanta { position: absolute; left: 120px; top: 1500px; width: 840px; color: var(--cacao); }
+      #ottanta .occhiello { color: #4F7F88; }
+      #ottanta .num80 { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 230px; line-height: 0.9; letter-spacing: -0.05em; }
+      #ottanta .num80 small { font-size: 90px; letter-spacing: -0.02em; margin-right: 18px; }
+      #righello { position: absolute; left: 70px; top: 640px; width: 260px; height: 900px; }
+      #righello .tacca { position: absolute; left: 0; width: 260px; display: flex; align-items: center; gap: 16px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; color: var(--cacao); }
+      #righello .tacca i { width: 54px; height: 8px; border-radius: 4px; background: var(--cacao); flex: none; }
+      #righello .tacca span { font-size: 40px; }
+      #righello .tacca b { font-size: 40px; padding: 4px 16px 8px; border-radius: 30px; background: var(--no); color: var(--latte); }
+      .voce3 { position: absolute; left: 120px; display: flex; align-items: center; gap: 26px; width: 880px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; color: var(--cacao); }
+      .voce3 .num { width: 84px; height: 84px; font-size: 52px; flex: none; margin: 0; background: var(--cacao); color: var(--latte); }
+      #giro { position: absolute; left: 700px; top: 1150px; width: 260px; height: 260px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.5" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0-2 · LA MONTAGNA: il sole che arriva due volte -->
+      <div class="scena" id="neve">
+        <div class="mondo" id="mneve">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <circle id="alone" cx="840" cy="640" r="190" fill="#F6E3A8" opacity="0.55" />
+            <circle id="sole" cx="840" cy="640" r="95" fill="#EECB82" />
+            <path d="M-100 1260 L 140 980 L 260 1060 L 420 820 L 560 990 L 700 900 L 900 1120 L 1180 1000 L 1180 1400 L -100 1400 Z" fill="#9FBEC6" />
+            <path d="M420 820 L 470 880 L 445 905 L 490 935 L 560 990 L 500 960 L 455 985 L 430 930 L 395 950 L 380 880 Z" fill="#F7FAFB" />
+            <path d="M140 980 L 200 1020 L 170 1035 L 110 1015 Z" fill="#F7FAFB" />
+            <path d="M700 900 L 760 960 L 720 975 L 670 940 Z" fill="#F7FAFB" />
+            <path d="M-100 1320 C 200 1230, 520 1290, 760 1250 S 1100 1220, 1180 1240 L 1180 2000 L -100 2000 Z" fill="#F7FAFB" />
+            <path d="M-100 1420 C 260 1380, 560 1440, 1180 1380 L 1180 1460 C 600 1500, 240 1470, -100 1500 Z" fill="#DCE9EC" />
+            <g id="raggiGiu" fill="none" stroke="#E9B949" stroke-width="12" stroke-linecap="round">
+              <path pathLength="1" d="M790 700 L 360 1360" /><path pathLength="1" d="M820 730 L 600 1380" /><path pathLength="1" d="M860 735 L 860 1350" />
+            </g>
+            <g id="raggiSu" fill="none" stroke="#E9B949" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 1" opacity="0.85">
+              <path pathLength="1" d="M360 1360 L 120 1050" /><path pathLength="1" d="M600 1380 L 420 1080" /><path pathLength="1" d="M860 1350 L 720 1070" />
+            </g>
+            <g id="lampi" fill="#FFF6D6">
+              <circle cx="360" cy="1360" r="16" /><circle cx="600" cy="1380" r="16" /><circle cx="860" cy="1350" r="16" />
+            </g>
+          </svg>
+        </div>
+        <div class="t" id="t0"><div class="occhiello" style="color: #4F7F88">Sulla neve</div><div class="grande scuro"><span class="riga">Il sole arriva</span><span class="riga" style="color: var(--no)">due volte.</span></div></div>
+        <div class="cartello scuro nascosto" id="cAlto" style="left: 640px; top: 860px">dall'alto</div>
+        <div class="cartello nascosto" id="cSotto" style="left: 90px; top: 1150px">da sotto</div>
+        <div class="nascosto" id="ottanta"><div class="occhiello">La neve fresca rimanda</div><div class="num80"><small>fino al</small><span id="n80">80</span>%</div></div>
+        <div class="t nascosto" id="t2"><div class="medio scuro" style="text-align: right; width: 820px"><span class="riga">Più sali,</span><span class="riga" style="color: var(--no)">più ne arrivano.</span></div></div>
+        <div id="righello" class="nascosto">
+          <div class="tacca" id="m3" style="top: 60px"><i></i><span>3000 m</span><b>+30%</b></div>
+          <div class="tacca" id="m2" style="top: 340px"><i></i><span>2000 m</span><b>+20%</b></div>
+          <div class="tacca" id="m1" style="top: 620px"><i></i><span>1000 m</span><b>+10%</b></div>
+        </div>
+        <div class="scena nascosto" id="tuffo" style="background: var(--sebo)"></div>
+      </div>
+
+      <!-- 3 · IL VISO: i raggi che arrivano da sotto -->
+      <div class="scena nascosto" id="viso">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g transform="translate(0 220)">
+            <g id="zone" fill="#C2452D" opacity="0.5">
+              <ellipse id="zNaso" cx="532" cy="1040" rx="62" ry="20" />
+              <path id="zMento" d="M400 1330 C 450 1395, 500 1410, 540 1410 C 580 1410, 630 1395, 680 1330 C 650 1420, 600 1450, 540 1450 C 480 1450, 430 1420, 400 1330 Z" />
+              <g id="zOrecchie"><ellipse cx="268" cy="800" rx="30" ry="72" /><ellipse cx="812" cy="800" rx="30" ry="72" /></g>
+              <ellipse id="zLabbra" cx="540" cy="1124" rx="72" ry="22" />
+            </g>
+            <g id="faccia" fill="none" stroke="#2E1C15" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+              <path pathLength="1" d="M300 760 C 300 560, 420 470, 540 470 C 660 470, 780 560, 780 760 C 780 960, 760 1140, 700 1260 C 650 1350, 600 1390, 540 1390 C 480 1390, 430 1350, 380 1260 C 320 1140, 300 960, 300 760 Z" />
+              <path pathLength="1" d="M300 740 C 250 720, 238 780, 248 830 C 256 870, 280 880, 304 872" />
+              <path pathLength="1" d="M780 740 C 830 720, 842 780, 832 830 C 824 870, 800 880, 776 872" />
+              <path pathLength="1" d="M380 790 q 50 -34 110 -10" /><path pathLength="1" d="M590 780 q 60 -24 110 10" />
+              <path pathLength="1" d="M540 820 v 150 q -20 28 -50 30" />
+              <path pathLength="1" d="M470 1112 q 70 -22 140 0 q -70 40 -140 0 Z" />
+            </g>
+            <g id="raggiViso" fill="none" stroke="#FAF6F4" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 1">
+              <path pathLength="1" d="M420 1700 L 520 1060" /><path pathLength="1" d="M640 1700 L 560 1430" />
+              <path pathLength="1" d="M160 1700 L 262 880" /><path pathLength="1" d="M920 1700 L 818 880" /><path pathLength="1" d="M720 1700 L 580 1140" />
+            </g>
+          </g>
+        </svg>
+        <div class="t nascosto" id="t3"><div class="occhiello" style="color: var(--f5)">In montagna ci si scotta</div><div class="medio scuro"><span class="riga">dove non te</span><span class="riga">lo aspetti.</span></div></div>
+        <div class="cartello scuro nascosto" id="cNaso" style="left: 620px; top: 1180px">sotto il naso</div>
+        <div class="cartello scuro nascosto" id="cMento" style="left: 650px; top: 1600px">sotto il mento</div>
+        <div class="cartello scuro nascosto" id="cOrecchie" style="left: 80px; top: 830px">orecchie</div>
+        <div class="cartello scuro nascosto" id="cLabbra" style="left: 140px; top: 1320px">labbra</div>
+      </div>
+
+      <!-- 4 · IL FREDDO INGANNA -->
+      <div class="scena nascosto" id="freddo">
+        <div class="t nascosto" id="t4"><div class="occhiello">Il freddo inganna</div><div class="grande"><span class="riga">I raggi UV</span><span class="riga acc">non scaldano.</span></div></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="termo">
+            <rect x="200" y="760" width="90" height="560" rx="45" fill="none" stroke="#FAF6F4" stroke-width="10" />
+            <circle cx="245" cy="1360" r="78" fill="#8DB8BF" stroke="#FAF6F4" stroke-width="10" />
+            <rect id="merc" x="222" y="1180" width="46" height="160" rx="23" fill="#8DB8BF" />
+            <g stroke="#FAF6F4" stroke-width="6">
+              <line x1="300" y1="840" x2="330" y2="840" /><line x1="300" y1="940" x2="330" y2="940" /><line x1="300" y1="1040" x2="330" y2="1040" /><line x1="300" y1="1140" x2="330" y2="1140" /><line x1="300" y1="1240" x2="330" y2="1240" />
+            </g>
+            <text x="350" y="1215" font-family="Familjen Grotesk" font-weight="700" font-size="72" fill="#CFE3E6">-5°</text>
+          </g>
+          <g id="uv" transform="translate(740 1300)">
+            <path d="M-230 0 A230 230 0 0 1 -115 -199" fill="none" stroke="#5E8A4E" stroke-width="54" />
+            <path d="M-115 -199 A230 230 0 0 1 115 -199" fill="none" stroke="#EECB82" stroke-width="54" />
+            <path d="M115 -199 A230 230 0 0 1 230 0" fill="none" stroke="#C2452D" stroke-width="54" />
+            <g id="ago"><line x1="0" y1="0" x2="0" y2="-200" stroke="#FAF6F4" stroke-width="14" stroke-linecap="round" /></g>
+            <circle cx="0" cy="0" r="26" fill="#FAF6F4" />
+            <text x="0" y="100" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="56" fill="#FAF6F4">raggi UV</text>
+          </g>
+        </svg>
+        <div class="cartello nascosto" id="cSenti" style="left: 560px; top: 1500px">non li senti</div>
+      </div>
+
+      <!-- 5 · COSA FARE -->
+      <div class="scena nascosto" id="aiuta">
+        <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f4)">Cosa fare</div></div>
+        <div class="voce3 nascosto" id="a1" style="top: 400px"><span class="num">1</span><span>Protezione 50<br/>su tutto il viso</span></div>
+        <div class="voce3 nascosto" id="a2" style="top: 600px"><span class="num">2</span><span>Anche sotto: naso,<br/>mento, orecchie</span></div>
+        <div class="voce3 nascosto" id="a3" style="top: 800px"><span class="num">3</span><span>Rimettila<br/>ogni due ore</span></div>
+        <svg id="giro" class="nascosto" viewBox="0 0 260 260"><circle cx="130" cy="130" r="108" fill="#FAF6F4" stroke="#D29E78" stroke-width="24" /><circle id="arco" cx="130" cy="130" r="108" fill="none" stroke="#C2452D" stroke-width="24" transform="rotate(-90 130 130)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /><text x="130" y="140" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="64" fill="#2E1C15">2 ore</text></svg>
+      </div>
+
+      <!-- 6 · LO STICK VERO -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t6"><div class="occhiello" style="color: var(--acqua)">In tasca</div><div class="medio"><span class="riga">Uno stick,</span><span class="riga" style="color: var(--sebo)">SPF 50.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">Abib</div>
+          <div class="nome">Quick Sunstick Protection Bar</div>
+          <div class="info">Stick · SPF 50 · 22 g</div>
+          <div class="prezzi"><div class="prezzo"><b>10,95 €</b><span>da</span></div><div class="prezzo forte"><b>0,498 €</b><span>al grammo</span></div></div>
+          <img src="assets/foto/stick-solare-quick-sunstick-protection-bar.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 7 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t7"><div class="grande scuro"><span class="riga">Sotto il mento</span><span class="riga">lo metti?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--cacao); color: var(--latte)"><i></i>Sì, sempre</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--sebo); color: var(--cacao)"><i></i>Mai pensato</div>
+        <div class="t nascosto" id="dimmelo" style="top: 1240px"><div class="piccolo scuro" style="font-size: 50px">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 8 · IL TEST -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 86px"><span class="riga">Che pelle hai,</span><span class="riga">che solare le serve?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 41;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // l'istante di una parola dentro la sua frase (in proporzione ai caratteri)
+      const FR = ["Sulla neve il sole ti arriva due volte.",
+        "Una volta dall'alto, e una da sotto: la neve fresca rimanda indietro fino all'ottanta per cento dei raggi UV.",
+        "E più sali, più ne arrivano: circa il dieci per cento in più ogni mille metri.",
+        "Per questo in montagna ci si scotta dove non te lo aspetti: sotto il naso, sotto il mento, le orecchie, le labbra.",
+        "E il freddo inganna: i raggi UV non scaldano, quindi non li senti arrivare.",
+        "Cosa fare: protezione cinquanta su tutto il viso, anche nelle zone di sotto, e rimettila ogni due ore.",
+        "In tasca sta bene uno stick: il Quick Sunstick di Abib è SPF cinquanta, da dieci euro e novantacinque, meno di cinquanta centesimi al grammo.",
+        "Tu sotto il mento lo metti, o non ci avevi mai pensato?",
+        "Che pelle hai, e che solare le serve, te lo dice il test di Skinmatch."];
+      const W = (i, p, da = 0) => F[i][0] + (F[i][1] - F[i][0]) * FR[i].indexOf(p, da) / FR[i].length;
+      gsap.set("#raggiSu path", { attr: { "stroke-dasharray": "0.04 0.03" } });
+      gsap.set("#raggiViso path", { attr: { "stroke-dasharray": "0.03 0.025" } });
+      gsap.set("#lampi circle", { scale: 0, transformOrigin: "50% 50%" });
+      gsap.set("#zone > *", { opacity: 0 });
+      gsap.set("#raggiViso path", { opacity: 0 });
+
+      // --- 0 · IL GANCIO: il sole scende e rimbalza
+      tl.fromTo("#mneve", camera(1.12, 600, 1100, 600, 1100), { ...camera(1.0, 540, 960), duration: 3.0, ease: S }, 0);
+      tl.fromTo("#sole", { scale: 0.85, transformOrigin: "840px 640px" }, { scale: 1.06, duration: 0.6, yoyo: true, repeat: 5, ease: S }, 0);
+      disegna("#raggiGiu path", 0.15, 0.55, 0.12);
+      tl.to("#lampi circle", { scale: 1, duration: 0.25, ease: "back.out(3)", stagger: 0.12 }, 0.6);
+      tl.fromTo("#raggiSu path", { attr: { "stroke-dashoffset": 0.6 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out", stagger: 0.12 }, 0.85);
+      tl.fromTo("#raggiSu", { opacity: 0 }, { opacity: 0.9, duration: 0.2 }, 0.85);
+      tl.to("#raggiSu path", { attr: { "stroke-dashoffset": -1 }, duration: 6, ease: "none" }, 1.5);
+      // --- 1 · DALL'ALTO, DA SOTTO, L'80%
+      cartello("#cAlto", W(1, "dall'alto"));
+      cartello("#cSotto", W(1, "da sotto"));
+      tl.to("#raggiGiu", { opacity: 0.55, duration: 0.3 }, W(1, "da sotto"));
+      tl.to("#raggiSu", { opacity: 1, duration: 0.3 }, W(1, "da sotto"));
+      tl.to("#raggiSu path", { attr: { "stroke-width": 16 }, duration: 0.4, ease: E }, W(1, "da sotto"));
+      tl.to("#mneve", { ...camera(1.06, 540, 1060), duration: 3, ease: M }, W(1, "la neve"));
+      mostra("#ottanta", W(1, "fino") - 0.2);
+      tl.fromTo("#ottanta", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: E }, W(1, "fino") - 0.2);
+      const n80 = { v: 0 };
+      tl.to(n80, { v: 80, duration: 0.9, ease: "power3.out", onUpdate: () => { document.getElementById("n80").textContent = Math.round(n80.v); } }, W(1, "ottanta") - 0.2);
+      tl.to("#lampi circle", { scale: 1.8, duration: 0.3, yoyo: true, repeat: 3, ease: S }, W(1, "ottanta"));
+      // --- 2 · L'ALTITUDINE: il righello, il sole che cresce
+      esce("#t0", F[2][0] - 0.3); via("#cAlto", F[2][0] - 0.3); via("#cSotto", F[2][0] - 0.3);
+      tl.to("#ottanta", { autoAlpha: 0, y: 60, duration: 0.3, ease: U }, F[2][0] - 0.3);
+      tl.to("#mneve", { ...camera(0.92, 560, 1000), duration: 4.5, ease: M }, F[2][0] - 0.2);
+      entra("#t2", F[2][0]);
+      mostra("#righello", F[2][0] + 0.3);
+      tl.fromTo("#righello", { x: -300 }, { x: 0, duration: 0.5, ease: E }, F[2][0] + 0.3);
+      tl.set("#righello .tacca", { opacity: 0 }, 0);
+      const D1 = W(2, "dieci");
+      [["#m1", D1], ["#m2", D1 + 0.8], ["#m3", D1 + 1.6]].forEach(([s, t], i) => {
+        tl.fromTo(s, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, t);
+        tl.to("#sole", { scale: 1.12 + i * 0.12, duration: 0.4, ease: "back.out(2)", transformOrigin: "840px 640px" }, t);
+        tl.to("#alone", { scale: 1.15 + i * 0.18, opacity: 0.6 + i * 0.12, duration: 0.4, transformOrigin: "840px 640px" }, t);
+        tl.to("#raggiGiu path", { attr: { "stroke-width": 16 + i * 6 }, duration: 0.4 }, t);
+      });
+      // --- 3 · LA CAMERA ENTRA NEL SOLE: il viso, coi raggi da sotto
+      esce("#t2", F[3][0] - 0.6);
+      tl.to("#righello", { autoAlpha: 0, x: -200, duration: 0.3, ease: U }, F[3][0] - 0.6);
+      tl.to("#mneve", { ...camera(26, 840, 640), duration: 0.75, ease: "power3.in" }, F[3][0] - 0.55);
+      mostra("#tuffo", F[3][0] + 0.1);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.12 }, F[3][0] + 0.1);
+      mostra("#viso", F[3][0] + 0.22);
+      nascondi("#neve", F[3][0] + 0.3);
+      tl.fromTo("#viso", { scale: 1.25 }, { scale: 1, duration: 0.8, ease: E, transformOrigin: "540px 1000px" }, F[3][0] + 0.22);
+      disegna("#faccia path", F[3][0] + 0.25, 0.8, 0.06);
+      entra("#t3", F[3][0] + 0.4);
+      const zone = [["#zNaso", "#cNaso", "sotto il naso", [0]], ["#zMento", "#cMento", "sotto il mento", [1]], ["#zOrecchie", "#cOrecchie", "orecchie", [2, 3]], ["#zLabbra", "#cLabbra", "labbra", [4]]];
+      zone.forEach(([z, c, p, raggi]) => {
+        const t = W(3, p) - 0.1;
+        raggi.forEach((r) => tl.fromTo(`#raggiViso path:nth-child(${r + 1})`, { opacity: 0, attr: { "stroke-dashoffset": 1 } }, { opacity: 1, attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.out" }, t - 0.25));
+        tl.fromTo(z, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, t);
+        cartello(c, t + 0.1);
+      });
+      tl.to("#raggiViso path", { attr: { "stroke-dashoffset": -1 }, duration: 4, ease: "none" }, W(3, "labbra") + 0.4);
+      tl.to("#zone", { opacity: 0.75, duration: 0.4, yoyo: true, repeat: 1, ease: S }, W(3, "labbra") + 0.5);
+      // --- 4 · IL FREDDO INGANNA
+      esce("#t3", F[4][0] - 0.25); ["#cNaso", "#cMento", "#cOrecchie", "#cLabbra"].forEach((c) => via(c, F[4][0] - 0.25));
+      tl.to("#viso", { autoAlpha: 0, y: -300, duration: 0.35, ease: U }, F[4][0] - 0.25);
+      mostra("#freddo", F[4][0] - 0.15);
+      tl.fromTo("#freddo", { y: 1920 }, { y: 0, duration: 0.45, ease: E }, F[4][0] - 0.2);
+      entra("#t4", F[4][0] + 0.1);
+      tl.fromTo("#merc", { attr: { y: 980, height: 360 } }, { attr: { y: 1180, height: 160 }, duration: 0.9, ease: "power2.out" }, F[4][0] + 0.3);
+      tl.fromTo("#ago", { rotation: -80, svgOrigin: "0 0" }, { rotation: 62, svgOrigin: "0 0", duration: 1.2, ease: "back.out(1.6)" }, W(4, "raggi") - 0.1);
+      tl.to("#ago", { rotation: 56, svgOrigin: "0 0", duration: 0.3, yoyo: true, repeat: 5, ease: S }, W(4, "raggi") + 1.2);
+      cartello("#cSenti", W(4, "non li senti"));
+      // --- 5 · COSA FARE
+      esce("#t4", F[5][0] - 0.25); via("#cSenti", F[5][0] - 0.25);
+      mostra("#aiuta", F[5][0] - 0.2);
+      tl.fromTo("#aiuta", { clipPath: "circle(0px at 540px 960px)" }, { clipPath: "circle(1300px at 540px 960px)", duration: 0.5, ease: M }, F[5][0] - 0.2);
+      nascondi("#freddo", F[5][0] + 0.35);
+      entra("#t5", F[5][0]);
+      [["#a1", W(5, "protezione")], ["#a2", W(5, "anche")], ["#a3", W(5, "rimettila")]].forEach(([s, t]) => { mostra(s, t - 0.1); tl.fromTo(s, { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, t - 0.1); });
+      mostra("#giro", W(5, "ogni"));
+      tl.fromTo("#giro", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, W(5, "ogni"));
+      tl.to("#arco", { attr: { "stroke-dashoffset": 0 }, duration: 1.6, ease: "power1.inOut" }, W(5, "ogni") + 0.2);
+      // --- 6 · LO STICK VERO
+      tl.to("#aiuta", { autoAlpha: 0, x: -400, duration: 0.3, ease: U }, F[6][0] - 0.25);
+      mostra("#scheda1", F[6][0] - 0.15);
+      entra("#t6", F[6][0]);
+      scheda("#sch1", W(6, "il Quick") - 0.3, W(6, "meno di") - W(6, "da dieci"));
+      // --- 7 · LA DOMANDA
+      tl.to("#scheda1", { autoAlpha: 0, x: -400, duration: 0.3, ease: U }, F[7][0] - 0.25);
+      mostra("#invito", F[7][0] - 0.15);
+      entra("#t7", F[7][0]);
+      mostra("#pi1", F[7][0] + 0.9); tl.fromTo("#pi1", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 0.9);
+      mostra("#pi2", W(7, "mai") - 0.1); tl.fromTo("#pi2", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, W(7, "mai") - 0.1);
+      mostra("#dimmelo", F[7][1] - 0.3);
+      // --- 8 · IL TEST
+      chiusura(F[8][0], null, 55.5);
+      finisci();
+    </script>
+  </body>
+</html>

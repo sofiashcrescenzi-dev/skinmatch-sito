@@ -52,6 +52,18 @@
     tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, fine - 1.2);
     tl.to({}, { duration: 0.01 }, fine - 0.01);
   };
-  const finisci = () => { window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl; tl.seek(0); };
+  // window.RITMO (20/12): la voce accelerata dopo, senza rifare l'animazione. La linea del tempo resta sui tempi di prima
+  // (tempi.js e i secondi scritti a mano) e una linea esterna la fa scorrere più veloce dello stesso fattore della voce:
+  // RITMO = tempo di prima / tempo nuovo (per esempio 1,10 / 1,17). La voce parte a 0,15 s, come sempre.
+  const finisci = () => {
+    let main = tl;
+    if (window.RITMO) {
+      const D = tl.duration();
+      main = gsap.timeline({ paused: true });
+      main.to(tl, { time: V, duration: V, ease: "none" });
+      main.to(tl, { time: D, duration: (D - V) * window.RITMO, ease: "none" });
+    }
+    window.__timelines = window.__timelines || {}; window.__timelines["main"] = main; main.seek(0);
+  };
   window.K = { F, tl, E, U, M, S, rnd, el, $, NS, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci };
 })();

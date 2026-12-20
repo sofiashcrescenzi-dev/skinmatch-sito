@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · CARTA «COME SI È SCOPERTO» · L'ACIDO IALURONICO (Nanni, 20/12/2026). La serie chiesta dal PO: come si
+         è arrivati a un ingrediente, in carta, con fonti vere come per Wilson. Voce di Skinmatch (Melania), un po' più veloce.
+         Un'idea sola: dall'occhio al siero. Gancio (0-2 s): il flacone di carta, la goccia che cade, «trovato in un occhio
+         di mucca». Transizione principale: la camera entra in un elemento che ha già il colore della scena dopo (la goccia
+         → il laboratorio azzurro; il gel della beuta → l'occhio; il vetro → il brevetto; l'uovo → la tavola dell'oculista;
+         la O della tavola → la pelle; la goccia sulla pelle → la firma). Chiusura: la domanda, le mezzelune, il logo.
+         Fonti: Meyer K., Palmer J.W., «The polysaccharide of the vitreous humor», J. Biol. Chem. 1934 (Columbia University,
+         New York; il nome da hyalos, vetro, e acido uronico); Tamer T.M., «Hyaluronan and synovial joint», Interdiscip
+         Toxicol 2013 (il brevetto di Endre Balazs del 1942 come sostituto dell'albume nei prodotti da forno; il gel
+         viscoelastico nella chirurgia dell'occhio). Pezzi di carta fatti da noi con scripts/social/carta.py. */
+      .pz { position: absolute; display: block; }
+      #c0 { background: #F1E9E4; }
+      #c1 { background: #8DB8BF; }
+      #c2 { background: #8DB8BF; }
+      #c3 { background: #E3EFF1; }
+      #c4 { background: #F3E6D3; }
+      #c5 { background: #F6DDCC; }
+      #c6 { background: #2E1C15; }
+      #grana { position: absolute; inset: 0; background-image: url(assets/carta/grana.png); background-size: 256px 256px; mix-blend-mode: soft-light; opacity: 0.32; pointer-events: none; }
+      .foglio { position: absolute; }
+      .foglio > .dentro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; color: var(--cacao); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; }
+      #cap { position: absolute; left: 240px; top: 96px; width: 600px; height: 124px; color: var(--cacao); }
+      #cap .riga1 { font-family: "Inclusive Sans", sans-serif; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f4); }
+      #cap .riga2 { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 46px; letter-spacing: -0.02em; line-height: 1.05; }
+      #cap .testo { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; }
+      .nomi .dentro { font-size: 44px; letter-spacing: -0.02em; padding-left: 70px; }
+      .lettere { position: absolute; left: 0; width: 640px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; color: #1B110C; letter-spacing: 0.18em; line-height: 1; }
+      #brev .dentro { justify-content: flex-start; padding: 70px 60px; }
+      #brev small { font-family: "Inclusive Sans", sans-serif; font-size: 26px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--f4); }
+      #brev b { display: block; font-size: 86px; letter-spacing: -0.04em; line-height: 0.95; margin-top: 10px; }
+      #schedaC .dentro { padding: 0 50px 0 270px; }
+      #schedaC small { font-family: "Inclusive Sans", sans-serif; font-size: 24px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--f4); }
+      #schedaC b { display: block; font-size: 58px; letter-spacing: -0.03em; line-height: 1.0; margin: 8px 0 14px; }
+      #schedaC span { font-size: 36px; color: var(--grigio); }
+      #domandaC .dentro { font-size: 64px; letter-spacing: -0.03em; line-height: 1.02; padding: 0 56px; }
+      #domandaC small { display: block; font-family: "Inclusive Sans", sans-serif; font-size: 34px; letter-spacing: 0; margin-top: 22px; color: var(--f5); }
+      #firmaC { position: absolute; left: 120px; top: 1500px; width: 840px; }
+      #firmaC img { width: 470px; display: block; }
+      #firmaC div { font-weight: 700; font-size: 42px; margin-top: 22px; color: var(--f1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.5" data-width="1440" data-height="2560">
+      <div id="palco">
+        <div class="scena" id="c0"><div class="mondo" id="m0">
+          <div class="t" id="t0"><div class="occhiello" style="color: var(--f4)">Il tuo siero</div><div class="grande scuro"><span class="riga">Trovato in un</span><span class="riga" style="color: #4F7F88">occhio di mucca.</span></div></div>
+        </div></div>
+        <div class="scena nascosto" id="c1"><div class="mondo" id="m1"></div></div>
+        <div class="scena nascosto" id="c2"><div class="mondo" id="m2"></div></div>
+        <div class="scena nascosto" id="c3"><div class="mondo" id="m3"></div></div>
+        <div class="scena nascosto" id="c4"><div class="mondo" id="m4"></div></div>
+        <div class="scena nascosto" id="c5"><div class="mondo" id="m5">
+          <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f4)">E oggi</div><div class="medio scuro"><span class="riga">trattiene l'acqua</span><span class="riga acc3">sulla pelle.</span></div></div>
+        </div></div>
+        <div class="scena nascosto" id="c6">
+          <div id="firmaC" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div id="cta">Fai il test · Link in bio</div></div>
+        </div>
+        <div class="scena nascosto" id="tuffo"></div>
+        <div id="cap"></div>
+        <div id="grana"></div>
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script src="assets/carta.js"></script>
+    <script>window.SEME = 34;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, camera, mostra, nascondi, entra, esce } = K;
+      const $ = (s) => document.querySelector(s);
+      const pz = (par, nome, x, y, id) => { const [w, h, m] = CARTA[nome]; const im = document.createElement("img"); im.src = `assets/carta/${nome}.webp`; im.className = "pz"; if (id) im.id = id;
+        Object.assign(im.style, { left: x - m + "px", top: y - m + "px", width: w + 2 * m + "px", height: h + 2 * m + "px" }); par.appendChild(im); return im; };
+      const foglio = (par, nome, x, y, html, cls, id) => { const [w, h] = CARTA[nome]; const d = document.createElement("div"); d.className = "foglio " + (cls || ""); if (id) d.id = id;
+        Object.assign(d.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); pz(d, nome, 0, 0); const t = document.createElement("div"); t.className = "dentro"; t.innerHTML = html; d.appendChild(t); par.appendChild(d); return d; };
+      // l'istante di una parola dentro la sua frase (in proporzione ai caratteri)
+      const FR = ["L'acido ialuronico del tuo siero è stato trovato in un occhio di mucca.",
+        "New York, 1934. Karl Meyer e John Palmer studiano il gel trasparente che riempie l'occhio dei bovini.",
+        "Ci trovano una sostanza che nessuno aveva mai descritto, e le danno un nome: ialuronica, da hyalos, che in greco vuol dire vetro.",
+        "Nel 1942 arriva il primo brevetto, e non riguarda la pelle: serve a sostituire l'albume nei dolci.",
+        "Poi entra in sala operatoria, nella chirurgia degli occhi.",
+        "E oggi è nei sieri, perché trattiene l'acqua sulla pelle.",
+        "Su Skinmatch trovi i sieri all'acido ialuronico coi negozi a confronto, e il test ti dice se fanno per te.",
+        "Quale ingrediente vuoi vedere in carta la prossima volta?"];
+      const W = (i, p) => F[i][0] + (F[i][1] - F[i][0]) * FR[i].indexOf(p) / FR[i].length;
+      // il tuffo: la camera entra in (x, y) del mondo m, il colore copre, si apre la scena dopo
+      const tuffo = (m, x, y, colore, prima, dopo, t) => {
+        tl.to(m, { ...camera(26, x, y, 540, 960), duration: 0.6, ease: "power3.in" }, t - 0.55);
+        tl.set("#tuffo", { autoAlpha: 1, backgroundColor: colore, opacity: 0 }, t - 0.02);
+        tl.to("#tuffo", { opacity: 1, duration: 0.08 }, t - 0.02);
+        mostra(dopo, t + 0.06); nascondi(prima, t + 0.08); nascondi("#tuffo", t + 0.12);
+      };
+      const posa = (sel, t, da = -260) => { tl.fromTo(sel, { y: da, rotation: 8, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, t); };
+
+      // la scheda dei capitoli
+      const cap = $("#cap"); pz(cap, "capitolo", 0, 0);
+      const CAP = [["Come si è scoperto", "L'acido ialuronico"], ["New York", "1934"], ["Il primo brevetto", "1942"], ["Poi", "La sala operatoria"], ["Oggi", "Nei sieri"]];
+      CAP.forEach(([a, b], i) => { const t = document.createElement("div"); t.className = "testo"; t.id = "capT" + i; t.innerHTML = `<div class="riga1">${a}</div><div class="riga2">${b}</div>`; t.style.opacity = i ? 0 : 1; cap.appendChild(t); });
+      const capitolo = (i, t) => {
+        tl.to("#cap", { y: -40, rotation: -3, opacity: 0, duration: 0.2, ease: U }, t - 0.2);
+        tl.set("#cap .testo", { opacity: 0 }, t); tl.set("#capT" + i, { opacity: 1 }, t);
+        tl.fromTo("#cap", { y: -60, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, t);
+      };
+      tl.fromTo("#cap", { y: -60, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0.1);
+
+      // ===== 0 · IL FLACONE E LA GOCCIA =====
+      const m0 = $("#m0");
+      pz(m0, "flacone", 380, 700, "fl0");
+      pz(m0, "goccia", 475, 1430, "gc0");
+      tl.set("#m0", camera(1.08, 540, 1100, 540, 1060), 0);
+      tl.to("#m0", { ...camera(1.0, 540, 1080, 540, 1000), duration: 3.0, ease: S }, 0);
+      tl.fromTo("#fl0", { y: -120, rotation: -4 }, { y: 0, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 0);
+      tl.fromTo("#gc0", { y: -140, scaleY: 0.6, scaleX: 0.8, opacity: 0, transformOrigin: "50% 0%" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, duration: 0.6, ease: "bounce.out" }, 0.4);
+      tl.to("#gc0", { scaleX: 1.06, scaleY: 0.95, duration: 0.5, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 100%" }, 1.1);
+      tuffo("#m0", 540, 1545, "#8DB8BF", "#c0", "#c1", F[1][0]);
+
+      // ===== 1 · NEW YORK, 1934: il laboratorio =====
+      capitolo(1, F[1][0] + 0.1);
+      const m1 = $("#m1");
+      pz(m1, "finestra", 260, 300, "fin");
+      pz(m1, "banco", -50, 1380);
+      pz(m1, "beuta", 640, 1010, "beu");
+      foglio(m1, "cartellino", 90, 1080, "Karl Meyer", "nomi", "n1");
+      foglio(m1, "cartellino", 150, 1220, "John Palmer", "nomi", "n2");
+      tl.fromTo("#m1", camera(1.2, 540, 900, 540, 960), { ...camera(1.0, 540, 960), duration: 1.6, ease: E }, F[1][0] + 0.06);
+      posa("#beu", F[1][0] + 0.4);
+      posa("#n1", W(1, "Karl") - 0.1); posa("#n2", W(1, "John") - 0.1);
+      tl.to("#n1, #n2", { rotation: (i) => (i ? 3 : -3), duration: 0.8, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 0%" }, W(1, "John") + 0.4);
+      tl.to("#beu", { rotation: -4, duration: 0.35, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 100%" }, W(1, "gel"));
+      tl.to("#m1", { ...camera(1.25, 780, 1250, 540, 1100), duration: 1.6, ease: M }, W(1, "gel"));
+      // la camera entra nel gel della beuta, che ha già l'azzurro dell'occhio
+      tuffo("#m1", 780, 1330, "#8DB8BF", "#c1", "#c2", W(1, "l'occhio") + 0.15);
+
+      // ===== 2 · L'OCCHIO: la sostanza, il nome, il vetro =====
+      const m2 = $("#m2");
+      pz(m2, "testa", -110, 470);
+      pz(m2, "occhio", 90, 640, "occ");
+      pz(m2, "palpebra", 50, 520, "palp");
+      foglio(m2, "cartellino", 380, 1300, "ialuronica", "nomi", "nome");
+      foglio(m2, "vetro", 560, 1240, "<div style='font-size:76px;letter-spacing:-0.02em'>hyalos</div><div style='font-family:Inclusive Sans;font-size:40px;font-weight:600;color:#4F7F88'>in greco: vetro</div>", "", "vet");
+      gsap.set("#nome, #vet", { opacity: 0 });
+      const T2 = W(1, "l'occhio") + 0.25;
+      tl.fromTo("#m2", camera(1.3, 540, 930, 540, 960), { ...camera(1.0, 540, 1000), duration: 1.4, ease: E }, T2);
+      tl.fromTo("#palp", { scaleY: 1 }, { scaleY: -1.6, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.in", transformOrigin: "50% 100%" }, T2 + 1.6);
+      tl.to("#occ", { scale: 1.04, duration: 0.6, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, W(2, "sostanza"));
+      posa("#nome", W(2, "ialuronica") - 0.15);
+      tl.to("#m2", { ...camera(0.92, 600, 1150, 540, 1000), duration: 1.2, ease: M }, W(2, "hyalos") - 0.4);
+      posa("#vet", W(2, "hyalos") - 0.1, -500);
+      tl.to("#vet", { rotation: 3, duration: 0.7, yoyo: true, repeat: 1, ease: S }, W(2, "vetro"));
+      // la camera entra nel vetro
+      tuffo("#m2", 780, 1520, "#E3EFF1", "#c2", "#c3", F[3][0]);
+
+      // ===== 3 · IL BREVETTO DEL 1942: i dolci =====
+      capitolo(2, F[3][0] + 0.1);
+      const m3 = $("#m3");
+      foglio(m3, "brevetto", 90, 380, "<small>Brevetto · 1942</small><b>Al posto<br/>dell'albume,<br/>nei dolci.</b>", "", "brev");
+      pz(m3, "timbro", 560, 900, "tim");
+      pz(m3, "torta", 420, 1260, "tor");
+      pz(m3, "uovo", 110, 1400, "uovo");
+      gsap.set("#tim, #tor, #uovo", { opacity: 0 });
+      tl.fromTo("#m3", camera(1.2, 540, 900, 540, 960), { ...camera(1.0, 540, 960), duration: 1.2, ease: E }, F[3][0] + 0.06);
+      tl.fromTo("#brev", { rotation: -8, y: 60 }, { rotation: -3, y: 0, duration: 0.6, ease: "back.out(1.6)" }, F[3][0] + 0.1);
+      tl.fromTo("#tim", { scale: 2.2, opacity: 0, rotation: -30 }, { scale: 1, opacity: 0.92, rotation: -12, duration: 0.3, ease: "power3.in" }, W(3, "brevetto"));
+      posa("#tor", W(3, "pelle") - 0.2, -600);
+      posa("#uovo", W(3, "albume") - 0.25, -600);
+      tl.to("#uovo", { rotation: 10, duration: 0.12, yoyo: true, repeat: 5, ease: S, transformOrigin: "50% 100%" }, W(3, "albume") + 0.3);
+      tl.to("#tor", { scaleY: 1.04, duration: 0.3, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 100%" }, W(3, "dolci"));
+      // la camera entra nell'uovo
+      tuffo("#m3", 230, 1550, "#F3E6D3", "#c3", "#c4", F[4][0]);
+
+      // ===== 4 · LA SALA OPERATORIA: la tavola dell'oculista =====
+      capitolo(3, F[4][0] + 0.1);
+      const m4 = $("#m4");
+      const tv = foglio(m4, "tavola", 220, 360, "", "", "tav");
+      [["E", 230, 40], ["F P", 140, 300], ["T O Z", 100, 470], ["L P E D", 72, 610], ["P E C F D", 54, 715], ["E D F C Z P", 40, 800], ["F E L O P Z D", 30, 870]].forEach(([s, f, y], i) => {
+        const d = document.createElement("div"); d.className = "lettere riga" + i; d.textContent = s; Object.assign(d.style, { top: y + "px", fontSize: f + "px" }); tv.appendChild(d); });
+      gsap.set("#tav .lettere", { opacity: 0 });
+      tl.fromTo("#m4", camera(1.2, 540, 900, 540, 960), { ...camera(1.0, 540, 960), duration: 1.0, ease: E }, F[4][0] + 0.06);
+      tl.fromTo("#tav .lettere", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.16 }, F[4][0] + 0.3);
+      tl.to("#m4", { ...camera(1.5, 540, 880, 540, 900), duration: 1.4, ease: M }, W(4, "chirurgia") - 0.3);
+      // la camera entra nella O, dentro c'è già il rosa della pelle
+      tuffo("#m4", 540, 360 + 470 + 52, "#F6DDCC", "#c4", "#c5", F[5][0]);
+
+      // ===== 5 · OGGI, NEI SIERI: la pelle che trattiene l'acqua =====
+      capitolo(4, F[5][0] + 0.1);
+      const m5 = $("#m5");
+      pz(m5, "pelle", -60, 1180);
+      pz(m5, "flacone", 650, 420, "fl5");
+      pz(m5, "goccia", 745, 1040, "gc5");
+      const gx = [120, 260, 400, 560, 700, 850];
+      gx.forEach((x, i) => pz(m5, "goccina", x, 1090 - (i % 2) * 20, "gn" + i));
+      gsap.set("[id^=gn], #gc5", { opacity: 0 });
+      tl.fromTo("#m5", camera(1.2, 540, 1100, 540, 960), { ...camera(1.0, 540, 960), duration: 1.0, ease: E }, F[5][0] + 0.06);
+      tl.fromTo("#fl5", { y: -500 }, { y: 0, duration: 0.5, ease: "back.out(1.5)" }, F[5][0] + 0.1);
+      entra("#t5", W(5, "sieri") - 0.1);
+      tl.fromTo("#gc5", { y: -380, opacity: 1 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.in" }, W(5, "sieri"));
+      tl.to("#gc5", { scaleY: 0.4, scaleX: 1.6, opacity: 0, duration: 0.25, ease: E, transformOrigin: "50% 100%" }, W(5, "sieri") + 0.45);
+      tl.fromTo("[id^=gn]", { scale: 0, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.5)", stagger: 0.08 }, W(5, "trattiene") - 0.1);
+      tl.to("[id^=gn]", { y: -12, duration: 0.3, yoyo: true, repeat: 3, ease: S, stagger: 0.05 }, W(5, "acqua"));
+
+      // ===== 6 · SKINMATCH: la scheda del catalogo, il test; 7 · la domanda e la firma =====
+      tl.to("#cap", { autoAlpha: 0, y: -60, duration: 0.3, ease: U }, F[6][0] - 0.2);
+      const c6 = $("#c6");
+      foglio(c6, "scheda", 120, 230, "<small>Su Skinmatch</small><b>Sieri all'acido ialuronico</b><span>coi negozi a confronto</span>", "", "schedaC");
+      pz($("#schedaC"), "goccia", 95, 60, "gcS");
+      foglio(c6, "domanda", 120, 800, "Quale ingrediente vuoi vedere in carta?<small>Dimmelo nei commenti ↓</small>", "", "domandaC");
+      pz(c6, "lunaS", 760, 1250, "lS"); pz(c6, "lunaD", 860, 1230, "lD");
+      for (let i = 0; i < 6; i++) pz(c6, "tono" + i, 120 + i * 142, 1720, "tn" + i);
+      gsap.set("#domandaC, #lS, #lD, [id^=tn]", { opacity: 0 });
+      gsap.set("#lS, #lD", { scale: 0.55, transformOrigin: "50% 50%" });
+      tuffo("#m5", 785, 1130, "#2E1C15", "#c5", "#c6", F[6][0]);
+      tl.fromTo("#schedaC", { y: 900, rotation: 6 }, { y: 0, rotation: -2, duration: 0.6, ease: E }, F[6][0] + 0.1);
+      tl.to("#schedaC", { rotation: 1, duration: 1.2, yoyo: true, repeat: 1, ease: S }, F[6][0] + 1.0);
+      tl.to("#schedaC", { y: -60, duration: 0.5, ease: M }, F[7][0] - 0.3);
+      tl.fromTo("#domandaC", { y: 600, rotation: -6, opacity: 1 }, { y: 0, rotation: 1.5, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, F[7][0] - 0.1);
+      tl.fromTo("#lS", { x: -500, rotation: -60, opacity: 1 }, { x: 0, rotation: 0, opacity: 1, duration: 0.8, ease: "back.out(1.6)" }, W(6, "test") - 0.2);
+      tl.fromTo("#lD", { x: 500, rotation: 60, opacity: 1 }, { x: 0, rotation: 0, opacity: 1, duration: 0.8, ease: "back.out(1.6)" }, W(6, "test") - 0.1);
+      tl.fromTo("[id^=tn]", { y: 300, rotation: 20, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.09 }, F[7][0] + 0.8);
+      mostra("#firmaC", F[7][0] + 1.4);
+      tl.fromTo("#firmaC", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, F[7][0] + 1.4);
+      tl.to("#lS, #lD", { rotation: (i) => (i ? 8 : -8), duration: 1.2, yoyo: true, repeat: 1, ease: S }, F[7][0] + 1.6);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 46.8);
+      tl.to({}, { duration: 0.01 }, 48.49);
+      K.finisci();
+    </script>
+  </body>
+</html>

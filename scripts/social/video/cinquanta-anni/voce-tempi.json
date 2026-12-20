@@ -1,52 +1,52 @@
 {
- "durata": 48.373,
- "tempo": 1.1,
+ "durata": 45.481,
+ "tempo": 1.17,
  "pausa": 0.25,
  "frasi": [
   {
    "testo": "[excited] A cinquant'anni non ti servono più prodotti. Te ne servono di diversi.",
    "s": 0.0,
-   "e": 4.0
+   "e": 3.761
   },
   {
    "testo": "Con la menopausa calano gli estrogeni: meno sebo e meno collagene. La pelle diventa più secca, più sottile, meno compatta.",
-   "s": 4.145,
-   "e": 11.782
+   "s": 3.897,
+   "e": 11.077
   },
   {
    "testo": "Allora cosa lasci andare: gli scrub coi granuli, gli acidi forti tutte le sere, i detergenti con tanta schiuma.",
-   "s": 11.927,
-   "e": 18.473
+   "s": 11.214,
+   "e": 17.368
   },
   {
    "testo": "[excited] Cosa entra: la mattina una crema più ricca, con le ceramidi, e la protezione cinquanta, anche d'inverno.",
-   "s": 18.736,
-   "e": 25.173
+   "s": 17.615,
+   "e": 23.667
   },
   {
    "testo": "La sera un retinoide, a sere alterne, partendo da una forma delicata.",
-   "s": 25.366,
-   "e": 29.755
+   "s": 23.849,
+   "e": 27.974
   },
   {
    "testo": "Il siero con retinolo di CeraVe ha anche le ceramidi: da quindici e quindici a ventuno e ottantatré.",
-   "s": 29.948,
-   "e": 35.864
+   "s": 28.156,
+   "e": 33.718
   },
   {
    "testo": "E la crema per la menopausa? Non è indispensabile. Conta che sia ricca, e senza profumi forti.",
-   "s": 36.118,
-   "e": 41.755
+   "s": 33.957,
+   "e": 39.256
   },
   {
    "testo": "Tu cosa hai già tolto dalla mensola?",
-   "s": 41.973,
-   "e": 44.082
+   "s": 39.462,
+   "e": 41.444
   },
   {
    "testo": "Il test di Skinmatch chiede anche dell'età e della menopausa: link in bio.",
-   "s": 44.203,
-   "e": 48.373
+   "s": 41.558,
+   "e": 45.479
   }
  ]
 }

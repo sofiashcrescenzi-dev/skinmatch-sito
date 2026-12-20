@@ -1,47 +1,47 @@
 {
- "durata": 47.22,
- "tempo": 1.1,
+ "durata": 44.406,
+ "tempo": 1.17,
  "pausa": 0.25,
  "frasi": [
   {
    "testo": "[excited] Una crema al quaranta per cento di urea non idrata quattro volte di più. Fa un altro lavoro.",
    "s": 0.0,
-   "e": 5.818
+   "e": 5.47
   },
   {
    "testo": "Fino al dieci per cento, l'urea richiama l'acqua e la trattiene. La fa anche la tua pelle, per questo.",
-   "s": 5.855,
-   "e": 11.345
+   "s": 5.504,
+   "e": 10.667
   },
   {
    "testo": "Sopra il dieci cambia mestiere: scioglie i legami fra le cellule morte, e la pelle spessa si ammorbidisce.",
-   "s": 11.6,
-   "e": 18.109
+   "s": 10.906,
+   "e": 17.026
   },
   {
    "testo": "[excited] Quindi: sul viso intorno al cinque. Il dieci su braccia e gambe ruvide. Il venti su mani e gomiti. Il trenta e il quaranta solo su talloni e calli.",
-   "s": 18.373,
-   "e": 28.045
+   "s": 17.274,
+   "e": 26.368
   },
   {
    "testo": "L'Ureadin Ultra30 di ISDIN parte da quattordici e sessantasei. Nel negozio più caro, sedici e venti.",
-   "s": 28.309,
-   "e": 35.145
+   "s": 26.615,
+   "e": 33.043
   },
   {
    "testo": "E se l'etichetta non lo dice? Se l'urea è seconda, subito dopo l'acqua, di solito è dal dieci in su.",
-   "s": 35.182,
-   "e": 41.327
+   "s": 33.077,
+   "e": 38.855
   },
   {
    "testo": "Tu dove la metti?",
-   "s": 41.352,
-   "e": 42.491
+   "s": 38.878,
+   "e": 39.949
   },
   {
    "testo": "Che pelle hai, e cosa le serve, te lo dice il test di Skinmatch: link in bio.",
-   "s": 42.509,
-   "e": 47.218
+   "s": 39.966,
+   "e": 44.393
   }
  ]
 }

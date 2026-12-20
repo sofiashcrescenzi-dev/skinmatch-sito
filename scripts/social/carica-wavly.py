@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """METTE UN VIDEO DI SKINMATCH NELLO SPAZIO SKINMATCH DI WAVLY, «DA APPROVARE» (Nanni, 19/12/2026). Solo strumenti di Skinmatch.
 
-  python3 scripts/social/carica-wavly.py scripts/social/video/<cartella>/coda.json [--prova]
+  python3 scripts/social/carica-wavly.py scripts/social/video/<cartella>/coda.json [--prova] [--solo-file]
 
 Il presidente, 13/12: i video di Skinmatch stanno anche nello spazio skinmatch di Wavly come «da approvare», non solo
 nella To do list dell'admin. Legge lo stesso coda.json di metti-in-coda.py (post.id, titolo, didascalie, hashtag, alt,
@@ -61,6 +61,11 @@ sql = [
     "miniatura=excluded.miniatura, aggiornato=excluded.aggiornato, aggiornato_da='nanni';",
     f"INSERT INTO storico (post_id, azione, prima, dopo, chi, il) VALUES ({sq(P['id'])}, 'creato', NULL, 'da_approvare', 'nanni', {sq(ora)});",
 ]
+# --solo-file (20/12): il video rifatto (per esempio la voce più veloce) sostituisce solo file, copertina e miniatura;
+# stato, data, testi e storico restano come sono
+if '--solo-file' in sys.argv:
+    sql = [f"UPDATE post SET file={sq(json.dumps([url['video.mp4']]))}, copertina={sq(url['wavly-copertina.jpg'])}, miniatura={sq(url['wavly-mini.jpg'])}, "
+           f"aggiornato={sq(ora)}, aggiornato_da='nanni' WHERE id={sq(P['id'])};"]
 if PROVA:
     print('\n'.join(s[:300] for s in sql))
 else:

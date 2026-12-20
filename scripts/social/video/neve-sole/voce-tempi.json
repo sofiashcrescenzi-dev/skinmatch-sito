@@ -1,0 +1,52 @@
+{
+ "durata": 53.725,
+ "tempo": 1.1,
+ "pausa": 0.25,
+ "frasi": [
+  {
+   "testo": "[excited] Sulla neve il sole ti arriva due volte.",
+   "s": 0.0,
+   "e": 2.873
+  },
+  {
+   "testo": "Una volta dall'alto, e una da sotto: la neve fresca rimanda indietro fino all'ottanta per cento dei raggi UV.",
+   "s": 2.973,
+   "e": 10.182
+  },
+  {
+   "testo": "E più sali, più ne arrivano: circa il dieci per cento in più ogni mille metri.",
+   "s": 10.445,
+   "e": 15.573
+  },
+  {
+   "testo": "Per questo in montagna ci si scotta dove non te lo aspetti: sotto il naso, sotto il mento, le orecchie, le labbra.",
+   "s": 15.755,
+   "e": 23.5
+  },
+  {
+   "testo": "E il freddo inganna: i raggi UV non scaldano, quindi non li senti arrivare.",
+   "s": 23.764,
+   "e": 28.236
+  },
+  {
+   "testo": "[excited] Cosa fare: protezione cinquanta su tutto il viso, anche nelle zone di sotto, e rimettila ogni due ore.",
+   "s": 28.5,
+   "e": 35.336
+  },
+  {
+   "testo": "In tasca sta bene uno stick: il Quick Sunstick di Abib è SPF cinquanta, da dieci euro e novantacinque, meno di cinquanta centesimi al grammo.",
+   "s": 35.555,
+   "e": 45.082
+  },
+  {
+   "testo": "Tu sotto il mento lo metti, o non ci avevi mai pensato?",
+   "s": 45.345,
+   "e": 48.764
+  },
+  {
+   "testo": "Che pelle hai, e che solare le serve, te lo dice il test di Skinmatch.",
+   "s": 48.927,
+   "e": 53.709
+  }
+ ]
+}

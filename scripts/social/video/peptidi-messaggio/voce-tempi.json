@@ -1,47 +1,47 @@
 {
- "durata": 49.685,
- "tempo": 1.1,
+ "durata": 46.716,
+ "tempo": 1.17,
  "pausa": 0.25,
  "frasi": [
   {
    "testo": "[excited] Nessuna crema fa l'effetto botox. Nemmeno quella coi peptidi.",
    "s": 0.0,
-   "e": 4.145
+   "e": 3.897
   },
   {
    "testo": "I peptidi sono pezzi corti delle proteine della pelle, come il collagene. Spalmati, fanno da messaggeri.",
-   "s": 4.182,
-   "e": 10.618
+   "s": 3.932,
+   "e": 9.983
   },
   {
    "testo": "Alcuni chiedono alle cellule più collagene. Altri frenano, di poco, i muscoli delle espressioni: quello che spalmi non arriva al muscolo come un'iniezione.",
-   "s": 10.666,
-   "e": 20.073
+   "s": 10.028,
+   "e": 18.872
   },
   {
    "testo": "[excited] Lo studio più citato: novantatré donne, dodici settimane, il peptide su metà viso. Su quella metà, le linee sottili si erano ridotte.",
-   "s": 20.218,
-   "e": 28.364
+   "s": 19.009,
+   "e": 26.667
   },
   {
    "testo": "Le rughe profonde non le riempiono. Però irritano poco: sono l'alternativa per chi il retinolo non lo tollera.",
-   "s": 28.461,
-   "e": 34.764
+   "s": 26.758,
+   "e": 32.684
   },
   {
    "testo": "Nell'INCI cerca la parola peptide. Il siero al tè nero di Pyunkang Yul ne ha: ventitré euro e novantadue.",
-   "s": 34.909,
-   "e": 41.891
+   "s": 32.821,
+   "e": 39.385
   },
   {
    "testo": "Tu il retinolo lo tolleri, o ti fa arrossare?",
-   "s": 41.915,
-   "e": 44.727
+   "s": 39.408,
+   "e": 42.051
   },
   {
    "testo": "Se ti servono i peptidi o il retinolo te lo dice il test di Skinmatch: link in bio.",
-   "s": 44.775,
-   "e": 49.673
+   "s": 42.097,
+   "e": 46.701
   }
  ]
 }

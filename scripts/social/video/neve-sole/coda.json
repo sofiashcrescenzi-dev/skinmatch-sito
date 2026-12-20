@@ -1,0 +1,31 @@
+{
+ "post": {
+  "id": "skinmatch-2027-giro-neve-sole",
+  "data": "",
+  "ora": "",
+  "tipo": "video",
+  "titolo": "Sulla neve il sole ti arriva due volte",
+  "slug": "neve-sole",
+  "pagina": "/catalogo/solari",
+  "didascalie": {
+   "instagram": "Sulla neve il sole ti arriva due volte ☀️❄️ Una dall'alto e una da sotto: la neve fresca rimanda indietro fino all'80% dei raggi UV. E più sali, più ne arrivano: circa il 10% in più ogni 1000 metri ⛰️\n\nPer questo in montagna ci si scotta dove non te lo aspetti 👇\n👃 sotto il naso\n🧔 sotto il mento\n👂 le orecchie\n👄 le labbra\n\nE il freddo inganna: i raggi UV non scaldano, quindi non li senti arrivare 🥶\n\nCosa fare: protezione 50 su tutto il viso, anche nelle zone di sotto, e rimettila ogni due ore ⏱️ In tasca sta bene uno stick: il Quick Sunstick di Abib è SPF 50, da 10,95 €, meno di 50 centesimi al grammo.\n\nTu sotto il mento lo metti, o non ci avevi mai pensato? 👇 Che pelle hai e che solare le serve te lo dice il test di Skinmatch (link in bio) 🌗\n\n#skincare #skincareroutine #skincaretips #skincareitalia #skinmatch",
+   "tiktok": "Sulla neve il sole ti arriva due volte ☀️❄️ La neve fresca rimanda fino all'80% dei raggi UV: ci si scotta sotto il naso e sotto il mento 👇 #skincare #skincareroutine #skincaretips #skincareitalia #skinmatch",
+   "youtube_titolo": "Sulla neve il sole arriva due volte: dove ci si scotta in montagna ❄️☀️",
+   "youtube_descrizione": "La neve fresca rimanda indietro fino all'80% dei raggi UV, e ogni 1000 metri di altitudine ne arriva circa il 10% in più. Per questo in montagna ci si scotta sotto il naso, sotto il mento, sulle orecchie e sulle labbra. I raggi UV non scaldano: il freddo inganna. Protezione 50 su tutto il viso, anche nelle zone di sotto, da rimettere ogni due ore. Abib Quick Sunstick SPF 50: da 10,95 €, meno di 50 centesimi al grammo. Il test su skinmatch.it.\n\nFonti: OMS, Global Solar UV Index; OMS, Ultraviolet radiation.\n\n#skincare #skincareroutine #skincaretips #skincareitalia #skinmatch"
+  },
+  "hashtag": "#skincare #skincareroutine #skincaretips #skincareitalia #skinmatch",
+  "alt": "Una montagna disegnata con la neve, il sole giallo e tre raggi che scendono sulla neve e risalgono, coi cartelli «dall'alto» e «da sotto» e «fino all'80%». Un righello con 1000, 2000 e 3000 metri e +10%, +20%, +30%, il sole che cresce. La camera entra nel sole: un viso a linee su fondo giallo, i raggi bianchi che salgono da sotto e accendono sotto il naso, sotto il mento, le orecchie e le labbra. Un termometro a -5° accanto al quadrante dei raggi UV con l'ago sul rosso, «non li senti». Cosa fare in tre punti col cerchio delle due ore. La scheda dello stick Abib col prezzo e il prezzo al grammo. La domanda, il test, il logo.",
+  "note": "Nanni, 20/12/2026. Il video sul sole chiesto dal PO («fai anche qualcosa sul sole»), al livello dei dieci. HyperFrames a 1440×2560, voce di Skinmatch più veloce (velocità 1,07 e ritmo ×1,10, come chiesto il 20/12). Solo i fatti dell'OMS e il prodotto col prezzo vero, niente promesse. Prezzo riletto oggi su skinmatch.it, senza date. Musica (la mette il PO nell'app, bassa sotto la voce): Ok I Like It (Milky Chance), leggero. Il giorno lo decide il PO.\n\nFonti: OMS, Global Solar UV Index (2002): la neve fresca rimanda fino all'80% dei raggi UV; +10-12% ogni 1000 m. OMS, Ultraviolet radiation: protezione ad ampio spettro, da rimettere ogni 2 ore.",
+  "musica": "Ok I Like It (Milky Chance), leggero",
+  "sofia": [
+   "La neve fresca rimanda fino all'80% dei raggi UV (OMS).",
+   "Ogni 1000 metri di altitudine circa il 10% di raggi UV in più (OMS).",
+   "In montagna ci si scotta sotto il naso, sotto il mento, sulle orecchie e sulle labbra.",
+   "I raggi UV non scaldano: il freddo inganna.",
+   "Protezione 50 su tutto il viso, anche sotto, da rimettere ogni due ore."
+  ]
+ },
+ "cartella": "2027-giro-neve-sole",
+ "video": "scripts/social/video/neve-sole/video.mp4",
+ "copertina_s": 1.2
+}
