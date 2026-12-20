@@ -1,0 +1,57 @@
+{
+ "durata": 53.601,
+ "tempo": 1.1,
+ "pausa": 0.25,
+ "frasi": [
+  {
+   "testo": "[excited] Lo shampoo antiforfora sbagliato può peggiorarla. Perché le forfore sono due.",
+   "s": 0.0,
+   "e": 4.655
+  },
+  {
+   "testo": "La secca: scaglie bianche e piccole, che cadono sulle spalle. La cute tira e prude.",
+   "s": 4.825,
+   "e": 10.909
+  },
+  {
+   "testo": "La grassa: scaglie più grandi, giallastre, che restano attaccate. E le radici si ungono in un giorno o due.",
+   "s": 10.934,
+   "e": 17.6
+  },
+  {
+   "testo": "Lì sotto c'è un lievito che si nutre di sebo. Quando il sebo è tanto, si moltiplica, e la cute si stacca in scaglie.",
+   "s": 17.855,
+   "e": 24.8
+  },
+  {
+   "testo": "[excited] Per la secca, uno shampoo delicato che non sgrassa. Per la grassa, uno con un attivo contro il lievito, come il piroctone olamina.",
+   "s": 25.018,
+   "e": 32.8
+  },
+  {
+   "testo": "Il Kerium DS di La Roche-Posay è per la grassa: ventun euro e ottanta, undici centesimi al millilitro.",
+   "s": 32.873,
+   "e": 38.764
+  },
+  {
+   "testo": "Si massaggia sulla cute, non sulle lunghezze, e si lascia agire qualche minuto.",
+   "s": 38.812,
+   "e": 43.2
+  },
+  {
+   "testo": "La tua è bianca sulle spalle, o gialla e attaccata?",
+   "s": 43.273,
+   "e": 46.691
+  },
+  {
+   "testo": "Quale hai te lo dice il test di cute e capelli di Skinmatch: link in bio.",
+   "s": 46.764,
+   "e": 50.909
+  },
+  {
+   "testo": "Se dopo un mese non migliora, senti un dermatologo.",
+   "s": 50.982,
+   "e": 53.6
+  }
+ ]
+}

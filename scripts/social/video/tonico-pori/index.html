@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «IL TONICO NON CHIUDE I PORI: TRE MESTIERI» (Nanni, 20/12/2026). Giro dei dieci.
+         Testi dalle guide della Rivista sui pori e sul tonico. Prezzi del Vinopure letti oggi sulla scheda viva (400 ml, con
+         acido salicilico), senza date. Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: il poro non è una porta. Gancio (0-2 s): il poro in sezione con la saracinesca che si chiude, e la
+         saracinesca che cade. Poi l'acqua calda e fredda che non cambia la misura, il tonico con l'alcol che secca.
+         Transizione principale: la camera entra nell'ultima goccia, che ha già il colore della scena dell'acqua; la goccia
+         porta l'attivo e si divide in tre tessere (idrata, esfolia, calma); la prima tessera si allarga fino a diventare la
+         scena, le altre due arrivano come carte sfogliate. Poi il Vinopure, «del secondo tipo», la domanda, il test. */
+      #poro { background: var(--velo); }
+      #acqua { background: var(--acqua); }
+      #invito { background: var(--velo); }
+      #vino { background: var(--velo); }
+      .tessera { position: absolute; width: 300px; height: 440px; border-radius: 34px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 46px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 58px; letter-spacing: -0.02em; color: var(--cacao); box-shadow: 0 24px 50px rgba(46,28,21,.22); overflow: hidden; }
+      .tessera svg { position: absolute; left: 60px; top: 50px; width: 180px; height: 180px; }
+      .tessera small { position: absolute; left: 30px; top: 22px; font-family: "Inclusive Sans", sans-serif; font-size: 28px; font-weight: 700; color: rgba(46,28,21,.55); }
+      .lavoro { position: absolute; inset: 0; border-radius: 0; }
+      .chip { position: absolute; padding: 14px 30px 18px; border-radius: 40px; background: var(--latte); color: var(--cacao); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 48px;
+        white-space: nowrap; box-shadow: 0 10px 26px rgba(46,28,21,.18); }
+      .quando { position: absolute; left: 120px; top: 1660px; display: flex; align-items: center; gap: 26px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 54px; color: var(--cacao); }
+      .quando svg { position: static; width: 110px; height: 110px; }
+      #sette { display: flex; gap: 14px; }
+      #sette i { width: 54px; height: 54px; border-radius: 50%; border: 6px solid var(--cacao); }
+      #sette i.si { background: var(--cacao); }
+      #misura { position: absolute; left: 330px; top: 1060px; width: 420px; height: 80px; }
+      .mini { position: absolute; top: 560px; width: 250px; height: 150px; border-radius: 24px; display: grid; place-items: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; color: var(--cacao);
+        box-shadow: 0 12px 30px rgba(46,28,21,.18); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51.3" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0-2 · IL PORO IN SEZIONE -->
+      <div class="scena" id="poro">
+        <div class="mondo" id="mporo">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect x="-2000" y="-2000" width="5080" height="5920" fill="#F1E9E4" />
+            <path id="pelle" d="M-600 900 L 420 900 C 470 900, 490 960, 505 1060 L 520 1500 L 560 1500 L 575 1060 C 590 960, 610 900, 660 900 L 1680 900 L 1680 2400 L -600 2400 Z" fill="#EBC3A6" />
+            <rect x="-600" y="1180" width="2280" height="1300" fill="#D29E78" />
+            <path d="M505 1060 L 520 1500 L 560 1500 L 575 1060 C 590 960, 610 900, 660 900 L 640 900 C 600 900, 580 960, 566 1060 L 552 1490 L 528 1490 L 514 1060 C 500 960, 480 900, 440 900 L 420 900 C 470 900, 490 960, 505 1060 Z" fill="#F6DDCC" opacity="0" />
+            <path d="M520 1500 L 520 1700 M560 1500 L 560 1700" stroke="#A8714E" stroke-width="10" />
+            <ellipse cx="620" cy="1360" rx="70" ry="50" fill="#EECB82" stroke="#B98E55" stroke-width="5" />
+            <path d="M540 1640 C 530 1300, 540 1000, 548 760" stroke="#4A2C1F" stroke-width="12" stroke-linecap="round" fill="none" />
+            <g id="cellule" fill="#F6DDCC" stroke="#D9B39A" stroke-width="3"></g>
+            <g id="gocceTF"></g>
+            <g id="vapore"></g>
+            <g id="secco" fill="none" stroke="#A8714E" stroke-width="6" stroke-linecap="round"></g>
+            <g id="ultima" transform="translate(760 830)"><path d="M0 -50 C 18 -24, 34 -8, 34 12 A 34 34 0 0 1 -34 12 C -34 -8, -18 -24, 0 -50 Z" fill="#CFE3E6" stroke="#8DB8BF" stroke-width="5" /></g>
+          </svg>
+        </div>
+        <!-- la saracinesca del mito -->
+        <svg id="saracinesca" class="nascosto" style="left: 330px; top: 900px; width: 420px; height: 360px" viewBox="0 0 420 360">
+          <rect x="0" y="0" width="420" height="40" rx="12" fill="#4A2C1F" />
+          <g id="doghe"><rect x="10" y="40" width="400" height="300" fill="#B9A79B" /><g stroke="#8F7E73" stroke-width="6"></g></g>
+        </svg>
+        <svg id="ics" class="nascosto" style="left: 340px; top: 880px; width: 400px; height: 400px" viewBox="0 0 400 400"><path d="M60 60 L340 340 M340 60 L60 340" stroke="#C2452D" stroke-width="40" stroke-linecap="round" pathLength="1" /></svg>
+        <svg id="misura" class="nascosto" viewBox="0 0 420 80"><path d="M10 40 H410 M10 10 V70 M410 10 V70" stroke="#2E1C15" stroke-width="6" fill="none" /><path d="M10 40 l24 -16 v32 z M410 40 l-24 -16 v32 z" fill="#2E1C15" /></svg>
+        <div class="cartello scuro nascosto" id="cUguale" style="left: 400px; top: 1180px">stessa misura</div>
+        <div class="cartello nascosto" id="cCalda" style="left: 120px; top: 700px; background: #E07B62; color: var(--latte)">calda</div>
+        <div class="cartello nascosto" id="cFredda" style="left: 780px; top: 700px; background: var(--acqua2); color: var(--latte)">fredda</div>
+        <svg id="flacone" class="nascosto" style="left: 640px; top: 600px; width: 260px; height: 420px" viewBox="0 0 260 420">
+          <rect x="95" y="0" width="70" height="60" rx="10" fill="#4A2C1F" /><rect x="40" y="56" width="180" height="350" rx="34" fill="#FAF6F4" stroke="#B9A79B" stroke-width="6" />
+          <text x="130" y="250" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="52" fill="#C2452D">alcol</text>
+        </svg>
+        <div class="t" id="t0"><div class="grande scuro"><span class="riga">Il tonico</span><span class="riga">non chiude</span><span class="riga" style="color: var(--no)">i pori.</span></div></div>
+        <div class="t nascosto" id="t1"><div class="medio scuro"><span class="riga">Non hanno muscoli.</span><span class="riga acc2">Non si aprono, non si chiudono.</span></div></div>
+        <div class="t nascosto" id="t2"><div class="medio scuro"><span class="riga">Pelle che tira?</span><span class="riga acc2">È pelle che si secca.</span></div></div>
+      </div>
+      <div class="scena nascosto" id="tuffo" style="background: var(--acqua)"></div>
+
+      <!-- 3 · UN'ACQUA CHE PORTA UN ATTIVO -->
+      <div class="scena nascosto" id="acqua">
+        <svg id="goccia" style="left: 340px; top: 640px; width: 400px; height: 500px" viewBox="0 0 400 500"><path d="M200 10 C 260 110, 360 200, 360 320 A 160 160 0 0 1 40 320 C 40 200, 140 110, 200 10 Z" fill="#FAF6F4" opacity="0.65" stroke="#8DB8BF" stroke-width="8" /></svg>
+        <div class="chip nascosto" id="cAttivo" style="left: 410px; top: 920px; background: var(--cacao); color: var(--latte)">attivo</div>
+        <div class="t nascosto" id="t3"><div class="occhiello" style="color: var(--f5)">Il tonico di oggi</div><div class="medio scuro"><span class="riga">Un'acqua</span><span class="riga acc3">che porta un attivo.</span></div></div>
+        <div class="tessera nascosto" id="k1" style="left: 75px; top: 1240px; background: var(--acqua2)"><small>1</small>
+          <svg viewBox="0 0 180 180"><path d="M90 20 C 116 60, 140 86, 140 116 A 50 50 0 0 1 40 116 C 40 86, 64 60, 90 20 Z" fill="#FAF6F4" /></svg>idrata</div>
+        <div class="tessera nascosto" id="k2" style="left: 390px; top: 1240px; background: var(--sebo)"><small>2</small>
+          <svg viewBox="0 0 180 180"><rect x="30" y="100" width="120" height="44" rx="12" fill="#FAF6F4" /><rect x="40" y="46" width="100" height="40" rx="12" fill="#FAF6F4" opacity="0.7" transform="rotate(-14 90 66)" /></svg>esfolia</div>
+        <div class="tessera nascosto" id="k3" style="left: 705px; top: 1240px; background: #C9D8B8"><small>3</small>
+          <svg viewBox="0 0 180 180"><path d="M90 150 C 30 120, 30 50, 90 24 C 150 50, 150 120, 90 150 Z M90 150 V 40" fill="#FAF6F4" stroke="#5E8A4E" stroke-width="6" /></svg>calma</div>
+      </div>
+
+      <!-- 4 · IDRATA -->
+      <div class="scena nascosto" id="s1" style="background: var(--acqua2)">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="0" y="1380" width="1080" height="540" fill="#D29E78" /><g id="cel1"></g><g id="goc1"></g></svg>
+        <div class="t nascosto" id="t4"><div class="occhiello" style="color: var(--latte)">Uno</div><div class="grande scuro"><span class="riga">idrata.</span></div></div>
+        <div class="chip nascosto" id="ch1a" style="left: 120px; top: 640px">glicerina</div>
+        <div class="chip nascosto" id="ch1b" style="left: 120px; top: 760px">acido ialuronico</div>
+        <div class="quando nascosto" id="q1"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="26" fill="#EECB82" /><g stroke="#EECB82" stroke-width="8" stroke-linecap="round"><path d="M55 8 V20 M55 90 V102 M8 55 H20 M90 55 H102 M22 22 L30 30 M80 80 L88 88 M88 22 L80 30 M22 88 L30 80" /></g></svg>anche la mattina, quasi per tutti</div>
+      </div>
+
+      <!-- 5 · ESFOLIA -->
+      <div class="scena nascosto" id="s2" style="background: var(--sebo); border-radius: 60px">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="0" y="1380" width="1080" height="540" fill="#D29E78" /><g id="cel2"></g><g id="morte"></g></svg>
+        <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f5)">Uno</div><div class="grande scuro"><span class="riga">esfolia.</span></div></div>
+        <div class="chip nascosto" id="ch2a" style="left: 120px; top: 640px">glicolico</div>
+        <div class="chip nascosto" id="ch2b" style="left: 450px; top: 640px">salicilico</div>
+        <div class="quando nascosto" id="q2"><svg viewBox="0 0 110 110"><path d="M70 12 A 46 46 0 1 0 98 74 A 38 38 0 1 1 70 12 Z" fill="#2E1C15" /></svg><div id="sette"><i class="si"></i><i></i><i></i><i class="si"></i><i></i><i></i><i class="si"></i></div></div>
+      </div>
+
+      <!-- 6 · CALMA -->
+      <div class="scena nascosto" id="s3" style="background: #C9D8B8; border-radius: 60px">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><rect x="0" y="1380" width="1080" height="540" fill="#D29E78" /><g id="cel3"></g><g id="rossi"></g></svg>
+        <div class="t nascosto" id="t6"><div class="occhiello" style="color: var(--si)">Uno</div><div class="grande scuro"><span class="riga">calma.</span></div></div>
+        <div class="chip nascosto" id="ch3a" style="left: 120px; top: 640px">centella</div>
+        <div class="chip nascosto" id="ch3b" style="left: 430px; top: 640px">pantenolo</div>
+        <div class="quando nascosto" id="q3">per la pelle che si arrossa</div>
+      </div>
+
+      <!-- 7 · IL VINOPURE -->
+      <div class="scena nascosto" id="vino">
+        <div class="t nascosto" id="t7"><div class="medio scuro"><span class="riga">Il Vinopure</span><span class="riga acc2">è del secondo tipo.</span></div></div>
+        <div class="mini nascosto" id="m1" style="left: 120px; background: var(--acqua2)">idrata</div>
+        <div class="mini nascosto" id="m2" style="left: 415px; background: var(--sebo)">esfolia</div>
+        <div class="mini nascosto" id="m3" style="left: 710px; background: #C9D8B8">calma</div>
+        <div class="scheda nascosto" id="sch1" style="top: 800px">
+          <div class="marca">Caudalie</div>
+          <div class="nome">Vinopure, lozione purificante</div>
+          <div class="info">Con acido salicilico · 400 ml</div>
+          <div class="prezzi"><div class="prezzo"><b>17,90 €</b><span>il più basso</span></div><div class="prezzo forte"><b>23,85 €</b><span>il più alto</span></div></div>
+          <img src="assets/foto/tonico-vinopure.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 8 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito">
+        <div class="t nascosto" id="t8"><div class="grande scuro"><span class="riga">Tu il tonico</span><span class="riga">lo usi?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--acqua); color: var(--cacao)"><i></i>Sempre</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--cacao); color: var(--latte)"><i></i>Lo salto</div>
+      </div>
+
+      <!-- 9 · IL TEST -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 88px"><span class="riga">Ti serve? E quale?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 29;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // la saracinesca: le doghe
+      const dg = document.querySelector("#doghe g");
+      for (let y = 70; y < 340; y += 34) el(dg, "line", { x1: 10, y1: y, x2: 410, y2: y });
+      // le cellule in superficie
+      const ce = document.getElementById("cellule");
+      for (let x = -300; x < 1400; x += 64) { if (x > 380 && x < 680) continue; el(ce, "rect", { x, y: 902, width: 58, height: 40, rx: 12 }); el(ce, "rect", { x: x + 32, y: 946, width: 58, height: 40, rx: 12 }); }
+      // gocce calde e fredde
+      const gt = document.getElementById("gocceTF");
+      for (let k = 0; k < 12; k++) { const caldo = k % 2 === 0; const g0 = el(gt, "g", { transform: `translate(${(caldo ? 300 : 620) + rnd() * 160} 884)` });
+        el(g0, "path", { d: "M0 -26 C 9 -12, 18 -4, 18 6 A 18 18 0 0 1 -18 6 C -18 -4, -9 -12, 0 -26 Z", fill: caldo ? "#E07B62" : "#8DB8BF", class: "tf" }); }
+      // il vapore che sale quando la pelle si secca
+      const va = document.getElementById("vapore");
+      for (let k = 0; k < 18; k++) el(va, "circle", { cx: 60 + rnd() * 960, cy: 880 + rnd() * 20, r: 6 + rnd() * 8, fill: "#CFE3E6", stroke: "#8DB8BF", "stroke-width": 2, class: "vp", opacity: 0 });
+      const sc = document.getElementById("secco");
+      [[150, 905], [300, 905], [760, 905], [930, 905]].forEach(([x, y]) => el(sc, "path", { d: `M${x} ${y} l 14 30 l -12 24 l 16 34`, pathLength: 1, class: "cr" }));
+      gsap.set(".tf", { opacity: 0 }); gsap.set(".cr", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }); gsap.set("#secco", { opacity: 0 }); gsap.set("#ultima", { opacity: 0 });
+      // le tre scene di lavoro: file di cellule
+      const fila = (id, colore) => { const g = document.getElementById(id); const out = [];
+        for (let r = 0; r < 5; r++) for (let x = -40; x < 1120; x += 120) out.push(el(g, "rect", { x: x + (r % 2 ? 60 : 0), y: 1380 - (r + 1) * 92, width: 112, height: 84, rx: 22, fill: colore, stroke: "#D9B39A", "stroke-width": 4 }));
+        return out; };
+      const c1 = fila("cel1", "#F6DDCC"), c2 = fila("cel2", "#F6DDCC"), c3 = fila("cel3", "#F6DDCC");
+      c1.forEach((r) => r.classList.add("c1")); c2.forEach((r, i) => i >= 40 && r.classList.add("c2top")); c3.forEach((r) => r.classList.add("c3"));
+      const g1 = document.getElementById("goc1");
+      for (let k = 0; k < 14; k++) { const g0 = el(g1, "g", { transform: `translate(${60 + k * 70} ${900 + (k % 3) * 40})` }); el(g0, "path", { d: "M0 -22 C 8 -10, 15 -3, 15 5 A 15 15 0 0 1 -15 5 C -15 -3, -8 -10, 0 -22 Z", fill: "#FAF6F4", class: "g1" }); }
+      const ro = document.getElementById("rossi");
+      [[200, 1180], [420, 1150], [640, 1190], [860, 1160]].forEach(([x, y]) => el(ro, "ellipse", { cx: x, cy: y, rx: 110, ry: 46, fill: "#E07B62", opacity: 0.75, class: "rosso" }));
+
+      // --- 0 · IL GANCIO: il poro con la saracinesca che si chiude, poi cade
+      tl.set("#mporo", camera(1.6, 540, 950, 540, 1150), 0);
+      entra("#t0", 0.1);
+      mostra("#saracinesca", 0.2);
+      tl.fromTo("#doghe", { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.7, ease: "power2.out" }, 0.3);
+      tl.to("#saracinesca", { y: 6, duration: 0.06, yoyo: true, repeat: 1 }, 1.0);
+      mostra("#ics", 1.3);
+      tl.fromTo("#ics path", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.out" }, 1.3);
+      tl.to("#saracinesca", { y: 1400, rotation: 24, duration: 0.8, ease: "power2.in" }, 2.5);
+      tl.to("#ics", { autoAlpha: 0, scale: 1.4, duration: 0.3 }, 2.5);
+      tl.to("#mporo", { ...camera(1.25, 540, 1060, 540, 1100), duration: 2.0, ease: S }, 2.6);
+      // --- 1 · NIENTE MUSCOLI: calda o fredda, la misura non cambia
+      esce("#t0", F[1][0] - 0.3);
+      entra("#t1", F[1][0]);
+      mostra("#misura", F[1][0] + 0.4);
+      tl.fromTo("#misura", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: E }, F[1][0] + 0.4);
+      cartello("#cUguale", F[1][0] + 0.8);
+      cartello("#cCalda", 6.4); cartello("#cFredda", 6.9);
+      tl.set(".tf", { opacity: 1 }, 6.4); tl.fromTo(".tf", { y: (i) => -700 - (i % 4) * 120 }, { y: 0, duration: 0.9, ease: "power2.in", stagger: 0.1, immediateRender: true }, 6.4);
+      tl.to(".tf", { scale: 0, opacity: 0, duration: 0.2, stagger: 0.1 }, 7.3);
+      tl.to("#misura", { scaleX: 1.04, duration: 0.15, yoyo: true, repeat: 3, ease: S }, 7.8);
+      // --- 2 · L'ALCOL CHE SECCA
+      esce("#t1", F[2][0] - 0.3); tl.to("#misura, #cUguale, #cCalda, #cFredda", { autoAlpha: 0, duration: 0.25 }, F[2][0] - 0.3);
+      entra("#t2", F[2][0]);
+      mostra("#flacone", F[2][0] + 0.3);
+      tl.fromTo("#flacone", { x: 500, rotation: 0 }, { x: 0, rotation: -100, duration: 0.8, ease: E, transformOrigin: "50% 30%" }, F[2][0] + 0.3);
+      tl.to("#pelle", { attr: { fill: "#F3DCC9" }, duration: 1.2, ease: S }, F[2][0] + 1.3);
+      tl.to(".vp", { attr: { opacity: 0.9 }, duration: 0.01 }, F[2][0] + 1.5);
+      tl.fromTo(".vp", { y: 0 }, { y: -500, opacity: 0, duration: 1.6, ease: "power1.out", stagger: 0.06 }, F[2][0] + 1.5);
+      tl.set("#secco", { opacity: 1 }, F[2][0] + 2.0);
+      tl.to(".cr", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, stagger: 0.1 }, F[2][0] + 2.0);
+      tl.to("#flacone", { x: 600, rotation: 0, duration: 0.5, ease: U }, F[2][0] + 3.0);
+      // l'ultima goccia rimasta: la camera ci entra, ha già il colore della scena dopo
+      tl.set("#ultima", { opacity: 1 }, F[2][0] + 3.2);
+      tl.fromTo("#ultima", { scale: 0, svgOrigin: "760 830" }, { scale: 1, duration: 0.4, ease: "back.out(2.5)", svgOrigin: "760 830" }, F[2][0] + 3.2);
+      esce("#t2", F[3][0] - 0.55);
+      tl.to("#mporo", { ...camera(40, 760, 846, 540, 960), duration: 0.6, ease: "power3.in" }, F[3][0] - 0.5);
+      mostra("#tuffo", F[3][0] + 0.05);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[3][0] + 0.05);
+      mostra("#acqua", F[3][0] + 0.12);
+      nascondi("#poro", F[3][0] + 0.15); nascondi("#tuffo", F[3][0] + 0.2);
+      // --- 3 · L'ACQUA CHE PORTA UN ATTIVO, poi le tre tessere
+      tl.fromTo("#goccia", { scale: 2.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.7, ease: E }, F[3][0] + 0.12);
+      entra("#t3", F[3][0] + 0.3);
+      cartello("#cAttivo", F[3][0] + 1.4);
+      tl.to("#goccia", { y: -16, duration: 0.6, yoyo: true, repeat: 3, ease: S }, F[3][0] + 1.4);
+      tl.to("#goccia, #cAttivo", { scale: 0.3, opacity: 0, y: 300, duration: 0.4, ease: U }, 17.4);
+      [["#k1", 17.6], ["#k2", 17.75], ["#k3", 17.9]].forEach(([s, t], i) => { mostra(s, t); tl.fromTo(s, { y: -500, x: (1 - i) * 300, scale: 0.3, rotation: (i - 1) * 20 }, { y: 0, x: 0, scale: 1, rotation: (i - 1) * 3, duration: 0.55, ease: "back.out(1.6)" }, t); });
+      // --- 4 · IDRATA: la prima tessera si allarga e diventa la scena
+      esce("#t3", F[4][0] - 0.45);
+      tl.to("#k2, #k3", { y: 700, rotation: 12, duration: 0.35, ease: U }, F[4][0] - 0.45);
+      tl.to("#k1", { left: 0, top: 0, width: 1080, height: 1920, borderRadius: 0, rotation: 0, duration: 0.55, ease: M }, F[4][0] - 0.4);
+      tl.to("#k1 svg, #k1 small", { opacity: 0, duration: 0.15 }, F[4][0] - 0.4);
+      tl.to("#k1", { color: "rgba(46,28,21,0)", duration: 0.15 }, F[4][0] - 0.4);
+      mostra("#s1", F[4][0] + 0.15);
+      nascondi("#acqua", F[4][0] + 0.2);
+      entra("#t4", F[4][0] + 0.15);
+      tl.fromTo(".c1", { scaleY: 0.55, transformOrigin: "50% 100%" }, { scaleY: 0.55, duration: 0.01 }, F[4][0] + 0.15);
+      [["#ch1a", 21.0], ["#ch1b", 21.8]].forEach(([s, t]) => cartello(s, t));
+      tl.fromTo(".g1", { y: -300, opacity: 0 }, { y: 260, opacity: 1, duration: 0.8, ease: "power2.in", stagger: 0.05 }, 21.2);
+      tl.to(".g1", { opacity: 0, duration: 0.2, stagger: 0.05 }, 22.0);
+      tl.to(".c1", { scaleY: 1, duration: 0.5, ease: "back.out(2.2)", stagger: { each: 0.02, from: "center" } }, 22.1);
+      mostra("#q1", 23.1);
+      tl.fromTo("#q1", { x: -200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: E }, 23.1);
+      tl.to("#q1 svg", { rotation: 90, duration: 2, ease: S }, 23.1);
+      // --- 5 · ESFOLIA: la seconda tessera arriva sfogliata
+      mostra("#s2", F[5][0] - 0.4);
+      tl.fromTo("#s2", { x: 1200, rotation: 8 }, { x: 0, rotation: 0, borderRadius: 0, duration: 0.5, ease: E }, F[5][0] - 0.4);
+      nascondi("#s1", F[5][0] + 0.15);
+      entra("#t5", F[5][0] + 0.1);
+      cartello("#ch2a", 26.8); cartello("#ch2b", 27.9);
+      tl.to(".c2top", { y: -260, x: (i) => (i % 2 ? 80 : -80), rotation: (i) => (i % 2 ? 40 : -40), opacity: 0, duration: 0.8, ease: "power2.out", stagger: 0.04, transformOrigin: "50% 50%" }, 28.2);
+      mostra("#q2", 29.7);
+      tl.fromTo("#q2", { x: -200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: E }, 29.7);
+      tl.fromTo("#sette i", { scale: 0 }, { scale: 1, duration: 0.25, ease: "back.out(2.5)", stagger: 0.07 }, 29.9);
+      // --- 6 · CALMA: la terza tessera
+      mostra("#s3", F[6][0] - 0.4);
+      tl.fromTo("#s3", { x: 1200, rotation: 8 }, { x: 0, rotation: 0, borderRadius: 0, duration: 0.5, ease: E }, F[6][0] - 0.4);
+      nascondi("#s2", F[6][0] + 0.15);
+      entra("#t6", F[6][0] + 0.1);
+      cartello("#ch3a", 32.3); cartello("#ch3b", 33.2);
+      tl.fromTo(".rosso", { scale: 0.6, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 0.75, duration: 0.4, stagger: 0.08 }, F[6][0] + 0.2);
+      tl.to(".rosso", { opacity: 0, scale: 0.4, duration: 1.0, ease: S, stagger: 0.12 }, 33.8);
+      mostra("#q3", 34.3);
+      tl.fromTo("#q3", { x: -200, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: E }, 34.3);
+      // --- 7 · IL VINOPURE: del secondo tipo
+      tl.to("#s3", { autoAlpha: 0, duration: 0.25 }, F[7][0] - 0.2);
+      mostra("#vino", F[7][0] - 0.15);
+      entra("#t7", F[7][0]);
+      [["#m1", 0.3], ["#m2", 0.4], ["#m3", 0.5]].forEach(([s, d]) => scatto(s, F[7][0] + d));
+      tl.to("#m1, #m3", { opacity: 0.35, scale: 0.9, duration: 0.3 }, F[7][0] + 1.3);
+      tl.to("#m2", { scale: 1.15, y: -10, duration: 0.35, ease: "back.out(2.5)" }, F[7][0] + 1.3);
+      scheda("#sch1", 37.9, 1.6);
+      // --- 8 · LA DOMANDA
+      tl.to("#vino", { autoAlpha: 0, duration: 0.25 }, F[8][0] - 0.2);
+      mostra("#invito", F[8][0] - 0.15);
+      entra("#t8", F[8][0]);
+      [["#pi1", 0.5], ["#pi2", 1.0]].forEach(([s, d]) => { mostra(s, F[8][0] + d); tl.fromTo(s, { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(1.8)" }, F[8][0] + d); });
+      // --- 9 · IL TEST
+      chiusura(F[9][0], null, 51.3);
+      finisci();
+    </script>
+  </body>
+</html>

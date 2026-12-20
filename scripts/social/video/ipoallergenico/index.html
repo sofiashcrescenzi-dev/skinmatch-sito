@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «IPOALLERGENICO NON VUOL DIRE NIENTE ALLERGIE» (Nanni, 20/12/2026). Giro dei dieci.
+         Testi dalle guide della Rivista sugli ingredienti e sulla pelle sensibile; le regole europee sulle diciture (criteri
+         comuni dei claim cosmetici). Prezzo del Cetaphil letto oggi sulla scheda viva (100 g, senza profumo), senza date.
+         L'elenco degli ingredienti è un esempio tipico, non quello di un prodotto preciso. Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: l'etichetta contro l'elenco. Gancio (0-2 s): il bollino «ipoallergenico» che si stampa sul vasetto.
+         Poi il contatore del rischio che scende ma non arriva a zero. Transizione principale: la camera entra
+         nell'etichetta del vasetto, che ha già il colore della scena dell'elenco: l'elenco scorre, il profumo e le quattro
+         sostanze si accendono, poi l'elenco si accorcia e resta senza profumo. La crema vera, la prova su una zona piccola,
+         la domanda, il test, il dermatologo. */
+      #vaso { background: var(--f2); }
+      #elenco { background: var(--latte); }
+      #scheda1 { background: var(--velo); }
+      #prova { background: var(--f2); }
+      #invito { background: var(--velo); }
+      #metro { position: absolute; left: 190px; top: 640px; width: 700px; height: 400px; }
+      #lista { position: absolute; left: 120px; top: 640px; width: 840px; }
+      .ri { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 58px; color: #B9A79B; letter-spacing: -0.01em; line-height: 1; height: 84px; overflow: hidden; position: relative; white-space: nowrap; }
+      .ri b { font-weight: 700; position: relative; }
+      .ri.parfum { overflow: visible; }
+      .ri svg { position: absolute; left: -24px; top: -16px; width: calc(100% + 48px); height: 86px; overflow: visible; }
+      #taglia { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; background: var(--latte); }
+      #fondo { position: absolute; left: 0; top: 1600px; width: 1080px; height: 320px; background: linear-gradient(rgba(250,246,244,0), var(--latte) 40%); }
+      #quattro { position: absolute; left: 120px; top: 1720px; width: 840px; display: flex; flex-wrap: wrap; gap: 16px; }
+      #quattro span { padding: 12px 26px 16px; border-radius: 40px; background: var(--no); color: var(--latte); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; }
+      #senza { position: absolute; left: 620px; top: 1230px; width: 340px; height: 340px; border-radius: 50%; background: var(--si); color: var(--latte); display: grid; place-items: center; text-align: center;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 54px; line-height: 1.02; transform: rotate(-10deg); box-shadow: 0 20px 50px rgba(46,28,21,.25); }
+      #zona { position: absolute; left: 300px; top: 800px; width: 480px; height: 480px; border: 10px dashed var(--cacao); border-radius: 40px; }
+      #giorni { position: absolute; left: 120px; top: 1440px; width: 840px; display: flex; gap: 24px; }
+      #giorni div { flex: 1; height: 220px; border-radius: 30px; background: var(--latte); color: var(--cacao); display: flex; flex-direction: column; align-items: center; justify-content: center;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; box-shadow: 0 14px 30px rgba(46,28,21,.15); }
+      #giorni svg { position: static; width: 80px; height: 80px; margin-top: 14px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.8" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0-1 · IL VASETTO COL BOLLINO, IL CONTATORE DEL RISCHIO -->
+      <div class="scena" id="vaso">
+        <div class="mondo" id="mvaso">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect x="-3000" y="-3000" width="7080" height="7920" fill="#EBC3A6" />
+            <ellipse cx="540" cy="1700" rx="360" ry="40" fill="#D29E78" opacity="0.6" />
+            <rect x="250" y="1060" width="580" height="150" rx="44" fill="#2E1C15" />
+            <rect x="210" y="1180" width="660" height="520" rx="90" fill="#FAF6F4" stroke="#D9C3B4" stroke-width="8" />
+            <rect id="etichetta" x="300" y="1300" width="480" height="300" rx="20" fill="#FAF6F4" stroke="#E4D6CC" stroke-width="4" />
+            <g id="micro" fill="#B9A79B"></g>
+          </svg>
+        </div>
+        <svg id="bollino" class="nascosto" style="left: 560px; top: 1050px; width: 380px; height: 380px" viewBox="0 0 380 380">
+          <circle cx="190" cy="190" r="180" fill="#5E8A4E" /><circle cx="190" cy="190" r="152" fill="none" stroke="#FAF6F4" stroke-width="5" stroke-dasharray="6 10" />
+          <text x="190" y="176" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="46" fill="#FAF6F4">IPO</text>
+          <text x="190" y="226" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="40" fill="#FAF6F4">ALLERGENICO</text>
+        </svg>
+        <svg id="metro" class="nascosto" viewBox="0 0 700 400">
+          <path d="M50 360 A 300 300 0 0 1 650 360" fill="none" stroke="#FAF6F4" stroke-width="60" stroke-linecap="round" />
+          <path id="arco" d="M50 360 A 300 300 0 0 1 650 360" fill="none" stroke="#C2452D" stroke-width="60" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0" />
+          <g id="ago"><path d="M350 360 L 350 110" stroke="#2E1C15" stroke-width="16" stroke-linecap="round" /><circle cx="350" cy="360" r="30" fill="#2E1C15" /></g>
+          <text x="40" y="430" font-family="Familjen Grotesk" font-weight="700" font-size="44" fill="#2E1C15">0</text>
+          <path id="zeroX" d="M20 390 L 90 450 M90 390 L 20 450" stroke="#C2452D" stroke-width="12" stroke-linecap="round" opacity="0" />
+        </svg>
+        <div class="cartello scuro nascosto" id="cRidurre" style="left: 120px; top: 1080px">pensato per ridurre il rischio</div>
+        <div class="cartello nascosto" id="cDati" style="left: 120px; top: 1180px">l'azienda ha i dati</div>
+        <div class="t" id="t0"><div class="grande scuro"><span class="riga">«Ipoallergenico»</span><span class="riga">non vuol dire</span><span class="riga" style="color: var(--no)">niente allergie.</span></div></div>
+        <div class="t nascosto" id="t1"><div class="occhiello" style="color: var(--f5)">Le regole europee</div><div class="medio scuro"><span class="riga">Meno rischio,</span><span class="riga" style="color: var(--no)">mai rischio zero.</span></div></div>
+      </div>
+      <div class="scena nascosto" id="tuffo" style="background: var(--latte)"></div>
+
+      <!-- 2-4 · L'ELENCO DEGLI INGREDIENTI -->
+      <div class="scena nascosto" id="elenco">
+        <div id="lista"></div>
+        <div id="fondo"></div>
+        <div id="taglia"></div>
+        <div class="t nascosto" id="t2"><div class="occhiello" style="color: var(--f4)">Allora cosa guardi?</div><div class="medio scuro"><span class="riga">L'elenco</span><span class="riga acc2">degli ingredienti.</span></div></div>
+        <div class="t nascosto" id="t3"><div class="occhiello" style="color: var(--no)">Le più allergizzanti</div><div class="medio scuro"><span class="riga">Hanno</span><span class="riga acc2">il loro nome.</span></div></div>
+        <div class="t nascosto" id="t4"><div class="occhiello" style="color: var(--si)">Pelle che reagisce</div><div class="medio scuro"><span class="riga">Senza profumo,</span><span class="riga acc2">pochi ingredienti.</span></div></div>
+        <div id="quattro" class="nascosto"><span>linalool</span><span>limonene</span><span>citronellol</span><span>geraniol</span></div>
+        <div id="senza" class="nascosto">senza<br />profumo</div>
+      </div>
+
+      <!-- 5 · LA CREMA VERA -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f4)">Senza profumo</div><div class="medio scuro"><span class="riga">Per pelli</span><span class="riga acc2">sensibili.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 660px">
+          <div class="marca">Cetaphil</div>
+          <div class="nome">Crema per pelli sensibili e secche</div>
+          <div class="info">100 g · con niacinamide e pantenolo</div>
+          <div class="prezzi"><div class="prezzo"><b>13,90 €</b><span>il prezzo</span></div><div class="prezzo forte"><b>0,14 €</b><span>al grammo</span></div></div>
+          <img src="assets/foto/crema-sensibili-secche.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 6 · LA PROVA SU UNA ZONA PICCOLA -->
+      <div class="scena nascosto" id="prova">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920"><g id="poriP"></g></svg>
+        <div id="zona" class="nascosto"></div>
+        <div class="cartello scuro nascosto" id="cZona" style="left: 380px; top: 1300px">una zona piccola</div>
+        <div class="t nascosto" id="t6"><div class="occhiello" style="color: var(--f5)">Un prodotto nuovo</div><div class="medio scuro"><span class="riga">Provalo prima</span><span class="riga acc3">in piccolo.</span></div></div>
+        <div id="giorni" class="nascosto">
+          <div>giorno 1<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#5E8A4E" /><path d="M22 42 L35 55 L58 28" stroke="#FAF6F4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div>giorno 2<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#5E8A4E" /><path d="M22 42 L35 55 L58 28" stroke="#FAF6F4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+          <div>giorno 3<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#5E8A4E" /><path d="M22 42 L35 55 L58 28" stroke="#FAF6F4" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        </div>
+      </div>
+
+      <!-- 7 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito">
+        <div class="t nascosto" id="t7"><div class="grande scuro"><span class="riga">La tua pelle</span><span class="riga">a cosa reagisce?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 780px; background: var(--f2); color: var(--cacao)"><i></i>Al profumo</div>
+        <div class="pillola nascosto" id="pi2" style="top: 990px; background: var(--cacao); color: var(--latte)"><i></i>Agli acidi</div>
+        <div class="pillola nascosto" id="pi3" style="top: 1200px; background: var(--acqua); color: var(--cacao)"><i></i>A niente, per ora</div>
+      </div>
+
+      <!-- 8-9 · IL TEST E IL DERMATOLOGO -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 80px"><span class="riga">Nel test chiedi</span><span class="riga">prodotti senza profumo.</span><span class="riga acc">Fai il test.</span></div></div>
+        <div class="t nascosto" id="tMedico"><div class="grande" style="font-size: 72px"><span class="riga">Allergica a qualcosa?</span><span class="riga">Il dermatologo</span><span class="riga acc">scopre a cosa.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 17;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // le righe minuscole sull'etichetta del vasetto
+      const mi = document.getElementById("micro");
+      for (let k = 0; k < 11; k++) el(mi, "rect", { x: 330, y: 1326 + k * 24, width: 200 + rnd() * 220, height: 9, rx: 4 });
+      // un elenco tipico (esempio, non di un prodotto preciso)
+      const voci = ["Aqua", "Glycerin", "Cetearyl alcohol", "Caprylic/capric triglyceride", "Butyrospermum parkii butter", "Dimethicone", "Glyceryl stearate", "PEG-100 stearate",
+        "Cetyl alcohol", "Panthenol", "Tocopherol", "Xanthan gum", "Carbomer", "Sodium hydroxide", "Parfum (fragrance)", "Linalool", "Limonene", "Citronellol", "Geraniol", "Phenoxyethanol", "Ethylhexylglycerin"];
+      const tieni = ["Aqua", "Glycerin", "Cetearyl alcohol", "Butyrospermum parkii butter", "Panthenol", "Tocopherol", "Phenoxyethanol"];
+      const li = document.getElementById("lista");
+      voci.forEach((v) => { const d = document.createElement("div"); d.className = "ri"; const b = document.createElement("b"); b.textContent = v; d.appendChild(b);
+        if (v.startsWith("Parfum")) { d.classList.add("parfum"); b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 400 86" preserveAspectRatio="none"><ellipse cx="200" cy="43" rx="196" ry="38" fill="none" stroke="#C2452D" stroke-width="7" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" class="cerchio" /></svg>'); }
+        else if (["Linalool", "Limonene", "Citronellol", "Geraniol"].includes(v)) d.classList.add("allerg");
+        if (!tieni.includes(v)) d.classList.add("via"); li.appendChild(d); });
+      const pp = document.getElementById("poriP");
+      for (let y = 0; y < 1920; y += 50) for (let x = 0; x < 1080; x += 50) el(pp, "circle", { cx: x + (rnd() - 0.5) * 26, cy: y + (rnd() - 0.5) * 26, r: 2.5 + rnd() * 2, fill: "#C99A7E", opacity: 0.5 });
+
+      // --- 0 · IL GANCIO: il bollino si stampa sul vasetto
+      tl.set("#mvaso", camera(1.0, 540, 960), 0);
+      entra("#t0", 0.1);
+      mostra("#bollino", 0.35);
+      tl.fromTo("#bollino", { scale: 2.6, opacity: 0, rotation: -30 }, { scale: 1, opacity: 1, rotation: -8, duration: 0.3, ease: "power4.in" }, 0.35);
+      tl.to("#mvaso", { y: 14, duration: 0.07, yoyo: true, repeat: 1 }, 0.65);
+      tl.to("#bollino", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 3, ease: S }, 1.2);
+      // --- 1 · IL CONTATORE DEL RISCHIO: scende, non arriva a zero
+      esce("#t0", F[1][0] - 0.25);
+      tl.to("#mvaso", { ...camera(0.7, 540, 1380, 540, 1600), duration: 0.6, ease: M }, F[1][0] - 0.25);
+      tl.to("#bollino", { x: 60, y: 200, scale: 0.7, duration: 0.6, ease: M }, F[1][0] - 0.25);
+      entra("#t1", F[1][0] + 0.1);
+      mostra("#metro", F[1][0] + 0.4);
+      tl.fromTo("#metro", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.4, ease: E }, F[1][0] + 0.4);
+      tl.fromTo("#ago", { rotation: 70, svgOrigin: "350 360" }, { rotation: 70, svgOrigin: "350 360", duration: 0.01 }, F[1][0] + 0.4);
+      tl.to("#ago", { rotation: -30, svgOrigin: "350 360", duration: 1.2, ease: "power2.inOut" }, 5.4);
+      tl.fromTo("#arco", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": 0.62 }, duration: 1.2, ease: "power2.inOut" }, 5.4);
+      cartello("#cRidurre", 5.6); cartello("#cDati", 8.0);
+      tl.to("#ago", { rotation: -80, svgOrigin: "350 360", duration: 0.35, ease: "power2.in" }, 10.6);
+      tl.to("#ago", { rotation: -58, svgOrigin: "350 360", duration: 0.5, ease: "back.out(3)" }, 10.95);
+      tl.to("#zeroX", { opacity: 1, duration: 0.15 }, 11.0);
+      // --- la camera entra nell'etichetta del vasetto, che ha già il colore dell'elenco
+      esce("#t1", F[2][0] - 0.55); via("#cRidurre", F[2][0] - 0.55); via("#cDati", F[2][0] - 0.55);
+      tl.to("#metro, #bollino", { autoAlpha: 0, duration: 0.25 }, F[2][0] - 0.55);
+      tl.to("#mvaso", { ...camera(16, 540, 1450, 540, 960), duration: 0.6, ease: "power3.in" }, F[2][0] - 0.5);
+      mostra("#tuffo", F[2][0] + 0.05);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[2][0] + 0.05);
+      mostra("#elenco", F[2][0] + 0.12);
+      nascondi("#vaso", F[2][0] + 0.15); nascondi("#tuffo", F[2][0] + 0.2);
+      // --- 2 · L'ELENCO: scorre, e il profumo si accende
+      entra("#t2", F[2][0] + 0.2);
+      tl.fromTo(".ri", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease: E, stagger: 0.04 }, F[2][0] + 0.2);
+      tl.fromTo("#lista", { y: 200 }, { y: -560, duration: 5.0, ease: "power1.inOut" }, F[2][0] + 0.6);
+      tl.to(".parfum b", { color: "#2E1C15", duration: 0.2 }, 17.9);
+      tl.to(".parfum .cerchio", { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.out" }, 17.9);
+      tl.to(".parfum", { scale: 1.06, transformOrigin: "0% 50%", duration: 0.25, yoyo: true, repeat: 1, ease: S }, 19.0);
+      // --- 3 · LE QUATTRO SOSTANZE CON IL LORO NOME
+      esce("#t2", F[3][0] - 0.25);
+      entra("#t3", F[3][0]);
+      [[".allerg:nth-child(16)", 24.35], [".allerg:nth-child(17)", 25.1], [".allerg:nth-child(18)", 25.85], [".allerg:nth-child(19)", 26.6]].forEach(([s, t]) => {
+        tl.to(s, { color: "#C2452D", scale: 1.08, transformOrigin: "0% 50%", duration: 0.25, ease: "back.out(2)" }, t); });
+      mostra("#quattro", 24.35);
+      tl.fromTo("#quattro span", { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.75 }, 24.35);
+      // --- 4 · SENZA PROFUMO, POCHI INGREDIENTI: l'elenco si accorcia
+      esce("#t3", F[4][0] - 0.25);
+      tl.to("#quattro", { autoAlpha: 0, y: 80, duration: 0.25, ease: U }, F[4][0] - 0.25);
+      entra("#t4", F[4][0]);
+      tl.to("#lista", { y: 0, duration: 0.6, ease: M }, F[4][0]);
+      tl.to(".ri.via", { height: 0, opacity: 0, duration: 0.45, ease: M, stagger: 0.05 }, 29.6);
+      tl.to(".ri:not(.via)", { color: "#2E1C15", duration: 0.3 }, 30.4);
+      mostra("#senza", 31.0);
+      tl.fromTo("#senza", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power4.in" }, 31.0);
+      // --- 5 · LA CREMA VERA
+      tl.to("#elenco", { autoAlpha: 0, duration: 0.25 }, F[5][0] - 0.2);
+      mostra("#scheda1", F[5][0] - 0.15);
+      entra("#t5", F[5][0]);
+      scheda("#sch1", F[5][0] + 0.5, 1.6);
+      // --- 6 · LA PROVA SU UNA ZONA PICCOLA
+      tl.to("#scheda1", { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.2);
+      mostra("#prova", F[6][0] - 0.15);
+      tl.fromTo("#prova", { clipPath: "circle(0px at 540px 1080px)" }, { clipPath: "circle(1400px at 540px 1080px)", duration: 0.5, ease: M }, F[6][0] - 0.15);
+      entra("#t6", F[6][0] + 0.1);
+      mostra("#zona", 39.7);
+      tl.fromTo("#zona", { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: E }, 39.7);
+      tl.to("#zona", { rotation: 90, duration: 3.5, ease: "none" }, 40.2);
+      cartello("#cZona", 40.3);
+      mostra("#giorni", 41.3);
+      tl.fromTo("#giorni div", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: E, stagger: 0.35 }, 41.3);
+      tl.fromTo("#giorni svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.35 }, 41.6);
+      // --- 7 · LA DOMANDA
+      tl.to("#prova", { autoAlpha: 0, duration: 0.25 }, F[7][0] - 0.2);
+      mostra("#invito", F[7][0] - 0.15);
+      entra("#t7", F[7][0]);
+      [["#pi1", 0.4], ["#pi2", 0.8], ["#pi3", 1.2]].forEach(([s, d]) => { mostra(s, F[7][0] + d); tl.fromTo(s, { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(1.8)" }, F[7][0] + d); });
+      // --- 8-9 · IL TEST E IL DERMATOLOGO
+      chiusura(F[8][0], F[9][0], 55.8);
+      finisci();
+    </script>
+  </body>
+</html>

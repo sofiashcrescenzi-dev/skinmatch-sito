@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «LA MAPPA DEI BRUFOLI: UNA SOLA ZONA REGGE» (Nanni, 20/12/2026). Giro dei dieci.
+         Testi dalla guida della Rivista «brufoli-mento-fronte». Prezzi del Flash AZ letti oggi sulla scheda viva, senza date.
+         Un'idea sola: la mappa del viso che tutti hanno visto (fronte = intestino, guance = polmoni, mento = ormoni).
+         Gancio (0-2 s): il viso a zone con le etichette che arrivano, e il titolo «una sola regge». Transizione principale:
+         la camera viaggia sul viso, una zona alla volta (fronte coi pori, guancia con ciò che la tocca, mento col ciclo),
+         e alla fine entra nel brufolo calmato, che ha già il colore della scena del prodotto. Poi la domanda e il test. */
+      #viso { background: var(--f3); }
+      #scheda1 { background: var(--f1); }
+      #invito { background: var(--velo); }
+      .zona { position: absolute; padding: 12px 28px 16px; background: var(--cacao); color: var(--latte); border-radius: 40px; font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 56px; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 14px 34px rgba(46,28,21,.35); }
+      .zona small { display: block; font-family: "Inclusive Sans", sans-serif; font-size: 28px; font-weight: 700; color: var(--f2); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 2px; }
+      .zona s { position: absolute; left: -16px; right: -16px; top: 50%; height: 14px; margin-top: -2px; background: var(--no); border-radius: 7px; transform: rotate(-7deg) scaleX(0); transform-origin: left center; }
+      .zona .ok { position: absolute; left: auto; right: -40px; top: -40px; width: 96px; height: 96px; }
+      .spillo { position: absolute; width: 90px; height: 120px; }
+      #telefono { position: absolute; left: 620px; top: 1060px; width: 280px; height: 560px; border-radius: 48px; background: var(--cacao); padding: 18px; box-shadow: 0 30px 60px rgba(46,28,21,.4); }
+      #telefono i { display: block; width: 100%; height: 100%; border-radius: 32px; background: linear-gradient(160deg, #7B4B33, #4A2C1F); }
+      #telefono b { position: absolute; left: 50%; top: 30px; width: 70px; height: 16px; margin-left: -35px; border-radius: 8px; background: #1E120D; }
+      #federa { position: absolute; left: -80px; top: 1520px; width: 1240px; height: 800px; border-radius: 40px; background: repeating-linear-gradient(90deg, #FAF6F4 0 46px, #E7DAD0 46px 92px);
+        box-shadow: 0 -20px 60px rgba(46,28,21,.3); }
+      #federa::after { content: ""; position: absolute; left: 0; right: 0; top: 60px; border-top: 6px dashed #CBB6A7; }
+      #ciclo { position: absolute; left: 290px; top: 1300px; width: 500px; height: 500px; }
+      .nota { position: absolute; left: 120px; width: 840px; display: flex; gap: 22px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.2" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0-5 · IL VISO A ZONE: la camera viaggia da una zona all'altra -->
+      <div class="scena" id="viso">
+        <div class="mondo" id="mviso">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect x="-2000" y="-2000" width="5080" height="5920" fill="#D29E78" />
+            <rect x="430" y="1380" width="220" height="700" fill="#E3B597" />
+            <path d="M120 2000 C 160 1760, 380 1690, 540 1690 C 700 1690, 920 1760, 960 2000 Z" fill="#4A2C1F" />
+            <ellipse cx="226" cy="1000" rx="34" ry="74" fill="#E8BB9C" /><ellipse cx="854" cy="1000" rx="34" ry="74" fill="#E8BB9C" />
+            <path id="faccia" d="M540 560 C 760 560, 850 720, 850 960 C 850 1220, 720 1480, 540 1500 C 360 1480, 230 1220, 230 960 C 230 720, 320 560, 540 560 Z" fill="#F3D3BE" />
+            <g id="zone">
+              <ellipse id="zFronte" cx="540" cy="700" rx="220" ry="95" fill="#EECB82" opacity="0.75" />
+              <ellipse cx="540" cy="1010" rx="48" ry="120" fill="#EECB82" opacity="0.6" />
+              <ellipse cx="360" cy="1110" rx="95" ry="115" fill="#E7A08A" opacity="0.7" />
+              <ellipse id="zGuancia" cx="720" cy="1110" rx="95" ry="115" fill="#E7A08A" opacity="0.7" />
+              <ellipse id="zMento" cx="540" cy="1410" rx="120" ry="60" fill="#D29E78" opacity="0.7" />
+            </g>
+            <g id="pori"></g>
+            <g id="tappi"></g>
+            <g id="segni" fill="none" stroke="#7B4B33" stroke-linecap="round">
+              <path d="M330 840 Q 390 810 450 836" stroke-width="12" /><path d="M630 836 Q 690 810 750 840" stroke-width="12" />
+              <path d="M350 900 Q 390 922 430 900" stroke-width="8" /><path d="M650 900 Q 690 922 730 900" stroke-width="8" />
+              <path d="M540 930 L 518 1080 Q 540 1100 566 1086" stroke-width="7" />
+              <path d="M466 1280 Q 540 1316 614 1280" stroke-width="9" />
+            </g>
+            <path d="M210 980 C 190 520, 380 400, 540 400 C 700 400, 890 520, 870 980 C 850 760, 800 600, 540 584 C 280 600, 230 760, 210 980 Z" fill="#4A2C1F" />
+            <g id="ciocche" fill="none" stroke="#4A2C1F" stroke-width="10" stroke-linecap="round"></g>
+            <g id="guancia"></g>
+            <g id="mento"></g>
+          </svg>
+        </div>
+        <!-- le etichette della mappa -->
+        <div class="zona nascosto" id="lF" style="left: 360px; top: 640px"><small>fronte</small>intestino<s></s></div>
+        <div class="zona nascosto" id="lM" style="left: 380px; top: 1360px"><small>mento</small>ormoni<s></s>
+          <svg class="ok nascosto" id="okM" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="#5E8A4E" /><path d="M26 50 L42 66 L72 32" stroke="#FAF6F4" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+        <div class="zona nascosto" id="lG" style="left: 600px; top: 1050px"><small>guance</small>polmoni<s></s></div>
+        <!-- gli spilli degli indizi -->
+        <svg class="spillo nascosto" id="sp1" style="left: 495px; top: 560px" viewBox="0 0 90 120"><path d="M45 116 C 30 90, 6 66, 6 44 A 39 39 0 0 1 84 44 C 84 66, 60 90, 45 116 Z" fill="#C2452D" /><circle cx="45" cy="44" r="15" fill="#FAF6F4" /></svg>
+        <svg class="spillo nascosto" id="sp2" style="left: 675px; top: 980px" viewBox="0 0 90 120"><path d="M45 116 C 30 90, 6 66, 6 44 A 39 39 0 0 1 84 44 C 84 66, 60 90, 45 116 Z" fill="#C2452D" /><circle cx="45" cy="44" r="15" fill="#FAF6F4" /></svg>
+        <svg class="spillo nascosto" id="sp3" style="left: 495px; top: 1280px" viewBox="0 0 90 120"><path d="M45 116 C 30 90, 6 66, 6 44 A 39 39 0 0 1 84 44 C 84 66, 60 90, 45 116 Z" fill="#C2452D" /><circle cx="45" cy="44" r="15" fill="#FAF6F4" /></svg>
+        <!-- la guancia: cosa la tocca -->
+        <div id="telefono" class="nascosto"><i></i><b></b></div>
+        <div id="federa" class="nascosto"></div>
+        <svg id="impronte" class="nascosto" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+        <!-- il mento: il ciclo -->
+        <svg id="ciclo" class="nascosto" viewBox="-250 -250 500 500">
+          <circle r="246" fill="#FAF6F4" opacity="0.94" />
+          <g id="giorni"></g>
+          <g id="lancetta"><circle cx="0" cy="-196" r="24" fill="#2E1C15" stroke="#FAF6F4" stroke-width="6" /></g>
+          <text y="-6" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="64" fill="#2E1C15">28</text>
+          <text y="40" text-anchor="middle" font-family="Inclusive Sans" font-weight="700" font-size="30" fill="#66574F">giorni</text>
+        </svg>
+        <div class="cartello scuro nascosto" id="cCiclo" style="left: 120px; top: 1340px">prima del ciclo</div>
+        <!-- titoli -->
+        <div class="t" id="t0"><div class="grande scuro"><span class="riga">Di tre zone,</span><span class="riga" style="color: var(--latte)">una sola regge.</span></div></div>
+        <div class="t nascosto" id="t1"><div class="medio scuro"><span class="riga">Non è una diagnosi.</span><span class="riga" style="color: var(--latte)">Però dà indizi.</span></div></div>
+        <div class="t nascosto" id="t2"><div class="occhiello" style="color: var(--sebo)">Fronte e naso</div><div class="medio" style="color: var(--latte)"><span class="riga">Più ghiandole</span><span class="riga" style="color: var(--sebo)">del sebo.</span></div></div>
+        <div class="cartello scuro nascosto" id="cPori" style="left: 120px; top: 640px">pori chiusi</div>
+        <div class="nota nascosto" id="nFronte" style="top: 1560px">
+          <div class="cartello" id="cFr" style="position: relative">la frangia</div><div class="cartello" id="cCe" style="position: relative">le cere</div><div class="cartello" id="cCa" style="position: relative">il casco</div>
+        </div>
+        <div class="t nascosto" id="t3" style="left: 90px; width: auto; padding: 26px 34px 30px; background: var(--latte); border-radius: 26px; box-shadow: 0 20px 50px rgba(46,28,21,.25)"><div class="occhiello" style="color: var(--f5)">Le guance</div><div class="medio scuro"><span class="riga">Conta cosa</span><span class="riga acc3">le tocca.</span></div></div>
+        <div class="cartello scuro nascosto" id="cTel" style="left: 120px; top: 720px">il telefono</div>
+        <div class="cartello scuro nascosto" id="cFed" style="left: 120px; top: 720px">la federa</div>
+        <div class="cartello scuro nascosto" id="cMan" style="left: 120px; top: 720px">le mani</div>
+        <div class="t nascosto" id="t4"><div class="medio scuro"><span class="riga">E il mento?</span><span class="riga acc3">Stessi punti, profondi.</span></div></div>
+        <div class="t nascosto" id="t4b"><div class="medio scuro"><span class="riga">Qui sì:</span><span class="riga acc3">c'entrano gli ormoni.</span></div></div>
+        <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f5)">Per il mento</div><div class="medio scuro"><span class="riga">Azelaico e niacinamide.</span><span class="riga acc3">Calmano, senza seccare.</span></div></div>
+        <div class="cartello f2 nascosto" id="cAz" style="left: 150px; top: 640px">acido azelaico</div>
+        <div class="cartello nascosto" id="cNi" style="left: 600px; top: 640px">niacinamide</div>
+      </div>
+      <div class="scena nascosto" id="tuffo" style="background: var(--f1)"></div>
+
+      <!-- 6 · IL PRODOTTO -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t6"><div class="occhiello" style="color: var(--f4)">Azelaico + niacinamide</div><div class="medio scuro"><span class="riga">Li ha tutti</span><span class="riga acc3">e due.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 680px">
+          <div class="marca">SVR</div>
+          <div class="nome">Flash AZ</div>
+          <div class="info">Siero per le imperfezioni</div>
+          <div class="prezzi"><div class="prezzo"><b>25,67 €</b><span>il più basso</span></div><div class="prezzo forte"><b>39,20 €</b><span>il più alto</span></div></div>
+          <img src="assets/foto/siero-flash-az.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 7 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito">
+        <div class="t nascosto" id="t7"><div class="grande scuro"><span class="riga">I tuoi escono</span><span class="riga">più…</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--sebo); color: var(--cacao)"><i></i>Sulla fronte</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--cacao); color: var(--latte)"><i></i>Sul mento</div>
+        <div class="t nascosto" id="dimmelo" style="top: 1240px"><div class="piccolo scuro" style="font-size: 50px">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 8-9 · IL TEST E IL DERMATOLOGO -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 88px"><span class="riga">Cosa serve</span><span class="riga">alla tua pelle?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div class="t nascosto" id="tMedico"><div class="grande" style="font-size: 72px"><span class="riga">Profondi</span><span class="riga">e fanno male?</span><span class="riga acc">Senti un dermatologo.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 83;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // i pori della fronte e i tappi di sebo
+      const po = document.getElementById("pori"), tp = document.getElementById("tappi");
+      let n = 0;
+      for (let y = 622; y < 790; y += 24) for (let x = 330; x < 760; x += 26) {
+        const xx = x + (rnd() - 0.5) * 10, yy = y + (rnd() - 0.5) * 8;
+        if (((xx - 540) / 212) ** 2 + ((yy - 700) / 88) ** 2 > 1) continue;
+        el(po, "circle", { cx: xx, cy: yy, r: 3.2, fill: "#B98E55", opacity: 0.55 });
+        if (n++ % 4 === 0) { const g0 = el(tp, "g", { transform: `translate(${xx.toFixed(1)} ${yy.toFixed(1)})` }); const g = el(g0, "g", { class: "tappo" });
+          el(g, "circle", { r: 9, fill: "#E8A08C", opacity: 0.8, class: "alone" }); el(g, "circle", { r: 5, fill: "#FBEFC8", stroke: "#B98E55", "stroke-width": 1.5 }); }
+      }
+      gsap.set(".tappo", { scale: 0, transformOrigin: "50% 50%" }); gsap.set("#ciocche", { opacity: 0 });
+      // la frangia
+      const ci = document.getElementById("ciocche");
+      for (let k = 0; k < 15; k++) { const x0 = 320 + k * 31, x1 = x0 + (k - 7) * 5 + 18, y1 = 690 + rnd() * 70;
+        el(ci, "path", { d: `M${x0} 560 C ${x0 + 10} 610, ${x1 - 10} ${y1 - 60}, ${x1} ${y1}`, pathLength: 1, class: "ciocca" }); }
+      // la guancia: i segni di ciò che la tocca
+      const gu = document.getElementById("guancia");
+      [[690, 1070], [740, 1120], [705, 1160], [760, 1060], [670, 1130], [735, 1195]].forEach(([x, y]) => { const g0 = el(gu, "g", { transform: `translate(${x} ${y})` }); const g = el(g0, "g", { class: "gu" });
+        el(g, "circle", { r: 11, fill: "#E59A86", opacity: 0.8 }); el(g, "circle", { r: 5.5, fill: "#C2452D" }); });
+      gsap.set(".gu", { scale: 0, transformOrigin: "50% 50%" });
+      // le impronte delle dita
+      const im = document.getElementById("impronte");
+      [[560, 1280, -20], [690, 1220, -6], [820, 1240, 8], [930, 1330, 24]].forEach(([x, y, r]) => { const g = el(im, "g", { transform: `translate(${x} ${y}) rotate(${r})`, class: "dito" });
+        for (let k = 0; k < 5; k++) el(g, "ellipse", { rx: 18 + k * 13, ry: 26 + k * 17, fill: k === 4 ? "rgba(123,75,51,.15)" : "none", stroke: "#7B4B33", "stroke-width": 5, opacity: 0.85 - k * 0.08 }); });
+      // il mento: tre brufoli profondi, sempre negli stessi punti
+      const me = document.getElementById("mento");
+      [[492, 1402], [560, 1428], [616, 1392]].forEach(([x, y], i) => { const g0 = el(me, "g", { transform: `translate(${x} ${y})` }); const g = el(g0, "g", { class: "mb", id: "mb" + i });
+        el(g, "circle", { r: 20, fill: "#E59A86", opacity: 0.75, class: "alone2" }); el(g, "circle", { r: 10, fill: "#C2452D", class: "nucleo" }); });
+      gsap.set(".mb", { scale: 0, transformOrigin: "50% 50%" });
+      // il ciclo: 28 giorni, gli ultimi prima del ciclo in rosso
+      const gi = document.getElementById("giorni");
+      for (let k = 0; k < 28; k++) el(gi, "rect", { x: -9, y: -226, width: 18, height: 40, rx: 9, fill: k >= 21 ? "#C2452D" : "#D9C3B4", transform: `rotate(${(k * 360) / 28})` });
+
+      // --- 0 · IL GANCIO: la mappa del viso, tre etichette, una sola regge
+      tl.set("#mviso", camera(1.06, 540, 1020, 540, 1080), 0);
+      tl.to("#mviso", { ...camera(1.0, 540, 1000, 540, 1060), duration: 7.4, ease: S }, 0);
+      tl.fromTo("#zone ellipse", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.06 }, 0.05);
+      entra("#t0", 0.1);
+      [["#lF", 0.4], ["#lM", 2.1], ["#lG", 3.9]].forEach(([s, t]) => { mostra(s, t); tl.fromTo(s, { scale: 0.5, opacity: 0, rotation: -6 }, { scale: 1, opacity: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, t); });
+      tl.to("#lF s", { scaleX: 1, duration: 0.3, ease: "power2.out" }, 6.0);
+      tl.to("#lG s", { scaleX: 1, duration: 0.3, ease: "power2.out" }, 6.25);
+      tl.to("#lF, #lG", { opacity: 0.45, duration: 0.3 }, 6.5);
+      scatto("#okM", 6.6);
+      tl.to("#lM", { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: S }, 6.7);
+      // --- 1 · NON È UNA DIAGNOSI: tre spilli sulla mappa
+      esce("#t0", F[1][0] - 0.3);
+      tl.to("#lF, #lG, #lM", { autoAlpha: 0, y: 60, scale: 0.8, duration: 0.3, ease: U, stagger: 0.05 }, F[1][0] - 0.3);
+      entra("#t1", F[1][0]);
+      [["#sp1", 1.8], ["#sp2", 2.1], ["#sp3", 2.4]].forEach(([s, d]) => { mostra(s, F[1][0] + d); tl.fromTo(s, { y: -500 }, { y: 0, duration: 0.5, ease: "bounce.out" }, F[1][0] + d); });
+      tl.to("#sp1, #sp2, #sp3", { y: -16, duration: 0.4, yoyo: true, repeat: 3, ease: S, stagger: 0.1 }, F[1][0] + 3.0);
+      // --- 2 · LA FRONTE: la camera entra nella zona gialla, i pori si chiudono
+      esce("#t1", F[2][0] - 0.4);
+      tl.to("#sp1, #sp2, #sp3", { autoAlpha: 0, scale: 0.4, duration: 0.25, ease: U }, F[2][0] - 0.4);
+      tl.to("#mviso", { ...camera(3.0, 540, 700, 540, 1060), duration: 0.9, ease: M }, F[2][0] - 0.35);
+      entra("#t2", F[2][0] + 0.4);
+      tl.to(".tappo", { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: { each: 0.03, from: "random" } }, 16.0);
+      cartello("#cPori", 16.0);
+      tl.to("#mviso", { ...camera(3.15, 540, 690, 540, 1060), duration: 3.4, ease: S }, 16.0);
+      mostra("#nFronte", 17.4);
+      tl.set("#ciocche", { opacity: 1 }, 17.4); disegna(".ciocca", 17.4, 0.7, 0.03);
+      [["#cFr", 17.4], ["#cCe", 18.2], ["#cCa", 18.9]].forEach(([s, t]) => tl.fromTo(s, { y: 80, opacity: 0, rotation: 4 }, { y: 0, opacity: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, t));
+      // --- 3 · LA GUANCIA: il telefono, la federa, le mani
+      esce("#t2", F[3][0] - 0.3); via("#cPori", F[3][0] - 0.3);
+      tl.to("#nFronte", { autoAlpha: 0, y: 80, duration: 0.25, ease: U }, F[3][0] - 0.3);
+      tl.to("#mviso", { ...camera(2.6, 720, 1110, 470, 1400), duration: 0.9, ease: M }, F[3][0] - 0.3);
+      entra("#t3", F[3][0] + 0.3);
+      mostra("#telefono", 22.1);
+      tl.fromTo("#telefono", { x: 600, rotation: 10 }, { x: 0, rotation: -12, duration: 0.5, ease: E }, 22.1);
+      cartello("#cTel", 22.15);
+      tl.to(".gu", { scale: 1, duration: 0.35, ease: "back.out(2.5)", stagger: 0.12 }, 22.6);
+      tl.to("#telefono", { x: 700, rotation: 20, duration: 0.35, ease: U }, 23.35);
+      via("#cTel", 23.4); cartello("#cFed", 23.5);
+      mostra("#federa", 23.45);
+      tl.fromTo("#federa", { y: 900, rotation: 4 }, { y: 0, rotation: -2, duration: 0.5, ease: E }, 23.45);
+      tl.to("#federa", { y: 900, duration: 0.35, ease: U }, 24.2);
+      via("#cFed", 24.25); cartello("#cMan", 24.35);
+      mostra("#impronte", 24.3);
+      tl.fromTo("#impronte .dito", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.07 }, 24.3);
+      // --- 4 · IL MENTO: stessi punti, prima del ciclo
+      esce("#t3", F[4][0] - 0.25); via("#cMan", F[4][0] - 0.25);
+      tl.to("#impronte", { autoAlpha: 0, duration: 0.25 }, F[4][0] - 0.25);
+      tl.to("#mviso", { ...camera(2.8, 540, 1410, 540, 980), duration: 0.9, ease: M }, F[4][0] - 0.25);
+      entra("#t4", F[4][0] + 0.2);
+      mostra("#ciclo", 26.6);
+      tl.fromTo("#ciclo", { scale: 0.5, opacity: 0, y: 200 }, { scale: 1, opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.8)" }, 26.6);
+      tl.fromTo("#giorni rect", { scaleY: 0, transformOrigin: "50% 50%" }, { scaleY: 1, duration: 0.2, stagger: 0.015 }, 26.7);
+      tl.fromTo("#lancetta", { rotation: 0, svgOrigin: "0 0" }, { rotation: 720, svgOrigin: "0 0", duration: 4.4, ease: "none" }, 27.1);
+      // la lancetta passa sui giorni rossi a 27,1 + 4,4 × 270/720 e un giro dopo
+      const H1 = 27.1 + 4.4 * 0.375, H2 = H1 + 2.2;
+      tl.to(".mb", { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: 0.08 }, H1);
+      cartello("#cCiclo", H1);
+      tl.to(".mb", { scale: 0.5, duration: 0.5, ease: S, stagger: 0.05 }, H1 + 1.0);
+      tl.to(".mb", { scale: 1.15, duration: 0.35, ease: "back.out(2.5)", stagger: 0.08 }, H2);
+      esce("#t4", 29.75);
+      entra("#t4b", 29.95);
+      // --- 5 · AZELAICO E NIACINAMIDE: il rosso si calma
+      esce("#t4b", F[5][0] - 0.25); via("#cCiclo", F[5][0] - 0.25);
+      tl.to("#ciclo", { autoAlpha: 0, y: 300, duration: 0.3, ease: U }, F[5][0] - 0.25);
+      tl.to("#mviso", { ...camera(3.2, 554, 1412, 540, 1000), duration: 0.8, ease: M }, F[5][0] - 0.2);
+      entra("#t5", F[5][0] + 0.2);
+      [["#cAz", 0.6], ["#cNi", 1.6]].forEach(([s, d]) => { mostra(s, F[5][0] + d); tl.fromTo(s, { y: -200, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, F[5][0] + d);
+        tl.to(s, { y: 420, scale: 0.3, opacity: 0, duration: 0.6, ease: "power2.in" }, F[5][0] + d + 1.3); });
+      tl.to(".nucleo", { attr: { fill: "#F6DDCC" }, duration: 1.2, ease: S, stagger: 0.15 }, F[5][0] + 3.2);
+      tl.to(".alone2", { opacity: 0, duration: 1.2, ease: S }, F[5][0] + 3.2);
+      tl.to(".mb", { scale: 0.85, duration: 1.2, ease: S }, F[5][0] + 3.2);
+      // --- la camera entra nel brufolo calmato, che ha già il colore della scena dopo
+      esce("#t5", F[6][0] - 0.55);
+      tl.to("#mviso", { ...camera(40, 560, 1428, 540, 960), duration: 0.6, ease: "power3.in" }, F[6][0] - 0.5);
+      mostra("#tuffo", F[6][0] + 0.05);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[6][0] + 0.05);
+      mostra("#scheda1", F[6][0] + 0.12);
+      nascondi("#viso", F[6][0] + 0.15);
+      nascondi("#tuffo", F[6][0] + 0.2);
+      // --- 6 · IL PRODOTTO
+      entra("#t6", F[6][0] + 0.2);
+      scheda("#sch1", F[6][0] + 0.5, 4.1);
+      // --- 7 · LA DOMANDA
+      tl.to("#scheda1", { autoAlpha: 0, duration: 0.25 }, F[7][0] - 0.2);
+      mostra("#invito", F[7][0] - 0.15);
+      entra("#t7", F[7][0]);
+      [["#pi1", 0.6], ["#pi2", 1.4]].forEach(([s, d]) => { mostra(s, F[7][0] + d); tl.fromTo(s, { scale: 0.7, x: d < 1 ? -200 : 200 }, { scale: 1, x: 0, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + d); });
+      entra("#dimmelo", F[7][0] + 2.0);
+      // --- 8-9 · IL TEST E IL DERMATOLOGO
+      chiusura(F[8][0], F[9][0], 57.2);
+      finisci();
+    </script>
+  </body>
+</html>

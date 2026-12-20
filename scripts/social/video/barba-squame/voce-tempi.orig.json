@@ -1,0 +1,50 @@
+{
+ "durata": 61.526,
+ "frasi": [
+  {
+   "testo": "[excited] Quelle squame nella barba non sono pelle secca.",
+   "s": 0,
+   "e": 4.24
+  },
+  {
+   "testo": "Se sono giallastre, un po' unte, e tornano ai lati del naso e fra le sopracciglia, spesso hanno un nome: dermatite seborroica.",
+   "s": 4.267,
+   "e": 14
+  },
+  {
+   "testo": "C'entrano il sebo e un lievito che vive sulla pelle di tutti. In chi è predisposto, la pelle si infiamma e si sfoglia.",
+   "s": 14.32,
+   "e": 22.96
+  },
+  {
+   "testo": "Per questo gli oli pesanti, qui, sono da evitare: quel lievito si nutre di grassi.",
+   "s": 23.08,
+   "e": 29.04
+  },
+  {
+   "testo": "[excited] Cosa aiuta: un detergente delicato, niente dopobarba con l'alcol, e lo shampoo antiforfora anche sulla barba, lasciato in posa qualche minuto.",
+   "s": 29.4,
+   "e": 39.046
+  },
+  {
+   "testo": "Il Nodé P di Bioderma è pensato per essere lenitivo: quindici euro e venti, meno di quattro centesimi al millilitro.",
+   "s": 39.313,
+   "e": 47.206
+  },
+  {
+   "testo": "La tua torna d'inverno, o c'è tutto l'anno?",
+   "s": 47.446,
+   "e": 50.646
+  },
+  {
+   "testo": "Per capire che pelle hai sotto la barba, su Skinmatch fai il test.",
+   "s": 50.866,
+   "e": 55.606
+  },
+  {
+   "testo": "E fatti vedere da un medico: somiglia ad altre cose, che si curano in modo diverso.",
+   "s": 55.966,
+   "e": 61.526
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «LE FORFORE SONO DUE» (Nanni, 20/12/2026). Giro dei dieci, il video sui capelli. Testi dalla guida della
+         Rivista «forfora-secca-o-grassa». Voce di Skinmatch, stabilità 0, ×1,10. Formato testa a testa.
+         Un'idea sola: lo schermo diviso in due forfore. Gancio (0-2 s): a sinistra scaglie bianche che cadono, a destra
+         scaglie gialle attaccate ai capelli, e «lo shampoo sbagliato la peggiora» già scritto. La riga in mezzo si sposta e
+         dà tutto lo schermo a una forfora alla volta. Transizione principale: la camera entra in una scaglia gialla, che ha
+         già il giallo della cute della scena dopo: il lievito che si moltiplica sul sebo e il nastro delle cellule che sale
+         troppo in fretta. Poi i due shampoo, quello vero col prezzo al millilitro, come si usa, la domanda, il test, il
+         dermatologo. */
+      #lati { background: var(--cacao); }
+      .meta { position: absolute; top: 0; height: 1920px; overflow: hidden; }
+      #sx { left: 0; width: 1080px; background: #E9E1DB; }
+      #dx { left: 0; width: 1080px; background: #E8C98A; clip-path: inset(0 0 0 540px); }
+      #riga { position: absolute; left: 534px; top: 0; width: 12px; height: 1920px; background: var(--cacao); }
+      #nastro { background: var(--sebo); }
+      #due { background: var(--cacao); }
+      #uso { background: #E9E1DB; }
+      .etl { position: absolute; top: 600px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 64px; letter-spacing: -0.02em; }
+      .colonna { position: absolute; top: 640px; width: 430px; }
+      .colonna .tit { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.04; letter-spacing: -0.02em; margin-bottom: 20px; }
+      .colonna p { font-size: 36px; line-height: 1.25; font-weight: 600; }
+      #giro2 { position: absolute; left: 720px; top: 1280px; width: 240px; height: 240px; }
+      #cal2 { position: absolute; left: 600px; top: 1320px; display: flex; gap: 18px; }
+      #cal2 div { width: 150px; height: 150px; border-radius: 20px; background: var(--latte); color: var(--cacao); display: grid; place-items: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 34px; text-align: center; line-height: 1.1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="55.4" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0-2 · LE DUE METÀ -->
+      <div class="scena" id="lati">
+        <div class="meta" id="sx">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <!-- la spalla col maglione scuro -->
+            <path id="spalla" d="M-60 1420 C 120 1330, 300 1300, 520 1310 C 700 1318, 860 1360, 1140 1470 L 1140 2000 L -60 2000 Z" fill="#3A2A30" />
+            <g id="cadono"></g>
+            <g id="posate"></g>
+          </svg>
+          <div class="cartello scuro nascosto" id="cTira" style="left: 120px; top: 1600px">tira</div>
+          <div class="cartello scuro nascosto" id="cPrude" style="left: 300px; top: 1600px">prude</div>
+        </div>
+        <div class="meta" id="dx">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path d="M-60 1440 C 300 1420, 700 1460, 1500 1430 L 1500 2000 L -60 2000 Z" fill="#D29E78" />
+            <g id="capelli" fill="none" stroke-linecap="round"></g>
+            <g id="gialle"></g>
+            <g id="lucido" fill="#FFF6DC" opacity="0"></g>
+          </svg>
+          <div id="cal2" class="nascosto"><div>1 giorno</div><div>2 giorni</div></div>
+          <div class="cartello nascosto" id="cUnte" style="left: 600px; top: 1120px">radici unte</div>
+        </div>
+        <div id="riga"></div>
+        <div class="etl" id="eSx" style="left: 120px; color: var(--cacao)">secca</div>
+        <div class="etl" id="eDx" style="left: 620px; color: var(--cacao)">grassa</div>
+        <div class="t" id="t0"><div class="grande scuro" style="font-size: 88px"><span class="riga">Lo shampoo sbagliato</span><span class="riga acc3">la peggiora.</span></div></div>
+        <div class="t nascosto" id="t1"><div class="occhiello" style="color: var(--grigio)">La secca</div><div class="medio scuro"><span class="riga">Bianca, piccola,</span><span class="riga acc3">cade sulle spalle.</span></div></div>
+        <div class="t nascosto" id="t2"><div class="occhiello" style="color: var(--f5)">La grassa</div><div class="medio scuro"><span class="riga">Gialla, grande,</span><span class="riga acc3">resta attaccata.</span></div></div>
+        <div class="scena nascosto" id="tuffo" style="background: var(--sebo)"></div>
+      </div>
+
+      <!-- 3 · LA CUTE: il lievito e il nastro delle cellule -->
+      <div class="scena nascosto" id="nastro">
+        <div class="mondo" id="mn">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path d="M-400 1060 C -100 1040, 300 1080, 600 1056 S 1200 1040, 1480 1060 L 1480 2600 L -400 2600 Z" fill="#EBC3A6" />
+            <path d="M-400 1400 C -100 1380, 300 1420, 600 1396 S 1200 1380, 1480 1400 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+            <path d="M-400 1720 C -100 1700, 300 1740, 600 1716 S 1200 1700, 1480 1720 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+            <!-- i capelli che escono dalla cute -->
+            <g stroke="#2E1C15" stroke-width="14" stroke-linecap="round" fill="none"><path d="M200 1500 C 210 1200, 190 900, 230 500" /><path d="M880 1500 C 870 1200, 900 900, 860 500" /></g>
+            <g fill="#7B4B33"><ellipse cx="200" cy="1510" rx="26" ry="36" /><ellipse cx="880" cy="1510" rx="26" ry="36" /></g>
+            <!-- il nastro: le cellule salgono dal fondo alla superficie -->
+            <g id="cellule"></g>
+            <g id="seboG"></g>
+            <g id="lieviti"></g>
+            <g id="scaglieN"></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t3"><div class="medio scuro"><span class="riga">Un lievito</span><span class="riga acc3">che si nutre di sebo.</span></div></div>
+        <div class="cartello scuro nascosto" id="cVel" style="left: 120px; top: 640px">la cute si rinnova troppo in fretta</div>
+      </div>
+
+      <!-- 4 · I DUE SHAMPOO -->
+      <div class="scena nascosto" id="due">
+        <div class="t nascosto" id="t4"><div class="occhiello">Due forfore, due shampoo</div></div>
+        <div class="colonna nascosto" id="col1" style="left: 90px"><div class="tit" style="color: var(--latte)">Per la secca</div><p style="color: var(--f1)">delicato, che toglie le scaglie senza sgrassare</p></div>
+        <div class="colonna nascosto" id="col2" style="left: 570px"><div class="tit" style="color: var(--sebo)">Per la grassa</div><p style="color: var(--f1)">con un attivo contro il lievito, come il <b style="color: var(--sebo)">piroctone olamina</b></p></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="flaconi">
+          <g id="fl1"><rect x="180" y="1150" width="220" height="440" rx="60" fill="#FAF6F4" /><rect x="240" y="1080" width="100" height="90" rx="18" fill="#D9C3B4" /><g id="bolle1" fill="none" stroke="#FAF6F4" stroke-width="6"><circle cx="210" cy="1050" r="26" /><circle cx="270" cy="990" r="18" /><circle cx="350" cy="1020" r="22" /></g></g>
+          <g id="fl2" style="visibility:hidden"><rect x="660" y="1150" width="220" height="440" rx="60" fill="#EECB82" /><rect x="720" y="1080" width="100" height="90" rx="18" fill="#7B4B33" /><g id="lv2" fill="#FAF6F4" stroke="#7B4B33" stroke-width="4"><ellipse cx="700" cy="1000" rx="26" ry="20" /><ellipse cx="800" cy="960" rx="26" ry="20" /><ellipse cx="860" cy="1030" rx="26" ry="20" /></g>
+            <path id="x2" d="M670 940 L 900 1080 M900 940 L 670 1080" stroke="#C2452D" stroke-width="14" stroke-linecap="round" pathLength="1" /></g>
+        </svg>
+      </div>
+
+      <!-- 5 · LO SHAMPOO VERO -->
+      <div class="scena nascosto" id="scheda1" style="background: var(--cacao)">
+        <div class="t nascosto" id="t5"><div class="occhiello">Per la forfora grassa</div><div class="medio"><span class="riga">Con un attivo</span><span class="riga acc">contro il lievito.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">La Roche-Posay</div>
+          <div class="nome">Kerium DS</div>
+          <div class="info">200 ml</div>
+          <div class="prezzi"><div class="prezzo"><b>21,80 €</b><span>il prezzo</span></div><div class="prezzo forte"><b>0,11 €</b><span>al ml</span></div></div>
+          <img src="assets/foto/shampoo-kerium-ds.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 6 · COME SI USA -->
+      <div class="scena nascosto" id="uso">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <path d="M-60 1520 C 300 1500, 700 1540, 1140 1510 L 1140 2000 L -60 2000 Z" fill="#D29E78" />
+          <g stroke="#2E1C15" stroke-width="12" stroke-linecap="round" fill="none" id="lunghezze"></g>
+          <g id="schiuma2"></g>
+          <path id="siCute" d="M120 1470 h840" stroke="#5E8A4E" stroke-width="16" stroke-linecap="round" pathLength="1" />
+        </svg>
+        <div class="cartello nascosto" id="cCute" style="left: 120px; top: 1600px; background: #5E8A4E; color: var(--latte)">sulla cute</div>
+        <div class="cartello scuro nascosto" id="cLung" style="left: 560px; top: 1040px">non sulle lunghezze</div>
+        <svg id="giro2" class="nascosto" viewBox="0 0 240 240"><circle cx="120" cy="120" r="100" fill="#2E1C15" stroke="#4A2C1F" stroke-width="22" /><circle id="arco2" cx="120" cy="120" r="100" fill="none" stroke="#EBC3A6" stroke-width="22" transform="rotate(-90 120 120)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /><text x="120" y="112" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="38" fill="#FAF6F4">qualche</text><text x="120" y="152" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="38" fill="#FAF6F4">minuto</text></svg>
+        <div class="t nascosto" id="t6"><div class="medio scuro"><span class="riga">Sulla cute,</span><span class="riga acc3">e lascialo agire.</span></div></div>
+      </div>
+
+      <!-- 7 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t7"><div class="grande scuro"><span class="riga">La tua</span><span class="riga">com'è?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: #E9E1DB; color: var(--cacao); border: 6px solid var(--cacao)"><i></i>Bianca, sulle spalle</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--sebo); color: var(--cacao)"><i></i>Gialla, attaccata</div>
+        <div class="t nascosto" id="dimmelo" style="top: 1240px"><div class="piccolo scuro" style="font-size: 50px">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 8 · IL TEST, 9 · IL DERMATOLOGO -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 80px"><span class="riga">Quale hai?</span><span class="riga">Fai il test di</span><span class="riga acc">cute e capelli.</span></div></div>
+        <div class="t nascosto" id="tMedico"><div class="grande" style="font-size: 70px"><span class="riga">Dopo un mese</span><span class="riga">non migliora?</span><span class="riga acc">Senti un dermatologo.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 53;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // la secca: scaglie bianche, piccole, che cadono; altre già posate sulla spalla
+      const cad = document.getElementById("cadono"), pos = document.getElementById("posate");
+      const fiocco = (g, x, y, r, rot, fill, stroke, cls) => { const w = el(g, "g", { transform: `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot.toFixed(0)})` }); const q = el(w, "g", { class: cls });
+        el(q, "path", { d: `M${-r} 0 L${-r * 0.3} ${-r * 0.7} L${r} ${-r * 0.3} L${r * 0.6} ${r * 0.5} L${-r * 0.5} ${r * 0.6} Z`, fill, stroke, "stroke-width": 2 }); return q; };
+      for (let k = 0; k < 46; k++) fiocco(cad, rnd() * 1080, 1300 - rnd() * 2600, 11 + rnd() * 8, rnd() * 180, "#FFFFFF", "#9C8C84", "fc");
+      for (let k = 0; k < 60; k++) { const x = rnd() * 1080; const y = 1320 + Math.abs(x - 520) * 0.18 + rnd() * 40; fiocco(pos, x, y, 6 + rnd() * 5, rnd() * 180, "#FFFFFF", "#CFC4BC", "fp"); }
+      // la grassa: capelli dalla cute, scaglie gialle grandi attaccate
+      const cap = document.getElementById("capelli"), gia = document.getElementById("gialle");
+      for (let k = 0; k < 32; k++) { const x = 320 + k * 34 + (rnd() - 0.5) * 14; el(cap, "path", { d: `M${x.toFixed(0)} 1440 C ${(x - 10).toFixed(0)} 1200, ${(x + 30).toFixed(0)} 1000, ${(x + 10).toFixed(0)} 720`, stroke: "#2E1C15", "stroke-width": 11 }); }
+      for (let k = 0; k < 34; k++) fiocco(gia, 320 + rnd() * 1060, 1000 + rnd() * 430, 18 + rnd() * 14, rnd() * 180, "#EECB82", "#B88A3E", "fg");
+      fiocco(gia, 800, 1300, 40, 20, "#EECB82", "#B88A3E", "fgEroe");
+      // il nastro: colonne di cellule che salgono verso la superficie
+      const cel = document.getElementById("cellule");
+      for (let c = 0; c < 6; c++) for (let r = 0; r < 7; r++) { const x = 300 + c * 90, y = 1600 - r * 80; el(cel, "rect", { x: x - 36, y: y - 26, width: 72, height: 52, rx: 12, fill: r > 4 ? "#F6EBD9" : "#F1D7C3", stroke: "#C8A891", "stroke-width": 3, class: "cel" }); }
+      const sg = document.getElementById("seboG"), lv = document.getElementById("lieviti"), scn = document.getElementById("scaglieN");
+      for (let k = 0; k < 14; k++) el(sg, "circle", { cx: 60 + k * 74, cy: 1030 - rnd() * 30, r: 16 + rnd() * 8, fill: "#F6DA9C", stroke: "#D8AE5E", "stroke-width": 3, class: "sb" });
+      for (let k = 0; k < 24; k++) el(lv, "ellipse", { cx: 50 + rnd() * 980, cy: 960 + rnd() * 80, rx: 14, ry: 10, fill: "#FAF6F4", stroke: "#7B4B33", "stroke-width": 3, class: k < 6 ? "lvA" : "lvB" });
+      for (let k = 0; k < 6; k++) el(scn, "path", { d: `M${264 + k * 90} 1040 l72 -4 l-8 16 l-66 6 z`, fill: "#EECB82", stroke: "#B88A3E", "stroke-width": 3, class: "sn" });
+      gsap.set(".lvB", { scale: 0, transformOrigin: "50% 50%" });
+      // come si usa: le lunghezze e la schiuma sulla cute
+      const lun = document.getElementById("lunghezze"), sc2 = document.getElementById("schiuma2");
+      for (let k = 0; k < 18; k++) { const x = 140 + k * 46; el(lun, "path", { d: `M${x} 1520 C ${x - 20} 1300, ${x + 40} 1000, ${x + 10} 740` }); }
+      for (let k = 0; k < 40; k++) el(sc2, "circle", { cx: 100 + rnd() * 880, cy: 1440 + rnd() * 70, r: 16 + rnd() * 22, fill: "#FAF6F4", stroke: "#E2D6CC", "stroke-width": 3, class: "bo" });
+      gsap.set(".bo", { scale: 0, transformOrigin: "50% 50%" });
+
+      // --- 0 · IL GANCIO: le due metà, la riga in mezzo
+      tl.to(".fc", { y: "+=2600", rotation: "+=300", duration: 16, ease: "none" }, 0);
+      tl.fromTo(".fg", { scale: 0.8, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.6, yoyo: true, repeat: 5, ease: S, stagger: 0.03 }, 0);
+      tl.fromTo("#riga", { scaleY: 0.2 }, { scaleY: 1, duration: 0.5, ease: E }, 0);
+      tl.fromTo("#eSx, #eDx", { scale: 1 }, { scale: 1.12, duration: 0.3, yoyo: true, repeat: 1, ease: S, stagger: 0.2 }, 0.6);
+      // --- 1 · LA SECCA prende tutto lo schermo
+      esce("#t0", F[1][0] - 0.25);
+      tl.to("#dx", { clipPath: "inset(0 0 0 1080px)", duration: 0.7, ease: M }, F[1][0] - 0.1);
+      tl.to("#riga", { x: 546, duration: 0.7, ease: M }, F[1][0] - 0.1);
+      tl.to("#eSx, #eDx", { autoAlpha: 0, duration: 0.2 }, F[1][0] - 0.1);
+      entra("#t1", F[1][0] + 0.3);
+      tl.fromTo(".fp", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.25, stagger: { each: 0.03, from: "random" } }, F[1][0] + 0.8);
+      cartello("#cTira", F[1][1] - 2.2); cartello("#cPrude", F[1][1] - 1.6);
+      tl.to("#cPrude", { x: 6, duration: 0.06, yoyo: true, repeat: 7 }, F[1][1] - 1.1);
+      // --- 2 · LA GRASSA prende tutto lo schermo
+      esce("#t1", F[2][0] - 0.25); via("#cTira", F[2][0] - 0.25); via("#cPrude", F[2][0] - 0.25);
+      tl.to("#dx", { clipPath: "inset(0 0 0 0px)", duration: 0.7, ease: M }, F[2][0] - 0.1);
+      tl.to("#riga", { x: -546, duration: 0.7, ease: M }, F[2][0] - 0.1);
+      tl.to("#dx svg", { x: -300, duration: 0.7, ease: M }, F[2][0] - 0.1);
+      tl.to("#dx .cartello, #cal2", { x: -300, duration: 0.01 }, F[2][0]);
+      entra("#t2", F[2][0] + 0.3);
+      mostra("#cal2", F[2][1] - 3.0); tl.fromTo("#cal2 div", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: E, stagger: 0.5 }, F[2][1] - 3.0);
+      tl.to("#cal2 div:last-child", { backgroundColor: "#EECB82", duration: 0.3 }, F[2][1] - 2.2);
+      cartello("#cUnte", F[2][1] - 1.8);
+      // --- 3 · LA CAMERA ENTRA IN UNA SCAGLIA GIALLA
+      esce("#t2", F[3][0] - 0.6); via("#cUnte", F[3][0] - 0.6); tl.to("#cal2", { autoAlpha: 0, duration: 0.2 }, F[3][0] - 0.6);
+      tl.to("#dx svg", { scale: 26, transformOrigin: "500px 1300px", duration: 0.75, ease: "power3.in" }, F[3][0] - 0.55);
+      mostra("#tuffo", F[3][0] + 0.1);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.12 }, F[3][0] + 0.1);
+      mostra("#nastro", F[3][0] + 0.25);
+      nascondi("#lati", F[3][0] + 0.3);
+      tl.fromTo("#mn", camera(1.6, 540, 1100), { ...camera(1.0, 540, 1100, 540, 1100), duration: 0.9, ease: E }, F[3][0] + 0.25);
+      entra("#t3", F[3][0] + 0.4);
+      tl.to(".lvA", { scale: 1.25, duration: 0.4, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%", stagger: 0.05 }, F[3][0] + 1.2);
+      tl.to(".sb", { scale: 1.4, duration: 0.6, ease: "back.out(2)", transformOrigin: "50% 50%", stagger: 0.04 }, F[3][0] + 2.4);
+      tl.to(".lvB", { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: { each: 0.05, from: "random" } }, F[3][0] + 3.0);
+      // il nastro accelera: le cellule salgono, in superficie diventano scaglie e si staccano
+      tl.to(".cel", { y: "-=80", duration: 0.5, ease: "power1.inOut", repeat: 5, stagger: 0 }, F[3][0] + 3.6);
+      cartello("#cVel", F[3][0] + 3.8);
+      tl.fromTo(".sn", { y: 0, opacity: 1 }, { y: -420, rotation: (i) => (i % 2 ? 40 : -40), opacity: 0.9, duration: 1.4, ease: "power2.out", stagger: 0.15, svgOrigin: "540 1040" }, F[3][0] + 4.6);
+      // --- 4 · I DUE SHAMPOO
+      esce("#t3", F[4][0] - 0.25); via("#cVel", F[4][0] - 0.25);
+      tl.to("#nastro", { autoAlpha: 0, y: -300, duration: 0.35, ease: U }, F[4][0] - 0.25);
+      mostra("#due", F[4][0] - 0.1);
+      entra("#t4", F[4][0]);
+      mostra("#col1", F[4][0] + 0.4); tl.fromTo("#col1", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, F[4][0] + 0.4);
+      tl.fromTo("#fl1", { y: 700 }, { y: 0, duration: 0.6, ease: E }, F[4][0] + 0.5);
+      tl.fromTo("#bolle1 circle", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.15 }, F[4][0] + 1.2);
+      tl.to("#bolle1", { y: -40, duration: 1.2, yoyo: true, repeat: 2, ease: S }, F[4][0] + 1.6);
+      const G = F[4][0] + 3.4;
+      mostra("#col2", G); tl.fromTo("#col2", { x: 80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, G);
+      mostra("#fl2", G + 0.1);
+      tl.fromTo("#fl2", { y: 700 }, { y: 0, duration: 0.6, ease: E, immediateRender: false }, G + 0.1);
+      tl.fromTo("#lv2 ellipse", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: 0.1 }, G + 0.7);
+      tl.fromTo("#x2", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, G + 2.4);
+      tl.to("#lv2 ellipse", { scale: 0, opacity: 0, duration: 0.3, stagger: 0.08 }, G + 2.9);
+      // --- 5 · LO SHAMPOO VERO
+      tl.to("#due", { autoAlpha: 0, x: -400, duration: 0.3, ease: U }, F[5][0] - 0.25);
+      mostra("#scheda1", F[5][0] - 0.1);
+      entra("#t5", F[5][0]);
+      scheda("#sch1", F[5][0] + 0.6, 2.4);
+      // --- 6 · COME SI USA
+      tl.to("#scheda1", { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.2);
+      mostra("#uso", F[6][0] - 0.1);
+      tl.fromTo("#lunghezze path", { attr: { "stroke-dasharray": "1 1" } }, { duration: 0.01 }, 0);
+      entra("#t6", F[6][0]);
+      tl.fromTo("#siCute", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5 }, F[6][0] + 0.3);
+      tl.to(".bo", { scale: 1, duration: 0.3, ease: "back.out(2)", stagger: { each: 0.015, from: "random" } }, F[6][0] + 0.5);
+      cartello("#cCute", F[6][0] + 0.6); cartello("#cLung", F[6][0] + 1.4);
+      mostra("#giro2", F[6][0] + 2.0); tl.fromTo("#giro2", { scale: 0.5 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, F[6][0] + 2.0);
+      tl.to("#arco2", { attr: { "stroke-dashoffset": 0 }, duration: 2.0, ease: "power1.inOut" }, F[6][0] + 2.2);
+      // --- 7 · LA DOMANDA
+      tl.to("#uso", { autoAlpha: 0, duration: 0.25 }, F[7][0] - 0.2);
+      mostra("#invito", F[7][0] - 0.15);
+      entra("#t7", F[7][0]);
+      mostra("#pi1", F[7][0] + 0.5); tl.fromTo("#pi1", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 0.5);
+      mostra("#pi2", F[7][0] + 1.4); tl.fromTo("#pi2", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[7][0] + 1.4);
+      mostra("#dimmelo", F[7][0] + 1.9);
+      // --- 8, 9 · IL TEST E IL DERMATOLOGO
+      chiusura(F[8][0], F[9][0], 55.4);
+      finisci();
+    </script>
+  </body>
+</html>

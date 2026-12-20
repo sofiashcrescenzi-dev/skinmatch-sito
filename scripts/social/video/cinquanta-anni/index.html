@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «A CINQUANT'ANNI: NON PIÙ PRODOTTI, PRODOTTI DIVERSI» (Nanni, 20/12/2026). Giro dei dieci.
+         Testi dalla guida della Rivista «routine-viso-50-anni» (riletta da Sofia). Prezzi del siero CeraVe letti oggi sulla
+         scheda viva, senza date. Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: la mensola del bagno. Gancio (0-2 s): la mensola che si riempie, un flacone dopo l'altro, «+1».
+         Svolta: i flaconi tutti uguali girano e diventano diversi. Transizione principale: la camera entra nel vasetto di
+         crema, che ha già il colore della pelle in sezione (gli estrogeni calano, il sebo e il collagene pure). Si torna alla
+         mensola: tre flaconi cadono, due entrano, scende la sera col retinoide a sere alterne, e la camera entra nel flacone
+         del retinolo, che ha già il colore della scena del prodotto. Poi la crema «per la menopausa», la domanda, il test. */
+      #mensola { background: var(--velo); }
+      #sezione { background: var(--f2); }
+      #scheda1 { background: var(--f1); }
+      #meno { background: var(--sebo); }
+      #invito { background: var(--velo); }
+      .piu { position: absolute; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 64px; color: var(--f4); }
+      #sere { position: absolute; left: 90px; top: 1500px; width: 900px; display: flex; justify-content: space-between; }
+      #sere div { width: 112px; height: 150px; border-radius: 56px; border: 5px solid rgba(250,246,244,.35); display: grid; place-items: center; font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 44px; color: var(--f2); }
+      #sere div.si { background: var(--f2); color: var(--cacao); border-color: var(--f2); }
+      #cursore { position: absolute; left: 120px; top: 1750px; width: 840px; height: 26px; border-radius: 13px; background: rgba(250,246,244,.2); }
+      #cursore em { position: absolute; left: 0; top: 0; bottom: 0; width: 22%; border-radius: 13px; background: var(--f2); }
+      #cursore b { position: absolute; left: 22%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%; background: var(--latte); box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+      #cursore span { position: absolute; top: 50px; font-weight: 700; font-size: 32px; color: var(--f2); }
+      #vasoM { position: absolute; left: 240px; top: 640px; width: 600px; height: 560px; }
+      #timbro { position: absolute; left: 160px; top: 860px; padding: 20px 34px; border: 10px solid var(--no); color: var(--no); border-radius: 20px; font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 76px; letter-spacing: -0.02em; text-transform: uppercase; transform: rotate(-12deg); background: rgba(238,203,130,.85); }
+      .uso { position: absolute; left: 120px; width: 840px; height: 160px; border-radius: 28px; display: flex; align-items: center; gap: 34px; padding: 0 44px; font-family: "Familjen Grotesk", sans-serif;
+        font-weight: 700; font-size: 58px; letter-spacing: -0.02em; background: var(--latte); color: var(--cacao); box-shadow: 0 16px 40px rgba(46,28,21,.18); }
+      .uso svg { position: static; width: 84px; height: 84px; flex: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="50.1" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0 · 2-4 · LA MENSOLA DEL BAGNO -->
+      <div class="scena" id="mensola">
+        <div class="mondo" id="mmen">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect id="muro" x="-3000" y="-3000" width="7080" height="7920" fill="#F1E9E4" />
+            <g id="piastrelle" stroke="#E4D6CC" stroke-width="4"></g>
+            <g id="neve" fill="#FAF6F4"></g>
+            <g id="flaconi"></g>
+            <rect x="30" y="1250" width="1020" height="38" rx="10" fill="#7B4B33" />
+            <rect x="30" y="1284" width="1020" height="16" rx="6" fill="#4A2C1F" opacity="0.35" />
+            <rect x="140" y="1288" width="34" height="90" rx="8" fill="#4A2C1F" /><rect x="906" y="1288" width="34" height="90" rx="8" fill="#4A2C1F" />
+          </svg>
+        </div>
+        <svg id="luna" class="nascosto" style="left: 800px; top: 150px; width: 150px; height: 150px" viewBox="0 0 150 150"><path d="M100 14 A 62 62 0 1 0 136 100 A 50 50 0 1 1 100 14 Z" fill="#F6DDCC" /></svg>
+        <div id="piuG"></div>
+        <div class="t" id="t0"><div class="grande scuro"><span class="riga">Non più prodotti.</span></div></div>
+        <div class="t nascosto" id="t0b" style="top: 420px"><div class="grande"><span class="riga" style="color: var(--f4)">Prodotti diversi.</span></div></div>
+        <div class="t nascosto" id="t2"><div class="occhiello" style="color: var(--f4)">Cosa lasci andare</div><div class="medio scuro"><span class="riga">Scrub coi granuli,</span><span class="riga">acidi forti ogni sera,</span><span class="riga acc2">tanta schiuma.</span></div></div>
+        <div class="t nascosto" id="t3"><div class="occhiello" style="color: var(--f4)">Cosa entra, la mattina</div><div class="medio scuro"><span class="riga">Crema più ricca,</span><span class="riga acc2">protezione 50.</span></div></div>
+        <div class="cartello scuro nascosto" id="cInverno" style="left: 600px; top: 640px">anche d'inverno</div>
+        <div class="t nascosto" id="t4"><div class="occhiello">La sera</div><div class="medio" style="color: var(--latte)"><span class="riga">Un retinoide,</span><span class="riga acc">a sere alterne.</span></div></div>
+        <div id="sere" class="nascosto"><div class="si">L</div><div>M</div><div class="si">M</div><div>G</div><div class="si">V</div><div>S</div><div class="si">D</div></div>
+        <div id="cursore" class="nascosto"><em></em><b></b><span style="left: 0">delicata</span><span style="right: 0">forte</span></div>
+        <div class="cartello f2 nascosto" id="cParti" style="left: 120px; top: 1560px">si parte da qui</div>
+      </div>
+      <div class="scena nascosto" id="tuffo" style="background: var(--f2)"></div>
+
+      <!-- 1 · LA PELLE IN SEZIONE, DOPO LA MENOPAUSA -->
+      <div class="scena nascosto" id="sezione">
+        <div class="mondo" id="msez">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect x="-400" y="-400" width="1880" height="2800" fill="#EBC3A6" />
+            <rect id="derma" x="-400" y="900" width="1880" height="640" fill="#D29E78" />
+            <rect id="grasso" x="-400" y="1540" width="1880" height="900" fill="#F2D9A0" />
+            <g id="lobuli" fill="#F6E4B8" stroke="#D9B871" stroke-width="4"></g>
+            <g id="fibre" fill="none" stroke="#FAF6F4" stroke-width="9" stroke-linecap="round"></g>
+            <g id="ghiandole"></g>
+            <g id="estro"></g>
+            <path id="superficie" d="M-60 760 C 120 760, 240 760, 360 760 C 480 760, 600 760, 720 760 C 840 760, 960 760, 1140 760 L 1140 900 L -60 900 Z" fill="#F6DDCC" stroke="#C99A7E" stroke-width="5" />
+            <g id="cellule" fill="none" stroke="#D9B39A" stroke-width="3"></g>
+            <g id="crepe" fill="none" stroke="#A8714E" stroke-width="6" stroke-linecap="round"></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t1"><div class="occhiello" style="color: var(--f5)">In menopausa</div><div class="medio scuro"><span class="riga">Calano</span><span class="riga acc3">gli estrogeni.</span></div></div>
+        <div class="cartello scuro nascosto" id="cSebo" style="left: 120px; top: 1180px">meno sebo</div>
+        <div class="cartello scuro nascosto" id="cColl" style="left: 600px; top: 1180px">meno collagene</div>
+        <div class="t nascosto" id="t1b"><div class="medio scuro"><span class="riga">Più secca, più sottile,</span><span class="riga acc3">meno compatta.</span></div></div>
+      </div>
+      <div class="scena nascosto" id="tuffo2" style="background: var(--f1)"></div>
+
+      <!-- 5 · IL SIERO VERO -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f4)">Retinolo + ceramidi</div><div class="medio scuro"><span class="riga">Per cominciare</span><span class="riga acc3">piano.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">CeraVe</div>
+          <div class="nome">Siero riparatore con retinolo</div>
+          <div class="info">30 ml</div>
+          <div class="prezzi"><div class="prezzo"><b>15,15 €</b><span>il più basso</span></div><div class="prezzo forte"><b>21,83 €</b><span>il più alto</span></div></div>
+          <img src="assets/foto/siero-riparatore-retinolo.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 6 · LA CREMA «PER LA MENOPAUSA» -->
+      <div class="scena nascosto" id="meno">
+        <div class="t nascosto" id="t6"><div class="medio scuro"><span class="riga">E la crema</span><span class="riga acc3">«per la menopausa»?</span></div></div>
+        <svg id="vasoM" class="nascosto" viewBox="0 0 600 560">
+          <rect x="70" y="20" width="460" height="130" rx="40" fill="#2E1C15" />
+          <rect x="30" y="130" width="540" height="410" rx="80" fill="#FAF6F4" stroke="#D9C3B4" stroke-width="8" />
+          <text x="300" y="350" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="62" fill="#A8714E">menopausa</text>
+        </svg>
+        <div id="timbro" class="nascosto">Non indispensabile</div>
+        <div class="uso nascosto" id="u1" style="top: 1330px"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#5E8A4E" /><path d="M22 44 L36 58 L62 28" stroke="#FAF6F4" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>Ricca</div>
+        <div class="uso nascosto" id="u2" style="top: 1520px"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#5E8A4E" /><path d="M22 44 L36 58 L62 28" stroke="#FAF6F4" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>Senza profumi forti</div>
+      </div>
+
+      <!-- 7 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito">
+        <div class="t nascosto" id="t7"><div class="grande scuro" style="font-size: 92px"><span class="riga">Tu cosa hai già tolto</span><span class="riga">dalla mensola?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 820px; background: var(--f2); color: var(--cacao)"><i></i>Lo scrub</div>
+        <div class="pillola nascosto" id="pi2" style="top: 1030px; background: var(--cacao); color: var(--latte)"><i></i>Gli acidi forti</div>
+        <div class="pillola nascosto" id="pi3" style="top: 1240px; background: var(--acqua); color: var(--cacao)"><i></i>La schiuma</div>
+      </div>
+
+      <!-- 8 · IL TEST -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 84px"><span class="riga">Il test chiede l'età</span><span class="riga">e la menopausa.</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 50;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      const pi = document.getElementById("piastrelle");
+      for (let x = -40; x < 1120; x += 150) el(pi, "line", { x1: x, y1: -100, x2: x, y2: 2000 });
+      for (let y = -40; y < 2000; y += 150) el(pi, "line", { x1: -100, y1: y, x2: 1200, y2: y });
+      // i flaconi: ogni flacone è un gruppo con la base sulla mensola (y 1250)
+      const fl = document.getElementById("flaconi");
+      const flacone = (id, tipo, x, w, h, colore, scritta, extra) => {
+        const g0 = el(fl, "g", { transform: `translate(${x} 1250)` }); const g = el(g0, "g", { id, class: "fl" });
+        const c = { fill: "#D9C3B4", "data-c": colore, class: "corpo", stroke: "#B9A79B", "stroke-width": 4 };
+        if (tipo === "pompa") { el(g, "rect", { x: -w / 2, y: -h, width: w, height: h, rx: 22, ...c }); el(g, "rect", { x: -12, y: -h - 40, width: 24, height: 42, fill: "#4A2C1F" }); el(g, "rect", { x: -12, y: -h - 52, width: 50, height: 16, rx: 6, fill: "#4A2C1F" }); }
+        if (tipo === "vaso") { el(g, "rect", { x: -w / 2, y: -h, width: w, height: h, rx: 30, ...c }); el(g, "rect", { x: -w / 2 + 8, y: -h - 34, width: w - 16, height: 40, rx: 14, fill: "#4A2C1F" }); }
+        if (tipo === "goccia") { el(g, "rect", { x: -w / 2, y: -h, width: w, height: h, rx: 18, ...c }); el(g, "rect", { x: -10, y: -h - 26, width: 20, height: 28, fill: "#4A2C1F" }); el(g, "ellipse", { cx: 0, cy: -h - 50, rx: 16, ry: 28, fill: "#4A2C1F" }); }
+        if (tipo === "tubo") { el(g, "path", { d: `M${-w / 2} ${-h} L${w / 2} ${-h} L${w * 0.3} -30 L${-w * 0.3} -30 Z`, ...c }); el(g, "rect", { x: -w * 0.28, y: -30, width: w * 0.56, height: 30, rx: 6, fill: "#4A2C1F" }); el(g, "rect", { x: -w / 2 - 4, y: -h - 10, width: w + 8, height: 16, rx: 4, fill: "#B9A79B", class: "crimp" }); }
+        if (scritta) { const t = el(g, "text", { x: 0, y: -h * 0.45, "text-anchor": "middle", "font-family": "Familjen Grotesk", "font-weight": 700, "font-size": scritta.length > 7 ? 22 : scritta.length > 6 ? 26 : 32, fill: "#2E1C15", class: "scritta", opacity: 0 }); t.textContent = scritta; }
+        if (extra) extra(g, w, h);
+        return g;
+      };
+      flacone("b0", "pompa", 110, 96, 300, "#FAF6F4", "");
+      flacone("b1", "vaso", 220, 124, 130, "#EBC3A6", "scrub", (g, w, h) => { for (let k = 0; k < 14; k++) el(g, "circle", { cx: (rnd() - 0.5) * (w - 30), cy: -18 - rnd() * (h * 0.32), r: 5, fill: "#7B4B33", class: "granulo", opacity: 0 }); });
+      flacone("b2", "goccia", 330, 84, 220, "#CFE3E6", "acidi");
+      flacone("b3", "tubo", 435, 96, 260, "#F6DDCC", "");
+      flacone("b4", "vaso", 548, 160, 160, "#EBC3A6", "crema");
+      flacone("b5", "pompa", 664, 94, 280, "#8DB8BF", "schiuma", (g, w, h) => { for (let k = 0; k < 7; k++) el(g, "circle", { cx: 20 + rnd() * 40, cy: -h - 60 - rnd() * 60, r: 8 + rnd() * 10, fill: "#FAF6F4", stroke: "#8DB8BF", "stroke-width": 3, class: "bolla", opacity: 0 }); });
+      flacone("b6", "goccia", 770, 76, 200, "#A8714E", "");
+      flacone("b7", "tubo", 870, 86, 240, "#FAF6F4", "");
+      flacone("b8", "pompa", 970, 84, 220, "#EECB82", "");
+      // quelli che entrano dopo
+      const nC = flacone("n1", "vaso", 220, 150, 150, "#F6DDCC", "ceramidi"); const nS = flacone("n2", "tubo", 335, 104, 280, "#EECB82", "SPF 50");
+      const nR = flacone("n3", "goccia", 664, 96, 240, "#F6DDCC", "retinolo");
+      gsap.set("#n1, #n2, #n3", { opacity: 0 });
+      ["#n1", "#n2", "#n3"].forEach((s) => { document.querySelectorAll(s + " .corpo").forEach((c) => c.setAttribute("fill", c.dataset.c)); document.querySelectorAll(s + " .scritta").forEach((c) => c.setAttribute("opacity", 1)); });
+      const ne = document.getElementById("neve");
+      for (let k = 0; k < 46; k++) el(ne, "circle", { cx: rnd() * 1080, cy: -60 - rnd() * 1900, r: 5 + rnd() * 8, opacity: 0, class: "fiocco" });
+      // la sezione: cellule, fibre di collagene, ghiandole del sebo, estrogeni
+      const ce = document.getElementById("cellule");
+      for (let x = -40; x < 1120; x += 70) for (let r = 0; r < 2; r++) el(ce, "rect", { x: x + (r ? 35 : 0), y: 790 + r * 50, width: 62, height: 44, rx: 14 });
+      const fi = document.getElementById("fibre");
+      for (let k = 0; k < 10; k++) { const y = 960 + k * 52; el(fi, "path", { d: `M-60 ${y} C 200 ${y - 30}, 400 ${y + 30}, 540 ${y} S 900 ${y - 30}, 1140 ${y}`, class: k % 2 ? "fib via" : "fib" }); }
+      const gh = document.getElementById("ghiandole");
+      [[230, 1240], [560, 1300], [880, 1230]].forEach(([x, y]) => { const g0 = el(gh, "g", { transform: `translate(${x} ${y})` }); const g = el(g0, "g", { class: "gh" });
+        el(g, "path", { d: "M0 -60 C 70 -60, 90 10, 50 50 C 20 80, -20 80, -50 50 C -90 10, -70 -60, 0 -60 Z", fill: "#EECB82", stroke: "#B98E55", "stroke-width": 5 }); el(g, "circle", { r: 14, cx: 0, cy: 4, fill: "#FBEFC8" }); });
+      const es = document.getElementById("estro");
+      for (let k = 0; k < 9; k++) { const g0 = el(es, "g", { transform: `translate(${120 + k * 105} ${1000 + (k % 3) * 160})` }); const g = el(g0, "g", { class: "es" });
+        el(g, "circle", { r: 30, fill: "#8DB8BF", stroke: "#FAF6F4", "stroke-width": 5 }); const t = el(g, "text", { y: 11, "text-anchor": "middle", "font-family": "Familjen Grotesk", "font-weight": 700, "font-size": 32, fill: "#FAF6F4" }); t.textContent = "E"; }
+      const lo = document.getElementById("lobuli");
+      for (let k = 0; k < 14; k++) el(lo, "circle", { cx: 40 + (k % 7) * 160 + (k > 6 ? 80 : 0), cy: 1640 + (k > 6 ? 130 : 0), r: 66 });
+      const cr = document.getElementById("crepe");
+      [[140, 760], [420, 760], [700, 760], [940, 760]].forEach(([x, y]) => el(cr, "path", { d: `M${x} ${y} l 16 40 l -14 30 l 18 44`, pathLength: 1, class: "crepa" }));
+      gsap.set(".crepa", { attr: { "stroke-dasharray": "1 1", "stroke-dashoffset": 1 } });
+      gsap.set("#crepe", { opacity: 0 });
+
+      // --- 0 · IL GANCIO: la mensola si riempie, «+1», poi i flaconi uguali diventano diversi
+      const BASE = camera(1.25, 540, 1250, 540, 1300);
+      tl.set("#mmen", BASE, 0);
+      entra("#t0", 0.1);
+      const piuG = document.getElementById("piuG");
+      ["#b0", "#b1", "#b2", "#b3", "#b4", "#b5", "#b6", "#b7", "#b8"].forEach((s, i) => {
+        const t = 0.1 + i * 0.22;
+        tl.fromTo(s, { y: -900, opacity: 1 }, { y: 0, duration: 0.35, ease: "bounce.out" }, t);
+        const p = document.createElement("div"); p.className = "piu"; p.textContent = "+1"; p.style.left = 540 + ([110, 220, 330, 435, 548, 664, 770, 870, 970][i] - 540) * 1.25 - 36 + "px"; p.style.top = "820px"; p.style.opacity = 0; piuG.appendChild(p);
+        tl.fromTo(p, { y: 40, opacity: 0 }, { y: -60, opacity: 1, duration: 0.35, ease: E }, t + 0.25);
+        tl.to(p, { opacity: 0, duration: 0.25 }, t + 0.8);
+      });
+      // la svolta: ogni flacone gira e prende il suo colore
+      const FLIP = 2.7;
+      document.querySelectorAll("#flaconi .fl").forEach((g, i) => {
+        if (g.id[0] === "n") return;
+        const t = FLIP + i * 0.07;
+        tl.to(g, { scaleX: 0, duration: 0.14, ease: U, svgOrigin: "0 0" }, t);
+        g.querySelectorAll(".corpo").forEach((c) => tl.set(c, { attr: { fill: c.dataset.c } }, t + 0.14));
+        g.querySelectorAll(".scritta, .granulo").forEach((c) => tl.set(c, { attr: { opacity: 1 } }, t + 0.14));
+        tl.to(g, { scaleX: 1, duration: 0.22, ease: "back.out(2)", svgOrigin: "0 0" }, t + 0.14);
+      });
+      entra("#t0b", FLIP);
+      // --- la camera entra nel vasetto di crema, che ha già il colore della pelle in sezione
+      esce("#t0", F[1][0] - 0.5); esce("#t0b", F[1][0] - 0.5);
+      tl.to("#mmen", { ...camera(30, 548, 1170, 540, 960), duration: 0.6, ease: "power3.in" }, F[1][0] - 0.45);
+      mostra("#tuffo", F[1][0] + 0.1);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[1][0] + 0.1);
+      mostra("#sezione", F[1][0] + 0.18);
+      nascondi("#tuffo", F[1][0] + 0.25);
+      // --- 1 · LA PELLE IN SEZIONE
+      tl.fromTo("#msez", camera(1.6, 540, 1100), { ...camera(1.0, 540, 960), duration: 0.9, ease: E }, F[1][0] + 0.18);
+      entra("#t1", F[1][0] + 0.3);
+      tl.fromTo(".es", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.05 }, F[1][0] + 0.4);
+      tl.to(".es", { y: -14, duration: 0.5, yoyo: true, repeat: 3, ease: S, stagger: 0.05 }, F[1][0] + 0.9);
+      tl.to(".es", { scale: 0, opacity: 0, duration: 0.3, ease: U, stagger: { each: 0.12, from: "random" } }, 5.9);
+      tl.to(".gh", { scale: 0.45, duration: 0.6, ease: M, transformOrigin: "50% 50%", stagger: 0.1 }, 7.35);
+      cartello("#cSebo", 7.35);
+      tl.to(".fib.via", { opacity: 0, duration: 0.5, stagger: 0.08 }, 8.1);
+      cartello("#cColl", 8.1);
+      esce("#t1", 8.55); via("#cSebo", 9.0); via("#cColl", 9.0);
+      entra("#t1b", 8.7);
+      tl.set("#crepe", { opacity: 1 }, 9.6);
+      tl.to(".crepa", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out", stagger: 0.08 }, 9.6);
+      tl.to("#derma", { attr: { y: 1000, height: 540 }, duration: 0.8, ease: M }, 10.4);
+      tl.to("#superficie", { y: 120, duration: 0.8, ease: M }, 10.4);
+      tl.to("#cellule, #crepe", { y: 120, duration: 0.8, ease: M }, 10.4);
+      tl.to("#superficie", { attr: { d: "M-60 760 C 120 800, 240 720, 360 770 C 480 820, 600 730, 720 780 C 840 820, 960 730, 1140 770 L 1140 900 L -60 900 Z" }, duration: 0.7, ease: S }, 11.1);
+      tl.to(".fib", { attr: { "stroke-width": 5 }, y: 40, duration: 0.7, ease: S }, 11.1);
+      // --- 2 · DI NUOVO ALLA MENSOLA: la camera esce dal vasetto, tre flaconi cadono
+      esce("#t1b", F[2][0] - 0.35);
+      mostra("#tuffo", F[2][0] - 0.25);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[2][0] - 0.25);
+      nascondi("#sezione", F[2][0] - 0.15);
+      tl.set("#mmen", camera(30, 548, 1170, 540, 960), F[2][0] - 0.15);
+      tl.to("#tuffo", { opacity: 0, duration: 0.15 }, F[2][0] - 0.12);
+      tl.to("#mmen", { ...BASE, duration: 0.7, ease: "power3.out" }, F[2][0] - 0.15);
+      nascondi("#tuffo", F[2][0] + 0.1);
+      entra("#t2", F[2][0] + 0.4);
+      [["#b1", 14.3], ["#b2", 15.8], ["#b5", 17.3]].forEach(([s, t], i) => {
+        tl.to(s, { rotation: i % 2 ? 18 : -18, duration: 0.2, ease: S, svgOrigin: "0 0" }, t);
+        tl.to(s, { y: 1100, rotation: i % 2 ? 160 : -160, duration: 0.7, ease: "power2.in", svgOrigin: "0 0" }, t + 0.2);
+      });
+      tl.to(".bolla", { attr: { opacity: 1 }, duration: 0.01 }, 17.0);
+      tl.fromTo(".bolla", { y: 20 }, { y: -40, duration: 0.5, ease: E, stagger: 0.04 }, 17.0);
+      // --- 3 · COSA ENTRA: la crema con le ceramidi, la protezione 50, la neve
+      esce("#t2", F[3][0] - 0.3);
+      entra("#t3", F[3][0] + 0.1);
+      tl.set("#n1", { opacity: 1 }, 20.4);
+      tl.fromTo("#n1", { x: 900 }, { x: 0, duration: 0.55, ease: E }, 20.4);
+      tl.fromTo("#n1", { rotation: 0 }, { rotation: -6, duration: 0.15, yoyo: true, repeat: 1, svgOrigin: "0 0" }, 20.9);
+      tl.set("#n2", { opacity: 1 }, 23.0);
+      tl.fromTo("#n2", { y: -1100 }, { y: 0, duration: 0.5, ease: "bounce.out" }, 23.0);
+      tl.to(".fiocco", { attr: { opacity: 0.9 }, duration: 0.01 }, 24.2);
+      tl.to(".fiocco", { y: "+=2100", duration: 6, ease: "none" }, 24.2);
+      cartello("#cInverno", 24.3);
+      // --- 4 · LA SERA: il muro si scurisce, il retinoide a sere alterne, si parte delicati
+      esce("#t3", F[4][0] - 0.3); via("#cInverno", F[4][0] - 0.3);
+      tl.to("#muro", { attr: { fill: "#2E1C15" }, duration: 0.6, ease: M }, F[4][0] - 0.3);
+      tl.to("#piastrelle", { attr: { stroke: "#4A2C1F" }, duration: 0.6, ease: M }, F[4][0] - 0.3);
+      tl.to(".fiocco", { opacity: 0, duration: 0.3 }, F[4][0] - 0.3);
+      mostra("#luna", F[4][0]);
+      tl.fromTo("#luna", { y: 200, opacity: 0, rotation: -30 }, { y: 0, opacity: 1, rotation: 0, duration: 0.7, ease: E }, F[4][0]);
+      entra("#t4", F[4][0] + 0.15);
+      tl.set("#n3", { opacity: 1 }, F[4][0] + 0.5);
+      tl.fromTo("#n3", { y: -1100 }, { y: 0, duration: 0.5, ease: "bounce.out" }, F[4][0] + 0.5);
+      mostra("#sere", 26.9);
+      tl.fromTo("#sere div", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: E, stagger: 0.08 }, 26.9);
+      tl.fromTo("#sere div.si", { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, ease: S, stagger: 0.12 }, 27.6);
+      mostra("#cursore", 28.5);
+      tl.fromTo("#cursore", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: E }, 28.5);
+      tl.fromTo("#cursore b", { left: "80%" }, { left: "22%", duration: 0.7, ease: "back.out(1.4)" }, 28.6);
+      tl.fromTo("#cursore em", { width: "80%" }, { width: "22%", duration: 0.7, ease: "back.out(1.4)" }, 28.6);
+      // --- la camera entra nel flacone del retinolo, che ha già il colore della scena dopo
+      esce("#t4", F[5][0] - 0.55);
+      tl.to("#sere, #cursore, #luna", { autoAlpha: 0, duration: 0.25 }, F[5][0] - 0.55);
+      tl.to("#mmen", { ...camera(34, 664, 1140, 540, 960), duration: 0.6, ease: "power3.in" }, F[5][0] - 0.5);
+      mostra("#tuffo2", F[5][0] + 0.05);
+      tl.fromTo("#tuffo2", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[5][0] + 0.05);
+      mostra("#scheda1", F[5][0] + 0.12);
+      nascondi("#mensola", F[5][0] + 0.15);
+      nascondi("#tuffo2", F[5][0] + 0.2);
+      // --- 5 · IL SIERO VERO
+      entra("#t5", F[5][0] + 0.2);
+      scheda("#sch1", F[5][0] + 0.5, 1.6);
+      // --- 6 · LA CREMA «PER LA MENOPAUSA»
+      tl.to("#scheda1", { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.2);
+      mostra("#meno", F[6][0] - 0.15);
+      tl.fromTo("#meno", { clipPath: "circle(0px at 540px 1100px)" }, { clipPath: "circle(1400px at 540px 1100px)", duration: 0.5, ease: M }, F[6][0] - 0.15);
+      entra("#t6", F[6][0] + 0.1);
+      mostra("#vasoM", F[6][0] + 0.4);
+      tl.fromTo("#vasoM", { y: 600, rotation: 8 }, { y: 0, rotation: 0, duration: 0.55, ease: E }, F[6][0] + 0.4);
+      mostra("#timbro", 38.1);
+      tl.fromTo("#timbro", { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: "power4.in" }, 38.1);
+      tl.to("#vasoM", { y: 14, duration: 0.08, yoyo: true, repeat: 1 }, 38.35);
+      [["#u1", 39.6], ["#u2", 40.7]].forEach(([s, t]) => { mostra(s, t); tl.fromTo(s, { x: 300, opacity: 0, rotation: 3 }, { x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: E }, t); });
+      // --- 7 · LA DOMANDA
+      tl.to("#meno", { autoAlpha: 0, duration: 0.25 }, F[7][0] - 0.2);
+      mostra("#invito", F[7][0] - 0.15);
+      entra("#t7", F[7][0]);
+      [["#pi1", 0.4], ["#pi2", 0.8], ["#pi3", 1.2]].forEach(([s, d]) => { mostra(s, F[7][0] + d); tl.fromTo(s, { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(1.8)" }, F[7][0] + d); });
+      // --- 8 · IL TEST
+      chiusura(F[8][0], null, 50.1);
+      finisci();
+    </script>
+  </body>
+</html>

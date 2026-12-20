@@ -1,0 +1,55 @@
+{
+ "durata": 54.48,
+ "frasi": [
+  {
+   "testo": "[excited] Il tonico non chiude i pori. I pori non si aprono e non si chiudono.",
+   "s": 0,
+   "e": 5.04
+  },
+  {
+   "testo": "Non hanno muscoli: né l'acqua calda né quella fredda li fanno aprire o chiudere.",
+   "s": 5.14,
+   "e": 10.24
+  },
+  {
+   "testo": "E quella pelle che tira, dopo un tonico con tanto alcol, è pelle che si secca.",
+   "s": 10.44,
+   "e": 15.12
+  },
+  {
+   "testo": "[excited] Il tonico di oggi è un'acqua che porta un attivo. E secondo l'attivo, fa un mestiere diverso.",
+   "s": 15.28,
+   "e": 21.2
+  },
+  {
+   "testo": "Uno idrata, con glicerina o acido ialuronico: va bene quasi per tutti, anche la mattina.",
+   "s": 21.28,
+   "e": 27.52
+  },
+  {
+   "testo": "Uno esfolia, con un acido come il glicolico o il salicilico: si usa la sera, e non tutte le sere.",
+   "s": 27.66,
+   "e": 34.4
+  },
+  {
+   "testo": "Uno calma, con centella o pantenolo: per la pelle che si arrossa.",
+   "s": 34.5,
+   "e": 38.8
+  },
+  {
+   "testo": "Il Vinopure di Caudalie è del secondo tipo, con acido salicilico: da diciassette e novanta a ventitré e ottantacinque.",
+   "s": 38.907,
+   "e": 46.72
+  },
+  {
+   "testo": "Tu il tonico lo usi, o lo salti?",
+   "s": 46.827,
+   "e": 49.28
+  },
+  {
+   "testo": "Se ti serve, e quale, te lo dice il test di Skinmatch: link in bio.",
+   "s": 49.413,
+   "e": 54.48
+  }
+ ]
+}

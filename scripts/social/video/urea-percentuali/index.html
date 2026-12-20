@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «AL 40% L'UREA FA UN ALTRO LAVORO» (Nanni, 20/12/2026). Giro dei dieci, il video sul corpo.
+         Testi dalla guida della Rivista «crema-urea-percentuale» (soglia del 10%: Celleno, Dermatologic Therapy, 2018).
+         Voce di Skinmatch, stabilità 0, ×1,10. Un'idea sola: la percentuale che cambia il mestiere. Gancio (0-2 s): «40%»
+         enorme e «4 volte più idratante?» già barrato. Transizione principale: la camera entra nello zero del 40, che è già
+         l'acqua della scena dopo: la pelle a mattoni, l'urea che tiene le gocce. Svolta: il numero sale oltre il 10, il fondo
+         si scalda, i legami fra i mattoni si sciolgono e lo strato spesso si sfoglia. Poi la mappa del corpo con le
+         percentuali, la crema vera coi due prezzi, la posizione nell'INCI, la domanda, il test. */
+      #gancio { background: var(--velo); }
+      #mattoni { background: var(--acqua); }
+      #corpo { background: var(--velo); }
+      #inci { background: var(--velo); }
+      #scheda1 { background: var(--cacao); }
+      #quaranta { position: absolute; left: 0; top: 560px; width: 1080px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700;
+        font-size: 560px; line-height: 1; letter-spacing: -0.07em; color: var(--cacao); }
+      #per4 { position: absolute; left: 120px; top: 1260px; width: 840px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 84px; color: var(--grigio); letter-spacing: -0.03em; }
+      #per4 i { position: absolute; left: -10px; top: 52px; height: 12px; width: 860px; background: var(--no); border-radius: 6px; transform-origin: left center; }
+      #cifra { position: absolute; right: 100px; top: 1490px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 200px; letter-spacing: -0.06em; color: var(--cacao); }
+      .perc { position: absolute; padding: 8px 22px 12px; border-radius: 999px; background: var(--cacao); color: var(--latte); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 46px; white-space: nowrap; }
+      .perc small { font-family: "Inclusive Sans", sans-serif; font-size: 30px; color: var(--f2); margin-left: 10px; }
+      #lista { position: absolute; left: 160px; top: 700px; width: 760px; background: var(--latte); border-radius: 26px; padding: 40px 50px; box-shadow: 0 30px 80px rgba(46,28,21,.18); }
+      #lista .occhiello { color: var(--grigio); }
+      .ing { display: flex; align-items: baseline; gap: 26px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 66px; color: var(--grigio); padding: 10px 0; letter-spacing: -0.02em; }
+      .ing b { font-size: 40px; width: 50px; color: var(--f3); }
+      .ing.urea { color: var(--cacao); }
+      #cerchio { position: absolute; left: 170px; top: 880px; width: 420px; height: 130px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="49" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0 · IL 40% -->
+      <div class="scena" id="gancio">
+        <div class="mondo" id="mg">
+          <div id="quaranta" style="top:0; left:0; height:1920px">
+            <div style="position:absolute; left: 70px; top: 560px; font-size: 560px; line-height: 1">4</div>
+            <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute; left:0; top:0">
+              <ellipse id="buco" cx="590" cy="842" rx="112" ry="168" fill="#CFE3E6" opacity="0" />
+              <ellipse cx="590" cy="842" rx="158" ry="214" fill="none" stroke="#2E1C15" stroke-width="92" />
+            </svg>
+            <div style="position:absolute; left: 790px; top: 760px; font-size: 300px; line-height: 1">%</div>
+          </div>
+        </div>
+        <div class="t" id="t0"><div class="occhiello" style="color: var(--f5)">Crema all'urea</div><div class="grande scuro" style="font-size: 92px"><span class="riga">Al 40% non idrata</span><span class="riga acc3">4 volte di più.</span></div></div>
+        <div id="per4"><i></i>4 volte più idratante?</div>
+        <div class="t nascosto" id="t0b" style="top: 1460px"><div class="medio scuro"><span class="riga">Fa un altro lavoro.</span></div></div>
+      </div>
+
+      <!-- 1-2 · LA PELLE A MATTONI -->
+      <div class="scena nascosto" id="mattoni">
+        <div class="mondo" id="mm">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <rect id="caldo" x="-400" y="-400" width="1880" height="2800" fill="#D29E78" opacity="0" />
+            <g id="file"></g>
+            <path d="M-400 1500 C -100 1480, 300 1520, 600 1496 S 1200 1480, 1480 1500 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+            <path d="M-400 1720 C -100 1700, 300 1740, 600 1716 S 1200 1700, 1480 1720 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+            <g id="urea"></g>
+            <g id="gocceU"></g>
+          </svg>
+        </div>
+        <div id="cifra" class="nascosto"><span id="num">10</span>%</div>
+        <div class="t nascosto" id="t1"><div class="medio scuro"><span class="riga">Fino al 10%:</span><span class="riga" style="color:#3C6E75">richiama l'acqua.</span></div></div>
+        <div class="cartello scuro nascosto" id="cPelle" style="left: 120px; top: 620px">la fa anche la tua pelle</div>
+        <div class="t nascosto" id="t2"><div class="medio scuro"><span class="riga">Sopra il 10%:</span><span class="riga acc3">scioglie i legami.</span></div></div>
+        <div class="cartello nascosto" id="cSpessa" style="left: 120px; top: 620px">la pelle spessa si ammorbidisce</div>
+      </div>
+
+      <!-- 3 · IL CORPO E LE PERCENTUALI -->
+      <div class="scena nascosto" id="corpo">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="sagoma" fill="#EBC3A6" stroke="#A8714E" stroke-width="6" stroke-linejoin="round">
+            <ellipse cx="540" cy="560" rx="92" ry="110" />
+            <path d="M470 680 h140 l30 20 q 70 30 80 110 l 40 360 q 4 30 -24 34 q -26 2 -32 -26 l -50 -330 l -6 0 l 10 260 l 0 120 l 18 470 q 2 34 -28 40 l -56 0 q -20 -4 -20 -30 l -20 -430 l -8 0 l -20 430 q 0 26 -20 30 l -56 0 q -30 -6 -28 -40 l 18 -470 l 0 -120 l 10 -260 l -6 0 l -50 330 q -6 28 -32 26 q -28 -4 -24 -34 l 40 -360 q 10 -80 80 -110 z" />
+          </g>
+          <g id="punti" fill="#2E1C15">
+            <circle cx="540" cy="580" r="14" /><circle cx="378" cy="980" r="14" /><circle cx="600" cy="1400" r="14" /><circle cx="352" cy="1160" r="14" /><circle cx="470" cy="1690" r="14" />
+          </g>
+        </svg>
+        <div class="perc nascosto" id="q1" style="left: 660px; top: 540px">5%<small>viso</small></div>
+        <div class="perc nascosto" id="q2" style="left: 680px; top: 1300px">10%<small>braccia e gambe</small></div>
+        <div class="perc nascosto" id="q3" style="left: 30px; top: 1220px">20%<small>mani, gomiti</small></div>
+        <div class="perc nascosto" id="q4" style="left: 540px; top: 1760px; background: var(--no)">30-40%<small style="color: var(--latte)">talloni, calli</small></div>
+        <div class="t nascosto" id="t3"><div class="occhiello" style="color: var(--f5)">Dove va ogni percentuale</div></div>
+      </div>
+
+      <!-- 4 · LA CREMA VERA -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t4"><div class="occhiello">Per i talloni</div><div class="medio"><span class="riga">Urea al</span><span class="riga acc">30 per cento.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">ISDIN</div>
+          <div class="nome">Ureadin Ultra30</div>
+          <div class="info">50 ml · in 3 negozi</div>
+          <div class="prezzi"><div class="prezzo"><b>14,66 €</b><span>il più basso</span></div><div class="prezzo forte"><b>16,20 €</b><span>il più alto</span></div></div>
+          <img src="assets/foto/crema-ureadin-ultra30.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 5 · LA POSIZIONE NELL'INCI -->
+      <div class="scena nascosto" id="inci">
+        <div class="t nascosto" id="t5"><div class="medio scuro"><span class="riga">La percentuale non c'è?</span><span class="riga acc3">Guarda il posto.</span></div></div>
+        <div id="lista" class="nascosto">
+          <div class="occhiello">Ingredienti</div>
+          <div class="ing"><b>1</b>Aqua</div>
+          <div class="ing urea"><b>2</b>Urea</div>
+          <div class="ing"><b>3</b>…</div>
+          <div class="ing"><b>4</b>…</div>
+        </div>
+        <svg id="cerchio" class="nascosto" viewBox="0 0 420 130"><ellipse cx="210" cy="65" rx="200" ry="56" fill="none" stroke="#C2452D" stroke-width="9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" id="ell" /></svg>
+        <div class="t nascosto" id="t5b" style="top: 1380px"><div class="medio scuro" style="font-size: 64px"><span class="riga">Seconda, dopo l'acqua:</span><span class="riga acc3">di solito dal 10% in su.</span></div></div>
+      </div>
+
+      <!-- 6 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t6"><div class="grande scuro"><span class="riga">Tu dove</span><span class="riga">la metti?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--acqua); color: var(--cacao)"><i></i>Sul viso</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--cacao); color: var(--latte)"><i></i>Sui talloni</div>
+      </div>
+
+      <!-- 7 · IL TEST -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 88px"><span class="riga">Che pelle hai,</span><span class="riga">cosa le serve?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 41;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // la pelle a mattoni: sei file di cellule, coi legami fra una e l'altra
+      const file = document.getElementById("file");
+      for (let r = 0; r < 6; r++) {
+        const y = 1120 + r * 64, off = r % 2 ? 0 : -60;
+        const fila = el(file, "g", { class: "fila", "data-r": r });
+        for (let c = -1; c < 10; c++) {
+          const x = off + c * 120;
+          el(fila, "rect", { x: x + 6, y, width: 108, height: 52, rx: 10, fill: r < 3 ? "#F6E7DC" : "#F1D7C3", stroke: "#C8A891", "stroke-width": 3, class: r < 3 ? "alta" : "bassa" });
+          if (r < 3) el(fila, "path", { d: `M${x + 112} ${y + 26} h 14`, stroke: "#7B4B33", "stroke-width": 6, "stroke-linecap": "round", class: "legame" });
+        }
+      }
+      // l'urea: piccole molecole a forma di Y, ognuna con la sua goccia
+      const ur = document.getElementById("urea"), gu = document.getElementById("gocceU");
+      for (let k = 0; k < 10; k++) {
+        const x = 70 + k * 100, y = 1080 - (k % 2) * 30;
+        const g0 = el(ur, "g", { transform: `translate(${x} ${y})` }); const g = el(g0, "g", { class: "mol" });
+        el(g, "path", { d: "M0 0 L0 -26 M0 0 L-22 14 M0 0 L22 14", stroke: "#2E1C15", "stroke-width": 6, "stroke-linecap": "round", fill: "none" });
+        el(g, "circle", { cx: 0, cy: -30, r: 9, fill: "#C2452D" }); el(g, "circle", { cx: -24, cy: 16, r: 9, fill: "#3C6E75" }); el(g, "circle", { cx: 24, cy: 16, r: 9, fill: "#3C6E75" }); el(g, "circle", { cx: 0, cy: 0, r: 10, fill: "#2E1C15" });
+        const w = el(gu, "g", { transform: `translate(${x} ${y - 70})` }); const q = el(w, "g", { class: "gu" });
+        el(q, "path", { d: "M0 -24 C 8 -12, 16 -4, 16 4 A 16 16 0 0 1 -16 4 C -16 -4, -8 -12, 0 -24 Z", fill: "#FAF6F4", stroke: "#8DB8BF", "stroke-width": 3 });
+      }
+      gsap.set(".mol, .gu", { scale: 0, transformOrigin: "50% 50%" });
+
+      // --- 0 · IL GANCIO: 40% enorme, «4 volte più idratante?» barrato
+      tl.set("#mg", camera(1.0, 540, 900), 0);
+      tl.to("#mg", { ...camera(1.08, 540, 900), duration: F[0][1] - 0.6, ease: S }, 0);
+      tl.fromTo("#per4 i", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, 0.9);
+      tl.to("#per4", { x: 8, duration: 0.06, yoyo: true, repeat: 5, ease: "none" }, 1.35);
+      entra("#t0b", F[0][1] - 2.2);
+      tl.to("#per4", { autoAlpha: 0, duration: 0.25 }, F[0][1] - 2.4);
+      // --- la camera entra nello zero del 40, che è già l'acqua della scena dopo
+      esce("#t0", F[0][1] - 0.6); esce("#t0b", F[0][1] - 0.6);
+      tl.to("#buco", { opacity: 1, duration: 0.3 }, F[0][1] - 0.6);
+      tl.to("#mg", { ...camera(22, 590, 842, 540, 960), duration: 0.8, ease: "power3.in" }, F[0][1] - 0.5);
+      mostra("#mattoni", F[1][0] + 0.25);
+      nascondi("#gancio", F[1][0] + 0.3);
+      // --- 1 · «Fino al dieci per cento, l'urea richiama l'acqua e la trattiene»
+      tl.fromTo("#mm", camera(1.5, 540, 1150), { ...camera(1.0, 540, 1100, 540, 1100), duration: 0.9, ease: E }, F[1][0] + 0.25);
+      entra("#t1", F[1][0] + 0.4);
+      tl.to(".mol", { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: 0.07 }, F[1][0] + 0.8);
+      tl.to(".gu", { scale: 1, duration: 0.4, ease: "back.out(2.5)", stagger: 0.07 }, F[1][0] + 1.6);
+      tl.to(".gu", { y: 50, duration: 0.5, ease: "power2.in", stagger: 0.05 }, F[1][0] + 2.4);
+      mostra("#cifra", F[1][0] + 1.0);
+      tl.fromTo("#cifra", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, F[1][0] + 1.0);
+      cartello("#cPelle", F[1][1] - 2.2);
+      tl.to(".mol", { rotation: 20, duration: 0.6, yoyo: true, repeat: 3, ease: S }, F[1][0] + 2.6);
+      // --- 2 · LA SVOLTA: oltre il 10 il fondo si scalda, i legami si sciolgono, gli strati alti si staccano
+      esce("#t1", F[2][0] - 0.2); via("#cPelle", F[2][0] - 0.2);
+      entra("#t2", F[2][0]);
+      const cont = { n: 10 };
+      tl.to(cont, { n: 40, duration: 1.6, ease: "power2.inOut", onUpdate: () => { document.getElementById("num").textContent = Math.round(cont.n); } }, F[2][0] + 0.2);
+      tl.to("#cifra", { color: "#C2452D", duration: 0.6 }, F[2][0] + 0.8);
+      tl.to("#caldo", { opacity: 1, duration: 1.2, ease: S }, F[2][0] + 0.4);
+      tl.to(".gu", { opacity: 0, duration: 0.4 }, F[2][0] + 0.6);
+      tl.to(".mol", { y: 120, duration: 0.6, ease: "power2.in", stagger: 0.04 }, F[2][0] + 1.6);
+      tl.to(".legame", { scaleX: 0, opacity: 0, transformOrigin: "50% 50%", duration: 0.3, stagger: { each: 0.03, from: "random" } }, F[2][0] + 2.2);
+      tl.to(".fila[data-r='0']", { y: -520, rotation: -6, opacity: 0, svgOrigin: "540 1140", duration: 1.0, ease: "power2.in" }, F[2][0] + 3.3);
+      tl.to(".fila[data-r='1']", { y: -380, rotation: 4, opacity: 0, svgOrigin: "540 1200", duration: 1.0, ease: "power2.in" }, F[2][0] + 3.7);
+      tl.to(".fila[data-r='2']", { y: -40, duration: 0.6, ease: "power2.out" }, F[2][0] + 4.1);
+      cartello("#cSpessa", F[2][1] - 1.8);
+      // --- 3 · IL CORPO: le percentuali dove vanno
+      esce("#t2", F[3][0] - 0.25); via("#cSpessa", F[3][0] - 0.25); via("#cifra", F[3][0] - 0.25);
+      tl.to("#mattoni", { autoAlpha: 0, duration: 0.3 }, F[3][0] - 0.2);
+      mostra("#corpo", F[3][0] - 0.15);
+      tl.fromTo("#sagoma", { y: 500, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E }, F[3][0] - 0.15);
+      entra("#t3", F[3][0] + 0.1);
+      const Q = [["#q1", 0.4, "#punti circle:nth-child(1)"], ["#q2", 2.2, "#punti circle:nth-child(2)"], ["#q3", 4.3, "#punti circle:nth-child(4)"], ["#q4", 6.4, "#punti circle:nth-child(5)"]];
+      Q.forEach(([s, d, p]) => { mostra(s, F[3][0] + d); tl.fromTo(s, { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, F[3][0] + d);
+        tl.fromTo(p, { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.6, duration: 0.3, ease: "back.out(3)" }, F[3][0] + d); });
+      tl.fromTo("#punti circle", { scale: 0 }, { scale: 0, duration: 0.01 }, 0);
+      tl.fromTo("#punti circle:nth-child(3)", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1.6, duration: 0.3, ease: "back.out(3)" }, F[3][0] + 2.6);
+      tl.to("#q4", { scale: 1.08, duration: 0.3, yoyo: true, repeat: 3, ease: S }, F[3][0] + 7.4);
+      // --- 4 · LA CREMA VERA
+      tl.to("#corpo", { autoAlpha: 0, y: -300, duration: 0.35, ease: U }, F[4][0] - 0.25);
+      mostra("#scheda1", F[4][0] - 0.1);
+      entra("#t4", F[4][0]);
+      scheda("#sch1", F[4][0] + 0.6, 2.6);
+      // --- 5 · L'INCI
+      tl.to("#scheda1", { autoAlpha: 0, x: -400, duration: 0.3, ease: U }, F[5][0] - 0.25);
+      mostra("#inci", F[5][0] - 0.1);
+      entra("#t5", F[5][0]);
+      mostra("#lista", F[5][0] + 0.5);
+      tl.fromTo("#lista", { y: 700 }, { y: 0, duration: 0.55, ease: E }, F[5][0] + 0.5);
+      tl.fromTo(".ing", { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: E, stagger: 0.12 }, F[5][0] + 0.8);
+      mostra("#cerchio", F[5][0] + 2.0);
+      tl.to("#ell", { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.out" }, F[5][0] + 2.0);
+      tl.to(".ing.urea", { scale: 1.1, transformOrigin: "0% 50%", duration: 0.3, ease: "back.out(2)" }, F[5][0] + 2.2);
+      entra("#t5b", F[5][0] + 2.8);
+      // --- 6 · LA DOMANDA, veloce
+      tl.to("#inci", { autoAlpha: 0, duration: 0.2 }, F[6][0] - 0.15);
+      mostra("#invito", F[6][0] - 0.12);
+      entra("#t6", F[6][0] - 0.1);
+      mostra("#pi1", F[6][0] + 0.2); tl.fromTo("#pi1", { scale: 0.7 }, { scale: 1, duration: 0.3, ease: "back.out(1.8)" }, F[6][0] + 0.2);
+      mostra("#pi2", F[6][0] + 0.5); tl.fromTo("#pi2", { scale: 0.7 }, { scale: 1, duration: 0.3, ease: "back.out(1.8)" }, F[6][0] + 0.5);
+      // --- 7 · IL TEST
+      chiusura(F[7][0] + 0.6, null, 49);
+      finisci();
+    </script>
+  </body>
+</html>

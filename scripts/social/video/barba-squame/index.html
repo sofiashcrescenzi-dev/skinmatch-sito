@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «LE SQUAME NELLA BARBA NON SONO PELLE SECCA» (Nanni, 20/12/2026). Giro dei dieci, il video per l'uomo.
+         Testi dalla guida della Rivista «dermatite-seborroica-viso» (firmata da Sofia). Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: la barba vista da vicino. Gancio (0-2 s): i peli della barba enormi, le squame gialle fra i peli e
+         «pelle secca?» già timbrato col no. Poi le zone del viso dove torna (sopracciglia, lati del naso, barba). Transizione
+         principale: la camera entra in una squama, che ha già il giallo del sebo della scena dopo, dove il lievito si
+         moltiplica sul sebo e la pelle si sfoglia. Gli oli che lo nutrono, cosa aiuta (la schiuma sulla barba e il tempo di
+         posa), lo shampoo vero col prezzo al millilitro, la domanda, il test e il medico. */
+      #barba { background: #3A2219; }
+      #lievito { background: var(--sebo); }
+      #viso { background: var(--velo); }
+      #aiuta { background: #3A2219; }
+      #scheda1 { background: var(--cacao); }
+      #timbro { position: absolute; left: 560px; top: 1240px; padding: 14px 30px 20px; border: 10px solid var(--no); color: var(--no); border-radius: 18px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -0.02em; background: rgba(250,246,244,.92); }
+      #timbro s { text-decoration-thickness: 9px; }
+      .voce3 { position: absolute; left: 120px; display: flex; align-items: center; gap: 26px; width: 860px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 54px; letter-spacing: -0.02em; color: var(--latte); }
+      .voce3 .num { width: 84px; height: 84px; font-size: 52px; flex: none; margin: 0; }
+      #giro { position: absolute; left: 720px; top: 1180px; width: 240px; height: 240px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57.5" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0 · LA BARBA DA VICINO -->
+      <div class="scena" id="barba">
+        <div class="mondo" id="mbarba">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path d="M-400 1560 C -100 1540, 300 1580, 600 1556 S 1200 1540, 1480 1560 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+            <path d="M-400 1650 C -100 1630, 300 1670, 600 1646 S 1200 1630, 1480 1650 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+            <g id="peli" fill="none" stroke-linecap="round"></g>
+            <g id="squame"></g>
+            <g id="schiuma"></g>
+          </svg>
+        </div>
+        <div class="t" id="t0"><div class="occhiello">Quelle squame nella barba</div><div class="grande"><span class="riga">Non sono</span><span class="riga acc">pelle secca.</span></div></div>
+        <div id="timbro" class="nascosto"><s>pelle secca?</s></div>
+        <div class="cartello nascosto" id="cGial" style="left: 140px; top: 1120px">giallastre</div>
+        <div class="cartello nascosto" id="cUnte" style="left: 560px; top: 980px">un po' unte</div>
+        <div class="scena nascosto" id="tuffo" style="background: var(--sebo)"></div>
+      </div>
+
+      <!-- 1b · DOVE TORNA: il viso in linee -->
+      <div class="scena nascosto" id="viso">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g transform="translate(0 200)"><g id="faccia" fill="none" stroke="#2E1C15" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+            <path pathLength="1" d="M300 760 C 300 560, 420 470, 540 470 C 660 470, 780 560, 780 760 C 780 960, 760 1140, 700 1260 C 650 1350, 600 1390, 540 1390 C 480 1390, 430 1350, 380 1260 C 320 1140, 300 960, 300 760 Z" />
+            <path pathLength="1" d="M380 790 q 50 -34 110 -10" /><path pathLength="1" d="M590 780 q 60 -24 110 10" />
+            <path pathLength="1" d="M540 820 v 150 q -20 28 -50 30" /><path pathLength="1" d="M480 1120 q 60 22 120 0" />
+          </g>
+          <g id="zone" fill="#C2452D" opacity="0.38">
+            <ellipse cx="435" cy="772" rx="78" ry="28" /><ellipse cx="645" cy="772" rx="78" ry="28" />
+            <ellipse cx="480" cy="980" rx="34" ry="54" /><ellipse cx="600" cy="980" rx="34" ry="54" />
+            <path d="M360 1180 C 420 1250, 470 1320, 540 1330 C 610 1320, 660 1250, 720 1180 C 700 1300, 620 1386, 540 1386 C 460 1386, 380 1300, 360 1180 Z" />
+          </g>
+          <g id="puntini" fill="#2E1C15"></g></g>
+        </svg>
+        <div class="cartello scuro nascosto" id="cSop" style="left: 690px; top: 850px">sopracciglia</div>
+        <div class="cartello scuro nascosto" id="cNaso" style="left: 650px; top: 1200px">lati del naso</div>
+        <div class="cartello scuro nascosto" id="cBar" style="left: 120px; top: 1620px">barba</div>
+        <div class="t nascosto" id="t1"><div class="occhiello" style="color: var(--f5)">Ha spesso un nome</div><div class="medio scuro"><span class="riga">Dermatite</span><span class="riga acc3">seborroica.</span></div></div>
+      </div>
+
+      <!-- 2 · IL LIEVITO SUL SEBO -->
+      <div class="scena nascosto" id="lievito">
+        <div class="mondo" id="mlie">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <path d="M-400 1320 C -100 1300, 300 1340, 600 1316 S 1200 1300, 1480 1320 L 1480 2600 L -400 2600 Z" fill="#EBC3A6" />
+            <path id="rossore" d="M-400 1320 C -100 1300, 300 1340, 600 1316 S 1200 1300, 1480 1320 L 1480 1420 L -400 1420 Z" fill="#C2452D" opacity="0" />
+            <path d="M-400 1420 C -100 1400, 300 1440, 600 1416 S 1200 1400, 1480 1420 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+            <path d="M-400 1700 C -100 1680, 300 1720, 600 1696 S 1200 1680, 1480 1700 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+            <g id="scaglie"></g>
+            <g id="gocceSebo"></g>
+            <g id="lieviti"></g>
+            <g id="olio">
+              <g transform="translate(820 560)"><rect x="-50" y="-150" width="100" height="60" rx="16" fill="#7B4B33" /><path d="M-70 -90 h140 v220 q0 40 -40 40 h-60 q-40 0 -40 -40 z" fill="#E7B84F" stroke="#7B4B33" stroke-width="6" /><text x="0" y="60" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="44" fill="#2E1C15">olio</text></g>
+            </g>
+            <g id="gocceOlio"></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t2"><div class="medio scuro"><span class="riga">Sebo e un lievito</span><span class="riga acc3">che vive su tutti.</span></div></div>
+        <div class="t nascosto" id="t3"><div class="medio scuro"><span class="riga">Gli oli pesanti, qui,</span><span class="riga acc3">sono da evitare.</span></div></div>
+        <div class="cartello scuro nascosto" id="cLie" style="left: 120px; top: 1000px">lievito</div>
+        <div class="cartello nascosto" id="cSebo" style="left: 640px; top: 1180px">sebo</div>
+        <div class="cartello scuro nascosto" id="cGras" style="left: 120px; top: 1480px">si nutre di grassi</div>
+        <svg class="segno nascosto" id="noOlio" viewBox="0 0 150 150" style="left: 860px; top: 380px"><circle cx="75" cy="75" r="68" fill="#C2452D" /><path d="M48 48 L102 102 M102 48 L48 102" stroke="#FAF6F4" stroke-width="13" stroke-linecap="round" /></svg>
+      </div>
+
+      <!-- 4 · COSA AIUTA: di nuovo la barba, con la schiuma -->
+      <div class="scena nascosto" id="aiuta">
+        <div class="t nascosto" id="t4"><div class="occhiello">Cosa aiuta</div></div>
+        <div class="voce3 nascosto" id="a1" style="top: 380px"><span class="num">1</span>Un detergente delicato</div>
+        <div class="voce3 nascosto" id="a2" style="top: 500px"><span class="num">2</span>Niente dopobarba con l'alcol</div>
+        <div class="voce3 nascosto" id="a3" style="top: 620px"><span class="num">3</span><span>Lo shampoo antiforfora<br/>anche sulla barba</span></div>
+        <svg id="giro" class="nascosto" viewBox="0 0 240 240"><circle cx="120" cy="120" r="100" fill="rgba(46,28,21,.75)" stroke="#4A2C1F" stroke-width="22" /><circle id="arco" cx="120" cy="120" r="100" fill="none" stroke="#EBC3A6" stroke-width="22" transform="rotate(-90 120 120)" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /><text x="120" y="112" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="38" fill="#FAF6F4">qualche</text><text x="120" y="152" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="38" fill="#FAF6F4">minuto</text></svg>
+      </div>
+
+      <!-- 5 · LO SHAMPOO VERO -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t5"><div class="occhiello">Pensato per essere lenitivo</div><div class="medio"><span class="riga">Anche</span><span class="riga acc">sulla barba.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">Bioderma</div>
+          <div class="nome">Nodé P shampoo antiforfora lenitivo</div>
+          <div class="info">400 ml</div>
+          <div class="prezzi"><div class="prezzo"><b>15,20 €</b><span>il prezzo</span></div><div class="prezzo forte"><b>0,038 €</b><span>al ml</span></div></div>
+          <img src="assets/foto/shampoo-node-p-antiforfora-lenitivo.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 6 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t6"><div class="grande scuro"><span class="riga">La tua</span><span class="riga">quando torna?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--cacao); color: var(--latte)"><i></i>D'inverno</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--sebo); color: var(--cacao)"><i></i>Tutto l'anno</div>
+        <div class="t nascosto" id="dimmelo" style="top: 1240px"><div class="piccolo scuro" style="font-size: 50px">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 7 · IL TEST, 8 · IL MEDICO -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 86px"><span class="riga">Che pelle hai</span><span class="riga">sotto la barba?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div class="t nascosto" id="tMedico"><div class="grande" style="font-size: 60px"><span class="riga">Somiglia ad altre cose,</span><span class="riga">che si curano in modo diverso:</span><span class="riga acc">senti un medico.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 31;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // i peli: curve spesse che salgono dalla pelle
+      const peli = document.getElementById("peli");
+      for (let k = 0; k < 46; k++) {
+        const x = -40 + k * 26 + (rnd() - 0.5) * 20, h = 520 + rnd() * 420, cur = (rnd() - 0.5) * 260, top = 1560 - h;
+        el(peli, "path", { d: `M${x.toFixed(0)} 1580 C ${(x + cur * 0.2).toFixed(0)} ${(1580 - h * 0.4).toFixed(0)}, ${(x + cur).toFixed(0)} ${(1580 - h * 0.7).toFixed(0)}, ${(x + cur * 0.8).toFixed(0)} ${top.toFixed(0)}`,
+          stroke: rnd() > 0.3 ? "#1E120D" : "#4A2C1F", "stroke-width": (9 + rnd() * 7).toFixed(1), class: "pelo" });
+      }
+      // le squame gialle, fra i peli (una grande al centro: ci entra la camera)
+      const sq = document.getElementById("squame");
+      const squama = (g, x, y, r, rot, cls) => { const w = el(g, "g", { transform: `translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${rot.toFixed(0)})` }); const q = el(w, "g", { class: cls });
+        el(q, "path", { d: `M${-r} 0 C ${-r * 0.7} ${-r * 0.55}, ${r * 0.5} ${-r * 0.7}, ${r} ${-r * 0.1} C ${r * 0.8} ${r * 0.45}, ${-r * 0.4} ${r * 0.6}, ${-r} 0 Z`, fill: "#EECB82", stroke: "#C99A55", "stroke-width": 3 });
+        el(q, "ellipse", { cx: -r * 0.2, cy: -r * 0.15, rx: r * 0.35, ry: r * 0.12, fill: "#FFF1C9", opacity: 0.8 }); return q; };
+      for (let k = 0; k < 26; k++) squama(sq, 60 + rnd() * 960, 1160 + rnd() * 380, 16 + rnd() * 18, rnd() * 180, "sq");
+      squama(sq, 540, 1380, 46, -12, "sqEroe");
+      // il viso: la barba a puntini
+      const pu = document.getElementById("puntini");
+      for (let y = 1130; y < 1390; y += 22) for (let x = 330; x < 760; x += 22) { const dx = (x - 540) / 230, dy = (y - 1120) / 270; if (dx * dx + dy * dy * 0.6 > 1 || (y < 1210 && Math.abs(x - 540) < 120)) continue; el(pu, "circle", { cx: x + (rnd() - 0.5) * 8, cy: y + (rnd() - 0.5) * 8, r: 3.2 }); }
+      // il lievito: cellule ovali che gemmano, sopra le gocce di sebo
+      const gs = document.getElementById("gocceSebo"), lv = document.getElementById("lieviti"), sc = document.getElementById("scaglie");
+      for (let k = 0; k < 12; k++) el(gs, "circle", { cx: 60 + k * 86 + (rnd() - 0.5) * 30, cy: 1290 - rnd() * 30, r: 18 + rnd() * 10, fill: "#F6DA9C", stroke: "#D8AE5E", "stroke-width": 3, class: "gsb" });
+      const cella = (x, y, cls) => { const w = el(lv, "g", { transform: `translate(${x.toFixed(0)} ${y.toFixed(0)})` }); const q = el(w, "g", { class: cls });
+        el(q, "ellipse", { cx: 0, cy: 0, rx: 34, ry: 26, fill: "#FAF6F4", stroke: "#7B4B33", "stroke-width": 5 }); el(q, "circle", { cx: 6, cy: -2, r: 8, fill: "#D29E78" });
+        const b = el(q, "ellipse", { cx: 38, cy: -18, rx: 16, ry: 13, fill: "#FAF6F4", stroke: "#7B4B33", "stroke-width": 4, class: "gemma" }); return q; };
+      for (let k = 0; k < 9; k++) cella(120 + k * 105, 1240 - (k % 2) * 40, "lv1");
+      for (let k = 0; k < 9; k++) cella(160 + k * 100, 1160 - (k % 3) * 40, "lv2");
+      for (let k = 0; k < 10; k++) { const x = 70 + k * 100; el(sc, "path", { d: `M${x} 1318 l70 -6 l-10 18 l-62 6 z`, fill: "#F6EBD9", stroke: "#C8A891", "stroke-width": 3, class: "scg" }); }
+      const go = document.getElementById("gocceOlio");
+      for (let k = 0; k < 5; k++) el(go, "circle", { cx: 820, cy: 760, r: 14, fill: "#E7B84F", class: "go" });
+      // la schiuma
+      const sch = document.getElementById("schiuma");
+      for (let k = 0; k < 70; k++) el(sch, "circle", { cx: rnd() * 1080, cy: 1000 + rnd() * 600, r: 20 + rnd() * 44, fill: "#FAF6F4", stroke: "#E8DCD3", "stroke-width": 3, class: "bolla" });
+      gsap.set(".bolla", { scale: 0, transformOrigin: "50% 50%" });
+      gsap.set("#olio, .go", { opacity: 0 });
+      gsap.set(".lv2, .gemma", { scale: 0, transformOrigin: "50% 50%" });
+
+      // --- 0 · IL GANCIO: la barba enorme, le squame, il timbro «pelle secca?» barrato
+      tl.set("#mbarba", camera(1.15, 540, 1300, 540, 1300), 0);
+      tl.to("#mbarba", { ...camera(1.3, 540, 1340, 540, 1300), duration: F[0][1], ease: S }, 0);
+      tl.to(".pelo", { rotation: 2, svgOrigin: "540 1580", duration: 1.6, yoyo: true, repeat: 1, ease: S }, 0);
+      scatto("#timbro", 0.7);
+      tl.fromTo("#timbro", { rotation: -14 }, { rotation: -6, duration: 0.35, ease: "back.out(2.5)" }, 0.7);
+      tl.fromTo(".sqEroe", { scale: 1 }, { scale: 1.15, duration: 0.5, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 50%" }, 1.4);
+      // --- 1 · «giallastre, un po' unte»
+      esce("#t0", F[1][0] - 0.2); via("#timbro", F[1][0] - 0.2);
+      cartello("#cGial", F[1][0] + 0.6); cartello("#cUnte", F[1][0] + 1.4);
+      tl.to("#mbarba", { ...camera(1.6, 540, 1380, 540, 1200), duration: 2.4, ease: M }, F[1][0]);
+      // il viso: dove torna
+      const VISO = F[1][0] + 2.9;
+      via("#cGial", VISO - 0.3); via("#cUnte", VISO - 0.3);
+      tl.to("#barba", { autoAlpha: 0, scale: 0.6, duration: 0.4, ease: U, transformOrigin: "540px 1300px" }, VISO - 0.3);
+      mostra("#viso", VISO - 0.1);
+      tl.fromTo("#viso", { scale: 1.3 }, { scale: 1, duration: 0.6, ease: E, transformOrigin: "540px 1100px" }, VISO - 0.1);
+      disegna("#faccia path", VISO, 0.7, 0.08);
+      tl.fromTo("#puntini circle", { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: { each: 0.002, from: "center" } }, VISO + 0.5);
+      tl.fromTo("#zone > *", { scale: 0, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2)", stagger: 0.5 }, VISO + 1.4);
+      cartello("#cSop", VISO + 1.4); cartello("#cNaso", VISO + 2.2); cartello("#cBar", VISO + 3.0);
+      entra("#t1", F[1][1] - 2.4);
+      tl.to("#zone", { opacity: 0.6, duration: 0.4, yoyo: true, repeat: 3, ease: S }, F[1][1] - 2.2);
+      // --- 2 · LA CAMERA ENTRA IN UNA SQUAMA: il sebo e il lievito
+      esce("#t1", F[2][0] - 0.6); via("#cSop", F[2][0] - 0.6); via("#cNaso", F[2][0] - 0.6); via("#cBar", F[2][0] - 0.6);
+      tl.to("#viso", { autoAlpha: 0, duration: 0.3 }, F[2][0] - 0.55);
+      tl.set("#barba", { autoAlpha: 1, scale: 1 }, F[2][0] - 0.55);
+      tl.set("#mbarba", camera(1.6, 540, 1380, 540, 1200), F[2][0] - 0.55);
+      tl.to("#mbarba", { ...camera(30, 540, 1380, 540, 960), duration: 0.7, ease: "power3.in" }, F[2][0] - 0.5);
+      mostra("#tuffo", F[2][0] + 0.1);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.12 }, F[2][0] + 0.1);
+      mostra("#lievito", F[2][0] + 0.25);
+      nascondi("#barba", F[2][0] + 0.3);
+      tl.fromTo("#mlie", camera(1.6, 540, 1250), { ...camera(1.0, 540, 1100, 540, 1100), duration: 0.9, ease: E }, F[2][0] + 0.25);
+      entra("#t2", F[2][0] + 0.4);
+      tl.fromTo(".lv1", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.06 }, F[2][0] + 0.8);
+      cartello("#cLie", F[2][0] + 1.4); cartello("#cSebo", F[2][0] + 2.0);
+      tl.to(".gemma", { scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.05 }, F[2][0] + 3.0);
+      tl.to(".lv2", { scale: 1, duration: 0.5, ease: "back.out(2)", stagger: 0.07 }, F[2][0] + 3.9);
+      tl.to(".gsb", { scale: 0.4, opacity: 0.5, transformOrigin: "50% 50%", duration: 1.2, ease: S, stagger: 0.05 }, F[2][0] + 3.9);
+      tl.to("#rossore", { opacity: 0.45, duration: 0.8, ease: S }, F[2][1] - 2.6);
+      tl.to(".scg", { y: -260, rotation: (i) => (i % 2 ? 30 : -30), opacity: 0.9, duration: 1.4, ease: "power2.out", stagger: 0.08, transformOrigin: "50% 50%" }, F[2][1] - 2.0);
+      // --- 3 · GLI OLI: il lievito si nutre di grassi
+      esce("#t2", F[3][0] - 0.2); via("#cLie", F[3][0] - 0.2); via("#cSebo", F[3][0] - 0.2);
+      entra("#t3", F[3][0]);
+      tl.set("#olio, .go", { opacity: 1 }, F[3][0] + 0.1);
+      tl.fromTo("#olio", { y: -500 }, { y: 0, duration: 0.55, ease: E, immediateRender: false }, F[3][0] + 0.1);
+      tl.to("#olio", { rotation: 40, svgOrigin: "820 560", duration: 0.4, ease: M }, F[3][0] + 0.7);
+      tl.fromTo(".go", { y: 0, x: 0 }, { y: 520, x: (i) => -120 - i * 70, duration: 0.6, ease: "power2.in", stagger: 0.15 }, F[3][0] + 1.0);
+      tl.to(".go", { scale: 0, opacity: 0, duration: 0.2, stagger: 0.15 }, F[3][0] + 1.6);
+      tl.to(".lv1, .lv2", { scale: 1.3, duration: 0.4, ease: "back.out(2)", stagger: 0.03 }, F[3][0] + 1.8);
+      cartello("#cGras", F[3][0] + 2.0);
+      scatto("#noOlio", F[3][0] + 2.6);
+      // --- 4 · COSA AIUTA: la barba con la schiuma e il tempo di posa
+      esce("#t3", F[4][0] - 0.25); via("#cGras", F[4][0] - 0.25); via("#noOlio", F[4][0] - 0.25);
+      tl.to("#lievito", { autoAlpha: 0, y: -300, duration: 0.35, ease: U }, F[4][0] - 0.25);
+      tl.set("#barba", { autoAlpha: 1, scale: 1 }, F[4][0] - 0.1);
+      tl.set(".sq", { opacity: 0 }, F[4][0] - 0.1); tl.set(".sqEroe", { opacity: 0 }, F[4][0] - 0.1);
+      tl.set("#tuffo", { autoAlpha: 0 }, F[4][0] - 0.1);
+      tl.fromTo("#mbarba", camera(0.95, 540, 1300, 540, 1440), { ...camera(1.05, 540, 1300, 540, 1420), duration: 8, ease: S }, F[4][0] - 0.1);
+      mostra("#aiuta", F[4][0] - 0.1);
+      tl.set("#aiuta", { background: "transparent" }, F[4][0] - 0.1);
+      entra("#t4", F[4][0]);
+      const A1 = F[4][0] + 1.2, A2 = A1 + 1.6, A3 = A2 + 2.0;
+      [["#a1", A1], ["#a2", A2], ["#a3", A3]].forEach(([s, t]) => { mostra(s, t); tl.fromTo(s, { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, t); });
+      tl.to(".bolla", { scale: 1, duration: 0.35, ease: "back.out(2)", stagger: { each: 0.02, from: "random" } }, A3 + 0.2);
+      mostra("#giro", A3 + 1.4);
+      tl.fromTo("#giro", { scale: 0.5 }, { scale: 1, duration: 0.4, ease: "back.out(2)" }, A3 + 1.4);
+      tl.to("#arco", { attr: { "stroke-dashoffset": 0 }, duration: 2.2, ease: "power1.inOut" }, A3 + 1.6);
+      // --- 5 · LO SHAMPOO VERO
+      tl.to("#aiuta, #barba", { autoAlpha: 0, duration: 0.3 }, F[5][0] - 0.25);
+      mostra("#scheda1", F[5][0] - 0.1);
+      entra("#t5", F[5][0]);
+      scheda("#sch1", F[5][0] + 0.6, 3.6);
+      // --- 6 · LA DOMANDA
+      tl.to("#scheda1", { autoAlpha: 0, x: -400, duration: 0.3, ease: U }, F[6][0] - 0.25);
+      mostra("#invito", F[6][0] - 0.15);
+      entra("#t6", F[6][0]);
+      mostra("#pi1", F[6][0] + 0.6); tl.fromTo("#pi1", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 0.6);
+      mostra("#pi2", F[6][0] + 1.4); tl.fromTo("#pi2", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 1.4);
+      mostra("#dimmelo", F[6][0] + 1.9);
+      // --- 7, 8 · IL TEST E IL MEDICO
+      chiusura(F[7][0], F[8][0], 57.5);
+      finisci();
+    </script>
+  </body>
+</html>

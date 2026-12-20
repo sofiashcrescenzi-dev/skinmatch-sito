@@ -1,0 +1,61 @@
+/* IL KIT DEI VIDEO DI SKINMATCH (Nanni, 20/12/2026). Lo stesso livello di «Il punto nero non è sporco» e «Cento capelli
+   al giorno»: palette dei sei fototipi, due caratteri del sito, titoli che salgono riga per riga, cartelli, schede coi
+   due prezzi, chiusura con le mezzelune, la striscia dei toni e il logo. Composizione a 1080×1920 ingrandita di 4/3
+   (#palco): la resa esce a 1440×2560. Ogni video copia questo file in assets/ (nuovo-video.sh). */
+@font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk-latin.woff2") format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Inclusive Sans"; src: url("fonts/inclusive-sans-latin.woff2") format("woff2"); font-weight: 300 700; }
+:root { --cacao: #2E1C15; --latte: #FAF6F4; --velo: #F1E9E4; --grigio: #66574F;
+  --f1: #F6DDCC; --f2: #EBC3A6; --f3: #D29E78; --f4: #A8714E; --f5: #7B4B33; --f6: #4A2C1F;
+  --sebo: #EECB82; --acqua: #CFE3E6; --acqua2: #8DB8BF; --no: #C2452D; --si: #5E8A4E; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1440px; height: 2560px; overflow: hidden; background: var(--cacao); }
+#root { position: relative; width: 1440px; height: 2560px; overflow: hidden; background: var(--cacao); }
+#palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform: scale(1.33333); transform-origin: 0 0; overflow: hidden;
+  font-family: "Inclusive Sans", sans-serif; color: var(--latte); }
+.scena { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.mondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.t { position: absolute; left: 120px; top: 300px; width: 820px; }
+.occhiello { font-weight: 700; font-size: 34px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--f2); margin-bottom: 16px; }
+.grande { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 104px; line-height: 0.98; letter-spacing: -0.035em; }
+.medio { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 74px; line-height: 1.03; letter-spacing: -0.025em; }
+.piccolo { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.06; letter-spacing: -0.02em; }
+.fonte { font-size: 28px; color: var(--f3); margin-top: 18px; font-weight: 600; }
+.riga { display: block; }
+.scuro { color: var(--cacao); }
+.acc { color: var(--f2); }
+.acc2 { color: var(--f4); }
+.acc3 { color: var(--f5); }
+.ombra { text-shadow: 0 4px 30px rgba(46,28,21,.55); }
+.cartello { position: absolute; padding: 10px 24px 14px; background: var(--latte); color: var(--cacao); font-family: "Familjen Grotesk", sans-serif;
+  font-weight: 700; font-size: 44px; letter-spacing: -0.02em; border-radius: 10px; white-space: nowrap; box-shadow: 0 10px 30px rgba(46,28,21,.25); }
+.cartello.scuro { background: var(--cacao); color: var(--latte); }
+.cartello.f2 { background: var(--f2); color: var(--cacao); }
+.segno { position: absolute; width: 150px; height: 150px; }
+.num { display: inline-grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; background: var(--latte); color: var(--cacao);
+  font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 62px; margin-right: 22px; vertical-align: 8px; }
+/* la scheda coi due prezzi */
+.scheda { position: absolute; left: 90px; width: 900px; height: 640px; background: var(--latte); color: var(--cacao); border-radius: 28px; padding: 40px 44px; overflow: visible;
+  box-shadow: 0 30px 80px rgba(20,10,6,.35); }
+.scheda .marca { font-weight: 700; font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grigio); }
+.scheda .nome { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.02; letter-spacing: -0.02em; margin-top: 6px; width: 500px; }
+.scheda .info { font-size: 32px; color: var(--grigio); margin-top: 12px; width: 500px; }
+.prezzi { display: flex; gap: 16px; margin-top: 34px; width: 480px; }
+.prezzo { flex: 1; border-radius: 18px; padding: 18px 20px 20px; background: var(--velo); }
+.prezzo b { display: block; font-family: "Familjen Grotesk", sans-serif; font-size: 54px; letter-spacing: -0.03em; line-height: 1; }
+.prezzo span { display: block; font-size: 28px; font-weight: 700; color: var(--grigio); margin-top: 6px; }
+.prezzo.forte { background: var(--cacao); color: var(--latte); }
+.prezzo.forte span { color: var(--f2); }
+.scheda img { position: absolute; right: 40px; bottom: 36px; max-height: 500px; max-width: 330px; filter: drop-shadow(0 26px 30px rgba(46,28,21,.28)); }
+/* le scelte dell'invito */
+.pillola { position: absolute; left: 120px; width: 840px; height: 180px; border-radius: 90px; display: flex; align-items: center; padding-left: 66px;
+  font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 74px; letter-spacing: -0.02em; }
+.pillola i { width: 58px; height: 58px; border-radius: 50%; margin-right: 38px; border: 8px solid currentColor; flex: none; }
+/* la chiusura */
+#lune { position: absolute; left: 340px; top: 690px; width: 400px; height: 400px; }
+#striscia { position: absolute; left: 120px; top: 1120px; width: 840px; height: 22px; display: flex; gap: 10px; }
+#striscia i { flex: 1; border-radius: 11px; transform-origin: left center; }
+#firma { position: absolute; left: 120px; top: 1170px; width: 840px; }
+#firma img { width: 470px; display: block; }
+#firma .sotto { font-weight: 700; font-size: 42px; margin-top: 22px; color: var(--f1); }
+.nascosto { visibility: hidden; opacity: 0; }

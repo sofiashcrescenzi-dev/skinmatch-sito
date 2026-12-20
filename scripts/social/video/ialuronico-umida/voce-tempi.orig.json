@@ -1,0 +1,45 @@
+{
+ "durata": 50.165,
+ "frasi": [
+  {
+   "testo": "[excited] Il siero all'acido ialuronico può farti tirare la pelle ancora di più.",
+   "s": 0,
+   "e": 4.64
+  },
+  {
+   "testo": "L'acqua non la porta: la attira, e la tiene dov'è. È una calamita per l'acqua, come la glicerina.",
+   "s": 4.68,
+   "e": 11.04
+  },
+  {
+   "testo": "Se lo lasci da solo, con l'aria secca del riscaldamento, quell'acqua se ne va. E la pelle tira più di prima.",
+   "s": 11.253,
+   "e": 18.16
+  },
+  {
+   "testo": "[excited] Il trucco è uno solo. Viso appena umido, due o tre gocce, e sopra la crema, che chiude l'acqua dentro.",
+   "s": 18.6,
+   "e": 26.085
+  },
+  {
+   "testo": "Il siero di CeraVe, con le ceramidi, parte da sedici euro e sei. Il prezzo più alto che trovi è ventuno e sessanta.",
+   "s": 26.245,
+   "e": 33.845
+  },
+  {
+   "testo": "E quel dieci per cento sull'etichetta? Di solito è una soluzione già diluita. Più alto non vuol dire migliore.",
+   "s": 34.045,
+   "e": 41.765
+  },
+  {
+   "testo": "Tu sopra ci metti la crema, o lo lasci da solo?",
+   "s": 41.845,
+   "e": 44.885
+  },
+  {
+   "testo": "Quale siero va con la tua pelle te lo dice il test di Skinmatch: link in bio.",
+   "s": 45.098,
+   "e": 50.165
+  }
+ ]
+}

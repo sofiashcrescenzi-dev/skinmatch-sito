@@ -1,0 +1,57 @@
+{
+ "durata": 55.418,
+ "tempo": 1.1,
+ "pausa": 0.25,
+ "frasi": [
+  {
+   "testo": "[excited] Fronte, intestino. Mento, ormoni. Guance, polmoni. Di queste tre, una sola regge.",
+   "s": 0.0,
+   "e": 7.491
+  },
+  {
+   "testo": "La zona di un brufolo non è una diagnosi. Però dà indizi su cosa lo favorisce.",
+   "s": 7.685,
+   "e": 12.655
+  },
+  {
+   "testo": "Fronte e naso hanno più ghiandole del sebo: contano i pori chiusi, e anche la frangia, le cere, il casco.",
+   "s": 12.764,
+   "e": 19.491
+  },
+  {
+   "testo": "Sulle guance conta cosa le tocca: il telefono, la federa, le mani.",
+   "s": 19.745,
+   "e": 25.091
+  },
+  {
+   "testo": "[excited] E il mento? Brufoli profondi, negli stessi punti, prima del ciclo. Qui sì, c'entrano gli ormoni.",
+   "s": 25.164,
+   "e": 31.418
+  },
+  {
+   "testo": "Per il mento, acido azelaico e niacinamide, che calmano l'infiammazione senza seccare troppo.",
+   "s": 31.564,
+   "e": 37.527
+  },
+  {
+   "testo": "Il Flash AZ di SVR li ha tutti e due: venticinque e sessantasette nel negozio più conveniente, trentanove e venti nel più caro.",
+   "s": 37.625,
+   "e": 45.382
+  },
+  {
+   "testo": "I tuoi escono più sulla fronte o sul mento?",
+   "s": 45.491,
+   "e": 48.436
+  },
+  {
+   "testo": "Per capire cosa serve alla tua pelle, su Skinmatch fai il test.",
+   "s": 48.582,
+   "e": 52.218
+  },
+  {
+   "testo": "Se sono profondi e fanno male, senti un dermatologo.",
+   "s": 52.388,
+   "e": 55.418
+  }
+ ]
+}

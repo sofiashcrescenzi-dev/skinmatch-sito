@@ -1,0 +1,57 @@
+{
+ "durata": 54.01,
+ "tempo": 1.1,
+ "pausa": 0.25,
+ "frasi": [
+  {
+   "testo": "[excited] Ipoallergenico non vuol dire che non ti dà allergia.",
+   "s": 0.0,
+   "e": 2.836
+  },
+  {
+   "testo": "Le regole europee lo permettono solo se il prodotto è pensato per ridurre il rischio, e l'azienda ha i dati. Ma aggiungono: non garantisce che il rischio sia zero.",
+   "s": 3.03,
+   "e": 12.364
+  },
+  {
+   "testo": "[curious] E allora cosa guardi? L'elenco degli ingredienti. Il profumo si legge parfum, oppure fragrance.",
+   "s": 12.627,
+   "e": 19.609
+  },
+  {
+   "testo": "E le sostanze del profumo che danno più allergie hanno il loro nome: linalool, limonene, citronellol, geraniol.",
+   "s": 19.873,
+   "e": 27.218
+  },
+  {
+   "testo": "[excited] Se la pelle reagisce facilmente, cerca formule senza profumo, con pochi ingredienti.",
+   "s": 27.482,
+   "e": 32.542
+  },
+  {
+   "testo": "Come la crema di Cetaphil per pelli sensibili: tredici e novanta, quattordici centesimi al grammo.",
+   "s": 32.673,
+   "e": 38.857
+  },
+  {
+   "testo": "Un prodotto nuovo, provalo prima su una zona piccola, per qualche giorno.",
+   "s": 38.917,
+   "e": 43.087
+  },
+  {
+   "testo": "La tua pelle a cosa reagisce?",
+   "s": 43.124,
+   "e": 45.313
+  },
+  {
+   "testo": "[excited] Nel test di Skinmatch puoi chiedere prodotti senza profumo: link in bio.",
+   "s": 45.325,
+   "e": 49.835
+  },
+  {
+   "testo": "Se sai di essere allergica a qualcosa, il dermatologo può scoprire a cosa, con un test.",
+   "s": 49.88,
+   "e": 54.005
+  }
+ ]
+}

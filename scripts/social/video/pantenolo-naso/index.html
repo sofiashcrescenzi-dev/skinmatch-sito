@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «NASO SCREPOLATO? CERCA PANTHENOL» (Nanni, 20/12/2026). Giro dei dieci, il video d'inverno.
+         Testi dalla guida della Rivista «pantenolo-a-cosa-serve» (studi: Gehring e Gloor 2000; Camargo 2011). INCI del
+         Cicaplast B5+ letto sulla scheda viva: Panthenol è sesto. Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: la parola da cercare. Gancio (0-2 s): la pelle arrossata e screpolata a tutto schermo, la neve, e la
+         striscia dell'etichetta con PANTHENOL già cerchiato. Transizione principale: la camera entra in una crepa, che ha già
+         il colore del muro della barriera della scena dopo, dove la B5 tiene l'acqua e rifà la malta. Poi la scala dall'1 al
+         5%, il tubetto girato con l'INCI e il sesto posto, il balsamo vero coi due prezzi, dove sì e dove no, la domanda, il
+         test. */
+      #pelle { background: #E7A08A; }
+      #barriera { background: var(--f2); }
+      #scala { background: var(--velo); }
+      #tubo { background: var(--velo); }
+      #scheda1 { background: var(--cacao); }
+      #usi { background: var(--cacao); }
+      #striscia0 { position: absolute; left: -40px; top: 1420px; width: 1160px; height: 150px; background: var(--latte); transform: rotate(-4deg); display: flex; align-items: center; gap: 40px; padding-left: 60px;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 50px; color: #B9A79B; letter-spacing: 0.02em; white-space: nowrap; box-shadow: 0 20px 50px rgba(46,28,21,.3); }
+      #striscia0 b { color: var(--cacao); position: relative; }
+      #striscia0 b svg { position: absolute; left: -30px; top: -26px; width: calc(100% + 60px); height: 110px; overflow: visible; }
+      #metro { position: absolute; left: 120px; top: 960px; width: 840px; height: 40px; border-radius: 20px; background: rgba(46,28,21,.12); }
+      #metro em { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 20px; background: linear-gradient(90deg, var(--f2), var(--f4)); transform-origin: left center; }
+      .tacca { position: absolute; top: -40px; width: 6px; height: 120px; background: var(--cacao); border-radius: 3px; }
+      .tacca span { position: absolute; top: 140px; left: -60px; width: 300px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 60px; color: var(--cacao); }
+      .tacca small { display: block; font-family: "Inclusive Sans", sans-serif; font-size: 32px; color: var(--grigio); margin-top: 6px; line-height: 1.2; width: 330px; }
+      #tubetto { position: absolute; left: 290px; top: 620px; width: 500px; height: 1100px; transform-style: preserve-3d; }
+      .faccia { position: absolute; inset: 0; border-radius: 60px 60px 30px 30px; backface-visibility: hidden; }
+      #fronte { background: var(--latte); box-shadow: 0 30px 80px rgba(46,28,21,.25); display: grid; place-items: center; }
+      #fronte b { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 230px; color: #2C6CB0; letter-spacing: -0.05em; }
+      #retro { background: var(--latte); transform: rotateY(180deg); padding: 60px 40px; box-shadow: 0 30px 80px rgba(46,28,21,.25); }
+      .ri { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 34px; color: #B9A79B; padding: 10px 0; display: flex; gap: 18px; line-height: 1.1; }
+      .ri i { font-style: normal; color: var(--f3); width: 36px; flex: none; }
+      .ri.pan { color: var(--cacao); font-size: 44px; }
+      #sesto { position: absolute; left: 740px; top: 1070px; width: 220px; height: 220px; border-radius: 50%; background: var(--no); color: var(--latte); display: grid; place-items: center; text-align: center;
+        font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 100px; line-height: 0.9; }
+      #sesto small { display: block; font-size: 30px; font-family: "Inclusive Sans", sans-serif; }
+      .uso { position: absolute; left: 120px; width: 840px; height: 170px; border-radius: 28px; display: flex; align-items: center; gap: 34px; padding: 0 44px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 58px; letter-spacing: -0.02em; }
+      .uso svg { position: static; width: 90px; height: 90px; flex: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="56.7" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0 · LA PELLE SCREPOLATA, LA NEVE, L'ETICHETTA -->
+      <div class="scena" id="pelle">
+        <div class="mondo" id="mpelle">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <defs><radialGradient id="gR" cx="50%" cy="55%" r="70%"><stop offset="0" stop-color="#EC9B86" /><stop offset="1" stop-color="#D98C73" /></radialGradient></defs>
+            <rect x="-2000" y="-2000" width="5080" height="5920" fill="url(#gR)" />
+            <g id="pori0"></g>
+            <g id="crepe" fill="none" stroke="#9E4B3B" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="crepaEroe" fill="none" stroke="#7B3326" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M300 1080 L380 1050 L460 1100 L540 1070 L620 1110 L700 1060 L790 1090" /></g>
+            <g id="pellicine"></g>
+          </svg>
+        </div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style="pointer-events:none"><g id="neve" fill="#FAF6F4"></g></svg>
+        <div class="t" id="t0"><div class="occhiello" style="color: var(--latte)">Naso screpolato dal raffreddore?</div><div class="grande" style="color: var(--latte)"><span class="riga">Cerca</span><span class="riga">una parola.</span></div></div>
+        <div id="striscia0" class="nascosto"><span>Aqua</span><span>Glycerin</span><b>PANTHENOL<svg viewBox="0 0 400 110" preserveAspectRatio="none"><ellipse id="cerchioP" cx="200" cy="55" rx="196" ry="50" fill="none" stroke="#C2452D" stroke-width="8" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /></svg></b><span>Propanediol</span></div>
+        <div class="scena nascosto" id="tuffo" style="background: var(--f2)"></div>
+      </div>
+
+      <!-- 1 · LA BARRIERA: mattoni, malta che manca, la B5 -->
+      <div class="scena nascosto" id="barriera">
+        <div class="mondo" id="mbar">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="muro"></g>
+            <g id="malta"></g>
+            <g id="b5"></g>
+            <g id="gocceB"></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t1"><div class="occhiello" style="color: var(--f5)">Panthenol · provitamina B5</div><div class="medio scuro"><span class="riga">Tiene l'acqua,</span><span class="riga acc3">rifà la barriera.</span></div></div>
+        <div class="cartello scuro nascosto" id="cAcq" style="left: 120px; top: 1560px">richiama l'acqua</div>
+        <div class="cartello nascosto" id="cSes" style="left: 470px; top: 1660px">la rimette in sesto</div>
+      </div>
+
+      <!-- 2 · DALL'1 AL 5% -->
+      <div class="scena nascosto" id="scala">
+        <div class="t nascosto" id="t2"><div class="occhiello" style="color: var(--f5)">Negli studi</div><div class="medio scuro"><span class="riga">Funziona dall'1%.</span><span class="riga acc3">Il 5% nei balsami.</span></div></div>
+        <div id="metro" class="nascosto"><em></em>
+          <div class="tacca" id="tc1" style="left: 160px"><span>1%<small>da qui funziona</small></span></div>
+          <div class="tacca" id="tc5" style="left: 800px"><span style="left: -280px; text-align: right">5%<small style="margin-left: auto">i balsami lenitivi più noti</small></span></div>
+        </div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="vasetto">
+          <rect x="340" y="1420" width="400" height="380" rx="60" fill="#FAF6F4" stroke="#D9C3B4" stroke-width="6" />
+          <rect x="320" y="1360" width="440" height="90" rx="30" fill="#2E1C15" />
+          <rect id="riemp" x="356" y="1460" width="368" height="324" rx="44" fill="#EBC3A6" />
+        </svg>
+      </div>
+
+      <!-- 3 · IL TUBETTO: B5 davanti, l'INCI dietro -->
+      <div class="scena nascosto" id="tubo">
+        <div class="t nascosto" id="t3"><div class="medio scuro"><span class="riga">B5 nel nome</span><span class="riga acc3">non dice quanto.</span></div></div>
+        <div class="t nascosto" id="t3b"><div class="medio scuro"><span class="riga">Guarda il posto</span><span class="riga acc3">nell'elenco.</span></div></div>
+        <div id="tubetto" class="nascosto">
+          <div class="faccia" id="fronte"><b>B5</b></div>
+          <div class="faccia" id="retro">
+            <div class="ri"><i>1</i>Aqua</div><div class="ri"><i>2</i>Hydrogenated polyisobutene</div><div class="ri"><i>3</i>Dimethicone</div><div class="ri"><i>4</i>Glycerin</div>
+            <div class="ri"><i>5</i>Butyrospermum parkii butter</div><div class="ri pan"><i>6</i>Panthenol</div><div class="ri"><i>7</i>Propanediol</div><div class="ri"><i>8</i>Butylene glycol</div><div class="ri"><i></i>…</div>
+          </div>
+        </div>
+        <div id="sesto" class="nascosto"><div>6°<small>al 5%</small></div></div>
+      </div>
+
+      <!-- 4 · IL BALSAMO VERO -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t4"><div class="occhiello">Pantenolo al 5%</div><div class="medio"><span class="riga">Il balsamo</span><span class="riga acc">più noto.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">La Roche-Posay</div>
+          <div class="nome">Cicaplast B5+</div>
+          <div class="info">100 ml · in 3 negozi</div>
+          <div class="prezzi"><div class="prezzo"><b>18,37 €</b><span>il più basso</span></div><div class="prezzo forte"><b>22,62 €</b><span>il più alto</span></div></div>
+          <img src="assets/foto/crema-cicaplast-baume-b5-lenitiva-riparatrice.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 5 · DOVE SÌ, DOVE NO -->
+      <div class="scena nascosto" id="usi">
+        <div class="t nascosto" id="t5"><div class="occhiello">Anche qui</div></div>
+        <div class="uso nascosto" id="u1" style="top: 420px; background: var(--latte); color: var(--cacao)"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#5E8A4E" /><path d="M24 47 L39 62 L66 30" stroke="#FAF6F4" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>Mani screpolate</div>
+        <div class="uso nascosto" id="u2" style="top: 630px; background: var(--latte); color: var(--cacao)"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#5E8A4E" /><path d="M24 47 L39 62 L66 30" stroke="#FAF6F4" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg>Collo dopo la rasatura</div>
+        <div class="uso nascosto" id="u3" style="top: 900px; background: #4A2C1F; color: var(--f2)"><svg viewBox="0 0 90 90"><circle cx="45" cy="45" r="42" fill="#C2452D" /><path d="M30 30 L60 60 M60 30 L30 60" stroke="#FAF6F4" stroke-width="9" stroke-linecap="round" /></svg>Rughe e macchie</div>
+        <div class="t nascosto" id="t5b" style="top: 1140px"><div class="piccolo" style="color: var(--f3)"><span class="riga">Per quelle servono altri attivi.</span></div></div>
+      </div>
+
+      <!-- 6 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t6"><div class="grande scuro"><span class="riga">A te dove</span><span class="riga">si screpola?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 720px; background: #E7A08A; color: var(--cacao)"><i></i>Il naso</div>
+        <div class="pillola nascosto" id="pi2" style="top: 930px; background: var(--cacao); color: var(--latte)"><i></i>Le mani</div>
+        <div class="pillola nascosto" id="pi3" style="top: 1140px; background: var(--f2); color: var(--cacao)"><i></i>Le labbra</div>
+      </div>
+
+      <!-- 7 · IL TEST -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 88px"><span class="riga">Quale crema va</span><span class="riga">con la tua pelle?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 61;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // la pelle arrossata: pori, crepe a rete, pellicine
+      const po = document.getElementById("pori0");
+      for (let y = -300; y < 2300; y += 54) for (let x = -300; x < 1400; x += 54) el(po, "circle", { cx: x + (rnd() - 0.5) * 30, cy: y + (rnd() - 0.5) * 30, r: 2.5 + rnd() * 2.5, fill: "#B8614D", opacity: 0.45 });
+      const cr = document.getElementById("crepe");
+      for (let k = 0; k < 22; k++) { let x = rnd() * 1080, y = 500 + rnd() * 1300, d = `M${x.toFixed(0)} ${y.toFixed(0)}`; for (let s = 0; s < 4; s++) { x += 30 + rnd() * 60; y += (rnd() - 0.5) * 70; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } el(cr, "path", { d, "stroke-width": (4 + rnd() * 5).toFixed(1), pathLength: 1 }); }
+      const pe = document.getElementById("pellicine");
+      for (let k = 0; k < 18; k++) { const x = rnd() * 1080, y = 600 + rnd() * 1200; el(pe, "path", { d: `M${x.toFixed(0)} ${y.toFixed(0)} l34 -10 l-6 18 l-30 6 z`, fill: "#F6D9CC", stroke: "#C98A78", "stroke-width": 2, class: "pel" }); }
+      const nv = document.getElementById("neve");
+      for (let k = 0; k < 50; k++) el(nv, "circle", { cx: rnd() * 1080, cy: -100 - rnd() * 1900, r: 4 + rnd() * 8, opacity: 0.85, class: "fiocco" });
+      // il muro della barriera: mattoni con la malta che manca qua e là
+      const mu = document.getElementById("muro"), ma = document.getElementById("malta");
+      for (let r = 0; r < 9; r++) for (let c = -1; c < 7; c++) {
+        const x = (r % 2 ? 0 : -80) + c * 170, y = 760 + r * 96;
+        el(mu, "rect", { x: x + 8, y, width: 154, height: 82, rx: 12, fill: "#FAF6F4", stroke: "#D9C3B4", "stroke-width": 3 });
+        if ((r * 7 + c * 3) % 4) el(ma, "rect", { x: x + 8, y: y + 82, width: 154, height: 14, rx: 7, fill: "#C99A55", class: "mal" });
+        else el(ma, "rect", { x: x + 8, y: y + 82, width: 154, height: 14, rx: 7, fill: "#F2D9A0", class: "malNuova" });
+      }
+      gsap.set(".malNuova", { scaleX: 0, transformOrigin: "50% 50%" });
+      const b5 = document.getElementById("b5"), gb = document.getElementById("gocceB");
+      for (let k = 0; k < 10; k++) { const g0 = el(b5, "g", { transform: `translate(${80 + k * 100} ${560 + (k % 3) * 50})` }); const g = el(g0, "g", { class: "pill" });
+        el(g, "rect", { x: -42, y: -26, width: 84, height: 52, rx: 26, fill: "#2C6CB0" }); const t = el(g, "text", { x: 0, y: 12, "text-anchor": "middle", "font-family": "Familjen Grotesk", "font-weight": 700, "font-size": 32, fill: "#FAF6F4" }); t.textContent = "B5"; }
+      for (let k = 0; k < 14; k++) { const g0 = el(gb, "g", { transform: `translate(${60 + k * 72} ${720 - (k % 2) * 30})` }); const g = el(g0, "g", { class: "gb" });
+        el(g, "path", { d: "M0 -22 C 8 -10, 15 -3, 15 5 A 15 15 0 0 1 -15 5 C -15 -3, -8 -10, 0 -22 Z", fill: "#CFE3E6", stroke: "#8DB8BF", "stroke-width": 3 }); }
+      gsap.set(".pill, .gb", { scale: 0, transformOrigin: "50% 50%" });
+
+      // --- 0 · IL GANCIO: la pelle rossa che si crepa, la neve, l'etichetta con PANTHENOL
+      tl.set("#mpelle", camera(1.0, 540, 1080), 0);
+      tl.to("#mpelle", { ...camera(1.1, 540, 1080), duration: 5.4, ease: S }, 0);
+      tl.to(".fiocco", { y: "+=2100", duration: 9, ease: "none" }, 0);
+      disegna("#crepe path", 0.1, 0.8, 0.04);
+      disegna("#crepaEroe path", 0.6, 0.7);
+      tl.fromTo(".pel", { y: 0 }, { y: -8, rotation: 8, duration: 0.6, yoyo: true, repeat: 5, ease: S, transformOrigin: "50% 50%", stagger: 0.05 }, 0.5);
+      mostra("#striscia0", F[0][0] + 1.6);
+      tl.fromTo("#striscia0", { x: 1200 }, { x: 0, duration: 0.55, ease: E }, F[0][0] + 1.6);
+      tl.to("#cerchioP", { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, F[0][1] - 1.6);
+      tl.to("#striscia0 b", { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: S }, F[0][1] - 1.0);
+      // --- la camera entra nella crepa, che ha già il colore della barriera
+      esce("#t0", F[1][0] - 0.5); tl.to("#striscia0", { y: 400, autoAlpha: 0, duration: 0.3, ease: U }, F[1][0] - 0.5);
+      tl.to("#mpelle", { ...camera(24, 540, 1075, 540, 960), duration: 0.75, ease: "power3.in" }, F[1][0] - 0.45);
+      mostra("#tuffo", F[1][0] + 0.15);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.12 }, F[1][0] + 0.15);
+      mostra("#barriera", F[1][0] + 0.3);
+      nascondi("#pelle", F[1][0] + 0.35);
+      // --- 1 · LA BARRIERA: la B5 arriva, tiene l'acqua, rifà la malta
+      tl.fromTo("#mbar", camera(1.6, 540, 1100), { ...camera(1.0, 540, 1100, 540, 1100), duration: 0.9, ease: E }, F[1][0] + 0.3);
+      entra("#t1", F[1][0] + 0.5);
+      tl.to(".pill", { scale: 1, duration: 0.35, ease: "back.out(2.5)", stagger: 0.06 }, F[1][0] + 1.0);
+      tl.to(".gb", { scale: 1, duration: 0.35, ease: "back.out(2.5)", stagger: 0.05 }, F[1][0] + 2.0);
+      tl.to(".gb", { y: -60, duration: 0.5, yoyo: true, repeat: 1, ease: S, stagger: 0.03 }, F[1][0] + 2.6);
+      cartello("#cAcq", F[1][0] + 2.2);
+      tl.to(".pill", { y: (i) => 300 + (i % 3) * 90, scale: 0.5, opacity: 0, duration: 0.8, ease: "power2.in", stagger: 0.06 }, F[1][0] + 3.8);
+      tl.to(".malNuova", { scaleX: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.08 }, F[1][0] + 4.4);
+      cartello("#cSes", F[1][0] + 4.6);
+      // --- 2 · DALL'1 AL 5%
+      esce("#t1", F[2][0] - 0.25); via("#cAcq", F[2][0] - 0.25); via("#cSes", F[2][0] - 0.25);
+      tl.to("#barriera", { autoAlpha: 0, y: -260, duration: 0.35, ease: U }, F[2][0] - 0.25);
+      mostra("#scala", F[2][0] - 0.1);
+      entra("#t2", F[2][0]);
+      mostra("#metro", F[2][0] + 0.3);
+      tl.fromTo("#metro em", { scaleX: 0 }, { scaleX: 0.2, duration: 0.8, ease: E }, F[2][0] + 0.5);
+      tl.fromTo("#tc1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, F[2][0] + 1.1);
+      tl.to("#metro em", { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, F[2][0] + 3.4);
+      tl.fromTo("#tc5", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(2)" }, F[2][0] + 4.4);
+      tl.fromTo("#vasetto", { y: 600 }, { y: 0, duration: 0.6, ease: E }, F[2][0] + 0.4);
+      tl.fromTo("#riemp", { scaleY: 0.05, transformOrigin: "50% 100%" }, { scaleY: 0.2, duration: 0.8, ease: E }, F[2][0] + 0.8);
+      tl.to("#riemp", { scaleY: 1, duration: 1.2, ease: "power2.inOut" }, F[2][0] + 3.4);
+      // --- 3 · IL TUBETTO: B5 davanti; girato, Panthenol è sesto
+      esce("#t2", F[3][0] - 0.25);
+      tl.to("#scala", { autoAlpha: 0, duration: 0.3 }, F[3][0] - 0.2);
+      mostra("#tubo", F[3][0] - 0.1);
+      entra("#t3", F[3][0]);
+      tl.set("#tubetto", { transformPerspective: 1800 }, 0);
+      mostra("#tubetto", F[3][0] + 0.2);
+      tl.fromTo("#tubetto", { y: 1000, rotation: 8 }, { y: 0, rotation: 0, duration: 0.6, ease: E }, F[3][0] + 0.2);
+      tl.fromTo("#fronte b", { scale: 0.6 }, { scale: 1, duration: 0.5, ease: "back.out(2)" }, F[3][0] + 0.7);
+      tl.to("#fronte b", { scale: 1.15, duration: 0.4, yoyo: true, repeat: 1, ease: S }, F[3][0] + 1.6);
+      const GIRA = F[3][0] + 3.4;
+      esce("#t3", GIRA - 0.2);
+      tl.to("#tubetto", { rotationY: 180, duration: 0.8, ease: M }, GIRA);
+      entra("#t3b", GIRA + 0.3);
+      tl.fromTo(".ri", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.25, ease: E, stagger: 0.08 }, GIRA + 0.7);
+      tl.to(".ri.pan", { backgroundColor: "#F6DDCC", scale: 1.08, duration: 0.3, ease: "back.out(2)" }, GIRA + 2.4);
+      scatto("#sesto", GIRA + 3.0);
+      tl.to("#sesto", { rotation: 10, duration: 0.5, yoyo: true, repeat: 3, ease: S }, GIRA + 3.5);
+      // --- 4 · IL BALSAMO VERO
+      tl.to("#tubo", { autoAlpha: 0, x: -400, duration: 0.3, ease: U }, F[4][0] - 0.25);
+      mostra("#scheda1", F[4][0] - 0.1);
+      entra("#t4", F[4][0]);
+      scheda("#sch1", F[4][0] + 0.6, 3.0);
+      // --- 5 · DOVE SÌ E DOVE NO
+      tl.to("#scheda1", { autoAlpha: 0, duration: 0.25 }, F[5][0] - 0.2);
+      mostra("#usi", F[5][0] - 0.1);
+      entra("#t5", F[5][0]);
+      [["#u1", 0.5], ["#u2", 2.0], ["#u3", 4.2]].forEach(([s, d]) => { mostra(s, F[5][0] + d); tl.fromTo(s, { x: 300, opacity: 0, rotation: 3 }, { x: 0, opacity: 1, rotation: 0, duration: 0.45, ease: E }, F[5][0] + d); });
+      tl.to("#u3", { x: 10, duration: 0.06, yoyo: true, repeat: 5 }, F[5][0] + 4.8);
+      entra("#t5b", F[5][0] + 5.2);
+      // --- 6 · LA DOMANDA
+      tl.to("#usi", { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.2);
+      mostra("#invito", F[6][0] - 0.15);
+      entra("#t6", F[6][0]);
+      [["#pi1", 0.4], ["#pi2", 0.9], ["#pi3", 1.4]].forEach(([s, d]) => { mostra(s, F[6][0] + d); tl.fromTo(s, { scale: 0.7 }, { scale: 1, duration: 0.35, ease: "back.out(1.8)" }, F[6][0] + d); });
+      // --- 7 · IL TEST
+      chiusura(F[7][0], null, 56.7);
+      finisci();
+    </script>
+  </body>
+</html>

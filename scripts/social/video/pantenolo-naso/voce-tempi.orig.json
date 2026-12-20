@@ -1,0 +1,45 @@
+{
+ "durata": 61.28,
+ "frasi": [
+  {
+   "testo": "[excited] Naso rosso e screpolato dal raffreddore? Sull'etichetta cerca una parola: panthenol.",
+   "s": 0,
+   "e": 6
+  },
+  {
+   "testo": "È la provitamina B5. Richiama l'acqua, e aiuta la barriera della pelle a rimettersi in sesto quando è irritata.",
+   "s": 6.64,
+   "e": 14
+  },
+  {
+   "testo": "Negli studi funziona dall'uno per cento in su. Il cinque è la percentuale dei balsami lenitivi più noti.",
+   "s": 14.26,
+   "e": 22.08
+  },
+  {
+   "testo": "[curious] Ma B5 nel nome non dice quanto ce n'è. Guarda dove sta panthenol nell'elenco: nel Cicaplast, che ne dichiara il cinque per cento, è sesto.",
+   "s": 22.56,
+   "e": 33.68
+  },
+  {
+   "testo": "Il Cicaplast B5 più di La Roche-Posay parte da diciotto e trentasette. Nel negozio più caro, ventidue e sessantadue.",
+   "s": 34,
+   "e": 43.6
+  },
+  {
+   "testo": "[excited] Va bene anche sulle mani screpolate, e sul collo dopo la rasatura. Rughe e macchie, invece, non le cambia.",
+   "s": 43.96,
+   "e": 52
+  },
+  {
+   "testo": "Tu dove ti si screpola, la pelle?",
+   "s": 52.453,
+   "e": 55.2
+  },
+  {
+   "testo": "Quale crema va con la tua pelle te lo dice il test di Skinmatch: link in bio.",
+   "s": 55.52,
+   "e": 61.28
+  }
+ ]
+}

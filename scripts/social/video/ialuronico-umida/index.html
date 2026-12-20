@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «IL SIERO CHE FA TIRARE LA PELLE» (Nanni, 20/12/2026). Giro dei dieci dopo «Il punto nero non è sporco».
+         Testi dalla guida della Rivista «acido-ialuronico-viso» (firmata da Sofia). Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: l'acqua che c'è e che scappa. Gancio (0-2 s): la pelle in sezione che si crepa mentre le gocce salgono e
+         spariscono, col titolo già scritto. Transizione principale: la camera entra nella goccia appesa al contagocce, che ha
+         già il colore della scena dopo (l'acqua), dove la molecola è una catena che attira le gocce. Poi la stessa catena
+         sulla pelle col termosifone acceso: l'acqua se ne va. Svolta: il trucco in tre gesti, la crema che fa da coperchio.
+         Il siero vero coi due prezzi, il «10%» che è una soluzione diluita, la domanda, il test. */
+      #pelle { background: var(--velo); }
+      #calamita { background: var(--acqua); }
+      #secca { background: #F4E7DC; }
+      #etichetta { background: var(--velo); }
+      #scheda1 { background: var(--cacao); }
+      .passo { position: absolute; left: 120px; display: flex; align-items: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 54px; color: var(--cacao); letter-spacing: -0.02em; }
+      .passo .num { width: 84px; height: 84px; font-size: 54px; background: var(--cacao); color: var(--latte); }
+      #flacone { position: absolute; left: 250px; top: 640px; width: 580px; height: 860px; }
+      #dieci { position: absolute; left: 250px; top: 930px; width: 580px; text-align: center; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 230px; letter-spacing: -0.06em; color: var(--cacao); }
+      #barre { position: absolute; left: 120px; top: 1330px; width: 840px; }
+      .bar { position: relative; height: 120px; border-radius: 20px; background: rgba(46,28,21,.1); margin-bottom: 26px; overflow: hidden; }
+      .bar em { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 20px; transform-origin: left center; }
+      .bar span { position: absolute; left: 30px; top: 30px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 44px; color: var(--cacao); z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="47.2" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0 · LA PELLE CHE TIRA: sezione, gocce che salgono e spariscono, crepe; il contagocce con la goccia appesa -->
+      <div class="scena" id="pelle">
+        <div class="mondo" id="mpelle">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="vapore0"></g>
+            <!-- il contagocce -->
+            <g transform="translate(900 1000) scale(0.85) translate(-540 -922)"><g id="pipetta">
+              <rect x="508" y="360" width="64" height="120" rx="22" fill="#7B4B33" />
+              <path d="M516 480 h48 v330 q0 40 -24 70 q-24 -30 -24 -70 z" fill="#FAF6F4" stroke="#A8714E" stroke-width="5" opacity="0.9" />
+              <path d="M524 640 h32 v170 q0 28 -16 50 q-16 -22 -16 -50 z" fill="#CFE3E6" />
+            </g>
+            <g id="gocciaEroe"><circle cx="540" cy="922" r="30" fill="#CFE3E6" stroke="#8DB8BF" stroke-width="5" /><ellipse cx="530" cy="910" rx="9" ry="6" fill="#FAF6F4" opacity="0.8" /></g></g>
+            <!-- gli strati -->
+            <path d="M-400 1150 C -100 1135, 200 1165, 540 1150 S 1180 1135, 1480 1152 L 1480 2600 L -400 2600 Z" fill="#EBC3A6" />
+            <path d="M-400 1262 C -100 1248, 200 1276, 540 1262 S 1180 1248, 1480 1265 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+            <path d="M-400 1500 C -100 1480, 200 1520, 540 1500 S 1180 1480, 1480 1505 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+            <path d="M-400 1780 C -100 1760, 200 1800, 540 1780 S 1180 1760, 1480 1785 L 1480 2600 L -400 2600 Z" fill="#7B4B33" />
+            <g fill="none" stroke="#C08C66" stroke-width="3" opacity="0.5"><path d="M-100 1340 h1300 M-100 1420 h1300" stroke-dasharray="70 16" /></g>
+            <g id="crepe" fill="none" stroke="#7B4B33" stroke-width="6" stroke-linecap="round">
+              <path pathLength="1" d="M190 1146 l22 40 l-14 34 l26 46" /><path pathLength="1" d="M430 1152 l-16 36 l20 30" />
+              <path pathLength="1" d="M650 1148 l18 44 l-22 30 l14 40" /><path pathLength="1" d="M880 1150 l-18 34 l16 38" />
+            </g>
+            <g id="gocceP"></g>
+            <g id="frecce" fill="none" stroke="#2E1C15" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M450 1220 h-200 m40 -36 l-40 36 l40 36" /><path d="M630 1220 h200 m-40 -36 l40 36 l-40 36" />
+            </g>
+          </svg>
+        </div>
+        <div class="t" id="t0"><div class="occhiello" style="color: var(--f5)">Il siero all'acido ialuronico</div><div class="grande scuro"><span class="riga">Può farti</span><span class="riga acc3">tirare la pelle.</span></div></div>
+        <div class="scena nascosto" id="tuffo" style="background: var(--acqua)"></div>
+      </div>
+
+      <!-- 1 · LA CALAMITA: la catena che attira le gocce -->
+      <div class="scena nascosto" id="calamita">
+        <div class="mondo" id="mcal">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="catena" fill="none" stroke="#2E1C15" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"></g>
+            <g id="gocceC"></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t1"><div class="grande scuro"><span class="riga">L'acqua non la porta:</span><span class="riga" style="color:#3C6E75">la attira.</span></div></div>
+        <div class="cartello scuro nascosto" id="c1" style="left: 120px; top: 1420px">umettante</div>
+        <div class="cartello nascosto" id="c2" style="left: 470px; top: 1420px">come la glicerina</div>
+      </div>
+
+      <!-- 2 · SULLA PELLE, COL TERMOSIFONE; 3 · IL TRUCCO -->
+      <div class="scena nascosto" id="secca">
+        <div class="mondo" id="msec">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <!-- il termosifone -->
+            <g id="termo">
+              <g fill="#FAF6F4" stroke="#A8714E" stroke-width="5">
+                <rect x="40" y="820" width="56" height="300" rx="26" /><rect x="108" y="820" width="56" height="300" rx="26" /><rect x="176" y="820" width="56" height="300" rx="26" />
+              </g>
+              <g id="calore" fill="none" stroke="#C2452D" stroke-width="7" stroke-linecap="round" opacity="0.8">
+                <path pathLength="1" d="M80 790 c 20 -30 -20 -60 0 -90 s -20 -60 0 -90" /><path pathLength="1" d="M150 790 c 20 -30 -20 -60 0 -90 s -20 -60 0 -90" /><path pathLength="1" d="M220 790 c 20 -30 -20 -60 0 -90 s -20 -60 0 -90" />
+              </g>
+            </g>
+            <path d="M-400 1150 C -100 1135, 200 1165, 540 1150 S 1180 1135, 1480 1152 L 1480 2600 L -400 2600 Z" fill="#EBC3A6" />
+            <path d="M-400 1262 C -100 1248, 200 1276, 540 1262 S 1180 1248, 1480 1265 L 1480 2600 L -400 2600 Z" fill="#D29E78" />
+            <path d="M-400 1500 C -100 1480, 200 1520, 540 1500 S 1180 1480, 1480 1505 L 1480 2600 L -400 2600 Z" fill="#A8714E" />
+            <path d="M-400 1780 C -100 1760, 200 1800, 540 1780 S 1180 1760, 1480 1785 L 1480 2600 L -400 2600 Z" fill="#7B4B33" />
+            <g id="crepe2" fill="none" stroke="#7B4B33" stroke-width="6" stroke-linecap="round">
+              <path pathLength="1" d="M330 1150 l22 40 l-14 34 l26 46" /><path pathLength="1" d="M600 1150 l-16 36 l20 30" /><path pathLength="1" d="M850 1148 l18 44 l-22 30" />
+            </g>
+            <rect id="umido" x="-100" y="1128" width="1300" height="24" rx="12" fill="#CFE3E6" opacity="0" />
+            <g id="catena2" fill="none" stroke="#2E1C15" stroke-width="7" stroke-linejoin="round"></g>
+            <g id="gocceS"></g>
+            <g id="cadono"></g>
+            <!-- la crema che fa da coperchio -->
+            <path id="crema" d="M-60 956 C 120 920, 260 970, 420 940 S 760 910, 920 946 S 1100 940, 1160 950 L 1160 1006 C 900 1020, 600 996, 300 1012 S 0 1000, -60 1006 Z" fill="#FAF6F4" stroke="#D9C3B4" stroke-width="5" />
+          </svg>
+        </div>
+        <div class="t nascosto" id="t2"><div class="medio scuro"><span class="riga">Da solo, con l'aria secca,</span><span class="riga acc3">l'acqua se ne va.</span></div></div>
+        <div class="t nascosto" id="t3"><div class="occhiello" style="color: var(--f5)">Il trucco è uno solo</div></div>
+        <div class="passo nascosto" id="p1" style="top: 400px"><span class="num">1</span>Viso appena umido</div>
+        <div class="passo nascosto" id="p2" style="top: 510px"><span class="num">2</span>Due o tre gocce</div>
+        <div class="passo nascosto" id="p3" style="top: 620px"><span class="num">3</span>Sopra, la crema</div>
+        <div class="cartello scuro nascosto" id="cCop" style="left: 520px; top: 800px">chiude l'acqua dentro</div>
+      </div>
+
+      <!-- 4 · IL SIERO VERO -->
+      <div class="scena nascosto" id="scheda1">
+        <div class="t nascosto" id="t4"><div class="occhiello">Il siero vero</div><div class="medio"><span class="riga">Acido ialuronico</span><span class="riga acc">e ceramidi.</span></div></div>
+        <div class="scheda nascosto" id="sch1" style="top: 640px">
+          <div class="marca">CeraVe</div>
+          <div class="nome">Siero idratante con acido ialuronico</div>
+          <div class="info">30 ml · in 3 negozi</div>
+          <div class="prezzi"><div class="prezzo"><b>16,06 €</b><span>il più basso</span></div><div class="prezzo forte"><b>21,60 €</b><span>il più alto</span></div></div>
+          <img src="assets/foto/siero-acido-ialuronico.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 5 · IL 10% DELL'ETICHETTA -->
+      <div class="scena nascosto" id="etichetta">
+        <svg id="flacone" viewBox="0 0 580 860">
+          <rect x="230" y="0" width="120" height="130" rx="24" fill="#2E1C15" />
+          <rect x="60" y="120" width="460" height="730" rx="80" fill="#FAF6F4" stroke="#D9C3B4" stroke-width="6" />
+          <rect x="60" y="560" width="460" height="290" rx="0" fill="#CFE3E6" opacity="0.7" />
+          <rect x="110" y="250" width="360" height="300" rx="20" fill="#EBC3A6" />
+        </svg>
+        <div id="dieci">10%</div>
+        <div class="t nascosto" id="t5"><div class="medio scuro"><span class="riga">Quel «10%»?</span><span class="riga acc3">Spesso è già diluito.</span></div></div>
+        <div id="barre" class="nascosto" style="top: 900px">
+          <div class="bar"><em style="background: var(--f2); width: 100%"></em><span>scritto in etichetta: 10%</span></div>
+          <div class="bar"><em style="background: #8DB8BF; width: 20%"></em><span>la molecola vera: di solito sotto il 2%</span></div>
+        </div>
+        <div class="t nascosto" id="t5b" style="top: 1180px"><div class="medio scuro" style="font-size: 66px"><span class="riga">Più alto</span><span class="riga acc3">non vuol dire migliore.</span></div></div>
+      </div>
+
+      <!-- 6 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t6"><div class="grande scuro"><span class="riga">E tu,</span><span class="riga">sopra?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--cacao); color: var(--latte)"><i></i>Ci metto la crema</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: var(--acqua); color: var(--cacao)"><i></i>Lo lascio da solo</div>
+        <div class="t nascosto" id="dimmelo" style="top: 1240px"><div class="piccolo scuro" style="font-size: 50px">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 7 · IL TEST E LA FIRMA -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 88px"><span class="riga">Quale siero va</span><span class="riga">con la tua pelle?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 23;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      const goccia = (g, x, y, r, cls) => { const w = el(g, "g", { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }); const q = el(w, "g", { class: cls });
+        el(q, "path", { d: `M0 ${-r * 1.5} C ${r * 0.5} ${-r * 0.7}, ${r} ${-r * 0.2}, ${r} ${r * 0.25} A ${r} ${r} 0 0 1 ${-r} ${r * 0.25} C ${-r} ${-r * 0.2}, ${-r * 0.5} ${-r * 0.7}, 0 ${-r * 1.5} Z`, fill: "#CFE3E6", stroke: "#8DB8BF", "stroke-width": 3 });
+        el(q, "ellipse", { cx: -r * 0.35, cy: 0, rx: r * 0.25, ry: r * 0.18, fill: "#FAF6F4", opacity: 0.85 }); return q; };
+      // gocce sulla pelle del gancio
+      const gP = document.getElementById("gocceP");
+      for (let k = 0; k < 14; k++) goccia(gP, 70 + k * 70 + (rnd() - 0.5) * 30, 1120 - rnd() * 20, 13 + rnd() * 6, "gp");
+      // la catena: sei anelli esagonali (lo zucchero ripetuto), con i legami
+      const esa = (g, cx, cy, r) => { let d = ""; for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; d += (i ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1); } el(g, "path", { d: d + "Z", pathLength: 1, class: "anello" }); };
+      const cat = document.getElementById("catena");
+      for (let i = 0; i < 6; i++) { const cx = 140 + i * 160, cy = 1000 + (i % 2 ? 40 : -40); esa(cat, cx, cy, 58); if (i < 5) el(cat, "path", { d: `M${cx + 50} ${cy + (i % 2 ? -10 : 10)} L${cx + 110} ${cy + (i % 2 ? -30 : 30)}`, pathLength: 1, class: "anello" }); }
+      const gC = document.getElementById("gocceC");
+      const posC = [];
+      for (let i = 0; i < 6; i++) for (let j = 0; j < 4; j++) { const cx = 140 + i * 160, cy = 1000 + (i % 2 ? 40 : -40); const a = (j / 4) * Math.PI * 2 + i; posC.push([cx + Math.cos(a) * 105, cy + Math.sin(a) * 105]); }
+      posC.forEach(([x, y]) => goccia(gC, x, y, 20, "gc"));
+      // la catena piccola sulla pelle, con le sue gocce
+      const cat2 = document.getElementById("catena2");
+      for (let i = 0; i < 7; i++) { const cx = 340 + i * 100, cy = 1100 + (i % 2 ? 12 : -12); let d = ""; for (let k = 0; k < 6; k++) { const a = Math.PI / 6 + k * Math.PI / 3; d += (k ? "L" : "M") + (cx + 30 * Math.cos(a)).toFixed(1) + " " + (cy + 30 * Math.sin(a)).toFixed(1); } el(cat2, "path", { d: d + "Z" }); if (i < 6) el(cat2, "path", { d: `M${cx + 28} ${cy} L${cx + 72} ${cy}` }); }
+      const gS = document.getElementById("gocceS");
+      for (let i = 0; i < 7; i++) for (let j = 0; j < 2; j++) goccia(gS, 340 + i * 100 + (j ? 30 : -30), 1062 - j * 22, 14, "gs");
+      const cad = document.getElementById("cadono");
+      [520, 640, 760].forEach((x) => goccia(cad, x, 300, 26, "gcad"));
+      gsap.set(".gcad", { opacity: 0 });
+
+      // --- 0 · IL GANCIO (0-F0): la pelle si crepa, le gocce salgono e spariscono, la camera spinge piano
+      tl.set("#mpelle", camera(1.0, 540, 1000, 540, 1000), 0);
+      tl.to("#mpelle", { ...camera(1.12, 540, 1000, 540, 1000), duration: F[0][1], ease: S }, 0);
+      tl.set("#t0", { autoAlpha: 1 }, 0);
+      tl.to(".gp", { y: -260, opacity: 0, scale: 0.4, duration: 1.6, ease: "power1.in", stagger: { each: 0.12, from: "random" } }, 0.2);
+      disegna("#crepe path", 0.5, 0.6, 0.15);
+      tl.fromTo("#frecce path:first-child", { x: 60 }, { x: -20, duration: 0.6, yoyo: true, repeat: 3, ease: S }, 0.6);
+      tl.fromTo("#frecce path:last-child", { x: -60 }, { x: 20, duration: 0.6, yoyo: true, repeat: 3, ease: S }, 0.6);
+      tl.fromTo("#gocciaEroe", { scale: 0.6, svgOrigin: "540 900" }, { scale: 1, duration: 0.6, ease: "back.out(2)", svgOrigin: "540 900" }, 1.2);
+      tl.to("#gocciaEroe", { scaleY: 1.12, duration: 0.4, yoyo: true, repeat: 3, ease: S, svgOrigin: "540 900" }, 1.9);
+      // --- la camera entra nella goccia appesa, che ha già il colore dell'acqua
+      const DENTRO = F[1][0] - 0.6;
+      esce("#t0", DENTRO - 0.2);
+      tl.to("#mpelle", { ...camera(40, 900, 1003, 540, 960), duration: 0.8, ease: "power3.in" }, DENTRO);
+      mostra("#tuffo", DENTRO + 0.6);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.15 }, DENTRO + 0.6);
+      // --- 1 · «L'acqua non la porta: la attira» · la catena si disegna, le gocce arrivano e si attaccano
+      mostra("#calamita", F[1][0] - 0.05);
+      nascondi("#pelle", F[1][0]);
+      tl.fromTo("#mcal", camera(1.5, 540, 1000), { ...camera(1.0, 540, 1000), duration: 1.0, ease: E }, F[1][0] - 0.05);
+      entra("#t1", F[1][0] + 0.1);
+      disegna("#catena .anello", F[1][0] + 0.2, 0.5, 0.06);
+      tl.fromTo(".gc", { x: () => (rnd() - 0.5) * 1400, y: () => (rnd() - 0.5) * 1600, opacity: 0, scale: 0.5 }, { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.4)", stagger: { each: 0.08, from: "random" } }, F[1][0] + 1.0);
+      tl.to("#catena", { y: -18, duration: 0.9, yoyo: true, repeat: 3, ease: S }, F[1][0] + 1.6);
+      cartello("#c1", F[1][1] - 2.6); cartello("#c2", F[1][1] - 1.9);
+      // --- 2 · «Se lo lasci da solo, con l'aria secca del riscaldamento, quell'acqua se ne va. E la pelle tira»
+      esce("#t1", F[2][0] - 0.3); via("#c1", F[2][0] - 0.3); via("#c2", F[2][0] - 0.3);
+      tl.to("#mcal", { ...camera(0.25, 540, 1000, 540, 1100), duration: 0.6, ease: U }, F[2][0] - 0.3);
+      mostra("#secca", F[2][0] + 0.2);
+      tl.fromTo("#secca", { clipPath: "circle(0px at 540px 1100px)" }, { clipPath: "circle(1400px at 540px 1100px)", duration: 0.6, ease: M }, F[2][0] + 0.2);
+      nascondi("#calamita", F[2][0] + 0.85);
+      tl.set("#crema", { y: 0, x: -1300 }, 0);
+      entra("#t2", F[2][0] + 0.3);
+      tl.fromTo("#termo", { x: -300 }, { x: 0, duration: 0.5, ease: E }, F[2][0] + 0.5);
+      disegna("#calore path", F[2][0] + 1.0, 0.7, 0.12);
+      tl.to("#calore", { y: -20, duration: 0.5, yoyo: true, repeat: 5, ease: S }, F[2][0] + 1.6);
+      tl.to(".gs", { y: -420, x: () => (rnd() - 0.5) * 200, opacity: 0, scale: 0.3, duration: 1.4, ease: "power1.in", stagger: { each: 0.1, from: "start" } }, F[2][0] + 1.6);
+      disegna("#crepe2 path", F[2][1] - 2.0, 0.6, 0.18);
+      tl.to("#msec", { ...camera(1.12, 540, 1150, 540, 1110), duration: 2.2, ease: S }, F[2][0] + 2.2);
+      tl.fromTo("#msec", { x: "+=0" }, { x: "+=6", duration: 0.07, yoyo: true, repeat: 7, ease: "none" }, F[2][1] - 0.9);
+      // --- 3 · IL TRUCCO: umida, gocce, crema che fa da coperchio
+      esce("#t2", F[3][0] - 0.2);
+      tl.to("#msec", { ...camera(1.0, 540, 1000), duration: 0.6, ease: M }, F[3][0] - 0.2);
+      tl.to("#crepe2", { opacity: 0, duration: 0.4 }, F[3][0]);
+      tl.to("#calore", { opacity: 0, duration: 0.3 }, F[3][0]);
+      tl.set(".gs", { y: 0, x: 0, scale: 0, opacity: 0 }, F[3][0]);
+      entra("#t3", F[3][0]);
+      const P1 = F[3][0] + 1.3, P2 = P1 + 1.4, P3 = P2 + 1.5;
+      mostra("#p1", P1); tl.fromTo("#p1", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, P1);
+      tl.to("#umido", { opacity: 0.9, duration: 0.5 }, P1 + 0.2);
+      mostra("#p2", P2); tl.fromTo("#p2", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, P2);
+      tl.set(".gcad", { opacity: 1 }, P2 + 0.15);
+      tl.fromTo(".gcad", { y: 0 }, { y: 760, duration: 0.55, ease: "power2.in", stagger: 0.22 }, P2 + 0.2);
+      tl.to(".gcad", { scale: 0, opacity: 0, duration: 0.2, stagger: 0.22 }, P2 + 0.75);
+      tl.to(".gs", { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)", stagger: { each: 0.03, from: "center" } }, P2 + 0.8);
+      mostra("#p3", P3); tl.fromTo("#p3", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E }, P3);
+      tl.to("#crema", { x: 0, duration: 0.9, ease: "power3.out" }, P3 + 0.2);
+      tl.to(".gs", { y: -30, duration: 0.3, yoyo: true, repeat: 3, ease: "power1.out", stagger: { each: 0.02, from: "random" } }, P3 + 1.0);
+      cartello("#cCop", P3 + 1.1);
+      // --- 4 · IL SIERO VERO coi due prezzi
+      tl.to("#secca", { autoAlpha: 0, y: -260, duration: 0.35, ease: U }, F[4][0] - 0.25);
+      mostra("#scheda1", F[4][0] - 0.1);
+      entra("#t4", F[4][0]);
+      scheda("#sch1", F[4][0] + 0.5, 2.2);
+      // --- 5 · IL 10%
+      tl.to("#scheda1", { autoAlpha: 0, x: -400, duration: 0.35, ease: U }, F[5][0] - 0.25);
+      mostra("#etichetta", F[5][0] - 0.1);
+      tl.fromTo("#flacone, #dieci", { y: 600 }, { y: 0, duration: 0.55, ease: E }, F[5][0] - 0.1);
+      tl.fromTo("#dieci", { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "back.out(2)" }, F[5][0] + 0.3);
+      entra("#t5", F[5][0] + 0.1);
+      tl.to("#flacone, #dieci", { y: 560, scale: 0.72, duration: 0.6, ease: M }, F[5][0] + 2.6);
+      mostra("#barre", F[5][0] + 2.8);
+      tl.fromTo(".bar", { x: -100, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: E, stagger: 0.5 }, F[5][0] + 2.8);
+      tl.fromTo(".bar em", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E, stagger: 0.5 }, F[5][0] + 3.0);
+      entra("#t5b", F[5][1] - 2.0);
+      // --- 6 · LA DOMANDA
+      tl.to("#etichetta", { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.2);
+      mostra("#invito", F[6][0] - 0.15);
+      entra("#t6", F[6][0]);
+      mostra("#pi1", F[6][0] + 0.5); tl.fromTo("#pi1", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 0.5);
+      mostra("#pi2", F[6][0] + 1.3); tl.fromTo("#pi2", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 1.3);
+      mostra("#dimmelo", F[6][0] + 1.8);
+      // --- 7 · IL TEST
+      chiusura(F[7][0], null, 47.2);
+      finisci();
+    </script>
+  </body>
+</html>

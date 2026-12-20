@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · «NESSUNA CREMA FA L'EFFETTO BOTOX» (Nanni, 20/12/2026). Giro dei dieci. Testi dalla guida della Rivista
+         «peptidi-viso» (studio: Robinson e colleghi, International Journal of Cosmetic Science, 2005; tabella peptidi o
+         retinoidi della guida). Voce di Skinmatch, stabilità 0, ×1,10.
+         Un'idea sola: il peptide è un messaggio. Gancio (0-2 s): la siringa e il vasetto con l'uguale che si spezza.
+         La catena del collagene, il pezzo corto che diventa una lettera. Transizione principale: la camera entra nella
+         lettera, che ha già il colore del derma della scena dopo: la cellula che riceve e fila collagene, e più giù il
+         muscolo, dove la crema non arriva e l'ago sì. Poi lo studio delle 93 donne a metà viso, il confronto col retinolo,
+         la parola da cercare nell'INCI, il siero vero, la domanda, il test. */
+      #gancio { background: var(--velo); }
+      #catena { background: var(--velo); }
+      #derma { background: var(--f3); }
+      #studio { background: var(--cacao); }
+      #tabella { background: var(--velo); }
+      #inci { background: var(--velo); }
+      #uguale { position: absolute; left: 470px; top: 1000px; width: 140px; height: 140px; }
+      .pall { position: absolute; display: grid; place-items: center; width: 82px; height: 82px; border-radius: 50%; }
+      #donne { position: absolute; left: 150px; top: 640px; width: 780px; display: flex; flex-wrap: wrap; gap: 14px; }
+      #donne i { width: 50px; height: 50px; border-radius: 50%; background: var(--f2); }
+      #settimane { position: absolute; left: 120px; top: 1540px; width: 840px; display: flex; gap: 10px; }
+      #settimane i { flex: 1; height: 70px; border-radius: 12px; background: #4A2C1F; position: relative; overflow: hidden; }
+      #settimane i em { position: absolute; inset: 0; background: var(--f2); transform-origin: left center; }
+      .tab { position: absolute; left: 90px; width: 900px; display: grid; grid-template-columns: 300px 300px 300px; font-family: "Familjen Grotesk", sans-serif; font-weight: 700; }
+      .tab div { padding: 26px 22px; font-size: 42px; letter-spacing: -0.02em; border-bottom: 3px solid #D9C3B4; color: var(--cacao); }
+      .tab .h { font-size: 34px; color: var(--grigio); text-transform: uppercase; letter-spacing: 0.06em; }
+      .tab .pep { background: #F6DDCC; }
+      .ri { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 60px; color: var(--grigio); letter-spacing: -0.02em; margin-bottom: 30px; }
+      .ri b { color: var(--cacao); background: #F6DDCC; border-radius: 10px; padding: 0 8px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="51.4" data-width="1440" data-height="2560">
+      <div id="palco">
+
+      <!-- 0 · LA SIRINGA E IL VASETTO -->
+      <div class="scena" id="gancio">
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+          <g id="siringa">
+            <rect x="120" y="1040" width="300" height="80" rx="14" fill="#FAF6F4" stroke="#7B4B33" stroke-width="6" />
+            <rect x="150" y="1052" width="170" height="56" rx="8" fill="#CFE3E6" />
+            <rect x="420" y="1066" width="40" height="28" fill="#7B4B33" />
+            <path d="M460 1080 L 560 1080" stroke="#66574F" stroke-width="6" stroke-linecap="round" />
+            <rect x="40" y="1060" width="80" height="40" rx="8" fill="#7B4B33" /><rect x="20" y="1030" width="22" height="100" rx="8" fill="#7B4B33" />
+          </g>
+          <g transform="translate(800 1080)"><g id="vasetto">
+            <rect x="-150" y="-190" width="300" height="70" rx="22" fill="#2E1C15" />
+            <rect x="-170" y="-130" width="340" height="260" rx="50" fill="#FAF6F4" stroke="#D9C3B4" stroke-width="6" />
+            <text x="0" y="20" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="54" fill="#A8714E">crema</text>
+          </g></g>
+        </svg>
+        <svg id="uguale" viewBox="0 0 140 140"><path d="M20 52 H120 M20 88 H120" stroke="#2E1C15" stroke-width="16" stroke-linecap="round" /><path id="barra" d="M104 14 L36 126" stroke="#C2452D" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" /></svg>
+        <div class="t" id="t0"><div class="grande scuro" style="font-size: 96px"><span class="riga">Nessuna crema</span><span class="riga acc3">fa l'effetto botox.</span></div></div>
+        <div class="t nascosto" id="t0b" style="top: 1400px"><div class="medio scuro" style="font-size: 62px"><span class="riga">Nemmeno coi peptidi.</span></div></div>
+      </div>
+
+      <!-- 1 · LA CATENA E IL PEZZO CORTO -->
+      <div class="scena nascosto" id="catena">
+        <div class="mondo" id="mcat">
+          <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+            <g id="perle"></g>
+            <g id="taglio" class="nascosto"><path d="M600 880 l60 120 M660 880 l-60 120" stroke="#2E1C15" stroke-width="10" stroke-linecap="round" /></g>
+            <g id="lettera" transform="translate(540 1300)"><g id="letteraG">
+              <rect x="-170" y="-110" width="340" height="220" rx="22" fill="#D29E78" stroke="#2E1C15" stroke-width="8" />
+              <path d="M-170 -100 L0 20 L170 -100" fill="none" stroke="#2E1C15" stroke-width="8" stroke-linejoin="round" />
+            </g></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t1"><div class="medio scuro"><span class="riga">Pezzi corti</span><span class="riga acc3">del collagene.</span></div></div>
+        <div class="cartello scuro nascosto" id="cColl" style="left: 120px; top: 1160px">collagene</div>
+        <div class="cartello nascosto" id="cPep" style="left: 640px; top: 1160px">peptide</div>
+        <div class="cartello scuro nascosto" id="cMess" style="left: 340px; top: 1500px">fa da messaggero</div>
+        <div class="scena nascosto" id="tuffo" style="background: var(--f3)"></div>
+      </div>
+
+      <!-- 2 · IL DERMA: la cellula che fila collagene, il muscolo sotto -->
+      <div class="scena nascosto" id="derma">
+        <div class="mondo" id="mder">
+          <svg width="1080" height="3000" viewBox="0 0 1080 3000">
+            <rect x="-400" y="-400" width="1880" height="740" fill="#EBC3A6" />
+            <path d="M-400 340 C -100 320, 300 360, 600 336 S 1200 320, 1480 340 L 1480 360 L -400 360 Z" fill="#EBC3A6" />
+            <g id="fibre" fill="none" stroke="#FAF6F4" stroke-width="8" stroke-linecap="round" opacity="0.9"></g>
+            <g id="cellula" transform="translate(540 980)"><g id="cellG">
+              <path d="M-200 0 C -200 -110, -80 -150, 0 -140 C 120 -130, 220 -80, 210 10 C 200 110, 90 150, 0 140 C -110 130, -200 90, -200 0 Z" fill="#F6DDCC" stroke="#7B4B33" stroke-width="7" />
+              <ellipse cx="10" cy="0" rx="62" ry="50" fill="#A8714E" />
+            </g></g>
+            <g id="busta" transform="translate(540 420)"><g id="bustaG"><rect x="-60" y="-40" width="120" height="80" rx="10" fill="#D29E78" stroke="#2E1C15" stroke-width="5" /><path d="M-60 -36 L0 6 L60 -36" fill="none" stroke="#2E1C15" stroke-width="5" /></g></g>
+            <!-- il muscolo -->
+            <g id="muscolo"><rect x="-400" y="1900" width="1880" height="500" fill="#B4564A" /><g stroke="#8E3B32" stroke-width="6" opacity="0.8" id="strie"></g></g>
+            <line id="limite" x1="-100" y1="1500" x2="1180" y2="1500" stroke="#2E1C15" stroke-width="6" stroke-dasharray="24 18" opacity="0" />
+            <g id="crema2"></g>
+            <g id="ago"><rect x="790" y="900" width="14" height="1060" rx="7" fill="#66574F" /><rect x="760" y="680" width="74" height="240" rx="14" fill="#FAF6F4" stroke="#7B4B33" stroke-width="5" /></g>
+          </svg>
+        </div>
+        <div class="t nascosto" id="t2"><div class="medio scuro"><span class="riga">Alcuni chiedono</span><span class="riga" style="color: #6A3B26">più collagene.</span></div></div>
+        <div class="t nascosto" id="t2b"><div class="medio scuro"><span class="riga">Altri frenano i muscoli.</span><span class="riga" style="color: #6A3B26">Di poco.</span></div></div>
+        <div class="cartello scuro nascosto" id="cCrema" style="left: 120px; top: 1040px">la crema si ferma qui</div>
+        <div class="cartello nascosto" id="cAgo" style="left: 560px; top: 1480px">l'iniezione arriva</div>
+      </div>
+
+      <!-- 3 · LO STUDIO -->
+      <div class="scena nascosto" id="studio">
+        <div class="t nascosto" id="t3"><div class="occhiello">Lo studio più citato · 2005</div><div class="medio"><span class="riga">93 donne,</span><span class="riga acc">12 settimane.</span></div></div>
+        <div id="donne" class="nascosto"></div>
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" id="metaviso" class="nascosto">
+          <path d="M540 640 C 400 640, 330 760, 330 920 C 330 1120, 420 1300, 540 1320 C 660 1300, 750 1120, 750 920 C 750 760, 680 640, 540 640 Z" fill="#EBC3A6" />
+          <path d="M540 640 C 680 640, 750 760, 750 920 C 750 1120, 660 1300, 540 1320 Z" fill="#D29E78" />
+          <line x1="540" y1="600" x2="540" y2="1360" stroke="#FAF6F4" stroke-width="6" stroke-dasharray="18 14" />
+          <g id="lineeSx" fill="none" stroke="#7B4B33" stroke-width="5" stroke-linecap="round"><path d="M380 860 q 40 -16 80 0" /><path d="M376 900 q 44 -14 88 4" /><path d="M420 1120 q -30 40 -20 80" /></g>
+          <g fill="none" stroke="#4A2C1F" stroke-width="5" stroke-linecap="round"><path d="M620 860 q 40 -16 80 0" /><path d="M616 900 q 44 -14 88 4" /><path d="M660 1120 q 30 40 20 80" /></g>
+          <text x="420" y="1430" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="38" fill="#F6DDCC">col peptide</text>
+          <text x="660" y="1430" text-anchor="middle" font-family="Familjen Grotesk" font-weight="700" font-size="38" fill="#A8714E">senza</text>
+        </svg>
+        <div id="settimane" class="nascosto"></div>
+        <div class="t nascosto" id="t3b" style="top: 1660px"><div class="piccolo" style="font-size: 44px"><span class="riga acc">Linee sottili ridotte, in modo misurabile.</span></div><div class="fonte">Robinson e colleghi, Int. J. of Cosmetic Science, 2005</div></div>
+      </div>
+
+      <!-- 4 · PEPTIDI O RETINOLO -->
+      <div class="scena nascosto" id="tabella">
+        <div class="t nascosto" id="t4"><div class="medio scuro"><span class="riga">Le rughe profonde, no.</span><span class="riga acc3">Però irritano poco.</span></div></div>
+        <div class="tab nascosto" id="tab" style="top: 680px">
+          <div class="h"></div><div class="h pep">Peptidi</div><div class="h">Retinolo</div>
+          <div class="r1">Prove</div><div class="pep r1">discrete</div><div class="r1">le più solide</div>
+          <div class="r2">Irritazione</div><div class="pep r2">rara</div><div class="r2">frequente all'inizio</div>
+          <div class="r3">Quando</div><div class="pep r3">mattina e sera</div><div class="r3">solo la sera</div>
+        </div>
+        <div class="t nascosto" id="t4b" style="top: 1380px"><div class="medio scuro" style="font-size: 60px"><span class="riga">Per chi il retinolo</span><span class="riga acc3">non lo tollera.</span></div></div>
+      </div>
+
+      <!-- 5 · LA PAROLA NELL'INCI E IL SIERO -->
+      <div class="scena nascosto" id="inci">
+        <div class="t nascosto" id="t5"><div class="occhiello" style="color: var(--f5)">Nell'INCI cerca</div><div class="grande scuro"><span class="riga">«peptide»</span></div></div>
+        <div class="t nascosto" id="righe" style="top: 680px">
+          <div class="ri">palmitoyl penta<b>peptide</b>-4</div>
+          <div class="ri">acetyl hexa<b>peptide</b>-8</div>
+        </div>
+        <div class="scheda nascosto" id="sch1" style="top: 1000px; background: var(--latte)">
+          <div class="marca">Pyunkang Yul</div>
+          <div class="nome">Siero al tè nero con peptidi</div>
+          <div class="info">Black Tea Boosting</div>
+          <div class="prezzi"><div class="prezzo forte"><b>23,92 €</b><span>il prezzo</span></div></div>
+          <img src="assets/foto/siero-te.png" alt="" />
+        </div>
+      </div>
+
+      <!-- 6 · LA DOMANDA -->
+      <div class="scena nascosto" id="invito" style="background: var(--velo)">
+        <div class="t nascosto" id="t6"><div class="grande scuro"><span class="riga">E tu,</span><span class="riga">col retinolo?</span></div></div>
+        <div class="pillola nascosto" id="pi1" style="top: 760px; background: var(--cacao); color: var(--latte)"><i></i>Lo tollero</div>
+        <div class="pillola nascosto" id="pi2" style="top: 980px; background: #E7A08A; color: var(--cacao)"><i></i>Mi fa arrossare</div>
+        <div class="t nascosto" id="dimmelo" style="top: 1240px"><div class="piccolo scuro" style="font-size: 50px">Dimmelo nei commenti ↓</div></div>
+      </div>
+
+      <!-- 7 · IL TEST -->
+      <div class="scena nascosto" id="fine" style="background: var(--cacao)">
+        <svg id="lune" class="nascosto" width="400" height="400" viewBox="-1 -75.79 86 83">
+          <path id="lunaS" d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="#EBC3A6" />
+          <path id="lunaD" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="#A8714E" />
+        </svg>
+        <div class="t nascosto" id="tTest"><div class="grande" style="font-size: 88px"><span class="riga">Peptidi</span><span class="riga">o retinolo?</span><span class="riga acc">Fai il test.</span></div></div>
+        <div id="striscia" class="nascosto"><i style="background: var(--f1)"></i><i style="background: var(--f2)"></i><i style="background: var(--f3)"></i><i style="background: var(--f4)"></i><i style="background: var(--f5)"></i><i style="background: var(--f6); outline: 2px solid #5A3A2C"></i></div>
+        <div id="firma" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div class="sotto" id="cta">Fai il test · Link in bio</div></div>
+      </div>
+
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script>window.SEME = 71;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, el, camera, mostra, nascondi, entra, esce, cartello, via, scatto, disegna, scheda, chiusura, finisci } = K;
+      // la catena del collagene: perle colorate in fila ondulata; le perle 9-12 sono il peptide
+      const pe = document.getElementById("perle"), col = ["#F6DDCC", "#EBC3A6", "#D29E78", "#A8714E", "#7B4B33"];
+      for (let k = 0; k < 22; k++) { const x = -60 + k * 56, y = 940 + Math.sin(k * 0.7) * 40; el(pe, "line", { x1: x, y1: y, x2: x + 56, y2: 940 + Math.sin((k + 1) * 0.7) * 40, stroke: "#2E1C15", "stroke-width": 6, class: k >= 12 && k <= 15 ? "lp" : "lc" });
+        el(pe, "circle", { cx: x, cy: y, r: 24, fill: col[k % 5], stroke: "#2E1C15", "stroke-width": 5, class: k >= 12 && k <= 16 ? "pp" : "pc" }); }
+      gsap.set("#lettera", { opacity: 0 });
+      // le fibre di collagene che la cellula fila
+      const fi = document.getElementById("fibre");
+      for (let k = 0; k < 9; k++) { const y = 760 + k * 50; el(fi, "path", { d: `M${-60} ${y} C 200 ${y - 40}, 400 ${y + 40}, 540 ${y} S 900 ${y - 40}, 1140 ${y}`, pathLength: 1, class: "fib" }); }
+      const st = document.getElementById("strie");
+      for (let k = 0; k < 30; k++) el(st, "path", { d: `M${-60 + k * 40} 1920 l 30 460` });
+      const c2 = document.getElementById("crema2");
+      for (let k = 0; k < 16; k++) el(c2, "circle", { cx: 80 + k * 60, cy: 300, r: 12, fill: "#FAF6F4", stroke: "#D9C3B4", "stroke-width": 3, class: "cr" });
+      gsap.set("#ago", { y: -500, opacity: 0 }); gsap.set("#crema2", { opacity: 0 });
+      // le 93 donne e le 12 settimane
+      const dn = document.getElementById("donne"); for (let k = 0; k < 93; k++) dn.appendChild(document.createElement("i"));
+      const sw = document.getElementById("settimane"); for (let k = 0; k < 12; k++) { const i = document.createElement("i"); i.appendChild(document.createElement("em")); sw.appendChild(i); }
+      gsap.set("#settimane i em", { scaleX: 0 });
+
+      // --- 0 · IL GANCIO: siringa = crema? l'uguale si spezza
+      tl.fromTo("#siringa", { x: -120 }, { x: 0, duration: 0.6, ease: E }, 0);
+      tl.fromTo("#vasetto", { x: 140 }, { x: 0, duration: 0.6, ease: E }, 0);
+      tl.to("#barra", { attr: { "stroke-dashoffset": 0 }, duration: 0.35, ease: "power2.in" }, 0.8);
+      tl.to("#uguale", { rotation: 8, duration: 0.08, yoyo: true, repeat: 5 }, 1.15);
+      tl.to("#siringa", { x: -30, duration: 0.5, ease: E }, 1.2); tl.to("#vasetto", { x: 30, duration: 0.5, ease: E }, 1.2);
+      entra("#t0b", F[0][1] - 1.9);
+      // --- 1 · LA CATENA: il collagene, il pezzo corto, la lettera
+      esce("#t0", F[1][0] - 0.25); esce("#t0b", F[1][0] - 0.25);
+      tl.to("#gancio", { autoAlpha: 0, duration: 0.3 }, F[1][0] - 0.2);
+      mostra("#catena", F[1][0] - 0.15);
+      entra("#t1", F[1][0]);
+      tl.fromTo(".pc, .pp", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.5)", stagger: 0.03 }, F[1][0]);
+      cartello("#cColl", F[1][0] + 0.9);
+      mostra("#taglio", F[1][0] + 1.8);
+      tl.fromTo("#taglio", { scale: 0.4, svgOrigin: "630 940" }, { scale: 1, duration: 0.3, ease: "back.out(3)", svgOrigin: "630 940" }, F[1][0] + 1.8);
+      tl.to(".pp", { y: 240, duration: 0.6, ease: "back.out(1.6)", stagger: 0.05 }, F[1][0] + 2.3);
+      tl.to(".lp", { opacity: 0, duration: 0.2 }, F[1][0] + 2.3);
+      nascondi("#taglio", F[1][0] + 2.5);
+      via("#cColl", F[1][0] + 2.4); cartello("#cPep", F[1][0] + 2.7);
+      // il pezzo corto si chiude nella lettera
+      tl.to(".pp", { x: (i) => 540 - (612 + i * 56), y: 360, scale: 0.3, duration: 0.6, ease: "power2.in", stagger: 0.04 }, F[1][1] - 2.6);
+      tl.to("#lettera", { opacity: 1, duration: 0.2 }, F[1][1] - 2.0);
+      tl.fromTo("#letteraG", { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2.5)" }, F[1][1] - 2.0);
+      via("#cPep", F[1][1] - 2.0); cartello("#cMess", F[1][1] - 1.6);
+      // --- la camera entra nella lettera, che ha già il colore del derma
+      esce("#t1", F[2][0] - 0.6); via("#cMess", F[2][0] - 0.6);
+      tl.to("#mcat", { ...camera(18, 540, 1300, 540, 960), duration: 0.7, ease: "power3.in" }, F[2][0] - 0.55);
+      mostra("#tuffo", F[2][0] + 0.05);
+      tl.fromTo("#tuffo", { opacity: 0 }, { opacity: 1, duration: 0.1 }, F[2][0] + 0.05);
+      mostra("#derma", F[2][0] + 0.15);
+      nascondi("#catena", F[2][0] + 0.2);
+      // --- 2 · LA CELLULA riceve la lettera e fila collagene
+      tl.fromTo("#mder", camera(1.5, 540, 980), { ...camera(1.0, 540, 900, 540, 960), duration: 0.8, ease: E }, F[2][0] + 0.15);
+      entra("#t2", F[2][0] + 0.3);
+      tl.fromTo("#busta", { y: -300 }, { y: 400, duration: 1.0, ease: "power2.in" }, F[2][0] + 0.6);
+      tl.to("#bustaG", { scale: 0, opacity: 0, duration: 0.2 }, F[2][0] + 1.6);
+      tl.to("#cellG", { scale: 1.12, duration: 0.25, yoyo: true, repeat: 1, ease: S }, F[2][0] + 1.6);
+      disegna(".fib", F[2][0] + 1.9, 1.0, 0.12);
+      // il muscolo: la crema si ferma, l'ago arriva
+      const MU = F[2][0] + 4.2;
+      esce("#t2", MU - 0.2);
+      tl.to("#mder", { ...camera(0.62, 540, 1200, 540, 1100), duration: 0.9, ease: M }, MU - 0.2);
+      entra("#t2b", MU + 0.2);
+      tl.to("#limite", { opacity: 0.7, duration: 0.3 }, MU + 0.6); tl.to("#crema2", { opacity: 1, duration: 0.2 }, MU + 0.5);
+      tl.to(".cr", { y: (i) => 380 + (i % 3) * 60, duration: 1.0, ease: "power2.out", stagger: 0.03 }, MU + 0.6);
+      cartello("#cCrema", MU + 1.4);
+      tl.to("#ago", { opacity: 1, duration: 0.2 }, MU + 2.6); tl.to("#ago", { y: 0, duration: 1.0, ease: "power2.inOut" }, MU + 2.6);
+      tl.to("#muscolo", { opacity: 0.6, duration: 0.15, yoyo: true, repeat: 3 }, MU + 3.6);
+      cartello("#cAgo", MU + 3.4);
+      // --- 3 · LO STUDIO: 93 donne, 12 settimane, metà viso
+      esce("#t2b", F[3][0] - 0.25); via("#cCrema", F[3][0] - 0.25); via("#cAgo", F[3][0] - 0.25);
+      tl.to("#derma", { autoAlpha: 0, y: -300, duration: 0.35, ease: U }, F[3][0] - 0.25);
+      mostra("#studio", F[3][0] - 0.1);
+      entra("#t3", F[3][0]);
+      mostra("#donne", F[3][0] + 0.3);
+      tl.fromTo("#donne i", { scale: 0 }, { scale: 1, duration: 0.2, ease: "back.out(2)", stagger: 0.012 }, F[3][0] + 0.3);
+      mostra("#settimane", F[3][0] + 1.6);
+      tl.to("#settimane i em", { scaleX: 1, duration: 0.12, stagger: 0.12 }, F[3][0] + 1.8);
+      const MV = F[3][0] + 3.6;
+      tl.to("#donne", { autoAlpha: 0, scale: 0.6, duration: 0.35, ease: U }, MV - 0.2);
+      mostra("#metaviso", MV);
+      tl.fromTo("#metaviso", { scale: 0.7, opacity: 0, transformOrigin: "540px 980px" }, { scale: 1, opacity: 1, duration: 0.5, ease: E }, MV);
+      tl.to("#lineeSx", { opacity: 0.25, duration: 1.4, ease: S }, MV + 1.2);
+      entra("#t3b", MV + 1.6);
+      // --- 4 · PEPTIDI O RETINOLO
+      tl.to("#studio", { autoAlpha: 0, duration: 0.3 }, F[4][0] - 0.2);
+      mostra("#tabella", F[4][0] - 0.1);
+      entra("#t4", F[4][0]);
+      mostra("#tab", F[4][0] + 0.5);
+      tl.fromTo("#tab .h", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.08 }, F[4][0] + 0.5);
+      ["r1", "r2", "r3"].forEach((r, k) => tl.fromTo("#tab ." + r, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: E, stagger: 0.08 }, F[4][0] + 1.0 + k * 0.7));
+      tl.to("#tab .r2.pep", { scale: 1.1, duration: 0.3, yoyo: true, repeat: 1, ease: S }, F[4][0] + 3.4);
+      entra("#t4b", F[4][1] - 2.4);
+      // --- 5 · L'INCI E IL SIERO
+      tl.to("#tabella", { autoAlpha: 0, duration: 0.25 }, F[5][0] - 0.2);
+      mostra("#inci", F[5][0] - 0.1);
+      entra("#t5", F[5][0]);
+      mostra("#righe", F[5][0] + 0.6);
+      tl.fromTo(".ri", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, ease: E, stagger: 0.4 }, F[5][0] + 0.6);
+      tl.fromTo(".ri b", { backgroundColor: "rgba(246,221,204,0)" }, { backgroundColor: "rgba(246,221,204,1)", duration: 0.3, stagger: 0.3 }, F[5][0] + 1.6);
+      scheda("#sch1", F[5][0] + 2.6, 0.5);
+      // --- 6 · LA DOMANDA
+      tl.to("#inci", { autoAlpha: 0, duration: 0.25 }, F[6][0] - 0.2);
+      mostra("#invito", F[6][0] - 0.15);
+      entra("#t6", F[6][0]);
+      mostra("#pi1", F[6][0] + 0.5); tl.fromTo("#pi1", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 0.5);
+      mostra("#pi2", F[6][0] + 1.2); tl.fromTo("#pi2", { scale: 0.7 }, { scale: 1, duration: 0.4, ease: "back.out(1.8)" }, F[6][0] + 1.2);
+      mostra("#dimmelo", F[6][0] + 1.7);
+      // --- 7 · IL TEST
+      chiusura(F[7][0], null, 51.4);
+      finisci();
+    </script>
+  </body>
+</html>
