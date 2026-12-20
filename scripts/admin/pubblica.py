@@ -266,6 +266,11 @@ def pubblica(coda, ids):
         if run('git', 'rev-list', '--count', '@{u}..HEAD', ok=False).stdout.strip() not in ('', '0'):
             run('git', 'pull', '--rebase', '--quiet')
             run('git', 'push', '--quiet')
+        # 20/12/2026: il piano gratuito dei Workers accetta 20.000 file per versione. public/.assetsignore esclude le copie
+        # «__next._full.txt» che il browser non chiede mai; qui ci si assicura che sia anche in out/ (Next copia public).
+        ign = Path(REPO) / 'out' / '.assetsignore'
+        if not ign.exists() or '__next._full.txt' not in ign.read_text():
+            ign.write_text('__next._full.txt\n')
         run('npx', 'wrangler', 'deploy')
         run('node', 'scripts/indexnow-ping.js', ok=False)
         prova = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', 'https://skinmatch.it/'], capture_output=True, text=True).stdout
