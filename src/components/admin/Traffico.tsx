@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
-import { TEST, BIOTIPI } from '@/lib/dati';
+import { TEST, BIOTIPI, NEGOZI } from '@/lib/dati';
 import { PRODOTTI, euro } from '@/lib/catalogo';
 import USCITI from '@/data/prodotti-usciti.json';
 import { useApi, Titolo, Vuoto } from './base';
@@ -12,6 +12,7 @@ import Percorso from './Percorso';
 import { fonteDalSubid } from '@/lib/subid';
 import { giorniDelPeriodo } from '@/lib/periodo';
 import SceltaPeriodo, { usePeriodo } from './Periodo';
+import { STORNO } from '@/lib/persone';
 
 // TRAFFICO E TEST FATTI (15/10/2026). I numeri vengono dai conteggi del sito (worker/index.js,
 // tabella eventi_giorno: niente dati personali) e dalle vendite che il Mac scarica ogni mattina
@@ -19,12 +20,17 @@ import SceltaPeriodo, { usePeriodo } from './Periodo';
 type Riga = { giorno: string; tipo: string; chiave: string; n: number };
 type Vendita = { id: string; rete: string; negozio: string; data: string; importo: number; commissione: number; stato: string; subid: string };
 type ClicRete = { rete: string; negozio: string; clic: number; vendite: number; commissione: number };
-type Dati = { da: string; a?: string; giorni: number; chiave?: string; righe: Riga[]; vendite: Vendita[]; clicReti?: ClicRete[] };
+// ⚠️ SOLO LE PERSONE (20/12/2026, Federico: «sono contati i click dei robot, toglili da tutti i dati»): le righe arrivano dal
+// Worker già senza robot e senza conteggi da fuori Italia (src/lib/persone.js); quelli stanno in `esclusi`, che si mostrano
+// a parte (Esclusi, qui sotto) e non si sommano mai. Le righe STORNO tolgono dai totali dei test e dei clic di prima del
+// 21/12 i robot riconosciuti dal telefono: valgono nelle somme e nelle colonne, non nelle classifiche (perChiave le salta).
+type Esclusi = { robot: Record<string, number>; fuori: Record<string, number>; perche: Record<string, number>; paesi: Record<string, number>; storico: Record<string, number> };
+type Dati = { da: string; a?: string; giorni: number; chiave?: string; righe: Riga[]; esclusi?: Esclusi; soloPersoneDal?: string; vendite: Vendita[]; clicReti?: ClicRete[] };
 
 const somma = (r: Riga[], tipo: string) => r.filter((x) => x.tipo === tipo).reduce((s, x) => s + x.n, 0);
 const perChiave = (r: Riga[], tipo: string) => {
   const o: Record<string, number> = {};
-  r.filter((x) => x.tipo === tipo).forEach((x) => (o[x.chiave] = (o[x.chiave] || 0) + x.n));
+  r.filter((x) => x.tipo === tipo && x.chiave !== STORNO).forEach((x) => (o[x.chiave] = (o[x.chiave] || 0) + x.n));
   return Object.entries(o).sort((a, b) => b[1] - a[1]);
 };
 
@@ -47,6 +53,18 @@ function Tabella({ titolo, righe, nome, colonna = 'Clic', link }: { titolo: stri
 // il nome dal catalogo di oggi o dall'archivio dei prodotti usciti; la pagina è /catalogo/<indirizzo> (le uscite rinviano)
 const USCITI_ID = (USCITI as { usciti: Record<string, { brand?: string; name?: string; slug?: string }> }).usciti;
 const prodottoDi = (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? { nome: `${p.brand} · ${p.name}`, slug: p.slug } : USCITI_ID[id] ? { nome: `${USCITI_ID[id].brand} · ${USCITI_ID[id].name} (non più in catalogo)`, slug: USCITI_ID[id].slug } : null; };
+
+// I CLIC DELLE PERSONE PER NEGOZIO E PER RETE (20/12/2026), da mettere accanto a quelli che contano le reti. Le reti scrivono
+// il negozio a modo loro («Liki 24 IT», «Top Farmacia IT»), noi col nome di src/data/negozi.json («Liki24», «Top Farmacia»):
+// si confrontano senza spazi, maiuscole e la sigla «IT» in fondo. La rete di un negozio è quella di negozi.json.
+const nomeNegozio = (s: string) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/it$/, '');
+function personeDelNegozio(nostri: [string, number][], negozio: string) {
+  const k = nomeNegozio(negozio);
+  return nostri.filter(([m]) => { const x = nomeNegozio(m); return x === k || (x.length >= 5 && k.startsWith(x)); }).reduce((t, [, n]) => t + n, 0);
+}
+function personeDellaRete(nostri: [string, number][], rete: string) {
+  return nostri.filter(([m]) => NEGOZI.negozi.find((x) => nomeNegozio(x.nome) === nomeNegozio(m))?.rete === rete).reduce((t, [, n]) => t + n, 0);
+}
 
 // le famiglie delle fonti (src/components/Arrivi.tsx, worker FONTI)
 const IA = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia']);
@@ -82,6 +100,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
       <div className="pila" style={{ ['--gap' as string]: '24px' }}>
         <Titolo sotto="Quanti test partono e quanti arrivano al risultato, per percorso, quanto durano e quali biotipi escono, e gli errori che qualcuno ha visto sulle pagine. Se il tempo medio si allontana dal «circa» del sito, si corregge in Domande › Percorsi › Minuti. Le risposte non lasciano il telefono di chi fa il test: qui ci sono solo i conteggi.">Test fatti</Titolo>
         {scelta}
+        <NotaSoloPersone dati={giusti} cosa="test" />
         {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
         <div className="adm-numeri">
           <div><span className="piccolo">Test iniziati</span><b>{somma(r, 'test_inizio')}</b></div>
@@ -112,6 +131,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
           ? 'Chi arriva dalle risposte degli assistenti (ChatGPT, Perplexity, Gemini, Claude…), le pagine che aprono, e i robot delle IA che leggono il sito e chiamano il server MCP. Conteggi senza dati personali.'
           : 'Chi arriva dai motori di ricerca e come va Skinmatch su Google: impressioni, clic, posizioni e pagine, in diretta da Search Console.'}>{vista === 'ia' ? 'Ricerche IA' : 'Traffico e ricerche organiche'}</Titolo>
         {scelta}
+        <NotaSoloPersone dati={giusti} cosa={vista} />
         {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
         <div className="adm-numeri">
           <div><span className="piccolo">{vista === 'ia' ? 'Visite dalle IA' : 'Visite dai motori'}</span><b>{tot}</b><span className="piccolo">{arriviV ? `${Math.round((tot / arriviV) * 100)}% delle visite` : '—'}</span></div>
@@ -131,6 +151,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
   const stati: Record<string, { n: number; c: number }> = {};
   vendite.forEach((v) => { const k = /approv|confirm|accett|paid|pagat/i.test(v.stato) ? 'confermate' : /rifiut|declin|reject|annull|cancel/i.test(v.stato) ? 'rifiutate' : 'in attesa'; const x = (stati[k] ||= { n: 0, c: 0 }); x.n++; x.c += v.commissione || 0; });
   const arrivi = somma(r, 'arrivo'), clic = somma(r, 'clic');
+  const nostriNegozi = perChiave(r, 'clic_negozio');
   const fonti = perChiave(r, 'arrivo');
   const daIa = fonti.filter(([k]) => IA.has(k)).reduce((t, [, n]) => t + n, 0);
   const daMotori = fonti.filter(([k]) => MOTORI.has(k)).reduce((t, [, n]) => t + n, 0);
@@ -146,6 +167,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
     <div className="pila" style={{ ['--gap' as string]: '24px' }}>
       <Titolo sotto="Chi arriva e da dove (anche dalle IA), cosa clicca verso i negozi e quanto rendono le vendite. I conteggi li fa il sito, senza dati personali; le vendite arrivano ogni mattina dalle reti di affiliazione; Google arriva in diretta da Search Console; PostHog si aggiunge quando è collegato.">Panoramica</Titolo>
       {scelta}
+      <NotaSoloPersone dati={giusti} cosa="tutto" />
       {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
       {/* ci vedono → arrivano → comprano, con le cinque linguette (24/11/2026): vedi Percorso.tsx */}
       {giusti && <Percorso righe={r} vendite={vendite} per={per} />}
@@ -205,16 +227,23 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
       </section>
 
       <section className="pila" style={{ ['--gap' as string]: '12px' }}>
-        <h2 className="titolo-2">Clic contati dalle reti</h2>
+        <h2 className="titolo-2">Clic contati dalle reti, robot compresi</h2>
         {/* ⚠️ 4/12/2026: i clic che contano le reti stesse (clic_reti), accanto ai nostri («Negozi» qui sopra). Se le reti
-            ne contano molti di più dei nostri, sono robot che aprono i link; se ne contano meno, link senza tracciamento. */}
-        {!(giusti?.clicReti || []).length ? <Vuoto>Nessun clic contato dalle reti nel periodo. Si leggono ogni mattina da Awin (conto SKINMATCH), TradeTracker (sito 519005) e Adtraction.</Vuoto> : (
-          <>
-            <div className="adm-numeri">{Object.entries((giusti?.clicReti || []).reduce((o: Record<string, number>, x) => { o[x.rete] = (o[x.rete] || 0) + (x.clic || 0); return o; }, {})).map(([k, n]) => <div key={k}><span className="piccolo">{k}</span><b>{n}</b><span className="piccolo">clic contati dalla rete</span></div>)}</div>
-            <div className="adm-tabella"><table><thead><tr><th>Rete</th><th>Negozio</th><th className="num">Clic</th><th className="num">Vendite</th><th className="num">Commissione</th></tr></thead>
-              <tbody>{(giusti?.clicReti || []).map((x) => <tr key={x.rete + x.negozio}><td>{x.rete}</td><td>{x.negozio}</td><td className="num">{x.clic}</td><td className="num">{x.vendite || 0}</td><td className="num">{euro(x.commissione || 0)}</td></tr>)}</tbody></table></div>
-          </>
-        )}
+            ne contano molti di più dei nostri, sono robot che aprono i link; se ne contano meno, link senza tracciamento.
+            ⚠️ 20/12/2026 (Federico: «toglili da tutti i dati»): le reti non dicono chi clicca né da dove, e dentro ci sono i
+            robot che aprono i link delle pagine. Il numero grande è quello delle persone, contato da noi (dall'Italia, robot
+            esclusi) per i negozi di quella rete; quello delle reti resta accanto, per confronto, e non entra in nessun totale. */}
+        {!(giusti?.clicReti || []).length ? <Vuoto>Nessun clic contato dalle reti nel periodo. Si leggono ogni mattina da Awin (conto SKINMATCH), TradeTracker (sito 519005) e Adtraction.</Vuoto> : (() => {
+          const reti = Object.entries((giusti?.clicReti || []).reduce((o: Record<string, number>, x) => { o[x.rete] = (o[x.rete] || 0) + (x.clic || 0); return o; }, {}));
+          return (
+            <>
+              <div className="adm-numeri">{reti.map(([k, n]) => { const p = personeDellaRete(nostriNegozi, k); return <div key={k}><span className="piccolo">{k} · persone</span><b>{p}</b><span className="piccolo">la rete ne conta {n}{n > p ? `: ${n - p} sono robot o clic non nostri` : ''}</span></div>; })}</div>
+              <div className="adm-tabella"><table><thead><tr><th>Rete</th><th>Negozio</th><th className="num">Persone</th><th className="num">Clic della rete</th><th className="num">Vendite</th><th className="num">Commissione</th></tr></thead>
+                <tbody>{(giusti?.clicReti || []).map((x) => <tr key={x.rete + x.negozio}><td>{x.rete}</td><td>{x.negozio}</td><td className="num">{personeDelNegozio(nostriNegozi, x.negozio)}</td><td className="num">{x.clic}</td><td className="num">{x.vendite || 0}</td><td className="num">{euro(x.commissione || 0)}</td></tr>)}</tbody></table></div>
+              <p className="piccolo" style={{ margin: 0 }}>Persone = i clic verso quel negozio che contiamo noi dal sito, solo dall&apos;Italia e senza robot. Le reti contano ogni apertura del link, anche dei programmi che leggono le pagine: quel numero serve solo per confronto e non entra in nessun totale.</p>
+            </>
+          );
+        })()}
       </section>
 
       <section className="pila" style={{ ['--gap' as string]: '12px' }}>
@@ -228,6 +257,58 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
           </>
         )}
       </section>
+
+      {/* gli esclusi, a parte e mai sommati (20/12/2026) */}
+      <Esclusi dati={giusti} />
     </div>
+  );
+}
+
+// ── FUORI DAL CONTO: ROBOT E CONTEGGI DA FUORI ITALIA (20/12/2026) ──────────────────────────────────────────────────
+// Federico: «toglili da tutti i dati, metti solo quelli riconoscibili come persone come su agoranomos». Come su Agoranomos,
+// gli esclusi non spariscono: si dicono qui, in una riga loro, e non si sommano a niente. La regola sta in src/lib/persone.js.
+const NOMI_EVENTO: Record<string, string> = { arrivo: 'visite', test_inizio: 'test iniziati', test_fine: 'test finiti', clic: 'clic verso i negozi', proposti: 'routine proposte', ricerca: 'ricerche nel catalogo', guasto: 'errori nelle pagine' };
+const NOMI_PERCHE: Record<string, string> = { nome: 'dal nome del programma', browser: 'dal browser (programma automatico)', verificato: 'da Cloudflare (robot verificato)', punteggio: 'dal punteggio di Cloudflare', vuoto: 'senza nome del programma' };
+const giornoIt = (g?: string) => (g ? new Date(`${g}T12:00:00Z`).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }) : '');
+const elenco = (o: Record<string, number>, nomi: Record<string, string>) => Object.entries(o).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${nomi[k] || k}`).join(' · ');
+
+/** Le parole sul conto «solo persone»: da quando vale e cosa resta, nello storico, di quello che non si poteva sapere. */
+export function NotaSoloPersone({ dati, cosa }: { dati: Dati | null; cosa: 'tutto' | 'test' | 'ia' | 'ricerca' }) {
+  if (!dati?.soloPersoneDal) return null;
+  const dal = dati.soloPersoneDal, prima = dati.da < dal;
+  const st = dati.esclusi?.storico || {};
+  const testStorico = (st.test_inizio || 0) + (st.test_fine || 0);
+  return (
+    <p className="piccolo" style={{ margin: 0 }}>
+      Solo persone dall&apos;Italia: robot e conteggi da fuori Italia non entrano in nessun numero{cosa === 'tutto' ? ' (sono qui sotto, a parte)' : ' (sono in Panoramica, «Fuori dal conto»)'}.
+      {prima && <> Il conto «solo persone» vale dal {giornoIt(dal)}: prima il sito non guardava né il paese né il programma, e dallo storico escono solo i robot che il browser aveva già riconosciuto{(st.arrivo || testStorico) ? ` (${elenco({ arrivo: st.arrivo || 0, test_inizio: st.test_inizio || 0, test_fine: st.test_fine || 0, clic: st.clic || 0 }, NOMI_EVENTO)} in questo periodo)` : ''}.</>}
+      {prima && (cosa === 'tutto' || cosa === 'test') && testStorico > 0 && <> I totali dei test li tolgono già; percorsi, biotipi, tempi e risposte di quei giorni li contano ancora, perché non si sa quali fossero.</>}
+      {prima && cosa === 'ricerca' && <> Le ricerche nel catalogo di prima del {giornoIt(dal)} possono contenere anche prove automatiche.</>}
+    </p>
+  );
+}
+
+function Esclusi({ dati }: { dati: Dati | null }) {
+  const e = dati?.esclusi;
+  if (!e) return null;
+  const robot = Object.values(e.robot).reduce((t, n) => t + n, 0), fuori = Object.values(e.fuori).reduce((t, n) => t + n, 0);
+  const paesi = Object.entries(e.paesi).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return (
+    <section className="pila" style={{ ['--gap' as string]: '12px' }}>
+      <h2 className="titolo-2">Fuori dal conto: robot e conteggi da fuori Italia</h2>
+      <NotaSoloPersone dati={dati} cosa="tutto" />
+      <div className="adm-numeri">
+        <div><span className="piccolo">Visite di robot</span><b>{e.robot.arrivo || 0}</b><span className="piccolo">non sono persone</span></div>
+        <div><span className="piccolo">Clic di robot</span><b>{e.robot.clic || 0}</b><span className="piccolo">verso i negozi</span></div>
+        <div><span className="piccolo">Test di robot</span><b>{e.robot.test_inizio || 0}</b><span className="piccolo">{e.robot.test_fine || 0} arrivati al risultato</span></div>
+        <div><span className="piccolo">Visite da fuori Italia</span><b>{e.fuori.arrivo || 0}</b><span className="piccolo">{paesi.length ? paesi.map(([k, n]) => `${k} ${n}`).join(' · ') : 'nessun paese'}</span></div>
+        <div><span className="piccolo">Clic da fuori Italia</span><b>{e.fuori.clic || 0}</b><span className="piccolo">verso i negozi</span></div>
+      </div>
+      <p className="piccolo" style={{ margin: 0 }}>
+        {robot ? <>Robot, tutti i passaggi ({robot}): {elenco(e.robot, NOMI_EVENTO)}. Riconosciuti {elenco(e.perche, NOMI_PERCHE)}. </> : 'Nessun robot nel periodo. '}
+        {fuori ? <>Da fuori Italia, tutti i passaggi ({fuori}): {elenco(e.fuori, NOMI_EVENTO)}.</> : 'Nessun conteggio da fuori Italia nel periodo.'}
+        {' '}Il paese sconosciuto resta fra le persone: non si sa, non si butta.
+      </p>
+    </section>
   );
 }

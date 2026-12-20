@@ -31,7 +31,12 @@ export function risposteDaContare(risposte: Record<string, unknown>): string[] {
 
 export function segna(ev: Evento) {
   try {
-    const corpo = JSON.stringify(ev);
+    // ⚠️ SOLO LE PERSONE (20/12/2026, Federico: «metti solo quelli riconoscibili come persone»): se il telefono ha riconosciuto
+    // la visita come un programma automatico (src/lib/arrivo.ts, famiglia «robot», anche da navigator.webdriver che il Worker
+    // non vede), ogni conteggio lo dice, e il Worker lo mette fra i robot esclusi invece che fra le persone (src/lib/persone.js).
+    let robot = false;
+    try { robot = sessionStorage.getItem('sm-arrivo') === 'robot'; } catch { /* niente */ }
+    const corpo = JSON.stringify(robot ? { ...ev, f: 'robot' } : ev);
     if (navigator.sendBeacon) navigator.sendBeacon('/api/evento', new Blob([corpo], { type: 'application/json' }));
     else fetch('/api/evento', { method: 'POST', body: corpo, keepalive: true, headers: { 'content-type': 'application/json' } });
   } catch {

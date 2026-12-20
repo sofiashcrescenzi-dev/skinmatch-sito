@@ -53,14 +53,16 @@ const ALTRI = [
   { k: 'passaparola', nome: 'Link passati fra persone (WhatsApp, Telegram, copiato, email)', famiglie: ['whatsapp', 'telegram', 'condiviso', 'email'], colore: 'var(--grigio)' },
   { k: 'avvisi', nome: 'I nostri promemoria e avvisi', famiglie: ['avviso'], colore: 'var(--f2)' },
   { k: 'altro', nome: 'Altro (Facebook, Pinterest, LinkedIn, altri siti)', famiglie: ['facebook', 'threads', 'pinterest', 'link_in_bio', 'linkedin', 'snapchat', 'altro_sito'], colore: 'var(--riga)' },
-  { k: 'robot', nome: 'Programmi automatici', famiglie: ['robot'], colore: 'var(--riga)' },
+  // ⚠️ niente più riga «Programmi automatici» (20/12/2026, Federico: «sono contati i click dei robot, toglili da tutti i dati»):
+  // aveva arrivi, test, clic e vendite stimati come una fonte qualsiasi. I robot e i conteggi da fuori Italia arrivano già
+  // tolti dalle righe (src/lib/persone.js) e si vedono solo in Traffico › «Fuori dal conto», mai sommati.
 ];
-const NOME_FAMIGLIA: Record<string, string> = { diretto: 'Diretto', app_installata: 'Schermata Home', whatsapp: 'WhatsApp', telegram: 'Telegram', condiviso: 'Copiato o condiviso dal telefono', email: 'Email', avviso: 'Nostri promemoria', linkedin: 'LinkedIn', snapchat: 'Snapchat', robot: 'Programmi automatici' };
+const NOME_FAMIGLIA: Record<string, string> = { diretto: 'Diretto', app_installata: 'Schermata Home', whatsapp: 'WhatsApp', telegram: 'Telegram', condiviso: 'Copiato o condiviso dal telefono', email: 'Email', avviso: 'Nostri promemoria', linkedin: 'LinkedIn', snapchat: 'Snapchat' };
 // la tabella per fonte: nome corto e iconcina (la spiegazione lunga sta nel title e nella riga sotto la tabella)
 const CORTO: Record<string, [string, NomeIcona]> = {
   ricerca: ['Google', 'cerca'], tiktok: ['TikTok', 'fotocamera'], youtube: ['YouTube', 'occhio'], instagram: ['Instagram', 'cuore'], ia: ['IA', 'stella'],
   diretto: ['Diretto', 'avanti'], app: ['Schermata Home', 'telefono'], passaparola: ['Passaparola', 'messaggio'], avvisi: ['Promemoria', 'campanella'],
-  altro: ['Altro', 'esterno'], robot: ['Robot', 'chiave'],
+  altro: ['Altro', 'esterno'],
 };
 const TUTTE = [...LINGUETTE, ...ALTRI];
 const linguettaDi = (famiglia: string) => TUTTE.find((l) => l.famiglie.includes(famiglia))?.k || 'altro';
@@ -164,7 +166,7 @@ export default function Percorso({ righe, vendite, per }: { righe: Riga[]; vendi
   for (const r of righe) if (r.tipo === 'arrivo') perFamiglia[r.chiave] = (perFamiglia[r.chiave] || 0) + r.n;
   const dirHome = righe.filter((r) => r.tipo === 'arrivo_pagina' && r.chiave === 'diretto:home').reduce((t, r) => t + r.n, 0);
   const dirTutto = perFamiglia.diretto || 0;
-  const NUOVE = ['app_installata', 'whatsapp', 'telegram', 'condiviso', 'email', 'avviso', 'linkedin', 'snapchat', 'robot'];
+  const NUOVE = ['app_installata', 'whatsapp', 'telegram', 'condiviso', 'email', 'avviso', 'linkedin', 'snapchat'];
   const classificati = NUOVE.reduce((t, f) => t + (perFamiglia[f] || 0), 0);
 
   return (
@@ -200,7 +202,7 @@ export default function Percorso({ righe, vendite, per }: { righe: Riga[]; vendi
         <ol className="prc-passi">
           <Passo n={1} titolo="Ci vedono" valore={n(vedeTotale)} sotto={senzaNumero.length ? `senza numero: ${senzaNumero.join(', ')}` : 'Google, social e IA'} />
           <Freccia q={senzaNumero.length ? null : pct(totArrivi, vedeTotale)} />
-          <Passo n={2} titolo="Arrivano" valore={n(totArrivi)} sotto="visite, non persone: senza cookie chi torna conta due volte" />
+          <Passo n={2} titolo="Arrivano" valore={n(totArrivi)} sotto="visite di persone dall'Italia, robot esclusi: senza cookie chi torna conta due volte" />
           <Freccia q={pct(testIniziati, totArrivi)} />
           <Passo n={3} titolo="Fanno il test" valore={n(testIniziati)} sotto={`${n(testFiniti)} arrivano al risultato (${pc(pct(testFiniti, testIniziati))})${biotipiUsciti[0] ? ` · più uscito: ${nomeBiotipo(biotipiUsciti[0][0])}` : ''}`} />
           <Freccia q={pct(totClic, totArrivi)} />
@@ -230,7 +232,7 @@ export default function Percorso({ righe, vendite, per }: { righe: Riga[]; vendi
         <h3 className="titolo-3">Il diretto, scomposto</h3>
         <p className="piccolo" style={{ margin: 0 }}>
           «Diretto» è chi arriva senza dire da dove: il {pc(pct(dirTutto, totArrivi))} delle visite di questo periodo ({n(dirTutto)} su {n(totArrivi)}).
-          Dal 6/12 i link che mandiamo noi (promemoria, risultati condivisi, bio), i browser dentro le app, il sito aperto dalla schermata Home e i programmi automatici hanno la loro riga: {n(classificati)} visite classificate in questo periodo.
+          Dal 6/12 i link che mandiamo noi (promemoria, risultati condivisi, bio), i browser dentro le app e il sito aperto dalla schermata Home hanno la loro riga: {n(classificati)} visite classificate in questo periodo. I programmi automatici non sono visite: stanno fuori dal conto.
           Le visite di prima non si possono riclassificare.
         </p>
         <Barre righe={['diretto', ...NUOVE].map((f) => ({ k: f, nome: NOME_FAMIGLIA[f] || f, valore: perFamiglia[f] || 0, colore: f === 'diretto' ? 'var(--f1)' : 'var(--cacao)' })).filter((r) => r.valore > 0)} vuoto="Nessuna visita nel periodo." />

@@ -19,6 +19,7 @@ import { salone, discussionePubblica, sitemapSalone } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import { rimandoLink, rimandoUltimoVideo } from './card.js';
+import { chiMandaRichiesta, soloPersone, SOLO_PERSONE_DAL } from '../src/lib/persone.js';
 import test from '../src/data/test.json';
 import postSocial from '../src/data/social-post.json';
 import biotipi from '../src/data/biotipi.json';
@@ -339,6 +340,16 @@ async function evento(req, env) {
   if (e.e === 'arrivo' && FONTI.has(e.f)) righe.push(['arrivo', e.f], ['arrivo_pagina', `${e.f}:${SEZIONI.has(e.pg) ? e.pg : 'altro'}`]);
   if (!righe.length) return new Response(null, { status: 400 });
   const st = env.DB.prepare('INSERT INTO eventi_giorno (giorno, tipo, chiave, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (giorno, tipo, chiave) DO UPDATE SET n = n + 1');
+  // ⚠️ SOLO LE PERSONE (20/12/2026, Federico: «sono contati i click dei robot, toglili da tutti i dati, metti solo quelli
+  // riconoscibili come persone come su agoranomos»). Un robot (user agent, robot verificato da Cloudflare, o riconosciuto dal
+  // telefono) o un conteggio da fuori Italia non entra in nessun numero delle persone: diventa una riga sola a parte,
+  // robot_escluso «evento|motivo» o fuori_escluso «evento|paese», che l'admin mostra separata e non somma mai. La regola,
+  // una per tutto il sito, sta in src/lib/persone.js; lo user agent e il paese non si salvano.
+  const chi = chiMandaRichiesta(req, e.f);
+  if (!chi.persona) {
+    await st.bind(g, chi.robot ? 'robot_escluso' : 'fuori_escluso', `${e.e}|${chi.robot || chi.fuori}`).run();
+    return new Response(null, { status: 204 });
+  }
   await env.DB.batch(righe.filter(([, k]) => k).map(([t, k]) => st.bind(g, t, k)));
   return new Response(null, { status: 204 });
 }
@@ -623,13 +634,16 @@ async function admin(req, env, url, email, ctx) {
     const per = periodoAdmin(q);
     if (per.errore) return json({ errore: per.errore }, 400);
     const { giorni, da, a } = per;
-    const righe = await tutti('SELECT giorno, tipo, chiave, n FROM eventi_giorno WHERE giorno >= ?1 AND giorno <= ?2 ORDER BY giorno', da, a);
+    // ⚠️ SOLO LE PERSONE (20/12/2026): i robot e i conteggi da fuori Italia escono dalle righe e tornano a parte, negli
+    // esclusi, che l'admin mostra in una riga sua e non somma mai (src/lib/persone.js, soloPersone). Lo storico di prima
+    // del 21/12 si pulisce dove dice da sé che era un robot (la famiglia «robot» del telefono); il resto non si può sapere.
+    const { righe, esclusi } = soloPersone(await tutti('SELECT giorno, tipo, chiave, n FROM eventi_giorno WHERE giorno >= ?1 AND giorno <= ?2 ORDER BY giorno', da, a));
     // `data` delle vendite è AAAA-MM-GG (scripts/admin/vendite.py), ma substr tiene anche una data con l'ora
     const vendite = await tutti('SELECT id, rete, negozio, data, importo, commissione, stato, subid FROM vendite WHERE data >= ?1 AND substr(data, 1, 10) <= ?2 ORDER BY data DESC LIMIT 200', da, a);
     // ⚠️ I CLIC CONTATI DALLE RETI (4/12/2026, il PO: «sì, nell'admin di Skinmatch»): clic_reti, scritta ogni mattina da
     // scripts/admin/vendite.py (Awin, TradeTracker, Adtraction). Prima del primo giro la tabella può non esserci: [].
     const clicReti = await tutti('SELECT rete, negozio, SUM(clic) AS clic, SUM(vendite) AS vendite, SUM(commissione) AS commissione FROM clic_reti WHERE giorno >= ?1 AND giorno <= ?2 GROUP BY rete, negozio ORDER BY clic DESC LIMIT 100', da, a).catch(() => []);
-    return json({ da, a, giorni, chiave: per.chiave, righe, vendite, clicReti });
+    return json({ da, a, giorni, chiave: per.chiave, righe, esclusi, soloPersoneDal: SOLO_PERSONE_DAL, vendite, clicReti });
   }
 
   if (via === 'documento') {

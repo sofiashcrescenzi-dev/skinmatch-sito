@@ -7,6 +7,11 @@
 // promemoria, link dei post): una o due lettere, mai un identificativo di persona. Arrivi.tsx lo legge e lo toglie dalla
 // barra subito, così non finisce nei link che la persona poi copia e non crea indirizzi doppi per Google (il canonical
 // delle pagine è già pulito). I valori nuovi si aggiungono, non si cambiano: i link già mandati li usano.
+//
+// I PROGRAMMI AUTOMATICI che eseguono JavaScript (controlli di disponibilità, anteprime, prove di velocità): dal 20/12/2026
+// la regola è una sola, in src/lib/persone.js, la stessa con cui il Worker tiene i robot fuori dai conteggi delle persone.
+import { ROBOT_UA as ROBOT } from './persone.js';
+
 export const DA: Record<string, string> = {
   wa: 'whatsapp', tg: 'telegram', fb: 'facebook', em: 'email', cp: 'condiviso', sh: 'condiviso',
   pe: 'avviso', pt: 'avviso', wv: 'link_in_bio',
@@ -41,8 +46,6 @@ const APP: [RegExp, string][] = [
   [/Snapchat/i, 'snapchat'],
   [/Telegram/i, 'telegram'],
 ];
-// programmi automatici che eseguono JavaScript: controlli di disponibilità, anteprime, prove di velocità
-const ROBOT = /(?:^|[^a-z])bot(?:[^a-z]|$)|[a-z]bot\/|crawl|spider|headless|lighthouse|pagespeed|gtmetrix|uptime|slurp|puppeteer|playwright|phantomjs|python-requests|curl\/|wget/i;
 
 const HOST: [RegExp, string][] = [
   [/(^|\.)(chatgpt\.com|chat\.openai\.com|openai\.com)$/, 'chatgpt'],
