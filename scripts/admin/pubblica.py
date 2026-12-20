@@ -266,11 +266,11 @@ def pubblica(coda, ids):
         if run('git', 'rev-list', '--count', '@{u}..HEAD', ok=False).stdout.strip() not in ('', '0'):
             run('git', 'pull', '--rebase', '--quiet')
             run('git', 'push', '--quiet')
-        # 20/12/2026: il piano gratuito dei Workers accetta 20.000 file per versione. public/.assetsignore esclude le copie
-        # «__next._full.txt» che il browser non chiede mai; qui ci si assicura che sia anche in out/ (Next copia public).
-        ign = Path(REPO) / 'out' / '.assetsignore'
-        if not ign.exists() or '__next._full.txt' not in ign.read_text():
-            ign.write_text('__next._full.txt\n')
+        # 20/12/2026: l'account Cloudflare di Skinmatch è su Workers Paid (100.000 file per versione), come gli altri siti:
+        # niente resta fuori. Sopra i 95.000 file lo si dice nell'esito, prima che il deploy si fermi.
+        nfile = sum(1 for f in (Path(REPO) / 'out').rglob('*') if f.is_file())
+        if nfile > 95000:
+            avvisi.append(f'DA CONTROLLARE {nfile} file statici: il tetto dei Workers è 100.000 per versione')
         run('npx', 'wrangler', 'deploy')
         run('node', 'scripts/indexnow-ping.js', ok=False)
         prova = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}', 'https://skinmatch.it/'], capture_output=True, text=True).stdout

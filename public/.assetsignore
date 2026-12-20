@@ -1,5 +1,0 @@
-# File che Cloudflare non deve caricare (20/12/2026).
-# Il piano gratuito dei Workers accetta al massimo 20.000 file per versione; il 20/12 il sito ne aveva 20.684.
-# «__next._full.txt» è la copia identica di «<pagina>.txt» (una per pagina, ~2.400): Next la scrive per il server,
-# ma il router del browser in output: export non la chiede mai (chiede _tree, _index e i segmenti).
-__next._full.txt
