@@ -58,3 +58,7 @@ scripts/social/video/**/.hyperframes/
 scripts/social/video/**/renders/
 scripts/social/video/**/video.mp4
 scripts/social/video/*.mp4
+
+# copertine generate da scripts/social/carica-wavly.py: non vanno nel repository e non devono fermare pubblica.py (20/12/2026)
+scripts/social/video/**/wavly-copertina.jpg
+scripts/social/video/**/wavly-mini.jpg
