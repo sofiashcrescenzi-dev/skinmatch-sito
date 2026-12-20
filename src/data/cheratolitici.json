@@ -1,0 +1,29 @@
+{
+ "_nota": "I prodotti cheratolitici per la psoriasi (scelta 30 del PO, 20/12/2026), scelti da scripts/catalogo/cheratolitici.py. Il test li usa solo se Sofia li ha approvati in admin › Revisioni (prodotti:cheratolitici-psoriasi).",
+ "psoriasica": [
+  {
+   "id": "lk-713864",
+   "marca": "Sebamed",
+   "nome": "Lozione acuta Urea 10% senza profumo",
+   "perche": "urea al 10%"
+  },
+  {
+   "id": "lk-511682",
+   "marca": "Eucerin",
+   "nome": "Repair Plus",
+   "perche": "urea al 10%"
+  },
+  {
+   "id": "lk-935408",
+   "marca": "BioNike",
+   "nome": "Proxera Esfoliante",
+   "perche": "urea al 40%"
+  },
+  {
+   "id": "lk-946244",
+   "marca": "SVR",
+   "nome": "Xérial",
+   "perche": "urea al 15%"
+  }
+ ]
+}

@@ -583,7 +583,8 @@ def nome_pulito(titolo, marca):
     # i pezzi solo dopo la virgola o la «x»: «Heliocare 360 Capsule, 30 capsule» resta «360 Capsule»
     t = re.sub(r'(?:,|\bx)\s*\d+\s*(pz|pezzi|capsule|compresse|fiale|bustine|cps|cpr)\b', ' ', t, flags=re.I)
     t = re.sub(r'\s*[|,]\s*', ', ', t)
-    t = re.sub(r'(,\s*)+', ', ', t).strip(' ,.-|')
+    # il «+» di Dr.Jart+ resta appeso quando si toglie la marca («+ Pore Remedy», 20/12/2026)
+    t = re.sub(r'(,\s*)+', ', ', t).strip(' ,.-|+')
     t = re.sub(r'\s+', ' ', t)
     # lo stesso pezzo ripetuto dopo la virgola, e le parole rimaste appese in fondo («… da», «… x»)
     pezzi = []

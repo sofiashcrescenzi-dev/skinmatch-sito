@@ -15,6 +15,7 @@ import negozi from '@/data/negozi.json';
 import nozioni from '@/data/nozioni.json';
 import chisiamo from '@/data/chisiamo.json';
 import revisioni from '@/data/revisioni.json';
+import cheratolitici from '@/data/cheratolitici.json';
 import { acceso } from './interruttori';
 
 export type Area = 'pelle' | 'cute' | 'integrazione';
@@ -324,6 +325,14 @@ export const CHI_SIAMO = chisiamo as unknown as { pubblica: boolean; persone: Me
 export type Revisione = { chi: string; data: string };
 export const REVISIONI = (revisioni as unknown as { revisioni: Record<string, Revisione> }).revisioni;
 export const revisione = (chiave: string): Revisione | null => REVISIONI[chiave] || null;
+// ⚠️ I CHERATOLITICI DELLA PSORIASI (20/12/2026, scelta 30 del PO, chiesti da Sofia): l'elenco di
+// scripts/catalogo/cheratolitici.py. Il test lo usa solo se l'approvazione di Sofia è ancora valida (chiave
+// «prodotti:cheratolitici-psoriasi»; lo stesso testo lo calcola scripts/admin/pubblica.py, contenuti()).
+export type Cheratolitico = { id: string; marca: string; nome: string; perche: string };
+export const CHERATOLITICI = (cheratolitici as unknown as { psoriasica: Cheratolitico[] }).psoriasica || [];
+export const CHIAVE_CHERATOLITICI = 'prodotti:cheratolitici-psoriasi';
+export const contenutoCheratolitici = (l: Cheratolitico[] = CHERATOLITICI) => l.map((x) => `${x.marca} · ${x.nome} · ${x.perche}`).join('\n');
+export const cheratoliticiApprovati = (): Set<string> => (REVISIONI[CHIAVE_CHERATOLITICI] ? new Set(CHERATOLITICI.map((x) => x.id)) : new Set());
 export const dataLunga = (d: string) => new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 
 // IL CONTENUTO CHE SI APPROVA (7/11/2026): il testo che Sofia ha letto. Lo stesso calcolo è in scripts/admin/pubblica.py

@@ -14,7 +14,7 @@
 //    molto reattiva o un limite «solo delicati» solo quelli per pelli sensibili; poi la
 //    compatibilità 0-100 (alta da 70, media da 50) sceglie la top e l'alternativa che costa meno (scegli).
 
-import { TEST, BIOTIPI, type Area, type Biotipo, type Condizione, type Domanda, type Limite, type Passaggio, type Percorso, type Test, type Valore } from './dati';
+import { TEST, BIOTIPI, cheratoliticiApprovati, type Area, type Biotipo, type Condizione, type Domanda, type Limite, type Passaggio, type Percorso, type Test, type Valore } from './dati';
 import { PRODOTTI, rispetta, type Prodotto } from './catalogo';
 import { simili, menoCaro, zonaDi, formaDi } from './simili';
 import { serveA, indicazioneDi, NON_ESISTE, type NonEsiste } from './integratori';
@@ -273,9 +273,15 @@ function percheDi(x: Prodotto, area: Area, b: Bisogni, p: Profilo, biotipo: Biot
   return r;
 }
 
+// ⚠️ I CHERATOLITICI DELLA PSORIASI (20/12/2026, scelta 30 del PO, chiesti da Sofia): con la psoriasi indicata, i prodotti
+// dell'elenco approvato da Sofia (src/data/cheratolitici.json, admin › Revisioni) passano il limite «solo delicati» e
+// valgono 25 punti in più nella crema e nei trattamenti. Senza la sua approvazione l'insieme è vuoto e non cambia niente.
+const CHERATOLITICI_OK = cheratoliticiApprovati();
+
 function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biotipo | null, delicati: boolean, usati: Set<string>): PassaggioScelto | null {
   const genere = p.scelte.genere;
   const re = p.punti.re || 0;
+  const chera = area === 'pelle' && p.limiti.includes('psoriasi') && CHERATOLITICI_OK.size ? CHERATOLITICI_OK : null;
   // ⚠️ IN CATALOGO MA FUORI DAI TEST (4/12/2026, Federico su CRLAB e Laevia: «mettili in catalogo ma per il momento non
   // proporli con i test»): «fuoriTest» viene da decisioni_marche.json (fuori_test), via al_sito.py
   // ⚠️ GLI INTEGRATORI PER BISOGNO (13/12/2026, S6): un passaggio dell'integrazione prende i prodotti che servono al suo
@@ -291,19 +297,19 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     .filter((x) => !['creme', 'attivi'].includes(ps.categoria) || formaDi(x) !== 'detergente')
     .filter((x) => x.gender === 'unisex' || genere === 'altro' || genere === undefined || x.gender === genere)
     .filter((x) => p.scelte.gravidanza !== true || x.pregnancySafe === true)
-    .filter((x) => !(delicati || (area === 'pelle' && re >= 3)) || delicato(x, area))
+    .filter((x) => !(delicati || (area === 'pelle' && re >= 3)) || delicato(x, area) || !!chera?.has(x.id))
     .filter((x) => !(area === 'pelle' && re >= 2) || x.sensitiveSafe !== false)
     // dalla scheda, come nel prototipo: i prodotti forti solo a chi usa già gli attivi; con un limite medico
     // solo i delicati; con la pelle molto reattiva niente profumo
     .filter((x) => !x.scheda || x.scheda.forza < 3 || Number(p.scelte.esperienza ?? 0) >= 2)
-    .filter((x) => !x.scheda || !delicati || x.scheda.forza <= 1)
+    .filter((x) => !x.scheda || !delicati || x.scheda.forza <= 1 || !!chera?.has(x.id))
     .filter((x) => !x.scheda || !(area === 'pelle' && re >= 3) || x.scheda.profumo !== true)
     .filter((x) => area === 'integrazione' || !evitaDi(p).some((k) => x.scheda?.con?.includes(k) || (k === 'profumo' && x.scheda?.profumo === true)));
   const minimo = ps.minimo ?? 40;
   // l'ordine: la compatibilità, ma una scheda senza foto cede il posto a una quasi uguale che ce l'ha
   // (Friday, 15/10: tre riquadri vuoti su sei nel risultato)
   const ordine = (v: { x: Prodotto; c: number }) => v.c - (v.x.image ? 0 : 8);
-  const voti = pool.map((x) => ({ x, c: compatibilita(x, area, ps, b, p, biotipo) }))
+  const voti = pool.map((x) => ({ x, c: Math.min(100, compatibilita(x, area, ps, b, p, biotipo) + (chera?.has(x.id) && ['creme', 'attivi'].includes(ps.categoria) ? 25 : 0)) }))
     .filter((v) => v.c >= minimo)
     .sort((u, v) => ordine(v) - ordine(u) || linkPronto(v.x) - linkPronto(u.x) || u.x.price - v.x.price);
   if (!voti.length) return null;

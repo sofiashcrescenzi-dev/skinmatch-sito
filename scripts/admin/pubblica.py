@@ -106,6 +106,11 @@ def contenuti():
             out[f"consiglio:{b['id']}"] = b['consiglio_medico']
     for a in riv.get('articoli', []):
         out[f"articolo:{a['slug']}"] = '\n'.join([a['titolo'], a['sommario'], a['testo']])
+    # i cheratolitici della psoriasi (20/12/2026, scelta 30): lo stesso testo di contenutoCheratolitici in src/lib/dati.ts
+    ch = DATI / 'cheratolitici.json'
+    lista = json.loads(ch.read_text(encoding='utf-8')).get('psoriasica', []) if ch.exists() else []
+    if lista:
+        out['prodotti:cheratolitici-psoriasi'] = '\n'.join(f"{x['marca']} · {x['nome']} · {x['perche']}" for x in lista)
     return out
 
 

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { BIOTIPI, NOMI_AREA, VERSIONI_METODO, contenutoBiotipo, contenutoMetodo, type Area, type Biotipo } from '@/lib/dati';
+import { BIOTIPI, CHERATOLITICI, CHIAVE_CHERATOLITICI, NOMI_AREA, VERSIONI_METODO, contenutoBiotipo, contenutoCheratolitici, contenutoMetodo, type Area, type Biotipo } from '@/lib/dati';
 import { invia, quando, useApi, Titolo, Vuoto } from './base';
 import { Voce, type Riga } from './VoceRevisione';
 
@@ -97,6 +97,9 @@ export default function Revisioni() {
   const elementi: Elemento[] = [
     { chiave: 'metodo', titolo: 'Il metodo: domande, punti, soglie, limiti e regole dei biotipi', contenuto: contenutoMetodo(VERSIONI_METODO),
       figli: <p className="testo" style={{ fontSize: 15 }}>Il test com’è online: le domande e le regole sono in admin › Domande e admin › Biotipi. Versione del test del {VERSIONI_METODO.test || '—'}, dei biotipi del {VERSIONI_METODO.biotipi || '—'}: se una delle due cambia, la revisione decade.</p> },
+    // i cheratolitici della psoriasi (20/12/2026, scelta 30): il test li usa solo con questa approvazione di Sofia
+    ...(CHERATOLITICI.length ? [{ chiave: CHIAVE_CHERATOLITICI, titolo: 'Psoriasi · i prodotti cheratolitici che il test può consigliare', contenuto: contenutoCheratolitici(), area: 'pelle' as Area,
+      figli: <p className="testo" style={{ fontSize: 15 }}>Nella nota sulla psoriasi chiedevi di aggiungere i cheratolitici. Questi sono i candidati del catalogo, letti dall’elenco degli ingredienti (urea dal 10% in su). Se li approvi, nel test della psoriasi passano davanti agli altri prodotti nella crema e nei trattamenti. Se uno non va, scrivilo nella nota e lo togliamo. Finché non approvi, il test resta com’è.</p> }] : []),
     ...biotipi.filter((b) => !proposte[b.id]?.length).flatMap((b) => [
       { chiave: `biotipo:${b.id}`, titolo: b.titolo, contenuto: contenutoBiotipo(b), area: b.area as Area },
       ...(b.consiglio_medico ? [{ chiave: `consiglio:${b.id}`, titolo: `${b.titolo} · consiglio del medico`, contenuto: b.consiglio_medico, area: b.area as Area }] : []),

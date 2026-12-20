@@ -24,7 +24,7 @@ R = Path(__file__).resolve().parents[2]
 OUT = R / 'feeds-out'
 
 ESCLUSI = [
-    ('trucco', r'fondotinta|foundation|\bmake-?up\b(?!\s*remover)|mascara|rossetto|matita|ombrett|correttore|cipria|blush|bronzer|primer|cushion|\bbb cream\b|\bcc cream\b|skintint|tinted'),  # «Cream Makeup SPF 15 510N» (Beautycos, 16/10)
+    ('trucco', r'fondotinta|foundation|\bmake-?up\b(?!\s*remover)|mascara|rossetto|matita|ombrett|correttore|cipria|blush|bronzer|primer|cushion|\bbb cream\b|\bcc cream\b|\bbb\b|skintint|tinted|fissatore|setting spray|fixing spray'),  # «Fissatore» TIRTIR, «BB Premium Beauty» Dr.Jart+ (20/12/2026)  # «Cream Makeup SPF 15 510N» (Beautycos, 16/10)
     ('tinta e decolorazione', r'\btint[ae]\b|colorazione|colorante|decolorant|nutricolor|nutri color|color touch|\bhenné|henna|ritocco radici'),
     ('corpo', r'\bcorpo\b|\bbody\b|mani\b|piedi|gambe|seno|smagliature|cellulite|intim|vaginal|bagnoschiuma|doccia|deodorant|crema mani|labbra|lip\b|stick labbra|doposole|after ?sun'),
     ('prima infanzia', r'bambin|neonat|baby|b[eéè]b[eéè]|pediatric|lattant|\bkids?\b|pannolin'),
