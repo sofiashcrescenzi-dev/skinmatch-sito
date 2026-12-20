@@ -2459,5 +2459,53 @@
     "larghezza": 1600,
     "altezza": 1067,
     "originale": "media/foto/rivista-pelle-secca-inverno.jpg"
+  },
+  {
+    "nome": "rivista-niacinamide-salicilico-specchio",
+    "alt": "Una ragazza allo specchio si mette qualche goccia di siero sulla guancia",
+    "autore": "Anna Keibalo",
+    "autore_pagina": "https://www.pexels.com/@anna-keibalo-620756389",
+    "pagina": "https://www.pexels.com/photo/beautician-prepares-cosmetics-standing-in-front-of-the-mirror-17891765/",
+    "pexels_id": 17891765,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo niacinamide-o-acido-salicilico-brufoli"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-niacinamide-salicilico-specchio.jpg"
+  },
+  {
+    "nome": "rivista-unghie-naturali",
+    "alt": "Una mano con le unghie corte e naturali, senza smalto, su fondo scuro",
+    "autore": "Kindel Media",
+    "autore_pagina": "https://www.pexels.com/@kindelmedia",
+    "pagina": "https://www.pexels.com/photo/close-up-photo-of-person-s-hand-7298694/",
+    "pexels_id": 7298694,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo unghie-che-si-sfaldano"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-unghie-naturali.jpg"
+  },
+  {
+    "nome": "rivista-pelle-secca-freddo",
+    "alt": "Una ragazza nel cappuccio di pelliccia si stringe la sciarpa al collo, al freddo",
+    "autore": "Tina Gehring",
+    "autore_pagina": "https://www.pexels.com/@tina-gehring-184411757",
+    "pagina": "https://www.pexels.com/photo/beautiful-woman-wearing-hoodie-jacket-in-close-up-photography-11265436/",
+    "pexels_id": 11265436,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo pelle-secca-inverno"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-pelle-secca-freddo.jpg"
   }
 ]
