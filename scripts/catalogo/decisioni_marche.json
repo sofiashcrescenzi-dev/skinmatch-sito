@@ -969,8 +969,8 @@
    "marca": "Biodance",
    "segmento": "K-beauty",
    "proposta": "no",
-   "decisione": "no",
-   "nota": "",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 31: dentro con la quota della selezione, anche nei test dove serve; gli INCI che mancano si completano piano piano",
    "linee": []
   },
   {
@@ -985,8 +985,8 @@
    "marca": "Dr. Jart",
    "segmento": "K-beauty",
    "proposta": "selezione",
-   "decisione": "no",
-   "nota": "fuori (decisione 19, 25/10)",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 31: dentro con la quota della selezione, anche nei test dove serve; gli INCI che mancano si completano piano piano",
    "linee": []
   },
   {
@@ -1091,8 +1091,8 @@
    "marca": "Medicube",
    "segmento": "K-beauty",
    "proposta": "selezione",
-   "decisione": "no",
-   "nota": "fuori (decisione 19, 25/10)",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 31: dentro con la quota della selezione, anche nei test dove serve; gli INCI che mancano si completano piano piano",
    "linee": []
   },
   {
@@ -1159,10 +1159,13 @@
    "segmento": "K-beauty",
    "proposta": "selezione",
    "decisione": "selezione",
-   "nota": "solo i prodotti scelti da Zeno (decisione 19, 25/10); niente solari senza etichetta UE",
+   "nota": "solo i prodotti scelti da Zeno (decisione 19, 25/10); niente solari senza etichetta UE; dal 2024 si chiama Purito Seoul: i due nomi sono la stessa marca (scelta 38 del 20/12/2026)",
    "linee": [
     "Oat-in Calming Gel Cream",
     "Centella Unscented Serum"
+   ],
+   "alias": [
+    "Purito Seoul"
    ]
   },
   {
@@ -1197,8 +1200,8 @@
    "marca": "Some By Mi",
    "segmento": "K-beauty",
    "proposta": "selezione",
-   "decisione": "no",
-   "nota": "fuori (decisione 19, 25/10)",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 31: dentro con la quota della selezione, anche nei test dove serve; gli INCI che mancano si completano piano piano",
    "linee": []
   },
   {
@@ -1215,8 +1218,8 @@
    "marca": "TirTir",
    "segmento": "K-beauty",
    "proposta": "no",
-   "decisione": "no",
-   "nota": "",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 31: dentro con la quota della selezione, anche nei test dove serve; gli INCI che mancano si completano piano piano",
    "linee": []
   },
   {
@@ -2234,6 +2237,65 @@
    "nota": "S7 della strategia sull'integrazione (13/12/2026, sì di Federico): calcio con vitamina D per le ossa (linea Vita Act), solo i prodotti scelti uno per uno in Top Farmacia con la dose verificata; nel test resta spento finché Sofia e Federico non approvano i testi (src/data/interruttori.json)",
    "linee": [],
    "prodotti_uno_per_uno": true
+  },
+  {
+   "marca": "Celimax",
+   "segmento": "K-beauty",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 34: economica e costruita sugli attivi (noni, retinale, Dual Barrier)",
+   "linee": []
+  },
+  {
+   "marca": "K-Secret",
+   "segmento": "K-beauty",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 35: Seoul 1988, retinale e vitamina C a prezzo basso",
+   "linee": []
+  },
+  {
+   "marca": "APLB",
+   "segmento": "K-beauty",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 36: economica e costruita sugli attivi",
+   "linee": []
+  },
+  {
+   "marca": "VT Cosmetics",
+   "segmento": "K-beauty",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 37: Reedle Shot e linea Cica",
+   "linee": [],
+   "alias": [
+    "VT"
+   ]
+  },
+  {
+   "marca": "Atopalm",
+   "segmento": "K-beauty",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 39: creme per la barriera, nate per la pelle atopica",
+   "linee": []
+  },
+  {
+   "marca": "Real Barrier",
+   "segmento": "K-beauty",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 39: creme per la barriera, nate per la pelle atopica",
+   "linee": []
+  },
+  {
+   "marca": "Drunk Elephant",
+   "segmento": "Premium e lusso",
+   "proposta": "selezione",
+   "decisione": "selezione",
+   "nota": "Federico, 20/12/2026, scelta 33: da Sabina Store (commissione 3,5%)",
+   "linee": []
   }
  ],
  "_nota_segmenti_1611": "16/11/2026 (Federico: «i filtri come alta cosmesi: elimina quelli che non servono e riempi quelli che ne hanno»): le marche capelli da farmacia e Acnemy in «Dermocosmesi da farmacia»; Kérastase e Lazartigue in «Premium e lusso»; Olaplex, Moroccanoil e Nioxin in «Professionale da salone»; Kao, Rohto e Hada Labo (giapponesi) in «J-beauty», non più K-beauty; Annemarie Börlind in «Naturale e clean». «vegana»: la marca dichiara vegana tutta la linea (con la fonte e le eccezioni): vale per ogni suo prodotto (al_sito.py)."

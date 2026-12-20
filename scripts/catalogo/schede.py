@@ -58,6 +58,24 @@ def decisioni():
     return {k(x['marca']): x for x in d['marche']}
 
 
+# ⚠️ LA STESSA MARCA SCRITTA IN MODI DIVERSI (20/12/2026, scelte 31-39 del PO): i negozi scrivono «KSECRET», «Realbarrier»,
+# «Tir Tir», «VT» o «Purito SEOUL» (dal 2024 il nome di Purito). Il nome torna quello delle decisioni: prima gli «alias»
+# scritti nella marca in decisioni_marche.json, poi lo stesso nome senza spazi.
+_ALIAS = {}
+
+
+def marca_canonica(marca, dec):
+    c = k(marca)
+    if c in dec:
+        return marca
+    if not _ALIAS:
+        for x in dec.values():
+            for a in x.get('alias') or []:
+                _ALIAS[k(a)] = x['marca']
+            _ALIAS.setdefault(k(x['marca']).replace(' ', ''), x['marca'])
+    return _ALIAS.get(c) or _ALIAS.get(c.replace(' ', '')) or marca
+
+
 DEC_NEGOZI = json.loads((Path(__file__).parent / 'decisioni_negozi.json').read_text())
 PELLE_INT = r'capelli|unghie|pelle|cute|collagen|ialuronic|biotin|cheratin|cistin|astaxant|carotene|polypodium|fernblock|abbronzatura|sole|solare|hair|skin|nails|beauty|bellezza'
 NON_PELLE_INT = r'multivitamin|energia|immunitar|neuro|memoria|sonno|stanchezza|articolaz|digest|intestin|cardio|colesterol'
@@ -182,6 +200,7 @@ def main():
     approvati = fonti.arricchimenti_approvati() if a.arricchisci else {}
     schede, esclusi, grezzi = [], [], {}
     for r in getattr(fonti, a.negozio)(a.file):
+        r['marca'] = marca_canonica(r['marca'], dec)
         tieni, motivo, ruolo = scegli(r, dec, a.negozio)
         if not tieni:
             if motivo != 'marca non scelta':
