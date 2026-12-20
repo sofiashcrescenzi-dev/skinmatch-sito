@@ -130,7 +130,7 @@
     "Ceramidi e lipidi (colesterolo, acidi grassi)",
     "Formule senza profumo",
     "Emollienti ricchi (burri, oli vegetali)",
-    "Detergenti extra-delicati, senza tensioattivi aggressivi"
+    "Detergenti senza sapone (syndet), con tensioattivi delicati"
    ],
    "evita": [
     "Profumi e oli essenziali",
@@ -155,7 +155,7 @@
      "idratazione"
     ]
    },
-   "consiglio_medico": "Lava il viso con acqua tiepida e un detergente senza sapone, e metti la crema entro pochi minuti, quando la pelle è ancora un po' umida. Un prodotto nuovo alla volta, provato prima per qualche sera su una piccola zona. Se compaiono chiazze che prudono o si spaccano, la routine va rivista con chi ti segue.",
+   "consiglio_medico": "Lava il viso con acqua tiepida e un detergente senza sapone: è un detergente delicato, detto anche syndet, che pulisce senza i saponi tradizionali, alcalini, che seccano e irritano la pelle. Metti la crema entro pochi minuti, quando la pelle è ancora un po' umida. Un prodotto nuovo alla volta, provato prima per qualche sera su una piccola zona. Se compaiono chiazze che prudono o si spaccano, la routine va rivista con chi ti segue.",
    "titolo_elenco": "Hai indicato una dermatite atopica diagnosticata: qui trovi prodotti delicati che accompagnano la cura"
   },
   {
@@ -179,12 +179,13 @@
     "Andamento a fasi, con remissioni e riacutizzazioni"
    ],
    "cerca": [
-    "Emollienti ricchi, ceramidi",
+    "Cheratolitici sulle placche: urea dal 10%, acido salicilico, acido lattico",
+    "Emollienti ricchi e ceramidi, da mettere dopo il cheratolitico",
     "Formule senza profumo",
-    "Detergenti extra-delicati"
+    "Detergenti extra-delicati, senza sapone"
    ],
    "evita": [
-    "Esfolianti fisici o chimici sulle placche attive",
+    "Scrub, spazzole e guanti esfolianti sulle placche",
     "Profumo e alcol",
     "Interrompere la terapia dermatologica senza parlarne con lo specialista"
    ],
@@ -205,7 +206,7 @@
      "idratazione"
     ]
    },
-   "consiglio_medico": "La skincare serve a rendere la pelle più morbida e a non irritarla: niente scrub, niente prodotti profumati sulle placche. Creme ricche, anche più volte al giorno nelle zone secche. Ogni cambiamento importante va concordato con il medico che ti segue.",
+   "consiglio_medico": "Sulle placche più spesse metti prima un prodotto cheratolitico, con urea o acido salicilico: ammorbidisce le squame e le assottiglia. Poi la crema ricca, anche più volte al giorno nelle zone secche, che così arriva dove serve. Niente scrub e niente prodotti profumati sulle placche. Ogni cambiamento importante va concordato con il medico che ti segue.",
    "titolo_elenco": "Hai indicato una psoriasi diagnosticata: qui trovi prodotti delicati che accompagnano la cura"
   },
   {
