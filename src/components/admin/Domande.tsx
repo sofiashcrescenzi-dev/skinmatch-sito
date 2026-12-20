@@ -167,7 +167,7 @@ function Persone({ test }: { test: Test }) {
 // LE RISCRITTURE DI ZENO (16/10/2026, Federico: «più autorevole e meno da IA»). Una per campo, «prima» e «dopo»;
 // «Usa questa» mette il testo nella bozza qui sotto (poi Salva e Pubblica), «No» la scarta con una nota per Zeno.
 // Il percorso: domande/<id>/testo, domande/<id>/aiuto, domande/<id>/opzioni/<id>/testo, percorsi/<id>/<campo>…
-type Riscrittura = { id: number; agente: string; percorso: string; prima: string | null; dopo: string; motivo: string | null; stato: string; nota: string | null; chi: string | null; creato_il: string };
+type Riscrittura = { id: number; agente: string; documento?: string; percorso: string; prima: string | null; dopo: string; motivo: string | null; stato: string; nota: string | null; chi: string | null; creato_il: string };
 type Nodo = { id?: string } & Record<string, unknown>;
 function leggiPercorso(t: Test, percorso: string): string | undefined {
   let x: unknown = t;
@@ -241,7 +241,9 @@ function Riscritture({ t, metti }: { t: Test; metti: (x: Test) => void }) {
   const api = useApi<{ riscritture: Riscrittura[] }>('/api/admin/riscritture');
   const [note, setNote] = useState<Record<number, string>>({});
   const [msg, setMsg] = useState('');
-  const tutte = api.dati?.riscritture || [];
+  // ⚠️ SOLO LE RISCRITTURE DEL TEST (20/12/2026): qui arrivavano anche quelle dei biotipi, e «Usa questa», non trovando il
+  // percorso nel test, le segnava scartate (le risposte alle note di Sofia del 24/11). Quelle dei biotipi stanno in admin › Revisioni.
+  const tutte = (api.dati?.riscritture || []).filter((r) => (r.documento || 'test') === 'test');
   const aperte = tutte.filter((r) => r.stato === 'proposta');
   const decidi = async (r: Riscrittura, stato: string) => {
     try {
