@@ -1,5 +1,5 @@
 {
- "durata": 51.6,
+ "durata": 50.333,
  "frasi": [
   {
    "testo": "[excited] L'acido ialuronico del tuo siero è stato trovato in un occhio di mucca.",
@@ -37,9 +37,9 @@
    "e": 47.6
   },
   {
-   "testo": "Quale ingrediente vuoi vedere in carta la prossima volta?",
-   "s": 47.893,
-   "e": 51.6
+   "testo": "Quale ingrediente vuoi scoprire la prossima volta?",
+   "s": 47.853,
+   "e": 50.333
   }
  ]
 }

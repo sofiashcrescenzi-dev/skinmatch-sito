@@ -1,0 +1,12 @@
+{
+ "muggito": {
+  "titolo": "Cow Moo",
+  "autore": "DRAGON-STUDIO",
+  "pagina": "https://pixabay.com/sound-effects/nature-cow-moo-390282/",
+  "licenza": "Pixabay Content License (uso commerciale, senza attribuzione obbligatoria)",
+  "preso": "2026-12-20, Mario; tagliato il silenzio iniziale e sfumata la coda (1,35 s)"
+ },
+ "carta, fruscio, goccia, zoom, vetro, timbro, tic, bip, pop, campanella": {
+  "licenza": "sintetizzati da noi con scripts/social/suoni.py --fai"
+ }
+}

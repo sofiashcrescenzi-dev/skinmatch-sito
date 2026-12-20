@@ -15,7 +15,11 @@
          Fonti: Meyer K., Palmer J.W., «The polysaccharide of the vitreous humor», J. Biol. Chem. 1934 (Columbia University,
          New York; il nome da hyalos, vetro, e acido uronico); Tamer T.M., «Hyaluronan and synovial joint», Interdiscip
          Toxicol 2013 (il brevetto di Endre Balazs del 1942 come sostituto dell'albume nei prodotti da forno; il gel
-         viscoelastico nella chirurgia dell'occhio). Pezzi di carta fatti da noi con scripts/social/carta.py. */
+         viscoelastico nella chirurgia dell'occhio). Pezzi di carta fatti da noi con scripts/social/carta.py.
+         Versione finale (Mario, 20/12, il PO: «parli di una mucca, fai il verso della mucca, disegna una mucca, quando
+         parli dell'occhio è uno zoom»; la domanda chiede cosa vuoi scoprire). La mucca spunta sul prato a «mucca» e muggisce
+         nello spazio lasciato dopo la frase 0 (ritmo.py --spazio 0:1.15); la camera entra nel suo occhio. L'occhio grande
+         si apre con uno zoom dalla pupilla. Ogni gesto ha il suo suono: suoni.json, mixato da scripts/social/suoni.py. */
       .pz { position: absolute; display: block; }
       #c0 { background: #F1E9E4; }
       #c1 { background: #8DB8BF; }
@@ -68,6 +72,7 @@
         <div id="grana"></div>
       </div>
       <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+      <audio id="suoni" class="clip" src="assets/suoni.mp3" data-start="0" data-track-index="8" data-volume="1"></audio>
     </div>
     <script src="assets/tempi.js"></script>
     <script src="assets/carta.js"></script>
@@ -76,7 +81,7 @@
     <script>
       const { F, tl, E, U, M, S, camera, mostra, nascondi, entra, esce } = K;
       const $ = (s) => document.querySelector(s);
-      const pz = (par, nome, x, y, id) => { const [w, h, m] = CARTA[nome]; const im = document.createElement("img"); im.src = `assets/carta/${nome}.webp`; im.className = "pz"; if (id) im.id = id;
+      const pz = (par, nome, x, y, id) => { const [w, h, m] = CARTA[nome]; const im = document.createElement("img"); im.decoding = "sync"; im.loading = "eager"; im.src = `assets/carta/${nome}.webp`; im.className = "pz"; if (id) im.id = id;
         Object.assign(im.style, { left: x - m + "px", top: y - m + "px", width: w + 2 * m + "px", height: h + 2 * m + "px" }); par.appendChild(im); return im; };
       const foglio = (par, nome, x, y, html, cls, id) => { const [w, h] = CARTA[nome]; const d = document.createElement("div"); d.className = "foglio " + (cls || ""); if (id) d.id = id;
         Object.assign(d.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); pz(d, nome, 0, 0); const t = document.createElement("div"); t.className = "dentro"; t.innerHTML = html; d.appendChild(t); par.appendChild(d); return d; };
@@ -88,11 +93,11 @@
         "Poi entra in sala operatoria, nella chirurgia degli occhi.",
         "E oggi è nei sieri, perché trattiene l'acqua sulla pelle.",
         "Su Skinmatch trovi i sieri all'acido ialuronico coi negozi a confronto, e il test ti dice se fanno per te.",
-        "Quale ingrediente vuoi vedere in carta la prossima volta?"];
+        "Quale ingrediente vuoi scoprire la prossima volta?"];
       const W = (i, p) => F[i][0] + (F[i][1] - F[i][0]) * FR[i].indexOf(p) / FR[i].length;
       // il tuffo: la camera entra in (x, y) del mondo m, il colore copre, si apre la scena dopo
-      const tuffo = (m, x, y, colore, prima, dopo, t) => {
-        tl.to(m, { ...camera(26, x, y, 540, 960), duration: 0.6, ease: "power3.in" }, t - 0.55);
+      const tuffo = (m, x, y, colore, prima, dopo, t, s = 26) => {
+        tl.to(m, { ...camera(s, x, y, 540, 960), duration: 0.6, ease: "power3.in" }, t - 0.55);
         tl.set("#tuffo", { autoAlpha: 1, backgroundColor: colore, opacity: 0 }, t - 0.02);
         tl.to("#tuffo", { opacity: 1, duration: 0.08 }, t - 0.02);
         mostra(dopo, t + 0.06); nascondi(prima, t + 0.08); nascondi("#tuffo", t + 0.12);
@@ -119,7 +124,20 @@
       tl.fromTo("#fl0", { y: -120, rotation: -4 }, { y: 0, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 0);
       tl.fromTo("#gc0", { y: -140, scaleY: 0.6, scaleX: 0.8, opacity: 0, transformOrigin: "50% 0%" }, { y: 0, scaleY: 1, scaleX: 1, opacity: 1, duration: 0.6, ease: "bounce.out" }, 0.4);
       tl.to("#gc0", { scaleX: 1.06, scaleY: 0.95, duration: 0.5, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 100%" }, 1.1);
-      tuffo("#m0", 540, 1545, "#8DB8BF", "#c0", "#c1", F[1][0]);
+      // la mucca: a «occhio» la goccia cade via, a «mucca» spunta il prato e la mucca; nello spazio dopo la frase muggisce
+      pz(m0, "prato", -50, 1700, "pr0");
+      pz(m0, "mucca", 90, 1290, "mu0");
+      foglio(m0, "fumetto", 60, 1162, "<div style='margin-bottom:46px;font-size:76px;letter-spacing:-0.02em;text-align:center'>Muuu!</div>", "", "fu0");
+      gsap.set("#pr0, #mu0, #fu0", { opacity: 0 });
+      const TM = W(0, "mucca"), TMU = F[0][1] + 0.05;
+      tl.to("#gc0", { y: 520, opacity: 0, duration: 0.4, ease: "power2.in" }, W(0, "occhio") - 0.1);
+      tl.fromTo("#pr0", { y: 360, opacity: 1 }, { y: 0, opacity: 1, duration: 0.45, ease: E }, TM - 0.35);
+      tl.fromTo("#mu0", { y: 760, rotation: 6, opacity: 1 }, { y: 0, rotation: 0, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, TM - 0.15);
+      tl.to("#mu0", { rotation: -3, scaleY: 1.04, duration: 0.22, yoyo: true, repeat: 3, ease: S, transformOrigin: "60% 100%" }, TMU);
+      tl.fromTo("#fu0", { scale: 0.3, rotation: -10, opacity: 0, transformOrigin: "15% 100%" }, { scale: 1, rotation: -4, opacity: 1, duration: 0.4, ease: "back.out(2.5)" }, TMU);
+      tl.to("#fu0", { opacity: 0, scale: 0.85, duration: 0.2, ease: U }, F[1][0] - 0.7);
+      // lo zoom nell'occhio della mucca: dentro c'è il laboratorio del 1934
+      tuffo("#m0", 90 + 157, 1290 + 169, "#3A2218", "#c0", "#c1", F[1][0], 46);
 
       // ===== 1 · NEW YORK, 1934: il laboratorio =====
       capitolo(1, F[1][0] + 0.1);
@@ -147,7 +165,8 @@
       foglio(m2, "vetro", 560, 1240, "<div style='font-size:76px;letter-spacing:-0.02em'>hyalos</div><div style='font-family:Inclusive Sans;font-size:40px;font-weight:600;color:#4F7F88'>in greco: vetro</div>", "", "vet");
       gsap.set("#nome, #vet", { opacity: 0 });
       const T2 = W(1, "l'occhio") + 0.25;
-      tl.fromTo("#m2", camera(1.3, 540, 930, 540, 960), { ...camera(1.0, 540, 1000), duration: 1.4, ease: E }, T2);
+      // lo zoom sull'occhio: si arriva dalla pupilla e la camera si allarga
+      tl.fromTo("#m2", camera(3.4, 540, 915, 540, 960), { ...camera(1.0, 540, 1000), duration: 1.1, ease: "expo.out" }, T2);
       tl.fromTo("#palp", { scaleY: 1 }, { scaleY: -1.6, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.in", transformOrigin: "50% 100%" }, T2 + 1.6);
       tl.to("#occ", { scale: 1.04, duration: 0.6, yoyo: true, repeat: 1, ease: S, transformOrigin: "50% 50%" }, W(2, "sostanza"));
       posa("#nome", W(2, "ialuronica") - 0.15);
@@ -210,7 +229,7 @@
       const c6 = $("#c6");
       foglio(c6, "scheda", 120, 230, "<small>Su Skinmatch</small><b>Sieri all'acido ialuronico</b><span>coi negozi a confronto</span>", "", "schedaC");
       pz($("#schedaC"), "goccia", 95, 60, "gcS");
-      foglio(c6, "domanda", 120, 800, "Quale ingrediente vuoi vedere in carta?<small>Dimmelo nei commenti ↓</small>", "", "domandaC");
+      foglio(c6, "domanda", 120, 800, "Quale ingrediente vuoi scoprire?<small>Dimmelo nei commenti ↓</small>", "", "domandaC");
       pz(c6, "lunaS", 760, 1250, "lS"); pz(c6, "lunaD", 860, 1230, "lD");
       for (let i = 0; i < 6; i++) pz(c6, "tono" + i, 120 + i * 142, 1720, "tn" + i);
       gsap.set("#domandaC, #lS, #lD, [id^=tn]", { opacity: 0 });
@@ -228,6 +247,8 @@
       tl.to("#lS, #lD", { rotation: (i) => (i ? 8 : -8), duration: 1.2, yoyo: true, repeat: 1, ease: S }, F[7][0] + 1.6);
       tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 46.8);
       tl.to({}, { duration: 0.01 }, 48.49);
+      // (20/12) le scene nascoste partivano vuote per qualche fotogramma: si decodifica ogni pezzo prima di cominciare
+      Promise.all([...document.querySelectorAll("img")].map((i) => i.decode().catch(() => {})));
       K.finisci();
     </script>
   </body>
