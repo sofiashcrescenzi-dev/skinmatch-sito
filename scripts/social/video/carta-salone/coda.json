@@ -1,0 +1,28 @@
+{
+ "post": {
+  "id": "skinmatch-2027-giro-carta-salone",
+  "data": "",
+  "ora": "",
+  "tipo": "video",
+  "titolo": "Carta · Lo scaffale si è fatto piccolo",
+  "slug": "carta-salone",
+  "pagina": "/test",
+  "didascalie": {
+   "instagram": "Avevo il bagno pieno di creme. E ogni volta, davanti allo scaffale, ricominciavo da capo 🫙🫙🫙🫙\n\nUna storia di carta in quattro capitoli ✂️\n1️⃣ Lo scaffale che non finisce\n2️⃣ Il test: qualche domanda sulla pelle, quella vera di tutti i giorni\n3️⃣ Il Salone, dove la gente racconta cosa ha provato e com'è andata (e c'è una stanza dove le domande generali le legge un medico)\n4️⃣ Una mensola sola 🪞\n\nIrene non esiste, la mensola sì: è quella che ti costruisci col test 🌗\n\nE tu, quanti barattoli hai in bagno? 👇\n\nFai il test di Skinmatch: link in bio ✨\n\n#skincare #skincareroutine #skincaretips #skincareitalia #skinmatch",
+   "tiktok": "Avevo il bagno pieno di creme e ricominciavo sempre da capo 🫙✂️ Una storia di carta in quattro capitoli 👇 #skincare #skincareroutine #skincaretips #skincareitalia #skinmatch",
+   "youtube_titolo": "Lo scaffale si è fatto piccolo: una storia di carta",
+   "youtube_descrizione": "Una storia di carta in quattro capitoli, raccontata da Irene (un personaggio inventato): lo scaffale pieno di creme, il test di Skinmatch con le sue domande sulla pelle, il Salone dove la gente racconta cosa ha provato, e una mensola sola con la routine salvata. Il test su skinmatch.it.\n\n#skincare #skincareroutine #skincaretips #skincareitalia #skinmatch"
+  },
+  "hashtag": "#skincare #skincareroutine #skincaretips #skincareitalia #skinmatch",
+  "alt": "Un video di carta tagliata in quattro capitoli. 1, lo scaffale: una ragazza minuscola col cappotto rosso davanti a uno scaffale di carta altissimo, pieno di barattoli, flaconi e tubetti di tutti i colori; la camera sale e i barattoli saltano. La camera entra in un vasetto giallo. 2, il test: una stanza gialla con una porta e l'insegna «Il test»; cadono tre fogli con le domande (a metà giornata com'è la fronte, dopo che l'hai lavata la pelle tira, quanto si vedono i pori) e le risposte. Una piccola mensola: i barattoli cadono, ne restano tre. La porta si apre. 3, il Salone: una sala rosa con quattro porte (Domande, Storie, Prodotti alla prova, Lo chiedo al medico), persone di carta coi fumetti. La camera entra nel fumetto del medico. 4, la mensola: a casa, una mensola con tre barattoli, detergente, crema, solare. La camera entra nel coperchio: le due mezzelune e i sei toni di carta, il logo di Skinmatch, «Fai il test».",
+  "note": "Nanni, 20/12/2026. PROVA del formato carta per Skinmatch (la metafora delle attività del sito: il test e il Salone), voto 128: storia di carta con la voce di un personaggio. Irene è inventata; voce Samanta, non quella di Skinmatch. Pezzi di carta fatti con scripts/social/carta.py (solo Skinmatch). Niente prodotti né prezzi, niente dati sanitari, niente promesse. La serie parte solo col sì del PO. Musica (la mette il PO nell'app, bassa sotto la voce): Sunset Lover (Petit Biscuit), calmo. Il giorno lo decide il PO.\n\nRighe per Sofia:\n- «Lì la gente racconta cosa ha provato, e com'è andata.»\n- «C'è una stanza dove le domande generali le legge un medico.»",
+  "musica": "Sunset Lover (Petit Biscuit), calmo",
+  "sofia": [
+   "Lì la gente racconta cosa ha provato, e com'è andata.",
+   "C'è una stanza dove le domande generali le legge un medico."
+  ]
+ },
+ "cartella": "2027-giro-carta-salone",
+ "video": "scripts/social/video/carta-salone/video.mp4",
+ "copertina_s": 1.2
+}

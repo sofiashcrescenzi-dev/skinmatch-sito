@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1440, height=2560" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/kit.css" />
+    <style>
+      /* SKINMATCH · CARTA · «LO SCAFFALE SI È FATTO PICCOLO» (Nanni, 20/12/2026). Prova del formato carta per Skinmatch,
+         chiesta dal PO: la metafora delle attività del sito (il test e il Salone). Storia in quattro capitoli raccontata da
+         un personaggio inventato, Irene (voce Samanta: la voce di Skinmatch resta Melania). Niente dati sanitari, niente
+         promesse. Pezzi di carta fatti da noi con scripts/social/carta.py (strappo, bianco della carta, grana, ombra corta).
+         Un'idea sola: lo scaffale. Gancio (0-2 s): Irene minuscola davanti a uno scaffale di carta che non finisce, e la
+         camera che sale. Transizione principale: la camera entra in un elemento che ha già il colore della scena dopo
+         (il vasetto giallo → la stanza del test; la porta aperta → il Salone; il fumetto bianco → il bagno di casa; il
+         coperchio scuro → la firma). Svolta: lo scaffale si fa piccolo, restano tre barattoli, gli stessi della mensola
+         di casa. Chiusura: le mezzelune e i sei toni di carta, il logo, il test. */
+      .pz { position: absolute; display: block; }
+      #c1 { background: #F1E9E4; }
+      #c2 { background: #EECB82; }
+      #c4 { background: #F7DCDA; }
+      #c6 { background: #FAF6F4; background-image: linear-gradient(#EFE5DE 3px, transparent 3px), linear-gradient(90deg, #EFE5DE 3px, transparent 3px); background-size: 160px 160px; }
+      #c7 { background: #2E1C15; }
+      #grana { position: absolute; inset: 0; background-image: url(assets/carta/grana.png); background-size: 256px 256px; mix-blend-mode: soft-light; opacity: 0.32; pointer-events: none; }
+      .foglio { position: absolute; }
+      .foglio > .dentro { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; color: var(--cacao); font-family: "Familjen Grotesk", sans-serif; font-weight: 700; }
+      #cap { position: absolute; left: 240px; top: 96px; width: 600px; height: 124px; color: var(--cacao); }
+      #cap .riga1 { font-family: "Inclusive Sans", sans-serif; font-size: 26px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f4); }
+      #cap .riga2 { font-family: "Familjen Grotesk", sans-serif; font-weight: 700; font-size: 46px; letter-spacing: -0.02em; line-height: 1.05; }
+      #cap .testo { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 0 40px; }
+      #tab { position: absolute; left: 270px; top: 246px; width: 540px; height: 16px; }
+      .domanda .dentro { font-size: 46px; letter-spacing: -0.02em; line-height: 1.08; justify-content: flex-start; padding-top: 38px; }
+      .domanda small { display: block; font-family: "Inclusive Sans", sans-serif; font-size: 24px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--f4); margin-bottom: 10px; }
+      .risposta { position: absolute; right: 30px; bottom: -34px; width: 320px; height: 92px; }
+      .risposta .dentro { color: var(--latte); font-size: 40px; align-items: center; padding: 0; }
+      .fum .dentro { font-size: 36px; letter-spacing: -0.02em; line-height: 1.1; padding: 0 34px 40px; }
+      .targa .dentro { font-size: 40px; align-items: center; padding: 0; letter-spacing: -0.02em; }
+      .etich .dentro { font-size: 36px; align-items: center; padding: 0; }
+      .etich b { color: var(--f4); margin-right: 10px; }
+      #insegna .dentro { font-size: 44px; align-items: center; padding: 0; }
+      #firmaC { position: absolute; left: 120px; top: 1110px; width: 840px; }
+      #firmaC img { width: 470px; display: block; }
+      #firmaC div { font-weight: 700; font-size: 42px; margin-top: 22px; color: var(--f1); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.5" data-width="1440" data-height="2560">
+      <div id="palco">
+        <div class="scena" id="c1"><div class="mondo" id="m1" style="height: 2900px"></div></div>
+        <div class="scena nascosto" id="c2"><div class="mondo" id="m2"></div></div>
+        <div class="scena nascosto" id="c4"><div class="mondo" id="m4" style="width: 2600px"></div></div>
+        <div class="scena nascosto" id="c6"><div class="mondo" id="m6"></div></div>
+        <div class="scena nascosto" id="c7">
+          <div class="t nascosto" id="tFine"><div class="grande" style="font-size: 92px"><span class="riga">Ricominci</span><span class="riga">da capo?</span><span class="riga acc">Fai il test.</span></div></div>
+          <div id="firmaC" class="nascosto"><img src="assets/logo-chiaro.svg" alt="Skinmatch" /><div id="cta">Fai il test · Link in bio</div></div>
+        </div>
+        <div class="scena nascosto" id="tuffo"></div>
+        <div id="cap"></div>
+        <div id="tab"></div>
+        <div id="grana"></div>
+      </div>
+      <audio id="voce" class="clip" src="assets/voce.mp3" data-start="0.15" data-track-index="7" data-volume="1"></audio>
+    </div>
+    <script src="assets/tempi.js"></script>
+    <script src="assets/carta.js"></script>
+    <script>window.SEME = 20;</script>
+    <script src="assets/kit.js"></script>
+    <script>
+      const { F, tl, E, U, M, S, rnd, camera, mostra, nascondi, entra, esce } = K;
+      const $ = (s) => document.querySelector(s);
+      // un pezzo di carta: (x, y) è l'angolo del pezzo, il margine dello strappo e dell'ombra sta fuori
+      const pz = (par, nome, x, y, id) => { const [w, h, m] = CARTA[nome]; const im = document.createElement("img"); im.src = `assets/carta/${nome}.webp`; im.className = "pz"; if (id) im.id = id;
+        Object.assign(im.style, { left: x - m + "px", top: y - m + "px", width: w + 2 * m + "px", height: h + 2 * m + "px" }); par.appendChild(im); return im; };
+      // un foglio con un testo sopra
+      const foglio = (par, nome, x, y, html, cls, id) => { const [w, h] = CARTA[nome]; const d = document.createElement("div"); d.className = "foglio " + (cls || ""); if (id) d.id = id;
+        Object.assign(d.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" }); pz(d, nome, 0, 0); const t = document.createElement("div"); t.className = "dentro"; t.innerHTML = html; d.appendChild(t); par.appendChild(d); return d; };
+      const H = { vaso: 100, pompa: 150, tubo: 140, goccia: 130 }, W = { vaso: 90, pompa: 64, tubo: 60, goccia: 52 };
+      const COL = ["f1", "f2", "latte", "acqua", "acqua2", "sebo", "f4", "rosa", "verde"], TIPI = ["vaso", "pompa", "tubo", "goccia"];
+
+      // --- la scheda dei capitoli e le quattro linguette
+      const cap = $("#cap"); pz(cap, "capitolo", 0, 0);
+      const CAP = [["Capitolo 1", "Lo scaffale"], ["Capitolo 2", "Il test"], ["Capitolo 3", "Il Salone"], ["Capitolo 4", "La mensola"]];
+      CAP.forEach(([a, b], i) => { const t = document.createElement("div"); t.className = "testo"; t.id = "capT" + i; t.innerHTML = `<div class="riga1">${a}</div><div class="riga2">${b}</div>`; t.style.opacity = i ? 0 : 1; cap.appendChild(t); });
+      const tab = $("#tab"); for (let i = 0; i < 4; i++) pz(tab, "linguetta" + i, i * 140, 0, "lin" + i);
+      gsap.set("#tab .pz", { opacity: 0.3 }); gsap.set("#lin0", { opacity: 1 });
+      const capitolo = (i, t) => {
+        tl.to("#cap", { y: -40, rotation: -3, opacity: 0, duration: 0.2, ease: U }, t - 0.2);
+        tl.set("#cap .testo", { opacity: 0 }, t); tl.set("#capT" + i, { opacity: 1 }, t);
+        tl.fromTo("#cap", { y: -60, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, t);
+        tl.to("#lin" + i, { opacity: 1, duration: 0.2 }, t + 0.2);
+      };
+
+      // ===== 1 · LO SCAFFALE =====
+      const m1 = $("#m1");
+      pz(m1, "lato", 30, 300); pz(m1, "lato", 1006, 300);
+      const ASSI = [560, 860, 1160, 1460, 1760, 2060];
+      const vasi1 = [];
+      ASSI.forEach((y, r) => {
+        let x = 86;
+        while (x < 990) {
+          let tipo = TIPI[Math.floor(rnd() * 4)], col = COL[Math.floor(rnd() * COL.length)];
+          if (r === 2 && x > 470 && x < 560) { tipo = "vaso"; col = "sebo"; }
+          if (x + W[tipo] > 994) break;
+          const im = pz(m1, `${tipo}-${col}`, x, y - H[tipo], r === 2 && tipo === "vaso" && col === "sebo" && !$("#tj") ? "tj" : null);
+          im.classList.add("v1"); vasi1.push(im);
+          x += W[tipo] + 10 + rnd() * 12;
+        }
+        pz(m1, "asse", 50, y);
+      });
+      pz(m1, "pav1", -80, 2180);
+      pz(m1, "irene", 470, 2230, "ir1");
+      const tj = $("#tj"), tjx = parseFloat(tj.style.left) + 22 + 45, tjy = parseFloat(tj.style.top) + 22 + 65;
+
+      tl.set("#m1", camera(1.0, 540, 2150, 540, 1150), 0);
+      tl.fromTo("#cap", { y: -60, rotation: 4, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 0.2);
+      tl.fromTo("#tab", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
+      tl.fromTo("#ir1", { x: -500 }, { x: 0, duration: 1.4, ease: "power2.out" }, 0);
+      tl.fromTo("#ir1", { y: 0 }, { y: -14, duration: 0.18, yoyo: true, repeat: 7, ease: "sine.inOut" }, 0);
+      tl.fromTo(".v1", { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: { each: 0.012, from: "end" } }, 0.05);
+      tl.to("#m1", { ...camera(0.74, 540, 1330, 540, 1000), duration: 2.8, ease: M }, 2.0);
+      tl.to("#ir1", { rotation: -6, duration: 0.5, ease: S, transformOrigin: "50% 100%" }, 2.4);
+      // «ricominciavo da capo»: i barattoli saltano e si rimescolano
+      tl.to(".v1", { y: -26, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", stagger: { each: 0.006, from: "random" } }, 4.9);
+      // la camera entra nel vasetto giallo, che ha già il colore della stanza del test
+      tl.to("#m1", { ...camera(26, tjx, tjy, 540, 960), duration: 0.6, ease: "power3.in" }, F[1][0] - 0.55);
+      tl.set("#tuffo", { autoAlpha: 1, backgroundColor: "#EECB82", opacity: 0 }, F[1][0] - 0.02);
+      tl.to("#tuffo", { opacity: 1, duration: 0.08 }, F[1][0] - 0.02);
+      mostra("#c2", F[1][0] + 0.06); nascondi("#c1", F[1][0] + 0.08); nascondi("#tuffo", F[1][0] + 0.12);
+
+      // ===== 2 · IL TEST =====
+      capitolo(1, F[1][0] + 0.1);
+      const m2 = $("#m2");
+      pz(m2, "pav2", -80, 1660);
+      pz(m2, "vano", 410, 1150, "vano");
+      pz(m2, "porta", 410, 1150, "porta");
+      foglio(m2, "insegna", 425, 1040, "Il test", "", "insegna");
+      pz(m2, "irene", -200, 1370, "ir2");
+      const Q = [["A metà giornata", "com'è la fronte?", "Lucida", 330, -2.5], ["Dopo che l'hai lavata", "la pelle tira?", "Un po'", 590, 1.8], ["Quanto si vedono", "i pori?", "Solo sul naso", 850, -1.2]];
+      Q.forEach(([a, b, r, y, rot], i) => { const d = foglio(m2, "cartaD", 150, y, `<small>Domanda</small>${a}<br />${b}`, "domanda nascosto", "q" + i);
+        d.style.transform = `rotate(${rot}deg)`; const p = foglio(d, "pillola", 0, 0, r, "risposta", "r" + i); p.style.left = ""; p.style.top = ""; });
+      gsap.set(".risposta", { scale: 0, opacity: 0 });
+      // la mini mensola: lo scaffale che si fa piccolo
+      const mini = document.createElement("div"); mini.id = "mini"; mini.className = "nascosto"; Object.assign(mini.style, { position: "absolute", left: "120px", top: "330px", width: "980px", height: "700px", transformOrigin: "0 0", transform: "scale(0.86)" }); m2.appendChild(mini);
+      const restano = { 4: "pompa-acqua", 7: "vaso-f1", 10: "tubo-sebo" };
+      [300, 640].forEach((y, r) => { let x = 40;
+        for (let k = 0; k < 9; k++) { const idx = r * 9 + k; const nome = restano[idx] || `${TIPI[(idx * 7) % 4]}-${COL[(idx * 5) % COL.length]}`; const tipo = nome.split("-")[0];
+          const im = pz(mini, nome, x, y - H[tipo], restano[idx] ? "resta" + idx : null); im.classList.add(restano[idx] ? "resta" : "cade"); x += W[tipo] + 32; }
+        pz(mini, "asse", 0, y); });
+      ["#resta4", "#resta7", "#resta10"].forEach((s, i) => { const r = $(s); pz(mini, "stella", parseFloat(r.style.left) + 22 + 10 + i * 4, parseFloat(r.style.top) - 10, "st" + i).classList.add("stM"); });
+      gsap.set(".stM", { scale: 0, opacity: 0 });
+
+      tl.fromTo("#m2", camera(1.45, 420, 1420, 540, 1150), { ...camera(1.0, 540, 960), duration: 3.6, ease: M }, F[1][0] + 0.06);
+      tl.to("#ir2", { x: 380, duration: 1.6, ease: "power1.out" }, F[1][0] + 0.2);
+      tl.fromTo("#ir2", { y: 0 }, { y: -14, duration: 0.18, yoyo: true, repeat: 7, ease: "sine.inOut" }, F[1][0] + 0.2);
+      tl.fromTo("#insegna", { rotation: -8 }, { rotation: 3, duration: 0.5, yoyo: true, repeat: 3, ease: S, transformOrigin: "50% 0%" }, F[1][0] + 0.8);
+      // tre domande vere del test, una risposta inventata
+      [[0, 11.0], [1, 13.0], [2, 15.5]].forEach(([i, t]) => {
+        mostra("#q" + i, t - 0.5);
+        tl.fromTo("#q" + i, { y: -900, rotation: i % 2 ? 14 : -14 }, { y: 0, rotation: Q[i][4], duration: 0.6, ease: "back.out(1.3)" }, t - 0.5);
+        tl.to("#r" + i, { scale: 1, opacity: 1, rotation: -4, duration: 0.3, ease: "back.out(3)" }, t + 0.55);
+      });
+      // ===== lo scaffale si fa piccolo =====
+      [0, 1, 2].forEach((i) => tl.to("#q" + i, { x: i % 2 ? 1200 : -1200, rotation: i % 2 ? 20 : -20, duration: 0.5, ease: U }, F[3][0] - 0.3 + i * 0.08));
+      mostra("#mini", F[3][0] + 0.15);
+      tl.fromTo("#mini", { scale: 0.3, opacity: 0, transformOrigin: "50% 50%" }, { scale: 0.86, opacity: 1, duration: 0.5, ease: "back.out(1.6)" }, F[3][0] + 0.15);
+      tl.to(".cade", { y: 1400, rotation: () => (rnd() - 0.5) * 140, duration: 0.8, ease: "power2.in", stagger: { each: 0.09, from: "random" } }, F[3][0] + 1.0);
+      tl.to(".resta", { y: -30, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", stagger: 0.12 }, F[3][0] + 2.6);
+      tl.to(".stM", { scale: 1, opacity: 1, rotation: 90, duration: 0.4, ease: "back.out(3)", stagger: 0.12 }, F[3][0] + 2.7);
+      // la porta si apre, Irene ci va, la camera entra nel vano rosa: è già il Salone
+      tl.to("#mini", { y: -900, opacity: 0, duration: 0.45, ease: U }, F[4][0] - 0.9);
+      tl.to("#porta", { rotationY: -78, transformPerspective: 1400, transformOrigin: "22px 50%", duration: 0.55, ease: M }, F[4][0] - 0.85);
+      tl.to("#ir2", { x: 560, duration: 0.6, ease: M }, F[4][0] - 0.8);
+      tl.to("#m2", { ...camera(9, 540, 1410, 540, 960), duration: 0.55, ease: "power3.in" }, F[4][0] - 0.5);
+      tl.set("#tuffo", { autoAlpha: 1, backgroundColor: "#F7DCDA", opacity: 0 }, F[4][0] - 0.02);
+      tl.to("#tuffo", { opacity: 1, duration: 0.08 }, F[4][0] - 0.02);
+      mostra("#c4", F[4][0] + 0.06); nascondi("#c2", F[4][0] + 0.08); nascondi("#tuffo", F[4][0] + 0.12);
+
+      // ===== 3 · IL SALONE =====
+      capitolo(2, F[4][0] + 0.1);
+      const m4 = $("#m4");
+      pz(m4, "pav4", -100, 1500);
+      const PORTE = [210, 760, 1310, 1860], NOMI = ["Domande", "Storie", "Prodotti alla prova", "Lo chiedo al medico"];
+      PORTE.forEach((x, i) => { pz(m4, "porta" + (i + 1), x, 1030, "pt" + i); foglio(m4, "targa", x + 120 - 215, 930, NOMI[i], "targa", "tg" + i); });
+      const GENTE = [["p1", 470, "Prima il siero o la crema?"], ["p2", 1020, "Due mesi con la stessa routine: vi racconto."], ["p3", 1570, "Provata la crema: com'è andata."], ["medico", 2120, "Qui leggo le domande generali."]];
+      GENTE.forEach(([n, x, f], i) => { pz(m4, n, x, 1400, "g" + i); foglio(m4, "fumetto" + i, x - 40, 1170, f, "fum nascosto", "f" + i); });
+      pz(m4, "irene", -200, 1410, "ir4");
+      tl.set("#m4", camera(1.0, 540, 1250, 540, 1100), F[4][0] + 0.06);
+      tl.fromTo("#m4", { scale: 1.2 }, { scale: 1, duration: 0.7, ease: E }, F[4][0] + 0.06);
+      tl.to("#m4", { ...camera(1.0, 2060, 1250, 540, 1100), duration: 8.2, ease: "power1.inOut" }, F[4][0] + 0.6);
+      tl.to("#ir4", { x: 1700, duration: 8.4, ease: "power1.inOut" }, F[4][0] + 0.3);
+      tl.fromTo("#ir4", { y: 0 }, { y: -12, duration: 0.2, yoyo: true, repeat: 41, ease: "sine.inOut" }, F[4][0] + 0.3);
+      tl.fromTo(".targa", { rotation: -6 }, { rotation: 2, duration: 0.6, yoyo: true, repeat: 9, ease: S, transformOrigin: "50% 0%", stagger: 0.2 }, F[4][0] + 0.3);
+      [[0, 21.6], [1, 22.9], [2, 24.6], [3, 27.2]].forEach(([i, t]) => { mostra("#f" + i, t); tl.fromTo("#f" + i, { scale: 0.3, opacity: 0, transformOrigin: "15% 100%" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.4)" }, t);
+        tl.to("#g" + i, { y: -18, duration: 0.15, yoyo: true, repeat: 3, ease: "power2.out" }, t); });
+      tl.fromTo("#pt3", { rotationY: 0 }, { rotationY: -40, transformPerspective: 1400, transformOrigin: "22px 50%", duration: 0.6, ease: M }, 26.4);
+      // la camera entra nel fumetto bianco del medico: è già il bagno di casa
+      const fx = 2120 - 40 + 250, fy = 1170 + 80;
+      tl.to("#m4", { ...camera(24, fx, fy, 540, 960), duration: 0.6, ease: "power3.in" }, F[6][0] - 0.55);
+      tl.set("#tuffo", { autoAlpha: 1, backgroundColor: "#FAF6F4", opacity: 0 }, F[6][0] - 0.02);
+      tl.to("#tuffo", { opacity: 1, duration: 0.08 }, F[6][0] - 0.02);
+      mostra("#c6", F[6][0] + 0.06); nascondi("#c4", F[6][0] + 0.08); nascondi("#tuffo", F[6][0] + 0.12);
+
+      // ===== 4 · LA MENSOLA =====
+      capitolo(3, F[6][0] + 0.1);
+      const m6 = $("#m6");
+      pz(m6, "pav6", -80, 1600);
+      pz(m6, "pompaG", 236, 1080 - 360, "j1"); pz(m6, "vasoG", 432, 1080 - 240, "j2"); pz(m6, "tuboG", 716, 1080 - 336, "j3");
+      pz(m6, "mensola", 160, 1080);
+      [["1", "detergente", 200], ["2", "crema", 425], ["3", "solare", 650]].forEach(([n, t, x], i) => foglio(m6, "etichetta", x, 1150, `<span><b>${n}</b>${t}</span>`, "etich", "e" + i));
+      [["#j1", 236 + 60, 700], ["#j2", 432 + 90, 820], ["#j3", 716 + 60, 724]].forEach(([s, x, y], i) => pz(m6, "stella", x, y, "sj" + i).classList.add("sJ"));
+      gsap.set(".sJ", { scale: 0, opacity: 0 });
+      pz(m6, "irene", 470, 1360, "ir6");
+      tl.fromTo("#m6", camera(1.6, 540, 980, 540, 960), { ...camera(1.2, 540, 1150, 540, 1060), duration: 3.2, ease: M }, F[6][0] + 0.06);
+      tl.fromTo("#j1, #j2, #j3", { y: -700 }, { y: 0, duration: 0.5, ease: "bounce.out", stagger: 0.25 }, F[6][0] + 0.3);
+      tl.fromTo(".etich", { rotation: 0 }, { rotation: (i) => [-5, 4, -3][i], duration: 0.5, ease: "back.out(3)", transformOrigin: "50% 0%", stagger: 0.2 }, F[6][0] + 1.4);
+      tl.fromTo("#ir6", { y: 400 }, { y: 0, duration: 0.6, ease: E }, F[6][0] + 2.0);
+      tl.to(".sJ", { scale: 1, opacity: 1, rotation: 90, duration: 0.4, ease: "back.out(3)", stagger: 0.3 }, 35.0);
+      tl.to("#ir6", { y: -20, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" }, 35.6);
+      // la camera entra nel coperchio scuro della crema: la firma
+      const cx = 432 + 108, cy = 840 + 34;
+      tl.to("#m6", { ...camera(30, cx, cy, 540, 960), duration: 0.6, ease: "power3.in" }, F[7][0] - 0.55);
+      tl.set("#tuffo", { autoAlpha: 1, backgroundColor: "#4A2C1F", opacity: 0 }, F[7][0] - 0.02);
+      tl.to("#tuffo", { opacity: 1, duration: 0.08 }, F[7][0] - 0.02);
+      mostra("#c7", F[7][0] + 0.06); nascondi("#c6", F[7][0] + 0.08);
+      tl.to("#tuffo", { opacity: 0, duration: 0.4 }, F[7][0] + 0.1); nascondi("#tuffo", F[7][0] + 0.55);
+      tl.to("#cap, #tab", { autoAlpha: 0, y: -60, duration: 0.3, ease: U }, F[7][0]);
+
+      // ===== LA FIRMA: le mezzelune e i sei toni di carta =====
+      const c7 = $("#c7");
+      pz(c7, "lunaS", 380, 640, "lS"); pz(c7, "lunaD", 546, 610, "lD");
+      for (let i = 0; i < 6; i++) pz(c7, "tono" + i, 120 + i * 142, 1040, "tn" + i);
+      entra("#tFine", F[7][0] + 0.3);
+      tl.fromTo("#lS", { x: -500, rotation: -60 }, { x: 0, rotation: 0, duration: 0.8, ease: "back.out(1.6)" }, F[7][0] + 0.3);
+      tl.fromTo("#lD", { x: 500, rotation: 60 }, { x: 0, rotation: 0, duration: 0.8, ease: "back.out(1.6)" }, F[7][0] + 0.4);
+      tl.fromTo("[id^=tn]", { y: 300, rotation: 20, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.09 }, F[7][0] + 0.9);
+      mostra("#firmaC", F[7][0] + 1.6);
+      tl.fromTo("#firmaC", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: E }, F[7][0] + 1.6);
+      tl.to("#lS, #lD", { rotation: (i) => (i ? 8 : -8), duration: 1.2, yoyo: true, repeat: 1, ease: S }, F[7][0] + 2.0);
+      tl.fromTo("#cta", { scale: 1 }, { scale: 1.1, duration: 0.2, yoyo: true, repeat: 1, ease: S, transformOrigin: "0% 50%" }, 42.6);
+      tl.to({}, { duration: 0.01 }, 44.49);
+      K.finisci();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+ "durata": 41.29,
+ "tempo": 1.02,
+ "pausa": 0.55,
+ "frasi": [
+  {
+   "testo": "[excited] Avevo il bagno pieno di creme. E ogni volta, davanti allo scaffale, ricominciavo da capo.",
+   "s": 0.0,
+   "e": 5.961
+  },
+  {
+   "testo": "Una sera ho aperto il test di Skinmatch.",
+   "s": 6.078,
+   "e": 9.02
+  },
+  {
+   "testo": "Domande semplici: com'è la fronte a metà giornata, se la pelle tira dopo che l'hai lavata, quanto si vedono i pori.",
+   "s": 9.157,
+   "e": 16.392
+  },
+  {
+   "testo": "[curious] E lo scaffale, all'improvviso, si è fatto piccolo.",
+   "s": 16.745,
+   "e": 20.235
+  },
+  {
+   "testo": "[excited] Poi ho scoperto il Salone. Lì la gente racconta cosa ha provato, e com'è andata.",
+   "s": 20.51,
+   "e": 25.647
+  },
+  {
+   "testo": "E c'è una stanza dove le domande generali le legge un medico.",
+   "s": 25.839,
+   "e": 29.408
+  },
+  {
+   "testo": "Adesso la mia routine sta su una mensola sola, salvata coi prezzi di oggi. E so perché ho scelto ogni barattolo.",
+   "s": 29.617,
+   "e": 37.016
+  },
+  {
+   "testo": "Se ricominci da capo anche tu, fai il test: link in bio.",
+   "s": 37.251,
+   "e": 41.329
+  }
+ ]
+}
