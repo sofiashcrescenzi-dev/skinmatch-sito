@@ -107,6 +107,43 @@ def pezzo(p, rng):
     return img
 
 
+def foto(p, d, rng):
+    """(Mario, 20/12) un prodotto vero col contorno di carta: la foto scontornata (PNG trasparente, per esempio da
+    scheda-viva.py --foto) alta p['h'], dentro un foglio bianco strappato largo p['bordo'] px, con l'ombra corta.
+    {"nome": "f-siero", "foto": "assets/foto/<slug>.png", "h": 480, "bordo": 14}"""
+    src = Image.open(d / p['foto']).convert('RGBA')
+    h = int(p['h'])
+    w = int(round(h * src.width / src.height))
+    p['w'] = w
+    b = int(p.get('bordo', 14))
+    W, H = (w + 2 * M) * S, (h + 2 * M) * S
+    # la foto alla scala di disegno, con un buon filtro e un filo di nitidezza
+    ph = src.resize((w * S, h * S), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=55, threshold=2))
+    tela = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    tela.paste(ph, (M * S, M * S))
+    # la sagoma allargata di b px (a scala 1, poi portata a scala di disegno), poi strappata come gli altri pezzi
+    a1 = Image.new('L', (w + 2 * M, h + 2 * M), 0)
+    a1.paste(src.resize((w, h), Image.LANCZOS).split()[3].point(lambda v: 255 if v > 100 else 0), (M, M))
+    a1 = a1.filter(ImageFilter.MaxFilter(2 * b + 1)).filter(ImageFilter.GaussianBlur(2))
+    m = np.asarray(a1.resize((W, H), Image.BICUBIC), dtype=np.float32) / 255.0
+    sagoma, _ = taglia(m, rng, p.get('strappo', 0.45), 0)
+    out = np.zeros((H, W, 4), dtype=np.float32)
+
+    def sopra(rgb, al):
+        al = al[..., None]
+        out[..., :3] = rgb * al + out[..., :3] * (1 - al)
+        out[..., 3:] = al + out[..., 3:] * (1 - al)
+
+    o = Image.fromarray((sagoma * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(4 * S))
+    o = np.roll(np.roll(np.asarray(o, dtype=np.float32) / 255.0, int(2 * S), 1), int(5 * S), 0)
+    sopra(np.zeros(3, dtype=np.float32), o * 0.30)
+    sopra(colore('#F7F2EA')[None, None, :] * grana(rng, H, W, 0.6)[..., None], sagoma.astype(np.float32))
+    fa = np.asarray(tela, dtype=np.float32)
+    sopra(fa[..., :3], fa[..., 3] / 255.0)
+    rgba = np.dstack([np.clip(out[..., :3], 0, 255), np.clip(out[..., 3] * 255, 0, 255)]).astype(np.uint8)
+    return Image.fromarray(rgba, 'RGBA')
+
+
 def main():
     d = Path(sys.argv[1]).resolve()
     spec = json.loads((d / 'carta.json').read_text())
@@ -115,7 +152,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=True)
     man = {}
     for p in spec['pezzi']:
-        img = pezzo(p, rng)
+        img = foto(p, d, rng) if p.get('foto') else pezzo(p, rng)
         img.save(dest / f"{p['nome']}.webp", 'WEBP', quality=88, method=4)
         man[p['nome']] = [p['w'], p['h'], M]
         print(p['nome'], img.size)

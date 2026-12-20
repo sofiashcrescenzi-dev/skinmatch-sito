@@ -13,7 +13,7 @@ volume in dB. Con frase null la terza voce è un istante assoluto; parola null =
 voce-tempi.json come in kit.js (la voce parte a 0,15 s), quindi restano allineati anche se la voce cambia.
 Il video usa un solo <audio id="suoni" src="assets/suoni.mp3" data-start="0">.
 
-Suoni registrati (licenza in suoni/fonti.json): muggito (Pixabay, «Cow Moo» di DRAGON-STUDIO, licenza Pixabay).
+Suoni registrati (licenza in suoni/fonti.json): muggito (Pixabay, «Cow Moo» di DRAGON-STUDIO) e coccode (Pixabay, «chicken cluking type 3» di RibhavAgrawal), licenza Pixabay.
 """
 import json
 import re

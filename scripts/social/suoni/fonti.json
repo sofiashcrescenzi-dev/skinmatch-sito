@@ -6,6 +6,13 @@
   "licenza": "Pixabay Content License (uso commerciale, senza attribuzione obbligatoria)",
   "preso": "2026-12-20, Mario; tagliato il silenzio iniziale e sfumata la coda (1,35 s)"
  },
+ "coccode": {
+  "titolo": "chicken cluking type 3",
+  "autore": "RibhavAgrawal",
+  "pagina": "https://pixabay.com/sound-effects/nature-chicken-cluking-type-3-293320/",
+  "licenza": "Pixabay Content License (uso commerciale, senza attribuzione obbligatoria)",
+  "preso": "2026-12-20, Mario; tagliato da 2,72 a 3,50 s (un colpo e il verso lungo), tolto il ronzio sotto 480 Hz, sfumato (0,78 s)"
+ },
  "carta, fruscio, goccia, zoom, vetro, timbro, tic, bip, pop, campanella": {
   "licenza": "sintetizzati da noi con scripts/social/suoni.py --fai"
  }
