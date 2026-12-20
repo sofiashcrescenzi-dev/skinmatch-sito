@@ -1,0 +1,109 @@
+/* LA CARD «COZY» DI SKINMATCH (20/12/2026, scelte 149 e 15 del PO: la versione B delle card di Aedes su tutti i siti).
+   La stessa card della prova approvata (4:5, il prodotto sulla tinta, il retro che sale), vestita da Skinmatch: la tinta
+   del prodotto mescolata con la carnagione della sua categoria (le sei di Fototipi), il cacao per il testo e per il
+   retro, la pesca come accento, Familjen Grotesk per il nome e Inclusive Sans per il resto. In fondo a destra il
+   campione di sempre (prezzo + «Acquista»), alla stessa altezza in ogni card.
+   ⚠️ Le misure stanno in unita del contenitore (cqi = 1% della larghezza della card): la stessa card va nella griglia da
+   quattro colonne e in quella da una, e i testi crescono e calano con lei, senza soglie. */
+.cozy{--curva:cubic-bezier(.2,0,0,1);--cozy-in:clamp(12px,4.8cqi,18px);
+  position:relative;display:block;container-type:inline-size;aspect-ratio:4/5;border-radius:var(--raggio);overflow:hidden;isolation:isolate;
+  background:color-mix(in oklab,var(--tinta,var(--carne)) 62%,var(--carne));color:var(--cacao);font-family:var(--font-testo);min-width:0;
+  box-shadow:0 0 0 1px var(--riga);transition:transform .3s var(--curva),box-shadow .3s var(--curva)}
+.cozy:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--riga),0 14px 30px -18px var(--ombra)}
+.cozy-tela{position:absolute;inset:0;display:block;color:inherit;text-decoration:none;border-radius:inherit}
+.cozy-tela:focus-visible{outline:3px solid var(--cacao);outline-offset:-4px}
+.cozy-tela::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;transition:background .45s var(--curva)}
+
+/* la foto: B nella zona alta (sotto la testa, 12% ai lati, lo spazio del piede sotto); A a tutta card */
+.cozy-pezzo{position:absolute;left:12%;top:13%;width:76%;height:45%;max-width:none;object-fit:contain;z-index:0;
+  filter:drop-shadow(0 10px 12px rgba(46,28,21,.12));transition:transform .6s var(--curva),filter .45s var(--curva)}
+.cozy-foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:0;transition:transform .6s var(--curva),filter .45s var(--curva)}
+/* senza foto: il segno di Skinmatch, le due mezzelune sfalsate */
+.cozy-vuota{position:absolute;left:50%;top:35%;width:34%;aspect-ratio:1;translate:-50% -50%;display:flex}
+.cozy-vuota span{flex:1;border-radius:99px 0 0 99px;background:var(--f2);opacity:.6}
+.cozy-vuota span+span{border-radius:0 99px 99px 0;background:var(--f3);translate:0 14%}
+
+/* in alto: il passaggio e il momento; a destra il posto del bottone tondo, che cosi non cade mai sul prodotto */
+.cozy-testa{position:absolute;z-index:2;top:11px;left:11px;right:62px;display:flex}
+.cozy-chip{min-width:0;max-width:100%;padding:6px 12px;border-radius:99px;background:rgba(250,246,244,.86);
+  font-size:12.5px;font-weight:700;line-height:1.2;color:var(--cacao);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* in basso, da ferma: marca, nome e misura. Il piede e ancorato al fondo: il campione sta sempre alla stessa altezza */
+.cozy-piede{position:absolute;z-index:2;left:var(--cozy-in);right:var(--cozy-in);bottom:var(--cozy-in);
+  display:flex;flex-direction:column;transition:opacity .25s var(--curva),transform .35s var(--curva)}
+.cozy-marca{display:block;font-size:clamp(11px,3.6cqi,12.5px);font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--grigio);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cozy-nome{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;
+  font-family:var(--font-titolo);font-weight:700;font-size:clamp(17px,7cqi,26px);line-height:1.08;letter-spacing:-.015em;margin:4px 0 10px;
+  overflow-wrap:anywhere}
+.cozy-nome[data-lungo="1"]{font-size:clamp(16px,6cqi,22px)}
+.cozy-nome[data-lungo="2"]{font-size:clamp(15px,5.2cqi,19px);line-height:1.12}
+.cozy-riga{display:flex;align-items:center;min-height:48px;padding-right:calc(9.8em + 8px)}
+.cozy-dove{min-width:0;font-size:clamp(12.5px,4cqi,14px);font-weight:600;color:var(--grigio);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* il campione: fuori dal link della card e sopra il retro, sempre in fondo a destra */
+.cozy-compra{position:absolute;z-index:3;right:var(--cozy-in);bottom:var(--cozy-in);display:flex}
+.cozy-compra .campione{font-size:clamp(14px,4.4cqi,15.5px)}
+.cozy-compra .campione .cp{font-size:clamp(15px,4.8cqi,17px);background:rgba(250,246,244,.92)}
+
+/* il bottone tondo: sul telefono apre il retro, sul computer e un invito */
+.cozy-apri{position:absolute;z-index:3;right:8px;top:7px;width:44px;height:44px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--latte);color:var(--cacao);box-shadow:0 0 0 1px var(--riga);display:grid;place-items:center;transition:transform .25s var(--curva),background .2s}
+.cozy-apri svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;transition:transform .35s var(--curva)}
+.cozy-apri:active{transform:scale(.94)}
+.cozy-apri:focus-visible{outline:3px solid var(--cacao);outline-offset:2px}
+
+/* IL RETRO: un foglio cacao sale dal basso e lascia libero il campione */
+.cozy-retro{position:absolute;z-index:2;left:0;right:0;bottom:0;max-height:calc(100% - 58px);overflow:hidden;display:flex;flex-direction:column;gap:9px;
+  padding:clamp(15px,5.4cqi,19px) var(--cozy-in) calc(var(--cozy-in) + 58px);color:var(--latte);
+  background:rgba(46,28,21,.96);border-radius:var(--raggio) var(--raggio) 0 0;transform:translateY(101%);transition:transform .42s var(--curva)}
+.cozy-retro .cozy-marca{color:rgba(250,246,244,.72)}
+.cozy-nome-retro{font-size:clamp(16px,5.8cqi,21px);margin:-5px 0 0}
+.cozy-sotto{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:clamp(13px,4.1cqi,14px);line-height:1.35;color:rgba(250,246,244,.86)}
+.cozy-attivi{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:clamp(12.5px,4cqi,13.5px);font-weight:700;color:var(--f2)}
+.cozy-attivi>span{display:inline-flex;align-items:center;gap:5px}
+.cozy-tag{display:flex;flex-wrap:wrap;gap:5px}
+.cozy-tag>span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(250,246,244,.12);color:var(--latte)}
+.cozy-retro .info-negozio.breve{color:rgba(250,246,244,.86);font-size:12.5px}
+.cozy-retro .info-negozio b{color:var(--latte)}
+.cozy-retro .info-negozio .icona{color:var(--f2)}
+/* «La scheda completa»: l'ultima riga del retro, sopra il campione (in fondo a sinistra si sovrapponeva al prezzo) */
+.cozy-scheda{display:inline-flex;align-items:center;gap:6px;
+  font-size:clamp(13px,4.2cqi,14.5px);font-weight:700;color:var(--latte);text-decoration:underline;text-underline-offset:3px}
+.cozy-scheda svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@container (max-width:300px){.cozy-tag{display:none}}
+
+@media (hover:hover){
+  .cozy:hover .cozy-retro{transform:none}
+  .cozy:hover .cozy-piede{opacity:0;transform:translateY(10px)}
+  .cozy:hover .cozy-apri svg{transform:rotate(45deg)}
+  .cozy:hover .cozy-compra .cn{background:var(--f2);color:var(--cacao)}
+  .cozy-a:hover .cozy-foto{transform:scale(1.03);filter:blur(2px) brightness(.8)}
+  .cozy-b:hover .cozy-pezzo{transform:translateY(-16%) scale(.82)}
+}
+.cozy.aperta .cozy-retro,.cozy:has(.cozy-tela:focus-visible) .cozy-retro{transform:none}
+.cozy.aperta .cozy-piede,.cozy:has(.cozy-tela:focus-visible) .cozy-piede{opacity:0;transform:translateY(10px)}
+.cozy.aperta .cozy-apri svg{transform:rotate(45deg)}
+.cozy.aperta .cozy-compra .cn{background:var(--f2);color:var(--cacao)}
+.cozy-a.aperta .cozy-foto{filter:blur(2px) brightness(.8)}
+.cozy-b.aperta .cozy-pezzo{transform:translateY(-16%) scale(.82)}
+
+/* ── A: la foto riempie la card ───────────────────────────────────────────────────────────────────────────────── */
+.cozy-a{color:var(--latte);background:var(--cacao)}
+.cozy-a .cozy-tela::before{background:linear-gradient(180deg,rgba(46,28,21,.18) 0%,rgba(46,28,21,0) 26%,rgba(46,28,21,0) 46%,rgba(46,28,21,.85) 100%)}
+.cozy-a .cozy-marca,.cozy-a .cozy-dove{color:rgba(250,246,244,.86)}
+.cozy-a .cozy-retro{background:rgba(46,28,21,.72)}
+
+/* ── B: il prodotto sulla tinta ───────────────────────────────────────────────────────────────────────────────── */
+/* foto intera su fondo bianco: il multiply di sempre (il bianco prende la tinta) */
+.cozy-m .cozy-pezzo{mix-blend-mode:multiply;filter:none}
+/* foto intera che non si puo fondere (scena, prodotto bianco, fondo colorato): una tessera con gli angoli tondi */
+.cozy-t .cozy-pezzo{object-fit:cover;border-radius:var(--raggio-piccolo);filter:none;box-shadow:0 0 0 1px var(--riga)}
+
+/* le griglie: card da almeno ~250 px, una colonna sul telefono, quattro sul computer (prima: 300 px, tre colonne) */
+.griglia:has(>.cozy){grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+
+@media (prefers-reduced-motion:reduce){
+  .cozy,.cozy *{transition:none!important}
+  .cozy:hover{transform:none}
+}

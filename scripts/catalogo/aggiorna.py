@@ -76,6 +76,12 @@ for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altr
     r = subprocess.run([sys.executable, str(Path(__file__).parent / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=R)
     if r.returncode:
         sys.exit(f'{cmd[0]}: {r.stderr[-800:]}')
+# ⚠️ LE CARD «COZY» (20/12/2026, scelte 149 e 15 del PO): al_sito.py riscrive prodotti.json da capo, lo scontorno
+# rimette in ogni prodotto la tinta e il modo della card (foto_scontorni.py: guarda con Apple Vision solo le foto nuove,
+# entro 15 minuti). Se non va, il giro continua: senza tinta la card posa la foto sulla carnagione della categoria.
+r = subprocess.run([sys.executable, str(Path(__file__).parent / 'foto_scontorni.py'), '--minuti', '15'], capture_output=True, text=True, cwd=R)
+if r.returncode:
+    print('card cozy, scontorno non fatto:', (r.stdout + r.stderr)[-300:])
 dopo = impronta()
 # ⚠️ IL GUARDIANO FERMA IL GIRO (4/12/2026, Federico: «il guardiano deve fermare il giro se qualcosa sfugge»). Prima di
 # registrare il catalogo nuovo girano i guardiani (scripts/guardiani.ts): se una regola del catalogo blocca (codici a
@@ -104,6 +110,8 @@ if prima != dopo:
     # si mette in coda e si chiama il flusso, che pubblica come per «Pubblica» dall'admin.
     git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True)
     git('add', '--', *[f for f in GENERATI if (R / f).exists()], 'public/immagini', 'media')
+    if (R / 'scripts' / 'catalogo' / 'foto-scontorni.json').exists():  # l'indice delle foto gia guardate dallo scontorno
+        git('add', '--', 'scripts/catalogo/foto-scontorni.json')
     if git('diff', '--cached', '--quiet').returncode:
         git('commit', '-q', '-m', 'Catalogo e foto aggiornati\n\nRedazione Skinmatch\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')
         git('pull', '--rebase', '--autostash', '--quiet')

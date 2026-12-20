@@ -2,6 +2,7 @@ import Header from '@/components/Header';
 import Piede from '@/components/Piede';
 import Guasti from '@/components/Guasti';
 import Arrivi from '@/components/Arrivi';
+import CarteAperte from '@/components/CarteAperte';
 import { ARTICOLI, NOZIONI } from '@/lib/dati';
 
 export default function SitoLayout({ children }: { children: React.ReactNode }) {
@@ -18,6 +19,8 @@ export default function SitoLayout({ children }: { children: React.ReactNode }) 
       <Piede rivista={rivista} />
       <Guasti />
       <Arrivi />
+      {/* il bottone tondo delle card «cozy» (20/12/2026): un ascoltatore solo per la pagina */}
+      <CarteAperte />
     </>
   );
 }
