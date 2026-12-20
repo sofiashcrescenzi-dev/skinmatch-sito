@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import IconaAttivo from '@/components/IconaAttivo';
 import { negozio } from '@/lib/formato';
+import { senzaAnno } from '@/lib/senza-anno';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
 import { CATALOGO } from '@/lib/dati';
@@ -42,10 +43,11 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
   const amb = (p as Prodotto & { amb?: number | string }).amb === 'p' && !!p.image;
   const modo = amb ? 'a' : cz && p.image ? (cz[3] === 's' && cz[1] ? 's' : cz[3] === 't' ? 't' : 'm') : 'm';
   const src = modo === 's' ? cz![1]! : p.image;
-  const lungo = p.name.length > 48 ? '2' : p.name.length > 32 ? '1' : undefined;
+  const titolo = senzaAnno(p.name).nome;   // niente anno nel titolo della card (20/12/2026, lib/senza-anno.ts)
+  const lungo = titolo.length > 48 ? '2' : titolo.length > 32 ? '1' : undefined;
   const stile = { ['--tinta' as string]: cz?.[0] || undefined, ['--carne' as string]: CARNE[cat?.id || ''] || '#f6ebe4' } as React.CSSProperties;
   const attivi = (p.scheda?.attivi || []).slice(0, 3);
-  const nome = `${p.brand} ${p.name}`;
+  const nome = `${p.brand} ${titolo}`;
 
   const tela = (
     <>
@@ -56,12 +58,12 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
       {chip && <span className="cozy-testa"><span className="cozy-chip">{chip}</span></span>}
       <span className="cozy-piede">
         <span className="cozy-marca">{p.brand}</span>
-        <span className="cozy-nome" data-lungo={lungo}>{p.name}</span>
+        <span className="cozy-nome" data-lungo={lungo}>{titolo}</span>
         <span className="cozy-riga"><span className="cozy-dove">{misura || dove}</span></span>
       </span>
       <span className="cozy-retro" aria-hidden="true">
         <span className="cozy-marca">{p.brand}</span>
-        <span className="cozy-nome cozy-nome-retro">{p.name}</span>
+        <span className="cozy-nome cozy-nome-retro">{titolo}</span>
         {p.subtitle && <span className="cozy-sotto">{p.subtitle}</span>}
         {!p.scheda && p.description && <span className="cozy-sotto">{p.description}</span>}
         {attivi.length > 0 && (

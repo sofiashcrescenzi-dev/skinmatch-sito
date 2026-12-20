@@ -98,7 +98,11 @@
 /* foto intera su fondo bianco: il multiply di sempre (il bianco prende la tinta) */
 .cozy-m .cozy-pezzo{mix-blend-mode:multiply;filter:none}
 /* foto intera che non si puo fondere (scena, prodotto bianco, fondo colorato): una tessera con gli angoli tondi */
-.cozy-t .cozy-pezzo{object-fit:cover;border-radius:var(--raggio-piccolo);filter:none;box-shadow:0 0 0 1px var(--riga)}
+/* la tessera (20/12/2026, il PO: «alcuni medicube non vedo il prodotto centrato», «sulla ventus attack uno strano zoom»):
+   la foto intera, mai ritagliata di nuovo: contain e centrata, su fondo bianco con un po' di respiro dentro. La tessera
+   prende la forma della foto (larghezza dall'altezza, centrata fra left e right): una foto verticale non resta in mezzo
+   a due bande bianche */
+.cozy-t .cozy-pezzo{width:auto;max-width:76%;right:12%;margin-inline:auto;object-fit:contain;object-position:50% 50%;background:#fff;padding:clamp(8px,4.5cqi,18px);box-sizing:border-box;border-radius:var(--raggio-piccolo);filter:none;box-shadow:0 0 0 1px var(--riga)}
 
 /* le griglie: card da almeno ~250 px, una colonna sul telefono, quattro sul computer (prima: 300 px, tre colonne) */
 .griglia:has(>.cozy){grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
