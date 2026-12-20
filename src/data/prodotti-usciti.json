@@ -37,6 +37,24 @@
    "slug": "detergente-vinopure-purifying",
    "uscito": "2026-12-06"
   },
+  "bc-729238146594": {
+   "brand": "Shiseido",
+   "name": "Ginza Tokyo Sports BB WetForce, Medium Dark",
+   "slug": "protezione-solare-ginza-tokyo-sports-bb-medium",
+   "uscito": "2026-12-20"
+  },
+  "bc-729238146600": {
+   "brand": "Shiseido",
+   "name": "Ginza Tokyo Sports BB WetForce, Dark",
+   "slug": "protezione-solare-ginza-tokyo-sports-bb-spf50",
+   "uscito": "2026-12-20"
+  },
+  "bc-729238146617": {
+   "brand": "Shiseido",
+   "name": "Ginza Tokyo Sports BB WetForce, Very Dark",
+   "slug": "protezione-solare-ginza-tokyo-sports-bb-very",
+   "uscito": "2026-12-20"
+  },
   "bc-768614103202": {
    "brand": "Shiseido",
    "name": "Perfomance Advanced Super Revializing",
@@ -102,6 +120,12 @@
    "name": "Intensive Aha Peel Doux",
    "slug": "esfoliante-intensive-aha-doux-sensibili",
    "uscito": "2026-12-11"
+  },
+  "fm-74070": {
+   "brand": "Numbuzin",
+   "name": "N.3 Porcelain",
+   "slug": "crema-solare-3-porcelain-base-skip",
+   "uscito": "2026-12-20"
   },
   "fs-912321003": {
    "brand": "SkinCeuticals",
@@ -673,6 +697,12 @@
    "slug": "crema-no-6",
    "uscito": "2026-12-19"
   },
+  "lk-360978": {
+   "brand": "Shiseido",
+   "name": "Sports BB Compact",
+   "slug": "protezione-solare-sports-bb-compact-powder",
+   "uscito": "2026-12-20"
+  },
   "lk-370111": {
    "brand": "Filorga",
    "name": "Ncef",
@@ -1057,6 +1087,12 @@
    "slug": "siero-hydrabio",
    "uscito": "2026-12-11"
   },
+  "lk-751221": {
+   "brand": "TirTir",
+   "name": "Fissatore",
+   "slug": "maschera-fissatore-fit",
+   "uscito": "2026-12-20"
+  },
   "lk-755439": {
    "brand": "La Roche-Posay",
    "name": "Mela B3, crema occhi per correggere le discromie",
@@ -1255,6 +1291,12 @@
    "slug": "crema-nad",
    "uscito": "2026-12-06"
   },
+  "lk-901570": {
+   "brand": "Noreva",
+   "name": "Exfoliac BB Gold",
+   "slug": "crema-exfoliac-bb-gold",
+   "uscito": "2026-12-20"
+  },
   "lk-901800": {
    "brand": "Biotherm",
    "name": "Homme Force Supreme Contorno occhi",
@@ -1266,6 +1308,12 @@
    "name": "Sebiaclear Pure",
    "slug": "integratore-sebiaclear-pure",
    "uscito": "2026-12-01"
+  },
+  "lk-903867": {
+   "brand": "Dr.Jart+",
+   "name": "+ BB Premium Beauty",
+   "slug": "protezione-solare-bb-premium-beauty-balm",
+   "uscito": "2026-12-20"
   },
   "lk-904481": {
    "brand": "Filorga",
