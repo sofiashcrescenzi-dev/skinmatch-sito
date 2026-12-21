@@ -1,13 +1,12 @@
 /* LA CARD «COZY» DI SKINMATCH (20/12/2026, scelte 149 e 15 del PO: la versione B delle card di Aedes su tutti i siti).
-   La stessa card della prova approvata (4:5, il prodotto sulla tinta, il retro che sale), vestita da Skinmatch: la tinta
-   del prodotto mescolata con la carnagione della sua categoria (le sei di Fototipi), il cacao per il testo e per il
-   retro, la pesca come accento, Familjen Grotesk per il nome e Inclusive Sans per il resto. In fondo a destra il
-   campione di sempre (prezzo + «Acquista»), alla stessa altezza in ogni card.
+   La stessa card della prova approvata (4:5, il prodotto sulla card, il retro che sale), vestita da Skinmatch: fondo
+   bianco uniforme, cacao per il testo e per il retro, pesca come accento, Familjen Grotesk per il nome e Inclusive Sans
+   per il resto. In fondo a destra, il campione di sempre (prezzo + «Acquista»), alla stessa altezza in ogni card.
    ⚠️ Le misure stanno in unita del contenitore (cqi = 1% della larghezza della card): la stessa card va nella griglia da
    quattro colonne e in quella da una, e i testi crescono e calano con lei, senza soglie. */
 .cozy{--curva:cubic-bezier(.2,0,0,1);--cozy-in:clamp(12px,4.8cqi,18px);
   position:relative;display:block;container-type:inline-size;aspect-ratio:4/5;border-radius:var(--raggio);overflow:hidden;isolation:isolate;
-  background:color-mix(in oklab,var(--tinta,var(--carne)) 62%,var(--carne));color:var(--cacao);font-family:var(--font-testo);min-width:0;
+  background:var(--foglio);color:var(--cacao);font-family:var(--font-testo);min-width:0;
   box-shadow:0 0 0 1px var(--riga);transition:transform .3s var(--curva),box-shadow .3s var(--curva)}
 .cozy:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--riga),0 14px 30px -18px var(--ombra)}
 .cozy-tela{position:absolute;inset:0;display:block;color:inherit;text-decoration:none;border-radius:inherit}

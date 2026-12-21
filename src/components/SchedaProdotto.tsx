@@ -12,20 +12,16 @@ import InfoNegozio from '@/components/InfoNegozio';
 import './carta-cozy.css';
 
 // ⚠️ LA CARD «COZY» (20/12/2026, scelte 149 e 15 del PO: la versione B delle card di Aedes, «stupenda, proviamola anche
-// sugli altri»). Una card 4:5: il prodotto scontornato da Apple Vision posato su una tinta presa dal suo colore (cz nel
-// catalogo, scripts/catalogo/foto_scontorni.py), oppure la foto intera in multiply o come tessera quando lo scontorno non
-// regge. Da ferma: il passaggio e il momento in alto, marca e nome in basso; in fondo, sempre alla stessa altezza, il
+// sugli altri»). Una card 4:5: il prodotto scontornato da Apple Vision posato sul fondo bianco unico, oppure la foto
+// intera in multiply o come tessera quando lo scontorno non regge. Da ferma: il passaggio e il momento in alto, marca e
+// nome in basso; in fondo, sempre alla stessa altezza, il
 // campione (il prezzo e «Acquista», link di affiliazione col clic contato). Il retro sale col mouse sul computer e col
 // bottone tondo sul telefono (CarteAperte): sottotitolo, attivi, spedizione e codici, tag e «La scheda completa».
-// La tinta si mescola con la carnagione della categoria (tonoProdotto): resta il colore del prodotto, nei toni di Fototipi.
+// Le card B hanno un solo fondo bianco: i dati colore del catalogo restano disponibili, ma non cambiano la card.
 // Il campione sta FUORI dal link della card (niente link dentro un link) ed e sopra il retro, quindi si vede sempre.
 // Prima del 20/12: una carta orizzontale con la foto a sinistra (Federico, 15/10). Niente prezzo ogni 10 ml.
 type Cz = [string | null, string | null, number | null, string, number?];
 
-const CARNE: Record<string, string> = {
-  detergenti: '#fbefe7', cerotti: '#fbefe7', creme: '#f6ebe4', sieri: '#f2e3d8', attivi: '#efdfd3',
-  capelli: '#eedcd0', shampoo: '#eedcd0', barba: '#eedcd0', integratori: '#ecdacd',
-};
 const BREVE: Record<string, string> = {
   detergenti: 'Detergente', sieri: 'Siero', creme: 'Crema', solari: 'Solare', attivi: 'Trattamento', maschere: 'Maschera',
   occhi: 'Contorno occhi', cerotti: 'Cerotti', shampoo: 'Shampoo', capelli: 'Capelli', barba: 'Barba', integratori: 'Integratore',
@@ -45,7 +41,6 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
   const src = modo === 's' ? cz![1]! : p.image;
   const titolo = senzaAnno(p.name).nome;   // niente anno nel titolo della card (20/12/2026, lib/senza-anno.ts)
   const lungo = titolo.length > 48 ? '2' : titolo.length > 32 ? '1' : undefined;
-  const stile = { ['--tinta' as string]: cz?.[0] || undefined, ['--carne' as string]: CARNE[cat?.id || ''] || '#f6ebe4' } as React.CSSProperties;
   const attivi = (p.scheda?.attivi || []).slice(0, 3);
   const nome = `${p.brand} ${titolo}`;
 
@@ -79,7 +74,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
   );
 
   return (
-    <article className={`cozy cozy-${modo === 'a' ? 'a' : 'b'} cozy-${modo}`} style={stile} data-id={p.id}>
+    <article className={`cozy cozy-${modo === 'a' ? 'a' : 'b'} cozy-${modo}`} data-id={p.id}>
       {sopra}
       {href
         ? <Link href={href} className="cozy-tela" aria-label={`${nome}${misura ? `, ${misura}` : ''}`}>{tela}</Link>
