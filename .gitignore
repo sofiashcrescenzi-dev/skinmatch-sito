@@ -62,3 +62,7 @@ scripts/social/video/*.mp4
 # copertine generate da scripts/social/carica-wavly.py: non vanno nel repository e non devono fermare pubblica.py (20/12/2026)
 scripts/social/video/**/wavly-copertina.jpg
 scripts/social/video/**/wavly-mini.jpg
+
+# la musica sotto la voce (Nanni, 21/12/2026, scelta 116): i brani copiati dalla libreria e gli originali solo voce
+scripts/social/musica/*.mp3
+scripts/social/video/**/video-voce.mp4
