@@ -207,5 +207,60 @@
   "md5": "e653555c919acf28b101e90572b39b6b",
   "caricato": "2026-12-21T11:12:16.000Z",
   "url": "/file/skinmatch/vocale-due-creme/video.mp4?v=e653555c91"
+ },
+ "skinmatch-2027-01-11-maschera-batterio": {
+  "cartella": "maschera-batterio",
+  "brano": 23,
+  "file": "23-chill-ambient.mp3",
+  "voce_lufs": -12.0,
+  "musica_lufs": -25.0,
+  "durata": 62.3,
+  "md5": "c9ae6395e32dc55338ff0eef723cb064",
+  "caricato": "2026-12-21T13:08:15.000Z",
+  "url": "/file/skinmatch/2027-01-11-maschera-batterio/video.mp4?v=c9ae6395e3"
+ },
+ "skinmatch-2027-giro-peptidi-messaggio": {
+  "cartella": "peptidi-messaggio",
+  "brano": 16,
+  "file": "16-upbeat-fun-vibe.mp3",
+  "voce_lufs": -10.7,
+  "musica_lufs": -24.0,
+  "durata": 48.5,
+  "md5": "2d763f3a83fd09ec5eb43ebd76bf5c30",
+  "caricato": "2026-12-21T13:08:36.000Z",
+  "url": "/file/skinmatch/peptidi-messaggio/video.mp4?v=2d763f3a83"
+ },
+ "skinmatch-2027-giro-ipoallergenico": {
+  "cartella": "ipoallergenico",
+  "brano": 4,
+  "file": "04-royalty-free-guitar-comfy-cozy.mp3",
+  "voce_lufs": -11.6,
+  "musica_lufs": -24.6,
+  "durata": 52.5,
+  "md5": "9df8d1b7f6ceb2c8eb54a2a6cef59e2c",
+  "caricato": "2026-12-21T13:08:59.000Z",
+  "url": "/file/skinmatch/ipoallergenico/video.mp4?v=9df8d1b7f6"
+ },
+ "skinmatch-2027-giro-vocale-niacinamide": {
+  "cartella": "vocale-niacinamide",
+  "brano": 17,
+  "file": "17-stylish-funk-smooth-party.mp3",
+  "voce_lufs": -17.6,
+  "musica_lufs": -30.0,
+  "durata": 48.0,
+  "md5": "71bd02548d4bfec0abb11060e5670280",
+  "caricato": "2026-12-21T13:09:34.000Z",
+  "url": "/file/skinmatch/vocale-niacinamide/video.mp4?v=71bd02548d"
+ },
+ "skinmatch-2027-giro-neve-sole": {
+  "cartella": "neve-sole",
+  "brano": 5,
+  "file": "05-beautiful-nature.mp3",
+  "voce_lufs": -11.6,
+  "musica_lufs": -24.6,
+  "durata": 55.5,
+  "md5": "38e9bc3b59ce30a7c727bc0731ccb19e",
+  "caricato": "2026-12-21T13:10:03.000Z",
+  "url": "/file/skinmatch/neve-sole/video.mp4?v=38e9bc3b59"
  }
 }

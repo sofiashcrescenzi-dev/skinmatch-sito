@@ -53,6 +53,12 @@ PIANO = [
     ('skinmatch-2027-giro-urea-percentuali', 'urea-percentuali', 'urea-percentuali', 19),
     ('skinmatch-2027-giro-cinquanta-anni', 'cinquanta-anni', 'cinquanta-anni', 24),                  # cinquant'anni: emozione
     ('skinmatch-2027-giro-vocale-due-creme', 'vocale-due-creme', 'vocale-due-creme', 27),
+    # dopo il 10/01 (il PO, 21/12: «la musica in tutto»)
+    ('skinmatch-2027-01-11-maschera-batterio', '2027-01-11-maschera-batterio', 'maschera-batterio', 23),
+    ('skinmatch-2027-giro-peptidi-messaggio', 'peptidi-messaggio', 'peptidi-messaggio', 16),
+    ('skinmatch-2027-giro-ipoallergenico', 'ipoallergenico', 'ipoallergenico', 4),
+    ('skinmatch-2027-giro-vocale-niacinamide', 'vocale-niacinamide', 'vocale-niacinamide', 17),   # vocale
+    ('skinmatch-2027-giro-neve-sole', 'neve-sole', 'neve-sole', 5),                              # neve e sole: beautiful nature
 ]
 
 
