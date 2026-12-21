@@ -57,8 +57,10 @@
   padding:clamp(15px,5.4cqi,19px) var(--cozy-in) calc(var(--cozy-in) + 58px);color:var(--latte);
   background:rgba(46,28,21,.96);border-radius:var(--raggio) var(--raggio) 0 0;transform:translateY(101%);transition:transform .42s var(--curva)}
 .cozy-retro .cozy-marca{color:rgba(250,246,244,.72)}
-.cozy-nome-retro{font-size:clamp(16px,5.8cqi,21px);margin:-5px 0 0}
-.cozy-sotto{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:clamp(13px,4.1cqi,14px);line-height:1.35;color:rgba(250,246,244,.86)}
+.cozy-nome-retro{font-size:clamp(16px,5.8cqi,21px);line-height:1.1;margin:0;flex:0 0 auto;min-height:2.2em;max-height:2.2em;
+  -webkit-line-clamp:2;line-clamp:2}
+.cozy-sotto{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;flex:0 0 auto;min-height:2.6em;max-height:2.6em;
+  overflow:hidden;font-size:clamp(13px,4.1cqi,14px);line-height:1.3;color:rgba(250,246,244,.86)}
 .cozy-attivi{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:clamp(12.5px,4cqi,13.5px);font-weight:700;color:var(--f2)}
 .cozy-attivi>span{display:inline-flex;align-items:center;gap:5px}
 .cozy-tag{display:flex;flex-wrap:wrap;gap:5px}
