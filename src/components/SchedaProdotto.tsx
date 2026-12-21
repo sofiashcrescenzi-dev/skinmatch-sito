@@ -59,8 +59,6 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
       <span className="cozy-retro" aria-hidden="true">
         <span className="cozy-marca">{p.brand}</span>
         <span className="cozy-nome cozy-nome-retro">{titolo}</span>
-        {p.subtitle && <span className="cozy-sotto">{p.subtitle}</span>}
-        {!p.scheda && p.description && <span className="cozy-sotto">{p.description}</span>}
         {attivi.length > 0 && (
           <span className="cozy-attivi">
             {attivi.map((a) => <span key={a.nome}><IconaAttivo id={a.nome} size={16} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}
