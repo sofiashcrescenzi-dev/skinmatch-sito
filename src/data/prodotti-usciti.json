@@ -343,6 +343,12 @@
    "slug": "shampoo-ortica",
    "uscito": "2026-12-13"
   },
+  "lk-132455": {
+   "brand": "ISDIN",
+   "name": "Fotoprotector Hydro",
+   "slug": "lozione-solare-fotoprotector-hydro",
+   "uscito": "2026-12-22"
+  },
   "lk-144527": {
    "brand": "A-Derma",
    "name": "Dermalibour+ Crema",
@@ -679,6 +685,18 @@
    "slug": "lozione-anticaduta",
    "uscito": "2026-12-17"
   },
+  "lk-331291": {
+   "brand": "Institut Esthederm",
+   "name": "Intensive Propolis +",
+   "slug": "siero-intensive-propolis-salicylic-acid",
+   "uscito": "2026-12-22"
+  },
+  "lk-332569": {
+   "brand": "Ducray",
+   "name": "Keracnyl Repair",
+   "slug": "crema-keracnyl-repair",
+   "uscito": "2026-12-22"
+  },
   "lk-334451": {
    "brand": "La Roche-Posay",
    "name": "Cicaplast B5+ Crema",
@@ -708,6 +726,12 @@
    "name": "Ncef",
    "slug": "crema-ncef",
    "uscito": "2026-12-05"
+  },
+  "lk-382501": {
+   "brand": "Institut Esthederm",
+   "name": "Lift & Siero",
+   "slug": "siero-lift-repair",
+   "uscito": "2026-12-22"
   },
   "lk-385081": {
    "brand": "Institut Esthederm",
@@ -762,6 +786,12 @@
    "name": "Toleriane",
    "slug": "detergente-toleriane",
    "uscito": "2026-12-13"
+  },
+  "lk-463370": {
+   "brand": "Klorane",
+   "name": "Menta Acquatica Crema di purezza Bio",
+   "slug": "crema-menta-acquatica-bio",
+   "uscito": "2026-12-22"
   },
   "lk-463961": {
    "brand": "Granions",
@@ -901,6 +931,12 @@
    "slug": "fluido-resveratrol-lift",
    "uscito": "2026-12-06"
   },
+  "lk-518572": {
+   "brand": "Institut Esthederm",
+   "name": "Intensive Hyaluronic+ Siero",
+   "slug": "siero-intensive-hyaluronic",
+   "uscito": "2026-12-22"
+  },
   "lk-521748": {
    "brand": "Cetaphil",
    "name": "Lozione detergente",
@@ -937,6 +973,12 @@
    "slug": "esfoliante-acnestil",
    "uscito": "2026-12-03"
   },
+  "lk-560459": {
+   "brand": "Darphin",
+   "name": "Intral Siero con vitamina B5",
+   "slug": "siero-intral-b5",
+   "uscito": "2026-12-22"
+  },
   "lk-580133": {
    "brand": "Skincyclopedia",
    "name": "Maschera esfoliante per il viso",
@@ -966,6 +1008,12 @@
    "name": "Pro density man shampoo rinforzante",
    "slug": "shampoo-pro",
    "uscito": "2026-12-16"
+  },
+  "lk-637633": {
+   "brand": "CeraVe",
+   "name": "Sa crema lisciante",
+   "slug": "crema-sa",
+   "uscito": "2026-12-22"
   },
   "lk-660873": {
    "brand": "ISDIN",
@@ -1159,11 +1207,41 @@
    "slug": "lozione-detergente-niacinamide",
    "uscito": "2026-12-16"
   },
+  "lk-877514": {
+   "brand": "Institut Esthederm",
+   "name": "Crema perfezionante intensiva",
+   "slug": "crema-perfezionante-intensiva",
+   "uscito": "2026-12-22"
+  },
+  "lk-877590": {
+   "brand": "NeoStrata",
+   "name": "Resurface Peel",
+   "slug": "esfoliante-resurface",
+   "uscito": "2026-12-22"
+  },
+  "lk-878245": {
+   "brand": "ISDIN",
+   "name": "Acniben 2",
+   "slug": "siero-acniben-2",
+   "uscito": "2026-12-22"
+  },
+  "lk-879483": {
+   "brand": "Institut Esthederm",
+   "name": "Excellage Crema",
+   "slug": "crema-excellage",
+   "uscito": "2026-12-22"
+  },
   "lk-881477": {
    "brand": "Darphin",
    "name": "Intral Essential",
    "slug": "lozione-intral-essential",
    "uscito": "2026-12-03"
+  },
+  "lk-881597": {
+   "brand": "Filorga",
+   "name": "Time-Filler Intensive 5XP",
+   "slug": "siero-time-filler-intensive-5xp",
+   "uscito": "2026-12-22"
   },
   "lk-882429": {
    "brand": "Filorga",
@@ -1272,6 +1350,12 @@
    "name": "Gentle Cleanser - Detergente cremoso delicato",
    "slug": "detergente-gentle",
    "uscito": "2026-12-17"
+  },
+  "lk-892623": {
+   "brand": "ISDIN",
+   "name": "Ceutics Glico 25",
+   "slug": "esfoliante-ceutics-glico-25",
+   "uscito": "2026-12-22"
   },
   "lk-897344": {
    "brand": "Institut Esthederm",

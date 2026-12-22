@@ -1705,6 +1705,10 @@
 "id": "lk-741879",
 "primo": "2026-12-04"
 },
+"crema-intensive": {
+"id": "lk-206304",
+"primo": "2026-12-22"
+},
 "crema-intral-active-emulsione-riequilibrante": {
 "id": "lk-877051",
 "primo": "2026-12-04"
@@ -1945,6 +1949,10 @@
 "id": "ys-1137753074",
 "primo": "2026-12-04"
 },
+"crema-peonia": {
+"id": "lk-775098",
+"primo": "2026-12-22"
+},
 "crema-perfezionante-intensiva": {
 "id": "lk-877514",
 "primo": "2026-12-04"
@@ -2160,6 +2168,10 @@
 "crema-sa-levigante-secca-ruvida": {
 "id": "lk-146965",
 "primo": "2026-12-04"
+},
+"crema-sa-lisciante": {
+"id": "lk-625286",
+"primo": "2026-12-22"
 },
 "crema-salicylic-acid-bha-arbutin": {
 "id": "ys-1125409751",
@@ -2412,6 +2424,10 @@
 "crema-solare-foto-ultra-age-repair": {
 "id": "lk-198148",
 "primo": "2026-12-04"
+},
+"crema-solare-fotoprotector-fusion-water": {
+"id": "lk-242308",
+"primo": "2026-12-22"
 },
 "crema-solare-glutatione-niacinamide": {
 "id": "lk-726555",
@@ -3813,6 +3829,10 @@
 "id": "tf-988125427",
 "primo": "2026-12-04"
 },
+"esfoliante-ceutics-glico-15": {
+"id": "lk-892550",
+"primo": "2026-12-22"
+},
 "esfoliante-ceutics-glico-25": {
 "id": "lk-892623",
 "primo": "2026-12-04"
@@ -3884,6 +3904,10 @@
 "esfoliante-exfoliac-scrub": {
 "id": "lk-892936",
 "primo": "2026-12-04"
+},
+"esfoliante-gel": {
+"id": "ys-1071635854",
+"primo": "2026-12-22"
 },
 "esfoliante-illuminante-vitamina": {
 "id": "lk-904459",
@@ -5452,6 +5476,10 @@
 "lozione-prevenzione-caduta": {
 "id": "lk-908167",
 "primo": "2026-12-04"
+},
+"lozione-resurface-plus-acido-glicolico": {
+"id": "lk-935937",
+"primo": "2026-12-22"
 },
 "lozione-ri-crescita-1300-mantenimento-donna": {
 "id": "tf-951138472",
@@ -7437,6 +7465,10 @@
 "id": "lk-913277",
 "primo": "2026-12-04"
 },
+"siero-age-purify": {
+"id": "lk-504053",
+"primo": "2026-12-22"
+},
 "siero-aha-bha-pha-30": {
 "id": "lk-749179",
 "primo": "2026-12-20"
@@ -7853,6 +7885,10 @@
 "id": "lk-753177",
 "primo": "2026-12-20"
 },
+"siero-eclat-sublime-wrinkle-corrective": {
+"id": "lk-935623",
+"primo": "2026-12-22"
+},
 "siero-egf-blue-ac-calming": {
 "id": "ys-1135053141",
 "primo": "2026-12-04"
@@ -7905,6 +7941,14 @@
 "id": "lk-905387",
 "primo": "2026-12-04"
 },
+"siero-excellage": {
+"id": "lk-194286",
+"primo": "2026-12-22"
+},
+"siero-excellage-nt": {
+"id": "lk-512461",
+"primo": "2026-12-22"
+},
 "siero-exomega-ultra-lenitivo": {
 "id": "tf-990066235",
 "primo": "2026-12-04"
@@ -7920,6 +7964,10 @@
 "siero-extreme": {
 "id": "lk-759787",
 "primo": "2026-12-20"
+},
+"siero-fagioli-fermento": {
+"id": "lk-745053",
+"primo": "2026-12-22"
 },
 "siero-ferulic-anti-rughe-pure-vitamin": {
 "id": "lk-465206",
@@ -8284,6 +8332,10 @@
 "siero-n0-5-scalp-longevity-treatment": {
 "id": "tf-951150390",
 "primo": "2026-12-04"
+},
+"siero-nad": {
+"id": "lk-897344",
+"primo": "2026-12-22"
 },
 "siero-ncef-revitalize": {
 "id": "lk-398500",
