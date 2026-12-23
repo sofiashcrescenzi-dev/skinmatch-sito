@@ -825,6 +825,10 @@
 "id": "tf-990685998",
 "primo": "2026-12-04"
 },
+"contorno-occhi-resveratrol-lift": {
+"id": "lk-940035",
+"primo": "2026-12-23"
+},
 "contorno-occhi-resveratrol-lift-liftante": {
 "id": "tf-990860241",
 "primo": "2026-12-04"
@@ -924,6 +928,10 @@
 "contorno-occhi-vinoperfect-illuminante": {
 "id": "tf-986006967",
 "primo": "2026-12-04"
+},
+"contorno-occhi-vinoperfect-illuminante-trattamento": {
+"id": "lk-936406",
+"primo": "2026-12-23"
 },
 "contorno-occhi-vt-pdrn-reedle-shot": {
 "id": "sv-90682",
@@ -1164,6 +1172,10 @@
 "crema-blue-calming-2026-version": {
 "id": "ys-1138001259",
 "primo": "2026-12-04"
+},
+"crema-blue-egf-intensive-pro": {
+"id": "ys-1137994770",
+"primo": "2026-12-23"
 },
 "crema-bounce": {
 "id": "lk-914128",
@@ -1428,6 +1440,10 @@
 "crema-difesa-palpebre": {
 "id": "lk-920515",
 "primo": "2026-12-11"
+},
+"crema-discipl-crespo": {
+"id": "lk-950763",
+"primo": "2026-12-23"
 },
 "crema-dive": {
 "id": "fm-66912",
@@ -1701,6 +1717,10 @@
 "id": "lk-918114",
 "primo": "2026-12-04"
 },
+"crema-idratazione-totale": {
+"id": "lk-509783",
+"primo": "2026-12-23"
+},
 "crema-illuminante-luminosita": {
 "id": "lk-741879",
 "primo": "2026-12-04"
@@ -1732,6 +1752,10 @@
 "crema-leggera-vitamina": {
 "id": "lk-903509",
 "primo": "2026-12-04"
+},
+"crema-leggero": {
+"id": "lk-436407",
+"primo": "2026-12-23"
 },
 "crema-lift-integral": {
 "id": "lk-748928",
@@ -2452,6 +2476,10 @@
 "crema-solare-hyaluron-filler-elasticita": {
 "id": "lk-909972",
 "primo": "2026-12-20"
+},
+"crema-solare-hyaluron-filler-elasticity": {
+"id": "lk-950219",
+"primo": "2026-12-23"
 },
 "crema-solare-hyaluron-filler-elasticity-rose-acido-ialuronico": {
 "id": "lk-493803",
@@ -3277,6 +3305,10 @@
 "id": "lk-704024",
 "primo": "2026-12-04"
 },
+"detergente-exomega-gel-detergente": {
+"id": "lk-951716",
+"primo": "2026-12-23"
+},
 "detergente-fig": {
 "id": "sv-28574",
 "primo": "2026-12-04"
@@ -4005,6 +4037,10 @@
 "id": "tf-990685974",
 "primo": "2026-12-04"
 },
+"esfoliante-rcube-liquid-7-liquido": {
+"id": "lk-933862",
+"primo": "2026-12-23"
+},
 "esfoliante-replenishing-multi-acid": {
 "id": "lk-362602",
 "primo": "2026-12-04"
@@ -4276,6 +4312,10 @@
 "fluido-resveratrol-lift": {
 "id": "lk-514369",
 "primo": "2026-12-04"
+},
+"fluido-resveratrol-lift-cashmere": {
+"id": "lk-504251",
+"primo": "2026-12-23"
 },
 "fluido-solaire-protettivo-kpf50": {
 "id": "tf-973985955",
@@ -5965,6 +6005,10 @@
 "id": "sb-13301_18926",
 "primo": "2026-12-04"
 },
+"maschera-maschere-professionali-masque": {
+"id": "sb-9636_13960",
+"primo": "2026-12-23"
+},
 "maschera-masque-instant-repulp-tonificante": {
 "id": "fm-19452",
 "primo": "2026-12-04"
@@ -6497,6 +6541,10 @@
 "id": "lk-508943",
 "primo": "2026-12-04"
 },
+"olio-xemose-c8-1": {
+"id": "lk-950574",
+"primo": "2026-12-23"
+},
 "olio-xemose-lenitivo": {
 "id": "lk-507771",
 "primo": "2026-12-04"
@@ -6816,6 +6864,10 @@
 "shampoo-anaphase-dopo-fortificante": {
 "id": "lk-48616",
 "primo": "2026-12-04"
+},
+"shampoo-anticaduta": {
+"id": "lk-919888",
+"primo": "2026-12-23"
 },
 "shampoo-anticaduta-preshampoo": {
 "id": "cr-780146-Preshampoo-Anticaduta-Acquisto Singolo",
@@ -8061,6 +8113,14 @@
 "id": "lk-904566",
 "primo": "2026-12-04"
 },
+"siero-hyal-act-proc": {
+"id": "lk-951051",
+"primo": "2026-12-23"
+},
+"siero-hyal-act-proc-lift": {
+"id": "lk-950553",
+"primo": "2026-12-23"
+},
 "siero-hyalu-b5": {
 "id": "lk-520985",
 "primo": "2026-12-04"
@@ -8241,6 +8301,10 @@
 "id": "lk-382501",
 "primo": "2026-12-04"
 },
+"siero-lift-repair-levigante": {
+"id": "lk-897941",
+"primo": "2026-12-23"
+},
 "siero-liftactiv-collagen-specialist-16": {
 "id": "lk-760956",
 "primo": "2026-12-04"
@@ -8332,6 +8396,10 @@
 "siero-n0-5-scalp-longevity-treatment": {
 "id": "tf-951150390",
 "primo": "2026-12-04"
+},
+"siero-n7-shine": {
+"id": "lk-950527",
+"primo": "2026-12-23"
 },
 "siero-nad": {
 "id": "lk-897344",
@@ -8508,6 +8576,10 @@
 "siero-pure-vitamin-c24-face": {
 "id": "lk-760875",
 "primo": "2026-12-20"
+},
+"siero-rc-line-smoothing": {
+"id": "lk-949922",
+"primo": "2026-12-23"
 },
 "siero-real-cica": {
 "id": "lk-753348",
@@ -8712,6 +8784,10 @@
 "siero-spicule-niacinamide-shot-260": {
 "id": "lk-724994",
 "primo": "2026-12-20"
+},
+"siero-succo-betulla": {
+"id": "lk-449752",
+"primo": "2026-12-23"
 },
 "siero-super-matcha-pore-tightening": {
 "id": "ys-1134618394",
