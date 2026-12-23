@@ -16,7 +16,8 @@ import './carta-cozy.css';
 // intera in multiply o come tessera quando lo scontorno non regge. Da ferma: il passaggio e il momento in alto, marca e
 // nome in basso; in fondo, sempre alla stessa altezza, il
 // campione (il prezzo e «Acquista», link di affiliazione col clic contato). Il retro sale col mouse sul computer e col
-// bottone tondo sul telefono (CarteAperte): sottotitolo, attivi, spedizione e codici, tag e «La scheda completa».
+// bottone tondo sul telefono (CarteAperte). Dal 23/12/2026 (il PO: «controlla bene il miglior modo per strutturarlo» e
+// «puntare su la qualità degli attivi»): marca e misura, nome, gli attivi uno per riga con la percentuale, spedizione, scheda.
 // Le card B hanno un solo fondo bianco: i dati colore del catalogo restano disponibili, ma non cambiano la card.
 // Il campione sta FUORI dal link della card (niente link dentro un link) ed e sopra il retro, quindi si vede sempre.
 // Prima del 20/12: una carta orizzontale con la foto a sinistra (Federico, 15/10). Niente prezzo ogni 10 ml.
@@ -57,14 +58,15 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
         <span className="cozy-riga"><span className="cozy-dove">{misura || dove}</span></span>
       </span>
       <span className="cozy-retro" aria-hidden="true">
-        <span className="cozy-marca">{p.brand}</span>
+        <span className="cozy-marca">{p.brand}{misura ? ` · ${misura}` : ''}</span>
         <span className="cozy-nome cozy-nome-retro">{titolo}</span>
-        {attivi.length > 0 && (
+        {attivi.length > 0 ? (
           <span className="cozy-attivi">
-            {attivi.map((a) => <span key={a.nome}><IconaAttivo id={a.nome} size={16} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}
+            {attivi.map((a) => (
+              <span key={a.nome}><IconaAttivo id={a.nome} size={18} /><span>{a.nome}</span>{a.perc ? <b>{String(a.perc).replace('.', ',')}%</b> : null}</span>
+            ))}
           </span>
-        )}
-        {tag.length > 0 && <span className="cozy-tag">{tag.map((t) => <span key={t}>{t}</span>)}</span>}
+        ) : tag.length > 0 && <span className="cozy-tag">{tag.map((t) => <span key={t}>{t}</span>)}</span>}
         <InfoNegozio negozio={dove} prezzo={p.price} breve />
         {href && <span className="cozy-scheda">La scheda completa <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg></span>}
       </span>

@@ -52,15 +52,21 @@
 .cozy-apri:active{transform:scale(.94)}
 .cozy-apri:focus-visible{outline:3px solid var(--cacao);outline-offset:2px}
 
-/* IL RETRO: un foglio cacao sale dal basso e lascia libero il campione */
+/* IL RETRO: un foglio cacao sale dal basso e lascia libero il campione.
+   (23/12/2026) Il foglio e pieno, senza trasparenza: il prodotto non si vede piu dietro le parole. Nessuna riga si puo
+   stringere (flex:0 0 auto): prima, quando il testo non ci stava, nome e sottotitolo si accavallavano. Il nome occupa
+   le righe che usa, una o due. Al centro gli attivi, uno per riga, con la percentuale a destra quando e dichiarata. */
 .cozy-retro{position:absolute;z-index:2;left:0;right:0;bottom:0;max-height:calc(100% - 58px);overflow:hidden;display:flex;flex-direction:column;gap:9px;
   padding:clamp(15px,5.4cqi,19px) var(--cozy-in) calc(var(--cozy-in) + 58px);color:var(--latte);
-  background:rgba(46,28,21,.96);border-radius:var(--raggio) var(--raggio) 0 0;transform:translateY(101%);transition:transform .42s var(--curva)}
+  background:var(--cacao);border-radius:var(--raggio) var(--raggio) 0 0;transform:translateY(101%);transition:transform .42s var(--curva)}
+.cozy-retro>*{flex:0 0 auto}
 .cozy-retro .cozy-marca{color:rgba(250,246,244,.72)}
-.cozy-nome-retro{font-size:clamp(16px,5.8cqi,21px);line-height:1.1;margin:0;flex:0 0 auto;min-height:2.2em;max-height:2.2em;
-  -webkit-line-clamp:2;line-clamp:2}
-.cozy-attivi{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:clamp(12.5px,4cqi,13.5px);font-weight:700;color:var(--f2)}
-.cozy-attivi>span{display:inline-flex;align-items:center;gap:5px}
+.cozy-nome-retro{font-size:clamp(16px,5.8cqi,21px);line-height:1.12;margin:-4px 0 0}
+.cozy-attivi{display:grid;border-top:1px solid rgba(250,246,244,.2);font-size:clamp(13.5px,4.4cqi,15.5px);font-weight:600;line-height:1.25}
+.cozy-attivi>span{display:flex;align-items:center;gap:8px;min-width:0;padding:clamp(4px,1.9cqi,7px) 0;border-bottom:1px solid rgba(250,246,244,.2)}
+.cozy-attivi>span>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cozy-attivi svg{flex:none;color:var(--f2)}
+.cozy-attivi b{margin-left:auto;padding-left:8px;font-weight:700;color:var(--f2);font-variant-numeric:tabular-nums}
 .cozy-tag{display:flex;flex-wrap:wrap;gap:5px}
 .cozy-tag>span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(250,246,244,.12);color:var(--latte)}
 .cozy-retro .info-negozio.breve{color:rgba(250,246,244,.86);font-size:12.5px}
@@ -70,7 +76,8 @@
 .cozy-scheda{display:inline-flex;align-items:center;gap:6px;
   font-size:clamp(13px,4.2cqi,14.5px);font-weight:700;color:var(--latte);text-decoration:underline;text-underline-offset:3px}
 .cozy-scheda svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@container (max-width:300px){.cozy-tag{display:none}}
+/* nelle card strette restano marca, nome, attivi e scheda: la spedizione si legge nella scheda */
+@container (max-width:300px){.cozy-retro{gap:7px}.cozy-retro .info-negozio{display:none}}
 
 @media (hover:hover){
   .cozy:hover .cozy-retro{transform:none}
@@ -91,7 +98,6 @@
 .cozy-a{color:var(--latte);background:var(--cacao)}
 .cozy-a .cozy-tela::before{background:linear-gradient(180deg,rgba(46,28,21,.18) 0%,rgba(46,28,21,0) 26%,rgba(46,28,21,0) 46%,rgba(46,28,21,.85) 100%)}
 .cozy-a .cozy-marca,.cozy-a .cozy-dove{color:rgba(250,246,244,.86)}
-.cozy-a .cozy-retro{background:rgba(46,28,21,.72)}
 
 /* ── B: il prodotto sulla tinta ───────────────────────────────────────────────────────────────────────────────── */
 /* foto intera su fondo bianco: il multiply di sempre (il bianco prende la tinta) */
