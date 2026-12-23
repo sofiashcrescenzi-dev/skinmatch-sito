@@ -66,6 +66,7 @@
 .cozy-attivi>span{display:flex;align-items:center;gap:8px;min-width:0;padding:clamp(4px,1.9cqi,7px) 0;border-bottom:1px solid rgba(250,246,244,.2)}
 .cozy-attivi>span>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cozy-attivi svg{flex:none;color:var(--f2)}
+.cozy-attivi>span>span:first-child{margin-left:26px} /* un attivo senza icona resta in colonna con gli altri */
 .cozy-attivi b{margin-left:auto;padding-left:8px;font-weight:700;color:var(--f2);font-variant-numeric:tabular-nums}
 .cozy-tag{display:flex;flex-wrap:wrap;gap:5px}
 .cozy-tag>span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:rgba(250,246,244,.12);color:var(--latte)}
