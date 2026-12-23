@@ -15,8 +15,9 @@ import './carta-cozy.css';
 // sugli altri»). Una card 4:5: il prodotto scontornato da Apple Vision posato sul fondo bianco unico, oppure la foto
 // intera in multiply o come tessera quando lo scontorno non regge. Da ferma: il passaggio e il momento in alto, marca e
 // nome in basso; in fondo, sempre alla stessa altezza, il
-// campione (il prezzo e «Acquista», link di affiliazione col clic contato). Il retro sale col mouse sul computer e col
-// bottone tondo sul telefono (CarteAperte). Dal 23/12/2026 (il PO: «controlla bene il miglior modo per strutturarlo» e
+// campione (il prezzo e «Acquista», link di affiliazione col clic contato). Il retro si vede col mouse sul computer e col
+// bottone tondo sul telefono (CarteAperte). Dal 23/12/2026 la card SI GIRA (il PO: «con l'animazione che si gira, non che
+// arriva da sopra»): col mouse sul computer, col dito di lato o col bottone sul telefono. Sul retro (il PO: «controlla bene il miglior modo per strutturarlo» e
 // «puntare su la qualità degli attivi»): marca e misura, nome, gli attivi uno per riga con la percentuale, spedizione, scheda.
 // Le card B hanno un solo fondo bianco: i dati colore del catalogo restano disponibili, ma non cambiano la card.
 // Il campione sta FUORI dal link della card (niente link dentro un link) ed e sopra il retro, quindi si vede sempre.
@@ -47,6 +48,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
 
   const tela = (
     <>
+      <span className="cozy-fronte">
       {src
         // eslint-disable-next-line @next/next/no-img-element
         ? <img className={amb ? 'cozy-foto' : 'cozy-pezzo'} src={src} alt="" width={modo === 's' ? 400 : 208} height={modo === 's' ? Math.round(400 / (cz?.[2] || 1)) : 208} loading="lazy" decoding="async" />
@@ -56,6 +58,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
         <span className="cozy-marca">{p.brand}</span>
         <span className="cozy-nome" data-lungo={lungo}>{titolo}</span>
         <span className="cozy-riga"><span className="cozy-dove">{misura || dove}</span></span>
+      </span>
       </span>
       <span className="cozy-retro" aria-hidden="true">
         <span className="cozy-marca">{p.brand}{misura ? ` · ${misura}` : ''}</span>
@@ -80,10 +83,10 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
         ? <Link href={href} className="cozy-tela" aria-label={`${nome}${misura ? `, ${misura}` : ''}`}>{tela}</Link>
         : <div className="cozy-tela">{tela}</div>}
       <button type="button" className="cozy-apri" aria-expanded="false" aria-label={`Mostra i dettagli di ${nome}`} data-nome={nome}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span className="cozy-tondo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L20 9.3M20 4.3v5h-5" /></svg></span>
       </button>
       <span className="cozy-compra">
-        <Campione href={p.affiliateUrl} prezzo={p.price} dove={dove} id={p.id} da={da} />
+        <Campione href={p.affiliateUrl} prezzo={p.price} dove={dove} id={p.id} da={da} gira />
       </span>
       {sotto}
     </article>
