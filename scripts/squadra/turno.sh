@@ -26,7 +26,8 @@ AGENTE="${1:?turno}"; COMPITO="${2:-}"
 SM_DIR="$HOME/Skinmatch"; Q="$SM_DIR/squadra"; LOG="$Q/log"; OGGI=$(date +%Y-%m-%d)
 mkdir -p "$LOG" "$Q/lavoro/zeno"
 export PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$HOME/.local/bin"
-CLAUDE=$(ls -d "$HOME"/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude 2>/dev/null | sort -t- -k3 -V | tail -1)
+trova_claude() { ls -d "$HOME"/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude 2>/dev/null | sort -t- -k3 -V | tail -1; }
+CLAUDE=$(trova_claude)
 # ⚠️ L'ACCESSO DEI TURNI (27/11/2026): il token lungo di `claude setup-token` in ~/.claude-turni.token (solo del PO,
 # chmod 600), lo stesso dei turni di Agoranomos; se manca, resta l'accesso normale, che scade fra il 2 e il 5/12.
 TOKEN_TURNI=$(tr -d '[:space:]' < "$HOME/.claude-turni.token" 2>/dev/null)
@@ -69,6 +70,7 @@ prendi_lucchetto() {   # aspetta il turno di Agoranomos o un altro di Skinmatch 
 modello_di() { echo claude-sonnet-5-6; }   # 23/12/2026, il PO: Opus 5.6 per i lavori complessi, Sonnet 5.6 per quelli semplici
 sforzo_di() { case "$1:${COMPITO:-}" in zeno:ricerca) echo high ;; *) echo medium ;; esac; }
 lancia() {   # lancia <agente> <brief>
+  [ -x "$CLAUDE" ] || CLAUDE=$(trova_claude)   # 23/12/2026: chi aspetta il blocco per ore puo trovare Claude Code aggiornato, e il vecchio percorso sparito
   [ -x "$CLAUDE" ] || { echo "Claude Code non trovato"; return 1; }
   local ag="$1" brief="$2"
   if [ -z "$FINESTRA" ]; then   # fuori dalla finestra: in coda per il giro del sabato, senza doppioni
