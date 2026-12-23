@@ -63,10 +63,10 @@ prendi_lucchetto() {   # aspetta il turno di Agoranomos o un altro di Skinmatch 
 }
 
 # MODELLO E IMPEGNO DEI TURNI (5/12/2026, il PO: «si va bene riorganizziamo così», dopo «possibile che finisca il max
-# praticamente domenica?»): i turni sono routine (controlli, feed, contenuti, verifiche) e vanno su Sonnet 5.5 a impegno medio;
+# praticamente domenica?»): i turni sono routine (controlli, feed, contenuti, verifiche) e vanno su Sonnet 5.6 a impegno medio;
 # la ricerca di mercato a impegno alto. Opus resta per i lavori difficili, che lancia il coordinatore. MODELLO=… e SFORZO=…
 # davanti al comando vincono su tutto.
-modello_di() { echo claude-sonnet-5-5; }
+modello_di() { echo claude-sonnet-5-6; }   # 23/12/2026, il PO: Opus 5.6 per i lavori complessi, Sonnet 5.6 per quelli semplici
 sforzo_di() { case "$1:${COMPITO:-}" in zeno:ricerca) echo high ;; *) echo medium ;; esac; }
 lancia() {   # lancia <agente> <brief>
   [ -x "$CLAUDE" ] || { echo "Claude Code non trovato"; return 1; }
