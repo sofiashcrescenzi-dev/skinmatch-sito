@@ -2507,5 +2507,165 @@
     "larghezza": 1600,
     "altezza": 1067,
     "originale": "media/foto/rivista-pelle-secca-freddo.jpg"
+  },
+  {
+    "nome": "rivista-gravidanza-vasetto-crema",
+    "alt": "Mani di una donna in accappatoio bianco che tengono un vasetto di crema aperto, senza etichetta",
+    "autore": "Polina Tankilevitch",
+    "autore_pagina": "https://www.pexels.com/@polina-tankilevitch",
+    "pagina": "https://www.pexels.com/photo/person-wearing-bathrobe-holding-a-facial-cream-container-7382933/",
+    "pexels_id": 7382933,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo retinolo-in-gravidanza"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-gravidanza-vasetto-crema.jpg"
+  },
+  {
+    "nome": "rivista-tre-boccette-contagocce",
+    "alt": "Tre boccette di vetro ambrato in fila, dalla più grande alla più piccola, con due mani che ne sollevano i contagocce",
+    "autore": "Yan Krukau",
+    "autore_pagina": "https://www.pexels.com/@yankrukov",
+    "pagina": "https://www.pexels.com/photo/photograph-of-people-s-hands-holding-black-and-white-droppers-7019497/",
+    "pexels_id": 7019497,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo retinolo-retinale-tretinoina"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-tre-boccette-contagocce.jpg"
+  },
+  {
+    "nome": "rivista-purging-mento",
+    "alt": "Una giovane donna con qualche brufolo si tocca il mento con due dita e guarda in camera",
+    "autore": "Polina Tankilevitch",
+    "autore_pagina": "https://www.pexels.com/@polina-tankilevitch",
+    "pagina": "https://www.pexels.com/photo/a-woman-popping-a-pimple-5588005/",
+    "pexels_id": 5588005,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo purging-retinolo-quanto-dura"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-purging-mento.jpg"
+  },
+  {
+    "nome": "rivista-antirughe-collo-specchio",
+    "alt": "Una donna matura con le rughe visibili si passa le mani sul collo, in bagno",
+    "autore": "Ron Lach",
+    "autore_pagina": "https://www.pexels.com/@ron-lach",
+    "pagina": "https://www.pexels.com/photo/portrait-of-elderly-blond-haired-woman-10222448/",
+    "pexels_id": 10222448,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo creme-antirughe-funzionano"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-antirughe-collo-specchio.jpg"
+  },
+  {
+    "nome": "rivista-occhiaie-specchio",
+    "alt": "Una donna in accappatoio si guarda allo specchio e si tocca la pelle sotto gli occhi",
+    "autore": "kaboompics",
+    "autore_pagina": "https://www.pexels.com/@karola-g",
+    "pagina": "https://www.pexels.com/photo/a-woman-with-manicured-nails-applying-a-cream-on-her-face-7321278/",
+    "pexels_id": 7321278,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo occhiaie-crema-funziona"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-occhiaie-specchio.jpg"
+  },
+  {
+    "nome": "rivista-cicatrici-acne-profilo",
+    "alt": "La guancia di un uomo di profilo, con brufoli e segni di acne in luce radente",
+    "autore": "Towfiqu barbhuiya",
+    "autore_pagina": "https://www.pexels.com/@towfiqu-barbhuiya-3440682",
+    "pagina": "https://www.pexels.com/photo/a-man-with-pimples-on-his-cheek-8589763/",
+    "pexels_id": 8589763,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo cicatrici-acne-crema"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-cicatrici-acne-profilo.jpg"
+  },
+  {
+    "nome": "rivista-cheratosi-braccio-crema",
+    "alt": "Un dito stende una striscia di crema bianca su un braccio nudo",
+    "autore": "kaboompics",
+    "autore_pagina": "https://www.pexels.com/@karola-g",
+    "pagina": "https://www.pexels.com/photo/arm-with-white-cream-7281624/",
+    "pexels_id": 7281624,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo cheratosi-pilare-come-trattarla"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-cheratosi-braccio-crema.jpg"
+  },
+  {
+    "nome": "rivista-collagene-polvere-bicchiere",
+    "alt": "Un cucchiaino di polvere bianca che cade in un bicchiere d'acqua, su fondo azzurro",
+    "autore": "Towfiqu barbhuiya",
+    "autore_pagina": "https://www.pexels.com/@towfiqu-barbhuiya-3440682",
+    "pagina": "https://www.pexels.com/photo/pouring-of-white-sugar-from-spoon-in-a-clear-drinking-glass-with-water-13466248/",
+    "pexels_id": 13466248,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo collagene-da-bere-funziona"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-collagene-polvere-bicchiere.jpg"
+  },
+  {
+    "nome": "rivista-dopo-peeling-guanti",
+    "alt": "Mani con i guanti tamponano con una garza il viso di una donna sdraiata a occhi chiusi, in uno studio",
+    "autore": "Gustavo Fring",
+    "autore_pagina": "https://www.pexels.com/@gustavo-fring",
+    "pagina": "https://www.pexels.com/photo/woman-getting-a-facial-treatment-7446671/",
+    "pexels_id": 7446671,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo dopo-peeling-viso-cosa-mettere"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-dopo-peeling-guanti.jpg"
+  },
+  {
+    "nome": "rivista-scuola-zaino-felpa",
+    "alt": "Una ragazzina con felpa verde e zaino accanto a una panchina, il viso fuori dall'inquadratura",
+    "autore": "Mary Taylor",
+    "autore_pagina": "https://www.pexels.com/@mary-taylor",
+    "pagina": "https://www.pexels.com/photo/crop-little-girl-with-backpack-near-bench-5896444/",
+    "pexels_id": 5896444,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: copertina dell'articolo skincare-12-anni"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-scuola-zaino-felpa.jpg"
   }
 ]
