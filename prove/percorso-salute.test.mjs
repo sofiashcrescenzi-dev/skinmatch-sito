@@ -83,6 +83,21 @@ async function finoInFondo(p) {
   await p.waitForTimeout(1500);
 }
 
+// un risultato salvato prima del 24/12/2026, com'è scritto nel telefono (src/lib/salvati.ts), riaperto da «I tuoi risultati»
+async function rivediIlSalvato(p, percorso, codice, titolo) {
+  await p.evaluate((x) => { localStorage.clear(); localStorage.setItem('skinmatch-risultati', JSON.stringify([x])); }, { percorso, codice, titolo: 'Salvato prima', quando: '2026-12-10T09:00:00.000Z' });
+  await p.goto(`${base}/test`);
+  const mio = p.locator('.salvati-lista li').filter({ hasText: 'Salvato prima' });
+  await mio.waitFor();
+  viste = [];
+  await mio.getByRole('link', { name: 'Rivedi' }).click();
+  await p.waitForFunction(() => location.pathname.startsWith('/risultato'));
+  await finoInFondo(p);
+  assert.equal(new URL(p.url()).pathname, '/risultato');
+  assert.equal(new URL(p.url()).hash, `#${codice}`);
+  assert.equal(await p.locator('main h1').innerText(), titolo, 'lo stesso risultato');
+}
+
 const eventi = () => viste.filter((r) => r.url === '/api/evento').map((r) => JSON.parse(r.corpo));
 // da quando il test è finito: durante il test le pause sono le stesse per tutti e possono nominare la rosacea
 const dopoLaFine = () => viste.slice(viste.findIndex((r) => r.url === '/api/evento' && r.corpo.includes('test_fine')));
@@ -129,6 +144,8 @@ for (const [percorso, nome, scelte, tipo] of MEDICI) {
       await p.evaluate(() => window.dispatchEvent(new ErrorEvent('error', { message: 'prova di guasto', error: new Error('prova di guasto') })));
       await finoInFondo(p);
       assert.deepEqual(portano(viste), [], 'dopo l\'apertura il tipo non torna al server');
+      await rivediIlSalvato(p, percorso, u.hash.slice(1), h);
+      assert.deepEqual(portano(viste), [], 'nemmeno riaprendo un risultato salvato');
     }
     await p.context().close();
   });
@@ -150,6 +167,8 @@ test('test normale: si conta come prima, e il tipo entra nell\'indirizzo solo co
   await p.reload();
   await p.waitForSelector('.foto-biotipo');
   assert.match(await p.locator('main h1').innerText(), /mista/i);
+  const h = await p.locator('main h1').innerText();
+  await rivediIlSalvato(p, 'viso', u.hash.slice(1), h);
   await p.goto(`${base}/risultato/pelle-mista`);
   assert.match(await p.locator('main').innerText(), /mista/i);
   assert.equal(new URL(p.url()).pathname, '/risultato/pelle-mista');
