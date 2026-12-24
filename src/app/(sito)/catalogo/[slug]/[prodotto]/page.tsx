@@ -104,7 +104,9 @@ function gravidanza(g: boolean | null, f?: string) {
 
 function fonteInci(f?: string) {
   if (!f) return null;
-  if (f.startsWith('http')) return <>Da <a className="link" href={f} target="_blank" rel="noopener">{f.includes('openbeautyfacts') ? 'Open Beauty Facts' : new URL(f).hostname.replace(/^www\./, '')}</a>.</>;
+  // Open Beauty Facts chiede di citare la fonte e la licenza dei dati, la ODbL (24/12/2026, il sì del PO)
+  if (f.includes('openbeautyfacts')) return <>Da <a className="link" href={f} target="_blank" rel="noopener">Open Beauty Facts</a>, <a className="link" href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener license">licenza ODbL</a>.</>;
+  if (f.startsWith('http')) return <>Da <a className="link" href={f} target="_blank" rel="noopener">{new URL(f).hostname.replace(/^www\./, '')}</a>.</>;
   if (f.startsWith('stesso prodotto')) return <>Dallo stesso prodotto in un altro formato.</>;
   return <>Dalla descrizione del negozio.</>;
 }
