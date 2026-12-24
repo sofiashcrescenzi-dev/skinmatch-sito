@@ -7,6 +7,7 @@ import { senzaAnno } from '@/lib/senza-anno';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
 import { CATALOGO } from '@/lib/dati';
+import { cz as czDi, ritaglio } from '@/lib/ritaglio';
 import Campione from '@/components/Campione';
 import InfoNegozio from '@/components/InfoNegozio';
 import './carta-cozy.css';
@@ -22,7 +23,6 @@ import './carta-cozy.css';
 // Le card B hanno un solo fondo bianco: i dati colore del catalogo restano disponibili, ma non cambiano la card.
 // Il campione sta FUORI dal link della card (niente link dentro un link) ed e sopra il retro, quindi si vede sempre.
 // Prima del 20/12: una carta orizzontale con la foto a sinistra (Federico, 15/10). Niente prezzo ogni 10 ml.
-type Cz = [string | null, string | null, number | null, string, number?];
 
 const BREVE: Record<string, string> = {
   detergenti: 'Detergente', sieri: 'Siero', creme: 'Crema', solari: 'Solare', attivi: 'Trattamento', maschere: 'Maschera',
@@ -37,10 +37,11 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
   const misura = p.scheda?.misura ? `${String(p.scheda.misura.valore).replace('.', ',')} ${p.scheda.misura.unita}` : null;
   const momento = p.scheda?.momento;
   const chip = [BREVE[cat?.id || ''] || cat?.nome, momento && momento !== 'mattina e sera' ? momento : null].filter(Boolean).join(' · ');
-  const cz = (p as Prodotto & { cz?: Cz; amb?: number | string }).cz;
+  const cz = czDi(p);
+  const taglio = ritaglio(p);
   const amb = (p as Prodotto & { amb?: number | string }).amb === 'p' && !!p.image;
-  const modo = amb ? 'a' : cz && p.image ? (cz[3] === 's' && cz[1] ? 's' : cz[3] === 't' ? 't' : 'm') : 'm';
-  const src = modo === 's' ? cz![1]! : p.image;
+  const modo = amb ? 'a' : cz && p.image ? (taglio ? 's' : cz[3] === 't' ? 't' : 'm') : 'm';
+  const src = modo === 's' ? taglio!.src : p.image;
   const titolo = senzaAnno(p.name).nome;   // niente anno nel titolo della card (20/12/2026, lib/senza-anno.ts)
   const lungo = titolo.length > 48 ? '2' : titolo.length > 32 ? '1' : undefined;
   const attivi = (p.scheda?.attivi || []).slice(0, 3);
@@ -51,7 +52,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
       <span className="cozy-fronte">
       {src
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img className={amb ? 'cozy-foto' : 'cozy-pezzo'} src={src} alt="" width={modo === 's' ? 400 : 208} height={modo === 's' ? Math.round(400 / (cz?.[2] || 1)) : 208} loading="lazy" decoding="async" />
+        ? <img className={amb ? 'cozy-foto' : 'cozy-pezzo'} src={src} srcSet={modo === 's' ? `${taglio!.src} 2x, ${taglio!.grande} 3x` : undefined} alt="" width={modo === 's' ? Math.round(400 * Math.min(1, taglio!.ar)) : 208} height={modo === 's' ? Math.round(400 / Math.max(1, taglio!.ar)) : 208} loading="lazy" decoding="async" />
         : <span className="cozy-vuota" aria-hidden="true"><span /><span /></span>}
       {chip && <span className="cozy-testa"><span className="cozy-chip">{chip}</span></span>}
       <span className="cozy-piede">

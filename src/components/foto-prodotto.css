@@ -119,6 +119,12 @@
   mix-blend-mode: normal;
 }
 
+/* --- la foto scontornata: il file non ha margini, l'aria la mette la cornice; niente multiply, così i prodotti bianchi
+   restano bianchi --- */
+.fp-taglio .fp-img { mix-blend-mode: normal; }
+.fp-taglio.fp-mini .fp-img { left: 10%; top: 10%; width: 80%; height: 80%; }
+.fp-taglio .fp-lastra .fp-img { left: 10%; top: 9%; width: 80%; height: 82%; }
+
 /* --- al passaggio (sulla carta, sul link o sulla foto) e al tocco --- */
 
 :where(a:hover, a:focus-visible) .fp-carta .fp-img,

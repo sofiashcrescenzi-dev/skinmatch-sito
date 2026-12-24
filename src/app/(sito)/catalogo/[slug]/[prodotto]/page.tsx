@@ -9,6 +9,7 @@ import { estesa, type SchedaEstesa } from '@/lib/schede';
 import { ConTermini } from '@/components/Termini';
 import Campione from '@/components/Campione';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
+import { ritaglio } from '@/lib/ritaglio';
 import InfoNegozio from '@/components/InfoNegozio';
 import { Invito, Stendi } from '@/components/Inviti';
 import { LAVORO, percheSimile } from '@/lib/simili';
@@ -177,7 +178,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
       </nav>
 
       <header className="p-testa">
-        <div className="p-foto"><FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
+        <div className="p-foto"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
           {/* la marca porta alla sua pagina e gli attivi alla loro (19/11/2026, voti r-marche e r-ingredienti) */}
           <span className="etichetta">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{pas ? ` · ${pas[0]}` : ''}</span>
@@ -373,7 +374,7 @@ function Confronto({ p, etichetta, questo, rispetto }: { p: Prodotto; etichetta:
     <div className={`carta pila${questo ? ' questo' : ''}`} style={{ ['--gap' as string]: '10px' }}>
       <span className="etichetta">{etichetta}</span>
       <div className="prodotto">
-        <div className="foto-carta"><FotoProdotto src={p.image} alt="" variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} /></div>
+        <div className="foto-carta"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt="" variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} /></div>
         <div className="pila" style={{ ['--gap' as string]: '4px', minWidth: 0 }}>
           <span className="marca">{p.brand}</span>
           {questo || !href ? <span className="nome">{p.name}</span> : <Link className="nome" href={href}>{p.name}</Link>}

@@ -15,6 +15,7 @@ import { PRODUCTS } from '../src/lib/products';
 import { NEGOZI, negozioPerNome } from '../src/lib/dati';
 import { offerteDi, scegliNegozi, spedizione, TOLLERANZA } from '../src/lib/offerte';
 import { categoriaDi } from '../src/lib/indirizzo';
+import { ritaglio } from '../src/lib/ritaglio';
 import { FILE } from '../src/lib/sitemap';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -96,6 +97,10 @@ regola('indirizzi pubblicati passati a un altro prodotto (indirizzi congelati)',
 const mappa = Object.values(FILE).flatMap((f) => f().map((v) => v.url));
 regola('sitemap con indirizzi doppi', doppi(mappa), 'BLOCCA');
 regola('negozi attivi sotto il 3,2% di commissione', NEGOZI.negozi.filter((n) => n.attivo && n.commissione != null && n.commissione < 3.2).map((n) => n.nome), 'BLOCCA');
+
+// le foto scontornate (24/12/2026): il file che la card chiede deve esserci, se no si vede un'immagine rotta. AVVISA: una
+// foto rotta non deve fermare la pubblicazione di tutto il resto
+regola('foto scontornate che non ci sono in public/immagini/sc', PRODOTTI.map((p) => ritaglio(p)).filter((r) => r && (!fs.existsSync(`public${r.src}`) || !fs.existsSync(`public${r.grande}`))).map((r) => r!.src), 'AVVISA');
 
 console.log('Le nozioni');
 regola('identificativi doppi', doppi(NOZIONI.map((n) => n.id)), 'BLOCCA');
