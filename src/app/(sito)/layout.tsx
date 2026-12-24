@@ -4,6 +4,7 @@ import Guasti from '@/components/Guasti';
 import Arrivi from '@/components/Arrivi';
 import CarteAperte from '@/components/CarteAperte';
 import { ARTICOLI, NOZIONI } from '@/lib/dati';
+import '../veste-2027.css';
 
 export default function SitoLayout({ children }: { children: React.ReactNode }) {
   const rivista = ARTICOLI.length > 0 || NOZIONI.length > 0; // la Rivista ha anche «Lo sapevi che» (23/10)
