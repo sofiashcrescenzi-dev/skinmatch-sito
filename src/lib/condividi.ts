@@ -139,7 +139,7 @@ const unisci = (v: string[]) => (v.length < 2 ? v.join('') : `${v.slice(0, -1).j
 export function messaggio(r: Risultato, mio: boolean): { titolo: string; testo: string } {
   const aree = r.aree.filter((x) => x.biotipo);
   const tempo = `ci vogliono circa ${r.percorso.minuti} minuti`;
-  const invito = `Fallo anche tu, ${tempo}: sono domande su quello che vedi allo specchio, e le risposte restano sul tuo telefono.`;
+  const invito = `Fallo anche tu, ${tempo}: sono domande su quello che vedi allo specchio, e le risposte sulla salute restano sul tuo telefono.`;
   if (!aree.length) return { titolo: 'Il test di Skinmatch', testo: `Ehi, guarda: su skinmatch.it c’è un test per capire che pelle hai e che prodotti usare. ${invito}` };
   const [a, ...altre] = aree;
   const b = a.biotipo!;

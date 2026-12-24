@@ -25,7 +25,7 @@ export default function RisultatoPubblico({ biotipo }: { biotipo?: string }) {
           <p className="intro">{t.sotto}</p>
           <div className="pila" style={{ ['--gap' as string]: '8px' }}>
             <div><Invito href={href}>{b ? (b.area === 'integrazione' ? 'Scopri il tuo profilo' : 'Scopri il tuo biotipo') : 'Fai il test'}</Invito></div>
-            <p className="piccolo">{percorso ? `${percorso.nome} · circa ${percorso.minuti} minuti` : 'Pochi minuti'} · gratis, senza registrazione · le risposte restano sul tuo telefono</p>
+            <p className="piccolo">{percorso ? `${percorso.nome} · circa ${percorso.minuti} minuti` : 'Pochi minuti'} · gratis, senza registrazione · le risposte sulla salute restano sul tuo telefono</p>
           </div>
         </div>
       </section>

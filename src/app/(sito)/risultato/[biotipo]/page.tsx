@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ biotipo: 
   const t = testoCarta(biotipo);
   const b = t.id ? BIOTIPI.find((x) => x.id === t.id) : null;
   const titolo = b ? `${t.card} · ${b.titolo}` : t.card;
-  const descrizione = `${t.sotto} Fai il test di Skinmatch: pochi minuti, gratis, le risposte restano sul tuo telefono.`;
+  const descrizione = `${t.sotto} Fai il test di Skinmatch: pochi minuti, gratis, le risposte sulla salute restano sul tuo telefono.`;
   // l'impronta del file nell'indirizzo: WhatsApp e le altre app tengono l'anteprima di un'immagine già vista
   const quale = t.id || 'generica';
   const file = join(process.cwd(), 'public', 'condividi', `${quale}.jpg`);

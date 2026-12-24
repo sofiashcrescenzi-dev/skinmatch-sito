@@ -10,7 +10,7 @@ export const DOMANDE_TEST = [
   },
   {
     domanda: 'Il test della pelle è gratis? Devo registrarmi?',
-    risposta: 'È gratis e senza registrazione. Le risposte restano sul tuo telefono: al sito arriva solo il conteggio dei test fatti, non quello che hai risposto.',
+    risposta: 'È gratis e senza registrazione. Le risposte sulla salute restano sul tuo telefono. Delle altre contiamo quante volte viene scelta ognuna, senza sapere chi sei.',
   },
   {
     domanda: 'Quanto è affidabile un test della pelle online?',

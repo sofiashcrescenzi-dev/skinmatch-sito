@@ -13,7 +13,7 @@ const file = join(process.cwd(), 'public', 'condividi', 'generica.jpg');
 const carta = existsSync(file) ? `/condividi/generica.jpg?v=${createHash('md5').update(readFileSync(file)).digest('hex').slice(0, 8)}` : null;
 export const metadata: Metadata = {
   title: t.card,
-  description: `${t.sotto} Fai il test di Skinmatch: pochi minuti, gratis, le risposte restano sul tuo telefono.`,
+  description: `${t.sotto} Fai il test di Skinmatch: pochi minuti, gratis, le risposte sulla salute restano sul tuo telefono.`,
   robots: { index: false, follow: true },
   alternates: { canonical: '/test' },
   openGraph: { type: 'website', locale: 'it_IT', siteName: 'Skinmatch', title: t.card, description: t.sotto, ...(carta ? { images: [{ url: carta, width: 1200, height: 630, alt: 'Il test di Skinmatch' }] } : {}) },

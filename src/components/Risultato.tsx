@@ -160,7 +160,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
           <span className="etichetta">Un risultato condiviso con te</span>
           <h2 className="titolo-2">{CHIEDI[r.percorso.id] || CHIEDI.viso}</h2>
           <div className="scala-fototipi" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
-          <p className="intro">Circa {r.percorso.minuti} minuti di domande su quello che vedi allo specchio. Alla fine hai {r.percorso.id === 'integrazione' ? 'il tuo profilo' : 'il tuo biotipo'} e una routine con un’alternativa che di solito costa meno per ogni prodotto. Le risposte restano sul tuo telefono.</p>
+          <p className="intro">Circa {r.percorso.minuti} minuti di domande su quello che vedi allo specchio. Alla fine hai {r.percorso.id === 'integrazione' ? 'il tuo profilo' : 'il tuo biotipo'} e una routine con un’alternativa che di solito costa meno per ogni prodotto. Le risposte sulla salute restano sul tuo telefono.</p>
           <div><Invito href={`/test?percorso=${r.percorso.id}&nuovo=1`} scuro>{r.percorso.id === 'integrazione' ? 'Scopri il tuo profilo' : 'Scopri il tuo biotipo'}</Invito></div>
         </section>
       ) : (
