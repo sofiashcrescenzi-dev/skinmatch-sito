@@ -26,7 +26,7 @@ export default function Apertura({ via, titolo, intro, foto, pannelli }: { via: 
         {via.map(([href, nome], i) => <span key={href}>{i > 0 && <span aria-hidden="true">/</span>}<Link href={href}>{nome}</Link></span>)}
       </nav>
       <div className="ap-testa">
-        <h1>{titolo}</h1>
+        <h1 className={titolo.length > 34 ? 'ap-lungo' : undefined}>{titolo}</h1>
         <p className="ap-intro">{intro}</p>
         {foto && <Mezze nome={foto} classe="ap-mezze" sizes="(max-width: 760px) 170px, 600px" priorita alt={immagine(foto)?.alt || titolo} />}
       </div>

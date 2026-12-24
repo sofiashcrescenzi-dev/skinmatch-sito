@@ -15,6 +15,8 @@
 .sm-nav .sm-tendina-pannello { background: var(--cacao); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .sm-nav .sm-nav-menu { background: var(--foglio); border-color: var(--riga); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .sm-nav .sm-nav-gruppo-nome { font-size: 14.5px; font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--grigio); }
+/* a 320 il segno non deve toccare l'icona dell'account */
+@media (max-width: 345px) { .sm-nav .sm-nav-logo { margin-right: 5px; } .sm-nav .sm-nav-logo .logo-segno { height: 15px; } }
 @media (min-width: 761px) { .sm-nav .sm-nav-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 14.5px; } .sm-nav .sm-nav-cta { min-height: 44px; padding-inline: 18px; font-size: 14.5px; } }
 
 /* ── le parole di servizio e i titoli ── */
@@ -61,6 +63,7 @@
 .sito-pagine .ap + .cat, .sito-pagine .ap + .elenco, .sito-pagine .pagina > .ap + .elenco { margin-top: calc(-1 * var(--aria) + clamp(22px, 2.8vw, 40px)); }
 .sito-pagine .ap-testa { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px clamp(16px, 5vw, 80px); align-items: center; margin-top: -4px; }
 .sito-pagine .ap-testa h1 { font-size: clamp(31px, 5.4vw, 62px); line-height: 1.04; margin: 0; overflow-wrap: break-word; }
+.sito-pagine .ap-testa h1.ap-lungo { font-size: clamp(29px, 3.6vw, 46px); line-height: 1.1; }
 .sito-pagine .ap-intro { grid-column: 1 / -1; margin: 0; max-width: 56ch; color: var(--grigio); font-size: clamp(16px, 1.7vw, 19px); line-height: 1.5; text-wrap: pretty; }
 .sito-pagine .ap-mezze { grid-column: 2; grid-row: 1; width: clamp(72px, 21vw, 96px); padding-bottom: 6%; }
 .sito-pagine .ap-pannelli { display: grid; grid-auto-flow: column; grid-auto-columns: min(68vw, 300px); gap: 20px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
@@ -88,7 +91,7 @@
   .sito-pagine .ap-testa { margin-top: calc(-1 * clamp(18px, 2.6vw, 36px)); }
   .sito-pagine .ap-testa:has(.ap-mezze) { margin-top: calc(-44px - clamp(18px, 2.6vw, 36px)); padding-top: 0; }
   .sito-pagine .ap-testa:has(.ap-mezze) h1 { padding-top: 52px; }
-  .sito-pagine .ap-intro { grid-column: 1; }
+  .sito-pagine .ap-intro { grid-column: 1; max-width: 68ch; }
   .sito-pagine .ap-mezze { grid-row: 1 / span 2; width: clamp(160px, 14vw, 190px); align-self: start; }
 }
 @media (min-width: 1000px) {

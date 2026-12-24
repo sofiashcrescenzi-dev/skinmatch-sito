@@ -2,7 +2,8 @@
 // possono partire solo con una lista di prodotti»). I testi stanno in src/data/contesti.json.
 // ⚠️ LE BOZZE NON VANNO ONLINE, come nel glossario e nelle nozioni: una voce con `bozza: true` non si mostra finché Sofia non
 // l'ha riletta. Al suo posto la pagina usa testi già pubblicati (descrizione, attivi.json, biotipi.json, Rivista), così il
-// contesto c'è comunque. In anteprima le bozze si vedono con NEXT_PUBLIC_BOZZE=1.
+// contesto c'è comunque. Le frasi di `intanto` («Come si sceglie» finché la voce è una bozza) sono copiate dalla Rivista parola per
+// parola, e il guardiano controlla che ci siano ancora. In anteprima le bozze si vedono con NEXT_PUBLIC_BOZZE=1.
 import contesti from '@/data/contesti.json';
 import { ARTICOLI, ATTIVI, biotipoPerId, type Attivo } from './dati';
 import { incrocio, incrociDellaCategoria, ingredienti, PER } from './percorsi';
@@ -15,7 +16,7 @@ export type Domande = { bozza?: boolean; titolo: string; domande: { id: string; 
 
 export const BOZZE = process.env.NEXT_PUBLIC_BOZZE === '1';
 const visibile = <T extends { bozza?: boolean }>(v?: T): T | undefined => (v && (BOZZE || !v.bozza) ? v : undefined);
-const DATI = contesti as unknown as { voci: Record<string, Voce>; attivi: Record<string, Esteso>; pagine: Record<string, string>; domande?: Domande };
+const DATI = contesti as unknown as { voci: Record<string, Voce>; intanto: Record<string, string[]>; attivi: Record<string, Esteso>; pagine: Record<string, string>; domande?: Domande };
 
 /** Un attivo per esteso, dal nome che ha nella scheda («acido glicolico»). */
 export const esteso = (nome: string) => visibile(DATI.attivi[nome]);
@@ -55,6 +56,13 @@ const TEST_DI: Record<string, [string, string]> = {
   integratori: ['/test?percorso=integrazione', 'Il test dell’integrazione'],
 };
 
+/** Le frasi di `intanto` che nella Rivista non ci sono più: devono restare parole già pubblicate (guardiani.ts). */
+export function intantoNonPubblicati(): string[] {
+  const piano = (s: string) => s.replaceAll('’', "'").replace(/\*\*/g, '').replace(/\s+/g, ' ');
+  const tutto = piano(ARTICOLI.map((a) => `${a.sommario} ${a.testo}`).join(' '));
+  return Object.entries(DATI.intanto).flatMap(([id, ff]) => ff.filter((f) => !tutto.includes(piano(f))).map((f) => `${id}: ${f}`));
+}
+
 /** L'apertura di una categoria o di una selezione: la frase sotto il titolo e i pannelli. */
 export function contestoDelGruppo(id: string, descrizione: string, tipo: 'categoria' | 'tag'): { intro: string; pannelli: Pannello[] } {
   const v = visibile(DATI.voci[id]);
@@ -76,12 +84,12 @@ export function contestoDelGruppo(id: string, descrizione: string, tipo: 'catego
   }
   // senza la voce approvata: gli attivi presenti, i tipi di pelle con una pagina loro e le guide, tutto già pubblicato
   const attivi = attiviPresenti(id);
-  const guida = ARTICOLI.find((a) => a.slug === DATI.voci[id]?.leggi[0]);
+  const scegli = (DATI.intanto[id] || []).map((f) => (/[.!?]$/.test(f) ? f : `${f}.`)).join(' ').replaceAll("'", '’');
   const tipi = tipo === 'categoria' ? incrociDellaCategoria(id).filter((x) => ['secca', 'seborroica-idratata', 'pelle-mista', 'cute-grassa', 'secco-desquamante', 'capelli-secchi'].includes(x.biotipo)).slice(0, 3) : [];
   return {
     intro: descrizione,
     pannelli: [
-      ...(guida ? [{ titolo: 'Come si sceglie', testo: guida.sommario }] : []),
+      ...(scegli ? [{ titolo: 'Come si sceglie', testo: scegli }] : []),
       ...(tipi.length ? [{ titolo: ['shampoo', 'capelli'].includes(id) ? 'Per quale cute' : 'Per quale pelle', righe: tipi.map((x) => ({ href: `/biotipi/${x.biotipo}/${id}`, nome: maiuscola(PER[x.biotipo]), dice: undefined })) }] : []),
       ...(attivi.length ? [{ titolo: 'Gli attivi più presenti', righe: attivi }] : []),
       leggi,

@@ -911,6 +911,75 @@
    "fonte": "Rivista: crema-pelle-sensibile-inci"
   }
  },
+ "intanto": {
+  "detergenti": [
+   "Se tira, brucia o si arrossa, il detergente toglie troppo: passa a uno più delicato o lavati una sola volta al giorno, la sera."
+  ],
+  "sieri": [
+   "Il siero si sceglie per l'obiettivo e il tipo di pelle decide quanto deciso può essere.",
+   "Un siero solo, per un obiettivo solo, e per quattro-otto settimane prima di giudicarlo."
+  ],
+  "creme": [
+   "L'INCI va letto dall'alto: le prime cinque o sei voci sono quasi tutta la crema.",
+   "Le scritte «ipoallergenico» e «dermatologicamente testato» non garantiscono niente: conta cosa c'è dentro."
+  ],
+  "solari": [
+   "La protezione solare va per ultima.",
+   "Sopra la crema, ogni mattina, anche d'inverno e anche in città."
+  ],
+  "attivi": [
+   "I prodotti che irritano di più sono i retinoidi e gli acidi esfolianti.",
+   "Introduci un attivo per volta e aspetta due o tre settimane prima del successivo.",
+   "In gravidanza, se la cerchi o se allatti: niente retinoidi."
+  ],
+  "occhi": [
+   "Un contorno occhi idrata una pelle sottile.",
+   "Nessuna crema può promettere di togliere le occhiaie"
+  ],
+  "cerotti": [
+   "I cerotti idrocolloidali sui singoli brufoli evitano di toccarli."
+  ],
+  "shampoo": [
+   "Massaggialo sulla cute, non sulle lunghezze, e lascialo agire qualche minuto prima di sciacquare: è il tempo che serve all'attivo."
+  ],
+  "capelli": [
+   "Nessun cosmetico ferma un ricambio naturale, e nessuno shampoo fa ricrescere i capelli."
+  ],
+  "barba": [
+   "Prima della rasatura: viso bagnato con acqua tiepida per un minuto, poi un gel o una schiuma.",
+   "Durante: nel verso del pelo, con una lama affilata."
+  ],
+  "integratori": [
+   "Se a te manca qualcosa lo dice solo un esame del sangue, letto dal medico.",
+   "Gli integratori non sostituiscono una dieta varia né il parere del medico."
+  ],
+  "medicale": [
+   "Introduci un attivo per volta e aspetta due o tre settimane prima del successivo."
+  ],
+  "attivi-essenziali": [
+   "Introduci un attivo per volta e aspetta due o tre settimane prima del successivo."
+  ],
+  "qualita-prezzo": [
+   "Non servono tutti i passaggi: per cominciare bastano detergente, crema e protezione solare."
+  ],
+  "k-beauty": [
+   "Si va dal più leggero al più ricco.",
+   "Non servono tutti i passaggi: per cominciare bastano detergente, crema e protezione solare."
+  ],
+  "j-beauty": [
+   "Si va dal più leggero al più ricco.",
+   "Non servono tutti i passaggi: per cominciare bastano detergente, crema e protezione solare."
+  ],
+  "farmacia": [
+   "Le scritte «ipoallergenico» e «dermatologicamente testato» non garantiscono niente: conta cosa c'è dentro."
+  ],
+  "gravidanza": [
+   "In gravidanza, se la cerchi o se allatti: niente retinoidi."
+  ],
+  "salone": [
+   "Se le lunghezze sono secche, mettici il balsamo, lontano dalla cute."
+  ]
+ },
  "attivi": {
   "vitamina C": {
    "bozza": true,
