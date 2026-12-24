@@ -89,7 +89,8 @@ const BISOGNO = new Map(Object.values(PER_COSA).flat().map((x) => [x[0], x]));
 // scripts/catalogo/decisioni_marche.json): ogni marca ne ha una. Eliminati Premium (ripeteva alta cosmesi e medicale),
 // SkinCeuticals (una marca), Per pelli sensibili, Senza profumo e Senza alcol (doppioni di Pelle e Senza), Per lui
 // (30 prodotti sparsi): rinvii 301 in public/_redirects e i vecchi link ?tag= diventano il filtro che li sostituisce.
-const TIPI = ['farmacia', 'medicale', 'alta-cosmesi', 'salone', 'k-beauty', 'j-beauty', 'naturali', 'attivi-essenziali', 'qualita-prezzo', 'vegani'];
+// «Buona qualità/prezzo» è fuori dal menu dal 24/12/2026 (il PO: sì): la pagina /catalogo/qualita-prezzo resta.
+const TIPI = ['farmacia', 'medicale', 'alta-cosmesi', 'salone', 'k-beauty', 'j-beauty', 'naturali', 'attivi-essenziali', 'vegani'];
 const NOME_CORTO: Record<string, string> = { 'qualita-prezzo': 'Qualità/prezzo', medicale: 'Medicale', farmacia: 'Da farmacia', gravidanza: 'In gravidanza' };
 type Filtri = { area: Area | ''; categoria: string; tag: string[]; senza: string[]; attivo: string; pelle: string; problema: string; marca: string; q: string; ordina: string; pmin: number | null; pmax: number | null };
 type Pannello = '' | 'prezzo' | 'cosa' | 'pelle' | 'attivo' | 'marca' | 'senza' | 'tipo';
