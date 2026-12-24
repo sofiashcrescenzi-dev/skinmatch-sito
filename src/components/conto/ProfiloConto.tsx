@@ -14,7 +14,7 @@ let agganciando = false;
 // tranquillamente di icona del profilo, apre la finestra dove metti il mio SKMTC con login, registrati etc etc»).
 // Al posto della scritta «Il mio Skinmatch», che allargava la pillola, un'icona che apre una finestrella:
 // - fuori: «Il mio Skinmatch», due righe su cosa ci trovi, «Accedi» e «Registrati» (lo stesso link via email);
-// - dentro: il saluto col nome pubblico, l'area, la routine, il diario, il profilo ed «Esci».
+// - dentro: il saluto col nome pubblico, l'area, la routine, il profilo ed «Esci».
 // In prova si vede solo dove l'area è aperta (visibile() in lib/conto.ts), come la voce di prima.
 type Stato = { aperto?: boolean; io?: { nome_pubblico?: string | null; nome?: string | null; completo?: boolean; foto?: string | null } | null };
 
@@ -92,7 +92,7 @@ export default function ProfiloConto() {
           {stato && !io && (
             <>
               <p className="sm-profilo-titolo">Il mio Skinmatch</p>
-              <p className="sm-profilo-testo">Salva il risultato del test, la tua routine mattina e sera e il diario della pelle. Entri con Google o con la tua email.</p>
+              <p className="sm-profilo-testo">Salva il risultato del test e la tua routine, mattina e sera. Entri con Google o con la tua email.</p>
               <div className="sm-profilo-azioni">
                 <Link href="/accedi" className="sm-profilo-pieno">Accedi</Link>
                 <Link href="/accedi#registrati" className="sm-profilo-vuoto">Registrati</Link>
@@ -106,7 +106,6 @@ export default function ProfiloConto() {
               <nav className="sm-profilo-voci" aria-label="Il mio Skinmatch">
                 <Link href="/il-mio-skinmatch">Il mio Skinmatch</Link>
                 <Link href="/il-mio-skinmatch#routine">La mia routine</Link>
-                <Link href="/il-mio-skinmatch#pelle">Com&apos;è la pelle</Link>
                 <Link href="/il-mio-skinmatch#recensioni">Le mie recensioni</Link>
                 <Link href="/il-mio-skinmatch#profilo">Il mio profilo</Link>
                 <Link href="/il-mio-skinmatch#dati">Dati e privacy</Link>

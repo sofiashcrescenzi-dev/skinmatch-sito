@@ -1210,6 +1210,8 @@ details.carta > summary::-webkit-details-marker { display: none; }
 a.ms-nome-prodotto:hover { text-decoration: underline; }
 .ms-parole { display: flex; flex-wrap: wrap; gap: 8px; }
 .ms-andamento { margin: 0; display: grid; gap: 6px; }
+.ms-settimane { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.ms-settimane li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 10px; align-items: baseline; }
 .ms-andamento svg { width: 100%; max-width: 420px; height: auto; }
 .ms-griglia { stroke: var(--riga); stroke-width: 1; }
 .ms-linea { fill: none; stroke: var(--f4); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }

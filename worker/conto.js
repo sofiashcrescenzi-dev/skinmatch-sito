@@ -22,7 +22,7 @@
 //   /api/conto/risultato    POST {percorso, risposte, biotipo}: solo viso e cute, mai le risposte sanitarie
 //   /api/conto/routine      POST {voci}
 //   /api/conto/saltati      POST {voci: [{prodotto, passo, come}], biotipo}: i prodotti cambiati, tolti o lasciati per l'economico
-//   /api/conto/diario       POST {pallini, parole}
+//   /api/conto/diario/togli POST cancella lo storico di «Com'è la pelle» (fermo sul sito dal 24/12/2026)
 //   /api/conto/recensione   POST {prodotto, pallini, testo} · POST {prodotto, togli: true}
 //   /api/conto/dati         GET  tutto quello che sappiamo, da scaricare (GDPR, art. 15 e 20)
 //   /api/conto/elimina      POST {conferma: 'ELIMINA'}
@@ -49,8 +49,6 @@ const PERCORSI = new Map(test.percorsi.filter((p) => p.id === 'viso' || p.id ===
 const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));
 const BIOTIPI = new Map(biotipi.biotipi.map((b) => [b.id, b]));
 const MOMENTI = new Set(['mattina', 'pranzo', 'sera', 'settimana']);
-// «Com'è la pelle»: parole cosmetiche, niente testo libero (così il diario non diventa una cartella clinica)
-export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];
 const VERSIONE_TESTI = '2026-12-05';
 const GIORNO = 864e5;
 const DURATA_SESSIONE = 60 * GIORNO;
@@ -595,12 +593,11 @@ export async function conto(req, env, url) {
     return json({ ok: true, n: voci.length });
   }
 
-  if (via === 'conto/diario' && req.method === 'POST') {
-    const pallini = Math.round(Number(corpo.pallini));
-    if (!(pallini >= 1 && pallini <= 5)) return json({ errore: 'Scegli da 1 a 5 pallini.' }, 400);
-    const scelte = (Array.isArray(corpo.parole) ? corpo.parole : []).filter((p) => PAROLE.includes(p)).slice(0, 4);
-    await DB.prepare("INSERT INTO diario (persona, settimana, pallini, parole) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (persona, settimana) DO UPDATE SET pallini = excluded.pallini, parole = excluded.parole, il = datetime('now')")
-      .bind(io.id, lunedi(), pallini, JSON.stringify(scelte)).run();
+  // ⚠️ «COM'È LA PELLE» È FERMO SUL SITO (24/12/2026, Federico, scelta 97): tornerà nell'app. Non si aggiungono più settimane,
+  // nemmeno da una pagina vecchia rimasta aperta; quelle salvate restano finché la persona non le cancella da sola.
+  if (via === 'conto/diario' && req.method === 'POST') return json({ errore: '«Com\'è la pelle» sul sito è fermo: tornerà nell\'app, sul telefono.' }, 410);
+  if (via === 'conto/diario/togli' && req.method === 'POST') {
+    await DB.prepare('DELETE FROM diario WHERE persona = ?1').bind(io.id).run();
     return json({ ok: true });
   }
 

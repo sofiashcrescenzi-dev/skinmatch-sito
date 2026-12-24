@@ -18,7 +18,6 @@ export const PROVA = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 export const SANITARIE = DOMANDE_SALUTE;
 // i profili medici non si salvano: nell'account resta il profilo calcolato senza le risposte sanitarie
 export const MEDICI = TIPI_SALUTE;
-export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];
 export const MAX_PAROLE = 150;
 
 export const dentro = () => typeof document !== 'undefined' && /(?:^|;\s*)sm_dentro=1/.test(document.cookie);
