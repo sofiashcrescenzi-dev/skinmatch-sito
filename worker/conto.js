@@ -48,7 +48,6 @@ import { DOMANDE_SALUTE as SANITARIE, TIPI_SALUTE as MEDICI } from '../src/lib/s
 const PERCORSI = new Map(test.percorsi.filter((p) => p.id === 'viso' || p.id === 'cute').map((p) => [p.id, new Set(p.domande.filter((d) => !SANITARIE.has(d)))]));
 const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));
 const BIOTIPI = new Map(biotipi.biotipi.map((b) => [b.id, b]));
-const ETA = new Map((DOMANDE.get('eta')?.opzioni || []).map((o) => [o.id, o.testo]));
 const MOMENTI = new Set(['mattina', 'pranzo', 'sera', 'settimana']);
 // «Com'è la pelle»: parole cosmetiche, niente testo libero (così il diario non diventa una cartella clinica)
 export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];
@@ -248,15 +247,9 @@ function sospetta(testo) {
   return /https?:\/\/|www\.|\.(it|com|net)\b/i.test(testo) || /@[a-z0-9-]+\./i.test(testo) || /(\+?\d[\s.-]?){8,}/.test(testo) || VIETATE.test(testo);
 }
 
-// il tipo di pelle e la fascia d'età da mostrare sotto una recensione: dall'ultimo risultato del viso salvato
-async function pelleEdEta(env, persona) {
-  const r = await env.UTENTI.prepare("SELECT risposte, biotipo FROM risultati WHERE persona = ?1 AND percorso = 'viso' ORDER BY fatto_il DESC, id DESC LIMIT 1").bind(persona).first();
-  if (!r) return { pelle: null, eta: null };
-  let risp = {};
-  try { risp = JSON.parse(r.risposte); } catch { /* niente */ }
-  const b = r.biotipo && BIOTIPI.get(r.biotipo);
-  return { pelle: b ? b.titolo : null, eta: ETA.get(risp.eta) || null };
-}
+// ⚠️ NIENTE TIPO DI PELLE NÉ ETÀ CON LE RECENSIONI (24/12/2026, studio sulla privacy): accanto al nome pubblico dicevano troppo
+// di una persona. Le nuove non li scrivono; le colonne «pelle» ed «eta» restano nel database, ma da qui escono solo nel file dei
+// propri dati (conto/dati), per chi le avesse piene.
 
 export async function conto(req, env, url) {
   if (!env.UTENTI) return json({ errore: 'Il mio Skinmatch non è ancora attivo.' }, 503);
@@ -521,7 +514,7 @@ export async function conto(req, env, url) {
       tutti('SELECT id, percorso, risposte, biotipo, fatto_il FROM risultati WHERE persona = ?1 ORDER BY fatto_il DESC, id DESC LIMIT 40'),
       tutti('SELECT momento, ordine, prodotto, passo, ogni FROM routine WHERE persona = ?1 ORDER BY momento, ordine'),
       tutti('SELECT settimana, pallini, parole FROM diario WHERE persona = ?1 ORDER BY settimana DESC LIMIT 52'),
-      tutti('SELECT id, prodotto, pallini, testo, pelle, eta, stato, motivo, creata_il, modificata_il FROM recensioni WHERE persona = ?1 ORDER BY COALESCE(modificata_il, creata_il) DESC'),
+      tutti('SELECT id, prodotto, pallini, testo, stato, motivo, creata_il, modificata_il FROM recensioni WHERE persona = ?1 ORDER BY COALESCE(modificata_il, creata_il) DESC'),
       tutti('SELECT cosa, valore, il FROM consensi WHERE persona = ?1 ORDER BY il DESC, id DESC'),
     ]);
     const ultimo = {};
@@ -627,11 +620,10 @@ export async function conto(req, env, url) {
     const fidata = await DB.prepare("SELECT COUNT(*) AS n FROM recensioni WHERE persona = ?1 AND stato = 'pubblicata'").bind(io.id).first();
     // le prime tre di ogni persona le guardiamo noi (voto a9); dopo passano da sole, se il filtro non trova niente
     const stato = (fidata?.n || 0) >= 3 && !sospetta(testo) ? 'pubblicata' : 'in_attesa';
-    const { pelle, eta } = await pelleEdEta(env, io.id);
-    await DB.prepare(`INSERT INTO recensioni (persona, prodotto, pallini, testo, pelle, eta, stato) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
-      ON CONFLICT (persona, prodotto) DO UPDATE SET pallini = excluded.pallini, testo = excluded.testo, pelle = excluded.pelle, eta = excluded.eta,
+    await DB.prepare(`INSERT INTO recensioni (persona, prodotto, pallini, testo, stato) VALUES (?1, ?2, ?3, ?4, ?5)
+      ON CONFLICT (persona, prodotto) DO UPDATE SET pallini = excluded.pallini, testo = excluded.testo,
       stato = excluded.stato, motivo = NULL, deciso_da = NULL, deciso_il = NULL, modificata_il = datetime('now')`)
-      .bind(io.id, prodotto, pallini, testo, pelle, eta, stato).run();
+      .bind(io.id, prodotto, pallini, testo, stato).run();
     return json({ ok: true, stato });
   }
 
@@ -674,7 +666,7 @@ export async function conto(req, env, url) {
     if (!ID_PRODOTTO.test(prodotto)) return json({ errore: 'prodotto sconosciuto' }, 400);
     // in prova le recensioni si vedono solo da dentro
     if (!(await aperto(env)) && !io) return json({ chiuso: true });
-    const righe = (await DB.prepare(`SELECT r.id, r.pallini, r.testo, r.pelle, r.eta, r.creata_il, r.modificata_il, p.nome_pubblico
+    const righe = (await DB.prepare(`SELECT r.id, r.pallini, r.testo, r.creata_il, r.modificata_il, p.nome_pubblico
       FROM recensioni r JOIN persone p ON p.id = r.persona WHERE r.prodotto = ?1 AND r.stato = 'pubblicata' ORDER BY COALESCE(r.modificata_il, r.creata_il) DESC LIMIT 200`).bind(prodotto).all()).results;
     const mia = io ? await DB.prepare('SELECT pallini, testo, stato, motivo FROM recensioni WHERE persona = ?1 AND prodotto = ?2').bind(io.id, prodotto).first() : null;
     const media = righe.length ? righe.reduce((t, r) => t + r.pallini, 0) / righe.length : null;
@@ -727,7 +719,7 @@ export async function adminConto(req, env, via, corpo, email) {
         (SELECT COUNT(DISTINCT persona) FROM routine) AS con_routine, (SELECT COUNT(DISTINCT persona) FROM diario) AS con_diario,
         (SELECT COUNT(*) FROM risultati) AS risultati`).first(),
       tutti('SELECT stato, COUNT(*) AS n FROM recensioni GROUP BY stato'),
-      tutti(`SELECT r.id, r.prodotto, r.pallini, r.testo, r.pelle, r.eta, r.creata_il, r.modificata_il, p.nome_pubblico,
+      tutti(`SELECT r.id, r.prodotto, r.pallini, r.testo, r.creata_il, r.modificata_il, p.nome_pubblico,
         (SELECT COUNT(*) FROM recensioni x WHERE x.persona = r.persona AND x.stato = 'pubblicata') AS pubblicate
         FROM recensioni r JOIN persone p ON p.id = r.persona WHERE r.stato = 'in_attesa' ORDER BY r.creata_il LIMIT 100`),
       tutti(`SELECT s.id, s.recensione, s.motivo, s.il, r.prodotto, r.testo, r.pallini, p.nome_pubblico FROM segnalazioni s

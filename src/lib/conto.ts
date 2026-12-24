@@ -39,7 +39,7 @@ export async function api<T>(via: string, corpo?: unknown): Promise<T & Partial<
 }
 
 export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; nome?: string | null; completo: boolean; ruolo: string; foto?: string | null } | null };
-export type Recensione = { id: number; pallini: number; testo: string; pelle: string | null; eta: string | null; creata_il: string; modificata_il: string | null; nome_pubblico: string };
+export type Recensione = { id: number; pallini: number; testo: string; creata_il: string; modificata_il: string | null; nome_pubblico: string };
 export type MiaRecensione = { pallini: number; testo: string; stato: 'in_attesa' | 'pubblicata' | 'rifiutata' | 'tolta'; motivo: string | null };
 export type Io = {
   persona: { email: string; nome: string | null; cognome: string | null; nome_pubblico: string | null; ruolo: string; completo: boolean; dal: string;
@@ -49,7 +49,7 @@ export type Io = {
   risultati: { id: number; percorso: 'viso' | 'cute'; risposte: Risposte; biotipo: string | null; titolo: string | null; fatto_il: string }[];
   routine: { momento: 'mattina' | 'pranzo' | 'sera' | 'settimana'; ordine: number; prodotto: string; passo: string | null; ogni: string | null }[];
   diario: { settimana: string; pallini: number; parole: string[] }[];
-  recensioni: { id: number; prodotto: string; pallini: number; testo: string; pelle: string | null; eta: string | null; stato: MiaRecensione['stato']; motivo: string | null; creata_il: string; modificata_il: string | null }[];
+  recensioni: { id: number; prodotto: string; pallini: number; testo: string; stato: MiaRecensione['stato']; motivo: string | null; creata_il: string; modificata_il: string | null }[];
   settimana: string;
 };
 

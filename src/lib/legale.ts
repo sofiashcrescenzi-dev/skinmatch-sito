@@ -52,7 +52,7 @@ Creare un account è facoltativo: il test e il resto del sito funzionano anche s
 - **quello che salvi**: i risultati dei test della pelle e di cute e capelli **senza le risposte sulla salute** (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli, che restano sul tuo telefono), la routine, «Com'è la pelle» (pallini e parole scelte da una lista, niente testo libero) e le recensioni;
 - **i consensi** che dai o togli, con la data, e le sessioni aperte (i cookie tecnici sono spiegati nella pagina [Cookie](/cookie)).
 
-Il test degli integratori non si salva nell'account. Le recensioni sono pubbliche con il tuo nome pubblico, il tipo di pelle e la fascia d'età del tuo profilo.
+Il test degli integratori non si salva nell'account. Le recensioni sono pubbliche con il tuo nome pubblico; il tipo di pelle e l'età non si vedono.
 
 **Perché e su quale base.** Darti il servizio che hai chiesto creando l'account, compreso l'accesso con email o con Google: esecuzione del contratto (art. 6.1.b GDPR, i [termini d'uso](/termini)). Le email di promemoria per rifare il test: solo con il tuo consenso (art. 6.1.a), che togli quando vuoi. Tenere il servizio sicuro (i tentativi di accesso) e controllare le recensioni: legittimo interesse e obblighi di legge (art. 6.1.c e 6.1.f).
 
@@ -212,7 +212,7 @@ Il test, i profili della pelle, le routine e le recensioni sono informazioni cos
 - Si scrivono con l'account completo: pallini da 1 a 5 e un commento fino a 150 parole, una recensione per prodotto. Puoi modificarla o toglierla quando vuoi.
 - Racconta la tua esperienza con il prodotto. **Non sono ammesse**: recensioni false o di prodotti che non hai usato; recensioni scritte per conto di un marchio o di un negozio, o in cambio di soldi, prodotti o sconti non dichiarati; offese, contenuti discriminatori o volgari; dati personali tuoi o di altri; link, indirizzi e numeri di telefono; diagnosi o consigli medici presentati come certi.
 - Come le controlliamo è spiegato in [questa pagina](/recensioni).
-- Scrivendo una recensione ci permetti di mostrarla su skinmatch.it e nei suoi canali, con il tuo nome pubblico, il tipo di pelle e la fascia d'età del tuo profilo, finché non la togli.
+- Scrivendo una recensione ci permetti di mostrarla su skinmatch.it e nei suoi canali, con il tuo nome pubblico, finché non la togli.
 
 ## Il Salone
 
@@ -257,7 +257,7 @@ Le recensioni di Skinmatch le scrivono persone con un account. Ecco cosa control
 
 ## Come si leggono
 
-Le recensioni sono in ordine dalla più recente. La media dei pallini tiene conto di tutte quelle pubblicate. Sotto ogni nome trovi il tipo di pelle e la fascia d'età di chi scrive, presi dal suo profilo: puoi leggere solo quelle di chi ha la pelle come la tua.
+Le recensioni sono in ordine dalla più recente. La media dei pallini tiene conto di tutte quelle pubblicate. Accanto al testo trovi il nome pubblico di chi scrive e la data.
 
 Per segnalare un problema: ${email()}.
 `;

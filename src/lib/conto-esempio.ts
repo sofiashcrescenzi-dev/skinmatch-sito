@@ -50,7 +50,7 @@ export function ioEsempio(): Io {
     ],
     routine,
     diario: settimane.map((s, i) => ({ settimana: s, pallini: pallini[i], parole: PAROLE[i] })).reverse(),
-    recensioni: rec.map((p, i) => ({ id: i + 1, prodotto: p!.id, pallini: [5, 4, 4][i], testo: TESTI[i], pelle: bio.titolo.toLowerCase(), eta: '30-39 anni', stato: STATI[i], motivo: null, creata_il: `${settimane[6 - i]} 19:30:00`, modificata_il: null })),
+    recensioni: rec.map((p, i) => ({ id: i + 1, prodotto: p!.id, pallini: [5, 4, 4][i], testo: TESTI[i], stato: STATI[i], motivo: null, creata_il: `${settimane[6 - i]} 19:30:00`, modificata_il: null })),
     settimana: giorno(lun),
   };
 }

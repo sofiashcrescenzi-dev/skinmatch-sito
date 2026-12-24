@@ -119,8 +119,8 @@ CREATE TABLE IF NOT EXISTS recensioni (
   prodotto TEXT NOT NULL,
   pallini INTEGER NOT NULL,
   testo TEXT NOT NULL,
-  pelle TEXT,                                -- il tipo di pelle mostrato sotto il nome
-  eta TEXT,                                  -- la fascia d'età mostrata sotto il nome
+  pelle TEXT,                                -- non si scrive e non si mostra più (24/12/2026)
+  eta TEXT,                                  -- non si scrive e non si mostra più (24/12/2026)
   stato TEXT NOT NULL DEFAULT 'in_attesa',   -- in_attesa | pubblicata | rifiutata | tolta
   motivo TEXT,                               -- perché è stata rifiutata o tolta (DSA, art. 17)
   deciso_da TEXT,

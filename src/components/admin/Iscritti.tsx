@@ -14,7 +14,7 @@ type Riepilogo = {
   aperto: boolean; avvisiExtra?: boolean; avvisi?: Record<string, number> | null; invioEmail: boolean; telefonoPronto: boolean; passwordPronta?: boolean; googlePronto?: boolean;
   numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number } | null;
   stati: { stato: string; n: number }[];
-  coda: { id: number; prodotto: string; pallini: number; testo: string; pelle: string | null; eta: string | null; creata_il: string; modificata_il: string | null; nome_pubblico: string; pubblicate: number }[];
+  coda: { id: number; prodotto: string; pallini: number; testo: string; creata_il: string; modificata_il: string | null; nome_pubblico: string; pubblicate: number }[];
   segnalate: { id: number; recensione: number; motivo: string; il: string; prodotto: string; testo: string; pallini: number; nome_pubblico: string }[];
   tester: { email: string; aggiunto_da: string | null; il: string }[];
   posta: { id: number; a: string; oggetto: string; link: string; scade: number; il: string }[];
