@@ -374,7 +374,7 @@ function Voce({ nome, quanto, prima }: { nome: string; quanto: number | null; pr
         <p>{e ? `${e.cosa} ${e.fa}` : a ? a.cosa : t!.testo}</p>
         {(e || a) && (
           <dl>
-            {prima && <div><dt>Quanto ce n’è</dt><dd><p>{quanto ? `Il${perc(quanto)}, dichiarato dalla marca.` : 'La marca non dichiara la percentuale.'}</p>{e?.quanto && <p><span>{e.quanto}</span></p>}</dd></div>}
+            {prima && <div><dt>Quanto ce n’è</dt><dd><p>{quanto ? `${perc(quanto).trim()}, dichiarato dalla marca.` : 'La marca non dichiara la percentuale.'}</p>{e?.quanto && <p><span>{e.quanto}</span></p>}</dd></div>}
             {e ? (
               <>
                 <div><dt>Quanto ci vuole</dt><dd><p>{e.tempi}</p></dd></div>
