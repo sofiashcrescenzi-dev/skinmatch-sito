@@ -61,7 +61,11 @@
     // l'admin vive su questo sottodominio: skinmatch.it/admin → 301 (worker/index.js)
     "ADMIN_HOST": "admin.skinmatch.it"
   },
-  "observability": { "enabled": true },
+  // ⚠️ I REGISTRI SENZA GLI INDIRIZZI DELLE PAGINE (24/12/2026, scelta 4 dello studio sulla privacy). «invocation_logs» scrive una
+  // riga per ogni richiesta, con l'indirizzo della pagina e le intestazioni (anche l'indirizzo internet di chi visita): spento.
+  // Restano accesi gli errori e le righe scritte da noi (console.log). Per le pagine col tipo nell'indirizzo anche l'errore si
+  // ferma prima (worker/index.js, conTipo). https://developers.cloudflare.com/workers/observability/logs/workers-logs/
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
   // ⚠️ L'AMBIENTE INTEGRATION (28/11/2026, Federico: «è necessario creare un ambiente integration di skinmatch. Lì
   // metteteci tutto ciò che riguarda l'area riservata»). Si pubblica dal ramo claude-area con
   //   NEXT_PUBLIC_AMBIENTE=integration npm run build && npx wrangler deploy --env integration
@@ -99,7 +103,7 @@
         "SMTP_HOST": "smtppro.zoho.eu",
         "MITTENTE": "info@skinmatch.it"
       },
-      "observability": { "enabled": true }
+      "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } }
     }
   }
 }

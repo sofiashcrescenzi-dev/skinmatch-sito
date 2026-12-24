@@ -15,6 +15,7 @@
 import { improntaMetodo, type Risposte, type Risultato } from './motore';
 import { giornataDi, MOMENTI } from './giornata';
 import { TEST, type Domanda } from './dati';
+import { TIPI_SALUTE } from './salute.js';
 import TESTI_CONDIVISIONE from '@/data/condivisione.json';
 
 const SEGNI = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
@@ -118,16 +119,14 @@ export function decodifica(codice: string): { percorso: string; risposte: Rispos
 }
 
 // ⚠️ IL MESSAGGIO CHE PARTE CON IL LINK (30/10/2026, Federico: «il contenuto condiviso deve far capire la skincare della
-// persona e spingere a fare il test»). Il link porta il biotipo nell'indirizzo, /risultato/<biotipo>#<codice>: così
+// persona e spingere a fare il test»). Il link che si condivide porta il biotipo nell'indirizzo, /risultato/<biotipo>: così
 // l'anteprima di WhatsApp, Telegram o Messaggi mostra la carta di quel biotipo (public/condividi/<biotipo>.jpg,
-// scripts/carte_condivisione.mjs) e non quella generica. Il biotipo lo sceglie di mostrare chi condivide; le
-// risposte restano dopo il «#», come prima.
+// scripts/carte_condivisione.mjs) e non quella generica. Il biotipo lo sceglie di mostrare chi condivide.
 export const primoBiotipo = (r: Risultato) => r.aree.find((a) => a.biotipo)?.biotipo || null;
 
-export function indirizzoCondiviso(r: Risultato, codice: string): string {
-  const b = primoBiotipo(r);
-  return `/risultato${b ? `/${b.id}` : ''}#${codice}`;
-}
+// ⚠️ IL PROPRIO RISULTATO, SENZA IL TIPO NELL'INDIRIZZO (24/12/2026): il codice sta dopo «#» e non parte. I link già in giro
+// con il tipo, /risultato/<biotipo>#<codice>, si aprono ancora (PaginaRisultato.tsx toglie il tipo dalla barra).
+export const indirizzoRisultato = (codice: string) => `/risultato#${codice}`;
 
 // ⚠️ UN MESSAGGIO COME LO SCRIVEREBBE UNA PERSONA (30/10/2026, Federico: «quando fai condividi o copia link vorrei
 // anche del testo, tipo "hey guarda ho fatto il test su skinmatch.it ed è uscito che…", e il link con l'immagine»).
@@ -162,11 +161,11 @@ export function messaggio(r: Risultato, mio: boolean): { titolo: string; testo: 
 // ⚠️ LA CONDIVISIONE PUBBLICA, SENZA DATI PERSONALI (5/12/2026, Federico: «i test devono essere condivisibili in maniera
 // più social possibile», e nessuna pagina della persona raggiungibile da fuori). Si condivide la pagina del risultato per
 // biotipo, /risultato/<biotipo>, SENZA il codice delle risposte: chi la apre vede il biotipo e arriva al test, non le
-// risposte di chi ha condiviso. I testi sono di Zeno (src/data/condivisione.json). I biotipi «neutri» (atopica, psoriasi,
-// rosacea, menopausa, diradamento, caduta) non compaiono mai: per loro si condivide la scheda generica, /risultato.
+// risposte di chi ha condiviso. I testi sono di Zeno (src/data/condivisione.json). I biotipi «neutri», quelli che parlano di
+// salute (TIPI_SALUTE, lib/salute.js), non compaiono mai: per loro si condivide la scheda generica, /risultato.
 type TestoCarta = { card: string; sotto: string; testo: string; neutra?: boolean };
 const TESTI = TESTI_CONDIVISIONE as unknown as { biotipi: Record<string, TestoCarta>; generica: TestoCarta };
-export const NEUTRI = new Set(Object.entries(TESTI.biotipi).filter(([, v]) => v.neutra).map(([k]) => k));
+export const NEUTRI = new Set([...TIPI_SALUTE, ...Object.entries(TESTI.biotipi).filter(([, v]) => v.neutra).map(([k]) => k)]);
 export const testoCarta = (id?: string | null): TestoCarta & { id: string | null } => {
   const t = id && !NEUTRI.has(id) ? TESTI.biotipi[id] : null;
   return t ? { ...t, id: id! } : { ...TESTI.generica, id: null };

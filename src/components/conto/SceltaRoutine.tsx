@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icona from '@/components/Icona';
 import FotoProdotto from '@/components/FotoProdotto';
-import { api } from '@/lib/conto';
+import { api, MEDICI } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { euro, negozio } from '@/lib/formato';
 import { giornataDi } from '@/lib/giornata';
@@ -67,7 +67,7 @@ export default function SceltaRoutine({ r, percorso, risposte, chiudi, salvaProf
       ...(s.tolto ? [{ prodotto: prodottoDi(s).prodotto.id, passo: s.ps.passaggio.id, come: 'tolto' }] : []),
       ...(!s.tolto && s.verso === 'economico' && s.alt ? [{ prodotto: s.top.prodotto.id, passo: s.ps.passaggio.id, come: 'preferito-economico' }] : []),
     ]);
-    if (saltati.length) await api('/api/conto/saltati', { voci: saltati.slice(0, 60), biotipo: biotipo?.id || null });
+    if (saltati.length) await api('/api/conto/saltati', { voci: saltati.slice(0, 60), biotipo: biotipo && !MEDICI.has(biotipo.id) ? biotipo.id : null });
     window.location.href = '/il-mio-skinmatch#routine';
   };
 

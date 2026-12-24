@@ -21,10 +21,11 @@
 // I dati arrivano dai file statici del sito (ASSETS: /dati-ia/prezzi.json e /dati-ia/articoli.json), non da un Mac.
 import { inviaPosta, postaPronta } from './posta.js';
 import condivisione from '../src/data/condivisione.json';
+import { TIPI_SALUTE } from '../src/lib/salute.js';
 
 export const COSE_AVVISI = { salone: 'avviso_salone', prezzi: 'avviso_prezzi', rivista: 'avviso_rivista' };
 export const TIPI_AVVISI = Object.keys(COSE_AVVISI);
-const NEUTRI = new Set(Object.entries(condivisione.biotipi).filter(([, b]) => b.neutra).map(([id]) => id));
+const NEUTRI = new Set([...TIPI_SALUTE, ...Object.entries(condivisione.biotipi).filter(([, b]) => b.neutra).map(([id]) => id)]);
 const RIBASSO_PERCENTUALE = 0.1;
 const RIBASSO_EURO = 2;
 const NOMI = { salone: 'del Salone', prezzi: 'sui cali di prezzo', rivista: 'della Rivista' };

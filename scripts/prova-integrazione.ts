@@ -8,7 +8,7 @@ import { TEST, TEST_TUTTO, BIOTIPI_TUTTI, type Percorso } from '../src/lib/dati'
 import { consiglia, domandeDi, usaDati, type Risposte, type Risultato } from '../src/lib/motore';
 import { BISOGNI_TUTTI, serveA } from '../src/lib/integratori';
 import { prova, INTERRUTTORI } from '../src/lib/interruttori';
-import { risposteDaContare } from '../src/lib/eventi';
+import { testDaContare } from '../src/lib/eventi';
 import { SANITARIE } from '../src/lib/conto';
 
 let falliti = 0;
@@ -95,7 +95,7 @@ prova('s5-non-esiste', false);
 prova('s5-non-esiste', true);
 
 console.log('Le risposte sulla salute restano nel telefono');
-ok('non si contano', !risposteDaContare({ ferro_analisi: 'bassi', ossa_medico: 'si', sonno: 'bene' }).some((x) => /ferro|ossa/.test(x)));
+ok('non si contano', !testDaContare(['ferro'], { ferro_analisi: 'bassi', ossa_medico: 'si', sonno: 'bene' }).r.some((x) => /ferro|ossa/.test(x)));
 ok('non vanno nell\'account', SANITARIE.has('ferro_analisi') && SANITARIE.has('ossa_medico'));
 
 // ── con gli interruttori accesi: i dati interi, come dopo il sì ─────────────────────────────────────────────────────

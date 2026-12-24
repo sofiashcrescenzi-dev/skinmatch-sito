@@ -43,9 +43,8 @@ import { inviaPosta, postaPronta } from './posta.js';
 import { avvisiAttivi, assicuraTabelle, prezziAlSalvataggio, firmaAvviso, COSE_AVVISI, TIPI_AVVISI, nomeAvviso } from './avvisi-utenti.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
+import { DOMANDE_SALUTE as SANITARIE, TIPI_SALUTE as MEDICI } from '../src/lib/salute.js'; // l'elenco è uno solo
 
-export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta', 'ferro_analisi', 'ossa_medico']);
-const MEDICI = new Set(['atopica', 'psoriasica', 'rosacea', 'menopausa', 'psoriasi-cuoio-capelluto', 'diradamento', 'caduta-reattiva']);
 const PERCORSI = new Map(test.percorsi.filter((p) => p.id === 'viso' || p.id === 'cute').map((p) => [p.id, new Set(p.domande.filter((d) => !SANITARIE.has(d)))]));
 const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));
 const BIOTIPI = new Map(biotipi.biotipi.map((b) => [b.id, b]));

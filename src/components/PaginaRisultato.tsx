@@ -14,8 +14,8 @@ import { BottoneSalva } from '@/components/RisultatiSalvati';
 import SalvaNelConto from '@/components/conto/SalvaNelConto';
 import PopupSalva from '@/components/conto/PopupSalva';
 
-// LA PAGINA DEL RISULTATO: /risultato#<codice> e /risultato/<biotipo>#<codice> (lib/condividi.ts). Ci arriva chi
-// finisce il test e chi apre un link condiviso; il risultato si ricalcola qui, dalle risposte nel codice.
+// LA PAGINA DEL RISULTATO: /risultato#<codice>, dove arriva chi finisce il test, e i link già in giro col tipo nell'indirizzo,
+// /risultato/<biotipo>#<codice> (lib/condividi.ts). Il risultato si ricalcola qui, dalle risposte nel codice.
 const CHIAVE = 'skinmatch-test-2';
 
 // il nome che il risultato salvato porta nell'elenco: i biotipi delle sue aree («Mista · Cute grassa»)
@@ -45,6 +45,12 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
   // scelte»): un link «2» o «3» si apre, ma l'indirizzo nella barra e quello che si condivide diventano «4» (mescolato).
   // Non quando il metodo è cambiato: il codice vecchio porta l'avviso «il metodo è stato aggiornato».
   const ricodificato = useMemo(() => (letto && letto !== 'vecchio' && !letto.metodoCambiato ? codifica(letto.percorso, letto.risposte) : ''), [letto]);
+  // ⚠️ IL TIPO VIA DALLA BARRA (24/12/2026): un link di prima, /risultato/<tipo>#<codice>, si apre come sempre, ma l'indirizzo
+  // diventa /risultato#<codice>. Così il tipo non torna al server ricaricando, e il browser non lo ripete, come pagina di
+  // provenienza, in ogni foto che chiede.
+  useEffect(() => {
+    if (biotipo && codice) try { window.history.replaceState(window.history.state, '', `/risultato${window.location.search}#${codice}`); } catch { /* niente */ }
+  }, [biotipo, codice]);
   useEffect(() => {
     if (ricodificato && codice && codice !== ricodificato && !codice.startsWith('4')) {
       try { window.history.replaceState(window.history.state, '', `${window.location.pathname}${window.location.search}#${ricodificato}`); } catch { /* niente */ }

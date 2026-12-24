@@ -1,6 +1,6 @@
 // LE CARTE DEI RISULTATI CONDIVISI (30/10/2026, Federico: «il contenuto condiviso deve far capire la skincare della
 // persona e spingere a fare il test»). Una carta 1200×630 per biotipo, in public/condividi/<biotipo>.jpg: è
-// l'anteprima che WhatsApp, Telegram e Messaggi mostrano sotto il link /risultato/<biotipo>#<codice>.
+// l'anteprima che WhatsApp, Telegram e Messaggi mostrano sotto il link /risultato/<biotipo>.
 // I colori e i segni della carta generica del sito (media/brand/condivisione-1200x630.png): fondo cacao, logo, la
 // striscia dei sei fototipi, la foto nelle due mezze lune del segno (una foto sola, divisa; la metà destra scende).
 // ⚠️ IL TESTO STA TUTTO NEL QUADRATO CENTRALE (30/10/2026, Federico: «nell'immagine ci deve entrare tutto, invece lo

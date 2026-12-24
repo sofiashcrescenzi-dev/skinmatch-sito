@@ -2,6 +2,7 @@
 // nel telefono. Vedi scripts/utenti/schema.sql per cosa si salva e cosa no.
 // ⚠️ Niente import del motore o del catalogo qui: questo file lo usa anche il menu, su ogni pagina. Il risultato per
 // l'account sta in conto-risultato.ts.
+import { DOMANDE_SALUTE, TIPI_SALUTE } from './salute.js';
 type Risposte = Record<string, string | string[]>;
 
 // ⚠️ APERTO (5/12/2026, Federico: «dobbiamo portare online ciò che c'è in integration, contando che va attivato il
@@ -13,10 +14,10 @@ export const APERTO_A_TUTTI = true;
 // registrato nel client OAuth è skinmatch.it.
 export const PROVA = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 
-// le risposte sanitarie restano nel telefono (le stesse di worker/conto.js, SANITARIE)
-export const SANITARIE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'caduta', 'ferro_analisi', 'ossa_medico']);
+// le risposte sanitarie restano nel telefono (l'elenco è uno solo, lib/salute.js, anche per worker/conto.js)
+export const SANITARIE = DOMANDE_SALUTE;
 // i profili medici non si salvano: nell'account resta il profilo calcolato senza le risposte sanitarie
-export const MEDICI = new Set(['atopica', 'psoriasica', 'rosacea', 'menopausa', 'psoriasi-cuoio-capelluto', 'diradamento', 'caduta-reattiva']);
+export const MEDICI = TIPI_SALUTE;
 export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];
 export const MAX_PAROLE = 150;
 

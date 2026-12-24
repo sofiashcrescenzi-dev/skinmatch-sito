@@ -19,6 +19,9 @@ import { FILE } from '../src/lib/sitemap';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
+import { tipiNonElencati, risposteNonElencate } from './salute-regole.mjs';
+import testGrezzo from '../src/data/test.json';
+import biotipiGrezzi from '../src/data/biotipi.json';
 
 let fermo = false;
 const regola = (nome: string, casi: string[], livello: 'BLOCCA' | 'AVVISA') => {
@@ -55,6 +58,10 @@ regola('regole rotte', BIOTIPI.flatMap((b) => b.regole.flat().filter(condRotta).
 regola('aree senza un biotipo di riserva (regola vuota)', (['pelle', 'cute', 'integrazione'] as const).filter((a) => !BIOTIPI.some((b) => b.area === a && b.tipo === 'biotipo' && b.regole.some((g) => g.length === 0))), 'BLOCCA');
 regola('tag che non esistono', BIOTIPI.flatMap((b) => b.tag.filter((t) => !TAG_BIOTIPI.some((x) => x.id === t)).map((t) => `${b.id}: ${t}`)), 'BLOCCA');
 regola('biotipi senza titolo, motto o descrizione', BIOTIPI.filter((b) => !b.titolo || !b.motto || !b.descrizione).map((b) => b.id), 'BLOCCA');
+// ⚠️ LA SALUTE RESTA NEL TELEFONO (24/12/2026): un tipo o una risposta che parla di salute e non è in src/lib/salute.js
+// finirebbe negli indirizzi e nei conteggi. Ferma la pubblicazione finché qualcuno non lo aggiunge a quell'elenco.
+regola('tipi che parlano di salute e non sono in src/lib/salute.js (TIPI_SALUTE)', tipiNonElencati(biotipiGrezzi.biotipi, testGrezzo), 'BLOCCA');
+regola('risposte che mandano dal medico e non sono in src/lib/salute.js', risposteNonElencate(testGrezzo), 'BLOCCA');
 
 console.log('Il glossario');
 regola('identificativi doppi', doppi(TERMINI.map((t) => t.id)), 'BLOCCA');

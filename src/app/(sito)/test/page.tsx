@@ -7,9 +7,9 @@ import { RisultatiSalvati } from '@/components/RisultatiSalvati';
 import { consiglia, domandeDi, type Risposte } from '@/lib/motore';
 import { ConTermini } from '@/components/Termini';
 import { useRouter } from 'next/navigation';
-import { codifica, indirizzoCondiviso } from '@/lib/condividi';
+import { codifica, indirizzoRisultato } from '@/lib/condividi';
 import Foto from '@/components/Foto';
-import { segna, risposteDaContare } from '@/lib/eventi';
+import { segna, testDaContare } from '@/lib/eventi';
 import { Luna } from '@/components/Inviti';
 import Nozione from '@/components/Nozione';
 import dynamic from 'next/dynamic';
@@ -37,8 +37,8 @@ const ICONA_RISPOSTA: Record<string, Record<string, NomeIcona>> = {
 };
 
 // IL TEST (quattro percorsi: viso, cute e capelli, integrazione, tutto insieme).
-// ⚠️ Le risposte restano su questo telefono (localStorage): al sito arriva solo il conteggio
-// di test iniziati e finiti, senza le risposte (tappa 9 delle «Tappe di Skinmatch»).
+// ⚠️ Le risposte restano su questo telefono (localStorage): al sito arrivano solo dei conteggi (lib/eventi.ts), senza
+// niente che parli di salute (lib/salute.js).
 const CHIAVE = 'skinmatch-test-2';
 // il completo non si sceglie più (16/11/2026): i suoi link portano alla scelta dei tre test
 const VECCHI: Record<string, string> = { capelli: 'cute', completa: '', completo: '' };
@@ -100,13 +100,16 @@ export default function TestPage() {
     if (!risultato) return;
     // quanto è durato, per il «circa N minuti» della scelta (solo i secondi, niente risposte)
     const secondi = s.inizio ? Math.round((Date.now() - s.inizio) / 1000) : 0;
-    segna({ e: 'test_fine', p: risultato.percorso.id, b: risultato.aree.map((a) => a.biotipo?.id || '').filter(Boolean), ...(secondi >= 15 && secondi <= 1800 ? { s: secondi } : {}),
-      r: risposteDaContare(s.risposte as Record<string, unknown>), ...fonteDelTest() });
-    // i prodotti proposti, ognuno col biotipo della sua area (lib/eventi.ts): il consigliato di ogni passaggio e l'alternativa
-    const ids = risultato.aree.flatMap((a) => (a.biotipo ? a.passaggi.flatMap((ps) => [ps.consigliato, ps.alternativa].filter(Boolean).map((x) => `${a.biotipo!.id}|${x!.prodotto.id}`)) : []));
+    const conta = testDaContare(risultato.aree.map((a) => a.biotipo?.id || '').filter(Boolean), s.risposte as Record<string, unknown>);
+    segna({ e: 'test_fine', p: risultato.percorso.id, b: conta.b, ...(secondi >= 15 && secondi <= 1800 ? { s: secondi } : {}), r: conta.r, ...fonteDelTest() });
+    // i prodotti proposti, ognuno col biotipo della sua area (lib/eventi.ts): il consigliato di ogni passaggio e l'alternativa;
+    // solo per i tipi che si contano
+    const ids = risultato.aree.flatMap((a) => (a.biotipo && conta.b.includes(a.biotipo.id) ? a.passaggi.flatMap((ps) => [ps.consigliato, ps.alternativa].filter(Boolean).map((x) => `${a.biotipo!.id}|${x!.prodotto.id}`)) : []));
     if (ids.length) segna({ e: 'proposti', p: risultato.percorso.id, ids: [...new Set(ids)].slice(0, 24) });
-    // il risultato ha la sua pagina, con un link da condividere che porta il biotipo (lib/condividi.ts)
-    router.push(indirizzoCondiviso(risultato, codifica(risultato.percorso.id, s.risposte)));
+    // ⚠️ IL RISULTATO SI APRE SENZA IL TIPO NELL'INDIRIZZO (24/12/2026): /risultato#<codice>. La parte dopo «#» il browser
+    // non la manda; prima c'era /risultato/<tipo>#<codice>, e il tipo arrivava al server. Il tipo entra in un indirizzo solo
+    // quando la persona tocca «Condividi», e mai se parla di salute (lib/condividi.ts)
+    router.push(indirizzoRisultato(codifica(risultato.percorso.id, s.risposte)));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [risultato]);
 

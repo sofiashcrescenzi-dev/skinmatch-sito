@@ -20,6 +20,7 @@ import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
 import { rimandoLink, rimandoUltimoVideo } from './card.js';
 import { chiMandaRichiesta, soloPersone, SOLO_PERSONE_DAL } from '../src/lib/persone.js';
+import { daContare, soloSezione, conTipo, TIPI_SALUTE, DOMANDE_SALUTE, RISPOSTE_SALUTE } from '../src/lib/salute.js';
 import test from '../src/data/test.json';
 import postSocial from '../src/data/social-post.json';
 import biotipi from '../src/data/biotipi.json';
@@ -43,8 +44,9 @@ function ricercaPulita(q) {
 // ⚠️ LE RISPOSTE E I PRODOTTI PROPOSTI (23/11/2026, Federico: «sì inizia a registrare»): solo coppie «domanda:opzione»
 // che esistono nel test, mai quelle sulla salute (le toglie già il telefono, src/lib/eventi.ts; qui si ricontrolla), e
 // «biotipo|prodotto» per i prodotti proposti. Si somma 1 per giorno; l'evento non si salva.
-const NON_CONTARE = new Set(['condizioni', 'condizioni_cute', 'gravidanza', 'menopausa', 'farmaci', 'ferro_analisi', 'ossa_medico']);
-const OPZIONI = new Map(test.domande.filter((d) => !NON_CONTARE.has(d.id)).map((d) => [d.id, new Set((d.opzioni || []).map((o) => o.id))]));
+// ⚠️ L'elenco di cosa parla di salute è uno solo, src/lib/salute.js (24/12/2026): qui si ricontrolla, perché una pagina vecchia
+// rimasta aperta, o chi scrive a mano a /api/evento, può mandare ancora un tipo o una risposta che non si contano più.
+const OPZIONI = new Map(test.domande.filter((d) => !DOMANDE_SALUTE.has(d.id)).map((d) => [d.id, new Set((d.opzioni || []).map((o) => o.id).filter((o) => !RISPOSTE_SALUTE.has(`${d.id}:${o}`)))]));
 // da dove arriva chi entra (13/11/2026, Federico: «dashboard … dati search console e IA»): solo la famiglia
 // della fonte e la sezione d'ingresso, decise nel telefono (src/components/Arrivi.tsx). Niente indirizzi interi.
 const FONTI = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia', 'google', 'bing', 'altro_motore', 'instagram', 'tiktok', 'facebook', 'youtube', 'threads', 'pinterest', 'link_in_bio', 'altro_sito', 'diretto',
@@ -107,7 +109,16 @@ export default {
       const h = new Headers(r.headers); h.set('x-robots-tag', 'noindex, nofollow');
       return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
     }
-    return sicura(await servi(req, env, ctx));
+    // ⚠️ UN GUASTO SU UNA PAGINA COL TIPO NELL'INDIRIZZO NON VA NEI REGISTRI (24/12/2026). I registri degli errori restano
+    // accesi (wrangler.jsonc, observability), ma insieme all'errore Cloudflare può tenere l'indirizzo della richiesta: per
+    // /risultato/<tipo> e /biotipi/<tipo> l'errore si ferma qui e si conta soltanto, con la sezione e senza il tipo.
+    const p = new URL(req.url).pathname;
+    if (!conTipo(p)) return sicura(await servi(req, env, ctx));
+    try { return sicura(await servi(req, env, ctx)); } catch (e) {
+      const m = String(e && e.message || e).replace(/https?:\/\/\S+|\/(risultato|biotipi)\/\S+/g, '').slice(0, 100);
+      if (env.DB && ctx) ctx.waitUntil(env.DB.prepare("INSERT INTO eventi_giorno (giorno, tipo, chiave, n) VALUES (?1, 'guasto', ?2, 1) ON CONFLICT (giorno, tipo, chiave) DO UPDATE SET n = n + 1").bind(oggi(), `${soloSezione(p)} · Worker: ${m}`).run().catch(() => {}));
+      return sicura(new Response('Qualcosa non ha funzionato: riprova fra poco.', { status: 500, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } }));
+    }
   },
 };
 
@@ -300,14 +311,16 @@ async function evento(req, env) {
   if (e.e === 'test_inizio' && PERCORSI.has(e.p)) righe.push(['test_inizio', e.p], ['test_inizio_fonte', FONTI.has(e.f) ? e.f : 'ignota']);
   if (e.e === 'test_fine' && PERCORSI.has(e.p)) {
     righe.push(['test_fine', e.p], ['test_fine_fonte', FONTI.has(e.f) ? e.f : 'ignota']);
-    for (const b of (Array.isArray(e.b) ? e.b : []).slice(0, 3)) if (BIOTIPI.has(b)) righe.push(['biotipo', b]);
+    // niente di salute, anche se arriva: la stessa regola del telefono (src/lib/salute.js, daContare)
+    const conta = daContare((Array.isArray(e.b) ? e.b : []).slice(0, 3).map(String), (Array.isArray(e.r) ? e.r : []).slice(0, 60).map(String));
+    for (const b of conta.tipi) if (BIOTIPI.has(b)) righe.push(['biotipo', b]);
     // la durata, a mezzi minuti: l'admin ne ricava il tempo medio di ogni percorso (16/10)
     const sec = Math.round(Number(e.s));
     if (sec >= 15 && sec <= 1800) righe.push(['durata', `${e.p}:${Math.round(sec / 30) * 30}`]);
     // le risposte scelte, una riga per coppia «percorso:domanda:opzione» che esiste nel test
     const viste = new Set();
-    for (const x of (Array.isArray(e.r) ? e.r : []).slice(0, 60)) {
-      const [d, o] = String(x).split(':');
+    for (const x of conta.coppie) {
+      const [d, o] = x.split(':');
       if (OPZIONI.get(d)?.has(o) && !viste.has(x)) { viste.add(x); righe.push(['risposta', `${e.p}:${d}:${o}`]); }
     }
   }
@@ -315,7 +328,7 @@ async function evento(req, env) {
   if (e.e === 'proposti' && PERCORSI.has(e.p)) {
     for (const x of [...new Set(Array.isArray(e.ids) ? e.ids : [])].slice(0, 24)) {
       const [b, id] = String(x).split('|');
-      if (BIOTIPI.has(b) && /^[a-z0-9-]{2,80}$/.test(String(id))) righe.push(['proposto', `${b}|${id}`]);
+      if (BIOTIPI.has(b) && !TIPI_SALUTE.has(b) && /^[a-z0-9-]{2,80}$/.test(String(id))) righe.push(['proposto', `${b}|${id}`]);
     }
   }
   if (e.e === 'clic' && /^[a-z0-9-]{2,80}$/.test(String(e.id))) {
@@ -326,7 +339,8 @@ async function evento(req, env) {
   }
   // un errore JavaScript (src/lib/guasti.ts): la pagina senza query e il messaggio, niente altro (30/10/2026)
   if (e.e === 'guasto') {
-    const pagina = (String(e.pg || '').match(/^\/[a-z0-9/-]{0,60}/) || ['/'])[0].replace(/\/(catalogo|rivista|biotipi)\/.+/, '/$1/…');
+    // e senza il tipo né il prodotto: solo la sezione (dal 24/12/2026 lo fa già il telefono, e vale anche per /risultato/<tipo>)
+    const pagina = soloSezione((String(e.pg || '').match(/^\/[a-z0-9/…-]{0,60}/) || ['/'])[0]);
     const m = String(e.m || '').replace(/https?:\/\/\S+/g, '').replace(/[^\p{L}\p{N}_.,:;'()\- ]/gu, '').trim().slice(0, 120);
     if (m) righe.push(['guasto', `${pagina} · ${m}`]);
   }

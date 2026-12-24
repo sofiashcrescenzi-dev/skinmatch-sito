@@ -15,9 +15,10 @@ export function Invito({ href, children, scuro }: { href: string; children: Reac
 }
 
 // i3 · La scala che si stende: i sei fototipi si allargano sotto il testo. Per i link che portano avanti.
-export function Stendi({ href, children }: { href: string; children: React.ReactNode }) {
+// `fermo`: la pagina non si carica in anticipo quando il link entra nello schermo (il tipo di pelle nel risultato, 24/12/2026)
+export function Stendi({ href, children, fermo }: { href: string; children: React.ReactNode; fermo?: boolean }) {
   return (
-    <Link href={href} className="stendi">
+    <Link href={href} className="stendi" prefetch={fermo ? false : undefined}>
       {children}
       <span className="barra" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
     </Link>

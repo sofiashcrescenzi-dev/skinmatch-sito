@@ -4,6 +4,7 @@ import Link from 'next/link';
 import IconaAttivo from '@/components/IconaAttivo';
 import { TEST, NOMI_AREA, type Area, fotoDi } from '@/lib/dati';
 import { massimoAsse, improntaMetodo, type Risultato as R, type PassaggioScelto } from '@/lib/motore';
+import { TIPI_SALUTE } from '@/lib/salute.js';
 import { DATA_METODO } from '@/lib/dati';
 import prodotti from '@/data/prodotti.json';
 import { ConTermini } from '@/components/Termini';
@@ -38,10 +39,10 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
   const foto = <FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} />;
   return (
     <div className="breve">
-      {href ? <Link href={href} className="breve-foto" tabIndex={-1} aria-hidden="true">{foto}</Link> : <span className="breve-foto">{foto}</span>}
+      {href ? <Link href={href} prefetch={false} className="breve-foto" tabIndex={-1} aria-hidden="true">{foto}</Link> : <span className="breve-foto">{foto}</span>}
       <div className="pila" style={{ ['--gap' as string]: '3px', minWidth: 0 }}>
         <span className="marca">{p.brand}</span>
-        {href ? <Link href={href} className="nome">{p.name}</Link> : <span className="nome">{p.name}</span>}
+        {href ? <Link href={href} prefetch={false} className="nome">{p.name}</Link> : <span className="nome">{p.name}</span>}
         {(p.scheda?.attivi || []).length > 0 && (
           <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a, i) => <span key={a.nome} className="attivo-riga">{i > 0 && ' · '}<IconaAttivo id={a.nome} size={15} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}</span>
         )}
@@ -128,6 +129,12 @@ const dataIt = (d: string) => new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDat
 // la data del catalogo la scrive la pipeline (scripts/catalogo/al_sito.py) quando rigenera la selezione
 const DATA_CATALOGO = (prodotti as { _aggiornato?: string })._aggiornato || null;
 
+// ⚠️ NIENTE TIPO NELLE RICHIESTE CHE PARTONO DA SOLE (24/12/2026). Il risultato si calcola nel telefono, ma la pagina chiede al
+// sito le sue foto e, per andare veloce, le pagine dei link che entrano nello schermo: «biotipo-psoriasica-800.webp» e
+// /biotipi/psoriasica dicevano al server il tipo senza che nessuno toccasse niente. Per i tipi che parlano di salute la foto è
+// quella del test appena fatto, la stessa per tutti; i link ai tipi e ai prodotti si caricano solo se la persona li tocca.
+const fotoNelRisultato = (b: { id: string; famiglia: string }, delTest: string) => (TIPI_SALUTE.has(b.id) ? delTest : fotoDi(b));
+
 export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } } }) {
   const gravidanza = r.profilo.scelte.gravidanza === true;
   const vegano = ['vegana', 'vegetariana'].includes(String(r.profilo.scelte.dieta));
@@ -191,7 +198,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
             {/* ⚠️ 24/11/2026: sotto la foto restava uno spazio vuoto accanto al consiglio del medico; ora c'è il video della
                 routine, in sovrimpressione, e sotto tutti i modi di condividere (solo nel primo biotipo) */}
             <div className="pila ris-foto" style={{ ['--gap' as string]: '14px' }}>
-              <Foto nome={fotoDi(a.biotipo)} className="foto-biotipo" sizes="(max-width: 760px) 100vw, 40vw" />
+              <Foto nome={fotoNelRisultato(a.biotipo, r.percorso.immagine)} className="foto-biotipo" sizes="(max-width: 760px) 100vw, 40vw" />
               {ia === 0 && g.passi.length > 0 && (
                 <GuardaInSovrimpressione g={g} biotipo={a.biotipo.titolo} nome={a.area === 'pelle' ? 'Skin routine' : 'Routine'}
                   testo={condiviso ? 'Guarda la sua routine' : 'Guarda la mia routine'} />
@@ -233,7 +240,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
               {a.tratti.length > 0 && (
                 <div className="pila" style={{ ['--gap' as string]: '6px' }}>
                   <span className="piccolo">In più:</span>
-                  <div className="riga-chip">{a.tratti.map((t) => <Link key={t.id} href={`/biotipi/${t.id}`} className="chip">{t.titolo}</Link>)}</div>
+                  <div className="riga-chip">{a.tratti.map((t) => <Link key={t.id} href={`/biotipi/${t.id}`} prefetch={false} className="chip">{t.titolo}</Link>)}</div>
                 </div>
               )}
             </div>
@@ -282,7 +289,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
               </div>
             )}
           </div>
-          <Stendi href={`/biotipi/${a.biotipo!.id}`}>Tutto sul biotipo {a.biotipo!.titolo.toLowerCase()}</Stendi>
+          <Stendi href={`/biotipi/${a.biotipo!.id}`} fermo>Tutto sul biotipo {a.biotipo!.titolo.toLowerCase()}</Stendi>
         </section>
       ))}
 
