@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icona from '@/components/Icona';
 import FotoProdotto from '@/components/FotoProdotto';
-import { api, MEDICI } from '@/lib/conto';
+import { api, MEDICI, consensoRisultati } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { euro, negozio } from '@/lib/formato';
 import { giornataDi } from '@/lib/giornata';
@@ -44,7 +44,8 @@ export default function SceltaRoutine({ r, percorso, risposte, chiudi, salvaProf
 
   const salva = async () => {
     setInvio(true); setErrore('');
-    if (salvaProfilo && percorso && risposte) {
+    // il profilo si salva solo con il consenso ai risultati (24/12/2026); la routine, che è un elenco di prodotti, si salva comunque
+    if (salvaProfilo && percorso && risposte && (await consensoRisultati()) === true) {
       for (const x of perConto(percorso, risposte)) {
         const e = await api('/api/conto/risultato', x);
         if (e.errore) { setInvio(false); setErrore(e.fuori ? 'Entra di nuovo in Il mio Skinmatch per salvare.' : e.errore); return; }

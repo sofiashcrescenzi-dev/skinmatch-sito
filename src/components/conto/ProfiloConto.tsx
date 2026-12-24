@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { visibile, api, fotoProfilo, iniziali, dentro } from '@/lib/conto';
-import { leggiDaAgganciare, togliDaAgganciare } from '@/lib/da-agganciare';
+import { leggiDaAgganciare, aggancia } from '@/lib/da-agganciare';
 
 // Il risultato lasciato dalla finestra «Salva il tuo risultato» (components/conto/PopupSalva.tsx): appena la persona è dentro
 // lo si manda al suo account, una volta (la bandierina evita il doppio invio fra due montaggi), e si cancella dal telefono.
@@ -23,22 +23,20 @@ export default function ProfiloConto() {
   const [aperta, setAperta] = useState(false);
   const [stato, setStato] = useState<Stato | null>(null);
   const [agganciato, setAgganciato] = useState('');
+  const [aspetta, setAspetta] = useState(false);
   const qui = usePathname();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => setSi(visibile()), []);
   useEffect(() => setAperta(false), [qui]);
   useEffect(() => {
     if (agganciando || !dentro()) return;
-    const x = leggiDaAgganciare();
-    if (!x.length) return;
+    if (!leggiDaAgganciare().length) return;
     agganciando = true;
     (async () => {
-      for (const r of x) {
-        const e = await api('/api/conto/risultato', r);
-        // profilo da completare o sessione non ancora valida: il risultato resta nel telefono e si riprova alla prossima pagina
-        if (e.errore) { agganciando = false; if (e.completa) setAgganciato('Completa il profilo: poi salviamo il risultato che hai appena fatto.'); return; }
-      }
-      togliDaAgganciare();
+      const come = await aggancia();
+      // senza consenso, o con la sessione non ancora valida, il risultato resta nel telefono e si riprova alla prossima pagina
+      // (dentro l'area la domanda c'è già: components/conto/IlMioSkinmatch.tsx)
+      if (come !== 'salvato') { agganciando = false; if (come === 'aspetta' && !window.location.pathname.startsWith('/il-mio-skinmatch')) setAspetta(true); return; }
       setAgganciato('Risultato salvato nel tuo Skinmatch.');
       window.dispatchEvent(new Event('sm-conto'));
       // sulla pagina dell'area si ricarica una volta: il risultato appena agganciato compare senza rifare il test
@@ -75,6 +73,7 @@ export default function ProfiloConto() {
   return (
     <div className="sm-profilo" ref={box}>
       {agganciato && <p className="salva-conferma salva-toast" role="status">{agganciato}</p>}
+      {aspetta && <p className="salva-conferma salva-toast" role="status">Il risultato del test aspetta un tuo sì. <Link href="/il-mio-skinmatch#profilo" className="link" onClick={() => setAspetta(false)}>Leggi e scegli</Link></p>}
       <button type="button" className="sm-profilo-bottone" aria-haspopup="dialog" aria-expanded={aperta} aria-controls="sm-profilo-finestra"
         aria-label={io ? `Il mio Skinmatch, ${io.nome_pubblico || 'il tuo profilo'}` : 'Il mio Skinmatch: accedi o registrati'} onClick={() => setAperta((x) => !x)}>
         {io?.foto ? <img className="sm-profilo-foto" src={fotoProfilo(io.foto)!} alt="" width={40} height={40} />

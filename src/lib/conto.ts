@@ -37,7 +37,13 @@ export async function api<T>(via: string, corpo?: unknown): Promise<T & Partial<
   }
 }
 
-export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; nome?: string | null; completo: boolean; ruolo: string; foto?: string | null } | null };
+export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; nome?: string | null; completo: boolean; ruolo: string; foto?: string | null; risultati?: boolean | null } | null };
+// il consenso a tenere i risultati dei test nell'account (24/12/2026): sì, no, null se non ha ancora scelto, «fuori» senza sessione.
+// Si chiede prima di mandare un risultato: senza un sì, non parte
+export async function consensoRisultati(): Promise<boolean | null | 'fuori'> {
+  const s = await api<Stato>('/api/conto/stato');
+  return s.errore || !s.io ? 'fuori' : s.io.risultati ?? null;
+}
 export type Recensione = { id: number; pallini: number; testo: string; creata_il: string; modificata_il: string | null; nome_pubblico: string };
 export type MiaRecensione = { pallini: number; testo: string; stato: 'in_attesa' | 'pubblicata' | 'rifiutata' | 'tolta'; motivo: string | null };
 export type Io = {

@@ -50,6 +50,13 @@ const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));
 const BIOTIPI = new Map(biotipi.biotipi.map((b) => [b.id, b]));
 const MOMENTI = new Set(['mattina', 'pranzo', 'sera', 'settimana']);
 const VERSIONE_TESTI = '2026-12-05';
+// la frase del consenso ai risultati (src/components/conto/ConsensoRisultati.tsx): se cambia, cambia anche questa data
+const VERSIONE_RISULTATI = 'risultati 2026-12-24';
+// ⚠️ senza un sì i risultati dei test non si salvano (24/12/2026, Federico, scelta 98): true, false, o null se non ha ancora scelto
+const consensoRisultati = async (DB, persona) => {
+  const c = await DB.prepare("SELECT valore FROM consensi WHERE persona = ?1 AND cosa = 'risultati' ORDER BY il DESC, id DESC LIMIT 1").bind(persona).first();
+  return c ? !!c.valore : null;
+};
 const GIORNO = 864e5;
 const DURATA_SESSIONE = 60 * GIORNO;
 const DURATA_LINK = 20 * 60 * 1000;
@@ -260,7 +267,7 @@ export async function conto(req, env, url) {
 
   if (via === 'conto/stato') {
     const ha = io ? await DB.prepare('SELECT il FROM foto_profilo WHERE persona = ?1').bind(io.id).first() : null;
-    return json({ aperto: await aperto(env), io: io ? { nome_pubblico: io.nome_pubblico, nome: io.nome, completo: !!io.completata_il, ruolo: io.ruolo, foto: ha ? ha.il : null } : null });
+    return json({ aperto: await aperto(env), io: io ? { nome_pubblico: io.nome_pubblico, nome: io.nome, completo: !!io.completata_il, ruolo: io.ruolo, foto: ha ? ha.il : null, risultati: await consensoRisultati(DB, io.id) } : null });
   }
 
   if (via === 'conto/entra' && req.method === 'POST') {
@@ -499,6 +506,14 @@ export async function conto(req, env, url) {
 
   if (via === 'conto/consenso' && req.method === 'POST') {
     const cosa = String(corpo.cosa || '');
+    // i risultati dei test: il sì si scrive; il no si scrive e cancella quelli salvati, e il tipo di pelle accanto ai prodotti
+    // cambiati nella routine (lo dice la pagina prima di confermare)
+    if (cosa === 'risultati') {
+      const segno = DB.prepare('INSERT INTO consensi (persona, cosa, valore, versione) VALUES (?1, ?2, ?3, ?4)').bind(io.id, cosa, corpo.valore ? 1 : 0, VERSIONE_RISULTATI);
+      await DB.batch(corpo.valore ? [segno] : [segno, DB.prepare('DELETE FROM risultati WHERE persona = ?1').bind(io.id)]);
+      if (!corpo.valore) await DB.prepare('UPDATE saltati SET biotipo = NULL WHERE persona = ?1').bind(io.id).run().catch(() => {}); // la tabella nasce al primo uso
+      return json({ ok: true });
+    }
     // gli avvisi extra (worker/avvisi-utenti.js) si scelgono solo con l'interruttore generale acceso: spento, non esistono
     const extra = Object.values(COSE_AVVISI).includes(cosa);
     if (!['promemoria', 'foto'].includes(cosa) && !(extra && await avvisiAttivi(env))) return json({ errore: 'consenso sconosciuto' }, 400);
@@ -536,6 +551,7 @@ export async function conto(req, env, url) {
     const percorso = String(corpo.percorso || '');
     const ammesse = PERCORSI.get(percorso);
     if (!ammesse) return json({ errore: 'Nell\'account si salvano i test della pelle e della cute.' }, 400);
+    if ((await consensoRisultati(DB, io.id)) !== true) return json({ errore: 'Per tenere i risultati nel tuo account ci serve il tuo sì: lo trovi in Il mio Skinmatch, alla voce I miei test.', consenso: true }, 403);
     const risposte = {};
     for (const [d, v] of Object.entries(corpo.risposte || {})) {
       if (!ammesse.has(d) || SANITARIE.has(d)) continue; // le risposte sanitarie non entrano mai
@@ -584,7 +600,7 @@ export async function conto(req, env, url) {
     const COME = new Set(['cambiato', 'tolto', 'preferito-economico']);
     const voci = (Array.isArray(corpo.voci) ? corpo.voci : []).slice(0, 60)
       .filter((v) => v && ID_PRODOTTO.test(String(v.prodotto || '')) && COME.has(v.come));
-    const biotipo = BIOTIPI.has(String(corpo.biotipo || '')) && !MEDICI.has(String(corpo.biotipo)) ? String(corpo.biotipo) : null;
+    const biotipo = BIOTIPI.has(String(corpo.biotipo || '')) && !MEDICI.has(String(corpo.biotipo)) && (await consensoRisultati(DB, io.id)) === true ? String(corpo.biotipo) : null;
     if (!voci.length) return json({ ok: true, n: 0 });
     await DB.prepare(`CREATE TABLE IF NOT EXISTS saltati (id INTEGER PRIMARY KEY AUTOINCREMENT, persona TEXT NOT NULL, prodotto TEXT NOT NULL,
       passo TEXT, come TEXT NOT NULL, biotipo TEXT, il TEXT NOT NULL DEFAULT (datetime('now')))`).run();

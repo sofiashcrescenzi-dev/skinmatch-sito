@@ -32,7 +32,7 @@ export function togliRisultato(percorso: string) {
 // Tutto quello che Skinmatch tiene in questo browser, con il perché: la stessa lista della pagina /cookie.
 export const MEMORIA: { chiave: string; dove: 'locale' | 'sessione'; cosa: string; quanto: string }[] = [
   { chiave: CHIAVE_SALVATI, dove: 'locale', cosa: 'I risultati dei test che hai scelto di salvare, uno per test.', quanto: 'Finché non li togli' },
-  { chiave: 'skinmatch-da-agganciare', dove: 'locale', cosa: 'Il tipo di pelle e le risposte non sanitarie del test, tenuti per qualche giorno mentre ti iscrivi dalla finestra «Salva il tuo risultato»: appena sei dentro vanno nel tuo account e si cancellano da qui.', quanto: 'Fino all’iscrizione, al massimo tre giorni' },
+  { chiave: 'skinmatch-da-agganciare', dove: 'locale', cosa: 'Il tipo di pelle e le risposte non sanitarie del test, tenuti per qualche giorno mentre ti iscrivi dalla finestra «Salva il tuo risultato»: appena sei dentro e ci dai il consenso vanno nel tuo account e si cancellano da qui.', quanto: 'Fino all’iscrizione, al massimo tre giorni' },
   { chiave: 'sm-salva-chiusa', dove: 'sessione', cosa: 'Un segno che hai chiuso la finestra «Salva il tuo risultato», per non riproportela in questa visita.', quanto: 'Fino alla chiusura della scheda' },
   { chiave: 'sm-salva-fatto', dove: 'sessione', cosa: 'Un segno che il risultato di questa visita è già stato mandato al tuo account, per non salvarlo due volte.', quanto: 'Fino alla chiusura della scheda' },
   { chiave: 'skinmatch-test-2', dove: 'locale', cosa: 'Le risposte del test in corso o dell’ultimo fatto, per riprendere da dove eri.', quanto: 'Finché non rifai il test o lo cancelli' },

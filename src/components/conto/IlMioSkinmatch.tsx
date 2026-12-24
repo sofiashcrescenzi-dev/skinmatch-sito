@@ -9,6 +9,8 @@ import { codifica, decodifica } from '@/lib/condividi';
 import { prodottoPerId } from '@/lib/catalogo';
 import { indirizzo } from '@/lib/indirizzo';
 import { leggiSalvati } from '@/lib/salvati';
+import { leggiDaAgganciare, aggancia } from '@/lib/da-agganciare';
+import ConsensoRisultati from '@/components/conto/ConsensoRisultati';
 import { Pallini } from '@/components/conto/Pallini';
 import { RoutineVista, DaRecensire, biotipoDellIo } from '@/components/conto/AreaRoutine';
 import { ioEsempio } from '@/lib/conto-esempio';
@@ -343,6 +345,7 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
         </div>
       )}
       <ProfiloTesta io={io} ricarica={ricarica} esempio={!!esempio} esci={esci} vediEsempio={vediEsempio} />
+      {!esempio && <AspettaUnSi io={io} />}
       <nav className="ms-indice" aria-label="Le sezioni di Il mio Skinmatch">
         <a href="#routine">Routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a>{!esempio && <a href="#discussioni">Discussioni</a>}<a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
       </nav>
@@ -351,7 +354,7 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
       <DaRecensire io={io} ricarica={ricarica} esempio={!!esempio} />
       <MieRecensioni io={io} />
       {!esempio && <LeMieDiscussioni />}
-      <ProfiloPelle io={io} ricarica={ricarica} />
+      <ProfiloPelle io={io} ricarica={ricarica} esempio={!!esempio} />
       {!esempio && <Dati io={io} />}
     </>
   );
@@ -583,8 +586,39 @@ function Sezione({ id, titolo, sotto, children }: { id: string; titolo: string; 
   );
 }
 
-function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> }) {
+// ⚠️ IL CONSENSO AI TEST SALVATI (24/12/2026, Federico, scelta 98). Chi aveva già dei test nell'account, o ne porta uno appena fatto,
+// lo legge in cima all'area alla prima apertura; la scelta si fa, e si cambia, in un posto solo: I miei test. Finché non sceglie
+// non perde niente: i test restano, e non se ne aggiungono altri.
+function AspettaUnSi({ io }: { io: Io }) {
+  const [nuovo, setNuovo] = useState(false);
+  useEffect(() => setNuovo(leggiDaAgganciare().length > 0), []);
+  const n = io.risultati.length;
+  if (io.consensi.risultati || (!nuovo && (!n || io.consensi.risultati === false))) return null;
+  return (
+    <div className="carta ms-porta ms-aspetta" role="status">
+      <p><b>{nuovo ? 'Il risultato del test aspetta un tuo sì.' : n === 1 ? 'Hai un test salvato: ci serve un tuo sì per tenerlo.' : `Hai ${n} test salvati: ci serve un tuo sì per tenerli.`}</b> {n > 0 && 'Finché non scegli non perdi niente.'}</p>
+      <a className="bottone secondario" href="#profilo">Leggi e scegli</a>
+    </div>
+  );
+}
+
+function ProfiloPelle({ io, ricarica, esempio }: { io: Io; ricarica: () => Promise<void>; esempio: boolean }) {
   const [msg, setMsg] = useState('');
+  const [togli, setTogli] = useState(false);
+  const si = !!io.consensi.risultati, n = io.risultati.length;
+  const salvati = n === 1 ? 'il test salvato' : `i ${n} test salvati`;
+  // il sì: parte anche il risultato che aspettava nel telefono dopo l'iscrizione, se c'è
+  const accettato = async () => {
+    const come = await aggancia();
+    setMsg(come === 'salvato' ? 'Grazie: il risultato del test adesso è nel tuo account.' : n ? 'Grazie: i tuoi test restano nel tuo account.' : 'Grazie: da adesso i tuoi test si possono salvare qui.');
+    await ricarica();
+  };
+  const togliConsenso = async () => {
+    const r = await api('/api/conto/consenso', { cosa: 'risultati', valore: false });
+    setTogli(false);
+    setMsg(r.errore || (n ? 'Fatto: nel tuo account non ci sono più risultati dei test.' : 'Fatto: non salviamo più i risultati dei test.'));
+    if (!r.errore) await ricarica();
+  };
   const perPercorso = (id: string) => io.risultati.filter((r) => r.percorso === id);
   // i risultati salvati su questo telefono che nell'account non ci sono ancora
   const daPortare = useMemo(() => {
@@ -605,6 +639,20 @@ function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> 
   };
   return (
     <Sezione id="profilo" titolo="I miei test" sotto="Il profilo nell'account è calcolato senza le risposte sulla salute (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli): quelle restano sul telefono dove hai fatto il test.">
+      {!si && !togli && <ConsensoRisultati titolo={n > 1 ? `Vuoi che teniamo i tuoi ${n} test?` : n ? 'Vuoi che teniamo il tuo test?' : 'Vuoi salvare qui i tuoi test?'}
+        prima={n ? 'Finora non te lo chiedevamo a parte. Finché non scegli i test restano qui, e non ne aggiungiamo altri.' : undefined}
+        si={accettato} no={n ? () => setTogli(true) : undefined} testoNo={n > 1 ? 'No, cancellateli' : 'No, cancellatelo'} />}
+      {togli && (
+        <div className="ms-cambio pila" role="group" aria-label="Conferma" style={{ ['--gap' as string]: '10px' }}>
+          <p>{n ? `${si ? 'Togliendo il consenso c' : 'C'}ancelliamo ${salvati} nel tuo account. Non si torna indietro.` : 'Da adesso non salviamo più i risultati dei test nel tuo account.'} La routine resta.</p>
+          <div className="ms-riga">
+            <button type="button" className="bottone secondario" onClick={togliConsenso}>{n ? 'Cancella i test' : 'Togli il consenso'}</button>
+            {n > 0 && <a className="chip" href="/api/conto/dati" download><Icona nome="scarica" size={14} /> Prima scarica i miei dati</a>}
+            <button type="button" className="link-btn" onClick={() => setTogli(false)}>Annulla</button>
+          </div>
+        </div>
+      )}
+      {msg && <p className="piccolo" role="status">{msg}</p>}
       <div className="griglia" style={{ ['--min' as string]: '280px' }}>
         {(['viso', 'cute'] as const).map((id) => {
           const lista = perPercorso(id);
@@ -635,13 +683,15 @@ function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> 
           );
         })}
       </div>
-      {daPortare.length > 0 && (
+      {si && daPortare.length > 0 && (
         <div className="carta ms-porta">
           <p>Su questo telefono {daPortare.length === 1 ? 'c\'è un risultato salvato' : `ci sono ${daPortare.length} risultati salvati`} che nell&apos;account non {daPortare.length === 1 ? 'c\'è' : 'ci sono'} ancora.</p>
           <button type="button" className="bottone secondario" onClick={porta}>Portali nell&apos;account</button>
         </div>
       )}
-      {msg && <p className="piccolo" role="status">{msg}</p>}
+      {si && !togli && !esempio && (
+        <p className="piccolo">Hai detto sì a tenere qui i risultati dei tuoi test. <button type="button" className="link-btn" onClick={() => { setMsg(''); setTogli(true); }}>Togli il consenso</button></p>
+      )}
     </Sezione>
   );
 }

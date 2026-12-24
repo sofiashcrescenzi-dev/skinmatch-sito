@@ -1,7 +1,8 @@
 // CHE COSA PARLA DI SALUTE, IN UN POSTO SOLO (24/12/2026, scelta 4 dello studio sulla privacy).
 // Tutto quello che dice, o fa capire, una malattia, una cura, una gravidanza o la caduta dei capelli di chi fa il test. Resta
 // nel telefono: non entra negli indirizzi delle pagine, nei conteggi, negli avvisi di guasto, nei nomi delle immagini, né
-// nell'account. Lo leggono sia il telefono (lib/eventi.ts, lib/condividi.ts, lib/conto.ts, Risultato.tsx) sia il Worker
+// nell'account. Una sola eccezione: le tre risposte di RISPOSTE_SALUTE stanno dentro domande normali e, se una persona salva il
+// test, finiscono nel suo account; le copre il consenso a parte (worker/conto.js, VERSIONE_RISULTATI). Lo leggono sia il telefono (lib/eventi.ts, lib/condividi.ts, lib/conto.ts, Risultato.tsx) sia il Worker
 // (index.js, conto.js, avvisi-utenti.js), che ricontrolla: una pagina vecchia rimasta aperta può mandare ancora i dati di prima.
 //
 // ⚠️ UN TIPO NUOVO CHE PARLA DI SALUTE VA AGGIUNTO QUI. Se manca, prove/salute.test.mjs fallisce e i guardiani
