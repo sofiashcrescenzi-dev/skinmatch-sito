@@ -3,7 +3,7 @@ import Catalogo from '@/components/Catalogo';
 
 export default function CatalogoPage() {
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
+    <main className="contenitore sezione pila elenco" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <header className="pila" style={{ ['--gap' as string]: '12px' }}>
         <span className="etichetta">Il catalogo</span>
         <h1 className="sopratitolo">I prodotti, con la loro scheda</h1>

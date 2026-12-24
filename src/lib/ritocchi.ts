@@ -1,0 +1,23 @@
+// I RITOCCHI DI FINITURA (24/12/2026, il PO sul restyling: «no non mi piace, al massimo abbelliamo quello attuale»). Il sito
+// resta quello di oggi: sei ritocchi, ognuno acceso o spento da solo. Qui sono tutti SPENTI finché il PO non sceglie: per
+// accenderne uno si mette `true` sulla sua riga. In anteprima: NEXT_PUBLIC_RITOCCHI=tutti, oppure i nomi con la virgola.
+// Lo stile sta in src/app/ritocchi.css, un blocco per ritocco, sotto la classe r-<nome>.
+export const RITOCCHI = {
+  /** Prezzo e «Acquista» alla stessa altezza, uniti da una fessura sottile. */
+  prezzo: false,
+  /** Card in ordine: marca e nome partono dalla stessa altezza, nomi della stessa misura, niente cornice attorno ad alcune foto. */
+  card: false,
+  /** Qualche riga di contesto sopra gli elenchi: come si sceglie, quali attivi, che cosa leggere (components/Contesto.tsx). */
+  contesto: false,
+  /** I tipi di pelle senza il numero e, sul telefono, su una riga che scorre col dito. */
+  pelli: false,
+  /** Spazi regolari: meno vuoto in cima, foto delle categorie più bassa, la stessa distanza fra i blocchi. */
+  spazi: false,
+  /** Le scritte piccole (occhielli, marche) in minuscolo, senza lettere distanziate. */
+  scritte: false,
+};
+export type Ritocco = keyof typeof RITOCCHI;
+
+const prova = process.env.NEXT_PUBLIC_RITOCCHI;
+export const acceso = (r: Ritocco) => (prova ? prova === 'tutti' || prova.split(',').includes(r) : RITOCCHI[r]);
+export const CLASSI = (Object.keys(RITOCCHI) as Ritocco[]).filter(acceso).map((r) => ` r-${r}`).join('');

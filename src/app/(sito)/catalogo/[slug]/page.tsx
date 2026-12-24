@@ -4,11 +4,13 @@ import { notFound } from 'next/navigation';
 import { CATALOGO } from '@/lib/dati';
 import { nelGruppo } from '@/lib/catalogo';
 import Catalogo from '@/components/Catalogo';
+import Contesto from '@/components/Contesto';
 import Foto from '@/components/Foto';
 import { Stendi } from '@/components/Inviti';
 import { incrociDellaCategoria, PER } from '@/lib/percorsi';
 import { indirizzo } from '@/lib/indirizzo';
 import { grafo } from '@/lib/jsonld';
+import { acceso } from '@/lib/ritocchi';
 
 // Una categoria (/catalogo/sieri) o un filtro (/catalogo/k-beauty): lo stesso indirizzo corto,
 // i guardiani controllano che una categoria e un filtro non abbiano lo stesso nome.
@@ -40,7 +42,7 @@ export default async function GruppoPage({ params }: { params: Promise<{ slug: s
   const perTipo = g.tipo === 'categoria' ? incrociDellaCategoria(g.id) : [];
   const lista = nelGruppo(g.id).filter((p) => indirizzo(p));
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
+    <main className="contenitore sezione pila elenco" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <Link href="/catalogo" className="piccolo">← Tutto il catalogo</Link>
       <header style={{ display: 'grid', gap: 'clamp(20px, 4vw, 40px)', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', alignItems: 'center' }}>
         <div className="pila" style={{ ['--gap' as string]: '12px' }}>
@@ -49,12 +51,13 @@ export default async function GruppoPage({ params }: { params: Promise<{ slug: s
           <p className="intro">{g.descrizione}</p>
           <Stendi href="/test">Quali vanno bene per te? Fai il test</Stendi>
         </div>
-        {g.immagine && <Foto nome={g.immagine} riserva={g.tipo === 'categoria' ? `/images/cat-${g.id}.jpg` : g.id === 'k-beauty' ? '/images/kbeauty-mask.jpg' : undefined} priorita style={{ aspectRatio: '3 / 2' }} sizes="(max-width: 760px) 100vw, 45vw" />}
+        {g.immagine && <Foto nome={g.immagine} riserva={g.tipo === 'categoria' ? `/images/cat-${g.id}.jpg` : g.id === 'k-beauty' ? '/images/kbeauty-mask.jpg' : undefined} priorita style={{ aspectRatio: 'var(--ap-foto, 3 / 2)' }} sizes="(max-width: 760px) 100vw, 45vw" />}
       </header>
+      {acceso('contesto') && <Contesto id={g.id} />}
       {perTipo.length > 0 && (
-        <nav className="pila" style={{ ['--gap' as string]: '10px' }} aria-label="Per tipo di pelle">
+        <nav className="pila per-pelle" style={{ ['--gap' as string]: '10px' }} aria-label="Per tipo di pelle">
           <span className="titolo-3">Per tipo di {['shampoo', 'capelli'].includes(g.id) ? 'cuoio capelluto' : 'pelle'}</span>
-          <div className="riga-chip">{perTipo.map((x) => <Link key={x.biotipo} href={`/biotipi/${x.biotipo}/${g.id}`} className="chip">{PER[x.biotipo].replace(/^./, (c) => c.toUpperCase())} ({x.prodotti.length})</Link>)}</div>
+          <div className="riga-chip">{perTipo.map((x) => <Link key={x.biotipo} href={`/biotipi/${x.biotipo}/${g.id}`} className="chip">{PER[x.biotipo].replace(/^./, (c) => c.toUpperCase())}<span className="quanti"> ({x.prodotti.length})</span></Link>)}</div>
         </nav>
       )}
       <Catalogo categoria={g.tipo === 'categoria' ? g.id : ''} tag={g.tipo === 'tag' ? g.id : ''} />

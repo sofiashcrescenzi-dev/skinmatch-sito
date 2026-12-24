@@ -1,0 +1,580 @@
+{
+ "_nota": "Le righe di contesto sopra gli elenchi del catalogo (ritocco «contesto», src/lib/ritocchi.ts). «intanto»: frasi già pubblicate nella Rivista, copiate parola per parola; il guardiano avvisa se cambiano. «voci»: i testi nuovi, DA APPROVARE. Una voce con \"bozza\": true NON va online: quando Sofia l’ha riletta si toglie \"bozza\" e prende il posto della frase della Rivista. In anteprima le bozze si vedono con NEXT_PUBLIC_BOZZE=1. Niente prezzo né convenienza; in gravidanza e allattamento «niente retinoidi».",
+ "intanto": {
+  "detergenti": [
+   "Se tira, brucia o si arrossa, il detergente toglie troppo: passa a uno più delicato o lavati una sola volta al giorno, la sera."
+  ],
+  "sieri": [
+   "Il siero si sceglie per l'obiettivo e il tipo di pelle decide quanto deciso può essere.",
+   "Un siero solo, per un obiettivo solo, e per quattro-otto settimane prima di giudicarlo."
+  ],
+  "creme": [
+   "L'INCI va letto dall'alto: le prime cinque o sei voci sono quasi tutta la crema.",
+   "Le scritte «ipoallergenico» e «dermatologicamente testato» non garantiscono niente: conta cosa c'è dentro."
+  ],
+  "solari": [
+   "La protezione solare va per ultima.",
+   "Sopra la crema, ogni mattina, anche d'inverno e anche in città."
+  ],
+  "attivi": [
+   "I prodotti che irritano di più sono i retinoidi e gli acidi esfolianti.",
+   "Introduci un attivo per volta e aspetta due o tre settimane prima del successivo.",
+   "In gravidanza, se la cerchi o se allatti: niente retinoidi."
+  ],
+  "occhi": [
+   "Un contorno occhi idrata una pelle sottile.",
+   "Nessuna crema può promettere di togliere le occhiaie"
+  ],
+  "cerotti": [
+   "I cerotti idrocolloidali sui singoli brufoli evitano di toccarli."
+  ],
+  "shampoo": [
+   "Massaggialo sulla cute, non sulle lunghezze, e lascialo agire qualche minuto prima di sciacquare: è il tempo che serve all'attivo."
+  ],
+  "capelli": [
+   "Nessun cosmetico ferma un ricambio naturale, e nessuno shampoo fa ricrescere i capelli."
+  ],
+  "barba": [
+   "Prima della rasatura: viso bagnato con acqua tiepida per un minuto, poi un gel o una schiuma.",
+   "Durante: nel verso del pelo, con una lama affilata."
+  ],
+  "integratori": [
+   "Se a te manca qualcosa lo dice solo un esame del sangue, letto dal medico.",
+   "Gli integratori non sostituiscono una dieta varia né il parere del medico."
+  ],
+  "medicale": [
+   "Introduci un attivo per volta e aspetta due o tre settimane prima del successivo."
+  ],
+  "attivi-essenziali": [
+   "Introduci un attivo per volta e aspetta due o tre settimane prima del successivo."
+  ],
+  "qualita-prezzo": [
+   "Non servono tutti i passaggi: per cominciare bastano detergente, crema e protezione solare."
+  ],
+  "k-beauty": [
+   "Si va dal più leggero al più ricco.",
+   "Non servono tutti i passaggi: per cominciare bastano detergente, crema e protezione solare."
+  ],
+  "j-beauty": [
+   "Si va dal più leggero al più ricco.",
+   "Non servono tutti i passaggi: per cominciare bastano detergente, crema e protezione solare."
+  ],
+  "farmacia": [
+   "Le scritte «ipoallergenico» e «dermatologicamente testato» non garantiscono niente: conta cosa c'è dentro."
+  ],
+  "gravidanza": [
+   "In gravidanza, se la cerchi o se allatti: niente retinoidi."
+  ],
+  "salone": [
+   "Se le lunghezze sono secche, mettici il balsamo, lontano dalla cute."
+  ]
+ },
+ "voci": {
+  "detergenti": {
+   "bozza": true,
+   "scegli": "Lava il viso, asciugalo e aspetta dieci minuti senza metterci niente. Se tira, il detergente toglie troppo. Resta sulla pelle trenta secondi: conta soprattutto che non irriti.",
+   "attivi": [
+    {
+     "attivo": "ceramidi",
+     "dice": "per non lasciare la pelle tesa"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "calma, e serve se la pelle reagisce"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "per la pelle grassa, accanto al trattamento"
+    }
+   ],
+   "leggi": [
+    "detergente-viso-come-scegliere",
+    "ordine-prodotti-skincare"
+   ]
+  },
+  "sieri": {
+   "bozza": true,
+   "scegli": "Il siero si sceglie per quello che vuoi ottenere; il tipo di pelle decide quanto può essere forte. Uno solo, per un obiettivo solo, e da quattro a otto settimane prima di giudicarlo.",
+   "attivi": [
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie, la mattina"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e segni dei brufoli"
+    },
+    {
+     "attivo": "peptidi",
+     "dice": "segni del tempo, con poca irritazione"
+    }
+   ],
+   "leggi": [
+    "siero-viso-quale-scegliere",
+    "attivi-insieme"
+   ]
+  },
+  "creme": {
+   "bozza": true,
+   "scegli": "Leggi l’etichetta dall’alto: le prime cinque o sei voci sono quasi tutta la crema. La texture si sceglie sul sebo, e un elenco corto è più facile da capire se qualcosa ti dà fastidio.",
+   "attivi": [
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua, e la pelle tira meno"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "calma la pelle irritata"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci",
+    "ceramidi"
+   ]
+  },
+  "solari": {
+   "bozza": true,
+   "scegli": "Si mette per ultima, ogni mattina, anche d’inverno e in città. Conta la quantità: circa due dita di prodotto per viso e collo. All’aperto si rimette durante la giornata.",
+   "attiviTitolo": "Le parole che contano",
+   "attivi": [
+    {
+     "termine": "spf",
+     "nome": "SPF",
+     "dice": "quanto protegge dai raggi UVB"
+    },
+    {
+     "termine": "uva",
+     "nome": "UVA",
+     "dice": "i raggi di macchie e segni del tempo"
+    },
+    {
+     "termine": "filtri-minerali",
+     "nome": "Filtri minerali",
+     "dice": "possono lasciare un velo bianco"
+    }
+   ],
+   "leggi": [
+    "fototipi-pelle-sole-protezione-solare",
+    "macchie-scure-viso"
+   ]
+  },
+  "attivi": {
+   "bozza": true,
+   "scegli": "Sono i prodotti che irritano di più: si parte dal basso, due sere a settimana. Retinoidi e acidi non la stessa sera, e la mattina il solare. In gravidanza, se la cerchi o se allatti: niente retinoidi.",
+   "attivi": [
+    {
+     "attivo": "retinoidi",
+     "dice": "rughe sottili, grana e segni"
+    },
+    {
+     "attivo": "aha-pha",
+     "dice": "la superficie: pelle spenta o ispessita"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "entra nei pori e li libera"
+    }
+   ],
+   "leggi": [
+    "retinolo-come-iniziare",
+    "acidi-esfolianti-aha-pha"
+   ]
+  },
+  "maschere": {
+   "bozza": true,
+   "scegli": "Si usa una o due volte a settimana, sulla pelle pulita, per il tempo scritto sulla confezione. Scegli quella che fa una cosa sola: togliere sebo, oppure dare acqua. Dopo, la crema si mette comunque.",
+   "attivi": [
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua in superficie"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "regola il sebo"
+    },
+    {
+     "attivo": "centella",
+     "dice": "calma i rossori"
+    }
+   ],
+   "leggi": [
+    "routine-pelle-mista",
+    "pelle-grassa-disidratata"
+   ]
+  },
+  "occhi": {
+   "bozza": true,
+   "scegli": "Ne basta poco, picchiettato sull’osso intorno all’occhio, prima della crema. Se le palpebre si arrossano o prudono, smetti: lì la pelle è sottile e reagisce prima che altrove.",
+   "attivi": [
+    {
+     "attivo": "peptidi",
+     "dice": "segni sottili, con poca irritazione"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "le linee che vengono dalla pelle asciutta"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "rinforza la barriera"
+    }
+   ],
+   "leggi": [
+    "contorno-occhi-vitamina-k-macchie-brufoli",
+    "peptidi-viso"
+   ]
+  },
+  "cerotti": {
+   "bozza": true,
+   "scegli": "Si mette sul brufolo pulito e asciutto, la notte o di giorno sotto il trucco. Assorbe, e ti aiuta a non toccarlo. Se i brufoli sono profondi, dolorosi o tanti, parlane con un dermatologo.",
+   "attivi": [
+    {
+     "attivo": "salicilico",
+     "dice": "in alcuni cerotti, per liberare il poro"
+    },
+    {
+     "attivo": "centella",
+     "dice": "calma il rossore intorno"
+    }
+   ],
+   "leggi": [
+    "brufoli-mento-fronte",
+    "punti-neri-come-toglierli"
+   ]
+  },
+  "shampoo": {
+   "bozza": true,
+   "scegli": "Si sceglie sulla cute, non sulle lunghezze. Massaggialo alla radice; se è un trattamento, lascialo agire qualche minuto prima di sciacquare. Il balsamo va solo sulle lunghezze.",
+   "attivi": [
+    {
+     "termine": "piroctone",
+     "nome": "Piroctone olamina",
+     "dice": "riduce il fungo della forfora"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "stacca le scaglie"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "per una cute che tira"
+    }
+   ],
+   "leggi": [
+    "forfora-secca-o-grassa",
+    "caduta-capelli-autunno"
+   ]
+  },
+  "capelli": {
+   "bozza": true,
+   "scegli": "Le lozioni vanno sulla cute, ogni giorno per qualche settimana; le maschere sulle lunghezze. Nessun cosmetico fa ricrescere i capelli: se la caduta dura più di tre mesi, vai da un dermatologo.",
+   "attivi": [
+    {
+     "termine": "biotina",
+     "nome": "Biotina",
+     "dice": "una vitamina di capelli e unghie"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "per lunghezze e cute secche"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "per i capelli rovinati"
+    }
+   ],
+   "leggi": [
+    "caduta-capelli-autunno",
+    "capelli-integratori-esami"
+   ]
+  },
+  "barba": {
+   "bozza": true,
+   "scegli": "Prima acqua tiepida per un minuto, poi gel o schiuma. Ti radi nel verso del pelo, con una lama affilata. Dopo, una crema o un balsamo: i dopobarba con tanto alcol bruciano e seccano.",
+   "attivi": [
+    {
+     "attivo": "pantenolo",
+     "dice": "calma dopo la rasatura"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "per i peli incarniti"
+    }
+   ],
+   "leggi": [
+    "skincare-uomo"
+   ]
+  },
+  "integratori": {
+   "bozza": true,
+   "scegli": "Parti da quello che mangi e da quello che senti. Un integratore serve quando qualcosa manca: per ferro e vitamina D lo dicono le analisi. In gravidanza, o se prendi farmaci, chiedi prima al medico.",
+   "attiviTitolo": "Le sostanze che contano",
+   "attivi": [
+    {
+     "termine": "biotina",
+     "nome": "Biotina",
+     "dice": "può falsare alcune analisi: dillo al medico"
+    },
+    {
+     "termine": "vitamina-d",
+     "nome": "Vitamina D",
+     "dice": "quanta, lo dicono le analisi"
+    },
+    {
+     "termine": "ferro",
+     "nome": "Ferro",
+     "dice": "si misura prima di integrare"
+    }
+   ],
+   "leggi": [
+    "integratori-capelli-studi-2026",
+    "unghie-che-si-sfaldano"
+   ]
+  },
+  "medicale": {
+   "bozza": true,
+   "scegli": "Qui la percentuale di solito è scritta, e le formule sono spesso più forti. Guarda la forza nella scheda: se non hai mai usato attivi, parti dal grado più basso e da uno per volta.",
+   "attivi": [
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie, la mattina"
+    },
+    {
+     "attivo": "retinoidi",
+     "dice": "rughe sottili; mai in gravidanza o allattamento"
+    },
+    {
+     "attivo": "peptidi",
+     "dice": "segni del tempo, più delicati"
+    }
+   ],
+   "leggi": [
+    "attivi-insieme",
+    "niacinamide-percentuale"
+   ]
+  },
+  "alta-cosmesi": {
+   "bozza": true,
+   "scegli": "Qui contano anche la texture e il profumo. Il profumo però è la prima causa di allergia da cosmetico: se la tua pelle reagisce, guarda nella scheda se c’è prima di scegliere.",
+   "attivi": [
+    {
+     "attivo": "peptidi",
+     "dice": "compattezza e segni del tempo"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci",
+    "peptidi-viso"
+   ]
+  },
+  "qualita-prezzo": {
+   "bozza": true,
+   "scegli": "Guarda quale attivo c’è e se la percentuale è scritta. Per cominciare bastano un detergente, una crema e una protezione solare: il siero viene dopo, quando hai un obiettivo preciso.",
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e rossori"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    }
+   ],
+   "leggi": [
+    "ordine-prodotti-skincare",
+    "che-tipo-di-pelle-ho"
+   ]
+  },
+  "attivi-essenziali": {
+   "bozza": true,
+   "scegli": "Scegli un attivo per il tuo obiettivo e aspetta due o tre settimane prima di aggiungerne un altro: se qualcosa irrita, sai che cosa è stato. Due sieri con la stessa funzione irritano di più.",
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "fra il 2 e il 5% negli studi"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "entra nei pori e li libera"
+    },
+    {
+     "attivo": "retinoidi",
+     "dice": "la sera; mai in gravidanza o allattamento"
+    }
+   ],
+   "leggi": [
+    "attivi-insieme",
+    "niacinamide-percentuale"
+   ]
+  },
+  "k-beauty": {
+   "bozza": true,
+   "scegli": "Si va dal più leggero al più ricco, a strati sottili. Non servono dieci passaggi: per cominciare bastano detergente, crema e protezione solare. Se la pelle reagisce, controlla gli oli essenziali.",
+   "attivi": [
+    {
+     "attivo": "centella",
+     "dice": "calma i rossori"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e macchie"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "acqua, a strati leggeri"
+    }
+   ],
+   "leggi": [
+    "centella-asiatica",
+    "spicole-pdrn"
+   ]
+  },
+  "j-beauty": {
+   "bozza": true,
+   "scegli": "Il centro è l’acqua: una detersione che non fa tirare e un idratante leggero sulla pelle ancora umida. Sopra l’acido ialuronico ci va sempre una crema, se no in aria secca può tirare.",
+   "attivi": [
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua in superficie"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    },
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie"
+    }
+   ],
+   "leggi": [
+    "acido-ialuronico-viso",
+    "ordine-prodotti-skincare"
+   ]
+  },
+  "farmacia": {
+   "bozza": true,
+   "scegli": "«Dermatologicamente testato» da solo non garantisce niente: conta che cosa c’è dentro, e lo trovi nella scheda. Se hai una diagnosi, questi prodotti accompagnano la terapia, non la sostituiscono.",
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, rossori e barriera"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "punti neri e brufoli"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "la pelle che tira o reagisce"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci",
+    "acido-salicilico"
+   ]
+  },
+  "gravidanza": {
+   "bozza": true,
+   "scegli": "In gravidanza, se la cerchi o se allatti: niente retinoidi. Porta l’elenco di quello che usi al ginecologo, anche delle creme. Un prodotto alla volta, e la protezione solare ogni mattina.",
+   "attiviTitolo": "Che cosa controllare",
+   "attivi": [
+    {
+     "attivo": "retinoidi",
+     "dice": "da evitare: retinolo, retinale e simili"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "da lasciare sulla pelle: chiedi al medico"
+    },
+    {
+     "attivo": "azelaico",
+     "dice": "fra i più usati: chiedi conferma"
+    }
+   ],
+   "leggi": [
+    "attivi-insieme"
+   ]
+  },
+  "vegani": {
+   "bozza": true,
+   "scegli": "«Vegano» dice da dove vengono gli ingredienti, non se la formula è adatta a te. Guarda comunque l’attivo, la forza e se c’è profumo, come per ogni altro prodotto.",
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e rossori"
+    },
+    {
+     "attivo": "zinco",
+     "dice": "regola il sebo"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci"
+   ]
+  },
+  "salone": {
+   "bozza": true,
+   "scegli": "Lavorano sulle lunghezze rovinate da colore, piastra o decolorazione: si mettono lì, lontano dalla cute. Se il problema è la cute, che prude, si unge o si squama, si parte dallo shampoo.",
+   "attivi": [
+    {
+     "attivo": "pantenolo",
+     "dice": "per lunghezze secche"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "per i capelli rovinati"
+    },
+    {
+     "termine": "termoprotettore",
+     "nome": "Termoprotettore",
+     "dice": "prima di phon e piastra"
+    }
+   ],
+   "leggi": [
+    "acido-gliossilico-lisciature-capelli",
+    "forfora-secca-o-grassa"
+   ]
+  },
+  "naturali": {
+   "bozza": true,
+   "scegli": "«Naturale» non vuol dire per forza delicato: gli oli essenziali, come lavanda, agrumi e menta, profumano ma possono irritare. Se la pelle reagisce, provalo prima su un punto piccolo.",
+   "attivi": [
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "calma la pelle irritata"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci"
+   ]
+  }
+ }
+}

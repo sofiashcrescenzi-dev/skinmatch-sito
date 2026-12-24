@@ -42,7 +42,7 @@ export default async function IncrocioPage({ params }: { params: Promise<{ id: s
   const altriTipi = incrociDellaCategoria(categoria).filter((y) => y.biotipo !== id).map((y) => ({ y, b: biotipoPerId(y.biotipo)! }))
     .filter(({ b: z }) => z.area === b.area);
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
+    <main className="contenitore sezione pila elenco" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <Link href={`/biotipi/${b.id}`} className="piccolo">← {b.titolo}: cosa usare e cosa evitare</Link>
       <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: '62ch' }}>
         <span className="etichetta">{b.area === 'cute' ? 'Cuoio capelluto e capelli' : 'Pelle del viso'} · {x.prodotti.length} prodotti</span>
