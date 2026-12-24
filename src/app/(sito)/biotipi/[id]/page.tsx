@@ -97,7 +97,7 @@ export default async function BiotipoPage({ params }: { params: Promise<{ id: st
           <h2 className="titolo-2">{b.titolo_elenco || 'Prodotti adatti'}</h2>
           <p className="piccolo">{bisogno
             ? 'Tutti quelli del catalogo per questo bisogno: prima i più completi, poi i più ricchi. Il test li sceglie anche sulla tua alimentazione e sui farmaci che prendi.'
-            : 'Scelti sui bisogni di questo biotipo. Il test li sceglie anche sulle tue risposte, con un\u2019alternativa simile, di solito più economica.'}</p>
+            : 'Scelti sui bisogni di questo biotipo. Il test li sceglie anche sulle tue risposte, con un\u2019alternativa che fa lo stesso lavoro.'}</p>
           <div className="griglia" style={{ ['--min' as string]: '300px' }}>{prodotti.map((p) => <SchedaProdotto key={p.id} p={p} da={`biotipo-${b.id}`} />)}</div>
         </section>
       )}

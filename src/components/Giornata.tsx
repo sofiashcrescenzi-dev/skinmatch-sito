@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import FotoProdotto from '@/components/FotoProdotto';
-import { euro } from '@/lib/formato';
 import type { Giornata as G, Passo } from '@/lib/giornata';
 
 // LA TUA GIORNATA: la fascia dall'alba alla notte con i prodotti all'ora in cui si usano, e sotto quelli che non sono
@@ -77,7 +76,6 @@ function Bolla({ p, piccola, k, ritardo }: { p: Passo; piccola?: boolean; k?: nu
 export default function Giornata({ g }: { g: G }) {
   const mattina = g.momenti.find((m) => m.id === 'mattina')?.passi.length || 0;
   const sera = g.momenti.find((m) => m.id === 'sera')?.passi.length || 0;
-  const risparmio = g.costoTop - g.costoAlternative;
   // ⚠️ I NUMERI NON RIPARTONO LA SERA E, SE CI SONO SOLO MATTINA E SERA, UNA ACCANTO ALL'ALTRA (Federico, 30/10/2026):
   // la mattina 1-4, la sera 5-6; senza il pranzo la fascia delle ore lasciava un pomeriggio vuoto in mezzo.
   const due = !g.momenti.some((m) => m.id === 'pranzo' && m.passi.length);
@@ -92,7 +90,6 @@ export default function Giornata({ g }: { g: G }) {
   return (
     <section ref={ref} className={`gi pila gi-${fase}`} aria-labelledby="gi-titolo" style={{ ['--gap' as string]: '18px', ['--sole' as string]: `${DURATA_SOLE}ms` }}>
       <div className="pila" style={{ ['--gap' as string]: '6px' }}>
-        <span className="etichetta">Il resoconto</span>
         <h2 id="gi-titolo" className="titolo-2">La tua giornata</h2>
       </div>
 
@@ -127,8 +124,7 @@ export default function Giornata({ g }: { g: G }) {
         {mattina > 0 && <div><dt>La mattina</dt><dd>{mattina} {mattina === 1 ? 'prodotto' : 'prodotti'}</dd></div>}
         {sera > 0 && <div><dt>La sera</dt><dd>{sera} {sera === 1 ? 'prodotto' : 'prodotti'}</dd></div>}
         {g.minuti > 0 && <div><dt>Al giorno</dt><dd>circa <Conta a={g.minuti} via={fase === 'via'} ritardo={300} formato={(n) => String(Math.round(n))} /> minuti</dd></div>}
-        <div><dt>Con le scelte top</dt><dd><Conta a={g.costoTop} via={fase === 'via'} ritardo={420} formato={euro} /></dd></div>
-        {g.conAlternativa > 0 && risparmio > 0.5 && <div><dt>Con le alternative</dt><dd><Conta a={g.costoAlternative} via={fase === 'via'} ritardo={540} formato={euro} /></dd></div>}
+        {/* restyling 2027: i totali stanno solo in «La routine da N negozi», dopo i passaggi */}
       </dl>
     </section>
   );

@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import IconaAttivo from '@/components/IconaAttivo';
 import { TEST, NOMI_AREA, type Area, fotoDi } from '@/lib/dati';
 import { massimoAsse, improntaMetodo, type Risultato as R, type PassaggioScelto } from '@/lib/motore';
 import { DATA_METODO } from '@/lib/dati';
@@ -40,15 +39,14 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
     <div className="breve">
       {href ? <Link href={href} className="breve-foto" tabIndex={-1} aria-hidden="true">{foto}</Link> : <span className="breve-foto">{foto}</span>}
       <div className="pila" style={{ ['--gap' as string]: '3px', minWidth: 0 }}>
-        <span className="marca">{p.brand}</span>
+        <span className="marca">{p.brand}{misura ? `, ${misura}` : ''}</span>
         {href ? <Link href={href} className="nome">{p.name}</Link> : <span className="nome">{p.name}</span>}
         {(p.scheda?.attivi || []).length > 0 && (
-          <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a, i) => <span key={a.nome} className="attivo-riga">{i > 0 && ' · '}<IconaAttivo id={a.nome} size={15} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}</span>
+          <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a) => a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')).join(', ').replace(/^./, (x) => x.toUpperCase())}</span>
         )}
         <div className="riga-compra">
           {/* il negozio scelto dal carrello (lib/offerte.ts): il prodotto è lo stesso, cambia solo dove comprarlo */}
           <Campione href={o?.link || p.affiliateUrl} prezzo={o?.prezzo ?? p.price} dove={o?.negozio || negozio(p)} id={p.id} da={da} />
-          {misura && <span className="piccolo">{misura}</span>}
         </div>
       </div>
     </div>
@@ -57,7 +55,7 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
 
 function Coppia({ s, da, c }: { s: PassaggioScelto; da: string; c: Carrello | null }) {
   const t = s.consigliato, a = s.alternativa;
-  const risparmi = a ? t.prodotto.price - a.prodotto.price : 0;
+  // ⚠️ RESTYLING 2027: niente «5 € in meno» sull'alternativa. Il prezzo si legge nel campione; l'argomento è la formula
   return (
     <div className={a ? 'coppia' : 'coppia sola'}>
       <article className="carta coppia-top">
@@ -76,12 +74,12 @@ function Coppia({ s, da, c }: { s: PassaggioScelto; da: string; c: Carrello | nu
       </article>
       {a ? (
         <article className="carta coppia-alt">
-          <div className="testa-carta"><span className="etichetta" style={{ color: 'var(--clinico)' }}>L’alternativa</span>{s.nelBudget === 'alternativa' ? <span className="nel-budget">Nel tuo budget</span> : risparmi > 0.5 && <span className="risparmio">{euro(risparmi)} in meno</span>}</div>
+          <div className="testa-carta"><span className="etichetta">L’alternativa</span>{s.nelBudget === 'alternativa' && <span className="nel-budget">Nel tuo budget</span>}</div>
           <Breve p={a.prodotto} da={`${da}-alternativa`} o={c?.perProdotto[a.prodotto.id]} />
           {percheSimile(t.prodotto, a.prodotto) && <p className="piccolo perche-simile"><strong>Perché è simile:</strong> {percheSimile(t.prodotto, a.prodotto)}</p>}
         </article>
       ) : (
-        <p className="piccolo coppia-nota">Per questo passaggio non c’è un prodotto che faccia lo stesso lavoro a un prezzo più basso.</p>
+        <p className="piccolo coppia-nota">Per questo passaggio ti proponiamo un prodotto solo.</p>
       )}
     </div>
   );
@@ -108,9 +106,9 @@ function DoveComprare({ c }: { c: Carrello }) {
   const tutteNote = c.gruppi.every((g) => g.dichiarata);
   const prodotti = c.gruppi.reduce((t, g) => t + g.subtotale, 0);
   return (
-    <section className="carta pila dove-comprare" style={{ ['--gap' as string]: '10px' }} aria-labelledby="dove-comprare">
+    <section className="pila dove-comprare" style={{ ['--gap' as string]: '10px' }} aria-labelledby="dove-comprare">
       <h2 id="dove-comprare" className="titolo-3">{c.gruppi.length === 1 ? `Tutta la routine da ${c.gruppi[0].negozio}` : `La routine da ${c.gruppi.length} negozi`}</h2>
-      <ul className="pila" style={{ ['--gap' as string]: '6px', paddingLeft: 18, listStyle: 'disc' }}>
+      <ul className="dove-negozi">
         {c.gruppi.map((g) => (
           <li key={g.negozio}>
             <b>{g.negozio}</b>: {g.prodotti.length === 1 ? '1 prodotto' : `${g.prodotti.length} prodotti`}, {euro(g.subtotale)}
@@ -128,7 +126,7 @@ const dataIt = (d: string) => new Date(d.slice(0, 10) + 'T12:00:00').toLocaleDat
 // la data del catalogo la scrive la pipeline (scripts/catalogo/al_sito.py) quando rigenera la selezione
 const DATA_CATALOGO = (prodotti as { _aggiornato?: string })._aggiornato || null;
 
-export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } } }) {
+export default function Risultato({ r, azioni, azioniSopra, condiviso, metodoCambiato, condivisione }: { r: R; azioni: React.ReactNode; azioniSopra?: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } } }) {
   const gravidanza = r.profilo.scelte.gravidanza === true;
   const vegano = ['vegana', 'vegetariana'].includes(String(r.profilo.scelte.dieta));
   // i bisogni del giro integrativo rimasti senza prodotto (il motore li conta nel tetto di tre)
@@ -153,14 +151,14 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
           <span className="etichetta">Un risultato condiviso con te</span>
           <h2 className="titolo-2">{CHIEDI[r.percorso.id] || CHIEDI.viso}</h2>
           <div className="scala-fototipi" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
-          <p className="intro">Circa {r.percorso.minuti} minuti di domande su quello che vedi allo specchio. Alla fine hai {r.percorso.id === 'integrazione' ? 'il tuo profilo' : 'il tuo biotipo'} e una routine con un’alternativa che di solito costa meno per ogni prodotto. Le risposte restano sul tuo telefono.</p>
+          <p className="intro">Circa {r.percorso.minuti} minuti di domande su quello che vedi allo specchio. Alla fine hai {r.percorso.id === 'integrazione' ? 'il tuo profilo' : 'il tuo biotipo'} e una routine, con un’alternativa che fa lo stesso lavoro. Le risposte restano sul tuo telefono.</p>
           <div><Invito href={`/test?percorso=${r.percorso.id}&nuovo=1`} scuro>{r.percorso.id === 'integrazione' ? 'Scopri il tuo profilo' : 'Scopri il tuo biotipo'}</Invito></div>
         </section>
       ) : (
         <header className="pila" style={{ ['--gap' as string]: '12px' }}>
           <span className="etichetta">Il tuo risultato · {r.percorso.titolo.toLowerCase()}</span>
           <p className="piccolo">Non è una diagnosi: è il punto di partenza per scegliere i prodotti. Le risposte stanno solo nel link di questa pagina: condividilo se vuoi.</p>
-          {azioni}
+          {azioniSopra || azioni}
         </header>
       )}
 
@@ -187,7 +185,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
         const assi = TEST.assi.filter((x) => x.area === a.area);
         if (!a.biotipo) return null;
         return (
-          <article key={a.area} className="carta" aria-label={NOMI_AREA[a.area]} style={{ display: 'grid', gap: 18, gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', alignItems: 'start' }}>
+          <article key={a.area} className="ris-biotipo" aria-label={NOMI_AREA[a.area]}>
             {/* ⚠️ 24/11/2026: sotto la foto restava uno spazio vuoto accanto al consiglio del medico; ora c'è il video della
                 routine, in sovrimpressione, e sotto tutti i modi di condividere (solo nel primo biotipo) */}
             <div className="pila ris-foto" style={{ ['--gap' as string]: '14px' }}>
@@ -196,7 +194,8 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
                 <GuardaInSovrimpressione g={g} biotipo={a.biotipo.titolo} nome={a.area === 'pelle' ? 'Skin routine' : 'Routine'}
                   testo={condiviso ? 'Guarda la sua routine' : 'Guarda la mia routine'} />
               )}
-              {ia === 0 && condivisione && <Condivisioni {...condivisione} />}
+              {/* restyling 2027: tutti i modi di condividere restano, chiusi in una riga sola */}
+              {ia === 0 && condivisione && <details className="di-piu ris-condividi"><summary>{condiviso ? 'Condividi' : 'Condividi il risultato'}</summary><Condivisioni {...condivisione} /></details>}
             </div>
             <div className="pila" style={{ ['--gap' as string]: '10px' }}>
               <span className="etichetta">{(condiviso ? SOPRA_SUO : SOPRA)[a.area]}</span>
@@ -253,14 +252,16 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
         </p>
       )}
       {/* come si sceglie (7/11/2026, voto l-prima): una volta, prima dei passaggi */}
-      <p className="piccolo" style={{ maxWidth: '72ch' }}>La prima scelta è la più completa fra i prodotti adatti a te. L’alternativa fa lo stesso lavoro e di solito costa meno. La commissione non entra mai nella scelta. <Link className="link" href="/chi-siamo#come-scegliamo">Come scegliamo</Link></p>
-      {carrello && daComprare.length > 1 && <DoveComprare c={carrello} />}
+      <p className="piccolo" style={{ maxWidth: '72ch' }}>La prima scelta è la più completa fra i prodotti adatti a te. L’alternativa fa lo stesso lavoro con un’altra formula. La commissione non entra mai nella scelta. <Link className="link" href="/chi-siamo#come-scegliamo">Come scegliamo</Link></p>
       {gruppi.map((gr) => (
         <section key={gr.id} className="pila" style={{ ['--gap' as string]: '22px' }} aria-labelledby={`gruppo-${gr.id}`}>
           <h2 id={`gruppo-${gr.id}`} className="titolo-3 gruppo-titolo">{gr.nome}</h2>
           {gr.passi.map((p) => <PassoVista key={p.scelta.passaggio.id} p={p} da={da} c={carrello} />)}
         </section>
       ))}
+
+      {/* restyling 2027: dove comprarla viene dopo i passaggi. Prima che cosa serve e perché, poi il negozio */}
+      {carrello && daComprare.length > 1 && <DoveComprare c={carrello} />}
 
       {/* ⚠️ COSA USARE E COSA EVITARE, SOTTO I PRODOTTI (24/11/2026, Federico: «aprirei un'altra pagina ma forse lo metterei
           sotto i prodotti»): prima era un link alla pagina del biotipo; ora le due liste stanno qui, la pagina resta per chi
@@ -270,13 +271,13 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
           <h2 id={`usa-${a.area}`} className="titolo-3 gruppo-titolo">Cosa usare e cosa evitare{tutte.length > 1 ? ` · ${NOMI_AREA[a.area]}` : ''}</h2>
           <div className="griglia" style={{ ['--min' as string]: '260px' }}>
             {!!a.biotipo!.cerca?.length && (
-              <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
+              <div className="usa pila" style={{ ['--gap' as string]: '10px' }}>
                 <h3 className="titolo-3">Cosa usare</h3>
                 <ul className="pila" style={{ ['--gap' as string]: '6px', paddingLeft: 18, listStyle: 'disc' }}>{a.biotipo!.cerca.map((c) => <li key={c}><ConTermini testo={c} /></li>)}</ul>
               </div>
             )}
             {!!a.biotipo!.evita?.length && (
-              <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
+              <div className="usa pila" style={{ ['--gap' as string]: '10px' }}>
                 <h3 className="titolo-3">Cosa evitare</h3>
                 <ul className="pila" style={{ ['--gap' as string]: '6px', paddingLeft: 18, listStyle: 'disc' }}>{a.biotipo!.evita.map((c) => <li key={c}><ConTermini testo={c} /></li>)}</ul>
               </div>

@@ -89,6 +89,13 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
       </>)}
     </div>
   );
+  // in cima al proprio risultato bastano due azioni (restyling 2027): condividere sta sotto la foto, tutte e cinque in fondo
+  const azioniSopra = mio ? (
+    <div className="azioni-risultato">
+      <BottoneSalva percorso={percorso.id} codice={ricodificato || codice} titolo={titoloDi(r) || percorso.nome} />
+      <Link href={`/test?percorso=${percorso.id}&nuovo=1`} className="link">Rifai il test</Link>
+    </div>
+  ) : null;
   // ⚠️ GLI ALTRI TEST, PER INTERESSE (16/11/2026, Federico: «spingere sul poter fare i vari test in base al proprio
   // interesse»): in fondo al proprio risultato, gli altri due test con cosa ne esce; non più un generico «altro test».
   // ⚠️ 24/11/2026 (Federico: «togli test completo tra le alternative avendolo fatto»): il test completo rifà anche le
@@ -96,7 +103,7 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
   const altri = percorso.id === 'completo' ? [] : PERCORSI_SCELTA.filter((x) => x.id !== percorso.id && x.id !== 'completo');
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
-      <Risultato r={r} azioni={azioni} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo, storia }} />
+      <Risultato r={r} azioni={azioni} azioniSopra={azioniSopra} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo, storia }} />
       {/* Il mio Skinmatch (27/11/2026): per chi è dentro, salvare il profilo e la routine nell'account */}
       {mio && dati && <PopupSalva percorso={percorso.id} risposte={dati.risposte} />}
       {mio && dati && <SalvaNelConto percorso={percorso.id} risposte={dati.risposte} r={r} />}

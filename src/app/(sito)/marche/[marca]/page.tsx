@@ -64,7 +64,7 @@ export default async function MarcaPage({ params }: { params: Promise<{ marca: s
       <section className="carta" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
         <div className="pila" style={{ ['--gap' as string]: '4px' }}>
           <span className="titolo-3">Quale fa per te?</span>
-          <span className="piccolo">Il test riconosce il tuo tipo di pelle e sceglie un prodotto per ogni passaggio, di questa marca o di un&apos;altra, con un&apos;alternativa simile che di solito costa meno.</span>
+          <span className="piccolo">Il test riconosce il tuo tipo di pelle e sceglie un prodotto per ogni passaggio, di questa marca o di un&apos;altra, con un’alternativa che fa lo stesso lavoro.</span>
         </div>
         <Invito href="/test?percorso=viso">Fai il test gratis</Invito>
       </section>
