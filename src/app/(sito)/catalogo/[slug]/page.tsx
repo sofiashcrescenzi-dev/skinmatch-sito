@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { CATALOGO } from '@/lib/dati';
 import { nelGruppo } from '@/lib/catalogo';
 import Catalogo from '@/components/Catalogo';
-import Foto from '@/components/Foto';
-import { Stendi } from '@/components/Inviti';
+import Apertura from '@/components/Apertura';
+import { contestoDelGruppo } from '@/lib/contesti';
 import { incrociDellaCategoria, PER } from '@/lib/percorsi';
 import { indirizzo } from '@/lib/indirizzo';
 import { grafo } from '@/lib/jsonld';
@@ -39,25 +39,19 @@ export default async function GruppoPage({ params }: { params: Promise<{ slug: s
   if (!g) notFound();
   const perTipo = g.tipo === 'categoria' ? incrociDellaCategoria(g.id) : [];
   const lista = nelGruppo(g.id).filter((p) => indirizzo(p));
+  const { intro, pannelli } = contestoDelGruppo(g.id, g.descrizione, g.tipo);
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
-      <Link href="/catalogo" className="piccolo">← Tutto il catalogo</Link>
-      <header style={{ display: 'grid', gap: 'clamp(20px, 4vw, 40px)', gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))', alignItems: 'center' }}>
-        <div className="pila" style={{ ['--gap' as string]: '12px' }}>
-          <span className="etichetta">{g.tipo === 'categoria' ? 'Categoria' : 'Selezione'}</span>
-          <h1 className="sopratitolo" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)' }}>{g.nome}</h1>
-          <p className="intro">{g.descrizione}</p>
-          <Stendi href="/test">Quali vanno bene per te? Fai il test</Stendi>
-        </div>
-        {g.immagine && <Foto nome={g.immagine} riserva={g.tipo === 'categoria' ? `/images/cat-${g.id}.jpg` : g.id === 'k-beauty' ? '/images/kbeauty-mask.jpg' : undefined} priorita style={{ aspectRatio: '3 / 2' }} sizes="(max-width: 760px) 100vw, 45vw" />}
-      </header>
+    <main className="contenitore pagina">
+      {/* IL CONTESTO SOPRA LA LISTA (24/12/2026, restyling 2027; il PO: «non possono partire solo con una lista di prodotti») */}
+      <Apertura via={[['/catalogo', 'Catalogo']]} titolo={g.nome} intro={intro} foto={g.immagine || undefined} pannelli={pannelli} />
+      <Catalogo categoria={g.tipo === 'categoria' ? g.id : ''} tag={g.tipo === 'tag' ? g.id : ''} />
+      {/* i tipi di pelle con una pagina loro: gli stessi collegamenti di prima, sotto la lista */}
       {perTipo.length > 0 && (
-        <nav className="pila" style={{ ['--gap' as string]: '10px' }} aria-label="Per tipo di pelle">
-          <span className="titolo-3">Per tipo di {['shampoo', 'capelli'].includes(g.id) ? 'cuoio capelluto' : 'pelle'}</span>
-          <div className="riga-chip">{perTipo.map((x) => <Link key={x.biotipo} href={`/biotipi/${x.biotipo}/${g.id}`} className="chip">{PER[x.biotipo].replace(/^./, (c) => c.toUpperCase())} ({x.prodotti.length})</Link>)}</div>
+        <nav className="indice" aria-labelledby="per-tipo">
+          <h2 id="per-tipo">{g.nome}, per tipo di {['shampoo', 'capelli'].includes(g.id) ? 'cuoio capelluto' : 'pelle'}</h2>
+          <ul>{perTipo.map((x) => <li key={x.biotipo}><Link href={`/biotipi/${x.biotipo}/${g.id}`}>{PER[x.biotipo].replace(/^./, (c) => c.toUpperCase())}</Link></li>)}</ul>
         </nav>
       )}
-      <Catalogo categoria={g.tipo === 'categoria' ? g.id : ''} tag={g.tipo === 'tag' ? g.id : ''} />
       {/* L'ELENCO E IL PERCORSO PER GOOGLE (23/11/2026, il PO: «sì» a «dati-strutturati»): prima le liste del catalogo non
           avevano dati strutturati. ItemList coi primi 30 prodotti (il totale in numberOfItems) e BreadcrumbList. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{

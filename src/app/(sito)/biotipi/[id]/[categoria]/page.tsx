@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { biotipoPerId } from '@/lib/dati';
+import { biotipoPerId, fotoDi, CATALOGO } from '@/lib/dati';
 import { ConTermini } from '@/components/Termini';
 import SchedaProdotto from '@/components/SchedaProdotto';
 import { Invito } from '@/components/Inviti';
+import Apertura from '@/components/Apertura';
+import { contestoDelGruppo, type Pannello } from '@/lib/contesti';
 import { incroci, incrocio, incrociDelBiotipo, incrociDellaCategoria, PER } from '@/lib/percorsi';
 import { indirizzo, euro } from '@/lib/catalogo';
 
@@ -17,6 +19,9 @@ export function generateStaticParams() {
   return incroci().map((x) => ({ id: x.biotipo, categoria: x.categoria }));
 }
 export const dynamicParams = false;
+
+// la descrizione del tipo di pelle, accorciata alle frasi che stanno in due o tre righe
+const primeFrasi = (t: string) => { const f = t.match(/[^.!?]+[.!?]+(\s|$)/g) || [t]; let r = f[0]; for (const x of f.slice(1)) { if ((r + x).length > 175) break; r += x; } return r.trim(); };
 
 const TEST_DI: Record<string, string> = { pelle: 'viso', cute: 'cute' };
 
@@ -41,54 +46,51 @@ export default async function IncrocioPage({ params }: { params: Promise<{ id: s
   const altreCategorie = incrociDelBiotipo(id).filter((y) => y.categoria !== categoria);
   const altriTipi = incrociDellaCategoria(categoria).filter((y) => y.biotipo !== id).map((y) => ({ y, b: biotipoPerId(y.biotipo)! }))
     .filter(({ b: z }) => z.area === b.area);
+  // il contesto: chi è questa pelle, cosa cercare e cosa evitare (biotipi.json, già sul sito), come si sceglie questo
+  // passaggio e che cosa leggere (lib/contesti)
+  const cat = CATALOGO.categorie.find((c) => c.id === categoria)!;
+  const gruppo = contestoDelGruppo(categoria, cat.descrizione, 'categoria').pannelli;
+  const scegli = gruppo.find((q) => q.titolo === 'Come si sceglie');
+  const leggi = gruppo.find((q) => q.titolo === 'Per approfondire');
+  const pannelli: Pannello[] = [
+    { titolo: 'Cosa cercare', lista: b.cerca.slice(0, 3) },
+    { titolo: 'Cosa evitare', lista: b.evita.slice(0, 3) },
+    ...(scegli ? [scegli] : []),
+    { titolo: 'Per approfondire', righe: [{ href: `/biotipi/${b.id}`, nome: b.titolo.split(',')[0], dice: 'come si riconosce e la routine intera' }, ...(leggi?.righe || []).slice(0, 2)] },
+  ];
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
-      <Link href={`/biotipi/${b.id}`} className="piccolo">← {b.titolo}: cosa usare e cosa evitare</Link>
-      <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: '62ch' }}>
-        <span className="etichetta">{b.area === 'cute' ? 'Cuoio capelluto e capelli' : 'Pelle del viso'} · {x.prodotti.length} prodotti</span>
-        <h1 className="sopratitolo" style={{ fontSize: 'clamp(30px, 5vw, 50px)' }}>{x.titolo}</h1>
-        <p className="intro"><ConTermini testo={b.motto} /> Li abbiamo scelti sui bisogni di questa {b.area === 'cute' ? 'cute' : 'pelle'}: prima i più adatti, poi i meno cari. Ognuno ha la sua scheda con l&apos;INCI e i prezzi nei negozi.</p>
-      </header>
-
-      <section className="griglia" style={{ ['--min' as string]: '260px' }}>
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <h2 className="titolo-3">Cosa cercare</h2>
-          <ul className="pila" style={{ ['--gap' as string]: '6px', paddingLeft: 18, listStyle: 'disc' }}>{b.cerca.map((c) => <li key={c}><ConTermini testo={c} /></li>)}</ul>
-        </div>
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <h2 className="titolo-3">Cosa evitare</h2>
-          <ul className="pila" style={{ ['--gap' as string]: '6px', paddingLeft: 18, listStyle: 'disc' }}>{b.evita.map((c) => <li key={c}><ConTermini testo={c} /></li>)}</ul>
-        </div>
-      </section>
+    <main className="contenitore pagina">
+      <Apertura via={[['/biotipi', 'Tipi di pelle'], [`/biotipi/${b.id}`, b.titolo.split(',')[0]]]} titolo={x.titolo} intro={<ConTermini testo={primeFrasi(b.descrizione)} />} foto={fotoDi(b)} pannelli={pannelli} />
 
       {b.tag.includes('da-medico') && (
         <p className="consulto"><span><b>Da seguire con il medico.</b> È una condizione che si diagnostica e si cura: i cosmetici possono accompagnare la terapia, non sostituirla.</span></p>
       )}
 
-      <section className="pila" style={{ ['--gap' as string]: '16px' }}>
-        <h2 className="titolo-2">I prodotti</h2>
-        <div className="griglia" style={{ ['--min' as string]: '300px' }}>{x.prodotti.map((p) => <SchedaProdotto key={p.id} p={p} da={`incrocio-${b.id}-${categoria}`} />)}</div>
+      <section className="elenco" aria-labelledby="prodotti">
+        <h2 id="prodotti" className="vh">I prodotti</h2>
+        <p className="riga-conta"><span className="piccolo">{x.prodotti.length} prodotti, prima i più adatti a questa {b.area === 'cute' ? 'cute' : 'pelle'}</span></p>
+        <div className="griglia">{x.prodotti.map((p) => <SchedaProdotto key={p.id} p={p} da={`incrocio-${b.id}-${categoria}`} />)}</div>
       </section>
 
-      <section className="carta" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
-        <div className="pila" style={{ ['--gap' as string]: '4px' }}>
-          <span className="titolo-3">Non sai se è davvero {b.area === 'cute' ? 'la tua cute' : 'la tua pelle'}?</span>
-          <span className="piccolo">Il test lo riconosce con domande su quello che vedi allo specchio, e sceglie un prodotto per ogni passaggio.</span>
+      <section className="fine">
+        <div>
+          <h2>Non sai se è davvero {b.area === 'cute' ? 'la tua cute' : 'la tua pelle'}?</h2>
+          <p>Il test lo riconosce con domande su quello che vedi allo specchio, e sceglie un prodotto per ogni passaggio.</p>
         </div>
-        <Invito href={`/test?percorso=${TEST_DI[b.area] || 'viso'}`}>Fai il test gratis</Invito>
+        <Invito href={`/test?percorso=${TEST_DI[b.area] || 'viso'}`}>Fai il test</Invito>
       </section>
 
       {altreCategorie.length > 0 && (
-        <section className="pila" style={{ ['--gap' as string]: '12px' }}>
-          <h2 className="titolo-3">Per {PER[id]}, anche</h2>
-          <div className="riga-chip">{altreCategorie.map((y) => <Link key={y.categoria} href={`/biotipi/${id}/${y.categoria}`} className="chip">{y.titolo.replace(` per ${PER[id]}`, '')}</Link>)}</div>
-        </section>
+        <nav className="indice" aria-labelledby="altre-categorie">
+          <h2 id="altre-categorie">Per {PER[id]}, anche</h2>
+          <ul>{altreCategorie.map((y) => <li key={y.categoria}><Link href={`/biotipi/${id}/${y.categoria}`}>{y.titolo.replace(` per ${PER[id]}`, '')}</Link></li>)}</ul>
+        </nav>
       )}
       {altriTipi.length > 0 && (
-        <section className="pila" style={{ ['--gap' as string]: '12px' }}>
-          <h2 className="titolo-3">{x.titolo.split(' per ')[0]}, per {b.area === 'cute' ? 'un’altra cute' : 'un’altra pelle'}</h2>
-          <div className="riga-chip">{altriTipi.map(({ y }) => <Link key={y.biotipo} href={`/biotipi/${y.biotipo}/${categoria}`} className="chip">{y.titolo}</Link>)}</div>
-        </section>
+        <nav className="indice" aria-labelledby="altri-tipi">
+          <h2 id="altri-tipi">{x.titolo.split(' per ')[0]}, per {b.area === 'cute' ? 'un’altra cute' : 'un’altra pelle'}</h2>
+          <ul>{altriTipi.map(({ y }) => <li key={y.biotipo}><Link href={`/biotipi/${y.biotipo}/${categoria}`}>{PER[y.biotipo].replace(/^./, (c) => c.toUpperCase())}</Link></li>)}</ul>
+        </nav>
       )}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
         '@context': 'https://schema.org', '@type': 'ItemList', name: x.titolo, numberOfItems: x.prodotti.length,

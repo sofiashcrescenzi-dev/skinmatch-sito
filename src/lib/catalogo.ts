@@ -86,7 +86,7 @@ export function prodottiPer(b: ConBisogni, quanti = 6): Prodotto[] {
     // comune, oppure l'indicazione del produttore (+3 nel punteggio); se no un tonico anticaduta finiva fra i prodotti
     // per le placche del cuoio capelluto
     .filter((x) => (delicato ? voto(x.p, b) >= 1 || delicatoPer(x.p, b.id!)! >= 4 : x.v >= 2))
-    .sort((a, b2) => b2.v - a.v || a.p.price - b2.p.price)
+    .sort((a, b2) => b2.v - a.v || (b2.p.scheda?.valore || 0) - (a.p.scheda?.valore || 0) || a.p.price - b2.p.price)
     .filter((x) => (per[x.p.category] = (per[x.p.category] || 0) + 1) <= 2)
     .slice(0, quanti)
     .map((x) => x.p);
@@ -103,7 +103,8 @@ export function prodottiPerCategoria(b: ConBisogni, categoria: string, quanti = 
     .filter((p) => (delicato ? delicatoPer(p, b.id!) !== undefined : !(b.bisogni.pelle?.includes('sensibile') && p.sensitiveSafe === false)))
     .map((p) => ({ p, v: voto(p, b) + (delicato ? delicatoPer(p, b.id!)! : 0) }))
     .filter((x) => (delicato ? voto(x.p, b) >= 1 || delicatoPer(x.p, b.id!)! >= 4 : x.v >= 2))
-    .sort((a, b2) => b2.v - a.v || a.p.price - b2.p.price)
+    // a parità di adattezza prima la formula più completa, non il meno caro (24/12/2026; dal 23/12 il PO: «al centro la qualità degli attivi»)
+    .sort((a, b2) => b2.v - a.v || (b2.p.scheda?.valore || 0) - (a.p.scheda?.valore || 0) || a.p.price - b2.p.price)
     .slice(0, quanti)
     .map((x) => x.p);
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { CATALOGO, ATTIVI, conAttivo } from '@/lib/dati';
 import IconaAttivo from '@/components/IconaAttivo';
 
@@ -48,11 +49,9 @@ const areaDi = (categoria: string): Area | '' => AREE.find(([, , cc]) => cc.incl
 // viso, detergente, siero, integratori, capelli etc. Poi si attivano i filtri sotto. da aggiungere quello sul prezzo»).
 // Le tipologie sono le categorie del catalogo con un nome corto e la loro icona; i filtri compaiono solo dopo, come
 // pillole che aprono il loro pannello uno alla volta (al telefono stanno in una riga che scorre, come le tipologie).
-const TIPOLOGIE: Record<string, [string, Parameters<typeof Icona>[0]['nome']]> = {
-  detergenti: ['Detergenti', 'goccia'], sieri: ['Sieri', 'siero'], creme: ['Creme viso', 'crema'], solari: ['Solari', 'sole'],
-  attivi: ['Retinolo e acidi', 'laboratorio'], maschere: ['Maschere', 'tubo'], occhi: ['Contorno occhi', 'occhio'],
-  cerotti: ['Cerotti brufoli', 'cerotto'], barba: ['Barba', 'barba'], shampoo: ['Shampoo', 'flacone'],
-  capelli: ['Trattamenti capelli', 'capelli'], integratori: ['Integratori', 'capsula'],
+const TIPOLOGIE: Record<string, string> = {
+  detergenti: 'Detergenti', sieri: 'Sieri', creme: 'Creme viso', solari: 'Solari', attivi: 'Retinolo e acidi', maschere: 'Maschere',
+  occhi: 'Contorno occhi', cerotti: 'Cerotti brufoli', barba: 'Barba', shampoo: 'Shampoo', capelli: 'Trattamenti capelli', integratori: 'Integratori',
 };
 const ORDINE_TIPOLOGIE = AREE.flatMap(([, , cc]) => cc);
 const PELLI: [string, string][] = [['secca', 'Secca'], ['grassa', 'Grassa'], ['mista', 'Mista'], ['normale', 'Normale'], ['sensibile', 'Sensibile']];
@@ -92,7 +91,7 @@ const BISOGNO = new Map(Object.values(PER_COSA).flat().map((x) => [x[0], x]));
 const TIPI = ['farmacia', 'medicale', 'alta-cosmesi', 'salone', 'k-beauty', 'j-beauty', 'naturali', 'attivi-essenziali', 'qualita-prezzo', 'vegani'];
 const NOME_CORTO: Record<string, string> = { 'qualita-prezzo': 'Qualità/prezzo', medicale: 'Medicale', farmacia: 'Da farmacia', gravidanza: 'In gravidanza' };
 type Filtri = { area: Area | ''; categoria: string; tag: string[]; senza: string[]; attivo: string; pelle: string; problema: string; marca: string; q: string; ordina: string; pmin: number | null; pmax: number | null };
-type Pannello = '' | 'prezzo' | 'cosa' | 'pelle' | 'attivo' | 'marca' | 'senza' | 'tipo';
+type Pannello = '' | 'cerca' | 'prezzo' | 'cosa' | 'pelle' | 'attivo' | 'marca' | 'senza' | 'tipo';
 const VUOTE = new Set('a ad al alla allo ai agli con col da dal dalla dei del della delle di e ed gli i il in la le lo l per su un una uno che mi serve cerco vorrei qualcosa'.split(' '));
 const norma = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 // il prezzo nell'indirizzo: ?prezzo=10-30, ?prezzo=-25 (fino a), ?prezzo=40- (da)
@@ -212,7 +211,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
   const conPrezzo = f.pmin != null || f.pmax != null;
   const attivi = f.tag.length + f.senza.length + [f.attivo, f.pelle, f.problema, f.marca, f.q].filter(Boolean).length + (conPrezzo ? 1 : 0) - (t0 ? 1 : 0) + ((f.categoria || f.area) && !c0 ? 1 : 0);
   // i filtri si attivano dopo la tipologia (sulle pagine di una categoria la tipologia c'è già)
-  const conFiltri = !!(c0 || f.categoria || area);
+  const conFiltri = !!(c0 || t0 || f.categoria || area);
 
   // scegliere la tipologia toglie i filtri che lì non hanno senso; il prezzo riparte, perché ogni tipologia ha i suoi
   const scegliTipologia = (c: string) => {
@@ -240,17 +239,21 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
   const tipiScelti = f.tag.filter((t) => t !== t0 && TIPI.includes(t));
   const senzaScelti = f.senza.length + (f.tag.includes('gravidanza') && t0 !== 'gravidanza' ? 1 : 0);
   const perCosa = area ? PER_COSA[area].map(([v, n, fn]) => [v, n, conta('problema', fn)] as const).filter(([v, , c]) => c || v === f.problema) : [];
+  // ⚠️ L'ORDINE DELLE PILLOLE (24/12/2026, restyling 2027): prima per cosa, pelle e attivo, il prezzo dopo (dal 23/12 al centro
+  // c'è la qualità dell'attivo). Sulle pagine di una categoria la ricerca è l'ultima pillola: sopra ci sta il contesto.
+  const testoPrezzo = f.pmin != null && f.pmax != null ? `${eur(f.pmin).replace(' €', '')}–${eur(f.pmax)}` : f.pmin != null ? `Da ${eur(f.pmin)}` : f.pmax != null ? `Fino a ${eur(f.pmax)}` : null;
   const pillole: [Pannello, string, string | null, boolean][] = [
-    ['prezzo', 'Prezzo', f.pmin != null && f.pmax != null ? `${eur(f.pmin).replace(' €', '')}–${eur(f.pmax)}` : f.pmin != null ? `Da ${eur(f.pmin)}` : f.pmax != null ? `Fino a ${eur(f.pmax)}` : null, true],
     ['cosa', 'Per cosa', pro ? pro[1] : null, perCosa.length > 0],
     ['pelle', 'La tua pelle', f.pelle ? `Pelle ${(PELLI.find(([v]) => v === f.pelle)?.[1] || f.pelle).toLowerCase()}` : null, area === 'viso'],
     ['attivo', 'Attivo', att ? att.nome.split(' (')[0] : null, area !== 'integratori'],
     ['marca', 'Marca', f.marca || null, true],
     ['senza', 'Senza', senzaScelti ? `Senza · ${senzaScelti}` : null, area !== 'integratori'],
     ['tipo', 'Tipo di marca', tipiScelti.length === 1 ? NOME_CORTO[tipiScelti[0]] || CATALOGO.tag.find((x) => x.id === tipiScelti[0])?.nome || null : tipiScelti.length ? `Tipo · ${tipiScelti.length}` : null, true],
+    ['prezzo', 'Prezzo', testoPrezzo, true],
+    ['cerca', 'Cerca', f.q ? `«${f.q}»` : null, !!(c0 || t0)],
   ];
   const azzera: Record<Exclude<Pannello, ''>, Partial<Filtri>> = {
-    prezzo: { pmin: null, pmax: null }, cosa: { problema: '' }, pelle: { pelle: '' }, attivo: { attivo: '' }, marca: { marca: '' },
+    cerca: { q: '' }, prezzo: { pmin: null, pmax: null }, cosa: { problema: '' }, pelle: { pelle: '' }, attivo: { attivo: '' }, marca: { marca: '' },
     senza: { senza: [], tag: f.tag.filter((t) => t !== 'gravidanza' || t === t0) }, tipo: { tag: f.tag.filter((t) => t === t0 || !TIPI.includes(t)) },
   };
   const scelti: [string, () => void][] = [
@@ -258,13 +261,20 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
     ...(f.pelle ? [[`Pelle ${(PELLI.find(([v]) => v === f.pelle)?.[1] || f.pelle).toLowerCase()}`, () => cambia({ pelle: '' })] as [string, () => void]] : []),
     ...(att ? [[att.nome, () => cambia({ attivo: '' })] as [string, () => void]] : []),
     ...(f.marca ? [[f.marca, () => cambia({ marca: '' })] as [string, () => void]] : []),
-    ...(conPrezzo ? [[pillole[0][2]!, () => cambia({ pmin: null, pmax: null })] as [string, () => void]] : []),
+    ...(conPrezzo ? [[testoPrezzo!, () => cambia({ pmin: null, pmax: null })] as [string, () => void]] : []),
     ...f.senza.map((x) => [SENZA.find(([k]) => k === x)?.[1] || x, () => cambia({ senza: f.senza.filter((y) => y !== x) })] as [string, () => void]),
     ...f.tag.filter((t) => t !== t0).map((t) => [NOME_CORTO[t] || CATALOGO.tag.find((x) => x.id === t)?.nome || t, () => cambia({ tag: f.tag.filter((y) => y !== t) })] as [string, () => void]),
   ];
 
+  const campoCerca = (
+    <label className="campo-filtro cerca-filtro cerca-catalogo"><span className="vh">Cerca</span>
+      <input type="search" value={f.q} onChange={(e) => cambia({ q: e.target.value })} placeholder="Marca, prodotto o attivo" />
+    </label>
+  );
   const pannello = () => {
     switch (aperto) {
+      case 'cerca':
+        return campoCerca;
       case 'prezzo':
         return <FiltroPrezzo prezzi={tranne('prezzo').map((p) => p.price)} min={f.pmin} max={f.pmax} onCambia={(pmin, pmax) => cambia({ pmin, pmax })} />;
       case 'cosa':
@@ -319,17 +329,15 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
   const pillolaAperta = pillole.find(([k, , , si]) => k === aperto && si);
 
   return (
-    <div className="pila" style={{ ['--gap' as string]: '18px' }}>
-      <div className="pila" style={{ ['--gap' as string]: '14px' }}>
-        <label className="campo-filtro cerca-filtro cerca-catalogo"><span className="vh">Cerca</span>
-          <input type="search" value={f.q} onChange={(e) => cambia({ q: e.target.value })} placeholder="Marca, prodotto o attivo" />
-        </label>
+    <div className="cat">
+      <div className="cat-testa">
+        {!c0 && !t0 && campoCerca}
         {!c0 && (
-          <div className="pila" style={{ ['--gap' as string]: '8px' }}>
-            <span className="passo-filtri" id="titolo-tipologia">Cosa cerchi</span>
+          <div>
+            <span className="vh" id="titolo-tipologia">Cosa cerchi</span>
             <div ref={rigaTipologie} className="tipologie scorri-x" role="group" aria-labelledby="titolo-tipologia">
               <button type="button" className="tipologia" aria-pressed={!f.categoria && !area} onClick={() => scegliTipologia('')}>
-                <Icona nome="ingredienti" size={20} /><span className="nome">Tutto</span><span className="conta">{tranne('categoria', 'prezzo').length}</span>
+                <span className="nome">Tutto</span>
               </button>
               {ORDINE_TIPOLOGIE.map((id) => {
                 const c = CATALOGO.categorie.find((x) => x.id === id);
@@ -337,7 +345,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
                 if (!c || !TIPOLOGIE[id] || !(n || f.categoria === id)) return null;
                 return (
                   <button key={id} type="button" className="tipologia" aria-pressed={f.categoria === id} title={c.nome} onClick={() => scegliTipologia(f.categoria === id ? '' : id)}>
-                    <Icona nome={TIPOLOGIE[id][1]} size={20} /><span className="nome">{TIPOLOGIE[id][0]}</span><span className="conta">{n}</span>
+                    <span className="nome">{TIPOLOGIE[id]}</span><span className="vh"> ({n})</span>
                   </button>
                 );
               })}
@@ -345,8 +353,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
           </div>
         )}
         {conFiltri ? (
-          <div className="pila" style={{ ['--gap' as string]: '10px' }}>
-            {!c0 && <span className="passo-filtri">Filtra</span>}
+          <div className="cat-filtri">
             <div className="pillole scorri-x" role="group" aria-label="Filtri">
               {pillole.filter(([, , , si]) => si).map(([k, nome, val]) => (
                 <button key={k} type="button" className={`pillola${val ? ' pieno' : ''}`} aria-expanded={aperto === k} aria-controls="pannello-filtri" onClick={() => setAperto(aperto === k ? '' : k)}>
@@ -371,13 +378,12 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
                 {scelti.map(([n, togli]) => <button key={n} type="button" className="chip" aria-pressed onClick={togli}>{n} <span aria-hidden="true">×</span><span className="vh"> (togli)</span></button>)}
               </div>
             )}
-            <p className="piccolo suggerimento-filtri"><Icona nome="filtri" size={16} />Scegli una tipologia: poi filtri per prezzo, pelle, attivo e marca.</p>
           </>
         )}
         <div className="riga-conta">
           <span className="piccolo" role="status">{lista.length} prodotti{f.ordina === 'scelti' && !Object.keys(clic).length ? ' · i clic si contano da pochi giorni: per ora l’ordine segue gli attivi' : ''}</span>
           {attivi > 0 && <button type="button" className="link-btn" onClick={() => { cambia({ ...VUOTI, area: areaDi(c0), categoria: c0, tag: t0 ? [t0] : [], ordina: f.ordina }); setAperto(''); }}>Togli i filtri</button>}
-          <label className="ordina-compatto"><Icona nome="ordina" size={16} /><span className="vh">Ordina</span>
+          <label className="ordina-compatto"><span className="vh">Ordina</span>
             <select value={f.ordina} onChange={(e) => cambia({ ordina: e.target.value })}>
               {ORDINI.map(([v, n]) => <option key={v} value={v}>{n}</option>)}
             </select>
@@ -387,7 +393,9 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
           <p className="piccolo attivo-nota"><IconaAttivo id={att.id} size={20} tondo /><b>{att.nome}</b>: {att.cosa} {att.attenzione}</p>
         )}
       </div>
-      <div className="griglia" style={{ ['--min' as string]: '300px' }}>
+      {/* scelta una tipologia, due righe su che cosa è e il collegamento alla sua pagina, col contesto intero */}
+      {cat && !c0 && <p className="cat-contesto">{cat.descrizione} <Link href={`/catalogo/${cat.id}`} className="link">Come si sceglie</Link></p>}
+      <div className="griglia">
         {lista.slice(0, quanti).map((p) => <SchedaProdotto key={p.id} p={p} da={c0 || t0 ? `catalogo-${c0 || t0}` : 'catalogo'} />)}
       </div>
       {lista.length > quanti && <button type="button" className="bottone secondario" style={{ justifySelf: 'center' }} onClick={() => setQuanti(quanti + PASSO)}>Mostra altri {Math.min(PASSO, lista.length - quanti)}</button>}

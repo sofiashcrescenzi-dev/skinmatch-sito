@@ -1,0 +1,1330 @@
+{
+ "_nota": "DA APPROVARE. I testi di apertura di categorie e selezioni («voci») e gli attivi per esteso («attivi»). Una voce con \"bozza\": true NON va online: la pagina mostra solo testi già pubblicati (descrizione della categoria, attivi.json, biotipi.json, Rivista). Quando Sofia l’ha riletta si toglie \"bozza\" e la voce compare. \"fonte\" dice da dove viene il testo. Le bozze si vedono in anteprima con NEXT_PUBLIC_BOZZE=1. Niente prezzo né convenienza; in gravidanza e allattamento «niente retinoidi».",
+ "voci": {
+  "detergenti": {
+   "bozza": true,
+   "scegli": "Lava il viso, asciugalo e aspetta dieci minuti senza metterci niente. Se tira, il detergente toglie troppo. Resta sulla pelle trenta secondi: conta soprattutto che non irriti.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "gel o schiuma, a pH basso"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "crema o emulsione, lava senza schiuma"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "senza profumo, con glicerina o pantenolo"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "ceramidi",
+     "dice": "per non lasciare la pelle tesa"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "calma, e serve se la pelle reagisce"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "per la pelle grassa, accanto al trattamento"
+    }
+   ],
+   "leggi": [
+    "detergente-viso-come-scegliere",
+    "ordine-prodotti-skincare"
+   ],
+   "fonte": "Rivista: detergente-viso-come-scegliere"
+  },
+  "sieri": {
+   "bozza": true,
+   "scegli": "Il siero si sceglie per quello che vuoi ottenere; il tipo di pelle decide quanto può essere forte. Uno solo, per un obiettivo solo, e da quattro a otto settimane prima di giudicarlo.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "niacinamide, a volte con zinco"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "acido ialuronico e ceramidi"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "centella e pantenolo, senza acidi"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie, la mattina"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e segni dei brufoli"
+    },
+    {
+     "attivo": "peptidi",
+     "dice": "segni del tempo, con poca irritazione"
+    }
+   ],
+   "leggi": [
+    "siero-viso-quale-scegliere",
+    "attivi-insieme"
+   ],
+   "fonte": "Rivista: siero-viso-quale-scegliere; src/data/attivi.json"
+  },
+  "creme": {
+   "bozza": true,
+   "scegli": "Leggi l’etichetta dall’alto: le prime cinque o sei voci sono quasi tutta la crema. La texture si sceglie sul sebo, e un elenco corto è più facile da capire se qualcosa ti dà fastidio.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "gel o fluida, con niacinamide"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "più ricca, con ceramidi e karité"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "poche voci, senza profumo"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua, e la pelle tira meno"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "calma la pelle irritata"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci",
+    "ceramidi"
+   ],
+   "fonte": "Rivista: crema-pelle-sensibile-inci, ceramidi, ordine-prodotti-skincare"
+  },
+  "solari": {
+   "bozza": true,
+   "scegli": "Si mette per ultima, ogni mattina, anche d’inverno e in città. Conta la quantità: circa due dita di prodotto per viso e collo. All’aperto si rimette durante la giornata.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "un fluido leggero o un gel"
+    },
+    {
+     "biotipo": "macchie",
+     "nome": "Con macchie",
+     "dice": "ogni giorno: senza, le macchie tornano"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "senza profumo, spesso con filtri minerali"
+    }
+   ],
+   "attiviTitolo": "Le parole che contano",
+   "attivi": [
+    {
+     "termine": "spf",
+     "nome": "SPF",
+     "dice": "quanto protegge dai raggi UVB"
+    },
+    {
+     "termine": "uva",
+     "nome": "UVA",
+     "dice": "i raggi di macchie e segni del tempo"
+    },
+    {
+     "termine": "filtri-minerali",
+     "nome": "Filtri minerali",
+     "dice": "possono lasciare un velo bianco"
+    }
+   ],
+   "leggi": [
+    "fototipi-pelle-sole-protezione-solare",
+    "macchie-scure-viso"
+   ],
+   "fonte": "Rivista: fototipi-pelle-sole-protezione-solare, ordine-prodotti-skincare; glossario"
+  },
+  "attivi": {
+   "bozza": true,
+   "scegli": "Sono i prodotti che irritano di più: si parte dal basso, due sere a settimana. Retinoidi e acidi non la stessa sera, e la mattina il solare. In gravidanza, se la cerchi o se allatti: niente retinoidi.",
+   "pelli": [
+    {
+     "biotipo": "imperfezioni",
+     "nome": "Con punti neri",
+     "dice": "acido salicilico, due o tre sere"
+    },
+    {
+     "biotipo": "matura",
+     "nome": "Con rughe",
+     "dice": "retinoidi, introdotti piano"
+    },
+    {
+     "biotipo": "macchie",
+     "nome": "Con macchie",
+     "dice": "acidi esfolianti, e sempre il solare"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "retinoidi",
+     "dice": "rughe sottili, grana e segni"
+    },
+    {
+     "attivo": "aha-pha",
+     "dice": "la superficie: pelle spenta o ispessita"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "entra nei pori e li libera"
+    }
+   ],
+   "leggi": [
+    "retinolo-come-iniziare",
+    "acidi-esfolianti-aha-pha"
+   ],
+   "fonte": "Rivista: retinolo-come-iniziare, attivi-insieme; src/data/attivi.json"
+  },
+  "maschere": {
+   "bozza": true,
+   "scegli": "Si usa una o due volte a settimana, sulla pelle pulita, per il tempo scritto sulla confezione. Scegli quella che fa una cosa sola: togliere sebo, oppure dare acqua. Dopo, la crema si mette comunque.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "all’argilla, anche solo sulla zona T"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "idratante, o da tenere la notte"
+    },
+    {
+     "biotipo": "normale-disidratata",
+     "nome": "Disidratata",
+     "dice": "acido ialuronico e pantenolo"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua in superficie"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "regola il sebo"
+    },
+    {
+     "attivo": "centella",
+     "dice": "calma i rossori"
+    }
+   ],
+   "leggi": [
+    "routine-pelle-mista",
+    "pelle-grassa-disidratata"
+   ],
+   "fonte": "src/data/catalogo.json (descrizione), src/data/attivi.json; nuovo: «scegli quella che fa una cosa sola»"
+  },
+  "occhi": {
+   "bozza": true,
+   "scegli": "Ne basta poco, picchiettato sull’osso intorno all’occhio, prima della crema. Se le palpebre si arrossano o prudono, smetti: lì la pelle è sottile e reagisce prima che altrove.",
+   "pelli": [
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "una crema, con ceramidi"
+    },
+    {
+     "biotipo": "normale-disidratata",
+     "nome": "Disidratata",
+     "dice": "acido ialuronico, sulla pelle umida"
+    },
+    {
+     "biotipo": "matura",
+     "nome": "Con rughe",
+     "dice": "peptidi, ogni giorno per settimane"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "peptidi",
+     "dice": "segni sottili, con poca irritazione"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "le linee che vengono dalla pelle asciutta"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "rinforza la barriera"
+    }
+   ],
+   "leggi": [
+    "contorno-occhi-vitamina-k-macchie-brufoli",
+    "peptidi-viso"
+   ],
+   "fonte": "Rivista: ordine-prodotti-skincare, contorno-occhi-vitamina-k-macchie-brufoli; src/data/attivi.json; nuovo: la frase sulle palpebre"
+  },
+  "cerotti": {
+   "bozza": true,
+   "scegli": "Si mette sul brufolo pulito e asciutto, la notte o di giorno sotto il trucco. Assorbe, e ti aiuta a non toccarlo. Se i brufoli sono profondi, dolorosi o tanti, parlane con un dermatologo.",
+   "pelli": [
+    {
+     "biotipo": "imperfezioni",
+     "nome": "Qualche brufolo",
+     "dice": "un cerotto semplice, idrocolloidale"
+    },
+    {
+     "biotipo": "acneica",
+     "nome": "Tendenza acneica",
+     "dice": "aiuta, ma la routine conta di più"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "prima una notte di prova"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "salicilico",
+     "dice": "in alcuni cerotti, per liberare il poro"
+    },
+    {
+     "attivo": "centella",
+     "dice": "calma il rossore intorno"
+    }
+   ],
+   "leggi": [
+    "brufoli-mento-fronte",
+    "punti-neri-come-toglierli"
+   ],
+   "fonte": "src/data/catalogo.json (descrizione), Rivista: brufoli-mento-fronte; nuovo: le tre righe per pelle"
+  },
+  "shampoo": {
+   "bozza": true,
+   "scegli": "Si sceglie sulla cute, non sulle lunghezze. Massaggialo alla radice; se è un trattamento, lascialo agire qualche minuto prima di sciacquare. Il balsamo va solo sulle lunghezze.",
+   "pelliTitolo": "Per quale cute",
+   "pelli": [
+    {
+     "biotipo": "cute-grassa",
+     "nome": "Grassa",
+     "dice": "regola il sebo senza sgrassare troppo"
+    },
+    {
+     "biotipo": "secco-desquamante",
+     "nome": "Forfora secca",
+     "dice": "toglie le scaglie, delicato"
+    },
+    {
+     "biotipo": "seborroico",
+     "nome": "Forfora grassa",
+     "dice": "con un attivo come il piroctone"
+    }
+   ],
+   "attivi": [
+    {
+     "termine": "piroctone",
+     "nome": "Piroctone olamina",
+     "dice": "riduce il fungo della forfora"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "stacca le scaglie"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "per una cute che tira"
+    }
+   ],
+   "leggi": [
+    "forfora-secca-o-grassa",
+    "caduta-capelli-autunno"
+   ],
+   "fonte": "Rivista: forfora-secca-o-grassa; glossario"
+  },
+  "capelli": {
+   "bozza": true,
+   "scegli": "Le lozioni vanno sulla cute, ogni giorno per qualche settimana; le maschere sulle lunghezze. Nessun cosmetico fa ricrescere i capelli: se la caduta dura più di tre mesi, vai da un dermatologo.",
+   "pelliTitolo": "Per quale problema",
+   "pelli": [
+    {
+     "biotipo": "caduta-reattiva",
+     "nome": "Caduta di stagione",
+     "dice": "una lozione senza risciacquo"
+    },
+    {
+     "biotipo": "capelli-secchi",
+     "nome": "Lunghezze secche",
+     "dice": "una maschera, lontano dalla cute"
+    },
+    {
+     "biotipo": "capelli-trattati",
+     "nome": "Colorati o trattati",
+     "dice": "per le lunghezze, dopo ogni lavaggio"
+    }
+   ],
+   "attivi": [
+    {
+     "termine": "biotina",
+     "nome": "Biotina",
+     "dice": "una vitamina di capelli e unghie"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "per lunghezze e cute secche"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "per i capelli rovinati"
+    }
+   ],
+   "leggi": [
+    "caduta-capelli-autunno",
+    "capelli-integratori-esami"
+   ],
+   "fonte": "Rivista: caduta-capelli-autunno; glossario; nuovo: «per i capelli rovinati»"
+  },
+  "barba": {
+   "bozza": true,
+   "scegli": "Prima acqua tiepida per un minuto, poi gel o schiuma. Ti radi nel verso del pelo, con una lama affilata. Dopo, una crema o un balsamo: i dopobarba con tanto alcol bruciano e seccano.",
+   "pelli": [
+    {
+     "biotipo": "reattiva",
+     "nome": "Brucia dopo la lama",
+     "dice": "un balsamo, senza alcol"
+    },
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "un detergente per il viso, non il sapone"
+    },
+    {
+     "termine": "pseudofollicolite",
+     "nome": "Peli incarniti",
+     "dice": "un esfoliante leggero, a sere alterne"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "pantenolo",
+     "dice": "calma dopo la rasatura"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "per i peli incarniti"
+    }
+   ],
+   "leggi": [
+    "skincare-uomo"
+   ],
+   "fonte": "Rivista: skincare-uomo"
+  },
+  "integratori": {
+   "bozza": true,
+   "scegli": "Parti da quello che mangi e da quello che senti. Un integratore serve quando qualcosa manca: per ferro e vitamina D lo dicono le analisi. In gravidanza, o se prendi farmaci, chiedi prima al medico.",
+   "pelliTitolo": "Per che cosa",
+   "pelli": [
+    {
+     "biotipo": "sostegno-capelli",
+     "nome": "Capelli",
+     "dice": "zinco, selenio, biotina"
+    },
+    {
+     "biotipo": "energia",
+     "nome": "Stanchezza",
+     "dice": "magnesio e vitamine del gruppo B"
+    },
+    {
+     "biotipo": "unghie-fragili",
+     "nome": "Unghie",
+     "dice": "zinco e selenio"
+    }
+   ],
+   "attiviTitolo": "Le sostanze che contano",
+   "attivi": [
+    {
+     "termine": "biotina",
+     "nome": "Biotina",
+     "dice": "può falsare alcune analisi: dillo al medico"
+    },
+    {
+     "termine": "vitamina-d",
+     "nome": "Vitamina D",
+     "dice": "quanta, lo dicono le analisi"
+    },
+    {
+     "termine": "ferro",
+     "nome": "Ferro",
+     "dice": "si misura prima di integrare"
+    }
+   ],
+   "leggi": [
+    "integratori-capelli-studi-2026",
+    "unghie-che-si-sfaldano"
+   ],
+   "fonte": "Glossario; src/lib/integratori.ts; Rivista: integratori-capelli-studi-2026"
+  },
+  "medicale": {
+   "bozza": true,
+   "scegli": "Qui la percentuale di solito è scritta, e le formule sono spesso più forti. Guarda la forza nella scheda: se non hai mai usato attivi, parti dal grado più basso e da uno per volta.",
+   "pelli": [
+    {
+     "biotipo": "macchie",
+     "nome": "Con macchie",
+     "dice": "vitamina C, tranexamico"
+    },
+    {
+     "biotipo": "matura",
+     "nome": "Con rughe",
+     "dice": "retinoidi e peptidi"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca e ruvida",
+     "dice": "urea"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie, la mattina"
+    },
+    {
+     "attivo": "retinoidi",
+     "dice": "rughe sottili; mai in gravidanza o allattamento"
+    },
+    {
+     "attivo": "peptidi",
+     "dice": "segni del tempo, più delicati"
+    }
+   ],
+   "leggi": [
+    "attivi-insieme",
+    "niacinamide-percentuale"
+   ],
+   "fonte": "Rivista: attivi-insieme; src/data/attivi.json"
+  },
+  "alta-cosmesi": {
+   "bozza": true,
+   "scegli": "Qui contano anche la texture e il profumo. Il profumo però è la prima causa di allergia da cosmetico: se la tua pelle reagisce, guarda nella scheda se c’è prima di scegliere.",
+   "pelli": [
+    {
+     "biotipo": "matura",
+     "nome": "Con rughe",
+     "dice": "peptidi, creme ricche"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "ceramidi e burri vegetali"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "solo formule senza profumo"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "peptidi",
+     "dice": "compattezza e segni del tempo"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci",
+    "peptidi-viso"
+   ],
+   "fonte": "Rivista: crema-pelle-sensibile-inci; src/data/attivi.json"
+  },
+  "qualita-prezzo": {
+   "bozza": true,
+   "intro": "Formule semplici, con attivi conosciuti e un elenco degli ingredienti corto.",
+   "scegli": "Guarda quale attivo c’è e se la percentuale è scritta. Per cominciare bastano un detergente, una crema e una protezione solare: il siero viene dopo, quando hai un obiettivo preciso.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "niacinamide, texture leggere"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "ceramidi e acido ialuronico"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "pantenolo e centella"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e rossori"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    }
+   ],
+   "leggi": [
+    "ordine-prodotti-skincare",
+    "che-tipo-di-pelle-ho"
+   ],
+   "fonte": "Rivista: ordine-prodotti-skincare; src/data/attivi.json"
+  },
+  "attivi-essenziali": {
+   "bozza": true,
+   "intro": "Formule semplici con un attivo solo, e la sua percentuale scritta in etichetta.",
+   "scegli": "Scegli un attivo per il tuo obiettivo e aspetta due o tre settimane prima di aggiungerne un altro: se qualcosa irrita, sai che cosa è stato. Due sieri con la stessa funzione irritano di più.",
+   "pelli": [
+    {
+     "biotipo": "imperfezioni",
+     "nome": "Con punti neri",
+     "dice": "acido salicilico"
+    },
+    {
+     "biotipo": "macchie",
+     "nome": "Con macchie",
+     "dice": "niacinamide, vitamina C"
+    },
+    {
+     "biotipo": "normale-disidratata",
+     "nome": "Disidratata",
+     "dice": "acido ialuronico"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "fra il 2 e il 5% negli studi"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "entra nei pori e li libera"
+    },
+    {
+     "attivo": "retinoidi",
+     "dice": "la sera; mai in gravidanza o allattamento"
+    }
+   ],
+   "leggi": [
+    "attivi-insieme",
+    "niacinamide-percentuale"
+   ],
+   "fonte": "Rivista: attivi-insieme, niacinamide-percentuale"
+  },
+  "k-beauty": {
+   "bozza": true,
+   "scegli": "Si va dal più leggero al più ricco, a strati sottili. Non servono dieci passaggi: per cominciare bastano detergente, crema e protezione solare. Se la pelle reagisce, controlla gli oli essenziali.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "gel e fluidi, con niacinamide"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "centella e pantenolo"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "ceramidi, una crema più ricca"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "centella",
+     "dice": "calma i rossori"
+    },
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e macchie"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "acqua, a strati leggeri"
+    }
+   ],
+   "leggi": [
+    "centella-asiatica",
+    "spicole-pdrn"
+   ],
+   "fonte": "Glossario (K-beauty); Rivista: ordine-prodotti-skincare, centella-asiatica"
+  },
+  "j-beauty": {
+   "bozza": true,
+   "scegli": "Il centro è l’acqua: una detersione che non fa tirare e un idratante leggero sulla pelle ancora umida. Sopra l’acido ialuronico ci va sempre una crema, se no in aria secca può tirare.",
+   "pelli": [
+    {
+     "biotipo": "normale-disidratata",
+     "nome": "Disidratata",
+     "dice": "acido ialuronico, poi la crema"
+    },
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "ceramidi"
+    },
+    {
+     "biotipo": "macchie",
+     "nome": "Con macchie",
+     "dice": "vitamina C, e il solare"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua in superficie"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "riparano la barriera"
+    },
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie"
+    }
+   ],
+   "leggi": [
+    "acido-ialuronico-viso",
+    "ordine-prodotti-skincare"
+   ],
+   "fonte": "src/data/attivi.json; Rivista: acido-ialuronico-viso"
+  },
+  "farmacia": {
+   "bozza": true,
+   "scegli": "«Dermatologicamente testato» da solo non garantisce niente: conta che cosa c’è dentro, e lo trovi nella scheda. Se hai una diagnosi, questi prodotti accompagnano la terapia, non la sostituiscono.",
+   "pelli": [
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "poche voci, senza profumo"
+    },
+    {
+     "biotipo": "acneica",
+     "nome": "Tendenza acneica",
+     "dice": "salicilico, niacinamide, zinco"
+    },
+    {
+     "biotipo": "atopica",
+     "nome": "Dermatite atopica",
+     "dice": "ceramidi, accanto alla terapia"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, rossori e barriera"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "punti neri e brufoli"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "la pelle che tira o reagisce"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci",
+    "acido-salicilico"
+   ],
+   "fonte": "Rivista: crema-pelle-sensibile-inci; src/data/attivi.json"
+  },
+  "gravidanza": {
+   "bozza": true,
+   "scegli": "In gravidanza, se la cerchi o se allatti: niente retinoidi. Porta l’elenco di quello che usi al ginecologo, anche delle creme. Un prodotto alla volta, e la protezione solare ogni mattina.",
+   "attiviTitolo": "Che cosa controllare",
+   "attivi": [
+    {
+     "attivo": "retinoidi",
+     "dice": "da evitare: retinolo, retinale e simili"
+    },
+    {
+     "attivo": "salicilico",
+     "dice": "da lasciare sulla pelle: chiedi al medico"
+    },
+    {
+     "attivo": "azelaico",
+     "dice": "fra i più usati: chiedi conferma"
+    }
+   ],
+   "leggi": [
+    "attivi-insieme"
+   ],
+   "fonte": "src/data/attivi.json; Rivista: attivi-insieme, retinolo-come-iniziare; nuovo: «porta l’elenco al ginecologo»"
+  },
+  "vegani": {
+   "bozza": true,
+   "scegli": "«Vegano» dice da dove vengono gli ingredienti, non se la formula è adatta a te. Guarda comunque l’attivo, la forza e se c’è profumo, come per ogni altro prodotto.",
+   "pelli": [
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "niacinamide"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "formule corte, senza oli essenziali"
+    },
+    {
+     "biotipo": "vegana",
+     "nome": "Se mangi vegano",
+     "dice": "la vitamina B12 va integrata"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "niacinamide",
+     "dice": "sebo, pori e rossori"
+    },
+    {
+     "attivo": "zinco",
+     "dice": "regola il sebo"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci"
+   ],
+   "fonte": "Glossario (vitamina B12); src/data/attivi.json; nuovo: la prima frase"
+  },
+  "salone": {
+   "bozza": true,
+   "scegli": "Lavorano sulle lunghezze rovinate da colore, piastra o decolorazione: si mettono lì, lontano dalla cute. Se il problema è la cute, che prude, si unge o si squama, si parte dallo shampoo.",
+   "pelliTitolo": "Per quali capelli",
+   "pelli": [
+    {
+     "biotipo": "capelli-trattati",
+     "nome": "Colorati o trattati",
+     "dice": "dopo ogni lavaggio, sulle lunghezze"
+    },
+    {
+     "biotipo": "capelli-secchi",
+     "nome": "Secchi",
+     "dice": "una maschera a settimana"
+    },
+    {
+     "biotipo": "diradamento",
+     "nome": "Sottili",
+     "dice": "prodotti leggeri; il medico, se si diradano"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "pantenolo",
+     "dice": "per lunghezze secche"
+    },
+    {
+     "attivo": "ceramidi",
+     "dice": "per i capelli rovinati"
+    },
+    {
+     "termine": "termoprotettore",
+     "nome": "Termoprotettore",
+     "dice": "prima di phon e piastra"
+    }
+   ],
+   "leggi": [
+    "acido-gliossilico-lisciature-capelli",
+    "forfora-secca-o-grassa"
+   ],
+   "fonte": "src/data/biotipi.json (capelli-trattati); glossario; nuovo: le tre righe"
+  },
+  "naturali": {
+   "bozza": true,
+   "scegli": "«Naturale» non vuol dire per forza delicato: gli oli essenziali, come lavanda, agrumi e menta, profumano ma possono irritare. Se la pelle reagisce, provalo prima su un punto piccolo.",
+   "pelli": [
+    {
+     "biotipo": "secca",
+     "nome": "Secca",
+     "dice": "oli e burri vegetali"
+    },
+    {
+     "biotipo": "seborroica-idratata",
+     "nome": "Grassa",
+     "dice": "texture leggere, pochi oli"
+    },
+    {
+     "biotipo": "reattiva",
+     "nome": "Sensibile",
+     "dice": "senza oli essenziali"
+    }
+   ],
+   "attivi": [
+    {
+     "attivo": "vitamina-c",
+     "dice": "luminosità e macchie"
+    },
+    {
+     "attivo": "pantenolo",
+     "dice": "calma la pelle irritata"
+    },
+    {
+     "attivo": "ialuronico",
+     "dice": "trattiene l’acqua"
+    }
+   ],
+   "leggi": [
+    "crema-pelle-sensibile-inci"
+   ],
+   "fonte": "Rivista: crema-pelle-sensibile-inci"
+  }
+ },
+ "attivi": {
+  "vitamina C": {
+   "bozza": true,
+   "cosa": "È un antiossidante. La forma pura, sull’etichetta, si chiama ascorbic acid: è la più studiata, e anche quella che si ossida più in fretta.",
+   "fa": "Limita i danni che sole e inquinamento lasciano nella pelle, uniforma piano l’incarnato e attenua le macchie.",
+   "quanto": "Per la forma pura gli studi indicano fra il 10 e il 20%. Sotto fa meno, sopra la pelle non ne assorbe di più.",
+   "tempi": "Per la luminosità bastano poche settimane, per le macchie servono due o tre mesi.",
+   "bene": [
+    [
+     "Protezione solare",
+     "ogni mattina, sopra il siero"
+    ],
+    [
+     "Niacinamide",
+     "anche nella stessa routine"
+    ]
+   ],
+   "separato": [
+    [
+     "Retinoidi",
+     "vitamina C la mattina, retinoide la sera"
+    ],
+    [
+     "Acidi esfolianti",
+     "la mattina l’una, la sera gli altri"
+    ]
+   ],
+   "leggi": "vitamina-c-siero"
+  },
+  "acido tranexamico": {
+   "bozza": true,
+   "cosa": "È un antimacchia. Si trova anche nei prodotti pensati per le macchie che vengono dagli ormoni.",
+   "fa": "Frena la produzione di melanina, il pigmento che colora la macchia, e così la attenua.",
+   "quanto": "Nei cosmetici di solito sta fra il 2 e il 5%.",
+   "tempi": "I primi risultati si vedono dopo otto o dodici settimane.",
+   "bene": [
+    [
+     "Niacinamide",
+     "va con tutto"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina: senza, le macchie tornano"
+    ]
+   ],
+   "separato": [
+    [
+     "Retinoidi",
+     "all’inizio in sere diverse"
+    ],
+    [
+     "Acidi esfolianti",
+     "all’inizio in sere diverse"
+    ]
+   ],
+   "leggi": "macchie-scure-viso"
+  },
+  "acido glicolico": {
+   "bozza": true,
+   "cosa": "È un acido esfoliante, della famiglia degli AHA. Ha la molecola più piccola, quindi entra più in fretta degli altri.",
+   "fa": "Scioglie i legami fra le cellule morte in superficie. La pelle è più liscia e i segni lasciati dai brufoli schiariscono piano.",
+   "quanto": "",
+   "tempi": "All’inizio due sere a settimana. Dopo due settimane, se la pelle sta bene, a sere alterne.",
+   "bene": [
+    [
+     "Niacinamide",
+     "si può usare insieme"
+    ],
+    [
+     "Acido ialuronico",
+     "con una crema sopra"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina, anche d’inverno"
+    ]
+   ],
+   "separato": [
+    [
+     "Retinoidi",
+     "non la stessa sera, almeno all’inizio"
+    ],
+    [
+     "Acido salicilico",
+     "in sere diverse"
+    ],
+    [
+     "Vitamina C",
+     "lei la mattina, l’acido la sera"
+    ]
+   ],
+   "leggi": "acidi-esfolianti-aha-pha"
+  },
+  "retinale": {
+   "bozza": true,
+   "cosa": "È un derivato della vitamina A, come il retinolo. Sull’etichetta si chiama retinal.",
+   "fa": "Accelera il rinnovamento della pelle. Si usa per le rughe sottili, la grana irregolare e le macchie.",
+   "quanto": "Con i retinoidi si parte dal basso: una concentrazione più alta irrita più facilmente.",
+   "tempi": "Servono di solito almeno tre mesi di uso regolare.",
+   "bene": [
+    [
+     "Niacinamide",
+     "aiuta la pelle a sopportarlo meglio"
+    ],
+    [
+     "Acido ialuronico",
+     "va d’accordo con tutto"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina"
+    ]
+   ],
+   "separato": [
+    [
+     "Acidi esfolianti",
+     "una sera l’uno, una sera gli altri"
+    ],
+    [
+     "Vitamina C",
+     "lei la mattina, il retinale la sera"
+    ]
+   ],
+   "leggi": "retinolo-come-iniziare"
+  },
+  "retinolo": {
+   "bozza": true,
+   "cosa": "È il più conosciuto dei derivati della vitamina A.",
+   "fa": "Accelera il rinnovamento della pelle. Si usa per le rughe sottili, la grana irregolare e i segni lasciati dai brufoli.",
+   "quanto": "Nell’Unione europea il limite per i prodotti viso è lo 0,3%.",
+   "tempi": "Servono di solito almeno tre mesi di uso regolare.",
+   "bene": [
+    [
+     "Niacinamide",
+     "aiuta la pelle a sopportarlo meglio"
+    ],
+    [
+     "Acido ialuronico",
+     "va d’accordo con tutto"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina"
+    ]
+   ],
+   "separato": [
+    [
+     "Acidi esfolianti",
+     "una sera l’uno, una sera gli altri"
+    ],
+    [
+     "Vitamina C",
+     "lei la mattina, il retinolo la sera"
+    ]
+   ],
+   "leggi": "retinolo-come-iniziare"
+  },
+  "ceramidi": {
+   "bozza": true,
+   "cosa": "Sono grassi che la pelle ha già: circa metà della malta che tiene insieme lo strato più esterno.",
+   "fa": "Aiutano a rimettere in ordine la barriera e a trattenere l’acqua. La pelle tira meno.",
+   "quanto": "Servono in piccole quantità. Contano di più se nella formula ci sono anche colesterolo e acidi grassi.",
+   "tempi": "Di solito ci vogliono da due a quattro settimane.",
+   "bene": [
+    [
+     "Retinoidi",
+     "aiutano la barriera quando il retinolo la secca"
+    ],
+    [
+     "Acido ialuronico",
+     "prima il siero, poi la crema"
+    ]
+   ],
+   "separato": [],
+   "leggi": "ceramidi"
+  },
+  "acido azelaico": {
+   "bozza": true,
+   "cosa": "È un acido che in natura si trova nei cereali, come l’orzo e il frumento.",
+   "fa": "Libera i pori, calma il rossore dei brufoli e attenua i segni che lasciano.",
+   "quanto": "Funziona meglio in percentuali alte, dal 10% in su.",
+   "tempi": "Su brufoli e rossore circa quattro settimane, sulle macchie due o tre mesi.",
+   "bene": [
+    [
+     "Niacinamide",
+     "si può usare insieme"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina"
+    ]
+   ],
+   "separato": [
+    [
+     "Retinoidi",
+     "in sere diverse, almeno all’inizio"
+    ],
+    [
+     "Acidi esfolianti forti",
+     "in sere diverse, almeno all’inizio"
+    ],
+    [
+     "Vitamina C",
+     "una la mattina, l’altro la sera"
+    ]
+   ],
+   "leggi": "acido-azelaico"
+  },
+  "acido salicilico": {
+   "bozza": true,
+   "cosa": "È un esfoliante della famiglia dei BHA. A differenza degli AHA si scioglie nel sebo.",
+   "fa": "Entra nei pori e li libera da sebo e cellule morte. Serve per punti neri, pori evidenti e pelle lucida.",
+   "quanto": "",
+   "tempi": "Sui punti neri i primi risultati si vedono dopo quattro o sei settimane.",
+   "bene": [
+    [
+     "Niacinamide",
+     "coppia classica per pori e imperfezioni"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina"
+    ]
+   ],
+   "separato": [
+    [
+     "Retinoidi",
+     "in sere diverse, almeno all’inizio"
+    ],
+    [
+     "Acido glicolico e altri AHA",
+     "in sere diverse"
+    ],
+    [
+     "Acido azelaico",
+     "una sera l’uno, una sera l’altro"
+    ]
+   ],
+   "leggi": "acido-salicilico"
+  },
+  "acido ialuronico": {
+   "bozza": true,
+   "cosa": "È una molecola che attira e trattiene l’acqua negli strati superficiali della pelle.",
+   "fa": "Idrata senza ungere e attenua le piccole linee che dipendono dalla disidratazione. Le rughe profonde non le riempie.",
+   "quanto": "",
+   "tempi": "Si mette sulla pelle ancora umida, e sopra ci va sempre una crema.",
+   "bene": [
+    [
+     "Retinoidi",
+     ""
+    ],
+    [
+     "Vitamina C",
+     ""
+    ],
+    [
+     "Acidi esfolianti",
+     ""
+    ]
+   ],
+   "separato": [],
+   "leggi": "acido-ialuronico-viso"
+  },
+  "niacinamide": {
+   "bozza": true,
+   "cosa": "È una forma della vitamina B3, fra gli attivi meglio tollerati.",
+   "fa": "La pelle lucida meno in fretta, i pori si vedono meno e l’incarnato si uniforma piano.",
+   "quanto": "Negli studi è usata fra il 2 e il 5%. Sopra il 10% non ci sono prove che funzioni di più.",
+   "tempi": "Sul sebo si vede qualcosa dopo circa quattro settimane, sulle macchie dopo due o tre mesi.",
+   "bene": [
+    [
+     "Retinoidi",
+     "aiuta la pelle a sopportarli meglio"
+    ],
+    [
+     "Vitamina C",
+     "anche nella stessa routine"
+    ],
+    [
+     "Acido salicilico",
+     "coppia classica per pori e imperfezioni"
+    ]
+   ],
+   "separato": [
+    [
+     "Acidi esfolianti",
+     "solo se la pelle pizzica: allora in sere diverse"
+    ]
+   ],
+   "leggi": "niacinamide-percentuale"
+  },
+  "peptidi": {
+   "bozza": true,
+   "cosa": "Sono pezzi corti delle catene che formano le proteine della pelle, come il collagene.",
+   "fa": "Mandano alla pelle un segnale: produci più collagene. Lavorano meno dei retinoidi e irritano molto meno.",
+   "quanto": "",
+   "tempi": "Negli studi le differenze si vedono dopo otto o dodici settimane, ogni giorno.",
+   "bene": [
+    [
+     "Retinoidi",
+     "il peptide la mattina, il retinoide la sera"
+    ],
+    [
+     "Protezione solare",
+     "ogni mattina"
+    ]
+   ],
+   "separato": [],
+   "leggi": "peptidi-viso"
+  }
+ },
+ "pagine": {
+  "vitamina-c": "vitamina C",
+  "antimacchia": "acido tranexamico",
+  "aha-pha": "acido glicolico",
+  "retinoidi": "retinolo",
+  "ceramidi": "ceramidi",
+  "azelaico": "acido azelaico",
+  "salicilico": "acido salicilico",
+  "ialuronico": "acido ialuronico",
+  "niacinamide": "niacinamide",
+  "peptidi": "peptidi"
+ },
+ "domande": {
+  "bozza": true,
+  "titolo": "Va bene per la tua pelle?",
+  "domande": [
+   {
+    "id": "sebo",
+    "testo": "A metà giornata, come appaiono naso e fronte?",
+    "risposte": [
+     [
+      "basso",
+      "Secchi"
+     ],
+     [
+      "medio",
+      "Normali"
+     ],
+     [
+      "alto",
+      "Lucidi"
+     ]
+    ]
+   },
+   {
+    "id": "reazione",
+    "testo": "Quando provi un prodotto nuovo, come reagisce la pelle?",
+    "risposte": [
+     [
+      "0",
+      "Nessuna reazione"
+     ],
+     [
+      "1",
+      "A volte si arrossa"
+     ],
+     [
+      "2",
+      "Spesso si arrossa o pizzica"
+     ]
+    ]
+   },
+   {
+    "id": "gravidanza",
+    "testo": "Sei in gravidanza o stai allattando?",
+    "risposte": [
+     [
+      "no",
+      "No"
+     ],
+     [
+      "si",
+      "Sì"
+     ]
+    ]
+   }
+  ],
+  "esiti": {
+   "inizio": [
+    "Tre domande",
+    "Le risposte restano su questa pagina: non le salviamo."
+   ],
+   "retinoide": [
+    "Questo no",
+    "Contiene un retinoide: in gravidanza e in allattamento niente retinoidi. Chiedi al medico che cosa usare nel frattempo."
+   ],
+   "evita": [
+    "Questo no",
+    "Contiene un ingrediente da evitare in gravidanza e in allattamento. Chiedi al medico che cosa usare nel frattempo."
+   ],
+   "reagisce": [
+    "Meglio partire da altro",
+    "Può pizzicare, e la tua pelle reagisce spesso. Prima serve qualcosa di più delicato."
+   ],
+   "attenzione": [
+    "Con qualche attenzione",
+    ""
+   ],
+   "manca": [
+    "Manca ancora una risposta",
+    "Finora va bene."
+   ],
+   "si": [
+    "Va d’accordo con la tua pelle",
+    "È adatto alla pelle che hai descritto."
+   ]
+  },
+  "note": {
+   "gravidanza-ok": "Non contiene ingredienti della nostra lista di attenzione, ma in gravidanza chiedi comunque al medico.",
+   "gravidanza-chiedi": "In gravidanza e in allattamento chiedi prima al medico: la scheda dice perché.",
+   "prova": "La tua pelle a volte reagisce: provalo prima su una piccola zona.",
+   "secca": "È pensato per pelli più grasse della tua: può seccare.",
+   "grassa": "È pensato per pelli più secche della tua: può risultare pesante."
+  }
+ }
+}
