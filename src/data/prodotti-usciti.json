@@ -433,6 +433,12 @@
    "slug": "siero-abc-b3-concentrata-rimpolpante",
    "uscito": "2026-12-03"
   },
+  "lk-157222": {
+   "brand": "SVR",
+   "name": "Sensifine AR Solare",
+   "slug": "crema-solare-sensifine-ar-lenitiva",
+   "uscito": "2026-12-24"
+  },
   "lk-157235": {
    "brand": "SVR",
    "name": "Ecran Mineral Teinte",
@@ -511,6 +517,12 @@
    "slug": "crema-ceramidica-riequilibrante",
    "uscito": "2026-12-06"
   },
+  "lk-187571": {
+   "brand": "SVR",
+   "name": "Topialyse Crema",
+   "slug": "crema-topialyse",
+   "uscito": "2026-12-24"
+  },
   "lk-188565": {
    "brand": "COSRX",
    "name": "Galactomyces Tone Balancing",
@@ -546,6 +558,12 @@
    "name": "Pro Schiuma detergente per il controllo del rossore",
    "slug": "detergente-pro",
    "uscito": "2026-12-04"
+  },
+  "lk-197922": {
+   "brand": "Sebamed",
+   "name": "Extreme Dry",
+   "slug": "crema-extreme-dry",
+   "uscito": "2026-12-24"
   },
   "lk-198558": {
    "brand": "Sesderma",
@@ -756,6 +774,18 @@
    "name": "Ncef",
    "slug": "crema-ncef",
    "uscito": "2026-12-05"
+  },
+  "lk-370418": {
+   "brand": "Uriage",
+   "name": "Hyseac Detergente",
+   "slug": "detergente-hyseac",
+   "uscito": "2026-12-24"
+  },
+  "lk-380303": {
+   "brand": "Avène",
+   "name": "Hyaluron Activ B3 Crema",
+   "slug": "crema-hyaluron-activ-b3-multi-intensiva",
+   "uscito": "2026-12-24"
   },
   "lk-382501": {
    "brand": "Institut Esthederm",
@@ -1087,6 +1117,12 @@
    "slug": "crema-sa",
    "uscito": "2026-12-22"
   },
+  "lk-660043": {
+   "brand": "NeoStrata",
+   "name": "Resurface Crema",
+   "slug": "crema-resurface",
+   "uscito": "2026-12-24"
+  },
   "lk-660873": {
    "brand": "ISDIN",
    "name": "Gel Occhi Ialuronico",
@@ -1152,6 +1188,12 @@
    "name": "Shampoo per uso frequente Bellezza",
    "slug": "shampoo-bellezza",
    "uscito": "2026-12-04"
+  },
+  "lk-730601": {
+   "brand": "Beauty of Joseon",
+   "name": "Revive Ginseng & Snail Mucin",
+   "slug": "siero-revive-ginseng-snail-mucin",
+   "uscito": "2026-12-24"
   },
   "lk-735446": {
    "brand": "Beauty of Joseon",
@@ -1333,6 +1375,12 @@
    "slug": "siero-acniben-2",
    "uscito": "2026-12-22"
   },
+  "lk-879404": {
+   "brand": "Institut Esthederm",
+   "name": "Maschera purificante intensiva",
+   "slug": "maschera-purificante-intensiva",
+   "uscito": "2026-12-24"
+  },
   "lk-879483": {
    "brand": "Institut Esthederm",
    "name": "Excellage Crema",
@@ -1380,6 +1428,12 @@
    "name": "Éclat Sublime Vitality",
    "slug": "integratore-eclat-sublime-vitality-capsules",
    "uscito": "2026-12-14"
+  },
+  "lk-884370": {
+   "brand": "Klorane",
+   "name": "Volume",
+   "slug": "balsamo-volume",
+   "uscito": "2026-12-24"
   },
   "lk-884638": {
    "brand": "Lazartigue",
@@ -1627,6 +1681,12 @@
    "slug": "booster-menopausa-capillare-anticaduta",
    "uscito": "2026-12-19"
   },
+  "lk-933862": {
+   "brand": "Rilastil",
+   "name": "RCube Liquid Peel 7",
+   "slug": "esfoliante-rcube-liquid-7-liquido",
+   "uscito": "2026-12-24"
+  },
   "lk-935623": {
    "brand": "Darphin",
    "name": "Eclat Sublime Wrinkle Corrective",
@@ -1687,6 +1747,18 @@
    "slug": "contorno-occhi-rinova-derm",
    "uscito": "2026-12-23"
   },
+  "sb-12531_18237": {
+   "brand": "Sisley",
+   "name": "Matite per Occhi Phyto-Khol Star Matte Waterproof 03 Matte Jungle",
+   "slug": "contorno-occhi-matite-phyto-khol-star-matte-03",
+   "uscito": "2026-12-24"
+  },
+  "sb-12531_18239": {
+   "brand": "Sisley",
+   "name": "Matite per Occhi Phyto-Khol Star Matte Waterproof 05 Matte Peacock",
+   "slug": "contorno-occhi-matite-phyto-khol-star-matte-05",
+   "uscito": "2026-12-24"
+  },
   "sb-14629_39099": {
    "brand": "Darphin",
    "name": "Professional Care Dermabrasion",
@@ -1716,6 +1788,12 @@
    "name": "Crystal Retinal 24",
    "slug": "siero-trattamenti-crystal-retinal-24",
    "uscito": "2026-12-19"
+  },
+  "sb-48924_56071": {
+   "brand": "Medik8",
+   "name": "Crystal Retinal 20",
+   "slug": "siero-trattamenti-crystal-retinal-20",
+   "uscito": "2026-12-24"
   },
   "sb-9661_13985": {
    "brand": "Kérastase",
