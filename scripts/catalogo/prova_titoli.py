@@ -38,6 +38,7 @@ TITOLI = [
     ('Fluido idratante 72h con acido ialuronico e SPF50 Mineral 89', 'spf', 'Mineral 89'),
     ('Crema giorno SPF30 Hyaluron Filler', 'spf', 'Hyaluron Filler'),
     ('Biotin 900 mcg 100 compresse', 'integratore', 'Biotin 900 mcg'),
+    ('Trattamenti Viso Fluido idratante 72h con acido ialuronico e SPF50 Mineral 89', 'spf', 'Mineral 89'),  # il reparto davanti al nome non conta (24/12/2026)
     ('Defence Anagenix K Shampoo Anticaduta', 'shampoo', 'Defence Anagenix K'),
     ('No.5+ Glutathione Vitamin Concentrated Mask, 5pc', 'maschera', 'N.5+ Glutathione Vitamin Concentrated'),
 ]
@@ -104,7 +105,24 @@ CATALOGO = [
      ['Siero illuminante con centella asiatica e vitamina C'], ['Scritto a mano']),
 ]
 
+# Sabina: reparto + nome originale + descrizione in italiano (24/12/2026)
+SABINA = [
+    ('Trattamenti Viso Skin Caviar Luxe Sleep Mask Maschera notte rassodante e liftante', ('Skin Caviar Luxe Sleep Mask', 'Maschera notte rassodante e liftante')),
+    ('Trattamenti Viso Uomo um Soin de Rasage Trattamento di rasatura', ('Soin de Rasage', 'Trattamento di rasatura')),
+    ('Trattamenti Occhi Masque Contour Des Yeux', ('Masque Contour Des Yeux', '')),
+    ('Trattamenti Viso Retinol + Hpr Ceramide Capsules Siero levigante antirughe', ('Retinol + HPR Ceramide Capsules', 'Siero levigante antirughe')),
+    ('Trattamenti Viso Niacinamide Peptides Siero con niacinamide al 10% con peptidi e Nag', ('Niacinamide Peptides', 'Siero con niacinamide al 10% con peptidi e NAG')),
+    ('Skin Caviar Crema Skin Caviar Luxe Sheer Crema rassodante per il viso', ('Skin Caviar Luxe Sheer', 'Crema rassodante per il viso')),
+    ('Trattamenti Viso Double Serum', ('Double Serum', '')),
+    ('Trattamento dei capelli L\'Huile Originale Olio sublimatico versatile, senza risciacquo', ("L'Huile Originale", 'Olio sublimatico versatile, senza risciacquo')),
+]
+
 sbagli, n = 0, 0
+for nome, atteso in SABINA:
+    n += 1
+    if titoli.nome_sabina(nome) != atteso:
+        sbagli += 1
+        print(f'✗ Sabina: «{nome}» → {titoli.nome_sabina(nome)}, atteso {atteso}')
 for nome, atteso in PARTI:
     n += 1
     if titoli.parti_del_nome(nome) != atteso:

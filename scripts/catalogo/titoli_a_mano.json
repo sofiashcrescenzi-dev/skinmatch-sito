@@ -1,0 +1,27 @@
+{
+ "_nota": "Titoli scritti dalla confezione, per i pochi prodotti che nessuna regola di titoli.py indovina: {id: [titolo, sottotitolo oppure null per tenere quello calcolato]}. Li legge al_sito.py dopo titoli.rifinisci. Gli indirizzi non cambiano. Prima voce: 24/12/2026.",
+ "titoli": {
+  "lk-465206": ["C E Ferulic", "Siero viso con vitamina C, vitamina E e acido ferulico"],
+  "sb-48958_56105": ["Niacinamide Peptides", "Siero con niacinamide al 10%, peptidi e NAG"],
+  "sv-34565": ["Low pH Niacinamide Micellar Cleansing Water", "Acqua micellare detergente con niacinamide"],
+  "sv-34841": ["Low pH Cleansing Water", null],
+  "lk-397986": ["The 6 Peptide Skin Booster", "Siero viso con 6 peptidi"],
+  "kh-3605972526489": ["Retinol Skin-Renewing Daily Micro-Dose Serum", "Siero con retinolo per i segni del tempo"],
+  "tf-950832978": ["The Eye Contour Care", null],
+  "cf-55429": ["Benessere Sole", null],
+  "lk-242938": ["Phytocyane", "Trattamento per la caduta occasionale dei capelli, per le donne"],
+  "lk-761131": ["MLE", null],
+  "lk-756045": ["SOS Serum", null],
+  "lk-753553": ["The Alpha-Arbutin Discoloration Care Hydrogel Mask", "Maschera idrogel levigante con alfa arbutina, niacinamide e NAG"],
+  "lk-464254": ["Collagen HA 1300 mg", null],
+  "lk-453270": ["Hyaluronic Forte 300 mg", null],
+  "lk-745232": ["Cica Collagen Essence", null],
+  "sb-19545_23502": ["Advanced Night Restore", null],
+  "sb-48924_56071": ["Crystal Retinal 20", "Siero notte con retinale 0,2%"],
+  "sb-23544_27679": ["Densifique Bain Densité", null],
+  "sb-1305_2422": ["Hydra Flash", "Maschera idratante formula intensiva"],
+  "sb-31623_36575": ["Ascorbyl Tetraisopalmitate Solution 20% in Vitamin F", "Siero di vitamina C in olio"],
+  "sb-71969_59922": ["Peptide-132 Ultra Perfect Hair Bonding Treatment", "Trattamento riparatore per capelli"],
+  "sb-17204_21679": ["Vitalfan Vitality", null]
+ }
+}

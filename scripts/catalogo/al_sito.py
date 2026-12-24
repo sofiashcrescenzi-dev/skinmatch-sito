@@ -857,10 +857,15 @@ def main(candidati=None):
     # intero: accorcia i titoli di più di 6 parole e distingue i doppi con le parole del nome del negozio (la forma, la
     # variante, la confezione…); senza niente di meglio resta il tipo di prima. Gli indirizzi sono già fatti qui sopra
     # dal nome, e il titolo non li tocca.
-    rifiniti = titoli.rifinisci([{'marca': p['brand'], 'titolo': p['name'], 'sottotitolo': p['subtitle'], 'a_mano': bool(s.get('sottotitolo')),
+    rifiniti = titoli.rifinisci([{'marca': p['brand'], 'titolo': p['name'], 'sottotitolo': p['subtitle'], 'a_mano': bool(s.get('sottotitolo')) or s['id'].startswith('sb-'),
                                   'passaggio': s['passaggio'], 'nome': s['nome']} for p, s in zip(prodotti, scelti)])
     for p, (tit, sotto) in zip(prodotti, rifiniti):
         p['name'], p['subtitle'] = tit, sotto
+    a_mano = titoli.titoli_a_mano()  # i titoli scritti dalla confezione (titoli_a_mano.json, 24/12/2026)
+    for p in prodotti:
+        if p['id'] in a_mano:
+            tit, sotto = a_mano[p['id']]
+            p['name'], p['subtitle'] = tit, sotto or p['subtitle']
     esauriti = pagine_esaurite(prodotti, prima, esau_prima, TUTTE, set(esclusi) | ricariche)
     registra_indirizzi(prodotti, esauriti)
     if ALIAS:

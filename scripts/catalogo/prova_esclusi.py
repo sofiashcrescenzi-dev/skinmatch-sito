@@ -28,6 +28,8 @@ CASI = [
     # quello che la regola vecchia nascondeva: un ombretto e un gel vaginale restano fuori per la loro regola
     ('Korff Cure Make Up Palette Ombretti Duo Rose Glamour 02', 'trucco'),
     ('Bionike Gynexelle Hyalo-Duo Gel Vaginale Anti-Secchezza 50 ml', 'corpo'),
+    ('Sisley Matite per Occhi Phyto-Khol Star Matte Waterproof 03 Matte Jungle', 'trucco'),  # due matite fra i contorni occhi (24/12/2026)
+    ('Sisley Trattamenti Occhi Fluide Contour Yeux à la Rose Noire', None),
     # i cofanetti veri restano fuori
     ('La Roche-Posay Effaclar Duo+M + Acqua micellare 50 ml in regalo', 'accessori e cofanetti'),
     ('Bioderma Duo Sensibio H2O 2 x 500 ml', 'accessori e cofanetti'),

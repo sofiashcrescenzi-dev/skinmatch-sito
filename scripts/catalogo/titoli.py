@@ -271,7 +271,58 @@ def sottotitolo_integratore(s):
 _DOSE_IN_CODA = re.compile(r'[\s,;:–-]*\b(?:\d+\s*\+\s*)?\d+\s*(?:' + '|'.join(rx for k_, rx in _UNITA_RX if k_ not in _PEZZI) + r')\b\.?\s*$', re.I)
 
 
+# il reparto del negozio davanti al nome («Trattamenti Viso Skin Caviar Absolute Filler…», «Trattamenti Viso Uomo …»: Sephora,
+# 24/12/2026) non è il prodotto: finiva nel titolo o nel sottotitolo di una settantina di schede
+_REPARTO = re.compile(r'^\s*Trattamenti\s+(?:Viso|Occhi|Corpo|Labbra|Capelli|Mani)(?:\s+(?:Uomo|Donna))?\s+(?=\S)', re.I)
+
+
+def senza_reparto(nome):
+    return _REPARTO.sub('', nome)
+
+
+# i pochi titoli che nessuna regola indovina («C E Ferulic», «Low pH…»), scritti dalla confezione: {id: [titolo, sottotitolo o null]}
+A_MANO_F = Path(__file__).with_name('titoli_a_mano.json')
+
+
+def titoli_a_mano():
+    return json.loads(A_MANO_F.read_text())['titoli'] if A_MANO_F.exists() else {}
+
+
+# ⚠️ SABINA (24/12/2026): il nome ha sempre la stessa forma, reparto + nome originale + descrizione in italiano («Trattamenti
+# Viso Skin Caviar Luxe Sleep Mask Maschera notte rassodante e liftante»). La regola generale, fatta per i nomi liberi degli
+# altri negozi, ne faceva titoli monchi proprio sulle marche migliori («Rasage», «Contour», «+ Hpr»). Qui il titolo è il nome
+# originale intero, e la descrizione comincia dall'ultima parola con la maiuscola, se è un tipo di prodotto in italiano.
+_REPARTO_SABINA = re.compile(r'^\s*(?:(?:Trattamenti (?:Viso|Occhi|Corpo|Labbra|Capelli)|Creme Solari (?:Viso|Corpo)|(?:Maschere|Shampoo) Professionali'
+                             r'|Trattamento (?:anti-caduta )?dei capelli|Trattamento antirughe per le donne|Facciale(?: Crema notte)?|Siero ristoratori'
+                             r'|Prodotti(?= Masque)|Famiglia|Uomo|um|a)\s+)+(?=\S)')
+_TIPO_DESCRIZIONE = set("""crema siero gel balsamo olio maschera detergente schiuma mousse tonico lozione essenza trattamento contorno struccante acqua
+latte fluido emulsione esfoliante scrub dischi patch cerotti capsule fiale ampolle spray stick concentrato protezione shampoo spuma polvere""".split())
+_SIGLA = re.compile(r'(?:SPF\s?\d*\+?|PA\++|UV\w*|[ABP]HA|Q10|[A-E]\d{0,2}|H2O|NAG)', re.I)
+_MAIUSCOLE = {'hpr': 'HPR', 'tlc': 'T.L.C.', 'ph': 'pH', 'nag': 'NAG', 'longuerur': 'Longueur'}
+
+
+def nome_sabina(nome):
+    """(nome originale, descrizione in italiano o '') dal nome di Sabina."""
+    parole = _REPARTO_SABINA.sub('', nome).split()
+    parole = [_MAIUSCOLE.get(w.lower(), re.sub(r'^Spf', 'SPF', w)) for w in parole]
+    taglio = len(parole)
+    for k_ in range(len(parole) - 1, 0, -1):
+        w = parole[k_].strip('.,()')
+        if w[:1].isupper() and not _SIGLA.fullmatch(w):
+            if w.lower() in _TIPO_DESCRIZIONE:
+                taglio = k_
+            break
+    tit, desc = ' '.join(parole[:taglio]), ' '.join(parole[taglio:])
+    return re.sub(r'^(\w+ \w+)\s+(?:\w+\s+)?(?=\1\b)', '', tit), desc  # «Skin Caviar Crema Skin Caviar Luxe Sheer»
+
+
 def titolo_e_sottotitolo(nome, s):
+    if s and str(s.get('id', '')).startswith('sb-'):
+        tit, desc = nome_sabina(nome)
+        if s.get('passaggio') == 'integratore':
+            desc = sottotitolo_integratore(s)
+        return tit, desc or sottotitolo_dalla_scheda(s)
+    nome = senza_reparto(nome)
     tit, sotto = _titolo_e_sottotitolo(nome, s)
     # la dose in coda al titolo non è la linea («Biotin 900 mcg 100 compresse», «Sun capsule 30 capsule»: 19/12/2026, scelta 92)
     senza = _DOSE_IN_CODA.sub('', tit)
@@ -758,6 +809,7 @@ def rifinisci(voci):
     """I titoli del catalogo intero, marca per marca: prima si accorciano i titoli di più di 6 parole (se il titolo corto non
     è già di un altro prodotto della stessa marca), poi si distinguono i doppi. voci: [{'marca', 'titolo', 'sottotitolo',
     'a_mano', 'passaggio', 'nome'}], nome = il nome del negozio senza marca. Restituisce [(titolo, sottotitolo)]."""
+    voci = [v | {'nome': senza_reparto(v['nome'])} for v in voci]
     out = [[v['titolo'], v['sottotitolo']] for v in voci]
     usati = Counter((v['marca'], v['titolo'].lower()) for v in voci)
     corti = {k_: _accorcia(v) for k_, v in enumerate(voci) if len(v['titolo'].split()) > MAX_PAROLE}
