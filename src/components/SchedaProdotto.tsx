@@ -7,6 +7,7 @@ import { senzaAnno } from '@/lib/senza-anno';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
 import { CATALOGO } from '@/lib/dati';
+import { attivoPrincipale } from '@/lib/simili';
 import Campione from '@/components/Campione';
 import InfoNegozio from '@/components/InfoNegozio';
 import './carta-cozy.css';
@@ -29,14 +30,17 @@ const BREVE: Record<string, string> = {
   occhi: 'Contorno occhi', cerotti: 'Cerotti', shampoo: 'Shampoo', capelli: 'Capelli', barba: 'Barba', integratori: 'Integratore',
 };
 
-export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: { p: Prodotto; da: string; sopra?: React.ReactNode; sotto?: React.ReactNode; conTag?: boolean }) {
+export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true, alto = 'attivo' }: { p: Prodotto; da: string; sopra?: React.ReactNode; sotto?: React.ReactNode; conTag?: boolean; alto?: 'attivo' | 'passo' }) {
   const dove = negozio(p);
   const href = indirizzo(p);
   const cat = categoriaDi(p);
   const tag = conTag ? p.tag.map((t) => CATALOGO.tag.find((x) => x.id === t)?.nome).filter(Boolean).slice(0, 3) : [];
   const misura = p.scheda?.misura ? `${String(p.scheda.misura.valore).replace('.', ',')} ${p.scheda.misura.unita}` : null;
   const momento = p.scheda?.momento;
-  const chip = [BREVE[cat?.id || ''] || cat?.nome, momento && momento !== 'mattina e sera' ? momento : null].filter(Boolean).join(' · ');
+  // ⚠️ IN ALTO L'ATTIVO (24/12/2026, restyling 2027, prova A): è il motivo per cui un prodotto si sceglie. Se non c'è un attivo
+  // principale, o dove tutte le card avrebbero lo stesso (la pagina di un attivo), il passaggio e il momento come prima.
+  const passo = [BREVE[cat?.id || ''] || cat?.nome, momento && momento !== 'mattina e sera' ? momento : null].filter(Boolean).join(', ');
+  const primo = alto === 'attivo' ? attivoPrincipale(p) : null;
   const cz = (p as Prodotto & { cz?: Cz; amb?: number | string }).cz;
   const amb = (p as Prodotto & { amb?: number | string }).amb === 'p' && !!p.image;
   const modo = amb ? 'a' : cz && p.image ? (cz[3] === 's' && cz[1] ? 's' : cz[3] === 't' ? 't' : 'm') : 'm';
@@ -53,7 +57,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
         // eslint-disable-next-line @next/next/no-img-element
         ? <img className={amb ? 'cozy-foto' : 'cozy-pezzo'} src={src} alt="" width={modo === 's' ? 400 : 208} height={modo === 's' ? Math.round(400 / (cz?.[2] || 1)) : 208} loading="lazy" decoding="async" />
         : <span className="cozy-vuota" aria-hidden="true"><span /><span /></span>}
-      {chip && <span className="cozy-testa"><span className="cozy-chip">{chip}</span></span>}
+      {(primo || passo) && <span className="cozy-attivo">{primo ? <>{primo.nome}{primo.perc ? <b>{String(primo.perc).replace('.', ',')}%</b> : null}</> : passo}</span>}
       <span className="cozy-piede">
         <span className="cozy-marca">{p.brand}</span>
         <span className="cozy-nome" data-lungo={lungo}>{titolo}</span>

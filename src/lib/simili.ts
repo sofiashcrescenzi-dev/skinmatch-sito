@@ -31,6 +31,13 @@ export function principale(p: Product): { attivo: Attivo; perc: number | null } 
   const g = x ? ATTIVI.find((a) => a.id === x.id) : undefined;
   return g ? { attivo: g, perc: x!.perc } : null;
 }
+/** L'attivo principale col nome che ha nella scheda: «Acido tranexamico», non la famiglia «Antimacchia». */
+export function attivoPrincipale(p: Product): { nome: string; perc: number | null } | null {
+  const x = principale(p);
+  if (!x) return null;
+  const nome = p.scheda?.attivi.find((a) => x.attivo.nomi.includes(a.nome))?.nome || x.attivo.nome.split(' (')[0];
+  return { nome: nome.charAt(0).toUpperCase() + nome.slice(1), perc: x.perc };
+}
 
 const vicini = (x: number, y: number) => Math.max(x, y) / Math.min(x, y) <= 1.33;
 

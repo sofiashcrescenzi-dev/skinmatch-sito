@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { paginaMarca, ingredienti } from '@/lib/percorsi';
 import { notFound } from 'next/navigation';
-import { BIOTIPI, CATALOGO, CHI_SIAMO, articoliPerProdotto, dataLunga } from '@/lib/dati';
+import { ARTICOLI, ATTIVI, BIOTIPI, CATALOGO, CHI_SIAMO, TERMINI, articoliPerProdotto, dataLunga } from '@/lib/dati';
 import { Ritratto } from '@/components/Persone';
 import { PRODOTTI, prodottoPerId, biotipiPer, categoriaDi, indirizzo, euro, negozio, type Prodotto } from '@/lib/catalogo';
 import { estesa, type SchedaEstesa } from '@/lib/schede';
@@ -10,8 +10,12 @@ import { ConTermini } from '@/components/Termini';
 import Campione from '@/components/Campione';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import InfoNegozio from '@/components/InfoNegozio';
-import { Invito, Stendi } from '@/components/Inviti';
-import { LAVORO, percheSimile } from '@/lib/simili';
+import { Invito } from '@/components/Inviti';
+import { LAVORO, attivoPrincipale, principale, stessoProdotto } from '@/lib/simili';
+import { domande, esteso } from '@/lib/contesti';
+import { eAttivo } from '@/lib/etichetta';
+import SchedaProdotto from '@/components/SchedaProdotto';
+import VaBenePerTe from '@/components/VaBenePerTe';
 import RecensioniProdotto from '@/components/conto/RecensioniProdotto';
 import { grafo } from '@/lib/jsonld';
 import { offerteDi } from '@/lib/offerte';
@@ -73,10 +77,8 @@ const SU_PELLE = new Set(['detergente', 'siero', 'crema', 'spf', 'esfoliante', '
 const CUTE: Record<string, string> = { normale: 'normale', grasso: 'grassa', secco: 'secca', sensibile: 'sensibile' };
 const FORZA = ['', 'delicato', 'medio', 'forte'];
 const FORZA_NOTA = ['', 'va bene anche se non hai mai usato prodotti con attivi', 'meglio se la pelle è già abituata a qualche attivo', 'da introdurre piano, solo se usi già attivi'];
-const FASCIA: Record<string, string> = { base: 'fascia di prezzo economica', top: 'fascia di prezzo media', premium: 'fascia di prezzo alta' };
 
 const perc = (n: number | null) => (n ? ` ${String(n).replace('.', ',')}%` : '');
-const attiviTesto = (p: Prodotto) => (p.scheda?.attivi || []).map((a) => a.nome + perc(a.perc)).join(', ');
 const misura = (p: Prodotto) => (p.scheda?.misura ? `${String(p.scheda.misura.valore).replace('.', ',')} ${p.scheda.misura.unita}` : null);
 
 function pelleTesto(pe: NonNullable<SchedaEstesa['pelle']>) {
@@ -154,8 +156,12 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
   const pas = PASSAGGIO[s?.passaggio || ''];
   const minimo = x?.formati.length ? Math.min(...x.formati.map((f) => f.prezzo)) : p.price;
   const biotipi = biotipiPer(p, BIOTIPI);
-  const ricco = x?.confronto.ricco ? prodottoPerId(x.confronto.ricco) : undefined;
-  const economico = x?.confronto.economico ? prodottoPerId(x.confronto.economico) : undefined;
+  const altri = stessoObiettivo(p, x);
+  const primo = attivoPrincipale(p);
+  const tre = SU_PELLE.has(s?.passaggio || '') && s?.passaggio !== 'cerotti' && x?.pelle ? domande() : undefined;
+  // la foto: lo scontorno quando c'è, se no quella del negozio
+  const cz = (p as Prodotto & { cz?: [string | null, string | null, number | null, string] }).cz;
+  const foto = cz?.[3] === 's' && cz[1] ? { src: cz[1].replace(/-400\.webp$/, '-800.webp'), modo: 's' } : { src: p.image, modo: cz?.[3] === 't' ? 't' : 'm' };
   const lavori = [...(x?.bisogni || []), ...(x?.capelli?.bisogni || []), ...(x?.integrazione || [])].map((b) => LAVORO[b] || b);
   const [gSi, gNota] = gravidanza(x?.gravidanza ?? null, x?.fonti.gravidanza);
   // profumo, alcol, oli essenziali: «con» se l'INCI lo nomina, «senza» solo se lo sappiamo; il resto non si dice (16/10)
@@ -169,51 +175,38 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
   const rm = CATALOGO.modifiche[p.id]?.recensione_medico;
   const sofia = CHI_SIAMO.persone.find((x) => x.id === 'sofia');
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(36px, 6vw, 64px)' }}>
-      <nav className="piccolo briciole" aria-label="Dove sei">
+    <main className="contenitore pagina scheda">
+      <nav className="briciole" aria-label="Dove sei">
         <Link href="/catalogo">Catalogo</Link><span aria-hidden="true">/</span><Link href={`/catalogo/${cat.id}`}>{cat.nome}</Link>
       </nav>
 
-      <header className="p-testa">
-        <div className="p-foto"><FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
-        <div className="pila" style={{ ['--gap' as string]: '14px' }}>
-          {/* la marca porta alla sua pagina e gli attivi alla loro (19/11/2026, voti r-marche e r-ingredienti) */}
-          <span className="etichetta">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{pas ? ` · ${pas[0]}` : ''}</span>
-          <h1 className="titolo-2" style={{ fontSize: 'clamp(28px, 4.4vw, 44px)' }}>{p.name}</h1>
-          {p.subtitle && <p className="p-sottotitolo">{p.subtitle}</p>}
+      {/* ⚠️ LA SCHEDA È LA STESSA CARD, APERTA COME UN LIBRO (24/12/2026, restyling 2027, prova A): a sinistra il fronte, col
+          prodotto e il negozio; a destra il retro, con gli attivi uno per uno. */}
+      <article className="libro">
+        <div className="libro-fronte"><div className="libro-dentro">
+          <p className="libro-attivo">{primo ? <>{primo.nome}{primo.perc ? <b>{perc(primo.perc)}</b> : null}</> : pas?.[0]}</p>
+          {foto.src
+            // eslint-disable-next-line @next/next/no-img-element
+            ? <img className={`libro-foto libro-foto-${foto.modo}`} src={foto.src} alt={`${p.brand} ${p.name}`} width={800} height={800} decoding="async" fetchPriority="high" />
+            : <span className="libro-foto cozy-vuota" aria-hidden="true"><span /><span /></span>}
+          <div className="libro-piede">
+            <p className="libro-marca">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{misura(p) && !x?.formati.length ? `, ${misura(p)}` : ''}</p>
+            <h1>{p.name}</h1>
+            {p.subtitle && <p className="libro-sotto">{p.subtitle}</p>}
+            <div className="libro-compra">
+              <Campione href={p.affiliateUrl} prezzo={minimo} da_prezzo={!!x?.formati.length} dove={dove} id={p.id} da={`prodotto-${p.slug}`} />
+              <div className="libro-dove">{dove && <span>su {dove}</span>}<InfoNegozio negozio={dove} prezzo={minimo} breve /></div>
+            </div>
+          </div>
+        </div></div>
+        <div className="libro-retro">
           {p.sottoEsame && <p className="p-avviso" role="note">{p.sottoEsame.testo} <a href={p.sottoEsame.fonte} rel="noopener" target="_blank">Il parere</a></p>}
-          {s?.attivi.length ? (
-            <div className="riga-chip">{s.attivi.slice(0, 6).map((a) => { const g = ingredienti().find((x) => x.nomi.includes(a.nome)); const dentro = <>{a.nome}{a.perc ? <b>{perc(a.perc)}</b> : null}</>; return g ? <Link key={a.nome} href={`/ingredienti/${g.id}`} className="chip tenue">{dentro}</Link> : <span key={a.nome} className="chip tenue">{dentro}</span>; })}</div>
-          ) : null}
-          <div><Campione href={p.affiliateUrl} prezzo={minimo} da_prezzo={!!x?.formati.length} dove={dove} id={p.id} da={`prodotto-${p.slug}`} /></div>
-          <InfoNegozio negozio={dove} prezzo={minimo} />
-          <p className="p-prezzo">
-            {misura(p) ? <span>{x?.formati.length ? `${x.formati.length} misure` : misura(p)}</span> : null}
-            <span>{FASCIA[p.tier]}</span>
-          </p>
-          <p className="piccolo" style={{ maxWidth: '52ch' }}>{dove ? `Si compra su ${dove}. ` : ''}Il link è di affiliazione: se compri, Skinmatch riceve una piccola commissione. Il prezzo per te non cambia e non decide cosa consigliamo.</p>
+          {s?.attivi.length ? inFila(p).map((a, i) => <Voce key={a.nome} nome={a.nome} quanto={a.perc} prima={i === 0} />) : (
+            <div className="voce voce-ferma"><h2>Gli attivi</h2><div className="voce-dentro"><p>{s?.inci ? 'Nell’elenco degli ingredienti non abbiamo riconosciuto un attivo fra quelli che spieghiamo.' : 'Non li abbiamo ancora riconosciuti: l’elenco degli ingredienti di questo prodotto non c’è ancora.'}{p.description ? ` ${p.description}` : ''}</p></div></div>
+          )}
+          {s && s.attivi.length > 0 && !s.inci && <p className="libro-nota">Dal nome e dalla descrizione del prodotto: l’elenco degli ingredienti non c’è ancora.</p>}
         </div>
-      </header>
-
-      {/* ⚠️ TUTTE LE OFFERTE (4/12/2026, Federico: «mostra tutti come alternative dal meno costoso al più costoso nella loro
-          scheda prodotto come avviene anche sugli altri»): l'ordine lo dà al_sito.py (prezzo più la spedizione di un pezzo) */}
-      {offerte.length > 1 && (
-        <section className="pila p-sez" aria-labelledby="offerte">
-          <h2 id="offerte" className="titolo-3">Dove si compra · {offerte.length} negozi</h2>
-          <ol className="misure offerte">
-            {offerte.map((o, i) => (
-              <li key={o.negozio}>
-                <span className="pila" style={{ ['--gap' as string]: '4px' }}>
-                  <span><b>{o.negozio}</b>{i === 0 ? <span className="chip tenue offerta-prima">il più conveniente</span> : null}</span>
-                  <InfoNegozio negozio={o.negozio} prezzo={o.prezzo} breve />
-                </span>
-                <Campione href={o.link} prezzo={o.prezzo} dove={o.negozio} id={p.id} da={`prodotto-${p.slug}-offerta`} />
-              </li>
-            ))}
-          </ol>
-          <p className="piccolo">Dal più conveniente al più caro: il prezzo, più la spedizione di un pezzo quando il negozio la dichiara. Prezzi dei negozi all’ultimo aggiornamento.</p>
-        </section>
-      )}
+      </article>
 
       {rm?.prodotto && sofia && (
         <section className="recensione-medico pila" aria-labelledby="recensione" style={{ ['--gap' as string]: '10px' }}>
@@ -230,116 +223,99 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
         </section>
       )}
 
-      <section className="pila p-sez" aria-labelledby="scheda">
-        <h2 id="scheda" className="titolo-3">La scheda</h2>
-        <dl className="voci">
-          {pas && <div><dt>Passaggio · quando</dt><dd>{pas[0]}{s?.momento && SU_PELLE.has(s.passaggio) && s.passaggio !== 'cerotti' ? ` · ${s.momento}` : ''}<span className="piccolo">{pas[1][0].toUpperCase() + pas[1].slice(1)}.</span></dd></div>}
+      <section aria-labelledby="scheda">
+        <h2 id="scheda">Prima di sceglierlo</h2>
+        <dl className="fatti">
+          {pas && <div><dt>Quando si usa</dt><dd>{pas[0]}{s?.momento && SU_PELLE.has(s.passaggio) && s.passaggio !== 'cerotti' ? `, ${s.momento}` : ''}: {pas[1]}.{s && SU_PELLE.has(s.passaggio) && s.passaggio !== 'spf' && s.fotosensibilizzante ? ' Il giorno dopo serve la protezione solare.' : ''}</dd></div>}
           {x?.pelle && SU_PELLE.has(s?.passaggio || '') && s?.passaggio !== 'cerotti' && (
-            <div><dt>Per quale pelle</dt><dd>{pelleTesto(x.pelle)}{fonteSebo(x.fonti.sebo) && <span className="piccolo">{fonteSebo(x.fonti.sebo)}</span>}</dd></div>
+            <div><dt>Per quale pelle</dt><dd>{pelleTesto(x.pelle)}. {REATTIVA[x.pelle.reattiva]}. {fonteSebo(x.fonti.sebo)}</dd></div>
           )}
-          {x?.pelle && SU_PELLE.has(s?.passaggio || '') && (
-            <div><dt><ConTermini testo="Pelle reattiva" /></dt><dd>{REATTIVA[x.pelle.reattiva]}</dd></div>
-          )}
-          {x?.capelli && (
-            <div><dt>Per quale cute</dt><dd>{x.capelli.cute.map((c) => CUTE[c] || c).join(', ').replace(/^./, (c) => c.toUpperCase())}</dd></div>
-          )}
-          <div><dt>Attivi principali</dt><dd>{s?.attivi.length ? <ConTermini testo={attiviTesto(p)} /> : 'Non ancora riconosciuti'}<span className="piccolo">{s?.inci ? 'Letti dall’elenco degli ingredienti.' : 'Dal nome e dalla descrizione del prodotto: l’elenco degli ingredienti non c’è ancora.'}</span></dd></div>
-          {lavori.length > 0 && <div><dt>Per cosa lavora</dt><dd>{lavori.join(', ').replace(/^./, (c) => c.toUpperCase())}</dd></div>}
+          {x?.capelli && <div><dt>Per quale cute</dt><dd>{x.capelli.cute.map((c) => CUTE[c] || c).join(', ').replace(/^./, (c) => c.toUpperCase())}.</dd></div>}
           {s && SU_PELLE.has(s.passaggio) && (
-            <div><dt>Forza</dt><dd><span className="pallini" aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= s.forza ? 'on' : ''} />)}</span>{FORZA[s.forza]}<span className="piccolo">{FORZA_NOTA[s.forza][0].toUpperCase() + FORZA_NOTA[s.forza].slice(1)}.</span></dd></div>
+            <div><dt>Quanto è forte</dt><dd><span className="pallini" aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= s.forza ? 'on' : ''} />)}</span>{FORZA[s.forza][0].toUpperCase() + FORZA[s.forza].slice(1)}: {FORZA_NOTA[s.forza]}.</dd></div>
           )}
-          <div><dt>Gravidanza e allattamento</dt><dd>{gSi}<span className="piccolo">{gNota}</span></dd></div>
-          {s && SU_PELLE.has(s.passaggio) && s.passaggio !== 'spf' && (
-            <div><dt><ConTermini testo="Fotosensibilizzante" /></dt><dd>{s.fotosensibilizzante ? 'Sì: il giorno dopo serve la protezione solare' : 'No'}</dd></div>
+          <div><dt>In gravidanza e allattamento</dt><dd>{gSi}. {gNota}</dd></div>
+          {lavori.length > 0 && <div><dt>Per che cosa lavora</dt><dd>{lavori.join(', ').replace(/^./, (c) => c.toUpperCase())}.</dd></div>}
+          {(s?.spf || (s?.texture && s.passaggio !== 'integratore') || sensibili.length > 0) && (
+            <div><dt>Che cosa sapere</dt><dd>{[
+              s?.spf ? `SPF ${s.spf}` : '', s?.texture && s.passaggio !== 'integratore' ? `Texture ${s.texture}` : '',
+              sensibili.map(([c, n], i) => `${i ? (c ? 'con' : 'senza') : c ? 'Con' : 'Senza'} ${n}`).join(', '),
+            ].filter(Boolean).join('. ')}.</dd></div>
           )}
-          {s?.spf ? <div><dt>Protezione</dt><dd>SPF {s.spf}</dd></div> : null}
-          {s?.texture && s.passaggio !== 'integratore' && <div><dt>Texture</dt><dd>{s.texture[0].toUpperCase() + s.texture.slice(1)}</dd></div>}
-          {sensibili.length > 0 && (
-            <div><dt>{elenca(sensibili.map(([, n]) => n))}</dt><dd>{sensibili.map(([c, n], i) => `${i ? (c ? 'con' : 'senza') : c ? 'Con' : 'Senza'} ${n}`).join(' · ')}</dd></div>
-          )}
-          <div><dt>Prezzo</dt><dd>{euro(p.price)}{misura(p) ? ` per ${misura(p)}` : ''}<span className="piccolo">{FASCIA[p.tier][0].toUpperCase() + FASCIA[p.tier].slice(1)}, rispetto agli altri prodotti dello stesso passaggio. Prezzo del negozio all’ultimo aggiornamento.</span></dd></div>
         </dl>
+        {biotipi.length > 0 && <p className="scheda-tipi">Lo trovi fra i prodotti per: {biotipi.slice(0, 6).map((b, i) => <span key={b.id}>{i > 0 && ', '}<Link href={`/biotipi/${b.id}`}>{b.titolo.split(',')[0].replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase())}</Link></span>)}.</p>}
       </section>
 
-      {x && x.formati.length > 1 && (
-        <section className="pila p-sez" aria-labelledby="misure">
-          <h2 id="misure" className="titolo-3">Misure disponibili</h2>
-          <div className="misure">
-            {x.formati.map((f) => (
-              <div key={f.misura}>
-                <span><b>{f.misura}</b></span>
-                <Campione href={f.link} prezzo={f.prezzo} dove={dove} id={p.id} da={`prodotto-${p.slug}-misura`} />
-              </div>
-            ))}
-          </div>
-          <p className="piccolo">La misura si sceglie sul sito del negozio.</p>
-        </section>
+      {tre && x?.pelle && (
+        <VaBenePerTe testi={tre} chi={{ sebo: x.pelle.sebo, reattiva: x.pelle.reattiva, gravidanza: x.gravidanza, retinoide: !!x.fonti.gravidanza?.includes('retinoid') }}>
+          <Link href="/test?percorso=viso" className="link">Fai il test intero, tre minuti</Link>
+        </VaBenePerTe>
       )}
 
-      {(ricco || economico) && (
-        <section className="pila p-sez" aria-labelledby="confronto">
-          <div className="pila" style={{ ['--gap' as string]: '8px' }}>
-            <h2 id="confronto" className="titolo-3">A confronto</h2>
-            <p className="piccolo" style={{ maxWidth: '62ch' }}>Prodotti simili: stesso passaggio, stesso attivo principale, formato vicino. {ricco && economico ? 'Uno più ricco di attivi e uno meno ricco che costa meno.' : ricco ? 'Uno più ricco di attivi.' : 'Uno meno ricco che costa meno.'}</p>
-          </div>
-          <div className="confronto">
-            <Confronto p={p} etichetta="Questo" questo />
-            {ricco && <Confronto p={ricco} etichetta="Più ricco" rispetto={p} />}
-            {economico && <Confronto p={economico} etichetta="Più economico" rispetto={p} />}
-          </div>
+      <div className="due">
+        <section aria-labelledby="inci">
+          <h2 id="inci">L’etichetta</h2>
+          {x?.inci ? (
+            <>
+              <p className="inci">{x.inci.map((i, n) => { const t = i[0] + i.slice(1).toLowerCase(); return <span key={n}>{n > 0 && ', '}{eAttivo(i, (s?.attivi || []).map((a) => a.nome)) ? <b>{t}</b> : t}</span>; })}.</p>
+              <p className="piccolo">In grassetto gli attivi. Dal più abbondante al meno abbondante; sotto l’1% l’ordine è libero. {fonteInci(x.fonti.inci)}</p>
+            </>
+          ) : (
+            <p className="piccolo">L’elenco degli ingredienti (INCI) non è ancora nella scheda: lo cerchiamo dalle fonti ufficiali del produttore. Finché manca, la gravidanza resta da verificare.</p>
+          )}
         </section>
-      )}
 
-      {letture.length > 0 && (
-        <section className="pila p-sez" aria-labelledby="letture">
-          <h2 id="letture" className="titolo-3">Da leggere</h2>
-          <div className="griglia" style={{ ['--min' as string]: '260px' }}>
-            {letture.map((a) => (
-              <Link key={a.slug} href={`/rivista/${a.slug}`} className="carta pila" style={{ ['--gap' as string]: '6px' }}>
-                <span className="etichetta">La Rivista</span><span className="titolo-3">{a.titolo}</span><span className="piccolo">{a.sommario}</span>
-              </Link>
-            ))}
-          </div>
+        {/* ⚠️ TUTTE LE OFFERTE (4/12/2026, Federico: «mostra tutti come alternative»): l'ordine lo dà al_sito.py (prezzo più la
+            spedizione di un pezzo). Dal 24/12 senza «il più conveniente»: l'ordine lo dice già. */}
+        <section aria-labelledby="offerte">
+          <h2 id="offerte">Dove si compra</h2>
+          {x && x.formati.length > 1 && (
+            <ul className="negozi" aria-label="Misure disponibili">
+              {x.formati.map((f) => <li key={f.misura}><span><b>{f.misura}</b><small>su {dove}</small></span><Campione href={f.link} prezzo={f.prezzo} dove={dove} id={p.id} da={`prodotto-${p.slug}-misura`} /></li>)}
+            </ul>
+          )}
+          {(offerte.length > 1 || !(x && x.formati.length > 1)) && (
+            <ul className="negozi">
+              {(offerte.length ? offerte : [{ negozio: dove || 'Il negozio', prezzo: minimo, link: p.affiliateUrl }]).map((o) => (
+                <li key={o.negozio}>
+                  <span><b>{o.negozio}</b><InfoNegozio negozio={o.negozio} prezzo={o.prezzo} breve /></span>
+                  <Campione href={o.link} prezzo={o.prezzo} dove={o.negozio} id={p.id} da={offerte.length > 1 ? `prodotto-${p.slug}-offerta` : `prodotto-${p.slug}`} />
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="piccolo">Prezzi dei negozi all’ultimo aggiornamento. I link sono di affiliazione: se compri, Skinmatch riceve una piccola commissione. Per te non cambia nulla, e non decide che cosa consigliamo.</p>
         </section>
-      )}
+      </div>
 
-      <section className="pila p-sez" aria-labelledby="inci">
-        <h2 id="inci" className="titolo-3">Gli ingredienti</h2>
-        {x?.inci ? (
-          <details className="apri">
-            <summary>L’elenco completo (INCI), {x.inci.length} ingredienti</summary>
-            <p className="inci">{x.inci.map((i) => i[0] + i.slice(1).toLowerCase()).join(', ')}.</p>
-            <p className="piccolo">{fonteInci(x.fonti.inci)} Dal più abbondante al meno abbondante; sotto l’1% l’ordine è libero.</p>
-          </details>
-        ) : (
-          <p className="piccolo" style={{ maxWidth: '62ch' }}>L’elenco degli ingredienti non è ancora nella scheda: lo cerchiamo dalle fonti ufficiali del produttore. Finché manca, la gravidanza resta da verificare.</p>
-        )}
-      </section>
-
-      {biotipi.length > 0 && (
-        <section className="pila p-sez" aria-labelledby="biotipi">
-          <h2 id="biotipi" className="titolo-3">Per quali tipi di pelle è</h2>
-          <div className="riga-chip">{biotipi.slice(0, 8).map((b) => <Link key={b.id} href={`/biotipi/${b.id}`} className="chip">{b.titolo}</Link>)}</div>
-          {biotipi.length > 8 && <p className="piccolo">E altri {biotipi.length - 8}: il test dice quale è il tuo.</p>}
+      {altri.length > 0 && (
+        <section aria-labelledby="altri">
+          <h2 id="altri">Per lo stesso obiettivo</h2>
+          <div className="scheda-altri scorri-x">{altri.map((q) => <SchedaProdotto key={q.id} p={q} da={`prodotto-${p.slug}-simili`} />)}</div>
         </section>
       )}
 
       {/* le recensioni di chi usa Il mio Skinmatch (27/11/2026): in prova le vede solo chi è dentro */}
       <RecensioniProdotto prodotto={p.id} nome={`${p.brand} ${p.name}`} />
-      <section className="pila p-sez" aria-labelledby="fonti" style={{ ['--gap' as string]: '10px' }}>
-        <h2 id="fonti" className="titolo-3">Come è fatta questa scheda</h2>
-        <p className="piccolo" style={{ maxWidth: '68ch' }}>
-          La scheda la compiliamo noi, dal nome, dalla descrizione e dall’elenco degli ingredienti del prodotto, con regole uguali per tutti i prodotti: la forza dagli attivi e dalle loro percentuali, la gravidanza dagli ingredienti da evitare, la pelle dalle indicazioni del produttore e dalla texture.
-          {x?.mancano.length ? ` Ancora da verificare: ${x.mancano.map((m) => MANCA[m] || m).join(', ')}.` : ''}
-        </p>
-        <p className="piccolo">Non sostituisce il parere del medico o del farmacista. <Link className="link" href="/chi-siamo">Chi siamo</Link></p>
-      </section>
 
-      <section className="carta pila p-fine" style={{ ['--gap' as string]: '12px' }}>
-        <h2 className="titolo-3">Va bene per la tua pelle?</h2>
-        <p className="piccolo" style={{ maxWidth: '52ch' }}>Il test parte da quello che vedi allo specchio, ti dice che tipo di pelle hai e ti dà una routine con i prodotti adatti.</p>
-        <div className="riga-inviti"><Invito href="/test">Fai il test</Invito><Stendi href={`/catalogo/${cat.id}`}>Gli altri della categoria</Stendi></div>
-      </section>
+      {letture.length > 0 && (
+        <nav className="indice" aria-labelledby="letture">
+          <h2 id="letture">Da leggere</h2>
+          <ul className="indice-lungo">{letture.map((a) => <li key={a.slug}><Link href={`/rivista/${a.slug}`}>{a.titolo}</Link></li>)}</ul>
+        </nav>
+      )}
+
+      {!tre && (
+        <section className="fine">
+          <div><h2>Va bene per te?</h2><p>Il test parte da quello che vedi allo specchio e ti dà una routine con i prodotti adatti.</p></div>
+          <Invito href="/test">Fai il test</Invito>
+        </section>
+      )}
+
+      <p className="piccolo scheda-fonti">
+        La scheda la compiliamo noi, dal nome, dalla descrizione e dall’elenco degli ingredienti, con regole uguali per tutti i prodotti: la forza dagli attivi e dalle percentuali, la gravidanza dagli ingredienti da evitare, la pelle dalle indicazioni del produttore e dalla texture.
+        {x?.mancano.length ? ` Ancora da verificare: ${x.mancano.map((m) => MANCA[m] || m).join(', ')}.` : ''} Non sostituisce il parere del medico o del farmacista. <Link className="link" href="/chi-siamo">Chi siamo</Link>
+      </p>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{
         '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, url,
@@ -359,41 +335,60 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
   );
 }
 
-// Una colonna del confronto: cosa ha in più o in meno e quanto costa rispetto a questo (formati vicini: lib/simili.ts).
-function Confronto({ p, etichetta, questo, rispetto }: { p: Prodotto; etichetta: string; questo?: boolean; rispetto?: Prodotto }) {
-  const s = p.scheda!;
-  const href = indirizzo(p);
-  const nomi = (q?: Prodotto) => new Set((q?.scheda?.attivi || []).map((a) => a.nome));
-  const inPiu = rispetto ? [...nomi(p)].filter((n) => !nomi(rispetto).has(n)) : [];
-  const inMeno = rispetto ? [...nomi(rispetto)].filter((n) => !nomi(p).has(n)) : [];
-  const diff = rispetto ? Math.round((1 - p.price / rispetto.price) * 100) : 0;
+// gli attivi della scheda, dal principale in giù
+function inFila(p: Prodotto) {
+  const g = principale(p)?.attivo;
+  const v = [...(p.scheda?.attivi || [])];
+  return v.sort((a, b) => Number(!!g?.nomi.includes(b.nome)) - Number(!!g?.nomi.includes(a.nome)));
+}
+
+// ⚠️ PER LO STESSO OBIETTIVO (24/12/2026): al posto del confronto «più ricco / più economico» (dal 23/12 niente convenienza nei
+// contenuti). Stessa categoria e stesso attivo principale, dalla scheda più completa; se sono pochi, chi lavora sulle stesse cose.
+function stessoObiettivo(p: Prodotto, x?: SchedaEstesa): Prodotto[] {
+  const g = principale(p)?.attivo.id;
+  const lav = new Set(p.scheda?.lavoro || []);
+  const scelti = [x?.confronto.ricco, x?.confronto.economico].map((id) => (id ? prodottoPerId(id) : undefined)).filter((q): q is Prodotto => !!q && !q.sottoEsame);
+  const voto = (q: Prodotto) => (g && principale(q)?.attivo.id === g ? 100 : 0) + (q.scheda?.passaggio === p.scheda?.passaggio ? 60 : 0) + (q.scheda?.lavoro || []).filter((l) => lav.has(l)).length * 12 + (q.brand === p.brand ? -25 : 0) + (q.scheda?.valore || 0) / 10;
+  const resto = PRODOTTI.filter((q) => q.id !== p.id && q.category === p.category && !q.sottoEsame && !q.fuoriTest && q.image && indirizzo(q) && !stessoProdotto(p, q) && !scelti.includes(q))
+    .map((q) => ({ q, v: voto(q) })).sort((a, b) => b.v - a.v).map(({ q }) => q);
+  const lista: Prodotto[] = [];
+  for (const q of [...scelti, ...resto]) { if (!lista.some((y) => y.brand === q.brand && stessoProdotto(y, q))) lista.push(q); if (lista.length === 4) break; }
+  return lista;
+}
+
+// Un attivo del retro. Il primo è aperto: è quello che si paga. Il testo per esteso (contesti.json) si vede quando è approvato;
+// se no la voce usa attivi.json, già sul sito, e per gli altri ingredienti il glossario.
+function Voce({ nome, quanto, prima }: { nome: string; quanto: number | null; prima: boolean }) {
+  const e = esteso(nome);
+  const a = ATTIVI.find((x) => x.nomi.includes(nome));
+  const t = !a && !e ? TERMINI.find((x) => x.nome.toLowerCase() === nome.toLowerCase() || x.parole.some((w) => w.toLowerCase() === nome.toLowerCase())) : undefined;
+  const pagina = a && ingredienti().some((x) => x.id === a.id) ? `/ingredienti/${a.id}` : t ? `/glossario#${t.id}` : null;
+  const guida = e && ARTICOLI.find((x) => x.slug === e.leggi);
+  const testa = <><span>{nome.charAt(0).toUpperCase() + nome.slice(1)}</span>{quanto ? <b>{perc(quanto)}</b> : null}</>;
+  if (!e && !a && !t) return <div className="voce voce-ferma"><h2>{testa}</h2></div>;
+  const coppie = (v: string[][]) => v.map(([n, c]) => <p key={n}>{n}{c && <span>, {c}</span>}</p>);
   return (
-    <div className={`carta pila${questo ? ' questo' : ''}`} style={{ ['--gap' as string]: '10px' }}>
-      <span className="etichetta">{etichetta}</span>
-      <div className="prodotto">
-        <div className="foto-carta"><FotoProdotto src={p.image} alt="" variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} /></div>
-        <div className="pila" style={{ ['--gap' as string]: '4px', minWidth: 0 }}>
-          <span className="marca">{p.brand}</span>
-          {questo || !href ? <span className="nome">{p.name}</span> : <Link className="nome" href={href}>{p.name}</Link>}
-          {p.subtitle && <span className="sottotitolo">{p.subtitle}</span>}
-          {!questo && href && <Link className="piccolo link-scheda" href={href}>Vai alla scheda</Link>}
-        </div>
+    <details className="voce" open={prima}>
+      <summary><h2>{testa}</h2></summary>
+      <div className="voce-dentro">
+        <p>{e ? `${e.cosa} ${e.fa}` : a ? a.cosa : t!.testo}</p>
+        {(e || a) && (
+          <dl>
+            {prima && <div><dt>Quanto ce n’è</dt><dd><p>{quanto ? `Il${perc(quanto)}, dichiarato dalla marca.` : 'La marca non dichiara la percentuale.'}</p>{e?.quanto && <p><span>{e.quanto}</span></p>}</dd></div>}
+            {e ? (
+              <>
+                <div><dt>Quanto ci vuole</dt><dd><p>{e.tempi}</p></dd></div>
+                {prima && e.bene.length > 0 && <div><dt>Sta bene con</dt><dd>{coppie(e.bene)}</dd></div>}
+                {prima && e.separato.length > 0 && <div><dt>Meglio separato da</dt><dd>{coppie(e.separato)}</dd></div>}
+              </>
+            ) : null}
+            {a && !(e && prima) && <div><dt>Per chi è</dt><dd><p>{a.per_chi}</p></dd></div>}
+            {a && <div><dt>Attenzione</dt><dd><p>{a.attenzione}</p></dd></div>}
+          </dl>
+        )}
+        {pagina && <p className="voce-vie"><Link href={pagina} className="link">{a ? 'La pagina di questo attivo' : 'Nel glossario'}</Link>{prima && guida && <Link href={`/rivista/${guida.slug}`} className="link">La guida nella Rivista</Link>}</p>}
       </div>
-      <dl className="voci stretta">
-        <div><dt>Attivi</dt><dd>{s.attivi.length ? s.attivi.slice(0, 5).map((a) => a.nome + perc(a.perc)).join(', ') : 'non riconosciuti'}</dd></div>
-        <div><dt>Forza</dt><dd><span className="pallini" aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= s.forza ? 'on' : ''} />)}</span>{FORZA[s.forza]}</dd></div>
-        <div><dt>INCI</dt><dd>{s.inci ? 'nella scheda' : 'non ancora'}</dd></div>
-        <div><dt>Prezzo</dt><dd><b>{euro(p.price)}</b>{misura(p) ? ` · ${misura(p)}` : ''}</dd></div>
-      </dl>
-      {rispetto && percheSimile(rispetto, p) && <p className="piccolo perche-simile"><strong>Perché è simile:</strong> {percheSimile(rispetto, p)}</p>}
-      {rispetto && (
-        <p className="piccolo">
-          {etichetta === 'Più ricco'
-            ? <>{inPiu.length ? `In più: ${inPiu.slice(0, 4).join(', ')}. ` : 'Più attivi con la percentuale dichiarata. '}{diff > 0 ? `E costa il ${diff}% in meno.` : diff < 0 ? `Costa il ${-diff}% in più.` : ''}</>
-            : <>{`Costa il ${diff}% in meno.`}{inMeno.length ? ` In meno: ${inMeno.slice(0, 4).join(', ')}.` : ''}</>}
-        </p>
-      )}
-    </div>
+    </details>
   );
 }
 
@@ -405,8 +400,8 @@ function PaginaEsaurita({ e, slug }: { e: Esaurito; slug: string }) {
   const pas = PASSAGGIO[e.scheda?.passaggio || ''];
   const url = `https://skinmatch.it/catalogo/${slug}/${e.slug}`;
   return (
-    <main className="contenitore sezione pila esaurita" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
-      <nav className="piccolo briciole" aria-label="Dove sei">
+    <main className="contenitore pagina scheda esaurita">
+      <nav className="briciole" aria-label="Dove sei">
         <Link href="/catalogo">Catalogo</Link><span aria-hidden="true">/</span><Link href={`/catalogo/${cat.id}`}>{cat.nome}</Link>
       </nav>
       <header className="p-testa">
@@ -444,10 +439,9 @@ function PaginaEsaurita({ e, slug }: { e: Esaurito; slug: string }) {
         </dl>
         {e.description && <p className="testo" style={{ maxWidth: '68ch' }}>{e.description}</p>}
       </section>
-      <section className="carta pila p-fine" style={{ ['--gap' as string]: '12px' }}>
-        <h2 className="titolo-3">Va bene per la tua pelle?</h2>
-        <p className="piccolo" style={{ maxWidth: '52ch' }}>Il test ti dice che tipo di pelle hai e ti dà una routine con i prodotti in vendita adatti a te.</p>
-        <div className="riga-inviti"><Invito href="/test">Fai il test</Invito><Stendi href={`/catalogo/${cat.id}`}>Gli altri della categoria</Stendi></div>
+      <section className="fine">
+        <div><h2>Va bene per te?</h2><p>Il test ti dice che tipo di pelle hai e ti dà una routine con i prodotti in vendita adatti a te.</p><Link href={`/catalogo/${cat.id}`} className="link">Gli altri della categoria</Link></div>
+        <Invito href="/test">Fai il test</Invito>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{
         '@context': 'https://schema.org', '@type': 'Product', name: e.name, brand: { '@type': 'Brand', name: e.brand }, url, ...(e.image ? { image: e.image } : {}), description: e.description,
