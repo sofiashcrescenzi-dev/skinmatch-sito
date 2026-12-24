@@ -127,7 +127,7 @@ test('acceso: la scelta compare, il Salone parte una volta sola, raggruppa e ris
     assert.equal(t.telegram.length, 1);
     assert.equal(t.telegram[0].chat_id, 'chat-a');
     assert.match(t.telegram[0].text, /c'è una risposta a un tuo post nel Salone/i);
-    assert.match(t.telegram[0].text, /https:\/\/skinmatch\.it\/salone#p=1/);
+    assert.match(t.telegram[0].text, /https:\/\/skinmatch\.it\/salone\?da=pt#p=1/);
     assert.match(t.telegram[0].text, /promemoria\/via\?p=a&f=[0-9a-f]{32}&t=salone/);
     await t.giro(); await t.giro();
     assert.equal(t.telegram.length, 1, 'una volta sola');
@@ -224,7 +224,7 @@ test('Rivista: solo articoli nuovi sui temi del proprio test, uno a settimana, s
     assert.equal(t.telegram.length, 1);
     assert.equal(t.telegram[0].chat_id, 'chat-a');
     assert.match(t.telegram[0].text, /c'è un articolo nuovo per la tua routine/i);
-    assert.match(t.telegram[0].text, /https:\/\/skinmatch\.it\/rivista(\s|$)/, 'il link è l\'indice, non l\'articolo');
+    assert.match(t.telegram[0].text, /https:\/\/skinmatch\.it\/rivista\?da=pt(\s|$)/, 'il link è l\'indice, non l\'articolo');
     assert.doesNotMatch(t.telegram[0].text, VIETATE);
     assert.doesNotMatch(t.telegram[0].text, /brufoli|mento|fronte/i);
     assert.deepEqual((await t.q("SELECT rif FROM avvisi_fatti WHERE tipo = 'rivista'")).map((r) => r.rif), ['brufoli-mento-fronte']);
