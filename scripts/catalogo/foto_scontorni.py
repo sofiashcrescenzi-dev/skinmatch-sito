@@ -16,9 +16,10 @@ capo, questo rimette in ogni prodotto la chiave CHIAVE:
         modo  s = scontorno (file con trasparenza)          m = foto intera in multiply (fondo bianco)
               t = foto intera come tessera (fondo non bianco, scena)
 e AMB = 'p' quando la foto e gia una bella scena pulita (la card A, a tutta card).
-⚠️ I FILE NON SI CARICANO DA QUI: le foto nuove aspettano il sì del PO. Finche non c'e, --base resta vuoto e
-prodotti.json porta solo la tinta e il modo (la card B posa la foto intera sulla tinta, in multiply). Per l'anteprima in
-locale: --base /sc/ --copia-in public/sc (public/sc non si committa).
+⚠️ I FILE SONO ONLINE DAL SÌ DEL PO (24/12/2026): stanno in public/immagini/sc, dentro il repository, e il giro del
+mattino li copia li con --base /immagini/sc/ --copia-in public/immagini/sc (aggiorna.py). I file dei prodotti usciti si
+tolgono da soli. Senza --base prodotti.json porta solo la tinta e il modo, e la card usa la foto del negozio.
+Gli scontorni che i controlli hanno passato ma a occhio non reggono stanno in foto-scontorni-no.json: foto del negozio.
 
 L'indice scripts/catalogo/foto-scontorni.json (committato) ricorda ogni foto gia guardata: ogni giro fa solo le nuove,
 entro --minuti. Se Vision non c'e (Mac vecchio, swiftc assente) il passo esce senza toccare niente.
@@ -69,6 +70,7 @@ def negozi_della_scheda(o):
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 INDICE = QUI / 'foto-scontorni.json'
+NO = QUI / 'foto-scontorni-no.json'   # {impronta: perche}: scartati a occhio, resta la foto del negozio
 RIQUADRI = QUI / 'foto-riquadri.json'   # Skinmatch non ce l'ha: resta vuoto
 FILE = Path(os.environ.get('SCONTORNI_DIR', Path.home() / '.skinmatch-scontorni'))
 SORGENTE = QUI / 'scontorno' / 'scontorna.swift'
@@ -282,6 +284,8 @@ def main():
             stessi[v['h']] = stessi.get(v['h'], 0) + 1
     segnaposto = lambda k: k in finte or stessi.get((indice.get(k) or {}).get('h'), 0) >= 3
     riquadri = json.loads(RIQUADRI.read_text()) if RIQUADRI.exists() else {}
+    no = json.loads(NO.read_text()) if NO.exists() else {}
+    usati = set()
     for o in dati:
         o.pop(CHIAVE, None)
         o.pop(AMB, None)
@@ -299,15 +303,20 @@ def main():
             modo = voce.get('modo', 'm')
             if voce['e'] == 's':
                 modo = 's'
-                if a.base and (FILE / f'{impronta(u)}-400.webp').exists():
+                if impronta(u) in no:
+                    modo = 'm'
+                elif a.base and (FILE / f'{impronta(u)}-400.webp').exists():
                     file_ = f'{a.base}{impronta(u)}-400.webp'
                     if copia:
                         for lato in (400, 800):
-                            shutil.copy2(FILE / f'{impronta(u)}-{lato}.webp', copia / f'{impronta(u)}-{lato}.webp')
+                            nome = f'{impronta(u)}-{lato}.webp'
+                            usati.add(nome)
+                            if not (copia / nome).exists() or (copia / nome).stat().st_size != (FILE / nome).stat().st_size:
+                                shutil.copy2(FILE / nome, copia / nome)
                 else:
                     modo = 'm'  # il file non e online: la foto intera sulla tinta
             # il quinto posto dice che lo scontorno di Vision e credibile anche quando il file non e online (modo m)
-            o[CHIAVE] = [voce.get('t'), file_, voce.get('ar'), modo] + ([1] if voce['e'] == 's' else [])
+            o[CHIAVE] = [voce.get('t'), file_, voce.get('ar'), modo] + ([1] if voce['e'] == 's' and impronta(u) not in no else [])
             conta[modo] += 1
         else:
             conta['senza'] += 1
@@ -317,6 +326,15 @@ def main():
         elif voce and voce.get('amb'):
             o[AMB] = 'p'
             conta['amb_p'] += 1
+    # i file dei prodotti usciti dal catalogo: via dalla cartella del sito (restano in ~/.skinmatch-scontorni). Mai con
+    # --percorsi, che guarda solo una parte dei prodotti, e mai se quasi tutto sparisce: sarebbe un guasto
+    if copia and scelti is None:
+        vecchi = [f for f in copia.glob('*.webp') if f.name not in usati]
+        if len(vecchi) <= max(40, len(usati) // 3):
+            for f in vecchi:
+                f.unlink()
+        else:
+            print(f'ATTENZIONE: {len(vecchi)} file da togliere su {len(usati)} usati, non tocco niente')
     cat.write_text(json.dumps(doc, ensure_ascii=False, separators=(',', ':')))
     print('nel catalogo:', conta)
 

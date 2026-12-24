@@ -79,7 +79,8 @@ for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altr
 # ⚠️ LE CARD «COZY» (20/12/2026, scelte 149 e 15 del PO): al_sito.py riscrive prodotti.json da capo, lo scontorno
 # rimette in ogni prodotto la tinta e il modo della card (foto_scontorni.py: guarda con Apple Vision solo le foto nuove,
 # entro 15 minuti). Se non va, il giro continua: senza tinta la card posa la foto sulla carnagione della categoria.
-r = subprocess.run([sys.executable, str(Path(__file__).parent / 'foto_scontorni.py'), '--minuti', '15'], capture_output=True, text=True, cwd=R)
+r = subprocess.run([sys.executable, str(Path(__file__).parent / 'foto_scontorni.py'), '--minuti', '15',
+                    '--base', '/immagini/sc/', '--copia-in', 'public/immagini/sc'], capture_output=True, text=True, cwd=R)
 if r.returncode:
     print('card cozy, scontorno non fatto:', (r.stdout + r.stderr)[-300:])
 dopo = impronta()
