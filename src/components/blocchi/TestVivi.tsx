@@ -1,7 +1,7 @@
-// I QUATTRO TEST, RIPENSATI (prova del 25/12/2026). Stessa struttura: il completo in grande, gli altri tre in fila. Cambia come si
+// I QUATTRO TEST, RIPENSATI (25/12/2026, scelta 109 del PO). Stessa struttura: il completo in grande, gli altri tre in fila. Cambia come si
 // presentano: niente foto incorniciata e riquadro beige, ma le due mezzelune del segno che si incontrano mentre la carta arriva.
 // Nel completo sono la pelle e la cute; negli altri tre a sinistra c'è quello che guardi, a destra quello che ne esce.
-// Le carte vanno dal fototipo più chiaro al più scuro. Il movimento è legato allo scorrimento (blocchi.css): senza, tutto è già a posto.
+// Le carte vanno dal fototipo più chiaro al più scuro. Il movimento è legato allo scorrimento (test-vivi.css): senza, tutto è già a posto.
 import Link from 'next/link';
 import { immagine, PERCORSI_SCELTA } from '@/lib/dati';
 import Icona, { type NomeIcona } from '@/components/Icona';

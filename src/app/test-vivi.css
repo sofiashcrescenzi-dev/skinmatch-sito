@@ -1,0 +1,63 @@
+/* I QUATTRO TEST DELLA HOME, nelle due mezzelune del segno (25/12/2026, scelta 109 del PO). Si spengono con «test» in
+   lib/ritocchi.ts. Ogni movimento usa solo transform e opacity; con «riduci movimento» tutto è fermo e già al suo posto. */
+.tv { display: grid; gap: clamp(12px, 1.6vw, 18px); grid-template-columns: minmax(0, 1fr); }
+.tv-carta { --sotto: var(--f1); --lato: var(--f5); display: grid; grid-template-rows: auto 1fr; gap: clamp(20px, 2.4vw, 30px); padding: clamp(20px, 2.2vw, 28px); border-radius: 26px; background: var(--sotto); color: var(--cacao); text-decoration: none; overflow: clip; min-width: 0; view-timeline: --carta block; }
+.tv-cute { --sotto: var(--f2); --lato: var(--f6); }
+.tv-integrazione { --sotto: var(--f3); --lato: var(--cacao); }
+.tv-carta:focus-visible { outline: 3px solid var(--cacao); outline-offset: 3px; }
+.tv-segno { container-type: inline-size; width: min(100%, 300px); }
+.tv-lune { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4%; padding-bottom: 7%; }
+.tv-lune > span { position: relative; aspect-ratio: 1 / 2; overflow: hidden; background: var(--lato); }
+.tv-segno img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tv-a { border-radius: 100% 0 0 100% / 50% 0 0 50%; }
+.tv-b { border-radius: 0 100% 100% 0 / 0 50% 50% 0; transform: translateY(8%); }
+.tv-esce { display: grid; align-content: center; gap: 5cqw; padding-left: 4.2cqw; color: var(--latte); font-weight: 700; font-size: clamp(12.5px, 4.85cqw, 14.5px); line-height: 1.15; }  /* le parole seguono la mezzaluna, non lo schermo */
+.tv-esce > span { display: grid; grid-template-columns: 6.6cqw minmax(0, 1fr); gap: 2.6cqw; align-items: center; }
+.tv-esce svg { width: 100%; height: auto; color: var(--f2); }
+.tv-testo { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.tv-dati { font-size: 14.5px; }
+.tv-dati b { font-family: var(--font-titolo); font-size: 21px; font-weight: 600; margin-right: 6px; }
+.tv-titolo { font-family: var(--font-titolo); font-weight: 600; font-size: clamp(23px, 2.1vw, 27px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+.tv-riga { font-size: 15.5px; line-height: 1.5; text-wrap: pretty; }
+.tv-ne b { font-weight: 700; }
+.tv-via { display: inline-flex; align-items: center; gap: 11px; align-self: flex-start; min-height: 48px; margin-top: auto; padding: 0 22px 0 16px; border-radius: 999px; background: var(--cacao); color: var(--latte); font-weight: 700; font-size: 16px; }
+.tv-via .s { position: relative; width: 22px; height: 22px; flex: none; }
+.tv-via .s i { position: absolute; top: 0; width: 11px; height: 22px; transition: transform .26s var(--curva); }
+.tv-via .s i:first-child { left: 0; border-radius: 11px 0 0 11px; background: var(--f2); transform: translate(-3px, -2px); }
+.tv-via .s i:last-child { right: 0; border-radius: 0 11px 11px 0; background: var(--f4); transform: translate(3px, 3px); }
+/* il completo: tutta la riga, scuro, con la pelle e la cute nelle due metà */
+.tv-completo { --sotto: var(--f5); color: var(--latte); grid-column: 1 / -1; }
+.tv-completo .tv-segno { width: min(100%, 440px); justify-self: center; }
+.tv-completo .tv-titolo { font-size: clamp(30px, 3.9vw, 50px); line-height: 1.02; }
+.tv-completo .tv-dati b { font-size: 26px; }
+.tv-completo .tv-riga { font-size: clamp(16px, 1.25vw, 17.5px); max-width: 46ch; }
+.tv-completo .tv-via { background: var(--f2); color: var(--cacao); margin-top: 10px; }
+.tv-completo .tv-via .s i:first-child { background: var(--f5); }
+/* dai 620 px ogni test è una riga: il segno a sinistra, le parole a destra. Dai 1100 i tre più corti stanno in fila */
+@media (min-width: 620px) {
+  .tv-carta { grid-template-rows: none; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 48px); }
+  .tv-via { margin-top: 8px; }
+  .tv-completo { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(28px, 6vw, 88px); padding: clamp(24px, 3.4vw, 46px); }
+  .tv-completo .tv-testo { gap: 14px; }
+}
+@media (min-width: 620px) and (max-width: 860px) { .tv-completo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@media (min-width: 1100px) {
+  .tv { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tv-carta:not(.tv-completo) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: stretch; gap: 30px; }
+  .tv-carta:not(.tv-completo) .tv-via { margin-top: auto; }
+}
+@media (hover: hover) {
+  .tv-segno img { transition: transform .6s var(--curva); }
+  .tv-carta:hover .tv-segno img { transform: scale(1.05); }
+  .tv-carta:hover .tv-via .s i { transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tv-a { animation: tv-a linear both; animation-timeline: --carta; animation-range: entry 15% cover 46%; }
+    .tv-b { animation: tv-b linear both; animation-timeline: --carta; animation-range: entry 15% cover 46%; }
+    .tv-esce > span { animation: tv-voce linear both; animation-timeline: --carta; animation-range: cover calc(20% + var(--i) * 4%) cover calc(34% + var(--i) * 4%); }
+  }
+}
+@keyframes tv-a { from { transform: translate(-16%, -6%); } to { transform: none; } }
+@keyframes tv-b { from { transform: translate(22%, 26%); } to { transform: none; } }
+@keyframes tv-voce { from { opacity: 0; transform: translateX(-16px); } }

@@ -6,7 +6,7 @@ import CarteAperte from '@/components/CarteAperte';
 import { ARTICOLI, NOZIONI } from '@/lib/dati';
 import { CLASSI } from '@/lib/ritocchi';
 import '../ritocchi.css';
-import '../blocchi.css';
+import '../test-vivi.css';
 
 export default function SitoLayout({ children }: { children: React.ReactNode }) {
   const rivista = ARTICOLI.length > 0 || NOZIONI.length > 0; // la Rivista ha anche «Lo sapevi che» (23/10)
