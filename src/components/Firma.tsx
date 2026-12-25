@@ -22,10 +22,10 @@ export default function Firma({ firma, rev, pubblicato }: { firma?: 'redazione' 
       {sito
         ? <a className="firma-foto" href={sito} target="_blank" rel="noopener" aria-label={`${sofia.nome}, il suo sito`}><Ritratto p={sofia} lato={60} /></a>
         : <span className="firma-foto"><Ritratto p={sofia} lato={60} /></span>}
-      <span className="piccolo">
-        {firma === 'sofia' ? <>Redatto da {nome}</> : <>Redazione Skinmatch con {nome}</>}, medico estetico
-        {rev ? ` · controllato il ${dataLunga(rev.data)}` : ` · ${dataLunga(pubblicato)}`}
-        {dominio && <> · <a className="link" href={sito} target="_blank" rel="noopener">{dominio} ↗</a></>}
+      {/* due righe, chi e quando: su una sola la data si spezzava a metà sul telefono (25/12/2026) */}
+      <span className="piccolo firma-testo">
+        <span>{firma === 'sofia' ? <>Redatto da {nome}</> : <>Redazione Skinmatch con {nome}</>}, medico estetico </span>
+        <span className="firma-dati"><span>{rev ? `controllato il ${dataLunga(rev.data)}` : dataLunga(pubblicato)}</span>{dominio && <> · <a className="link" href={sito} target="_blank" rel="noopener">{dominio} ↗</a></>}</span>
       </span>
     </div>
   );

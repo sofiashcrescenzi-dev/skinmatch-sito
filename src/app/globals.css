@@ -783,6 +783,9 @@ details.carta > summary::-webkit-details-marker { display: none; }
    il link della foto si restringeva, e con img { max-width: 100% } la larghezza calava mentre l'altezza restava fissa.
    Ora il riquadro non cede mai, la foto resta quadrata e tiene il viso in alto (la foto è 3:4). */
 .firma-foto { flex: none; display: block; line-height: 0; border-radius: 50%; }
+.firma-testo > span { display: block; }
+.firma-dati > * { white-space: nowrap; }
+.sito-pagine .firma-testo a.link { display: inline; min-height: 0; padding-block: 8px; }
 .firma .ritratto { max-width: none; aspect-ratio: 1 / 1; object-position: 50% 22%; box-shadow: 0 0 0 2px var(--latte), 0 0 0 3px var(--f3); }
 .consiglio-medico { display: grid; gap: 8px; padding: clamp(14px, 2.4vw, 20px); border-radius: var(--raggio); background: var(--bene-tenue); border-left: 4px solid var(--bene); }
 .consiglio-medico .etichetta { color: var(--bene); }
@@ -1920,5 +1923,12 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 @media (min-width: 760px) { .rv-grande { position: sticky; top: 96px; } }
 /* 12/12/2026: un indirizzo lungo nelle fonti (spicole-pdrn) allargava la pagina sul telefono; va a capo dove serve */
 .articolo { overflow-wrap: anywhere; }
-/* sotto i 400 px la fascia con un prodotto solo va in colonna: il bottone del prezzo non sta accanto alla foto */
-@media (max-width: 400px) { .nt-uno .nt-voce { grid-template-columns: minmax(0, 1fr); } .nt-uno .nt-foto { max-width: 200px; } }
+/* con un prodotto solo la foto sta sempre accanto al nome; sotto i 380 px il bottone del prezzo scende su una riga sua
+   (25/12/2026: sotto i 400 andava tutto in colonna e la foto lasciava metà schermo vuoto) */
+@media (max-width: 379px) {
+  .nt-uno .nt-voce { grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; gap: 4px 16px; align-items: start; }
+  .nt-uno .nt-foto { grid-row: 1 / span 3; }
+  .nt-uno .nt-testo { display: contents; }
+  .nt-uno .nt-testo > * { grid-column: 2; min-width: 0; }
+  .nt-uno .nt-testo > .campione { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
+}
