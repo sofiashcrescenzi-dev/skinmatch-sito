@@ -15,6 +15,8 @@ export const RITOCCHI = {
   spazi: true,
   /** Le scritte piccole (occhielli, marche) in minuscolo, senza lettere distanziate. */
   scritte: true,
+  /** PROVA del 25/12: apertura, quattro test, scaffale e tipi di pelle ripensati (components/blocchi, blocchi.css). Aspetta il sì del PO. */
+  blocchi: false,
 };
 export type Ritocco = keyof typeof RITOCCHI;
 

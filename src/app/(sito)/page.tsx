@@ -16,6 +16,11 @@ import { CHI_SIAMO } from '@/lib/dati';
 import { grafo } from '@/lib/jsonld';
 import { STANZE } from '@/lib/salone';
 import SaloneAperte from '@/components/SaloneHome';
+import { acceso } from '@/lib/ritocchi';
+import AperturaViva from '@/components/blocchi/AperturaViva';
+import TestVivi from '@/components/blocchi/TestVivi';
+import ScaffaleVero from '@/components/blocchi/ScaffaleVero';
+import SpecchioVivo from '@/components/blocchi/SpecchioVivo';
 
 // ⚠️ IL NUMERO VERO DI DOMANDE (7/11/2026, audit di Jarvis): «fino a» contava tutte le domande del percorso, anche quelle
 // che nessuno riceve insieme (la barba solo agli uomini, gravidanza e menopausa solo alle donne). Ora è il massimo che
@@ -74,6 +79,7 @@ const ALTRO = ['maschere', 'occhi', 'cerotti', 'shampoo', 'capelli', 'barba', 'i
 const IN_HOME = ['niacinamide', 'retinoidi', 'vitamina-c', 'aha-pha', 'salicilico', 'azelaico', 'ialuronico', 'ceramidi'];
 
 export default function Home() {
+  const nuovi = acceso('blocchi');
   // atopica e psoriasi (indicate dalla persona) vanno in fondo (PO, 6/12/2026): le sei voci sono le prime, sempre piene (3+3)
   const IN_FONDO = ['atopica', 'psoriasica'];
   // dal 12/12/2026 le frasi allo specchio sono tutte (nove); atopica e psoriasi restano come link sotto
@@ -120,14 +126,14 @@ export default function Home() {
               <span className="test-primo-sotto">{TEST.percorsi.find((p) => p.id === 'viso')?.minuti ?? 3} minuti · Gratis, senza registrazione · <a href="#i-test" style={{ color: 'inherit' }}>o scegli fra tre test</a></span>
             </div>
           </div>
-          <div className="mezze" role="img" aria-label="Pelle vera, luce naturale, nelle due mezzelune del segno di Skinmatch">
+          {nuovi ? <AperturaViva credito={immagine('home')?.autore} /> : <div className="mezze" role="img" aria-label="Pelle vera, luce naturale, nelle due mezzelune del segno di Skinmatch">
             {/* una vera immagine, ad alta priorità: il browser la scopre subito (è il contenuto principale) */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <span><img src="/immagini/home-800.webp" srcSet="/immagini/home-800.webp 800w, /immagini/home-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 520px" alt="" fetchPriority="high" decoding="async" /></span>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <span><img src="/immagini/home-800.webp" srcSet="/immagini/home-800.webp 800w, /immagini/home-1600.webp 1600w" sizes="(max-width: 760px) 90vw, 520px" alt="" fetchPriority="high" decoding="async" /></span>
             {immagine('home')?.autore && <small className="credito" style={{ gridColumn: "1 / -1", textAlign: "right", marginTop: "18%" }}>Foto di {immagine("home")!.autore} su Pexels</small>}
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -139,7 +145,7 @@ export default function Home() {
             <p className="intro">Il completo copre la pelle del viso e la cute in un giro solo. Oppure parti da quello che ti interessa: il viso, la cute e i capelli, o l’integrazione. Puoi salvare i risultati e fare gli altri quando vuoi.</p>
           </div>
           <RisultatiSalvati compatto />
-          <div className="test-griglia test-tre">
+          {nuovi ? <TestVivi esce={ESCE} domande={Object.fromEntries(PERCORSI_SCELTA.map((p) => [p.id, massimoDomande(p)]))} /> : <div className="test-griglia test-tre">
             {PERCORSI_SCELTA.map((p, i) => (
               <Link key={p.id} href={`/test?percorso=${p.id}`} className={`test-carta${p.id === 'completo' ? ' test-grande' : ''}`} style={{ ['--tono' as string]: `var(--f${p.id === 'completo' ? 4 : i})` }}>
                 <span className="test-foto"><Foto nome={p.immagine} sizes={p.id === 'completo' ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 100vw, 33vw'} /></span>
@@ -147,13 +153,13 @@ export default function Home() {
                   <span className="test-dati"><b>{p.minuti} min</b><span>fino a {massimoDomande(p)} domande</span></span>
                   <span className="titolo-3">{p.id === 'viso' ? 'Il test della tua pelle' : p.id === 'completo' ? 'Il test completo: pelle e cute' : p.titolo}</span>
                   {/* solo la prima frase: «Ne esce» sta sotto, e la descrizione lo ripeteva */}
-                  <span className="piccolo">{p.descrizione.split(/\.\s+Ne escon?o?\b/)[0].replace(/\.?$/, '.')}</span>
+                  <span className="piccolo">{p.descrizione.split(/\.\s+Ne esc(?:e|ono)\b/)[0].replace(/\.?$/, '.')}</span>
                   <span className="test-esce"><b>Ne esce</b> {ESCE[p.id] || 'Il tuo biotipo e una routine.'}</span>
                   <span className="test-via">Inizia <span aria-hidden="true">→</span></span>
                 </span>
               </Link>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
 
@@ -166,7 +172,7 @@ export default function Home() {
           <RicercaCentrale />
           <Link href="/catalogo" className="cerca-tutto">Oppure guarda tutto il catalogo →</Link>
           <span className="piccolo">Il catalogo è piccolo di proposito: entra solo quello che sappiamo descrivere bene.</span>
-          <ScaffaleVivo />
+          {nuovi ? <ScaffaleVero /> : <ScaffaleVivo />}
         </div>
       </section>
 
@@ -181,7 +187,7 @@ export default function Home() {
             <h2 id="pelle-titolo" className="titolo-2">Quale pelle hai?</h2>
             <p className="intro">Scegli la frase che somiglia di più a quello che vedi allo specchio.</p>
           </div>
-          <ul className="specchio-lista">
+          {nuovi ? <SpecchioVivo frasi={pelle.map((b, i) => { const im = immagine(fotoDi(b)); return { id: b.id, frase: ALLO_SPECCHIO[b.id] || b.motto, titolo: b.titolo, foto: im?.piccola, fuoco: im?.fuoco, tono: `var(--f${(i % 4) + 1})` }; })} /> : <ul className="specchio-lista">
             {pelle.map((b, i) => (
               <li key={b.id}>
                 <Link href={`/biotipi/${b.id}`} className="specchio-riga" style={{ ['--tono' as string]: `var(--f${(i % 6) + 1})` }}>
@@ -199,7 +205,7 @@ export default function Home() {
                 </Link>
               </li>
             ))}
-          </ul>
+          </ul>}
           <div className="specchio-piede">
             {indicate.length > 0 && <span className="piccolo">Hai una diagnosi del medico? {indicate.map((b, i) => <span key={b.id}>{i > 0 && ' · '}<Link href={`/biotipi/${b.id}`} className="link">{b.titolo.split(',')[0]}</Link></span>)}</span>}
             <Link href="/biotipi" className="link">Tutti i tipi, anche di cuoio capelluto e integrazione</Link>
