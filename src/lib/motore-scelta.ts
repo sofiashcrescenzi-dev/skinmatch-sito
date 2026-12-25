@@ -125,6 +125,12 @@ export function alSuoPosto(x: Prodotto, passaggio: string, area: Area): boolean 
 // ——— i solari e la sera ———
 // una protezione solare vera: SPF 50, o almeno 30 se il titolo dice che è un solare; con macchie, rossori, pelle che reagisce,
 // cure che sensibilizzano al sole o vita all'aperto solo SPF 50
+// UN CONTORNO OCCHI VERO (25/12/2026): una crema, un siero o un gel solo per quella zona, da usare mattina e sera. I patch si usano
+// una volta ogni tanto, i cofanetti sono due prodotti, un siero «viso e contorno occhi» è un siero per il viso.
+export const contornoOcchi = (x: Prodotto) => {
+  const t = `${x.name} ${x.subtitle || ''}`, m = x.scheda?.misura;
+  return !/patch|cerott|idrogel|hydro-?gel|maschera|\bmask|\bpaia\b|\bpezzi\b|\bviso\b|pacchetto|paquete|\bdoppio\b|\bset\b|\bkit\b|(crema|siero).* \+ (crema|siero)/i.test(t) && !(m && m.valore >= 40);
+};
 export const veroSolare = (x: Prodotto, serve50: boolean) => {
   const s = x.scheda?.spf || 0;
   return s >= 50 || (!serve50 && s >= 30 && (x.tipologia?.tipo === 'solari' || /solare|sun|spf/i.test(`${x.name} ${x.subtitle || ''}`)));

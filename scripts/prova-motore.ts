@@ -143,6 +143,15 @@ ok('barba: un dopobarba a chi si rade, niente a chi non si rade, l\'esfoliante a
   const peli = con({ ...uomo, barba: 'lame', dopobarba: 'peli' }); assert.ok(ACIDI.some((a) => attiviDi(id(peli, 'incarniti')!.consigliato.prodotto).has(a)));
   assert.ok(giornataDi(peli).passi.find((p) => p.scelta.passaggio.id === 'incarniti')!.orario.ogni);
 });
+// i patch, i cofanetti e il siero «per viso e contorno occhi» sono in catalogo, ma non sono il contorno occhi di ogni giorno (letto nella pagina dei risultati)
+ok('zone: principale e alternativa sono contorno occhi veri, non patch, cofanetti o sieri per il viso', () => {
+  let n = 0;
+  for (const ob of ['idratazione', 'macchie', 'tempo', 'calmare', 'pori', 'imperfezioni']) for (const eta of ['meno-25', '35-44', '55-piu']) for (const tzona of ['opachi', 'lucidi']) {
+    const o = id(con({ obiettivo: ob, eta, tzona, zone: ['occhi'] }), 'occhi'); if (!o) continue;
+    for (const p of [o.consigliato.prodotto, o.alternativa?.prodotto]) if (p) { n++; assert.doesNotMatch(`${p.name} ${p.subtitle}`, /patch|cerott|idrogel|maschera|\bviso\b|pacchetto|paquete/i); }
+  }
+  assert.ok(n > 40, `solo ${n} prodotti provati`);
+});
 ok('zone: il contorno occhi è un passaggio in più, il collo una frase', () => {
   const x = con({ zone: ['occhi', 'collo'] }), o = id(x, 'occhi')!; assert.equal(o.consigliato.prodotto.category, 'occhi'); assert.ok(id(x, 'crema')!.note?.some((n) => n.includes('collo')));
   assert.equal(passi(x).length, passi(con({})).length + 1);

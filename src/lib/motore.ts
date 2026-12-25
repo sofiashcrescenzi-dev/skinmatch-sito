@@ -17,7 +17,7 @@
 import { TEST, BIOTIPI, cheratoliticiApprovati, type Area, type Biotipo, type Condizione, type Domanda, type Limite, type Passaggio, type Percorso, type Test, type Valore } from './dati';
 import { PRODOTTI, rispetta, type Prodotto } from './catalogo';
 import { zonaDi, formaDi } from './simili';
-import { ordina, alternative, menoCari, adatto, alSuoPosto, perChi, veroSolare, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, perBarba, fa, haRetinoide, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
+import { ordina, alternative, menoCari, adatto, alSuoPosto, perChi, veroSolare, contornoOcchi, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, perBarba, fa, haRetinoide, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
 import { serveA, indicazioneDi, NON_ESISTE, type NonEsiste } from './integratori';
 import { acceso } from './interruttori';
 import { diOggi, budgetDi } from './risposte';
@@ -419,7 +419,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     if (giro.sera && ps.id === 'crema') seLavora((x) => !ACIDI.some((a) => attiviDi(x).has(a)));
     if (giro.sera && ps.id === 'siero') seLavora((x) => !ACIDI.some((a) => a !== 'acido salicilico' && a !== 'LHA' && attiviDi(x).has(a)));
     // e un retinoide solo: se è già nel trattamento della sera, il contorno occhi ne fa a meno
-    if (ps.id === 'occhi' && giro.retinoide) seLavora((x) => !haRetinoide(x));
+    if (ps.id === 'occhi') { meglioSe(contornoOcchi); if (giro.retinoide) seLavora((x) => !haRetinoide(x)); }
     // un flacone da 150 ml in su è per il corpo
     if (ps.id === 'spf') { meglioSe((x) => !(x.scheda?.misura?.unita === 'ml' && x.scheda.misura.valore >= 150)); meglioSe((x) => veroSolare(x, false)); meglioSe((x) => veroSolare(x, true)); if (p.scelte.sole === 'aperto') meglioSe(resisteAcqua); }
     // il trattamento della sera ha l'attivo giusto o non c'è: un esfoliante qualsiasi non è un trattamento

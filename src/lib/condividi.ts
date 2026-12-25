@@ -152,8 +152,8 @@ export function messaggio(r: Risultato, mio: boolean): { titolo: string; testo: 
   const quando = unisci(MOMENTI.filter((m) => g.passi.some((p) => p.orario.momenti.includes(m.id))).map((m) => m.nome.toLowerCase()));
   const soloIntegratori = r.aree.every((x) => x.area === 'integrazione');
   const routine = !n ? '' : soloIntegratori
-    ? `Mi ha consigliato ${n === 1 ? 'un integratore, con' : `${n} integratori, ognuno con`} un’alternativa che di solito costa meno.`
-    : `Mi ha dato una routine di ${n} ${n === 1 ? 'prodotto' : 'prodotti'}${quando ? `, ${quando}` : ''}, e per ognuno anche un’alternativa che di solito costa meno.`;
+    ? `Mi ha consigliato ${n === 1 ? 'un integratore' : `${n} integratori`} e, dove c’è, anche un’alternativa che costa meno.`
+    : `Mi ha dato una routine di ${n} ${n === 1 ? 'prodotto' : 'prodotti'}${quando ? `, ${quando}` : ''} e, dove c’è, anche un’alternativa che costa meno.`;
   const righe = [`Ehi, guarda: ho fatto il test su skinmatch.it ed è uscito che ${unisci(uscito)}.`, `«${b.motto}»`, routine, invito];
   return { titolo: `Il mio biotipo Skinmatch: ${b.titolo}`, testo: righe.filter(Boolean).join('\n') };
 }
