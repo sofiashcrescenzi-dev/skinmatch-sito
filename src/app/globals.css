@@ -90,9 +90,14 @@ img { max-width: 100%; }
 [aria-expanded="true"] > .glifo .g { opacity: 0; transform: scale(.6); }
 [aria-expanded="true"] > .glifo .x { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .glifo g { transition: none; } }
-.sm-nav-menu { margin-top: 8px; background: rgba(250, 246, 244, 0.74); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); border: 1px solid rgba(255, 255, 255, 0.6); border-radius: 22px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 12px 36px rgba(46, 28, 21, 0.2); padding: 8px; display: flex; flex-direction: column; }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sm-nav-menu { background: var(--foglio); } }
-.sm-nav-menu a { font-size: 19px; font-weight: 500; color: var(--testo); text-decoration: none; padding: 12px 18px; border-radius: 14px; }
+.sm-nav-menu { margin-top: 8px; background: var(--latte); border: 1px solid var(--riga); border-radius: 22px; box-shadow: 0 18px 44px rgba(46, 28, 21, 0.24); padding: 8px; display: flex; flex-direction: column; animation: sm-scende .22s cubic-bezier(.2, .7, .2, 1); }
+/* un foglio pieno (25/12/2026): il vetro sopra l'apertura cacao diventava grigio, con le foto sfocate dietro alle voci */
+@keyframes sm-scende { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .sm-nav-menu { animation: none; } }
+.sm-nav-menu a { font-size: 19px; font-weight: 500; color: var(--testo); text-decoration: none; padding: 12px 18px; border-radius: 14px; transition: background-color .18s ease; }
+.sm-nav-menu a:active, .sm-nav-menu a:focus-visible { background: var(--velo); }
+.sm-nav-menu a:focus-visible { outline: 2px solid var(--cacao); outline-offset: -2px; }
+@media (hover: hover) { .sm-nav-menu a:hover { background: var(--velo); } }
 .sm-nav-spazio { height: 84px; }
 @media (max-width: 760px) {
   .sm-nav-links { display: none; }
@@ -1435,8 +1440,7 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .sm-tendina-bottone[aria-expanded="true"] .sm-freccia { transform: rotate(180deg); }
 .sm-tendina-bottone:focus-visible, .sm-nav-presto:focus-visible { outline: 3px solid var(--f2); outline-offset: 2px; }
 .sm-tendina-pannello { position: absolute; left: 50%; top: calc(100% + 14px); transform: translateX(-50%); width: 280px; display: grid; gap: 2px; padding: 8px; border-radius: 20px;
-  background: rgba(46, 28, 21, 0.96); border: 1px solid rgba(250, 246, 244, 0.14); box-shadow: 0 18px 40px rgba(46, 28, 21, 0.35); animation: sm-apri .18s ease; }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sm-tendina-pannello { background: rgba(46, 28, 21, 0.9); -webkit-backdrop-filter: blur(18px) saturate(170%); backdrop-filter: blur(18px) saturate(170%); } }
+  background: #38241b; border: 1px solid rgba(250, 246, 244, 0.14); box-shadow: 0 18px 40px rgba(46, 28, 21, 0.35); animation: sm-apri .18s ease; }
 @keyframes sm-apri { from { opacity: 0; transform: translate(-50%, -4px); } }
 @media (prefers-reduced-motion: reduce) { .sm-tendina-pannello { animation: none; } }
 .sm-tendina-voce { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; color: var(--latte); text-decoration: none; }
@@ -1451,7 +1455,8 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 @media (min-width: 761px) and (max-width: 900px) { .sm-nav-link { padding: 7px 9px; font-size: 13.5px; } .sm-nav-presto small { display: none; } }
 .sm-nav-menu { max-height: calc(100svh - 96px); overflow-y: auto; overscroll-behavior: contain; }
 .sm-nav-gruppo { display: grid; padding: 6px 0 4px; border-top: 1px solid var(--riga); }
-.sm-nav-gruppo-nome { font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra); padding: 8px 18px 2px; }
+.sm-nav-gruppo:has(+ a) { border-bottom: 1px solid var(--riga); padding-bottom: 8px; margin-bottom: 4px; } /* Rivista e Salone non sono voci del gruppo sopra */
+.sm-nav-gruppo-nome { font-size: 14px; font-weight: 600; color: var(--terra); padding: 10px 18px 2px; }
 .sm-nav-menu .sm-nav-gruppo a { font-size: 17px; padding: 10px 18px; }
 .sm-nav-menu .sm-nav-gruppo a.sm-nav-tutto { font-size: 14px; font-weight: 700; color: var(--terra); }
 .sm-nav-menu-presto { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 500; color: var(--grigio); padding: 12px 18px; border-top: 1px solid var(--riga); }
