@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ARTICOLI, biotipoPerId, revisione } from '@/lib/dati';
+import { TIPO_ARTICOLO } from '@/lib/formato';
 import Firma from '@/components/Firma';
 import { prodottoPerId } from '@/lib/catalogo';
 import Markdown from '@/components/Markdown';
@@ -40,7 +41,7 @@ export default async function ArticoloPage({ params }: { params: Promise<{ slug:
       <div className="lettura" aria-hidden="true" />
       <Link href="/rivista" className="piccolo">← La Rivista</Link>
       <header className="pila stretto apre" style={{ ['--gap' as string]: '14px' }}>
-        <span className="etichetta">{a.tipo}</span>
+        <span className="etichetta">{TIPO_ARTICOLO[a.tipo] || a.tipo}</span>
         <h1 className="sopratitolo" style={{ fontSize: 'clamp(30px, 5vw, 50px)' }}>{a.titolo}</h1>
         <p className="intro">{a.sommario}</p>
         <Firma firma={a.firma} rev={revisione(`articolo:${a.slug}`)} pubblicato={a.pubblicato_il} />

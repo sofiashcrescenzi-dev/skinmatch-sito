@@ -3,6 +3,8 @@ import Header from '@/components/Header';
 import Piede from '@/components/Piede';
 import { ARTICOLI, NOZIONI, CATALOGO, ATTIVI } from '@/lib/dati';
 import { Invito, Stendi } from '@/components/Inviti';
+import { CLASSI } from '@/lib/ritocchi';
+import './ritocchi.css';
 
 // LA PAGINA CHE NON C'È (404), nello stile dell'apertura della home: fondo cacao, e lo zero fatto con
 // le due mezze lune del segno che si cercano senza chiudersi. Sotto, le strade per ripartire.
@@ -12,6 +14,8 @@ export default function NonTrovata() {
   return (
     <>
       <Header rivista={rivista} />
+      {/* le stesse classi delle altre pagine (app/(sito)/layout.tsx): etichette e bottoni uguali anche qui */}
+      <div className={`sito-pagine${CLASSI}`} style={{ display: 'contents' }}>
       <main>
         <section className="apertura-scura p404" style={{ marginTop: -84, paddingTop: 84 }}>
           <div className="contenitore p404-corpo">
@@ -48,6 +52,7 @@ export default function NonTrovata() {
           </div>
         </section>
       </main>
+      </div>
       <Piede rivista={rivista} />
     </>
   );

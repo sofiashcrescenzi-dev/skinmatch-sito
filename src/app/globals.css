@@ -117,6 +117,8 @@ img { max-width: 100%; }
 .titolo-3 { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.2; font-weight: 600; margin: 0; }
 .intro { font-size: clamp(16px, 1.8vw, 19px); line-height: 1.6; color: var(--grigio); max-width: 62ch; }
 .testo { font-size: 16.5px; line-height: 1.7; max-width: 68ch; }
+/* niente parola sola sull'ultima riga (25/12/2026) */
+.intro, .testo, .piccolo, .testo-carta, .sottotitolo, .p-sottotitolo { text-wrap: pretty; }
 .testo p + p { margin-top: 0.9em; }
 .piccolo { font-size: 13.5px; color: var(--grigio); line-height: 1.5; }
 .griglia { display: grid; gap: clamp(12px, 2vw, 20px); grid-template-columns: repeat(auto-fill, minmax(min(var(--min, 260px), 100%), 1fr)); align-content: start; }
@@ -1185,8 +1187,8 @@ details.carta > summary::-webkit-details-marker { display: none; }
 @media (pointer: coarse), (max-width: 760px) {
   .chip { min-height: 44px; padding: 10px 16px; font-size: 14px; }
   .riga-chip { gap: 8px; }
-  .rc-esempi { line-height: 3.1; }
-  .rc-esempi a { padding: 13px 2px; }
+  .rc-esempi { line-height: 2.4; }
+  .rc-esempi a { padding: 9px 0; }
   .ricerca-centrale input { min-height: 44px; }
   .sm-nav-logo, .sm-nav-cta { min-height: 44px; }
   .piede nav a { display: flex; align-items: center; min-height: 44px; }
@@ -1910,6 +1912,7 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .specchio-mezze > span:nth-child(1) { border-radius: 100% 0 0 100% / 50% 0 0 50%; }
 .specchio-mezze > span:nth-child(2) { border-radius: 0 100% 100% 0 / 0 50% 50% 0; transform: translateY(18%); transition: transform .35s var(--curva); }
 .specchio-riga:hover .specchio-mezze > span:nth-child(2), .specchio-riga:focus-visible .specchio-mezze > span:nth-child(2) { transform: translateY(0); }
+.specchio-piede .insieme { display: inline-block; }
 .specchio-piede { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; align-items: center; }
 @media (prefers-reduced-motion: reduce) { .specchio-mezze > span, .specchio-nome span { transition: none; } }
 .rv-copertina .schede-rivista .chip { background: transparent; color: var(--latte); border-color: color-mix(in srgb, var(--latte) 30%, transparent); }

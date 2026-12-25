@@ -119,7 +119,7 @@ export default function Home() {
                 <Invito href="/test?percorso=viso" scuro>Fai il test della pelle</Invito>
                 <Link href="/accedi#registrati" className="account-hero">Crea il tuo account gratis</Link>
               </div>
-              <span className="test-primo-sotto">{TEST.percorsi.find((p) => p.id === 'viso')?.minuti ?? 3} minuti · Gratis, senza registrazione · <a href="#i-test" style={{ color: 'inherit' }}>o scegli fra tre test</a></span>
+              <span className="test-primo-sotto">{TEST.percorsi.find((p) => p.id === 'viso')?.minuti ?? 3} minuti · Gratis, senza registrazione · <a href="#i-test" style={{ color: 'inherit', whiteSpace: 'nowrap' }}>o scegli fra tre test</a></span>
             </div>
           </div>
           <div className="mezze" role="img" aria-label="Pelle vera, luce naturale, nelle due mezzelune del segno di Skinmatch">
@@ -203,7 +203,7 @@ export default function Home() {
             ))}
           </ul>
           <div className="specchio-piede">
-            {indicate.length > 0 && <span className="piccolo">Hai una diagnosi del medico? {indicate.map((b, i) => <span key={b.id}>{i > 0 && ' · '}<Link href={`/biotipi/${b.id}`} className="link">{b.titolo.split(',')[0]}</Link></span>)}</span>}
+            {indicate.length > 0 && <span className="piccolo">Hai una diagnosi del medico? <span className="insieme">{indicate.map((b, i) => <span key={b.id}>{i > 0 && ' · '}<Link href={`/biotipi/${b.id}`} className="link">{b.titolo.split(',')[0]}</Link></span>)}</span></span>}
             <Link href="/biotipi" className="link">Tutti i tipi, anche di cuoio capelluto e integrazione</Link>
           </div>
         </div>

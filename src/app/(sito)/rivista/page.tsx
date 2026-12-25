@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ARTICOLI, ATTIVI, biotipoPerId, immagine, type Articolo } from '@/lib/dati';
+import { TIPO_ARTICOLO } from '@/lib/formato';
 import Foto from '@/components/Foto';
 import SchedeRivista from '@/components/SchedeRivista';
 
@@ -37,7 +38,7 @@ function sezioneDi(a: Articolo): string {
 
 const data = (s: string) => new Date(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 const breve = (s: string) => new Date(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
-const TIPO: Record<string, string> = { guida: 'Guida', novita: 'Novità', approfondimento: 'Approfondimento' };
+const TIPO = TIPO_ARTICOLO;
 
 // la foto nelle due mezzelune sfalsate, come il segno di Skinmatch
 function Mezze({ nome }: { nome: string }) {
