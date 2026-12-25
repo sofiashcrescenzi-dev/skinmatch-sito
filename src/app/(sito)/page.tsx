@@ -217,7 +217,7 @@ export default function Home() {
       {ultimo && (
         <section id="rivista" className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'end', justifyContent: 'space-between' }}>
-            <div className="pila" style={{ ['--gap' as string]: '8px' }}><span className="etichetta">La Rivista</span><h2 className="titolo-2">Dalla Rivista</h2><p className="intro">Guide brevi su pelle, attivi e routine.</p></div>
+            <div className="pila" style={{ ['--gap' as string]: '8px' }}><span className="etichetta">La Rivista</span><h2 className="titolo-2">Dalla Rivista</h2><p className="intro">Guide brevi su pelle, attivi e routine, scritte con il medico.</p></div>
             <Stendi href="/rivista">Tutti gli articoli</Stendi>
           </div>
           <div className="rv-corpo lt-home" style={{ ['--tono' as string]: 'var(--f2)' }}>
