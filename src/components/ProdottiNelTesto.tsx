@@ -3,6 +3,7 @@ import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import Campione from '@/components/Campione';
 import { negozio } from '@/lib/formato';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
+import { ritaglio } from '@/lib/ritaglio';
 import type { Prodotto } from '@/lib/catalogo';
 
 // ⚠️ I PRODOTTI NEL MEZZO DELL'ARTICOLO (12/12/2026, Federico). Una fascia leggera fra un paragrafo e l'altro, accanto
@@ -17,7 +18,7 @@ export default function ProdottiNelTesto({ prodotti, da, citati = true }: { prod
       <div className="nt-fila">
       {prodotti.map((p) => {
         const href = indirizzo(p);
-        const foto = <FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="carta" tono={tonoProdotto(categoriaDi(p)?.id)} />;
+        const foto = <FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="carta" tono={tonoProdotto(categoriaDi(p)?.id)} />;
         const attivi = (p.scheda?.attivi || []).slice(0, 2).map((a) => a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : ''));
         return (
           <figure key={p.id} className="nt-voce">

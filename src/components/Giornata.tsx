@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import FotoProdotto from '@/components/FotoProdotto';
+import { ritaglio } from '@/lib/ritaglio';
 import { euro } from '@/lib/formato';
 import type { Giornata as G, Passo } from '@/lib/giornata';
 
@@ -68,7 +69,7 @@ function Bolla({ p, piccola, k, ritardo }: { p: Passo; piccola?: boolean; k?: nu
     <a href={`#passo-${p.scelta.passaggio.id}`} onClick={(e) => vai(e, p.scelta.passaggio.id)} className={`gi-bolla${p.orario.ogni ? ' gi-ogni' : ''}${piccola ? ' gi-piccola' : ''}`}
       style={ritardo != null ? { ['--d' as string]: `${ritardo}ms` } : undefined}
       title={`${k ? `${k} · ` : ''}${p.scelta.passaggio.nome}${p.orario.ogni ? ` (${p.orario.ogni})` : ''}: ${x.brand} ${x.name}`}>
-      <FotoProdotto src={x.image} alt="" variante="mini" />
+      <FotoProdotto src={x.image} taglio={ritaglio(x)} alt="" variante="mini" />
       {k ? <b aria-hidden="true">{k}</b> : null}
     </a>
   );

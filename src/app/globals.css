@@ -640,6 +640,7 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .gi-bolla { position: relative; display: block; width: 48px; height: 48px; border-radius: 50%; background: var(--foglio);
   box-shadow: 0 0 0 2px var(--foglio), 0 4px 12px -6px var(--ombra); transition: transform .18s var(--curva); }
 .gi-bolla .fp { width: 100%; height: 100%; border-radius: 50%; }
+.gi-bolla .fp-taglio .fp-img { left: 17%; top: 17%; width: 66%; height: 66%; } /* dentro il cerchio, senza toccare il bordo */
 .gi-bolla b { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%;
   background: var(--cacao); color: var(--latte); font-size: 11px; font-weight: 700; box-shadow: 0 0 0 2px var(--foglio); font-variant-numeric: tabular-nums; }
 .gi-bolla.gi-ogni { box-shadow: none; outline: 2px dashed var(--f4); outline-offset: 2px; }

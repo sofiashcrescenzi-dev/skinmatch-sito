@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Icona from '@/components/Icona';
 import FotoProdotto from '@/components/FotoProdotto';
+import { ritaglio } from '@/lib/ritaglio';
 import { api, MEDICI, consensoRisultati } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { euro, negozio } from '@/lib/formato';
@@ -85,7 +86,7 @@ export default function SceltaRoutine({ r, percorso, risposte, chiudi, salvaProf
           {p.orario.ogni && <span className="piccolo">{p.orario.ogni}</span>}
         </div>
         <div className="sr-prodotto">
-          <div className="sr-foto"><FotoProdotto src={sc.prodotto.image} alt="" variante="mini" /></div>
+          <div className="sr-foto"><FotoProdotto src={sc.prodotto.image} taglio={ritaglio(sc.prodotto)} alt="" variante="mini" /></div>
           <div className="pila" style={{ ['--gap' as string]: '2px', minWidth: 0 }}>
             <span className="piccolo">{sc.prodotto.brand}</span>
             <b className="sr-nome">{sc.prodotto.name}</b>

@@ -428,7 +428,7 @@ function PaginaEsaurita({ e, slug }: { e: Esaurito; slug: string }) {
           <div className="scorri-alternative">
             {alt.map((q) => (
               <Link key={q.id} href={indirizzo(q)!} className="carta pila alternativa-esaurito" style={{ ['--gap' as string]: '8px' }}>
-                <FotoProdotto src={q.image} alt="" variante="mini" tono={tonoProdotto(categoriaDi(q)?.id)} />
+                <FotoProdotto src={q.image} taglio={ritaglio(q)} alt="" variante="mini" tono={tonoProdotto(categoriaDi(q)?.id)} />
                 <span className="marca">{q.brand}</span>
                 <span className="nome">{q.name}</span>
                 {q.subtitle && <span className="piccolo">{q.subtitle}</span>}

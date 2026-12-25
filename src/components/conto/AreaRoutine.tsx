@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Icona from '@/components/Icona';
 import Foto from '@/components/Foto';
 import FotoProdotto from '@/components/FotoProdotto';
+import { ritaglio } from '@/lib/ritaglio';
 import SceltaRoutine from '@/components/conto/SceltaRoutine';
 import { SceltaPallini } from '@/components/conto/Pallini';
 import { api, contaParole, MAX_PAROLE, type Io } from '@/lib/conto';
@@ -92,7 +93,7 @@ export function RoutineVista({ io, ricarica, esempio }: { io: Io; ricarica: () =
                     return (
                       <li key={v.prodotto + m}>
                         <span className="ms-n" aria-hidden="true">{i + 1}</span>
-                        <div className="ms-mini"><FotoProdotto src={v.p!.image} alt="" variante="mini" /></div>
+                        <div className="ms-mini"><FotoProdotto src={v.p!.image} taglio={ritaglio(v.p!)} alt="" variante="mini" /></div>
                         <div className="pila" style={{ ['--gap' as string]: '2px', minWidth: 0 }}>
                           <span className="piccolo">{v.p!.brand}{v.ogni ? ` · ${v.ogni}` : ''}</span>
                           {href ? <Link href={href} className="ms-nome-prodotto">{v.p!.name}</Link> : <span className="ms-nome-prodotto">{v.p!.name}</span>}
@@ -156,7 +157,7 @@ function Riga({ id, fatto, aperto, apri, chiudi, esempio }: { id: string; fatto:
   if (!p) return null;
   return (
     <li id={`recensisci-${id}`} className="ms-rec-riga">
-      <div className="ms-mini"><FotoProdotto src={p.image} alt="" variante="mini" /></div>
+      <div className="ms-mini"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt="" variante="mini" /></div>
       <div className="pila" style={{ ['--gap' as string]: '2px', minWidth: 0 }}>
         <span className="piccolo">{p.brand}</span>
         <b className="ms-nome-prodotto">{p.name}</b>

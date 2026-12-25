@@ -11,6 +11,7 @@ import { ConTermini } from '@/components/Termini';
 import { Invito, Stendi } from '@/components/Inviti';
 import Foto from '@/components/Foto';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
+import { ritaglio } from '@/lib/ritaglio';
 import Campione from '@/components/Campione';
 import Giornata from '@/components/Giornata';
 import { GuardaInSovrimpressione } from '@/components/GuardaRoutine';
@@ -36,7 +37,7 @@ const CHIEDI: Record<string, string> = { viso: 'E la tua pelle, che biotipo è?'
 function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
   const href = indirizzo(p);
   const misura = p.scheda?.misura ? `${String(p.scheda.misura.valore).replace('.', ',')} ${p.scheda.misura.unita}` : null;
-  const foto = <FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} />;
+  const foto = <FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} />;
   return (
     <div className="breve">
       {href ? <Link href={href} prefetch={false} className="breve-foto" tabIndex={-1} aria-hidden="true">{foto}</Link> : <span className="breve-foto">{foto}</span>}

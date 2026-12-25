@@ -123,6 +123,7 @@
    restano bianchi --- */
 .fp-taglio .fp-img { mix-blend-mode: normal; }
 .fp-taglio.fp-mini .fp-img { left: 10%; top: 10%; width: 80%; height: 80%; }
+.fp-taglio.fp-carta .fp-img { left: 14%; top: 11%; width: 72%; height: 77%; }
 .fp-taglio .fp-lastra .fp-img { left: 10%; top: 9%; width: 80%; height: 82%; }
 
 /* --- al passaggio (sulla carta, sul link o sulla foto) e al tocco --- */
