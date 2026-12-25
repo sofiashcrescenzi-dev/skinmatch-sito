@@ -520,8 +520,7 @@
     "squalano",
     "squalane"
    ],
-   "fonte": "https://en.wikipedia.org/wiki/Squalane",
-   "bozza": true
+   "fonte": "https://en.wikipedia.org/wiki/Squalane"
   },
   {
    "id": "bakuchiol",
@@ -531,8 +530,7 @@
    "parole": [
     "bakuchiol"
    ],
-   "fonte": "https://pubmed.ncbi.nlm.nih.gov/29947134/",
-   "bozza": true
+   "fonte": "https://pubmed.ncbi.nlm.nih.gov/29947134/"
   },
   {
    "id": "arbutina",
@@ -544,8 +542,7 @@
     "alpha-arbutin",
     "arbutina"
    ],
-   "fonte": "https://en.wikipedia.org/wiki/Arbutin",
-   "bozza": true
+   "fonte": "https://en.wikipedia.org/wiki/Arbutin"
   },
   {
    "id": "glicerina",
@@ -662,8 +659,7 @@
     "melasma",
     "cloasma"
    ],
-   "fonte": "https://dermnetnz.org/topics/melasma",
-   "bozza": true
+   "fonte": "https://dermnetnz.org/topics/melasma"
   },
   {
    "id": "acne",
@@ -708,8 +704,7 @@
     "telogen effluvium",
     "effluvio telogen"
    ],
-   "fonte": "https://dermnetnz.org/topics/telogen-effluvium",
-   "bozza": true
+   "fonte": "https://dermnetnz.org/topics/telogen-effluvium"
   },
   {
    "id": "alopecia-androgenetica",
