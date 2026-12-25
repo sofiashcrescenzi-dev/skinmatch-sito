@@ -7,7 +7,7 @@ export default function Piede({ rivista }: { rivista: boolean }) {
   return (
     <footer className="piede">
       <div className="contenitore pila" style={{ ['--gap' as string]: '28px' }}>
-        <div className="griglia" style={{ ['--min' as string]: '180px' }}>
+        <div className="piede-colonne">
           <div className="pila" style={{ ['--gap' as string]: '8px' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/logo.svg" alt="Skinmatch" width={154} height={22} style={{ height: 22, width: 'auto' }} />

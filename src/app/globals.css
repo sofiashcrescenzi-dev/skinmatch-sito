@@ -229,7 +229,18 @@ img { max-width: 100%; }
 /* il piede */
 .piede { border-top: 1px solid var(--riga); margin-top: clamp(40px, 8vw, 96px); padding-block: 40px 56px; }
 .piede a { color: var(--testo); text-decoration: none; }
-.piede a:hover { text-decoration: underline; }
+.piede a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--f3); }
+/* quattro colonne sul computer; sul telefono il marchio sopra e due colonne sotto, le pagine a destra e il resto a sinistra
+   (25/12/2026): in una colonna sola il piede era alto più di mille pixel */
+.piede-colonne { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; align-items: start; }
+.piede-colonne > :first-child { grid-column: 1 / -1; max-width: 44ch; }
+.piede-colonne > :nth-child(3) { grid-column: 2; grid-row: 2 / span 2; }
+.piede-colonne nav a { line-height: 1.35; }
+@media (min-width: 640px) {
+  .piede-colonne { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px clamp(20px, 3.4vw, 48px); }
+  .piede-colonne > :first-child { grid-column: auto; max-width: 34ch; }
+  .piede-colonne > :nth-child(3) { grid-column: auto; grid-row: auto; }
+}
 
 
 /* ============================================================
@@ -995,8 +1006,8 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .graf-riquadro b { font-weight: 700; }
 
 /* Le icone social nel piede (19/11/2026, components/Piede.tsx): bersagli da 44 px */
-.piede-social { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -10px; }
-.piede-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; color: inherit; border-radius: 999px; }
+.piede-social { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -12px; } /* 12 px: il segno, dentro il bersaglio da 44, cade sul margine del testo */
+.piede .piede-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; color: inherit; border-radius: 999px; }
 .piede-social a:hover { background: var(--velo); }
 
 /* L'APERTURA DELL'ARTICOLO (19/11/2026, Federico: «mettici una animazione quando si apre l'articolo»). Le due metà di
@@ -1146,6 +1157,7 @@ details.carta > summary::-webkit-details-marker { display: none; }
   .ricerca-centrale input { min-height: 44px; }
   .sm-nav-logo, .sm-nav-cta { min-height: 44px; }
   .piede nav a { display: flex; align-items: center; min-height: 44px; }
+  .piede-colonne nav { --gap: 0px !important; }
   .cerca-tutto, :not(p) > a.link { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 340px) {
