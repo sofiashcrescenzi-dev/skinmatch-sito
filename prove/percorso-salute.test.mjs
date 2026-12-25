@@ -81,6 +81,13 @@ async function finoInFondo(p) {
     if (y > alta) break;
   }
   await p.waitForTimeout(1500);
+  await chiudiInvito(p);
+}
+// l'invito «Salva il tuo risultato» si apre da solo dopo qualche secondo e copre la pagina: si chiude con Esc, come fa una persona
+async function chiudiInvito(p) {
+  if (!(await p.locator('dialog[open]').count())) return;
+  await p.keyboard.press('Escape');
+  await p.waitForFunction(() => !document.querySelector('dialog[open]'));
 }
 
 // un risultato salvato prima del 24/12/2026, com'è scritto nel telefono (src/lib/salvati.ts), riaperto da «I tuoi risultati»
