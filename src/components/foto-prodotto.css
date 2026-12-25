@@ -79,9 +79,9 @@
   z-index: 0;
   left: 50%;
   top: 50%;
-  width: 94%;
+  width: 88%;                       /* intero nella cornice anche con la metà destra più bassa (25/12/2026) */
   aspect-ratio: 1;
-  translate: -50% -52%;
+  translate: -50% -53.5%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2.4%;
