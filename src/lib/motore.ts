@@ -312,6 +312,8 @@ const vietatiDi = (p: Profilo) => new Set(T.limiti.filter((l) => p.limiti.includ
 
 // quello che un passaggio sa degli altri: i prodotti già presi, le marche già viste, gli attivi che non si sommano
 type Giro = { usati: Set<string>; marche: Map<string, number>; forte: boolean; seme: string; tolti: Set<string>; sera: boolean; retinoide: boolean };
+// un dopobarba nato per il bruciore, anche se la scheda non lo dice («Anti-feu du rasoir»)
+const CALMA_BARBA = /anti.?feu|lenitiv|sooth|calm|rossor/i;
 const NATO_PER: Record<string, string> = { 'macchie-luminosita': 'macchie', 'anti-age': 'tempo', 'acne-sebo': 'imperfezioni' };
 
 // il lavoro che si chiede a un passaggio: l'obiettivo di chi risponde dove quel passaggio può farlo, se no il primo bisogno
@@ -375,8 +377,8 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     .filter((x) => area === 'integrazione' || !evitaDi(p).some((k) => x.scheda?.con?.includes(k) || (k === 'profumo' && x.scheda?.profumo === true)))
     // un limite può togliere un lavoro intero (25/12/2026: con un neo che cambia niente prodotti per le macchie)
     .filter((x) => !tolti.size || !(lavoriDi(x).some((l) => [...tolti].some((k) => NATO_PER[k] === l)) || tolti.has(((x.concerns || []) as string[])[0])))
-    // le spicole non sono per una pelle che reagisce, né per chi non ha mai usato attivi
-    .filter((x) => !(area === 'pelle' && (delicati || re >= 2 || !Number(p.scelte.esperienza ?? 0))) || !conSpicole(x))
+    // le spicole non sono per una pelle che reagisce, per chi segue una cura o ha fatto un trattamento, né per chi non ha mai usato attivi
+    .filter((x) => !(area === 'pelle' && (delicati || niente || re >= 2 || p.scelte.sole === 'mai' || !Number(p.scelte.esperienza ?? 0))) || !conSpicole(x))
     // con la pelle molto secca, che a volte brucia, niente acidi esfolianti (25/12/2026, domanda «tira»)
     .filter((x) => secca < 4 || !ACIDI.some((a) => attiviDi(x).has(a)))
     // chi non mette mai la protezione solare non riceve né retinoidi né acidi, se restano sulla pelle (un detergente si sciacqua)
@@ -409,7 +411,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   if (area === 'pelle') {
     if (ps.id === 'siero' || ps.id === 'crema') { meglioSe((x) => !haRetinoide(x)); meglioSe((x) => x.scheda?.momento !== 'sera'); }
     // un olio struccante o un'acqua micellare non bastano da soli mattina e sera
-    if (ps.id === 'detergente') meglioSe((x) => !['olio', 'balsamo', 'micellare'].includes(x.tipologia?.sottotipo || ''));
+    if (ps.id === 'detergente') meglioSe((x) => !['olio', 'balsamo', 'micellare'].includes(x.tipologia?.sottotipo || '') && !/cleansing (oil|balm)|olio struccante|struccante in olio/i.test(`${x.name} ${x.subtitle || ''}`));
     if (ps.id === 'crema') { meglioSe((x) => !x.scheda?.spf); if (giro.forte) meglioSe((x) => !x.scheda?.fotosensibilizzante); }
     if ((ps.id === 'siero' || ps.id === 'crema') && p.scelte.sole === 'aperto') meglioSe((x) => !x.scheda?.fotosensibilizzante);
     // ⚠️ UN ATTIVO FORTE ALLA VOLTA (25/12/2026, letto sulle persone tipo): se c'è il trattamento della sera, che è un retinoide o
@@ -418,16 +420,16 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     if (giro.sera && ps.id === 'siero') seLavora((x) => !ACIDI.some((a) => a !== 'acido salicilico' && a !== 'LHA' && attiviDi(x).has(a)));
     // e un retinoide solo: se è già nel trattamento della sera, il contorno occhi ne fa a meno
     if (ps.id === 'occhi' && giro.retinoide) seLavora((x) => !haRetinoide(x));
-    if (ps.id === 'spf') { meglioSe((x) => veroSolare(x, false)); meglioSe((x) => veroSolare(x, true)); if (p.scelte.sole === 'aperto') meglioSe(resisteAcqua); }
+    // un flacone da 150 ml in su è per il corpo
+    if (ps.id === 'spf') { meglioSe((x) => !(x.scheda?.misura?.unita === 'ml' && x.scheda.misura.valore >= 150)); meglioSe((x) => veroSolare(x, false)); meglioSe((x) => veroSolare(x, true)); if (p.scelte.sole === 'aperto') meglioSe(resisteAcqua); }
     // il trattamento della sera ha l'attivo giusto o non c'è: un esfoliante qualsiasi non è un trattamento
     if (ps.id === 'sera') voti = voti.filter((v) => daSera(v.x, String(p.scelte.obiettivo)));
     if (ps.id === 'incarniti') meglioSe((x) => ACIDI.some((a) => attiviDi(x).has(a)));
-    // «Dopo la rasatura»: un dopobarba, non la schiuma; con le lame senza alcol, se l'elenco lo dice, e col rasoio elettrico leggero
+    // «Dopo la rasatura»: un dopobarba, non la schiuma; con le lame senza alcol, se l'elenco lo dice; col rasoio elettrico prima le formule leggere (Pelle.leggera)
     if (ps.id === 'barba') {
-      meglioSe(dopobarba);
-      meglioSe((x) => ((x.beardConcerns || []) as string[]).includes(String(p.scelte.barba)));
+      voti = voti.filter((v) => dopobarba(v.x));
+      if (p.scelte.barba === 'irritazione') meglioSe((x) => ((x.beardConcerns || []) as string[]).includes('irritazione') || CALMA_BARBA.test(`${x.name} ${x.subtitle || ''}`));
       if (p.scelte.rasatura === 'lame') meglioSe((x) => !x.scheda?.con?.includes('alcol'));
-      if (p.scelte.rasatura === 'elettrico') meglioSe((x) => ['gel', 'lozione', 'fluido'].includes(x.scheda?.texture || ''));
     }
     if (ps.id === 'barba-lunga') voti = voti.filter((v) => perBarba(v.x));
   }
@@ -444,7 +446,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     tipi: (area === 'cute' ? biotipo?.bisogni.cute : biotipo?.bisogni.pelle) || [],
     bisogni: [...new Set([biotipo, ...tratti].flatMap((x) => (area === 'cute' ? x?.bisogni.capelli : x?.bisogni.concerns) || []))].filter((k) => !tolti.has(k)),
     bisogno: chiesto, biotipo: biotipo?.id, reattiva: area === 'cute' ? (p.punti.sens || 0) >= 2 || delicati : re >= 2 || delicati,
-    giovane: eta === 'meno-25', ricca, leggera: !ricca && ((p.punti.sebo || 0) >= 3 || (ps.id === 'spf' && ['estate', 'mai'].includes(String(p.scelte.sole)))), uomo: genere === 'uomo', evita: evitaDi(p),
+    giovane: eta === 'meno-25', ricca, leggera: !ricca && ((p.punti.sebo || 0) >= 3 || (ps.id === 'spf' && ['estate', 'mai'].includes(String(p.scelte.sole))) || (ps.id === 'barba' && p.scelte.rasatura === 'elettrico')), uomo: genere === 'uomo', evita: evitaDi(p),
     attivi: area === 'integrazione' ? ATTIVI_INTEGRAZIONE[ps.con_bisogno || ''] || [] : area === 'cute' ? ATTIVI_CUTE[chiesto || ''] || [] : ps.id === 'sera' ? ATTIVI_SERA[chiesto || ''] || [] : ricca ? [...new Set(['ceramidi', ...attiviGiusti(chiesto, p)])] : attiviGiusti(chiesto, p),
   };
   const regole: RegoleAlt = { area, passaggio: ps.id, bisogno: chiesto, pelle, seme: giro.seme, ...(chera ? { piu: [...chera] } : {}) };

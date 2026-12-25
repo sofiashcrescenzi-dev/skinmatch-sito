@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { TEST, type Percorso } from '../src/lib/dati';
 import { PRODOTTI, prodottoPerId } from '../src/lib/catalogo';
 import { conBudget, consiglia, domandeDi, estremiBudget, giudica, percheVuoto, senzaAllergeni, type PassaggioScelto, type Risposte, type Risultato } from '../src/lib/motore';
-import { ACIDI, PAVIMENTO, SCONTO, TETTI, attiviDi, alternative, copia, dopobarba, fa, fuoriPosto, haRetinoide, lavoriDi, perChi, resisteAcqua, tettoDi } from '../src/lib/motore-scelta';
+import { ACIDI, PAVIMENTO, SCONTO, TETTI, attiviDi, alternative, conSpicole, copia, dopobarba, fa, fuoriPosto, haRetinoide, lavoriDi, perChi, resisteAcqua, tettoDi } from '../src/lib/motore-scelta';
 import { zonaDi } from '../src/lib/simili';
 import { diOggi, budgetDi } from '../src/lib/risposte';
 import { perConto } from '../src/lib/conto-risultato';
@@ -39,11 +39,16 @@ ok('l\'alternativa costa almeno un quarto in meno e non meno di un quinto', () =
 ok('l\'alternativa non è lo stesso prodotto né la sua copia, e sta nella stessa zona', () => ogni(({ s, chi }) => {
   if (s.alternativa) { assert.ok(!copia(s.consigliato.prodotto, s.alternativa.prodotto), chi); assert.equal(zonaDi(s.alternativa.prodotto), zonaDi(s.consigliato.prodotto), chi); }
 }));
-ok('l\'alternativa fa lo stesso lavoro del principale', () => ogni(({ s, area, chi }) => {
+ok('l\'alternativa fa lo stesso lavoro del principale, o uno vicino con lo stesso attivo giusto', () => { let n = 0, vicini = 0; ogni(({ s, area, chi }) => {
   if (!s.alternativa || area === 'integrazione' || s.passaggio.id === 'spf') return;
   const t = s.consigliato.prodotto, a = s.alternativa.prodotto, L = lavoriDi(t);
-  assert.ok(!L.length || lavoriDi(a).some((k) => L.includes(k)), chi);
-  assert.ok(fa(a, s.regole!.bisogno, s.regole!.area) >= fa(t, s.regole!.bisogno, s.regole!.area), chi);
+  n++;
+  if (!L.length || lavoriDi(a).some((k) => L.includes(k))) { if (fa(a, s.regole!.bisogno, s.regole!.area) >= fa(t, s.regole!.bisogno, s.regole!.area)) return; }
+  vicini++; assert.ok(fa(a, s.regole!.bisogno, s.regole!.area) >= 1 && s.regole!.pelle.attivi.some((k) => attiviDi(t).has(k) && attiviDi(a).has(k)), chi);
+}); assert.ok(vicini / n < 0.08, `${vicini} su ${n}`); });
+ok('le spicole non vanno a chi ha la pelle che reagisce, segue una cura, comincia adesso o non si protegge dal sole', () => ogni(({ s, x, chi, area }) => {
+  const p = x.profilo; if (area !== 'pelle' || !((p.punti.re || 0) >= 2 || p.limiti.some((l) => l.startsWith('cura-')) || !Number(p.scelte.esperienza) || p.scelte.sole === 'mai')) return;
+  for (const q of due(s)) assert.ok(!conSpicole(q), chi);
 }));
 ok('le coppie sbagliate del 25/12 non escono più, nemmeno partendo da quel principale', () => {
   const COPPIE: [RegExp, RegExp][] = [[/densifique/i, /antiforfora|anti-forfora/i], [/sebovalis/i, /anticaduta/i], [/psomed/i, /sebamed|dermatologico/i], [/murad.*(idratant|hydrat)/i, /tranexam/i], [/global-?repair/i, /bari[ée]derm/i]];

@@ -183,6 +183,28 @@ const SCENE: Record<string, (p: P) => React.ReactNode> = {
   },
   brufoli: ({ f, t }) => <Viso brufoli={c01(t * 1.25) * 5} pelle={1} />,
   macchie: ({ f, t }) => (<g><Viso macchie={0.3 + onda(f, 120) * 0.7} x={540} /><Sole x={220} y={110} f={f} /></g>),
+  // la lente sul neo: si guarda da vicino, come fa il dermatologo (25/12/2026)
+  neo: ({ f, t }) => (
+    <g>
+      <path d="M150 300 Q480 210 810 300 L810 400 L150 400 Z" fill={F[1]} />
+      <path d="M452 262 q16 -20 40 -12 q26 4 22 24 q-4 20 -30 18 q-36 4 -32 -30z" fill={F[5]} opacity={0.9} />
+      <circle cx={300} cy={300} r={8} fill={F[4]} opacity={0.6} /><circle cx={660} cy={292} r={7} fill={F[4]} opacity={0.6} />
+      <g transform={`translate(${300 + tra(t, 0.05, 0.45) * 184} ${200 + onda(f, 120) * 14 + tra(t, 0.05, 0.45) * 56})`}>
+        <path d="M58 58 L128 128" {...tratto} strokeWidth={16} />
+        <circle r={78} fill={LUCE} opacity={0.35} /><circle r={78} {...tratto} />
+      </g>
+    </g>
+  ),
+  // il contorno occhi e il collo, le due zone che si aggiungono
+  zone: ({ f }) => (
+    <g>
+      <path d="M420 300 L420 400 L540 400 L540 300 Z" fill={F[2]} />
+      <rect x={420} y={345} width={120} height={26} rx={13} fill={LUCE} opacity={0.15 + onda(f + 30, 60) * 0.6} />
+      <Viso />
+      <ellipse cx={436} cy={190} rx={36} ry={22} fill="none" stroke={LUCE} strokeWidth={9} opacity={0.25 + onda(f, 60) * 0.75} />
+      <ellipse cx={524} cy={190} rx={36} ry={22} fill="none" stroke={LUCE} strokeWidth={9} opacity={0.25 + onda(f, 60) * 0.75} />
+    </g>
+  ),
   condizioni: ({ t }) => (
     <g>
       <rect x={350} y={60} width={260} height={290} rx={24} fill={LATTE} stroke={CACAO} strokeWidth={SW} />
@@ -383,7 +405,7 @@ const SCENE: Record<string, (p: P) => React.ReactNode> = {
 };
 
 // le domande senza una scena tutta loro prendono quella del loro argomento
-export const SCENA_DI: Record<string, string> = { condizioni_cute: 'condizioni', neo: 'macchie', sole: 'aperto', cura: 'farmaci', zone: 'guance', allergie: 'evitare', dopobarba: 'barba' };
+export const SCENA_DI: Record<string, string> = { condizioni_cute: 'condizioni', sole: 'aperto', cura: 'farmaci', allergie: 'evitare', dopobarba: 'barba' };
 export const haDisegno = (id: string) => !!SCENE[SCENA_DI[id] || id];
 
 export function Disegno({ nome }: { nome: string }) {

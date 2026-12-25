@@ -145,6 +145,22 @@ export type Pelle = { tipi: string[]; bisogni: string[]; bisogno?: string; bioti
 const LEGGERE = new Set(['gel', 'fluido', 'lozione', 'gel-crema', 'mousse', 'acqua micellare']);
 const RICCHE = new Set(['crema ricca', 'balsamo', 'olio']);
 
+// il nome dice per quale pelle è («per pelli grasse»): se lo dice e non è la tua, vale più dei dati generici della scheda (dal motore
+// provato il 23/11). «Da normali a grasse», «secche e miste»: si leggono tutte
+const PELLE_NEL_NOME = /pell[ei] ([a-zàè ,\/-]{0,40})/gi;
+const NOMI_PELLE: [RegExp, string][] = [[/gras|oleos|acne|impur/i, 'grassa'], [/secch|secca|disidrat|atopic/i, 'secca'], [/mist/i, 'mista'], [/normal/i, 'normale'], [/sensibil|reattiv|intoller/i, 'sensibile']];
+const TIPI_NEL_NOME = new WeakMap<Prodotto, string[]>();
+const tipiNelNome = (x: Prodotto) => {
+  let l = TIPI_NEL_NOME.get(x);
+  if (!l) {
+    const t = [...`${x.name} ${x.subtitle || ''}`.matchAll(PELLE_NEL_NOME)].map((m) => m[1].split(/ per | con | contro /)[0]).join(' ');
+    l = /tutti i tipi|ogni tipo/i.test(`${x.name} ${x.subtitle || ''}`) ? [] : NOMI_PELLE.filter(([k]) => k.test(t)).map(([, v]) => v); TIPI_NEL_NOME.set(x, l);
+  }
+  return l;
+};
+/** Il nome lo dice per un'altra pelle. */
+export const perAltri = (x: Prodotto, tipi: string[]) => { const l = tipiNelNome(x); return l.length > 0 && tipi.length > 0 && !l.some((k) => tipi.includes(k)) && !(l.length === 1 && l[0] === 'sensibile'); };
+
 /** Quanto è adatto a quella pelle (punti, non percentuali: contano solo le differenze). */
 export function adatto(x: Prodotto, area: Area, passaggio: string, g: Pelle): number {
   let s = 0;
@@ -158,6 +174,7 @@ export function adatto(x: Prodotto, area: Area, passaggio: string, g: Pelle): nu
       if (primo === 'secca' && !t.includes('grassa')) s += 10;
       if (primo === 'sensibile' && t.includes('sensibile')) s += 10;
     }
+    if (perAltri(x, g.tipi)) s -= 14;
     const tx = x.scheda?.texture || '';
     if (['grassa', 'mista'].includes(primo) || g.leggera) s += LEGGERE.has(tx) ? 6 : RICCHE.has(tx) && passaggio !== 'detergente' ? -12 : 0;
     if (g.ricca && primo !== 'grassa') s += RICCHE.has(tx) ? 6 : tx === 'gel' ? -8 : 0;
@@ -264,9 +281,12 @@ export function ordina(voti: Voto[], r: Regole): Voto[] {
   const T = new Map(voti.map((v) => [v, perQuella(v.x, r)]));
   // il lavoro prima di tutto: si scende di un gradino solo se su quello prima non c'è nessuno per quella pelle
   const piu = new Set(r.piu || []);
-  const gradini = [(v: Voto) => piu.has(v.x.id) || (L.get(v) === 2 && T.get(v)!), (v: Voto) => L.get(v) === 1 && T.get(v)!, (v: Voto) => L.get(v) === 2, () => true];
+  // ⚠️ il mestiere di una protezione solare è proteggere: quello che fa in più (pori, macchie) vale dei punti, non decide da solo.
+  // Se quelle nate per quel bisogno sono meno di tre si guardano anche le vicine: se no chi sta all'aperto e ha i pori in vista riceveva l'unica «per i pori» che resiste all'acqua, da 8,80 €
+  const solare = r.passaggio === 'spf', stretti = voti.filter((v) => L.get(v) === 2 && T.get(v)! && v.x.price <= tettoDi(r.passaggio, r.area)).length;
+  const gradini = [(v: Voto) => piu.has(v.x.id) || (L.get(v)! >= (solare && stretti < 3 ? 1 : 2) && T.get(v)!), (v: Voto) => L.get(v) === 1 && T.get(v)!, (v: Voto) => L.get(v) === 2, () => true];
   const gradino = (v: Voto) => gradini.findIndex((g) => g(v));
-  const A = new Map(voti.map((v) => [v, adatto(v.x, r.area, r.passaggio, r.pelle) + (piu.has(v.x.id) ? 25 : 0)]));
+  const A = new Map(voti.map((v) => [v, adatto(v.x, r.area, r.passaggio, r.pelle) + (piu.has(v.x.id) ? 25 : 0) + (solare && L.get(v) === 2 ? 16 : 0)]));
   const tetto = tettoDi(r.passaggio, r.area);
   const troppi = (v: Voto) => (r.marche?.get(v.x.brand.toLowerCase()) || 0) >= 2;
   const g0 = Math.min(...voti.map(gradino));
@@ -285,8 +305,10 @@ export function ordina(voti: Voto[], r: Regole): Voto[] {
   const alto = Math.max(...[...fascia].map((v) => S.get(v)!));
   const pari = new Set([...fascia].filter((v) => S.get(v)! >= alto - PARI));
   const caso = (v: Voto) => improntaDi(`${r.seme}|${r.passaggio}|${v.x.id}`);
+  // a pari merito passa davanti chi ha anche un'alternativa coerente che costa meno: chi fa il test deve poter scegliere
+  const conAlt = new Set(pari.size > 1 ? [...pari].filter((v) => alternative(v, voti, r).length) : []);
   const classe = (v: Voto) => (pari.has(v) ? 0 : fascia.has(v) ? 1 : 2 + gradino(v));
-  return [...voti].sort((u, v) => classe(u) - classe(v) || (pari.has(u) ? caso(u) - caso(v) : 0) || S.get(v)! - S.get(u)! || (u.x.id < v.x.id ? -1 : 1));
+  return [...voti].sort((u, v) => classe(u) - classe(v) || (pari.has(u) ? Number(conAlt.has(v)) - Number(conAlt.has(u)) || caso(u) - caso(v) : 0) || S.get(v)! - S.get(u)! || (u.x.id < v.x.id ? -1 : 1));
 }
 
 // ——— l'alternativa ———
@@ -324,27 +346,36 @@ const costaMeno = (q: Prodotto, top: Prodotto, passaggio: string) => {
 export type RegoleAlt = Omit<Regole, 'marche' | 'gruppo'>;
 /** Le alternative possibili di quel principale, dalla più coerente. Vuoto se nessuna regge: il risultato lo dice. */
 export function alternative(top: Voto, voti: Voto[], r: RegoleAlt): Voto[] {
-  const precise = cercaAlternative(top, voti, r, false);
+  const precise = cercaAlternative(top, voti, r, 'preciso');
+  if (precise.length) return precise;
+  // se nessuna ha lo stesso mestiere scritto, vale quella di un mestiere vicino che lo fa con lo stesso attivo giusto: per i pori
+  // una crema per le imperfezioni, se tutte e due lavorano con la niacinamide
+  const vicine = r.area === 'integrazione' ? [] : cercaAlternative(top, voti, r, 'vicino');
   // il lavoro di una protezione solare è proteggere: se nessuna fa anche quello che si è chiesto in più, vale una con la stessa
   // protezione, per la stessa pelle, che fa un altro lavoro utile a quel biotipo
-  return precise.length || r.passaggio !== 'spf' ? precise : cercaAlternative(top, voti, r, true);
+  return vicine.length || r.passaggio !== 'spf' ? vicine : cercaAlternative(top, voti, r, 'largo');
 }
-function cercaAlternative(top: Voto, voti: Voto[], r: RegoleAlt, largo: boolean): Voto[] {
+function cercaAlternative(top: Voto, voti: Voto[], r: RegoleAlt, come: 'preciso' | 'vicino' | 'largo'): Voto[] {
+  const largo = come === 'largo', vicino = come === 'vicino', mestieri = MESTIERI[r.bisogno || '']?.flat() || [];
   const regola: Regole = { ...r, gruppo: [] };
   const L = lavora(top.x, regola), A = adatto(top.x, r.area, r.passaggio, r.pelle), Lt = lavoriDi(top.x), at = attiviDi(top.x);
   const tipoTop = ((r.area === 'cute' ? top.x.scalpTypes : top.x.skinTypes) || []) as string[];
   const regge = (v: Voto) => {
     const q = v.x;
     if (copia(top.x, q) || !costaMeno(q, top.x, r.passaggio) || q.price < top.x.price * PAVIMENTO || zonaDi(q) !== zonaDi(top.x)) return false;
+    // le spicole pizzicano: non sono la versione economica di una crema che non le ha
+    if (conSpicole(q) && !conSpicole(top.x)) return false;
     // un integratore fa lo stesso lavoro se ha anche lui un attivo autorizzato per quel bisogno, in gocce o in compresse
     if (r.area === 'integrazione') return lavora(q, regola) >= L;
-    if (!stessaForma(top.x, q) || (!largo && lavora(q, regola) < L) || !perQuella(q, regola)) return false;
+    if (!stessaForma(top.x, q) || (!largo && lavora(q, regola) < (vicino ? 1 : L)) || !perQuella(q, regola)) return false;
     // stesso lavoro scritto nella scheda, non solo un attivo che potrebbe farlo
     const Lq = lavoriDi(q);
-    if (!largo && Lt.length && !Lq.some((k) => Lt.includes(k))) return false;
+    if (come === 'preciso' && Lt.length && !Lq.some((k) => Lt.includes(k))) return false;
+    if (vicino && !(Lq.some((k) => mestieri.includes(k)) && r.pelle.attivi.some((a) => at.has(a) && attiviDi(q).has(a)))) return false;
     if (largo && !r.pelle.bisogni.some((b) => fa(q, b, r.area) === 2)) return false;
     // per la stessa pelle: se il principale è per la grassa, l'alternativa non è per la secca
     const tq = ((r.area === 'cute' ? q.scalpTypes : q.skinTypes) || []) as string[];
+    if (r.area === 'pelle' && perAltri(q, r.pelle.tipi) && !perAltri(top.x, r.pelle.tipi)) return false;
     if (tipoTop.length && tq.length && r.pelle.tipi.some((k) => tipoTop.includes(k)) && !r.pelle.tipi.some((k) => tipoTop.includes(k) && tq.includes(k))) return false;
     if (r.passaggio === 'spf' && (top.x.scheda?.spf || 0) >= 50 && (q.scheda?.spf || 0) < 50) return false;
     return adatto(q, r.area, r.passaggio, r.pelle) >= A - 34;

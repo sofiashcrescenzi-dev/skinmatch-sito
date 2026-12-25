@@ -32,8 +32,8 @@ const ICONA_RISPOSTA: Record<string, Record<string, NomeIcona>> = {
   tzona: { opachi: 'barriera', 'poco-lucidi': 'spunta', lucidi: 'luminosita' },
   guance: { opache: 'barriera', normali: 'spunta', lucide: 'luminosita' },
   obiettivo: { idratazione: 'goccia', imperfezioni: 'imperfezioni', pori: 'cerca', macchie: 'luminosita', tempo: 'orologio', calmare: 'sensibile' },
-  evitare: { profumo: 'flacone', alcol: 'laboratorio', oli: 'foglia', niente: 'spunta' },
-  sole: { sempre: 'sole', estate: 'calendario', mai: 'luna' },
+  evitare: { profumo: 'flacone', alcol: 'laboratorio', oli: 'foglia', allergia: 'attenzione', niente: 'spunta' },
+  sole: { sempre: 'sole', estate: 'calendario', mai: 'meno', aperto: 'orologio' },
   sonno: { bene: 'luna', risvegli: 'orologio', addormentarsi: 'occhio' },
   aperto: { 'ogni-giorno': 'sole', weekend: 'calendario', 'quasi-mai': 'luna' },
 };
