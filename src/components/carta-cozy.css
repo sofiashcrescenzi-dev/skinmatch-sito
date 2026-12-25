@@ -118,6 +118,8 @@
 /* ── B: il prodotto sulla tinta ───────────────────────────────────────────────────────────────────────────────── */
 /* foto intera su fondo bianco: il multiply di sempre (il bianco prende la tinta) */
 .cozy-m .cozy-pezzo{mix-blend-mode:multiply;filter:none}
+/* lo scontorno (24/12/2026): il file non ha margini, quindi i prodotti hanno tutti la stessa scala e poggiano sulla stessa linea */
+.cozy-s .cozy-pezzo{object-position:50% 100%}
 /* foto intera che non si puo fondere (scena, prodotto bianco, fondo colorato): una tessera con gli angoli tondi */
 /* la tessera (20/12/2026, il PO: «alcuni medicube non vedo il prodotto centrato», «sulla ventus attack uno strano zoom»):
    la foto intera, mai ritagliata di nuovo: contain e centrata, su fondo bianco con un po' di respiro dentro. La tessera

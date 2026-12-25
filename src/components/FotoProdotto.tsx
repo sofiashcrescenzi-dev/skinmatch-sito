@@ -7,7 +7,10 @@ import './foto-prodotto.css';
 //   Skinmatch (due mezzelune sfalsate) nel tono del prodotto; al passaggio le due metà si incontrano.
 // - 'mini': il confronto. Come la carta, senza ombra.
 // Il tono (1-6) è una delle sei carnagioni del marchio, scelto dal prodotto (vedi tonoProdotto).
+// Con `taglio` (24/12/2026, lib/ritaglio.ts) la foto è quella scontornata: stesso posto, stessa cornice, niente multiply.
 // Senza foto: il segno vero, con l'alt come etichetta. Tutto CSS, niente immagini in più.
+
+import type { Ritaglio } from '@/lib/ritaglio';
 
 export type Tono = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -28,9 +31,9 @@ export function tonoProdotto(categoria?: string | null): Tono {
 }
 
 export default function FotoProdotto({
-  src, alt, variante, tono = 2, priorita = false,
-}: { src?: string; alt: string; variante: 'carta' | 'pagina' | 'mini'; tono?: Tono; priorita?: boolean }) {
-  const classe = `fp fp-${variante} fp-t${tono}`;
+  src, alt, variante, tono = 2, priorita = false, taglio,
+}: { src?: string; alt: string; variante: 'carta' | 'pagina' | 'mini'; tono?: Tono; priorita?: boolean; taglio?: Ritaglio | null }) {
+  const classe = `fp fp-${variante} fp-t${tono}${src && taglio ? ' fp-taglio' : ''}`;
   const segno = (
     <span className="fp-segno" aria-hidden="true"><span /><span /></span>
   );
@@ -44,7 +47,7 @@ export default function FotoProdotto({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className="fp-img"
-      src={src}
+      src={taglio ? (variante === 'pagina' ? taglio.grande : taglio.src) : src}
       alt={alt}
       width={lato}
       height={lato}

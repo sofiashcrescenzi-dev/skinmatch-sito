@@ -9,6 +9,7 @@ import { estesa, type SchedaEstesa } from '@/lib/schede';
 import { ConTermini } from '@/components/Termini';
 import Campione from '@/components/Campione';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
+import { ritaglio } from '@/lib/ritaglio';
 import InfoNegozio from '@/components/InfoNegozio';
 import { Invito, Stendi } from '@/components/Inviti';
 import { LAVORO, percheSimile } from '@/lib/simili';
@@ -104,7 +105,9 @@ function gravidanza(g: boolean | null, f?: string) {
 
 function fonteInci(f?: string) {
   if (!f) return null;
-  if (f.startsWith('http')) return <>Da <a className="link" href={f} target="_blank" rel="noopener">{f.includes('openbeautyfacts') ? 'Open Beauty Facts' : new URL(f).hostname.replace(/^www\./, '')}</a>.</>;
+  // Open Beauty Facts chiede di citare la fonte e la licenza dei dati, la ODbL (24/12/2026, il sì del PO)
+  if (f.includes('openbeautyfacts')) return <>Da <a className="link" href={f} target="_blank" rel="noopener">Open Beauty Facts</a>, <a className="link" href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener license">licenza ODbL</a>.</>;
+  if (f.startsWith('http')) return <>Da <a className="link" href={f} target="_blank" rel="noopener">{new URL(f).hostname.replace(/^www\./, '')}</a>.</>;
   if (f.startsWith('stesso prodotto')) return <>Dallo stesso prodotto in un altro formato.</>;
   return <>Dalla descrizione del negozio.</>;
 }
@@ -175,7 +178,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
       </nav>
 
       <header className="p-testa">
-        <div className="p-foto"><FotoProdotto src={p.image} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
+        <div className="p-foto"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
           {/* la marca porta alla sua pagina e gli attivi alla loro (19/11/2026, voti r-marche e r-ingredienti) */}
           <span className="etichetta">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{pas ? ` · ${pas[0]}` : ''}</span>
@@ -371,7 +374,7 @@ function Confronto({ p, etichetta, questo, rispetto }: { p: Prodotto; etichetta:
     <div className={`carta pila${questo ? ' questo' : ''}`} style={{ ['--gap' as string]: '10px' }}>
       <span className="etichetta">{etichetta}</span>
       <div className="prodotto">
-        <div className="foto-carta"><FotoProdotto src={p.image} alt="" variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} /></div>
+        <div className="foto-carta"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt="" variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} /></div>
         <div className="pila" style={{ ['--gap' as string]: '4px', minWidth: 0 }}>
           <span className="marca">{p.brand}</span>
           {questo || !href ? <span className="nome">{p.name}</span> : <Link className="nome" href={href}>{p.name}</Link>}
