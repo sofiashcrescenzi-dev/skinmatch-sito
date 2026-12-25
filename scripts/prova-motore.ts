@@ -111,7 +111,7 @@ ok('cura: con ogni cura o trattamento niente retinolo né acidi', () => {
   for (const v of ['retinoidi', 'isotretinoina', 'farmaci-sole', 'peeling', 'filler']) for (const ob of ['macchie', 'tempo', 'imperfezioni']) {
     const x = con({ cura: [v], obiettivo: ob }); assert.ok(x.limiti.some((l) => l.id.startsWith('cura-') && l.avviso));
     for (const p of tutti(x)) assert.ok(!haRetinoide(p) && !ACIDI.some((a) => attiviDi(p).has(a)), `${v}: ${p.name}`);
-    if (['isotretinoina', 'peeling', 'filler'].includes(v)) for (const p of tutti(x)) assert.ok(p.sensitiveSafe, `${v}: ${p.name}`);
+    if (['isotretinoina', 'peeling', 'filler'].includes(v)) for (const p of tutti(x)) assert.ok(p.sensitiveSafe && !(p.scheda?.attivi || []).some((a) => a.nome === 'vitamina C' && Number(a.perc) >= 10), `${v}: ${p.name}`);
     assert.ok(id(x, 'spf'), 'la protezione solare resta');
   }
 });

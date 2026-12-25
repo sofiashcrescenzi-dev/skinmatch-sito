@@ -1029,7 +1029,7 @@
      "note": [
       {
        "passaggio": "spf",
-       "testo": "Se devi cominciare da una cosa sola, comincia da qui: te ne proponiamo una leggera. Finché non la metti ogni mattina, niente retinolo e niente acidi da lasciare sulla pelle: col sole la irritano e la macchiano più facilmente."
+       "testo": "Se devi cominciare da una cosa sola, comincia da qui: te ne proponiamo una leggera. Finché non la metti ogni mattina, niente retinolo e niente acidi esfolianti da lasciare sulla pelle: col sole la irritano e la macchiano più facilmente."
       }
      ]
     },
@@ -2274,7 +2274,7 @@
    "area": "pelle",
    "avviso": true,
    "titolo": "Una crema prescritta con retinoidi",
-   "testo": "Non ti proponiamo altro retinolo né acidi: insieme alla tua crema irritano la pelle. La sera segui quello che ti ha detto il medico, la mattina metti la protezione solare.",
+   "testo": "Non ti proponiamo altro retinolo né acidi esfolianti: insieme alla tua crema irritano la pelle. La sera segui quello che ti ha detto il medico, la mattina metti la protezione solare.",
    "solo_delicati": false,
    "senza_attivi": [
     "retinolo",
@@ -2306,7 +2306,8 @@
     "acido salicilico",
     "LHA",
     "PHA",
-    "acido azelaico"
+    "acido azelaico",
+    "vitamina C concentrata"
    ]
   },
   {
@@ -2314,7 +2315,7 @@
    "area": "pelle",
    "avviso": true,
    "titolo": "Farmaci che rendono sensibili al sole",
-   "testo": "Protezione alta ogni giorno, e niente retinolo né acidi finché dura la cura. Se hai un dubbio sul tuo farmaco, chiedi al medico o al farmacista.",
+   "testo": "Protezione alta ogni giorno, e niente retinolo né acidi esfolianti finché dura la cura. Se hai un dubbio sul tuo farmaco, chiedi al medico o al farmacista.",
    "solo_delicati": false,
    "senza_attivi": [
     "retinolo",
@@ -2334,7 +2335,7 @@
    "area": "pelle",
    "avviso": true,
    "titolo": "Dopo un peeling o un laser",
-   "testo": "La pelle ha bisogno di una pausa: per ora solo prodotti delicati, niente retinolo e niente acidi. Quando ricominciare te lo dice chi ha fatto il trattamento.",
+   "testo": "La pelle ha bisogno di una pausa: per ora solo prodotti delicati, niente retinolo e niente acidi esfolianti. Quando ricominciare te lo dice chi ha fatto il trattamento.",
    "solo_delicati": true,
    "senza_attivi": [
     "retinolo",
@@ -2346,7 +2347,8 @@
     "acido salicilico",
     "LHA",
     "PHA",
-    "acido azelaico"
+    "acido azelaico",
+    "vitamina C concentrata"
    ]
   },
   {
@@ -2366,7 +2368,8 @@
     "acido salicilico",
     "LHA",
     "PHA",
-    "acido azelaico"
+    "acido azelaico",
+    "vitamina C concentrata"
    ]
   },
   {

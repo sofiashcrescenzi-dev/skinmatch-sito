@@ -308,6 +308,9 @@ function percheDi(x: Prodotto, area: Area, b: Bisogni, p: Profilo, biotipo: Biot
 const CHERATOLITICI_OK = cheratoliticiApprovati();
 
 // gli attivi che i limiti tolgono (una cura in corso, il ferro senza analisi)
+// «vitamina C concentrata» (25/12/2026): dal 10% in su pizzica. Un prodotto così la scheda lo dà per leggero, ma con l'isotretinoina o dopo un
+// peeling, un laser o un filler promettiamo solo prodotti delicati. ⚠️ da confermare con Sofia
+const attivoVietato = (x: Prodotto, vietati: Set<string>) => (x.scheda?.attivi || []).some((a) => vietati.has(a.nome) || (a.nome === 'vitamina C' && Number(a.perc) >= 10 && vietati.has('vitamina C concentrata')));
 const vietatiDi = (p: Profilo) => new Set(T.limiti.filter((l) => p.limiti.includes(l.id)).flatMap((l) => l.senza_attivi || []));
 
 // quello che un passaggio sa degli altri: i prodotti già presi, le marche già viste, gli attivi che non si sommano
@@ -356,7 +359,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   const pool = PRODOTTI.filter((x) => !x.fuoriTest && !usati.has(x.id) && categorie.some((categoria) => (area === 'integrazione' && ps.con_bisogno
     ? rispetta(x, { categoria, senza_bisogno: ps.senza_bisogno }) && serveA(x, ps.con_bisogno)
     : rispetta(x, { categoria, con_bisogno: ps.con_bisogno, senza_bisogno: ps.senza_bisogno }))))
-    .filter((x) => !vietati.size || !(x.scheda?.attivi || []).some((a) => vietati.has(a.nome)))
+    .filter((x) => !vietati.size || !attivoVietato(x, vietati))
     .filter((x) => !niente || !(haRetinoide(x) || x.scheda?.fotosensibilizzante))
     // un'allergia accertata: negli integratori conta solo quello che l'elenco nomina, perché sono allergie della pelle
     .filter((x) => !allergie || (area === 'integrazione' ? !allergie.some((k) => k === 'o' && COSA_CONTIENE[x.id]?.includes(k)) : senzaAllergeni(x, allergie)))
