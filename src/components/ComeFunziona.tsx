@@ -7,6 +7,7 @@
 // Le animazioni sono CSS («.come-*» in globals.css) e partono quando la sezione entra nello schermo; senza JavaScript o con
 // «riduci movimento» si vede direttamente la scena finita.
 import { useEffect, useRef, useState } from 'react';
+import Icona from '@/components/Icona';
 
 const PASSI = [
   ['Rispondi su quello che vedi', 'Com’è la fronte a metà giornata, se la pelle tira dopo averla lavata, se arrossa. Nessuna foto, nessuna email.'],
@@ -31,8 +32,8 @@ function Scena({ n }: { n: number }) {
   );
   return (
     <div className="come-scena come-routine" aria-hidden="true">
-      {[['☀', 'Detergente delicato'], ['☀', 'Siero alla niacinamide'], ['☀', 'Protezione SPF 50'], ['☾', 'Crema barriera']].map(([s, t], i) => (
-        <span key={t} className="come-passo" style={{ ['--i' as string]: i }}><i>{s}</i>{t}</span>
+      {([['sole', 'Detergente delicato'], ['sole', 'Siero alla niacinamide'], ['sole', 'Protezione SPF 50'], ['luna', 'Crema barriera']] as const).map(([s, t], i) => (
+        <span key={t} className="come-passo" style={{ ['--i' as string]: i }}><i><Icona nome={s} size={15} /></i>{t}</span>
       ))}
     </div>
   );
