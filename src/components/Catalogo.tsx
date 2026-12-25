@@ -325,7 +325,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
         <label className="campo-filtro cerca-filtro cerca-catalogo"><span className="vh">Cerca</span>
           <input type="search" value={f.q} onChange={(e) => cambia({ q: e.target.value })} placeholder="Marca, prodotto o attivo" />
         </label>
-        {!c0 && (
+        {!c0 && (lista.length > 0 || !!f.categoria || tranne('categoria', 'prezzo').length > 0) && (
           <div className="pila" style={{ ['--gap' as string]: '8px' }}>
             <span className="passo-filtri" id="titolo-tipologia">Cosa cerchi</span>
             <div ref={rigaTipologie} className="tipologie scorri-x" role="group" aria-labelledby="titolo-tipologia">
@@ -359,7 +359,7 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
               <div id="pannello-filtri" className="pannello-filtri pila" role="region" aria-label={pillolaAperta[1]} style={{ ['--gap' as string]: '14px' }}>
                 {pannello()}
                 <div className="pannello-piede">
-                  <button type="button" className="bottone" onClick={() => setAperto('')}>Mostra {lista.length} prodotti</button>
+                  <button type="button" className="bottone" onClick={() => setAperto('')}>Mostra {lista.length === 1 ? 'il prodotto' : `${lista.length} prodotti`}</button>
                   {pillolaAperta[2] && <button type="button" className="link-btn" onClick={() => cambia(azzera[pillolaAperta[0] as Exclude<Pannello, ''>])}>Azzera</button>}
                 </div>
               </div>
@@ -372,17 +372,17 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
                 {scelti.map(([n, togli]) => <button key={n} type="button" className="chip" aria-pressed onClick={togli}>{n} <span aria-hidden="true">×</span><span className="vh"> (togli)</span></button>)}
               </div>
             )}
-            <p className="piccolo suggerimento-filtri"><Icona nome="filtri" size={16} />Scegli una tipologia: poi filtri per prezzo, pelle, attivo e marca.</p>
+            {lista.length > 0 && <p className="piccolo suggerimento-filtri"><Icona nome="filtri" size={16} />Scegli una tipologia: poi filtri per prezzo, pelle, attivo e marca.</p>}
           </>
         )}
         <div className="riga-conta">
-          <span className="piccolo" role="status">{lista.length} prodotti{f.ordina === 'scelti' && !Object.keys(clic).length ? ' · i clic si contano da pochi giorni: per ora l’ordine segue gli attivi' : ''}</span>
-          {attivi > 0 && <button type="button" className="link-btn" onClick={() => { cambia({ ...VUOTI, area: areaDi(c0), categoria: c0, tag: t0 ? [t0] : [], ordina: f.ordina }); setAperto(''); }}>Togli i filtri</button>}
-          <label className="ordina-compatto"><Icona nome="ordina" size={16} /><span className="vh">Ordina</span>
+          <span className={lista.length ? 'piccolo' : 'vh'} role="status">{lista.length === 1 ? 'Un prodotto' : lista.length ? `${lista.length} prodotti` : 'Nessun prodotto'}{f.ordina === 'scelti' && !Object.keys(clic).length ? ' · i clic si contano da pochi giorni: per ora l’ordine segue gli attivi' : ''}</span>
+          {attivi > 0 && (lista.length > 0 || attivi > 1) && <button type="button" className="link-btn" onClick={() => { cambia({ ...VUOTI, area: areaDi(c0), categoria: c0, tag: t0 ? [t0] : [], ordina: f.ordina }); setAperto(''); }}>Togli i filtri</button>}
+          {lista.length > 1 && <label className="ordina-compatto"><Icona nome="ordina" size={16} /><span className="vh">Ordina</span>
             <select value={f.ordina} onChange={(e) => cambia({ ordina: e.target.value })}>
               {ORDINI.map(([v, n]) => <option key={v} value={v}>{n}</option>)}
             </select>
-          </label>
+          </label>}
         </div>
         {att && (
           <p className="piccolo attivo-nota"><IconaAttivo id={att.id} size={20} tondo /><b>{att.nome}</b>: {att.cosa} {att.attenzione}</p>
@@ -392,8 +392,17 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
         {lista.slice(0, quanti).map((p) => <SchedaProdotto key={p.id} p={p} da={c0 || t0 ? `catalogo-${c0 || t0}` : 'catalogo'} />)}
       </div>
       {lista.length > quanti && <button type="button" className="bottone secondario" style={{ justifySelf: 'center' }} onClick={() => setQuanti(quanti + PASSO)}>Mostra altri {Math.min(PASSO, lista.length - quanti)}</button>}
-      {!lista.length && <p className="avviso">Nessun prodotto con tutti questi filtri insieme. Prova a toglierne uno.</p>}
-      <p className="piccolo">I prezzi sono quelli del negozio all’ultimo aggiornamento e possono cambiare. I link sono di affiliazione: se compri, Skinmatch riceve una piccola commissione, a te non costa nulla in più.</p>
+      {!lista.length && (
+        <div className="nessuno">
+          <p className="titolo-3">{f.q ? <>Niente per «{f.q}»</> : 'Nessun prodotto con tutti questi filtri insieme'}</p>
+          <p className="piccolo">{f.q ? (attivi > 1 ? 'Prova con meno parole, oppure togli uno dei filtri.' : 'Prova con meno parole, oppure con una marca o un attivo.') : 'Prova a toglierne uno.'}</p>
+          <div className="riga-inviti">
+            {f.q && <button type="button" className="bottone secondario" onClick={() => cambia({ q: '' })}>Cancella la ricerca</button>}
+            {!f.q && scelti.length > 0 && <button type="button" className="bottone secondario" onClick={scelti[scelti.length - 1][1]}>Togli «{scelti[scelti.length - 1][0]}»</button>}
+          </div>
+        </div>
+      )}
+      {lista.length > 0 && <p className="piccolo">I prezzi sono quelli del negozio all’ultimo aggiornamento e possono cambiare. I link sono di affiliazione: se compri, Skinmatch riceve una piccola commissione, a te non costa nulla in più.</p>}
     </div>
   );
 }

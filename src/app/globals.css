@@ -914,6 +914,18 @@ details.carta > summary::-webkit-details-marker { display: none; }
    sotto»). Al telefono tipologie e pillole stanno in una riga che scorre di lato fino ai bordi dello schermo (la pagina
    non scorre); dai 900 px vanno a capo. Ogni cosa che si tocca è alta almeno 44 px. */
 .cerca-catalogo { max-width: 640px; }
+/* il campo coi colori del sito: segnaposto caldo, la × del browser era blu (25/12/2026) */
+.campo-filtro input::placeholder { color: #8d766a; opacity: 1; }
+.campo-filtro input[type='search'] { appearance: none; -webkit-appearance: none; }
+.campo-filtro input[type='search']::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; width: 28px; height: 28px; margin: 0 -6px 0 6px; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%232e1c15' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M9 9l10 10M19 9L9 19'/%3E%3C/svg%3E") center / 28px no-repeat; }
+.campo-filtro :is(input, select):focus-visible { outline: 3px solid var(--f2); outline-offset: 1px; border-color: var(--cacao); }
+@media (hover: hover) { .campo-filtro :is(input, select):hover, .ordina-compatto select:hover { border-color: var(--cacao); } }
+/* la ricerca che non trova: che cosa è successo e la via d'uscita */
+.nessuno { display: grid; gap: 10px; justify-items: start; padding: clamp(24px, 5vw, 44px) clamp(18px, 4vw, 40px); border-radius: var(--raggio); background: var(--velo); }
+.nessuno p { margin: 0; max-width: 46ch; }
+.nessuno .riga-inviti { margin-top: 8px; }
+.nessuno .bottone.secondario { border-color: var(--riga-forte); }
 .passo-filtri { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grigio); }
 .scorri-x { display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none;
   margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 4px; scroll-padding-inline: var(--gutter); }
@@ -952,10 +964,11 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .suggerimento-filtri { display: flex; align-items: center; gap: 8px; color: var(--grigio); }
 .riga-conta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
 .ordina-compatto { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--grigio); }
-.ordina-compatto select { font: inherit; font-size: 14px; font-weight: 600; color: var(--testo); min-height: 44px; padding: 0 30px 0 10px; border-radius: var(--raggio-piccolo);
-  border: 1px solid var(--riga); background: var(--foglio); appearance: none; cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, var(--grigio) 50%), linear-gradient(135deg, var(--grigio) 50%, transparent 50%);
-  background-position: calc(100% - 15px) 50%, calc(100% - 10px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
+/* la stessa pillola dei filtri, con la stessa freccia */
+.ordina-compatto select { font: inherit; font-size: 14px; font-weight: 600; color: var(--testo); min-height: 44px; padding: 0 36px 0 16px; border-radius: 999px;
+  border: 1px solid var(--riga-forte); background: var(--foglio); appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e1c15' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: calc(100% - 13px) 50%; background-size: 16px; background-repeat: no-repeat; }
 @media (max-width: 420px) { .ordina-compatto { margin-left: 0; } }
 /* il prezzo: istogramma, due cursori sulla stessa riga (pollice 28 px, area da toccare 44 px), due campi da scrivere */
 .filtro-prezzo { display: grid; gap: 10px; max-width: 560px; }
