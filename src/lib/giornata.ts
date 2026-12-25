@@ -21,6 +21,9 @@ type Orario = { momenti: Momento[]; ordine: number; ogni?: string; minuti?: numb
 const ORARI: Record<string, Orario> = {
   detergente: { momenti: ['mattina', 'sera'], ordine: 1, minuti: 1 },
   barba: { momenti: ['mattina'], ordine: 2, minuti: 1 },
+  'barba-lunga': { momenti: ['mattina'], ordine: 6, minuti: 1 },
+  incarniti: { momenti: ['sera'], ordine: 3, ogni: '2 sere a settimana, quando non ti radi', minuti: 1 },
+  occhi: { momenti: ['mattina', 'sera'], ordine: 3.5, minuti: 1 },
   siero: { momenti: ['mattina'], ordine: 3, minuti: 1 },
   sera: { momenti: ['sera'], ordine: 3, ogni: '2-3 sere a settimana', minuti: 1 },
   crema: { momenti: ['mattina', 'sera'], ordine: 4, minuti: 1 },

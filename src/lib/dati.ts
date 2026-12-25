@@ -43,8 +43,8 @@ export type Opzione = {
   scelte?: Record<string, Valore>;
   limite?: string;
   esclusiva?: boolean;
-  // una frase da leggere nel risultato, sul passaggio a cui serve (25/12/2026): «rimettila ogni due ore» a chi sta all'aperto
-  nota?: { passaggio: string; testo: string };
+  // le frasi da leggere nel risultato, sul passaggio a cui servono (25/12/2026): «rimettila ogni due ore» a chi sta all'aperto
+  note?: { passaggio: string; testo: string }[];
   // le risposte di prima che oggi sono questa (25/12/2026): chi ha un test salvato non deve rifarlo
   era?: string[];
 };
@@ -75,7 +75,9 @@ export type Percorso = {
 // (con una diagnosi alle ossa niente calcio né vitamina D, senza analisi niente ferro, nemmeno dentro un multivitaminico)
 // senza_bisogno (25/12/2026): con questo limite i prodotti nati per quel bisogno non si consigliano (un neo che cambia: niente
 // prodotti per le macchie), e se era l'obiettivo scelto si passa al primo bisogno del biotipo
-export type Limite = { id: string; area: Area; titolo: string; testo: string; solo_delicati: boolean; senza_attivi?: string[]; senza_bisogno?: string[] };
+// avviso (25/12/2026): una cosa di cui teniamo conto (una cura in corso, un'allergia), non un motivo per andare dal medico: chi la
+// scrive dal medico c'è già. area «comune»: vale per ogni percorso che fa quella domanda
+export type Limite = { id: string; area: AreaDomanda; titolo: string; testo: string; solo_delicati: boolean; senza_attivi?: string[]; senza_bisogno?: string[]; avviso?: boolean };
 export type Passaggio = {
   id: string;
   area: Area;

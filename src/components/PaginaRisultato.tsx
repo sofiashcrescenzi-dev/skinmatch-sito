@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { percorsoPerId, PERCORSI_SCELTA } from '@/lib/dati';
-import { consiglia } from '@/lib/motore';
+import { conBudget, consiglia } from '@/lib/motore';
 import { codifica, decodifica, condivisionePubblica } from '@/lib/condividi';
 import Risultato from '@/components/Risultato';
 import Condividi, { Copia, ImmagineStorie } from '@/components/Condividi';
@@ -17,6 +17,9 @@ import PopupSalva from '@/components/conto/PopupSalva';
 // LA PAGINA DEL RISULTATO: /risultato#<codice>, dove arriva chi finisce il test, e i link già in giro col tipo nell'indirizzo,
 // /risultato/<biotipo>#<codice> (lib/condividi.ts). Il risultato si ricalcola qui, dalle risposte nel codice.
 const CHIAVE = 'skinmatch-test-2';
+// quanto si vuole spendere, per test (25/12/2026): si sceglie nel risultato e resta su questo telefono, non nel link
+const BUDGET = 'skinmatch-budget';
+const budgetSalvati = (): Record<string, number> => { try { return JSON.parse(localStorage.getItem(BUDGET) || '{}') || {}; } catch { return {}; } };
 
 // il nome che il risultato salvato porta nell'elenco: i biotipi delle sue aree («Mista · Cute grassa»)
 const titoloDi = (r: ReturnType<typeof consiglia>) => r.aree.map((a) => a.biotipo?.titolo).filter(Boolean).join(' · ');
@@ -58,7 +61,17 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
   }, [ricodificato, codice]);
   const dati = letto === 'vecchio' ? null : letto;
   const percorso = dati ? percorsoPerId(dati.percorso) : null;
-  const r = useMemo(() => (dati && percorso ? consiglia(percorso, dati.risposte) : null), [dati, percorso]);
+  const intero = useMemo(() => (dati && percorso ? consiglia(percorso, dati.risposte) : null), [dati, percorso]);
+  const [tetto, setTetto] = useState(0);
+  const quale = dati?.percorso || '';
+  useEffect(() => { setTetto(mio && quale ? Number(budgetSalvati()[quale]) || 0 : 0); }, [mio, quale]);
+  const cambiaTetto = (n: number) => {
+    setTetto(n);
+    if (mio) try { localStorage.setItem(BUDGET, JSON.stringify({ ...budgetSalvati(), [quale]: n })); } catch { /* niente */ }
+  };
+  const r = useMemo(() => (intero && tetto ? conBudget(intero, tetto) : intero), [intero, tetto]);
+  // l'armadietto rifà i conti su quello che manca: la cifra gli arriva fra le risposte
+  const risposte = useMemo(() => (dati ? { ...dati.risposte, ...(tetto ? { budget: String(tetto) } : {}) } : {}), [dati, tetto]);
 
   // ⚠️ ALTO QUANTO LO SCHERMO (7/11/2026, Friday: CLS 0,254 a 390 px): con 60vh il piede compariva a metà schermo e
   // spariva quando arrivava il risultato. Fuori dallo schermo il suo spostamento non conta e non si vede.
@@ -102,7 +115,7 @@ export default function PaginaRisultato({ biotipo }: { biotipo?: string } = {}) 
   const altri = percorso.id === 'completo' ? [] : PERCORSI_SCELTA.filter((x) => x.id !== percorso.id && x.id !== 'completo');
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
-      <Risultato r={r} azioni={azioni} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo, storia }} />
+      <Risultato tetto={tetto} cambiaTetto={cambiaTetto} r={r} azioni={azioni} condiviso={!mio} metodoCambiato={!!dati?.metodoCambiato} condivisione={{ titolo: m.titolo, messaggio: m.testo, indirizzo, storia }} />
       {/* Il mio Skinmatch (27/11/2026): per chi è dentro, salvare il profilo e la routine nell'account */}
       {mio && dati && <PopupSalva percorso={percorso.id} risposte={dati.risposte} />}
       {mio && dati && <SalvaNelConto percorso={percorso.id} risposte={dati.risposte} r={r} />}

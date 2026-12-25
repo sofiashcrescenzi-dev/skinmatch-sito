@@ -71,6 +71,13 @@ const ATTIVI_FORTI: Record<string, string[]> = {
   idratazione: ['acido ialuronico', 'urea'],
   'barriera-cutanea': ['ceramidi'],
 };
+// per chi è: la scheda dice quasi sempre «unisex», il nome a volte dice di più («Aminexil Fiale, intensive donna»)
+const SOLO_DONNA = /\b(donn[ae]|wom[ae]n|femme|mujer)\b/i, SOLO_UOMO = /\b(uom[oi]|m[ae]n|homme|hombre)\b/i;
+export const perChi = (x: Prodotto): 'donna' | 'uomo' | 'unisex' => {
+  if (x.gender === 'donna' || x.gender === 'uomo') return x.gender;
+  const n = `${x.name} ${x.subtitle || ''}`, d = SOLO_DONNA.test(n), u = SOLO_UOMO.test(n);
+  return d === u ? 'unisex' : d ? 'donna' : 'uomo';
+};
 export const attiviDi = (x: Prodotto) => new Set((x.scheda?.attivi || []).map((a) => a.nome));
 
 /** Quanto quel prodotto fa quel lavoro: 2 è il suo mestiere, 1 lo fa di fianco, 0 no. */
@@ -134,7 +141,7 @@ export const haRetinoide = (x: Prodotto) => RETINOIDI.some((a) => attiviDi(x).ha
 export const ACIDI = ['acido glicolico', 'acido lattico', 'acido mandelico', 'acido salicilico', 'LHA', 'PHA'];
 
 // ——— la pelle ———
-export type Pelle = { tipi: string[]; bisogni: string[]; bisogno?: string; biotipo?: string; reattiva: boolean; giovane: boolean; attivi: string[]; leggera: boolean; uomo?: boolean; evita?: string[] };
+export type Pelle = { tipi: string[]; bisogni: string[]; bisogno?: string; biotipo?: string; reattiva: boolean; giovane: boolean; attivi: string[]; leggera: boolean; ricca?: boolean; uomo?: boolean; evita?: string[] };
 const LEGGERE = new Set(['gel', 'fluido', 'lozione', 'gel-crema', 'mousse', 'acqua micellare']);
 const RICCHE = new Set(['crema ricca', 'balsamo', 'olio']);
 
@@ -153,6 +160,7 @@ export function adatto(x: Prodotto, area: Area, passaggio: string, g: Pelle): nu
     }
     const tx = x.scheda?.texture || '';
     if (['grassa', 'mista'].includes(primo) || g.leggera) s += LEGGERE.has(tx) ? 6 : RICCHE.has(tx) && passaggio !== 'detergente' ? -12 : 0;
+    if (g.ricca && primo !== 'grassa') s += RICCHE.has(tx) ? 6 : tx === 'gel' ? -8 : 0;
     if (primo === 'secca') s += RICCHE.has(tx) ? 5 : passaggio !== 'detergente' && passaggio !== 'siero' && tx === 'gel' ? -8 : 0;
     if (g.reattiva) s += (x.sensitiveSafe ? 10 : 0) - (x.scheda?.profumo === true ? 8 : 0) - (x.scheda && x.scheda.forza >= 2 ? 6 : 0);
     // un colorato sceglie anche la tinta, uno stick copre una zona: non sono la protezione di tutti
@@ -289,6 +297,8 @@ export const PAVIMENTO = 0.2;    // sotto un quinto del prezzo del principale no
 const FORME: string[][] = [['crema', 'crema o fluido', 'latte o crema', 'da lasciare'], ['siero', 'fiale', 'olio o balsamo'], ['gel o mousse', 'latte o crema', 'detergente'], ['lozione o siero', 'fiale'], ['balsamo o maschera', 'balsamo'], ['capsule o compresse', 'gommose', 'bustine', 'da bere', 'olio', 'spray']];
 // la schiuma si usa prima, il dopobarba dopo: uno non sostituisce l'altro
 export const dopobarba = (x: Prodotto) => /after.?shave|dopo.?barba|anti.?feu|post.?shave|for men barba/i.test(`${x.name} ${x.subtitle || ''}`);
+// un olio o un balsamo per chi la barba la tiene (25/12/2026: nel catalogo non ce n'è ancora nessuno)
+export const perBarba = (x: Prodotto) => x.category === 'barba' && !dopobarba(x) && /\bolio\b|\boil\b|balsamo|\bbalm\b|\bcera\b|barba lunga/i.test(`${x.name} ${x.subtitle || ''}`);
 // le spicole (micro aghi di spugna) pizzicano apposta: non sono per una pelle che reagisce né per chi comincia
 export const conSpicole = (x: Prodotto) => /spicul|spicole|reedle|micro.?aghi|micro.?needl/i.test(`${x.name} ${x.subtitle || ''} ${x.description || ''}`);
 export const stessaForma = (a: Prodotto, b: Prodotto) => { if (a.category === 'barba') return dopobarba(a) === dopobarba(b); const x = formaDi(a), y = formaDi(b); return x === y || (!!x && !!y && FORME.some((g) => g.includes(x) && g.includes(y))); };

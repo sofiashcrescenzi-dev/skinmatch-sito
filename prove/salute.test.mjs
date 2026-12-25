@@ -34,7 +34,7 @@ test('un tipo medico nuovo, o uno tolto dall\'elenco, si fa trovare', () => {
     try { assert.equal(tipiNonElencati(BIOTIPI, TEST).length, 1, id); } finally { TIPI_SALUTE.add(id); }
   }
   const t = structuredClone(TEST);
-  t.domande.find((d) => d.id === 'pori').opzioni[0].limite = 'noduli';
+  t.domande.find((d) => d.id === 'tzona').opzioni[0].limite = 'noduli';
   assert.equal(risposteNonElencate(t).length, 1, 'una risposta nuova che manda dal medico');
 });
 

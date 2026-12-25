@@ -383,7 +383,7 @@ const SCENE: Record<string, (p: P) => React.ReactNode> = {
 };
 
 // le domande senza una scena tutta loro prendono quella del loro argomento
-export const SCENA_DI: Record<string, string> = { condizioni_cute: 'condizioni' };
+export const SCENA_DI: Record<string, string> = { condizioni_cute: 'condizioni', neo: 'macchie', sole: 'aperto', cura: 'farmaci', zone: 'guance', allergie: 'evitare', dopobarba: 'barba' };
 export const haDisegno = (id: string) => !!SCENE[SCENA_DI[id] || id];
 
 export function Disegno({ nome }: { nome: string }) {

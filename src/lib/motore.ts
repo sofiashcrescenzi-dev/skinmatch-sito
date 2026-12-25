@@ -17,9 +17,11 @@
 import { TEST, BIOTIPI, cheratoliticiApprovati, type Area, type Biotipo, type Condizione, type Domanda, type Limite, type Passaggio, type Percorso, type Test, type Valore } from './dati';
 import { PRODOTTI, rispetta, type Prodotto } from './catalogo';
 import { zonaDi, formaDi } from './simili';
-import { ordina, alternative, menoCari, adatto, alSuoPosto, veroSolare, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, fa, haRetinoide, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
+import { ordina, alternative, menoCari, adatto, alSuoPosto, perChi, veroSolare, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, perBarba, fa, haRetinoide, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
 import { serveA, indicazioneDi, NON_ESISTE, type NonEsiste } from './integratori';
 import { acceso } from './interruttori';
+import { diOggi, budgetDi } from './risposte';
+import ALLERGENI from '@/data/allergeni.json';
 
 // dove si mette un prodotto, per area del test (la zona la legge scripts/catalogo/traduci.py zona()): la crema per il
 // pannolino finita tra i trattamenti per capelli, il contorno occhi con SPF tra i solari, il gel per le unghie tra le
@@ -217,6 +219,12 @@ const linkPronto = (x: Prodotto) => (x.linkPending ? 0 : 4);
 export const delicato = (x: Prodotto, area: Area) =>
   area === 'cute' ? (x.scalpTypes || []).includes('sensibile') && (!x.scheda || x.scheda.forza <= 1) : x.sensitiveSafe === true;
 
+// ⚠️ LE ALLERGIE ACCERTATE (25/12/2026): fuori i prodotti che contengono quelle sostanze e, sulla pelle e sulla cute, quelli senza
+// l'elenco intero degli ingredienti (src/data/allergeni.json, scripts/catalogo/allergeni.py): di loro non si può dire «non c'è».
+const FAMIGLIE = ALLERGENI.famiglie as Record<string, string>;
+const COSA_CONTIENE = ALLERGENI.prodotti as Record<string, string>;
+const allergieDi = (p: Profilo) => (p.scelte.allergia === true ? Object.entries(p.scelte).filter(([k, v]) => v === true && k.startsWith('allergia_')).map(([k]) => FAMIGLIE[k.slice(9)] || '') : null);
+export const senzaAllergeni = (x: Prodotto, codici: string[]) => { const c = COSA_CONTIENE[x.id]; return c !== undefined && !codici.some((k) => k && c.includes(k)); };
 // «C'è qualcosa che preferisci evitare?» (16/10): fuori i prodotti che lo contengono, avanti quelli che di sicuro
 // non lo contengono; di quelli che non conosciamo non si dice niente
 const SENSIBILI = [['profumo', 'profumo'], ['alcol', 'alcol'], ['oli_essenziali', 'oli essenziali']] as const;
@@ -299,8 +307,11 @@ function percheDi(x: Prodotto, area: Area, b: Bisogni, p: Profilo, biotipo: Biot
 // valgono 25 punti in più nella crema e nei trattamenti. Senza la sua approvazione l'insieme è vuoto e non cambia niente.
 const CHERATOLITICI_OK = cheratoliticiApprovati();
 
+// gli attivi che i limiti tolgono (una cura in corso, il ferro senza analisi)
+const vietatiDi = (p: Profilo) => new Set(T.limiti.filter((l) => p.limiti.includes(l.id)).flatMap((l) => l.senza_attivi || []));
+
 // quello che un passaggio sa degli altri: i prodotti già presi, le marche già viste, gli attivi che non si sommano
-type Giro = { usati: Set<string>; marche: Map<string, number>; forte: boolean; seme: string; tolti: Set<string> };
+type Giro = { usati: Set<string>; marche: Map<string, number>; forte: boolean; seme: string; tolti: Set<string>; sera: boolean; retinoide: boolean };
 const NATO_PER: Record<string, string> = { 'macchie-luminosita': 'macchie', 'anti-age': 'tempo', 'acne-sebo': 'imperfezioni' };
 
 // il lavoro che si chiede a un passaggio: l'obiettivo di chi risponde dove quel passaggio può farlo, se no il primo bisogno
@@ -311,7 +322,7 @@ const ESSENZIALI = new Set(['detergente', 'crema', 'spf', 'shampoo']);
 function lavoroChiesto(area: Area, ps: Passaggio, p: Profilo, biotipo: Biotipo | null, tolti: Set<string>): string | undefined {
   if (area === 'integrazione') return ps.con_bisogno;
   if (area === 'cute') return biotipo?.bisogni.capelli?.[0];
-  if (ps.id === 'barba' || ps.id === 'cerotti') return undefined;
+  if (ps.categoria === 'barba' || ps.id === 'cerotti') return undefined;
   if (ps.id === 'incarniti') return 'pori-dilatati';
   const ob = typeof p.scelte.obiettivo === 'string' && !tolti.has(p.scelte.obiettivo) ? p.scelte.obiettivo : undefined;
   const primo = (biotipo?.bisogni.concerns || []).find((k) => !tolti.has(k));
@@ -334,18 +345,25 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   // ⚠️ GLI INTEGRATORI PER BISOGNO (13/12/2026, S6): un passaggio dell'integrazione prende i prodotti che servono al suo
   // bisogno (serveA: il lavoro letto nel titolo, o i concerns per il giro). Prima il passaggio di pelle, capelli e unghie
   // era uno solo e prendeva tutto il reparto. Un limite con «senza_attivi» toglie i prodotti con quegli attivi (S7).
-  const vietati = new Set(T.limiti.filter((l) => p.limiti.includes(l.id)).flatMap((l) => l.senza_attivi || []));
+  const vietati = vietatiDi(p);
+  // un limite che toglie il retinolo toglie anche i retinoidi letti solo nel nome, e quello che rende la pelle più sensibile al sole
+  const niente = area === 'pelle' && vietati.has('retinolo');
+  const allergie = allergieDi(p);
+  const secca = area === 'pelle' ? p.punti.idr || 0 : 0;
   const categorie = [ps.categoria, ...(ps.anche || [])];
   const pool = PRODOTTI.filter((x) => !x.fuoriTest && !usati.has(x.id) && categorie.some((categoria) => (area === 'integrazione' && ps.con_bisogno
     ? rispetta(x, { categoria, senza_bisogno: ps.senza_bisogno }) && serveA(x, ps.con_bisogno)
     : rispetta(x, { categoria, con_bisogno: ps.con_bisogno, senza_bisogno: ps.senza_bisogno }))))
     .filter((x) => !vietati.size || !(x.scheda?.attivi || []).some((a) => vietati.has(a.nome)))
+    .filter((x) => !niente || !(haRetinoide(x) || x.scheda?.fotosensibilizzante))
+    // un'allergia accertata: negli integratori conta solo quello che l'elenco nomina, perché sono allergie della pelle
+    .filter((x) => !allergie || (area === 'integrazione' ? !allergie.some((k) => k === 'o' && COSA_CONTIENE[x.id]?.includes(k)) : senzaAllergeni(x, allergie)))
     .filter((x) => !zonaDi(x) || !ZONE[area] || (ps.id === 'occhi' ? ['occhi', 'viso'] : ZONE[area]!).includes(zonaDi(x)!))
     // un detergente finito tra le creme o i trattamenti della sera non è una crema
     .filter((x) => !['creme', 'attivi'].includes(ps.categoria) || formaDi(x) !== 'detergente')
     // e il tipo letto ogni mattina deve essere quello del passaggio (25/12/2026: una tinta e un balsamo per capelli fra le creme)
     .filter((x) => alSuoPosto(x, ps.id, area))
-    .filter((x) => x.gender === 'unisex' || genere === 'altro' || genere === undefined || x.gender === genere)
+    .filter((x) => { const g = perChi(x); return g === 'unisex' || genere === 'altro' || genere === undefined || g === genere; })
     .filter((x) => p.scelte.gravidanza !== true || x.pregnancySafe === true)
     .filter((x) => !(delicati || (area === 'pelle' && re >= 3)) || delicato(x, area) || !!chera?.has(x.id))
     .filter((x) => !(area === 'pelle' && re >= 2) || x.sensitiveSafe !== false)
@@ -359,14 +377,20 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     .filter((x) => !tolti.size || !(lavoriDi(x).some((l) => [...tolti].some((k) => NATO_PER[k] === l)) || tolti.has(((x.concerns || []) as string[])[0])))
     // le spicole non sono per una pelle che reagisce, né per chi non ha mai usato attivi
     .filter((x) => !(area === 'pelle' && (delicati || re >= 2 || !Number(p.scelte.esperienza ?? 0))) || !conSpicole(x))
-    // chi non mette mai la protezione solare non riceve attivi che rendono la pelle più sensibile al sole
-    .filter((x) => !(area === 'pelle' && p.scelte.sole === 'mai') || ps.id === 'spf' || !x.scheda?.fotosensibilizzante);
+    // con la pelle molto secca, che a volte brucia, niente acidi esfolianti (25/12/2026, domanda «tira»)
+    .filter((x) => secca < 4 || !ACIDI.some((a) => attiviDi(x).has(a)))
+    // chi non mette mai la protezione solare non riceve né retinoidi né acidi, se restano sulla pelle (un detergente si sciacqua)
+    .filter((x) => !(area === 'pelle' && p.scelte.sole === 'mai') || ps.id === 'spf' || ps.id === 'detergente'
+      || !(x.scheda?.fotosensibilizzante || haRetinoide(x) || ACIDI.some((a) => attiviDi(x).has(a))));
   // sotto questa compatibilità un prodotto non ha niente in comune con le risposte; chi fa il lavoro lo decide motore-scelta.ts
   const minimo = ps.minimo ?? 25;
   let voti: Voto[] = pool.map((x) => ({ x, c: Math.min(100, compatibilita(x, area, ps, b, p, biotipo) + (chera?.has(x.id) && ['creme', 'attivi'].includes(ps.categoria) ? 25 : 0)) }))
     .filter((v) => v.c >= minimo);
+  const chiesto = lavoroChiesto(area, ps, p, biotipo, tolti);
   // quello che si preferisce, ma che non lascia mai un passaggio vuoto
   const meglioSe = (f: (x: Prodotto) => boolean) => { const l = voti.filter((v) => f(v.x)); if (l.length) voti = l; };
+  // come sopra, solo se fra quelli che restano c'è ancora chi fa il lavoro altrettanto bene
+  const seLavora = (f: (x: Prodotto) => boolean) => { const l = voti.filter((v) => f(v.x)), m = (k: Voto[]) => Math.max(...k.map((v) => fa(v.x, chiesto, area))); if (l.length && m(l) >= m(voti)) voti = l; };
   // ⚠️ CHI MANGIA VEGANO O VEGETARIANO (25/10/2026, Federico: «per ora punta su consigliare qualcosa segnalando non è
   // vegano»): prima gli integratori dichiarati vegani; se per questo bisogno non ce n'è nessuno, si consiglia il migliore
   // e si dice che non è dichiarato vegano, invece di lasciare il passaggio vuoto.
@@ -388,11 +412,24 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     if (ps.id === 'detergente') meglioSe((x) => !['olio', 'balsamo', 'micellare'].includes(x.tipologia?.sottotipo || ''));
     if (ps.id === 'crema') { meglioSe((x) => !x.scheda?.spf); if (giro.forte) meglioSe((x) => !x.scheda?.fotosensibilizzante); }
     if ((ps.id === 'siero' || ps.id === 'crema') && p.scelte.sole === 'aperto') meglioSe((x) => !x.scheda?.fotosensibilizzante);
+    // ⚠️ UN ATTIVO FORTE ALLA VOLTA (25/12/2026, letto sulle persone tipo): se c'è il trattamento della sera, che è un retinoide o
+    // un acido, il siero e la crema non portano altri acidi (nel siero resta il salicilico, che serve ai brufoli)
+    if (giro.sera && ps.id === 'crema') seLavora((x) => !ACIDI.some((a) => attiviDi(x).has(a)));
+    if (giro.sera && ps.id === 'siero') seLavora((x) => !ACIDI.some((a) => a !== 'acido salicilico' && a !== 'LHA' && attiviDi(x).has(a)));
+    // e un retinoide solo: se è già nel trattamento della sera, il contorno occhi ne fa a meno
+    if (ps.id === 'occhi' && giro.retinoide) seLavora((x) => !haRetinoide(x));
     if (ps.id === 'spf') { meglioSe((x) => veroSolare(x, false)); meglioSe((x) => veroSolare(x, true)); if (p.scelte.sole === 'aperto') meglioSe(resisteAcqua); }
     // il trattamento della sera ha l'attivo giusto o non c'è: un esfoliante qualsiasi non è un trattamento
     if (ps.id === 'sera') voti = voti.filter((v) => daSera(v.x, String(p.scelte.obiettivo)));
     if (ps.id === 'incarniti') meglioSe((x) => ACIDI.some((a) => attiviDi(x).has(a)));
-    if (ps.id === 'barba') meglioSe((x) => ((x.beardConcerns || []) as string[]).includes(String(p.scelte.barba)));
+    // «Dopo la rasatura»: un dopobarba, non la schiuma; con le lame senza alcol, se l'elenco lo dice, e col rasoio elettrico leggero
+    if (ps.id === 'barba') {
+      meglioSe(dopobarba);
+      meglioSe((x) => ((x.beardConcerns || []) as string[]).includes(String(p.scelte.barba)));
+      if (p.scelte.rasatura === 'lame') meglioSe((x) => !x.scheda?.con?.includes('alcol'));
+      if (p.scelte.rasatura === 'elettrico') meglioSe((x) => ['gel', 'lozione', 'fluido'].includes(x.scheda?.texture || ''));
+    }
+    if (ps.id === 'barba-lunga') voti = voti.filter((v) => perBarba(v.x));
   }
   if (!voti.length) return null;
   // ⚠️ SEMPRE UN PRINCIPALE DI VALORE E UN'ALTERNATIVA CHE COSTA MENO (Federico, 30/10/2026 e 25/12/2026: «L'alternativa ha
@@ -400,14 +437,15 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   // con un alto prezzo»). Le regole stanno in motore-scelta.ts: prima il lavoro, poi la pelle, poi il valore; l'alternativa fa
   // lo stesso lavoro per la stessa pelle e costa almeno un quarto in meno. Prima l'ordine lo dava la compatibilità, che arriva
   // a 100 per decine di prodotti, e la «gemella» che costa meno (4/12/2026): stessa scheda, quindi uguale e non coerente.
-  const chiesto = lavoroChiesto(area, ps, p, biotipo, tolti);
+  // la pelle che si spella vuole una crema più ricca, con le ceramidi
+  const ricca = ps.id === 'crema' && secca >= 3;
   const eta = String(p.scelte.eta);
   const pelle: Pelle = {
     tipi: (area === 'cute' ? biotipo?.bisogni.cute : biotipo?.bisogni.pelle) || [],
     bisogni: [...new Set([biotipo, ...tratti].flatMap((x) => (area === 'cute' ? x?.bisogni.capelli : x?.bisogni.concerns) || []))].filter((k) => !tolti.has(k)),
     bisogno: chiesto, biotipo: biotipo?.id, reattiva: area === 'cute' ? (p.punti.sens || 0) >= 2 || delicati : re >= 2 || delicati,
-    giovane: eta === 'meno-25', leggera: (p.punti.sebo || 0) >= 3, uomo: genere === 'uomo', evita: evitaDi(p),
-    attivi: area === 'integrazione' ? ATTIVI_INTEGRAZIONE[ps.con_bisogno || ''] || [] : area === 'cute' ? ATTIVI_CUTE[chiesto || ''] || [] : ps.id === 'sera' ? ATTIVI_SERA[chiesto || ''] || [] : attiviGiusti(chiesto, p),
+    giovane: eta === 'meno-25', ricca, leggera: !ricca && ((p.punti.sebo || 0) >= 3 || (ps.id === 'spf' && ['estate', 'mai'].includes(String(p.scelte.sole)))), uomo: genere === 'uomo', evita: evitaDi(p),
+    attivi: area === 'integrazione' ? ATTIVI_INTEGRAZIONE[ps.con_bisogno || ''] || [] : area === 'cute' ? ATTIVI_CUTE[chiesto || ''] || [] : ps.id === 'sera' ? ATTIVI_SERA[chiesto || ''] || [] : ricca ? [...new Set(['ceramidi', ...attiviGiusti(chiesto, p)])] : attiviGiusti(chiesto, p),
   };
   const regole: RegoleAlt = { area, passaggio: ps.id, bisogno: chiesto, pelle, seme: giro.seme, ...(chera ? { piu: [...chera] } : {}) };
   const ordinati = ordina(voti, { ...regole, marche: giro.marche, gruppo: pool });
@@ -434,6 +472,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   if (alt) usati.add(alt.x.id);
   giro.marche.set(top.x.brand.toLowerCase(), (giro.marche.get(top.x.brand.toLowerCase()) || 0) + 1);
   if (top.x.scheda?.fotosensibilizzante) giro.forte = true;
+  if (area === 'pelle' && (haRetinoide(top.x) || (alt && haRetinoide(alt.x)))) giro.retinoide = true;
   return {
     passaggio: ps, consigliato: scelto(top),
     alternativa: alt ? { ...scelto(alt), come: 'costa meno' } : null,
@@ -510,10 +549,13 @@ export function improntaMetodo(): string {
   return h.toString(36).slice(-4);
 }
 
-export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
+export function consiglia(percorso: Percorso, date: Risposte): Risultato {
+  const risposte = diOggi(date);
   const domande = domandeDi(percorso, risposte);
   const p = profiloDi(risposte, domande);
-  const limiti = T.limiti.filter((l) => p.limiti.includes(l.id) && percorso.aree.includes(l.area));
+  const limiti = T.limiti.filter((l) => p.limiti.includes(l.id) && (l.area === 'comune' || percorso.aree.includes(l.area)));
+  // le frasi delle risposte, per il passaggio a cui servono
+  const note = domande.flatMap((d) => d.opzioni.filter((o) => lista(risposte[d.id]).includes(o.id)).flatMap((o) => o.note || []));
   const usati = new Set<string>();
   const marche = new Map<string, number>();
   // un limite può togliere un lavoro dalla routine (senza_bisogno, 25/12/2026)
@@ -523,7 +565,7 @@ export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
     const b = bisogniDi(biotipo, tratti, p);
     const delicati = limiti.some((l) => l.area === area && l.solo_delicati);
     // l'impronta che separa i pari merito: stesse risposte, stesso risultato (motore-scelta.ts)
-    const giro: Giro = { usati, marche, tolti, forte: false, seme: `${biotipo?.id}|${p.scelte.obiettivo ?? ''}|${p.scelte.eta ?? ''}` };
+    const giro: Giro = { usati, marche, tolti, forte: false, sera: false, retinoide: false, seme: `${biotipo?.id}|${p.scelte.obiettivo ?? ''}|${p.scelte.eta ?? ''}` };
     const passaggi: PassaggioScelto[] = [];
     const vuoti: Passaggio[] = [];
     let da = T.passaggi.filter((x) => x.area === area && valgonoTutte(x.se, p));
@@ -531,10 +573,18 @@ export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
     const via = new Set(da.flatMap((x) => x.sostituisce || []));
     if (via.size) da = da.filter((x) => !via.has(x.id));
     if (area === 'integrazione') da = da.map((ps, i) => ({ ps, i, f: forzaDi(ps, p) })).sort((u, v) => v.f - u.f || u.i - v.i).map((x) => x.ps);
+    giro.sera = da.some((x) => x.id === 'sera') && !tolti.has(String(p.scelte.obiettivo));
     for (const ps of da) {
       // anche un bisogno senza prodotto conta: il consiglio si mostra lo stesso (la B12 per chi mangia vegano)
       if (area === 'integrazione' && passaggi.length + vuoti.length >= MASSIMO_INTEGRATORI) break;
+      // il trattamento della sera è per l'obiettivo: se un limite l'ha tolto (un neo da far vedere), non c'è niente da trattare
+      if (ps.id === 'sera' && tolti.has(String(p.scelte.obiettivo))) continue;
+      // per i peli sotto la pelle basta un esfoliante: se la routine ha già un acido, fa lui anche questo
+      const acido = ps.id === 'incarniti' ? passaggi.find((x) => ACIDI.some((a) => attiviDi(x.consigliato.prodotto).has(a)) && x.passaggio.id !== 'detergente') : undefined;
+      if (acido) { acido.note = [...(acido.note || []), 'Serve anche per i peli che crescono sotto la pelle: usalo nei giorni in cui non ti radi.']; continue; }
       const s = scegli(area, ps, p, b, biotipo, tratti, delicati, giro);
+      const sue = note.filter((n) => n.passaggio === ps.id).map((n) => n.testo);
+      if (s && sue.length) s.note = sue;
       if (s) passaggi.push(s);
       else vuoti.push(ps);
     }
@@ -542,8 +592,37 @@ export function consiglia(percorso: Percorso, risposte: Risposte): Risultato {
     const nonEsiste = area === 'integrazione' ? NON_ESISTE.filter((n) => acceso(n.interruttore) && (p.punti[n.asse] || 0) >= n.min) : [];
     return { area, biotipo, tratti, passaggi, vuoti, peso: pesoDi(area, biotipo, p, risposte, domande), ...(nonEsiste.length ? { nonEsiste } : {}) };
   });
-  const budget = dentroIlBudget(aree.flatMap((a) => a.passaggi), Number(p.scelte.budget) || 0);
+  const budget = dentroIlBudget(aree.flatMap((a) => a.passaggi), budgetDi(risposte));
   return { percorso, profilo: p, domande, aree, limiti, ...(budget ? { budget } : {}) };
+}
+
+// Il budget scelto nel risultato (25/12/2026): lo stesso risultato, con la routine dentro la cifra. I passaggi si copiano, perché
+// dentroIlBudget scrive su di loro e la cifra si cambia più volte.
+export function conBudget(r: Risultato, tetto: number): Risultato {
+  const aree = r.aree.map((a) => ({ ...a, passaggi: a.passaggi.map((s) => ({ ...s })) }));
+  const budget = dentroIlBudget(aree.flatMap((a) => a.passaggi).filter((s) => !s.mio), tetto);
+  return budget ? { ...r, aree, budget } : r;
+}
+/** Quanto costa la routine coi prodotti scelti, e quanto coi meno cari che fanno lo stesso lavoro. */
+export function estremiBudget(r: Risultato): { da: number; a: number; passaggi: number } {
+  const passi = r.aree.flatMap((a) => a.passaggi).filter((s) => !s.mio);
+  const meno = (s: PassaggioScelto) => Math.min(s.consigliato.prodotto.price, s.alternativa?.prodotto.price ?? Infinity, s.economico?.scelto.prodotto.price ?? Infinity);
+  return { da: passi.reduce((t, s) => t + meno(s), 0), a: passi.reduce((t, s) => t + s.consigliato.prodotto.price, 0), passaggi: passi.length };
+}
+
+// ⚠️ PERCHÉ UN PASSAGGIO È VUOTO (25/12/2026). Dove nel catalogo non c'è un prodotto che fa davvero quel lavoro per quella persona,
+// il risultato lo dice, invece di mettere il meno lontano. Una frase, la prima che vale.
+export function percheVuoto(ps: Passaggio, r: Risultato): string {
+  const p = r.profilo;
+  // una cute che sta bene non ha bisogno di un trattamento: non è una mancanza del catalogo
+  if (ps.id === 'trattamento' && r.aree.find((a) => a.area === 'cute')?.biotipo?.bisogni.capelli?.[0] === 'mantenimento') return 'Alla tua cute basta lo shampoo giusto: un trattamento in più non serve.';
+  if (ps.id === 'sera' && p.scelte.sole === 'mai') return 'Gli attivi della sera rendono la pelle più sensibile al sole: li aggiungiamo quando la protezione solare è un’abitudine di ogni mattina.';
+  if ((ps.id === 'sera' || ps.id === 'incarniti') && (p.punti.idr || 0) >= 4) return 'Con la pelle così secca gli acidi la irriterebbero: prima rimettila in sesto con la crema e la protezione solare.';
+  if (ps.id === 'barba-lunga') return 'Nel catalogo non abbiamo ancora un olio o un balsamo per la barba. Intanto usa il detergente del viso anche sotto la barba, e la crema dove la pelle tira.';
+  if (p.scelte.allergia === true) return 'Con la tua allergia non abbiamo un prodotto adatto di cui conosciamo tutti gli ingredienti: chiedi in farmacia, col foglio dei test.';
+  if (r.limiti.some((l) => l.area === ps.area && l.solo_delicati)) return 'Con quello che hai indicato non abbiamo un prodotto abbastanza delicato per questo passaggio: per ora saltalo.';
+  if (p.scelte.gravidanza === true) return 'In gravidanza e in allattamento non abbiamo un prodotto adatto per questo passaggio: per ora saltalo.';
+  return 'Nel catalogo non abbiamo ancora un prodotto che faccia bene questo lavoro per te: per ora saltalo, la routine funziona lo stesso.';
 }
 
 // ⚠️ IL BUDGET (7/11/2026, voto d-budget; Federico: «lascerei risposta anche aperta tipo "consigliami tu", però mi

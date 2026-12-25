@@ -1,13 +1,13 @@
 {
  "_nota": "L'architettura del test. Si modifica da skinmatch.it/admin/domande: questo file lo riscrive la pubblicazione dell'admin (scripts/admin/pubblica.py). Le regole del gioco sono in src/lib/motore.ts.",
- "_versione": "2026-12-13",
+ "_versione": "2026-12-25",
  "assi": [
   {
    "id": "sebo",
    "nome": "Sebo",
    "area": "pelle",
    "termine": "sebo",
-   "soglie": "basso fino a 2, medio fino a 4, alto da 5"
+   "soglie": "basso fino a 1, medio da 2 a 4, alto da 5"
   },
   {
    "id": "idr",
@@ -258,10 +258,19 @@
    ]
   },
   {
-   "id": "barba",
-   "nome": "Barba",
+   "id": "rasatura",
+   "nome": "Come si rade",
    "valori": [
-    "no",
+    "lame",
+    "elettrico",
+    "lunga",
+    "mai"
+   ]
+  },
+  {
+   "id": "barba",
+   "nome": "Dopo la rasatura",
+   "valori": [
     "irritazione",
     "mantenimento"
    ]
@@ -336,20 +345,120 @@
    ]
   },
   {
-   "id": "budget",
-   "nome": "Budget per iniziare",
-   "valori": [
-    50,
-    100,
-    150,
-    250
-   ]
-  },
-  {
    "id": "ossa_medico",
    "nome": "Nessuna diagnosi o cura per le ossa",
    "valori": [
     "no"
+   ]
+  },
+  {
+   "id": "incarniti",
+   "nome": "Peli sotto la pelle dopo la rasatura",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "macchie",
+   "nome": "Che macchie sono",
+   "valori": [
+    "brufoli",
+    "sole",
+    "chiazze"
+   ]
+  },
+  {
+   "id": "sole",
+   "nome": "Quando usa la protezione solare",
+   "valori": [
+    "sempre",
+    "estate",
+    "mai",
+    "aperto"
+   ]
+  },
+  {
+   "id": "zona_occhi",
+   "nome": "Aggiunge il contorno occhi",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia",
+   "nome": "Ha un'allergia accertata",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_profumi",
+   "nome": "Allergia: profumi",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_isotiazolinoni",
+   "nome": "Allergia: isotiazolinoni",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_formaldeide",
+   "nome": "Allergia: formaldeide",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_parabeni",
+   "nome": "Allergia: parabeni",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_lanolina",
+   "nome": "Allergia: lanolina",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_propoli",
+   "nome": "Allergia: propoli",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_glicole",
+   "nome": "Allergia: glicole",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_betaina",
+   "nome": "Allergia: betaina",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_filtri",
+   "nome": "Allergia: filtri",
+   "valori": [
+    true
+   ]
+  },
+  {
+   "id": "allergia_altro",
+   "nome": "Allergia: altro",
+   "valori": [
+    true
    ]
   }
  ],
@@ -369,23 +478,25 @@
     "eta",
     "tzona",
     "guance",
-    "pori",
     "tira",
-    "spella",
-    "crema",
     "nuovo",
     "rossore",
     "brufoli",
     "macchie",
+    "neo",
+    "sole",
     "condizioni",
+    "cura",
     "gravidanza",
     "menopausa",
     "obiettivo",
     "esperienza",
     "barba",
+    "dopobarba",
     "passi",
     "evitare",
-    "budget"
+    "allergie",
+    "zone"
    ]
   },
   {
@@ -410,7 +521,7 @@
     "condizioni_cute",
     "gravidanza",
     "evitare",
-    "budget"
+    "allergie"
    ]
   },
   {
@@ -459,18 +570,19 @@
     "eta",
     "tzona",
     "guance",
-    "pori",
     "tira",
-    "spella",
-    "crema",
     "nuovo",
     "rossore",
     "brufoli",
     "macchie",
+    "neo",
+    "sole",
     "condizioni",
+    "cura",
     "obiettivo",
     "esperienza",
     "barba",
+    "dopobarba",
     "passi",
     "cute_unta",
     "cute_tira",
@@ -486,7 +598,8 @@
     "menopausa",
     "ossa_medico",
     "evitare",
-    "budget"
+    "allergie",
+    "zone"
    ]
   }
  ],
@@ -494,36 +607,36 @@
   {
    "id": "genere",
    "area": "comune",
-   "testo": "Per chi stai costruendo la routine?",
+   "testo": "Sei una donna o un uomo?",
    "opzioni": [
     {
      "id": "donna",
-     "testo": "Per una donna",
+     "testo": "Donna",
      "scelte": {
       "genere": "donna"
      }
     },
     {
      "id": "uomo",
-     "testo": "Per un uomo",
+     "testo": "Uomo",
      "scelte": {
       "genere": "uomo"
      }
     },
     {
      "id": "altro",
-     "testo": "Preferisco non indicarlo",
+     "testo": "Preferisco non dirlo",
      "scelte": {
       "genere": "altro"
      }
     }
    ],
-   "aiuto": "Alcuni prodotti sono formulati in modo diverso per la pelle maschile e per quella femminile: usiamo questa risposta solo per questo."
+   "aiuto": "Se fai il test per un'altra persona, rispondi per lei. Ci serve per le formule pensate per la donna o per l'uomo, e per farti solo le domande che ti riguardano."
   },
   {
    "id": "eta",
    "area": "comune",
-   "testo": "In quale fascia d'età rientri?",
+   "testo": "Quanti anni hai?",
    "opzioni": [
     {
      "id": "meno-25",
@@ -578,17 +691,17 @@
      }
     }
    ],
-   "aiuto": "Con l'età cambiano la produzione di sebo, l'idratazione e il rinnovamento della pelle: ci aiuta a scegliere gli attivi e la loro intensità."
+   "aiuto": "Con gli anni la pelle fa meno sebo e si rinnova più lentamente: l'età orienta la scelta degli attivi."
   },
   {
    "id": "tzona",
    "area": "pelle",
-   "testo": "A metà giornata, come appaiono naso e fronte (la cosiddetta zona T)?",
-   "aiuto": "Osservali allo specchio con la luce del giorno, lontano dal sole diretto e senza trucco. Ci dice quanto sebo produce la pelle.",
+   "testo": "A metà giornata, come sono fronte e naso?",
+   "aiuto": "Guardali allo specchio con la luce del giorno, senza trucco. Ci dice quanto sebo fa la tua pelle.",
    "opzioni": [
     {
      "id": "opachi",
-     "testo": "Secca",
+     "testo": "Secchi, opachi",
      "punti": {
       "sebo": 0
      },
@@ -598,7 +711,7 @@
     },
     {
      "id": "poco-lucidi",
-     "testo": "Normale, non noto particolarità",
+     "testo": "Normali, né secchi né lucidi",
      "punti": {
       "sebo": 1
      },
@@ -608,9 +721,9 @@
     },
     {
      "id": "lucidi",
-     "testo": "Lucida",
+     "testo": "Lucidi",
      "punti": {
-      "sebo": 2
+      "sebo": 3
      },
      "scelte": {
       "zona_t": "lucida"
@@ -621,11 +734,11 @@
   {
    "id": "guance",
    "area": "pelle",
-   "testo": "Le guance invece?",
+   "testo": "E le guance, a metà giornata?",
    "opzioni": [
     {
      "id": "opache",
-     "testo": "Secche",
+     "testo": "Secche, opache",
      "punti": {
       "sebo": 0
      },
@@ -635,7 +748,7 @@
     },
     {
      "id": "normali",
-     "testo": "Anche in questo caso normali",
+     "testo": "Normali, né secche né lucide",
      "punti": {
       "sebo": 1
      },
@@ -647,52 +760,19 @@
      "id": "lucide",
      "testo": "Lucide",
      "punti": {
-      "sebo": 2
+      "sebo": 3
      },
      "scelte": {
       "guance": "lucide"
      }
     }
    ],
-   "aiuto": "Confrontala con la zona T: più grassa al centro, normale o secca ai lati."
-  },
-  {
-   "id": "pori",
-   "area": "pelle",
-   "testo": "Quanto sono visibili i pori?",
-   "opzioni": [
-    {
-     "id": "poco",
-     "testo": "Quasi per niente",
-     "punti": {
-      "sebo": 0
-     }
-    },
-    {
-     "id": "naso",
-     "testo": "Solo sul naso",
-     "punti": {
-      "sebo": 1
-     }
-    },
-    {
-     "id": "guance",
-     "testo": "Sul naso e anche sulle guance",
-     "punti": {
-      "sebo": 2
-     }
-    },
-    {
-     "id": "non-so",
-     "testo": "Non so"
-    }
-   ],
-   "aiuto": "Guardati allo specchio con luce naturale. I pori dilatati accompagnano spesso una pelle che produce più sebo."
+   "aiuto": "Se fronte e naso sono lucidi e le guance no, la pelle può essere mista."
   },
   {
    "id": "tira",
    "area": "pelle",
-   "testo": "Dopo aver lavato il viso, prima di applicare qualsiasi prodotto, come senti la tua pelle?",
+   "testo": "Dopo aver lavato il viso, prima di mettere qualsiasi prodotto, come senti la pelle?",
    "opzioni": [
     {
      "id": "bene",
@@ -709,96 +789,38 @@
      }
     },
     {
+     "id": "ruvida",
+     "testo": "Secca, e in alcuni punti ruvida o si spella",
+     "punti": {
+      "idr": 3
+     }
+    },
+    {
      "id": "molto",
      "testo": "Molto secca, a volte brucia",
      "punti": {
-      "idr": 2,
+      "idr": 4,
       "re": 1
      }
     }
-   ]
-  },
-  {
-   "id": "spella",
-   "area": "pelle",
-   "testo": "Ti capita di avere zone che si desquamano o che al tatto risultano ruvide?",
-   "opzioni": [
-    {
-     "id": "mai",
-     "testo": "No, mai",
-     "punti": {
-      "idr": 0
-     }
-    },
-    {
-     "id": "a-volte",
-     "testo": "Ogni tanto",
-     "punti": {
-      "idr": 1
-     }
-    },
-    {
-     "id": "spesso",
-     "testo": "Spesso",
-     "punti": {
-      "idr": 2
-     }
-    },
-    {
-     "id": "non-so",
-     "testo": "Non so"
-    }
    ],
-   "aiuto": "Pensa alle ultime settimane. La desquamazione indica una barriera cutanea che trattiene poca acqua."
-  },
-  {
-   "id": "crema",
-   "area": "pelle",
-   "testo": "Dopo aver applicato una crema idratante, come si comporta la pelle?",
-   "opzioni": [
-    {
-     "id": "assorbe",
-     "testo": "La assorbe gradualmente e resta confortevole",
-     "punti": {
-      "idr": 0
-     }
-    },
-    {
-     "id": "beve",
-     "testo": "La assorbe subito, ma dopo poco torna a tirare",
-     "punti": {
-      "idr": 2
-     }
-    },
-    {
-     "id": "unta",
-     "testo": "La crema resta in superficie e la pelle appare unta",
-     "punti": {
-      "sebo": 1
-     }
-    },
-    {
-     "id": "non-so",
-     "testo": "Non so"
-    }
-   ],
-   "aiuto": "Ci dice se alla pelle mancano acqua, grassi o nessuno dei due."
+   "aiuto": "Aspetta due minuti senza mettere niente, poi rispondi. Se tira, alla pelle mancano acqua o grassi."
   },
   {
    "id": "nuovo",
    "area": "pelle",
-   "testo": "Quando provi un prodotto nuovo, come reagisce di solito la pelle?",
+   "testo": "Quando provi un prodotto nuovo, che cosa succede di solito alla pelle?",
    "opzioni": [
     {
      "id": "niente",
-     "testo": "Nessuna reazione",
+     "testo": "Niente",
      "punti": {
       "re": 0
      }
     },
     {
      "id": "a-volte",
-     "testo": "A volte si arrossa leggermente",
+     "testo": "A volte si arrossa un po'",
      "punti": {
       "re": 1
      }
@@ -815,12 +837,12 @@
      "testo": "Non so"
     }
    ],
-   "aiuto": "Se la pelle più reattiva può suggerire la necessità di formule più delicate."
+   "aiuto": "Se reagisce spesso, ti proponiamo formule più delicate."
   },
   {
    "id": "rossore",
    "area": "pelle",
-   "testo": "Ti capita che il viso si arrossi, con il caldo o il freddo?",
+   "testo": "Ti capita di avere il viso rosso, per esempio con il caldo o il freddo?",
    "opzioni": [
     {
      "id": "mai",
@@ -838,7 +860,7 @@
     },
     {
      "id": "ore",
-     "testo": "Spesso, ma passa presto",
+     "testo": "Spesso, e passa in pochi minuti",
      "punti": {
       "re": 1
      }
@@ -852,12 +874,12 @@
      "limite": "rossore"
     }
    ],
-   "aiuto": "Rossori frequenti o che durano a lungo possono indicare una pelle sensibile o una rosacea."
+   "aiuto": "Un rossore frequente, o che dura a lungo, può essere di una pelle sensibile oppure una rosacea, da far vedere a un medico."
   },
   {
    "id": "brufoli",
    "area": "pelle",
-   "testo": "Con quale frequenza compaiono punti neri o brufoli?",
+   "testo": "Negli ultimi tre mesi ti sono venuti punti neri o brufoli?",
    "opzioni": [
     {
      "id": "mai",
@@ -868,40 +890,42 @@
     },
     {
      "id": "punti-neri",
-     "testo": "Ho qualche punto nero",
+     "testo": "Solo qualche punto nero",
      "punti": {
       "imp": 1
      }
     },
     {
      "id": "a-volte",
-     "testo": "Ho qualche brufolo ogni tanto",
+     "testo": "Qualche brufolo ogni tanto",
      "punti": {
       "imp": 2
      }
     },
     {
      "id": "spesso",
-     "testo": "Ho sia tanti brufoli che punti neri",
+     "testo": "Spesso, brufoli e punti neri",
      "punti": {
-      "imp": 3
+      "imp": 3,
+      "sebo": 1
      }
     },
     {
      "id": "noduli",
-     "testo": "Ho brufoli grossi, profondi e dolorosi",
+     "testo": "Brufoli grossi, profondi e dolorosi",
      "punti": {
-      "imp": 3
+      "imp": 3,
+      "sebo": 1
      },
      "limite": "noduli"
     }
    ],
-   "aiuto": "Pensa agli ultimi tre mesi. Se i brufoli sono grossi, profondi e dolorosi, chiedi un parere di un dermatologo."
+   "aiuto": "Se i brufoli sono grossi, profondi e dolorosi, chiedi il parere di un dermatologo."
   },
   {
    "id": "macchie",
    "area": "pelle",
-   "testo": "Hai macchie scure sul viso?",
+   "testo": "Hai macchie scure sul viso? Come sono?",
    "opzioni": [
     {
      "id": "no",
@@ -911,28 +935,125 @@
      }
     },
     {
-     "id": "qualcuna",
-     "testo": "Qualcuna, piccola",
+     "id": "brufoli",
+     "testo": "Restano dove avevo un brufolo",
      "punti": {
       "mac": 1
+     },
+     "scelte": {
+      "macchie": "brufoli"
      }
     },
     {
-     "id": "molte",
-     "testo": "Molte, e tendono a scurirsi con il sole",
+     "id": "sparse",
+     "testo": "Poche e sparse, dove prende il sole",
+     "punti": {
+      "mac": 1
+     },
+     "scelte": {
+      "macchie": "sole"
+     },
+     "era": [
+      "qualcuna",
+      "molte"
+     ]
+    },
+    {
+     "id": "chiazze",
+     "testo": "A chiazze larghe, uguali sui due lati del viso",
      "punti": {
       "mac": 2
-     }
+     },
+     "scelte": {
+      "macchie": "chiazze"
+     },
+     "limite": "macchie-simmetriche"
     }
    ],
-   "aiuto": "Possono essere i segni lasciati dai brufoli o macchie dovute al sole e all'età. Ci servono per scegliere attivi che uniformano il colorito."
+   "aiuto": "Da come sono si capisce quali attivi servono. Se ne hai di tipi diversi, scegli quelle che vuoi trattare per prime."
+  },
+  {
+   "id": "neo",
+   "area": "pelle",
+   "testo": "Hai un neo o una macchia che cambia forma, colore o misura, oppure una ferita che non guarisce da settimane?",
+   "aiuto": "Non c'entra con i prodotti, ma è la cosa più importante da non lasciar passare. La risposta resta sul tuo telefono.",
+   "opzioni": [
+    {
+     "id": "no",
+     "testo": "No"
+    },
+    {
+     "id": "si",
+     "testo": "Sì",
+     "limite": "neo"
+    },
+    {
+     "id": "non-so",
+     "testo": "Non so",
+     "limite": "neo-dubbio"
+    }
+   ]
+  },
+  {
+   "id": "sole",
+   "area": "pelle",
+   "testo": "Quando usi la protezione solare sul viso?",
+   "aiuto": "Ci serve per scegliere una formula che userai davvero, e per sapere se vanno bene per te gli attivi che rendono la pelle più sensibile al sole.",
+   "opzioni": [
+    {
+     "id": "sempre",
+     "testo": "Ogni giorno, tutto l'anno",
+     "scelte": {
+      "sole": "sempre"
+     }
+    },
+    {
+     "id": "estate",
+     "testo": "Solo d'estate o al mare",
+     "scelte": {
+      "sole": "estate"
+     },
+     "note": [
+      {
+       "passaggio": "spf",
+       "testo": "Il sole che macchia c'è anche d'inverno e in città: per questo te ne proponiamo una leggera, da mettere ogni mattina."
+      }
+     ]
+    },
+    {
+     "id": "mai",
+     "testo": "Quasi mai",
+     "scelte": {
+      "sole": "mai"
+     },
+     "note": [
+      {
+       "passaggio": "spf",
+       "testo": "Se devi cominciare da una cosa sola, comincia da qui: te ne proponiamo una leggera. Finché non la metti ogni mattina, niente retinolo e niente acidi da lasciare sulla pelle: col sole la irritano e la macchiano più facilmente."
+      }
+     ]
+    },
+    {
+     "id": "aperto",
+     "testo": "Sto molto all'aperto, per lavoro o per sport",
+     "scelte": {
+      "sole": "aperto"
+     },
+     "note": [
+      {
+       "passaggio": "spf",
+       "testo": "Rimettila ogni due ore, e sempre dopo aver sudato o fatto il bagno."
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "condizioni",
    "area": "pelle",
    "multipla": true,
    "testo": "Un medico ti ha diagnosticato una di queste condizioni della pelle?",
-   "aiuto": "In questi casi ti proponiamo solo prodotti delicati, da affiancare alle indicazioni del dermatologo. Puoi sceglierne più di una.",
+   "aiuto": "Puoi sceglierne più di una. In questi casi ti proponiamo solo prodotti delicati, da usare insieme alle indicazioni del medico che ti segue.",
    "opzioni": [
     {
      "id": "dermatite",
@@ -952,6 +1073,45 @@
     {
      "id": "nessuna",
      "testo": "Nessuna di queste",
+     "esclusiva": true
+    }
+   ]
+  },
+  {
+   "id": "cura",
+   "area": "pelle",
+   "multipla": true,
+   "testo": "Stai seguendo una cura per la pelle, o hai fatto un trattamento da poco?",
+   "aiuto": "I retinoidi prescritti sono, per esempio, l'adapalene e la tretinoina. Puoi scegliere più risposte: restano sul tuo telefono.",
+   "opzioni": [
+    {
+     "id": "retinoidi",
+     "testo": "Creme prescritte con retinoidi",
+     "limite": "cura-retinoidi"
+    },
+    {
+     "id": "isotretinoina",
+     "testo": "Isotretinoina in compresse, adesso o negli ultimi sei mesi",
+     "limite": "cura-isotretinoina"
+    },
+    {
+     "id": "farmaci-sole",
+     "testo": "Farmaci che rendono sensibili al sole, come alcuni antibiotici",
+     "limite": "cura-farmaci-sole"
+    },
+    {
+     "id": "peeling",
+     "testo": "Peeling o laser",
+     "limite": "cura-peeling"
+    },
+    {
+     "id": "filler",
+     "testo": "Filler o tossina botulinica",
+     "limite": "cura-filler"
+    },
+    {
+     "id": "niente",
+     "testo": "Niente di tutto questo",
      "esclusiva": true
     }
    ]
@@ -983,13 +1143,13 @@
      "limite": "gravidanza-integratori"
     }
    ],
-   "aiuto": "Alcuni attivi, come i retinoidi, sono sconsigliati in questo periodo: in quel caso ti mostriamo solo prodotti adatti."
+   "aiuto": "In questo periodo alcuni attivi, come i retinoidi, sono sconsigliati, e gli integratori li sceglie il medico o l'ostetrica. Se rispondi sì, ti mostriamo solo prodotti adatti."
   },
   {
    "id": "menopausa",
    "area": "comune",
    "testo": "Sei in perimenopausa o in menopausa?",
-   "aiuto": "Cicli irregolari, vampate o assenza di ciclo da almeno un anno. In questa fase la pelle tende a diventare più secca e sottile.",
+   "aiuto": "In perimenopausa il ciclo diventa irregolare e possono arrivare le vampate; la menopausa è l'assenza di ciclo da almeno dodici mesi. In questa fase la pelle tende a diventare più secca e sottile.",
    "se": [
     {
      "scelta": "genere",
@@ -1072,11 +1232,11 @@
   {
    "id": "obiettivo",
    "area": "pelle",
-   "testo": "Quale aspetto della pelle vorresti migliorare per primo?",
+   "testo": "Che cosa vorresti migliorare per primo?",
    "opzioni": [
     {
      "id": "idratazione",
-     "testo": "Idratazione e comfort",
+     "testo": "L'idratazione",
      "scelte": {
       "obiettivo": "idratazione"
      }
@@ -1090,21 +1250,21 @@
     },
     {
      "id": "pori",
-     "testo": "I pori",
+     "testo": "I pori dilatati",
      "scelte": {
       "obiettivo": "pori-dilatati"
      }
     },
     {
      "id": "macchie",
-     "testo": "Macchie e luminosità",
+     "testo": "Le macchie e il colorito spento",
      "scelte": {
       "obiettivo": "macchie-luminosita"
      }
     },
     {
      "id": "tempo",
-     "testo": "I segni del tempo",
+     "testo": "Rughe e segni del tempo",
      "scelte": {
       "obiettivo": "anti-age"
      }
@@ -1117,12 +1277,12 @@
      }
     }
    ],
-   "aiuto": "Scegline uno solo: la routine metterà al centro questo obiettivo."
+   "aiuto": "Scegli una cosa sola: la routine la mette al centro."
   },
   {
    "id": "esperienza",
    "area": "pelle",
-   "testo": "Hai già usato prodotti con retinolo o acidi esfolianti, come l'acido glicolico o il salicilico?",
+   "testo": "Hai già usato prodotti con retinolo o con acidi esfolianti?",
    "opzioni": [
     {
      "id": "mai",
@@ -1140,19 +1300,19 @@
     },
     {
      "id": "spesso",
-     "testo": "Sì, li uso regolarmente",
+     "testo": "Sì, li uso spesso",
      "scelte": {
       "esperienza": 2
      }
     }
    ],
    "saltabile": true,
-   "aiuto": "Sono attivi efficaci ma impegnativi: se non li hai mai usati, partiamo da formule più leggere."
+   "aiuto": "Gli acidi sono, per esempio, il glicolico e il salicilico. Funzionano, ma la pelle deve abituarsi: se non li conosci partiamo da formule più leggere. Se non lo sai, salta la domanda."
   },
   {
    "id": "barba",
    "area": "pelle",
-   "testo": "Con quale frequenza ti radi?",
+   "testo": "Come ti radi, di solito?",
    "se": [
     {
      "scelta": "genere",
@@ -1163,64 +1323,113 @@
    ],
    "opzioni": [
     {
-     "id": "no",
-     "testo": "Ogni giorno o quasi",
+     "id": "lame",
+     "testo": "Con il rasoio a lame, quasi ogni giorno",
      "scelte": {
+      "rasatura": "lame",
+      "barba": "mantenimento"
+     },
+     "era": [
+      "no",
+      "irritata",
+      "ok"
+     ]
+    },
+    {
+     "id": "elettrico",
+     "testo": "Con il rasoio elettrico",
+     "scelte": {
+      "rasatura": "elettrico",
       "barba": "mantenimento"
      }
     },
     {
-     "id": "irritata",
-     "testo": "Almeno una volta a settimana",
+     "id": "lunga",
+     "testo": "Tengo la barba e la regolo",
      "scelte": {
-      "barba": "mantenimento"
+      "rasatura": "lunga"
      }
     },
     {
-     "id": "ok",
-     "testo": "Senza regolarità, e a volte la pelle si irrita",
+     "id": "mai",
+     "testo": "Non mi rado",
      "scelte": {
-      "barba": "irritazione"
+      "rasatura": "mai"
      }
     }
    ],
    "saltabile": true,
-   "aiuto": "La rasatura frequente sollecita la pelle: ci aiuta a scegliere prodotti che la proteggono."
+   "aiuto": "La rasatura toglie anche un po' di pelle: serve a scegliere che cosa mettere dopo."
+  },
+  {
+   "id": "dopobarba",
+   "area": "pelle",
+   "saltabile": true,
+   "testo": "Dopo la rasatura, che cosa noti?",
+   "se": [
+    {
+     "scelta": "rasatura",
+     "valori": [
+      "lame",
+      "elettrico"
+     ]
+    }
+   ],
+   "opzioni": [
+    {
+     "id": "niente",
+     "testo": "Niente di particolare"
+    },
+    {
+     "id": "bruciore",
+     "testo": "Bruciore o rossore, che passa in qualche ora",
+     "scelte": {
+      "barba": "irritazione"
+     }
+    },
+    {
+     "id": "peli",
+     "testo": "Peli che crescono sotto la pelle",
+     "scelte": {
+      "incarniti": true
+     }
+    }
+   ]
   },
   {
    "id": "passi",
    "area": "pelle",
-   "testo": "Quanto tempo vuoi dedicare alla routine ogni giorno?",
+   "testo": "Quanti prodotti vuoi usare ogni giorno?",
    "opzioni": [
     {
      "id": "tre",
-     "testo": "L'essenziale: 3 prodotti, mattina e sera",
+     "testo": "Tre, l'essenziale",
      "scelte": {
       "passi": 3
      }
     },
     {
      "id": "quattro",
-     "testo": "Una routine completa: 4 prodotti",
+     "testo": "Quattro",
      "scelte": {
       "passi": 4
      }
     },
     {
      "id": "cinque",
-     "testo": "Anche 5, se servono",
+     "testo": "Anche cinque, se servono",
      "scelte": {
       "passi": 5
      }
     }
    ],
    "saltabile": true,
-   "aiuto": "Più passaggi permettono di seguire più esigenze, ma una routine semplice e costante funziona meglio di una complessa che si abbandona."
+   "aiuto": "Con più prodotti si seguono più esigenze, ma una routine corta che fai ogni giorno funziona meglio di una lunga che lasci a metà."
   },
   {
    "id": "cute_unta",
    "area": "cute",
-   "testo": "Quanto tempo dopo lo shampoo le radici iniziano ad apparire unte?",
+   "testo": "Quanto tempo dopo lo shampoo le radici tornano unte?",
    "opzioni": [
     {
      "id": "un-giorno",
@@ -1252,7 +1461,7 @@
      }
     }
    ],
-   "aiuto": "Ci dice quanto sebo produce il cuoio capelluto, e quindi quale shampoo ti serve."
+   "aiuto": "Ci dice quanto sebo fa il cuoio capelluto, e quindi quale shampoo ti serve."
   },
   {
    "id": "cute_tira",
@@ -1276,7 +1485,7 @@
     },
     {
      "id": "brucia",
-     "testo": "Prude o dà fastidio spesso",
+     "testo": "Spesso prude o dà fastidio",
      "punti": {
       "sens": 2
      }
@@ -1286,12 +1495,12 @@
      "testo": "Non so"
     }
    ],
-   "aiuto": "Tensione o prurito ricorrenti indicano un cuoio capelluto secco o sensibile."
+   "aiuto": "Se tira o prude spesso, può essere secco o sensibile."
   },
   {
    "id": "forfora",
    "area": "cute",
-   "testo": "Noti forfora sul cuoio capelluto o sulle spalle?",
+   "testo": "Hai la forfora?",
    "opzioni": [
     {
      "id": "no",
@@ -1305,7 +1514,7 @@
     },
     {
      "id": "secca",
-     "testo": "Sì, scaglie bianche e sottili che cadono sulle spalle",
+     "testo": "Scaglie bianche e sottili, che cadono sulle spalle",
      "punti": {
       "desq": 2,
       "csec": 1
@@ -1316,7 +1525,7 @@
     },
     {
      "id": "grassa",
-     "testo": "Sì, scaglie giallastre e untuose, che restano attaccate alla cute",
+     "testo": "Scaglie giallastre e untuose, attaccate alla cute",
      "punti": {
       "desq": 2,
       "cs": 1
@@ -1327,24 +1536,24 @@
     },
     {
      "id": "placche",
-     "testo": "Placche spesse e arrossate, anche oltre l'attaccatura",
+     "testo": "Placche spesse e arrossate, anche oltre l'attaccatura dei capelli",
      "punti": {
       "desq": 3
      },
      "limite": "placche-cute"
     }
    ],
-   "aiuto": "Conta il tipo di scaglie: quelle secche e quelle grasse si trattano in modo diverso."
+   "aiuto": "Guarda le scaglie: quelle secche e quelle grasse si trattano in modo diverso."
   },
   {
    "id": "caduta",
    "area": "cute",
-   "testo": "Ritieni di star perdendo capelli in questo periodo?",
-   "aiuto": "Perderne fino a un centinaio al giorno è normale. Una caduta a chiazze, o che dura da mesi, va valutata da un dermatologo.",
+   "testo": "In questo periodo perdi più capelli del solito?",
+   "aiuto": "Perderne fino a un centinaio al giorno è normale. Una caduta a chiazze, o che dura da mesi, va vista da un dermatologo.",
    "opzioni": [
     {
      "id": "normale",
-     "testo": "No, non sto perdendo capelli",
+     "testo": "No",
      "punti": {
       "cad": 0
      },
@@ -1354,7 +1563,7 @@
     },
     {
      "id": "acuta",
-     "testo": "Più del solito da qualche settimana, su tutta la testa",
+     "testo": "Sì, da qualche settimana, su tutta la testa",
      "punti": {
       "cad": 2,
       "icap": 2
@@ -1365,7 +1574,7 @@
     },
     {
      "id": "progressiva",
-     "testo": "Da mesi, si stanno diradando visibilmente",
+     "testo": "Sì, da mesi, e si stanno diradando",
      "punti": {
       "cad": 3,
       "icap": 2
@@ -1391,7 +1600,7 @@
   {
    "id": "lunghezze",
    "area": "cute",
-   "testo": "Come descriveresti le lunghezze e le punte?",
+   "testo": "Come sono le lunghezze e le punte dei capelli?",
    "opzioni": [
     {
      "id": "morbide",
@@ -1415,17 +1624,17 @@
      }
     }
    ],
-   "aiuto": "Ci serve per scegliere balsamo e maschera adatti."
+   "aiuto": "Contano per la scelta dello shampoo e del trattamento."
   },
   {
    "id": "trattamenti",
    "area": "cute",
    "multipla": true,
-   "testo": "Fai trattamenti che sollecitano i capelli?",
+   "testo": "Colori i capelli o usi spesso piastra e phon caldo?",
    "opzioni": [
     {
      "id": "nessuno",
-     "testo": "No",
+     "testo": "No, nessuno dei due",
      "esclusiva": true
     },
     {
@@ -1440,7 +1649,7 @@
     },
     {
      "id": "calore",
-     "testo": "Piastra o phon molto caldo quasi ogni giorno",
+     "testo": "Piastra o phon molto caldo, quasi ogni giorno",
      "punti": {
       "lung": 1
      },
@@ -1449,7 +1658,7 @@
      }
     }
    ],
-   "aiuto": "Colorazioni, decolorazioni e calore frequente indeboliscono la fibra. Puoi sceglierne più di uno."
+   "aiuto": "Colore e calore, se frequenti, indeboliscono il capello. Puoi segnarli tutti e due."
   },
   {
    "id": "condizioni_cute",
@@ -1459,7 +1668,7 @@
    "opzioni": [
     {
      "id": "nessuna",
-     "testo": "Nessuna",
+     "testo": "Nessuna di queste",
      "esclusiva": true
     },
     {
@@ -1473,17 +1682,17 @@
      "limite": "psoriasi-cute"
     }
    ],
-   "aiuto": "In questi casi ti proponiamo prodotti specifici e delicati, da affiancare alle indicazioni del medico."
+   "aiuto": "Puoi sceglierne più di una. In questi casi ti proponiamo solo prodotti adatti, da usare insieme alle indicazioni del medico che ti segue."
   },
   {
    "id": "int_obiettivo",
    "area": "integrazione",
-   "testo": "Oltre a quanto indicato finora, vorresti un integratore per pelle, capelli o unghie?",
-   "aiuto": "Puoi sceglierne più di uno, oppure rispondere di no. In tutto ti consigliamo al massimo tre integratori, prima quelli per i bisogni più forti.",
+   "testo": "Vorresti anche un integratore per pelle, capelli o unghie?",
+   "aiuto": "Puoi sceglierne più di uno, oppure rispondere di no. In tutto ti proponiamo al massimo tre integratori, prima quelli per i bisogni più forti.",
    "opzioni": [
     {
      "id": "capelli",
-     "testo": "Capelli che cadono o deboli",
+     "testo": "Capelli che cadono o si indeboliscono",
      "scelte": {
       "integrazione": "capelli"
      },
@@ -1533,7 +1742,7 @@
     },
     {
      "id": "imperfezioni",
-     "testo": "Imperfezioni",
+     "testo": "Brufoli e imperfezioni",
      "scelte": {
       "integrazione": "imperfezioni"
      },
@@ -1555,25 +1764,25 @@
   {
    "id": "dieta",
    "area": "integrazione",
-   "testo": "Che tipo di alimentazione segui?",
+   "testo": "Che alimentazione segui?",
    "opzioni": [
     {
      "id": "onnivora",
-     "testo": "Mangio un po' di tutto",
+     "testo": "Mangio di tutto",
      "scelte": {
       "dieta": "onnivora"
      }
     },
     {
      "id": "vegetariana",
-     "testo": "Vegetariana",
+     "testo": "Vegetariana, senza carne né pesce",
      "scelte": {
       "dieta": "vegetariana"
      }
     },
     {
      "id": "vegana",
-     "testo": "Vegana",
+     "testo": "Vegana, senza niente di origine animale",
      "scelte": {
       "dieta": "vegana"
      },
@@ -1587,8 +1796,8 @@
   {
    "id": "farmaci",
    "area": "integrazione",
-   "testo": "Assumi farmaci tutti i giorni?",
-   "aiuto": "Per esempio per la pressione, la tiroide, la coagulazione o la pillola. Alcuni integratori possono interferire: in quel caso ti ricorderemo di sentire il medico o il farmacista.",
+   "testo": "Prendi farmaci tutti i giorni?",
+   "aiuto": "Per esempio per la pressione, la tiroide, la coagulazione, o la pillola anticoncezionale. Alcuni integratori interferiscono con i farmaci: se rispondi sì, ti ricordiamo di chiedere al medico o al farmacista.",
    "opzioni": [
     {
      "id": "no",
@@ -1606,8 +1815,8 @@
    "area": "comune",
    "multipla": true,
    "saltabile": true,
-   "testo": "Ci sono ingredienti che preferisci evitare?",
-   "aiuto": "Ti mostreremo per primi i prodotti che non li contengono. Puoi sceglierne più di uno.",
+   "testo": "Ci sono ingredienti che vuoi o devi evitare?",
+   "aiuto": "Puoi sceglierne più di uno. I prodotti che li contengono non te li mostriamo.",
    "opzioni": [
     {
      "id": "profumo",
@@ -1631,8 +1840,139 @@
      }
     },
     {
+     "id": "allergia",
+     "testo": "Ho un'allergia accertata con i test",
+     "scelte": {
+      "allergia": true
+     },
+     "limite": "allergia"
+    },
+    {
      "id": "niente",
      "testo": "Niente in particolare",
+     "esclusiva": true
+    }
+   ]
+  },
+  {
+   "id": "allergie",
+   "area": "comune",
+   "multipla": true,
+   "testo": "Quali sostanze sono risultate positive ai test?",
+   "se": [
+    {
+     "scelta": "allergia",
+     "valori": [
+      true
+     ]
+    }
+   ],
+   "aiuto": "Le trovi sul foglio dei patch test. Togliamo i prodotti che le contengono, e anche quelli di cui non abbiamo l'elenco completo degli ingredienti. Le risposte restano sul tuo telefono.",
+   "opzioni": [
+    {
+     "id": "profumi",
+     "testo": "Profumi e loro componenti, come limonene e linalolo",
+     "scelte": {
+      "allergia_profumi": true
+     }
+    },
+    {
+     "id": "isotiazolinoni",
+     "testo": "Isotiazolinoni (MI, MCI), che sono conservanti",
+     "scelte": {
+      "allergia_isotiazolinoni": true
+     }
+    },
+    {
+     "id": "formaldeide",
+     "testo": "Formaldeide, o conservanti che la liberano",
+     "scelte": {
+      "allergia_formaldeide": true
+     }
+    },
+    {
+     "id": "parabeni",
+     "testo": "Parabeni",
+     "scelte": {
+      "allergia_parabeni": true
+     }
+    },
+    {
+     "id": "lanolina",
+     "testo": "Lanolina",
+     "scelte": {
+      "allergia_lanolina": true
+     }
+    },
+    {
+     "id": "propoli",
+     "testo": "Propoli",
+     "scelte": {
+      "allergia_propoli": true
+     }
+    },
+    {
+     "id": "glicole",
+     "testo": "Glicole propilenico",
+     "scelte": {
+      "allergia_glicole": true
+     }
+    },
+    {
+     "id": "betaina",
+     "testo": "Cocamidopropil betaina, che sta nei detergenti",
+     "scelte": {
+      "allergia_betaina": true
+     }
+    },
+    {
+     "id": "filtri",
+     "testo": "Filtri solari: octocrilene o benzofenoni",
+     "scelte": {
+      "allergia_filtri": true
+     }
+    },
+    {
+     "id": "altro",
+     "testo": "Un'altra sostanza, o il nichel",
+     "scelte": {
+      "allergia_altro": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "zone",
+   "area": "pelle",
+   "multipla": true,
+   "saltabile": true,
+   "testo": "Vuoi aggiungere una zona?",
+   "aiuto": "È facoltativo. Per il contorno occhi aggiungiamo un prodotto fatto apposta; per il collo ti diciamo che cosa usare.",
+   "opzioni": [
+    {
+     "id": "occhi",
+     "testo": "Il contorno occhi",
+     "scelte": {
+      "zona_occhi": true
+     }
+    },
+    {
+     "id": "collo",
+     "testo": "Il collo",
+     "note": [
+      {
+       "passaggio": "crema",
+       "testo": "Va bene anche per il collo: stendila dal basso verso l'alto, senza un prodotto in più."
+      },
+      {
+       "passaggio": "spf",
+       "testo": "Mettila anche sul collo, che di solito resta scoperto come il viso."
+      }
+     ]
+    },
+    {
+     "id": "niente",
+     "testo": "No, va bene così",
      "esclusiva": true
     }
    ]
@@ -1644,51 +1984,51 @@
    "opzioni": [
     {
      "id": "bene",
-     "testo": "Bene: mi addormento facilmente e al risveglio sono in forma",
+     "testo": "Bene: prendo sonno facilmente",
      "punti": {
       "sonno": 0
      }
     },
     {
      "id": "risvegli",
-     "testo": "Ogni tanto non mi addormento o mi sveglio durante la notte",
+     "testo": "A volte fatico a prendere sonno o mi sveglio di notte",
      "punti": {
       "sonno": 1
      }
     },
     {
      "id": "addormentarsi",
-     "testo": "Non riesco a dormire e la mattina mi sveglio stanco",
+     "testo": "Dormo male quasi sempre, e la mattina mi alzo senza energie",
      "punti": {
       "sonno": 2
      }
     }
    ],
-   "aiuto": "Il sonno incide sull'energia e anche sull'aspetto della pelle. Se i disturbi durano da tempo, è bene parlarne con il medico."
+   "aiuto": "Il sonno conta per l'energia e anche per l'aspetto della pelle. Se dormi male da tempo, parlane con il medico."
   },
   {
    "id": "stanchezza",
    "area": "integrazione",
-   "testo": "Come ti senti a metà pomeriggio, in termini di energia?",
+   "testo": "A metà pomeriggio, quanta energia hai?",
    "aiuto": "Se la stanchezza dura da settimane senza un motivo, parlane con il medico: un esame del sangue dice più di un test.",
    "opzioni": [
     {
      "id": "piena",
-     "testo": "Con la stessa energia del mattino",
+     "testo": "Come la mattina",
      "punti": {
       "energia": 0
      }
     },
     {
      "id": "calo",
-     "testo": "Con un calo, che poi passa",
+     "testo": "Un po' meno, poi passa",
      "punti": {
       "energia": 1
      }
     },
     {
      "id": "scarica",
-     "testo": "Senza energie, quasi ogni giorno",
+     "testo": "Pochissima, quasi ogni giorno",
      "punti": {
       "energia": 2
      }
@@ -1729,7 +2069,7 @@
   {
    "id": "stress",
    "area": "integrazione",
-   "testo": "Con quale frequenza ti senti sotto pressione o con i nervi tesi?",
+   "testo": "Quanto spesso ti senti sotto pressione o con i nervi tesi?",
    "opzioni": [
     {
      "id": "raramente",
@@ -1755,7 +2095,7 @@
   {
    "id": "raffreddori",
    "area": "integrazione",
-   "testo": "Quante volte all'anno ti capita di prendere raffreddore o influenza?",
+   "testo": "Quante volte all'anno prendi il raffreddore o l'influenza?",
    "opzioni": [
     {
      "id": "raro",
@@ -1784,7 +2124,7 @@
   {
    "id": "frutta",
    "area": "integrazione",
-   "testo": "Quante porzioni di frutta e verdura mangi, in media, al giorno?",
+   "testo": "Quante porzioni di frutta e verdura mangi al giorno?",
    "aiuto": "Una porzione è un frutto, una ciotola di insalata o un piatto di verdure cotte. Sono la principale fonte di vitamina C.",
    "opzioni": [
     {
@@ -1813,7 +2153,7 @@
   {
    "id": "aperto",
    "area": "integrazione",
-   "testo": "Quanto tempo trascorri all'aperto, alla luce del giorno?",
+   "testo": "Quanto tempo passi all'aperto, alla luce del giorno?",
    "opzioni": [
     {
      "id": "ogni-giorno",
@@ -1837,7 +2177,7 @@
      }
     }
    ],
-   "aiuto": "La vitamina D si forma nella pelle con il sole: chi sta molto al chiuso, soprattutto d'inverno, ne produce poca."
+   "aiuto": "La vitamina D si forma nella pelle con il sole: chi sta molto al chiuso, soprattutto d'inverno, di solito ne produce meno. Se pensi di averne poca, la misura un esame del sangue."
   },
   {
    "id": "pesce",
@@ -1864,47 +2204,6 @@
     }
    ],
    "aiuto": "È la fonte principale degli omega-3 EPA e DHA."
-  },
-  {
-   "id": "budget",
-   "area": "comune",
-   "testo": "Quanto vuoi spendere per iniziare?",
-   "aiuto": "Il totale della routine. Se scegli una cifra, restiamo dentro: dove serve, al posto della prima scelta entra l’alternativa.",
-   "saltabile": true,
-   "opzioni": [
-    {
-     "id": "fino-50",
-     "testo": "Fino a 50 €",
-     "scelte": {
-      "budget": 50
-     }
-    },
-    {
-     "id": "fino-100",
-     "testo": "Fino a 100 €",
-     "scelte": {
-      "budget": 100
-     }
-    },
-    {
-     "id": "fino-150",
-     "testo": "Fino a 150 €",
-     "scelte": {
-      "budget": 150
-     }
-    },
-    {
-     "id": "fino-250",
-     "testo": "Fino a 250 €",
-     "scelte": {
-      "budget": 250
-     }
-    },
-    {
-     "id": "consigliami",
-     "testo": "Consigliami tu"
-    }
-   ]
   }
  ],
  "limiti": [
@@ -1942,6 +2241,141 @@
    "titolo": "Psoriasi",
    "testo": "Con la psoriasi la routine va concordata con chi ti segue: qui trovi solo prodotti delicati di supporto.",
    "solo_delicati": true
+  },
+  {
+   "id": "neo",
+   "area": "pelle",
+   "titolo": "Un neo o una ferita da far vedere",
+   "testo": "Fallo vedere a un dermatologo, senza aspettare. Noi non possiamo valutarlo, e finché non lo ha visto non ti proponiamo prodotti per le macchie.",
+   "solo_delicati": false,
+   "senza_bisogno": [
+    "macchie-luminosita"
+   ]
+  },
+  {
+   "id": "neo-dubbio",
+   "area": "pelle",
+   "titolo": "Un neo che non sai se è cambiato",
+   "testo": "Nel dubbio, fallo vedere a un dermatologo: la visita è breve. Finché non lo ha visto non ti proponiamo prodotti per le macchie.",
+   "solo_delicati": false,
+   "senza_bisogno": [
+    "macchie-luminosita"
+   ]
+  },
+  {
+   "id": "macchie-simmetriche",
+   "area": "pelle",
+   "titolo": "Macchie a chiazze, uguali sui due lati",
+   "testo": "Vanno viste da un dermatologo prima di usare prodotti schiarenti: spesso c'entrano gli ormoni e il sole. Intanto la cosa che conta di più è la protezione solare, ogni giorno.",
+   "solo_delicati": true
+  },
+  {
+   "id": "cura-retinoidi",
+   "area": "pelle",
+   "avviso": true,
+   "titolo": "Una crema prescritta con retinoidi",
+   "testo": "Non ti proponiamo altro retinolo né acidi: insieme alla tua crema irritano la pelle. La sera segui quello che ti ha detto il medico, la mattina metti la protezione solare.",
+   "solo_delicati": false,
+   "senza_attivi": [
+    "retinolo",
+    "retinale",
+    "retinoide estere",
+    "acido glicolico",
+    "acido lattico",
+    "acido mandelico",
+    "acido salicilico",
+    "LHA",
+    "PHA",
+    "acido azelaico"
+   ]
+  },
+  {
+   "id": "cura-isotretinoina",
+   "area": "pelle",
+   "avviso": true,
+   "titolo": "Isotretinoina, adesso o da poco",
+   "testo": "Durante la cura, e nei mesi dopo, la pelle è più secca e fragile: qui trovi solo prodotti delicati e la protezione solare. Per tutto il resto senti il medico che ti segue.",
+   "solo_delicati": true,
+   "senza_attivi": [
+    "retinolo",
+    "retinale",
+    "retinoide estere",
+    "acido glicolico",
+    "acido lattico",
+    "acido mandelico",
+    "acido salicilico",
+    "LHA",
+    "PHA",
+    "acido azelaico"
+   ]
+  },
+  {
+   "id": "cura-farmaci-sole",
+   "area": "pelle",
+   "avviso": true,
+   "titolo": "Farmaci che rendono sensibili al sole",
+   "testo": "Protezione alta ogni giorno, e niente retinolo né acidi finché dura la cura. Se hai un dubbio sul tuo farmaco, chiedi al medico o al farmacista.",
+   "solo_delicati": false,
+   "senza_attivi": [
+    "retinolo",
+    "retinale",
+    "retinoide estere",
+    "acido glicolico",
+    "acido lattico",
+    "acido mandelico",
+    "acido salicilico",
+    "LHA",
+    "PHA",
+    "acido azelaico"
+   ]
+  },
+  {
+   "id": "cura-peeling",
+   "area": "pelle",
+   "avviso": true,
+   "titolo": "Dopo un peeling o un laser",
+   "testo": "La pelle ha bisogno di una pausa: per ora solo prodotti delicati, niente retinolo e niente acidi. Quando ricominciare te lo dice chi ha fatto il trattamento.",
+   "solo_delicati": true,
+   "senza_attivi": [
+    "retinolo",
+    "retinale",
+    "retinoide estere",
+    "acido glicolico",
+    "acido lattico",
+    "acido mandelico",
+    "acido salicilico",
+    "LHA",
+    "PHA",
+    "acido azelaico"
+   ]
+  },
+  {
+   "id": "cura-filler",
+   "area": "pelle",
+   "avviso": true,
+   "titolo": "Dopo un filler o la tossina botulinica",
+   "testo": "Per qualche giorno usa solo prodotti che non pizzicano, senza massaggiare. Quando tornare alla routine di sempre te lo dice chi ha fatto il trattamento.",
+   "solo_delicati": true,
+   "senza_attivi": [
+    "retinolo",
+    "retinale",
+    "retinoide estere",
+    "acido glicolico",
+    "acido lattico",
+    "acido mandelico",
+    "acido salicilico",
+    "LHA",
+    "PHA",
+    "acido azelaico"
+   ]
+  },
+  {
+   "id": "allergia",
+   "area": "comune",
+   "avviso": true,
+   "titolo": "La tua allergia",
+   "testo": "Abbiamo tolto i prodotti con le sostanze che hai indicato e quelli di cui non abbiamo l'elenco completo degli ingredienti. Le formule cambiano: prima di comprare leggi sempre l'etichetta.",
+   "solo_delicati": false
   },
   {
    "id": "placche-cute",
@@ -2049,7 +2483,7 @@
      ]
     }
    ],
-   "perche": "Porta l’attivo per il tuo obiettivo in una formula leggera e concentrata. È nella tua routine perché hai scelto quattro o cinque passaggi."
+   "perche": "Porta l’attivo per il tuo obiettivo in una formula leggera e concentrata. È nella tua routine perché hai scelto quattro o cinque prodotti."
   },
   {
    "id": "crema",
@@ -2096,12 +2530,49 @@
       "macchie-luminosita",
       "anti-age"
      ]
+    },
+    {
+     "limite": "cura-isotretinoina",
+     "no": true
+    },
+    {
+     "limite": "cura-peeling",
+     "no": true
+    },
+    {
+     "limite": "cura-filler",
+     "no": true
+    },
+    {
+     "limite": "cura-retinoidi",
+     "no": true
+    },
+    {
+     "limite": "cura-farmaci-sole",
+     "no": true
     }
    ],
    "perche": "Gli attivi più forti, come retinoidi e acidi, si usano la sera. È nella tua routine perché li usi già e il tuo obiettivo è brufoli, macchie o segni del tempo.",
    "anche": [
     "sieri"
    ]
+  },
+  {
+   "id": "occhi",
+   "area": "pelle",
+   "nome": "Contorno occhi",
+   "quando": "mattina e sera",
+   "categoria": "occhi",
+   "minimo": 0,
+   "se": [
+    {
+     "scelta": "zona_occhi",
+     "valori": [
+      true
+     ]
+    }
+   ],
+   "perche": "Lì la pelle è più sottile e si secca prima: serve una formula fatta per stare vicino agli occhi."
   },
   {
    "id": "cerotti",
@@ -2121,19 +2592,76 @@
   {
    "id": "barba",
    "area": "pelle",
-   "nome": "Barba",
-   "quando": "dopo la detersione",
+   "nome": "Dopo la rasatura",
+   "quando": "subito dopo la rasatura",
    "categoria": "barba",
    "se": [
     {
-     "scelta": "barba",
+     "scelta": "rasatura",
      "valori": [
-      "irritazione",
-      "mantenimento"
+      "lame",
+      "elettrico"
      ]
     }
    ],
-   "perche": "Hai indicato la barba: un prodotto dopo la rasatura, o per la barba, tiene a bada irritazioni e peli incarniti."
+   "perche": "La rasatura toglie anche un po' di pelle e la lascia più esposta: un dopobarba lenitivo la calma."
+  },
+  {
+   "id": "barba-lunga",
+   "area": "pelle",
+   "nome": "Per la barba",
+   "quando": "la mattina, sulla barba asciutta",
+   "categoria": "barba",
+   "se": [
+    {
+     "scelta": "rasatura",
+     "valori": [
+      "lunga"
+     ]
+    }
+   ],
+   "perche": "Un olio o un balsamo ammorbidisce i peli e la pelle che sta sotto.",
+   "minimo": 0
+  },
+  {
+   "id": "incarniti",
+   "area": "pelle",
+   "nome": "Per i peli sotto la pelle",
+   "quando": "due sere a settimana, nei giorni in cui non ti radi",
+   "categoria": "attivi",
+   "anche": [
+    "sieri"
+   ],
+   "minimo": 0,
+   "se": [
+    {
+     "scelta": "incarniti",
+     "valori": [
+      true
+     ]
+    },
+    {
+     "limite": "cura-isotretinoina",
+     "no": true
+    },
+    {
+     "limite": "cura-peeling",
+     "no": true
+    },
+    {
+     "limite": "cura-filler",
+     "no": true
+    },
+    {
+     "limite": "cura-retinoidi",
+     "no": true
+    },
+    {
+     "limite": "cura-farmaci-sole",
+     "no": true
+    }
+   ],
+   "perche": "Un esfoliante delicato tiene liscia la superficie, così i peli crescono fuori e non sotto. Se un pelo si infiamma spesso, fallo vedere a un dermatologo."
   },
   {
    "id": "shampoo",
@@ -2525,21 +3053,26 @@
     "eta": "meno-25",
     "tzona": "lucidi",
     "guance": "normali",
-    "pori": "guance",
     "tira": "bene",
-    "spella": "mai",
-    "crema": "unta",
     "nuovo": "niente",
     "rossore": "mai",
     "brufoli": "spesso",
-    "macchie": "qualcuna",
+    "macchie": "brufoli",
+    "neo": "no",
+    "sole": "mai",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "obiettivo": "imperfezioni",
     "esperienza": "mai",
-    "passi": "cinque"
+    "passi": "cinque",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "acneica"
@@ -2554,21 +3087,26 @@
     "eta": "25-34",
     "tzona": "lucidi",
     "guance": "normali",
-    "pori": "naso",
     "tira": "molto",
-    "spella": "a-volte",
-    "crema": "beve",
     "nuovo": "a-volte",
     "rossore": "breve",
     "brufoli": "a-volte",
-    "macchie": "qualcuna",
+    "macchie": "sparse",
+    "neo": "no",
+    "sole": "estate",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "obiettivo": "idratazione",
     "esperienza": "a-volte",
-    "passi": "quattro"
+    "passi": "quattro",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "seborroica-disidratata"
@@ -2583,22 +3121,28 @@
     "eta": "45-54",
     "tzona": "opachi",
     "guance": "opache",
-    "pori": "poco",
     "tira": "poco",
-    "spella": "a-volte",
-    "crema": "assorbe",
     "nuovo": "niente",
     "rossore": "breve",
     "brufoli": "mai",
-    "macchie": "molte",
+    "macchie": "sparse",
+    "neo": "no",
+    "sole": "sempre",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "menopausa": "no",
     "obiettivo": "tempo",
     "esperienza": "spesso",
-    "passi": "cinque"
+    "passi": "cinque",
+    "zone": [
+     "occhi",
+     "collo"
+    ]
    },
    "atteso": {
     "pelle": "secca",
@@ -2617,21 +3161,26 @@
     "eta": "25-34",
     "tzona": "poco-lucidi",
     "guance": "normali",
-    "pori": "naso",
     "tira": "bene",
-    "spella": "mai",
-    "crema": "assorbe",
     "nuovo": "niente",
     "rossore": "mai",
     "brufoli": "punti-neri",
-    "macchie": "molte",
+    "macchie": "sparse",
+    "neo": "no",
+    "sole": "estate",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "si",
     "obiettivo": "macchie",
     "esperienza": "a-volte",
-    "passi": "cinque"
+    "passi": "cinque",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "normale",
@@ -2649,21 +3198,27 @@
     "eta": "35-44",
     "tzona": "poco-lucidi",
     "guance": "normali",
-    "pori": "naso",
     "tira": "poco",
-    "spella": "a-volte",
-    "crema": "assorbe",
     "nuovo": "spesso",
     "rossore": "sempre",
     "brufoli": "mai",
     "macchie": "no",
+    "neo": "no",
+    "sole": "aperto",
     "condizioni": [
      "nessuna"
     ],
+    "cura": [
+     "niente"
+    ],
     "obiettivo": "calmare",
     "esperienza": "mai",
-    "barba": "irritata",
-    "passi": "tre"
+    "barba": "lame",
+    "dopobarba": "bruciore",
+    "passi": "tre",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "normale",
@@ -2683,21 +3238,26 @@
     "eta": "25-34",
     "tzona": "opachi",
     "guance": "opache",
-    "pori": "poco",
     "tira": "molto",
-    "spella": "spesso",
-    "crema": "beve",
     "nuovo": "spesso",
     "rossore": "ore",
     "brufoli": "mai",
     "macchie": "no",
+    "neo": "no",
+    "sole": "sempre",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "obiettivo": "calmare",
     "esperienza": "mai",
-    "passi": "tre"
+    "passi": "tre",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "disidratata-sensibile",
@@ -2715,21 +3275,26 @@
     "eta": "meno-25",
     "tzona": "lucidi",
     "guance": "lucide",
-    "pori": "guance",
     "tira": "bene",
-    "spella": "mai",
-    "crema": "unta",
     "nuovo": "niente",
     "rossore": "mai",
     "brufoli": "noduli",
-    "macchie": "qualcuna",
+    "macchie": "brufoli",
+    "neo": "no",
+    "sole": "mai",
     "condizioni": [
      "nessuna"
     ],
+    "cura": [
+     "niente"
+    ],
     "obiettivo": "imperfezioni",
     "esperienza": "mai",
-    "barba": "no",
-    "passi": "tre"
+    "barba": "mai",
+    "passi": "tre",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "acneica",
@@ -2745,22 +3310,27 @@
     "eta": "35-44",
     "tzona": "poco-lucidi",
     "guance": "normali",
-    "pori": "naso",
     "tira": "bene",
-    "spella": "mai",
-    "crema": "assorbe",
     "nuovo": "niente",
     "rossore": "breve",
     "brufoli": "mai",
-    "macchie": "qualcuna",
+    "macchie": "sparse",
+    "neo": "no",
+    "sole": "sempre",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "menopausa": "no",
     "obiettivo": "tempo",
     "esperienza": "a-volte",
-    "passi": "cinque"
+    "passi": "cinque",
+    "zone": [
+     "occhi"
+    ]
    },
    "atteso": {
     "pelle": "normale",
@@ -2779,22 +3349,27 @@
     "eta": "35-44",
     "tzona": "opachi",
     "guance": "opache",
-    "pori": "poco",
     "tira": "molto",
-    "spella": "spesso",
-    "crema": "beve",
     "nuovo": "spesso",
     "rossore": "ore",
     "brufoli": "mai",
     "macchie": "no",
+    "neo": "no",
+    "sole": "estate",
     "condizioni": [
      "dermatite"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "menopausa": "no",
     "obiettivo": "calmare",
     "esperienza": "mai",
-    "passi": "quattro"
+    "passi": "quattro",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "atopica",
@@ -2810,21 +3385,27 @@
     "eta": "25-34",
     "tzona": "lucidi",
     "guance": "lucide",
-    "pori": "guance",
     "tira": "bene",
-    "spella": "mai",
-    "crema": "unta",
     "nuovo": "niente",
     "rossore": "mai",
     "brufoli": "a-volte",
-    "macchie": "molte",
+    "macchie": "brufoli",
+    "neo": "no",
+    "sole": "estate",
     "condizioni": [
      "nessuna"
     ],
+    "cura": [
+     "niente"
+    ],
     "obiettivo": "macchie",
     "esperienza": "spesso",
-    "barba": "ok",
-    "passi": "cinque"
+    "barba": "elettrico",
+    "dopobarba": "peli",
+    "passi": "cinque",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "seborroica-idratata",
@@ -2843,22 +3424,27 @@
     "eta": "55-piu",
     "tzona": "opachi",
     "guance": "opache",
-    "pori": "poco",
     "tira": "molto",
-    "spella": "spesso",
-    "crema": "beve",
     "nuovo": "a-volte",
     "rossore": "breve",
     "brufoli": "mai",
-    "macchie": "qualcuna",
+    "macchie": "sparse",
+    "neo": "no",
+    "sole": "sempre",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "menopausa": "si",
     "obiettivo": "tempo",
     "esperienza": "a-volte",
-    "passi": "quattro"
+    "passi": "quattro",
+    "zone": [
+     "collo"
+    ]
    },
    "atteso": {
     "pelle": "secca-disidratata",
@@ -2878,21 +3464,26 @@
     "eta": "25-34",
     "tzona": "lucidi",
     "guance": "normali",
-    "pori": "naso",
     "tira": "poco",
-    "spella": "mai",
-    "crema": "assorbe",
     "nuovo": "niente",
     "rossore": "breve",
     "brufoli": "punti-neri",
     "macchie": "no",
+    "neo": "no",
+    "sole": "estate",
     "condizioni": [
      "nessuna"
+    ],
+    "cura": [
+     "niente"
     ],
     "gravidanza": "no",
     "obiettivo": "idratazione",
     "esperienza": "mai",
-    "passi": "tre"
+    "passi": "tre",
+    "zone": [
+     "niente"
+    ]
    },
    "atteso": {
     "pelle": "pelle-mista"

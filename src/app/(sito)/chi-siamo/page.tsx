@@ -68,9 +68,10 @@ export default function ChiSiamo() {
       <section id="come-scegliamo" className="pila stretto" style={{ ['--gap' as string]: '14px' }}>
         <h2 className="titolo-2">Come scegliamo i prodotti</h2>
         <div className="testo pila" style={{ ['--gap' as string]: '12px' }}>
-          {/* COME SI SCEGLIE LA PRIMA SCELTA (7/11/2026, voto l-prima; testo di Zeno): la regola del 30/10, detta in pagina */}
+          {/* COME SI SCEGLIE LA PRIMA SCELTA (7/11/2026, voto l-prima; testo di Zeno). ⚠️ 25/12/2026: la regola nuova del motore
+              (src/lib/motore-scelta.ts), con le stesse parole. Se cambia la regola cambia anche questa pagina. */}
           <p>Prima guardiamo la tua pelle: escludiamo i prodotti che non vanno bene per quello che hai indicato, per esempio quelli troppo forti se la pelle reagisce, o quelli con ingredienti della nostra lista di attenzione in gravidanza.</p>
-          <p>Fra quelli che restano, la <strong>prima scelta</strong> è la più completa: quella con più attivi utili per te o della fascia più alta. L’<strong>alternativa</strong> fa lo stesso lavoro, con una formula più semplice, e di solito costa meno.</p>
+          <p>Fra quelli che restano conta prima di tutto il lavoro: un prodotto per le macchie deve essere nato per le macchie, non averle scritte fra tante altre cose. Poi conta quanto è adatto alla tua pelle. A parità di lavoro e di pelle, la <strong>prima scelta</strong> è della fascia più alta, con le percentuali dichiarate e l’elenco degli ingredienti quando ci sono. L’<strong>alternativa</strong> fa lo stesso lavoro, per la stessa pelle, e costa almeno un quarto in meno. Se una così non c’è, te lo diciamo.</p>
           <p>Quando compri attraverso i nostri link riceviamo una piccola commissione. <strong>Non entra mai nella scelta</strong>: un prodotto non sale perché ci fa guadagnare di più.</p>
           {/* ⚠️ IL CONFLITTO D'INTERESSI DETTO IN CHIARO (20/11/2026, Federico, revisione privacy punto 6: «Sì»). Sofia è un
               medico e partecipa ai ricavi del sito: il codice deontologico chiede di dichiararlo. Il parere dell'Ordine lo chiede
