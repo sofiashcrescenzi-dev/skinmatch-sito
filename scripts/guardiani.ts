@@ -17,6 +17,7 @@ import { offerteDi, scegliNegozi, spedizione, TOLLERANZA } from '../src/lib/offe
 import { categoriaDi } from '../src/lib/indirizzo';
 import { ritaglio } from '../src/lib/ritaglio';
 import { FILE } from '../src/lib/sitemap';
+import { frasiNonPubblicate } from '../src/lib/contesti';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -203,6 +204,8 @@ for (const per of TEST.percorsi) {
   for (const a of r.aree) if (!a.passaggi.length && !(a.area === 'integrazione')) vuoti.push(`${per.id}/${a.area}`);
 }
 regola('percorsi che non consigliano niente', vuoti, 'AVVISA');
+
+regola('righe di contesto che non sono (più) nella Rivista', frasiNonPubblicate(), 'AVVISA');
 
 if (fermo) {
   console.log('::error::I guardiani hanno fermato la build: correggi i dati dall\'admin e ripubblica.');

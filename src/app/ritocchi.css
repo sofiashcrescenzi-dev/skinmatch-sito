@@ -1,0 +1,52 @@
+/* I RITOCCHI DI FINITURA (24/12/2026): un blocco per ritocco, sotto la classe r-<nome> che il layout mette solo se è acceso
+   (src/lib/ritocchi.ts). Con tutti i ritocchi spenti questo file non cambia niente. */
+
+/* 1 · prezzo: i due tasselli alla stessa altezza; la fessura del segno resta, e si chiude al passaggio del mouse */
+.r-prezzo .campione .cp { transform: translateX(-1px); }
+.r-prezzo .campione .cn { transform: translateX(1px); }
+@media (hover: hover) { .r-prezzo .campione:hover .cp, .r-prezzo .campione:hover .cn { transform: none; } }
+
+/* 2 · card in ordine: i nomi della stessa misura e, dove le card stanno affiancate, due righe riservate al nome: marca e
+   nome partono sempre dalla stessa altezza (anche quando il nome lungo è scritto più piccolo). Le foto con un fondo loro
+   perdono la cornice grigia e il bordo bianco dentro: grandi come le altre */
+.r-card .cozy-fronte .cozy-nome { --nome: clamp(16px, 6.6cqi, 24px); font-size: var(--nome); line-height: 1.12; }
+.r-card .cozy-fronte .cozy-nome[data-lungo="2"] { font-size: clamp(15px, 5.6cqi, 21px); }
+@media (min-width: 560px) { .r-card .cozy-fronte .cozy-nome { min-height: calc(var(--nome) * 2.24); } }
+.r-card .cozy-t .cozy-pezzo { padding: 0; box-shadow: none; }
+
+/* 3 · contesto: testo e collegamenti fra l'apertura e l'elenco */
+.ctx { display: grid; gap: 18px clamp(24px, 4vw, 48px); grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); border-top: 1px solid var(--riga); padding-top: clamp(16px, 2vw, 22px); }
+.ctx h2 { font-size: 17px; margin: 0 0 4px; }
+.ctx p { margin: 0; max-width: 52ch; }
+.ctx p, .ctx li { font-size: 15.5px; line-height: 1.5; color: var(--grigio); text-wrap: pretty; }
+.ctx ul { list-style: none; margin: 0; padding: 0; }
+/* tutta la riga è il collegamento: il testo va a capo con lo spazio giusto e col dito si prende bene */
+.ctx li { position: relative; padding-block: 3px; }
+.ctx a { color: var(--testo); font-weight: 600; text-decoration: underline; text-decoration-color: var(--f3); text-underline-offset: 3px; }
+.ctx a::after { content: ""; position: absolute; inset: 0; border-radius: 8px; }
+.ctx a:focus-visible { outline: none; }
+.ctx a:focus-visible::after { outline: 3px solid var(--cacao); outline-offset: 2px; }
+.ctx li:hover a { text-decoration-color: currentColor; }
+@media (max-width: 760px) { .ctx { row-gap: 18px; } .ctx li { padding-block: 10.5px; } .ctx ul { margin-block: -8px -10px; } }
+
+/* 4 · tipi di pelle: niente numero (è sempre 24, il tetto della pagina) e, sul telefono, una riga che scorre col
+   dito. Col mouse la riga va a capo come oggi: non ci sarebbe modo di farla scorrere */
+.r-pelli .per-pelle .quanti { display: none; }
+@media (max-width: 899px) and (pointer: coarse) {
+  .r-pelli .per-pelle .riga-chip { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter)); padding: 2px var(--gutter) 4px; scroll-padding-inline: var(--gutter); }
+  .r-pelli .per-pelle .riga-chip::-webkit-scrollbar { display: none; }
+  .r-pelli .per-pelle .riga-chip > * { flex: none; }
+}
+
+/* 5 · spazi: meno vuoto sotto la testata, la foto della categoria più bassa, la stessa distanza fra i blocchi e fra le card */
+.r-spazi > main.sezione { padding-top: clamp(28px, 3.4vw, 48px); }
+.r-spazi > main.elenco { --gap: clamp(24px, 2.8vw, 36px) !important; --ap-foto: 16 / 9; }
+/* il ritorno in cima si prende bene col dito senza occupare più posto */
+.r-spazi > main.elenco > .piccolo { position: relative; justify-self: start; }
+.r-spazi > main.elenco > .piccolo::after { content: ""; position: absolute; inset: -12px -8px; }
+.r-spazi .griglia { gap: clamp(16px, 1.7vw, 20px); }
+
+/* 6 · scritte: occhielli e marche come si scrivono, senza maiuscole distanziate */
+.r-scritte :is(.etichetta, .marca, .cozy-marca, .passo-filtri, .campo-filtro > span:not(.vh), .gruppo-filtro > span, .nt-etichetta, .rv-meta, .test-esce b, .gi-quando, .gi-numeri dt, .pesato b, .meglio b, .giro-etichetta, .giro-quale, .prc-etichetta) { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
+.r-scritte .cozy .cozy-marca { font-size: clamp(13px, 4.2cqi, 14.5px); }

@@ -39,7 +39,7 @@ export default async function MarcaPage({ params }: { params: Promise<{ marca: s
   for (const p of m.prodotti) for (const b of biotipiPer(p, BIOTIPI.filter((x) => x.area !== 'integrazione'))) conta.set(b.id, (conta.get(b.id) || 0) + 1);
   const tipi = [...conta].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([id, n]) => ({ b: BIOTIPI.find((x) => x.id === id)!, n }));
   return (
-    <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
+    <main className="contenitore sezione pila elenco" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <Link href="/marche" className="piccolo">← Tutte le marche</Link>
       <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: '62ch' }}>
         <span className="etichetta">Marca · {m.prodotti.length} prodotti nel catalogo</span>
