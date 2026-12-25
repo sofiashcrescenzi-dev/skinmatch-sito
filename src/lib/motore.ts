@@ -17,6 +17,7 @@
 import { TEST, BIOTIPI, cheratoliticiApprovati, type Area, type Biotipo, type Condizione, type Domanda, type Limite, type Passaggio, type Percorso, type Test, type Valore } from './dati';
 import { PRODOTTI, rispetta, type Prodotto } from './catalogo';
 import { zonaDi, formaDi } from './simili';
+import { tipologiaDi } from './tipologie';
 import { ordina, alternative, menoCari, adatto, alSuoPosto, perChi, veroSolare, contornoOcchi, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, perBarba, fa, haRetinoide, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
 import { serveA, indicazioneDi, NON_ESISTE, type NonEsiste } from './integratori';
 import { acceso } from './interruttori';
@@ -414,7 +415,7 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
   if (area === 'pelle') {
     if (ps.id === 'siero' || ps.id === 'crema') { meglioSe((x) => !haRetinoide(x)); meglioSe((x) => x.scheda?.momento !== 'sera'); }
     // un olio struccante o un'acqua micellare non bastano da soli mattina e sera
-    if (ps.id === 'detergente') meglioSe((x) => !['olio', 'balsamo', 'micellare'].includes(x.tipologia?.sottotipo || '') && !/cleansing (oil|balm)|olio struccante|struccante in olio/i.test(`${x.name} ${x.subtitle || ''}`));
+    if (ps.id === 'detergente') meglioSe((x) => !['olio', 'balsamo', 'micellare'].includes(tipologiaDi(x.id)?.sottotipo || '') && !/cleansing (oil|balm)|olio struccante|struccante in olio/i.test(`${x.name} ${x.subtitle || ''}`));
     if (ps.id === 'crema') { meglioSe((x) => !x.scheda?.spf); if (giro.forte) meglioSe((x) => !x.scheda?.fotosensibilizzante); }
     if ((ps.id === 'siero' || ps.id === 'crema') && p.scelte.sole === 'aperto') meglioSe((x) => !x.scheda?.fotosensibilizzante);
     // ⚠️ UN ATTIVO FORTE ALLA VOLTA (25/12/2026, letto sulle persone tipo): se c'è il trattamento della sera, che è un retinoide o
@@ -605,12 +606,12 @@ export function consiglia(percorso: Percorso, date: Risposte): Risultato {
 // dentroIlBudget scrive su di loro e la cifra si cambia più volte.
 export function conBudget(r: Risultato, tetto: number): Risultato {
   const aree = r.aree.map((a) => ({ ...a, passaggi: a.passaggi.map((s) => ({ ...s })) }));
-  const budget = dentroIlBudget(aree.flatMap((a) => a.passaggi).filter((s) => !s.mio), tetto);
+  const budget = dentroIlBudget(aree.flatMap((a) => a.passaggi), tetto);
   return budget ? { ...r, aree, budget } : r;
 }
 /** Quanto costa la routine coi prodotti scelti, e quanto coi meno cari che fanno lo stesso lavoro. */
 export function estremiBudget(r: Risultato): { da: number; a: number; passaggi: number } {
-  const passi = r.aree.flatMap((a) => a.passaggi).filter((s) => !s.mio);
+  const passi = r.aree.flatMap((a) => a.passaggi);
   const meno = (s: PassaggioScelto) => Math.min(s.consigliato.prodotto.price, s.alternativa?.prodotto.price ?? Infinity, s.economico?.scelto.prodotto.price ?? Infinity);
   return { da: passi.reduce((t, s) => t + meno(s), 0), a: passi.reduce((t, s) => t + s.consigliato.prodotto.price, 0), passaggi: passi.length };
 }

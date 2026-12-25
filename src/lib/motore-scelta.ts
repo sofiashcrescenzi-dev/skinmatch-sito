@@ -21,6 +21,8 @@
 import type { Area } from './dati';
 import type { Prodotto } from './catalogo';
 import { zonaDi, formaDi, stessoProdotto } from './simili';
+// il tipo letto dai feed (crema, siero, solare, mini…) serve solo qui: il catalogo del sito non lo usa ancora
+import { tipologiaDi } from './tipologie';
 import CORREZIONI from '@/data/motore-schede.json';
 
 type Correzioni = { fuori: Record<string, string>; lavoro: Record<string, { lavoro: string[]; perche: string }>; resistenti_acqua: Record<string, string> };
@@ -111,7 +113,7 @@ const TIPI_DEL_PASSAGGIO: Record<string, { si: string[]; no?: string[] }> = {
 const DEI_CAPELLI = /\b(capell|chiom|shampoo|scalp|hair|anticaduta|ricrescita|tricolog|olaplex|crescina|bioscalin)/i;
 export function alSuoPosto(x: Prodotto, passaggio: string, area: Area): boolean {
   if (fuoriPosto(x)) return false;
-  const r = TIPI_DEL_PASSAGGIO[passaggio], t = x.tipologia;
+  const r = TIPI_DEL_PASSAGGIO[passaggio], t = tipologiaDi(x.id);
   if (area === 'pelle' && DEI_CAPELLI.test(`${x.brand} ${x.name} ${x.subtitle || ''}`)) return false;
   if (passaggio === 'sera' || passaggio === 'incarniti') {
     const f = formaDi(x);
@@ -133,7 +135,7 @@ export const contornoOcchi = (x: Prodotto) => {
 };
 export const veroSolare = (x: Prodotto, serve50: boolean) => {
   const s = x.scheda?.spf || 0;
-  return s >= 50 || (!serve50 && s >= 30 && (x.tipologia?.tipo === 'solari' || /solare|sun|spf/i.test(`${x.name} ${x.subtitle || ''}`)));
+  return s >= 50 || (!serve50 && s >= 30 && (tipologiaDi(x.id)?.tipo === 'solari' || /solare|sun|spf/i.test(`${x.name} ${x.subtitle || ''}`)));
 };
 export const ATTIVI_SERA: Record<string, string[]> = {
   'anti-age': ['retinale', 'retinolo', 'retinoide estere', 'bakuchiol', 'acido glicolico'],
@@ -188,7 +190,7 @@ export function adatto(x: Prodotto, area: Area, passaggio: string, g: Pelle): nu
     if (g.reattiva) s += (x.sensitiveSafe ? 10 : 0) - (x.scheda?.profumo === true ? 8 : 0) - (x.scheda && x.scheda.forza >= 2 ? 6 : 0);
     // un colorato sceglie anche la tinta, uno stick copre una zona: non sono la protezione di tutti
     if (passaggio === 'spf' && ['colorata', 'stick', 'spray'].includes(formaDi(x) || '')) s -= 16;
-    if (passaggio === 'spf' && ['colorate', 'stick', 'spray'].includes(x.tipologia?.sottotipo || '')) s -= 16;
+    if (passaggio === 'spf' && ['colorate', 'stick', 'spray'].includes(tipologiaDi(x.id)?.sottotipo || '')) s -= 16;
     const L = lavoriDi(x);
     // chi è nato per i segni del tempo a vent'anni, se nessuno l'ha chiesto, no
     if (g.giovane && g.bisogno !== 'anti-age' && L[0] === 'tempo') s -= 20;
@@ -228,7 +230,7 @@ const pezzi = (x: Prodotto) => (x.scheda as { pezzi?: number | null } | undefine
 export const alFormato = (x: Prodotto) => x.scheda?.al_10 ?? (pezzi(x) ? x.price / pezzi(x)! : null);
 // le misure sotto cui è un formato da viaggio
 const PIENO: Record<string, number> = { detergente: 75, siero: 15, crema: 30, spf: 30, sera: 15, shampoo: 125, occhi: 10, trattamento: 30 };
-export const minitaglia = (x: Prodotto, passaggio: string) => x.tipologia?.formato === 'mini' || /travel|minitaglia|formato viaggio|mini size/i.test(`${x.name} ${x.subtitle || ''}`)
+export const minitaglia = (x: Prodotto, passaggio: string) => tipologiaDi(x.id)?.formato === 'mini' || /travel|minitaglia|formato viaggio|mini size/i.test(`${x.name} ${x.subtitle || ''}`)
   || (!!PIENO[passaggio] && !!x.scheda?.misura && !pezzi(x) && x.scheda.misura.valore < PIENO[passaggio]);
 const multiplo = (x: Prodotto) => /\b[2-9] ?pezzi\b|\bx ?[2-9]\b|\bduo\b|cofanetto|\bset\b|paquete doppio/i.test(`${x.name} ${x.subtitle || ''}`);
 

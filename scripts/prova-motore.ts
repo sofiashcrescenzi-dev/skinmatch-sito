@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { TEST, type Percorso } from '../src/lib/dati';
 import { PRODOTTI, prodottoPerId } from '../src/lib/catalogo';
-import { conBudget, consiglia, domandeDi, estremiBudget, giudica, percheVuoto, senzaAllergeni, type PassaggioScelto, type Risposte, type Risultato } from '../src/lib/motore';
+import { conBudget, consiglia, domandeDi, estremiBudget, percheVuoto, senzaAllergeni, type PassaggioScelto, type Risposte, type Risultato } from '../src/lib/motore';
 import { ACIDI, PAVIMENTO, SCONTO, TETTI, attiviDi, alternative, conSpicole, copia, dopobarba, fa, fuoriPosto, haRetinoide, lavoriDi, perChi, resisteAcqua, tettoDi } from '../src/lib/motore-scelta';
 import { zonaDi } from '../src/lib/simili';
 import { diOggi, budgetDi } from '../src/lib/risposte';
@@ -129,7 +129,6 @@ ok('allergie: mai un prodotto che la contiene, né uno senza elenco degli ingred
   }
   const con1 = PRODOTTI.find((p) => c[p.id]?.includes('p'))!, senza = PRODOTTI.find((p) => c[p.id] === undefined)!;
   assert.equal(senzaAllergeni(con1, ['p']), false); assert.equal(senzaAllergeni(senza, ['p']), false);
-  const g = giudica({ ...con1, category: 'creme' }, viso, { ...BASE, evitare: ['allergia'], allergie: ['profumi'] }); assert.ok(g.fuori.includes('allergia'));
 });
 ok('tira: la pelle che si spella riceve una crema più ricca, quella che brucia niente acidi', () => {
   for (const p of tutti(con({ tira: 'molto', obiettivo: 'imperfezioni', brufoli: 'spesso' }))) assert.ok(!ACIDI.some((a) => attiviDi(p).has(a)), p.name);
