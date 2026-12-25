@@ -8,6 +8,7 @@ import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
 import { CATALOGO } from '@/lib/dati';
 import { cz as czDi, ritaglio } from '@/lib/ritaglio';
+import { postoFoto } from '@/lib/margini';
 import Campione from '@/components/Campione';
 import InfoNegozio from '@/components/InfoNegozio';
 import './carta-cozy.css';
@@ -42,6 +43,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
   const amb = (p as Prodotto & { amb?: number | string }).amb === 'p' && !!p.image;
   const modo = amb ? 'a' : cz && p.image ? (taglio ? 's' : cz[3] === 't' ? 't' : 'm') : 'm';
   const src = modo === 's' ? taglio!.src : p.image;
+  const posto = modo === 'm' || modo === 't' ? postoFoto(p) : null; // la foto intera, col prodotto alla scala degli scontornati
   const titolo = senzaAnno(p.name).nome;   // niente anno nel titolo della card (20/12/2026, lib/senza-anno.ts)
   const lungo = titolo.length > 48 ? '2' : titolo.length > 32 ? '1' : undefined;
   const attivi = (p.scheda?.attivi || []).slice(0, 3);
@@ -52,7 +54,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
       <span className="cozy-fronte">
       {src
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img className={amb ? 'cozy-foto' : 'cozy-pezzo'} src={src} srcSet={modo === 's' ? `${taglio!.src} 2x, ${taglio!.grande} 3x` : undefined} alt="" width={modo === 's' ? Math.round(400 * Math.min(1, taglio!.ar)) : 208} height={modo === 's' ? Math.round(400 / Math.max(1, taglio!.ar)) : 208} loading="lazy" decoding="async" />
+        ? <img className={amb ? 'cozy-foto' : `cozy-pezzo${posto ? ' cozy-posto' : ''}`} style={posto || undefined} src={src} srcSet={modo === 's' ? `${taglio!.src} 2x, ${taglio!.grande} 3x` : undefined} alt="" width={modo === 's' ? Math.round(400 * Math.min(1, taglio!.ar)) : 208} height={modo === 's' ? Math.round(400 / Math.max(1, taglio!.ar)) : 208} loading="lazy" decoding="async" />
         : <span className="cozy-vuota" aria-hidden="true"><span /><span /></span>}
       {chip && <span className="cozy-testa"><span className="cozy-chip">{chip}</span></span>}
       <span className="cozy-piede">

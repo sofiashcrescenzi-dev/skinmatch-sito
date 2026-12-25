@@ -10,7 +10,8 @@
    nome partono sempre dalla stessa altezza (anche quando il nome lungo è scritto più piccolo). Le foto con un fondo loro
    perdono la cornice grigia e il bordo bianco dentro: grandi come le altre */
 .r-card .cozy-fronte .cozy-nome { --nome: clamp(16px, 6.6cqi, 24px); font-size: var(--nome); line-height: 1.12; }
-.r-card .cozy-fronte .cozy-nome[data-lungo="2"] { font-size: clamp(15px, 5.6cqi, 21px); }
+/* il taglio alle due righe: l'altezza minima è misurata sul carattere grande e sotto i nomi lunghi spuntavano le cime della terza riga (25/12/2026) */
+.r-card .cozy-fronte .cozy-nome[data-lungo="2"] { font-size: clamp(15px, 5.6cqi, 21px); clip-path: inset(0 0 calc(100% - 2.27em) 0); }
 @media (min-width: 560px) { .r-card .cozy-fronte .cozy-nome { min-height: calc(var(--nome) * 2.24); } }
 .r-card .cozy-t .cozy-pezzo { padding: 0; box-shadow: none; }
 

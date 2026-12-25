@@ -21,8 +21,9 @@
 .cozy-fronte{background:var(--foglio);transform:perspective(320cqi) rotateY(var(--cozy-g))}
 .cozy-fronte::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
 
-/* la foto: B nella zona alta (sotto la testa, 12% ai lati, lo spazio del piede sotto); A a tutta card */
-.cozy-pezzo{position:absolute;left:12%;top:13%;width:76%;height:45%;max-width:none;object-fit:contain;z-index:0;
+/* la foto: B nella zona alta (sotto la testa, 12% ai lati, lo spazio del piede sotto); A a tutta card. Comincia al 17%: al
+   13% i barattoli larghi finivano sotto il bottone tondo nelle card strette del computer. Le stesse misure in lib/margini.ts */
+.cozy-pezzo{position:absolute;left:12%;top:17%;width:76%;height:41%;max-width:none;object-fit:contain;z-index:0;
   filter:drop-shadow(0 10px 12px rgba(46,28,21,.12))}
 .cozy-foto{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:0}
 /* senza foto: il segno di Skinmatch, le due mezzelune sfalsate */
@@ -126,6 +127,9 @@
    prende la forma della foto (larghezza dall'altezza, centrata fra left e right): una foto verticale non resta in mezzo
    a due bande bianche */
 .cozy-t .cozy-pezzo{width:auto;max-width:76%;right:12%;margin-inline:auto;object-fit:contain;object-position:50% 50%;background:#fff;padding:clamp(8px,4.5cqi,18px);box-sizing:border-box;border-radius:var(--raggio-piccolo);filter:none;box-shadow:0 0 0 1px var(--riga)}
+
+/* la foto intera col prodotto misurato (lib/margini.ts): posto e misura arrivano in linea; il bianco intorno si fonde con la card */
+.cozy .cozy-pezzo.cozy-posto{right:auto;margin:0;padding:0;max-width:none;object-fit:fill;mix-blend-mode:multiply;background:none;border-radius:0;box-shadow:none;filter:none}
 
 /* le griglie: card da almeno ~250 px, una colonna sul telefono, quattro sul computer (prima: 300 px, tre colonne) */
 .griglia:has(>.cozy){grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
