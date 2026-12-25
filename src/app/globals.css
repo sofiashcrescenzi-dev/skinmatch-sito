@@ -702,11 +702,11 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .breve .marca { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--grigio); }
 .breve .nome { font-size: 15.5px; font-weight: 600; line-height: 1.3; color: var(--testo); text-decoration: none; }
 .breve a.nome:hover { text-decoration: underline; text-underline-offset: 3px; }
-.breve-attivi { font-size: 13px; font-weight: 700; color: var(--terra); }
+.breve-attivi { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 13px; line-height: 1.45; font-weight: 700; color: var(--terra); }
 .breve .riga-compra { margin-top: 6px; }
 .meglio { background: var(--bene-tenue); border-radius: var(--raggio-piccolo); padding: 10px 14px; font-size: 14px; line-height: 1.5; }
 .meglio b { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--bene); }
-.meglio ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 2px; }
+.meglio ul { margin: 4px 0 0; padding: 0; display: grid; gap: 2px; }
 .meglio p { margin: 4px 0 0; }
 .risparmio { font-size: 12.5px; font-weight: 700; color: var(--bene); background: var(--bene-tenue); border-radius: 999px; padding: 3px 10px; font-variant-numeric: tabular-nums; }
 
@@ -768,8 +768,8 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .fascia-cerca .cerca-tutto { color: var(--latte); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(250, 246, 244, .4); justify-self: start; }
 
 /* il budget nel risultato (7/11/2026, d-budget) */
-.nel-budget { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: var(--bene-tenue); color: var(--bene); white-space: nowrap; }
-.budget-ok { background: var(--bene-tenue); }
+.nel-budget { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bene-tenue); color: var(--bene); white-space: nowrap; }
+.budget-ok { background: var(--bene-tenue); display: block; line-height: 1.55; } /* è una frase: in griglia la cifra andava su una riga sua */
 .budget-ok strong { color: var(--bene); }
 
 /* Chi siamo: una persona per riga, a tutta pagina (13/11/2026) */
@@ -1723,7 +1723,7 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
 .attivo-nota { display: flex; align-items: flex-start; gap: 10px; }
 .attivo-nota .tondo-attivo { width: 32px; height: 32px; margin: 0; flex: none; }
 .chip .icona-attivo { flex: none; }
-.attivo-riga { display: inline-flex; align-items: center; gap: 4px; margin-right: 2px; }
+.attivo-riga { display: inline-flex; align-items: center; gap: 4px; }
 .attivo-riga .icona-attivo { flex: none; }
 /* «Quale pelle hai?»: sei voci, tre per riga su schermo largo (3+3); sotto i 760 px una o due per riga come stanno bene */
 @media (min-width: 760px) { .griglia.griglia-tre { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

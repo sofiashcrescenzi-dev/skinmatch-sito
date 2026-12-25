@@ -45,7 +45,7 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
         <span className="marca">{p.brand}</span>
         {href ? <Link href={href} prefetch={false} className="nome">{p.name}</Link> : <span className="nome">{p.name}</span>}
         {(p.scheda?.attivi || []).length > 0 && (
-          <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a, i) => <span key={a.nome} className="attivo-riga">{i > 0 && ' · '}<IconaAttivo id={a.nome} size={15} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}</span>
+          <span className="breve-attivi">{p.scheda!.attivi.slice(0, 3).map((a) => <span key={a.nome} className="attivo-riga"><IconaAttivo id={a.nome} size={15} />{a.nome + (a.perc ? ` ${String(a.perc).replace('.', ',')}%` : '')}</span>)}</span>
         )}
         <div className="riga-compra">
           {/* il negozio scelto dal carrello (lib/offerte.ts): il prodotto è lo stesso, cambia solo dove comprarlo */}
