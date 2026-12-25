@@ -2,6 +2,280 @@
  "_nota": "Gli articoli pubblicati della Rivista. Li scrive la pubblicazione dell admin dopo il sì di Federico o Sofia.",
  "articoli": [
   {
+   "slug": "retinolo-in-gravidanza",
+   "titolo": "Retinolo in gravidanza: si può usare? E se l'hai già usato?",
+   "sommario": "Il retinolo in gravidanza si sospende per precauzione. Che cosa dicono i dati se l'hai già usato e quali attivi si possono valutare col medico.",
+   "tipo": "guida",
+   "testo": "No, in gravidanza il retinolo si sospende, e conviene smettere già quando la stai cercando. Se l'hai usato prima di saperlo, interrompi e dillo al ginecologo: i dati sui retinoidi messi sulla pelle sono abbastanza rassicuranti.\n\n## Perché si sospende\n\nIl retinolo è una forma di vitamina A. Per bocca, i farmaci derivati dalla vitamina A possono causare malformazioni. Sulla pelle la situazione è diversa: secondo l'Agenzia europea per i medicinali l'assorbimento dei retinoidi topici è trascurabile, ed è improbabile che facciano male al feto. L'agenzia li controindica lo stesso, per precauzione, in gravidanza e a chi la sta programmando [1].\n\nQuella regola riguarda i farmaci, come tretinoina e adapalene. Il retinolo dei cosmetici appartiene alla stessa famiglia, e per un trattamento estetico rimandabile ha senso usare la stessa prudenza.\n\n## Se l'hai già usato\n\nDue studi hanno seguito 96 e 106 donne che avevano usato retinoidi topici nel primo trimestre: non hanno trovato più malformazioni gravi [2]. Una revisione del 2023 arriva alla stessa conclusione per tretinoina e adapalene [3]. Sono numeri piccoli, quindi rassicurano senza dare una certezza. Porta il prodotto alla visita, così il medico vede che cosa contiene.\n\n## Come riconoscerlo in etichetta\n\nCerca *Retinol*, *Retinal*, *Retinyl Palmitate* e *Retinyl Acetate* nell'INCI. Sui prodotti con retinolo o con i suoi due esteri le regole europee chiedono anche la scritta «Contiene vitamina A. Tenere presente l'assunzione giornaliera complessiva prima di farne uso» [4]. Sui prodotti messi in vendita prima delle nuove regole può mancare.\n\n## Per chi vale, e che cosa si può valutare\n\nVale se sei incinta o stai cercando una gravidanza. Per brufoli e segni scuri in gravidanza la revisione del 2023 considera utilizzabili:\n\n- l'acido azelaico, fino al 20%;\n- l'acido glicolico;\n- l'acido salicilico su zone piccole, senza coprirlo e non per periodi lunghi [3].\n\nSull'azelaico le fonti non sono d'accordo: un'altra revisione preferisce evitarlo nel primo trimestre e usarlo su superfici piccole [5]. Per questo l'attivo si sceglie col medico. Per il sole, la stessa revisione preferisce i filtri fisici [5].\n\nAnche in allattamento i retinoidi non si usano. Se allatti e vuoi riprenderli, o cerchi un'alternativa, chiedi prima al medico.\n\n## Quando andare dal medico\n\n- Hai usato un retinoide prescritto, su zone estese o a lungo.\n- Hai preso retinoidi per bocca: chiama subito, il rischio è un altro.\n- L'acne peggiora in gravidanza o lascia segni.\n\n> **Che cosa non sappiamo ancora**\n>\n> Gli studi riguardano soprattutto tretinoina e adapalene, che sono farmaci. Non abbiamo trovato studi sul retinolo dei cosmetici in gravidanza. Le donne seguite sono poche: un rischio piccolo potrebbe sfuggire.\n\n## Fonti\n\n1. EMA, *Misure aggiornate per la prevenzione della gravidanza durante l'uso di retinoidi*, 23/3/2018, [testo italiano sul sito AIFA](https://www.aifa.gov.it/sites/default/files/IT_Retinoids_23.03.2018.pdf).\n2. Bozzo e altri, *Safety of skin care products during pregnancy*, Canadian Family Physician 2011, [PMC3114665](https://pmc.ncbi.nlm.nih.gov/articles/PMC3114665/).\n3. Ly e altri, *Treatment of Acne Vulgaris During Pregnancy and Lactation*, Dermatology and Therapy 2023, [PMC9823189](https://pmc.ncbi.nlm.nih.gov/articles/PMC9823189/).\n4. [Regolamento (UE) 2024/996](https://eur-lex.europa.eu/eli/reg/2024/996/oj).\n5. Revisione sui prodotti topici in gravidanza, Journal of Clinical and Aesthetic Dermatology 2022, [PMC8884185](https://pmc.ncbi.nlm.nih.gov/articles/PMC8884185/).\n",
+   "immagine": {
+    "file": "rivista-gravidanza-vasetto-crema",
+    "autore": "Polina Tankilevitch",
+    "pagina": "https://www.pexels.com/photo/person-wearing-bathrobe-holding-a-facial-cream-container-7382933/",
+    "alt": "Mani di una donna in accappatoio bianco che tengono un vasetto di crema aperto, senza etichetta"
+   },
+   "prodotti": [],
+   "biotipi": [],
+   "termini": [
+    "retinoidi",
+    "inci",
+    "acne",
+    "azelaico"
+   ],
+   "approfondisce": [
+    "retinoidi"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "retinolo-retinale-tretinoina",
+   "titolo": "Retinolo, retinale o tretinoina: che differenza c'è e quale ha più prove",
+   "sommario": "Retinolo e retinale sono cosmetici, la tretinoina è un farmaco. Come lavorano, che cosa dicono gli studi e perché più dello 0,3% non serve.",
+   "tipo": "confronto",
+   "testo": "La differenza è quanti passaggi mancano alla forma attiva: due per il retinolo, uno per il retinale, nessuno per la tretinoina. La tretinoina è un farmaco con ricetta; fra i cosmetici il retinolo ha più studi, il retinale ne ha pochi ma incoraggianti.\n\n## Come lavorano\n\nLa pelle trasforma il retinolo in retinale e poi il retinale in acido retinoico, che è la tretinoina [1]. Per questo irritano in modo diverso: arrossamento, prurito e desquamazione sono più comuni con la tretinoina che con retinolo e retinale [2].\n\n## Che cosa dicono gli studi\n\n- **Retinolo.** Una meta-analisi del 2025 ha messo insieme 23 studi e 3.905 persone. Sulle rughe sottili retinolo e tretinoina sono andati meglio del placebo [3]. Gli autori non hanno tenuto conto delle concentrazioni, quindi non si può dire quale dei due vinca.\n- **Retinale.** In uno studio su 125 persone lo 0,05% ha ridotto rughe e ruvidità quanto la tretinoina 0,05%, con meno irritazione [2]. È uno studio degli anni Novanta, che conosciamo attraverso una revisione.\n- **Tretinoina.** Una revisione di sette studi trova miglioramenti significativi dopo quattro mesi, che continuano fino a ventiquattro [4].\n\n## Perché più retinolo non vuol dire meglio\n\nIn una prova di 12 giorni sotto cerotto, il retinolo allo 0,3% ha modificato la pelle quanto quello all'1% ed è stato tollerato meglio [1]. È una prova breve, ma va nella stessa direzione della legge.\n\nIn Europa il limite per il retinolo è lo 0,05% nelle lozioni per il corpo e lo 0,3% negli altri prodotti, compresi quelli per il viso. Vale già per i prodotti messi sul mercato dal 1° novembre 2025; dal 1° maggio 2027 quelli oltre il limite non si potranno più vendere. Il motivo è la quantità totale di vitamina A che prendiamo, soprattutto da cibo e integratori [5]. La norma nomina il retinolo e due suoi esteri; il retinale non è in quella voce.\n\n## Per chi è, e per chi no\n\nUn cosmetico con retinolo o retinale ha senso se vuoi lavorare su rughe sottili e grana della pelle, e hai pazienza per mesi. Aspetta se la pelle brucia o si squama già adesso. In gravidanza, o se la cerchi, [si sospende](/rivista/retinolo-in-gravidanza). Se usi già un retinoide prescritto, non aggiungerne un altro senza chiedere.\n\nDue esempi dal catalogo, con l'attivo verificato nell'INCI e la percentuale dichiarata dalla marca:\n\n- [A-Game 5 di Geek & Gorgeous](/catalogo/sieri/siero-a-game-5): retinale (*Retinal*) allo 0,05%, senza profumo in elenco;\n- [siero intensivo al retinolo di Institut Esthederm](/catalogo/sieri/siero-intensivo-retinolo): retinolo (*Retinol*) allo 0,3%, in olio. Contiene profumo ed eugenolo: non è il primo da provare se la pelle reagisce.\n\nLa pelle può essere più sensibile al sole soprattutto all'inizio [2]: ogni mattina serve la protezione solare.\n\n## Quando andare dal medico\n\nVai se vuoi la tretinoina: serve una visita, e comprarla online senza ricetta non è un'alternativa. Vai anche se il bruciore è forte, se compaiono gonfiore o croste, o se dopo la sospensione la pelle non si calma.\n\n> **Che cosa non sappiamo ancora**\n>\n> Mancano confronti grandi e indipendenti fra retinolo e retinale alle concentrazioni che si comprano davvero. Nella meta-analisi 17 studi su 23 erano fatti solo su persone bianche, e quelli pagati dalle aziende riportavano più spesso poca irritazione [3].\n\n## Fonti\n\n1. *Cosmetic retinoid use in photoaged skin*, [PMC11788006](https://pmc.ncbi.nlm.nih.gov/articles/PMC11788006/). Finanziata anche da No7 Beauty Company.\n2. *Retinoids in the treatment of skin aging*, 2006, [PMC2699641](https://pmc.ncbi.nlm.nih.gov/articles/PMC2699641/).\n3. Lin e altri, Scientific Reports 2025, [PMC12289910](https://pmc.ncbi.nlm.nih.gov/articles/PMC12289910/). Fra gli autori c'è chi lavora in un istituto di ricerca aziendale.\n4. *Topical tretinoin for treating photoaging*, 2022, [PMC9112391](https://pmc.ncbi.nlm.nih.gov/articles/PMC9112391/).\n5. [Regolamento (UE) 2024/996](https://eur-lex.europa.eu/eli/reg/2024/996/oj).\n",
+   "immagine": {
+    "file": "rivista-tre-boccette-contagocce",
+    "autore": "Yan Krukau",
+    "pagina": "https://www.pexels.com/photo/photograph-of-people-s-hands-holding-black-and-white-droppers-7019497/",
+    "alt": "Tre boccette di vetro ambrato in fila, dalla più grande alla più piccola, con due mani che ne sollevano i contagocce"
+   },
+   "prodotti": [
+    "lk-194368",
+    "lk-194318"
+   ],
+   "biotipi": [
+    "matura",
+    "macchie",
+    "reattiva"
+   ],
+   "termini": [
+    "retinoidi",
+    "inci"
+   ],
+   "approfondisce": [
+    "retinoidi"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "purging-retinolo-quanto-dura",
+   "titolo": "Purging da retinolo: quanto dura e come capire se è irritazione",
+   "sommario": "Più brufoli dopo il retinolo? Gli studi non hanno trovato lo «sfogo» di cui si parla online. Come distinguerlo dall'irritazione e quando fermarsi.",
+   "tipo": "approfondimento",
+   "testo": "Una durata certa non c'è, perché negli studi sui retinoidi per l'acne lo «sfogo» non si vede: nella prima settimana i brufoli aumentano in poche persone, tante quante con una crema senza attivo. Se la pelle brucia, tira e si squama, è più probabile che sia irritata.\n\n## Che cosa hanno misurato\n\nNel 2012 un gruppo di ricercatori ha riletto i dati di 1.798 persone con acne, trattate con gel all'adapalene o con prodotti di controllo. Dopo una settimana, chi aveva almeno il 20% di brufoli infiammati in più era fra il 4 e il 12% con il retinoide e fra il 7 e il 9% con il gel senza attivo. La differenza non era significativa [1].\n\nGli stessi autori citano una revisione di 17 studi, anche questa senza un aumento nelle prime due settimane [1].\n\nDue cose da sapere prima di fidarsi: lo studio era pagato dall'azienda che produce l'adapalene, e l'adapalene è un farmaco. Sul retinolo dei cosmetici non abbiamo trovato una misura simile.\n\n## Allora perché la pelle peggiora?\n\nLa reazione ben documentata è l'irritazione. Prurito, bruciore, rossore e pelle che si stacca compaiono di solito nelle prime settimane [2]. C'è poi l'acne che va avanti per conto suo: ha giorni buoni e giorni cattivi, e un brufolo spuntato dopo il primo uso non dimostra che sia colpa del siero.\n\n## Che cosa fare\n\n- **Se la pelle brucia o si squama:** usa il prodotto meno spesso. Diradare, o passare a un retinoide meno irritante, è il consiglio che danno anche le revisioni [2].\n- **Se il bruciore è forte o la pelle si gonfia:** smetti.\n- **Se hai solo qualche brufolo in più:** non aggiungere altri attivi per rimediare. Tieni la routine semplice e segna sul calendario quando hai iniziato.\n\nIl calendario graduale delle prime settimane è in [Retinolo: come iniziare](/rivista/retinolo-come-iniziare).\n\n## Per chi è, e per chi no\n\nQuesto ragionamento vale per chi ha qualche brufolo e ha cominciato da poco un retinoide cosmetico. Non vale se hai noduli dolorosi, se il medico ti ha prescritto una cura (chiedi a lui prima di cambiarla), se sei incinta o se la reazione è comparsa sulle palpebre.\n\n## Quando andare dal medico\n\n- I brufoli sono profondi, dolorosi o lasciano segni.\n- Il peggioramento continua anche se hai diradato o smesso.\n- Compaiono gonfiore, vescicole o prurito forte: può essere un'allergia da contatto, e va vista.\n\n> **Che cosa non sappiamo ancora**\n>\n> Online si leggono durate precise, come «quattro settimane» o «sei settimane»: non abbiamo trovato uno studio che le dimostri. Le medie degli studi possono anche nascondere la singola persona che peggiora davvero, e lo scrivono gli stessi autori [1].\n\n## Fonti\n\n1. Leyden e altri, *Effects of Topical Retinoid Therapy on Acne Lesions*, Cutis 2012;90:46-50, [testo completo](https://cdn.mdedge.com/files/s3fs-public/Document/September-2017/090010046.pdf). Finanziato da Galderma.\n2. *Retinoids in the treatment of skin aging*, 2006, [PMC2699641](https://pmc.ncbi.nlm.nih.gov/articles/PMC2699641/).\n",
+   "immagine": {
+    "file": "rivista-purging-mento",
+    "autore": "Polina Tankilevitch",
+    "pagina": "https://www.pexels.com/photo/a-woman-popping-a-pimple-5588005/",
+    "alt": "Una giovane donna con qualche brufolo si tocca il mento con due dita e guarda in camera"
+   },
+   "prodotti": [],
+   "biotipi": [
+    "imperfezioni",
+    "acneica"
+   ],
+   "termini": [
+    "retinoidi",
+    "acne"
+   ],
+   "approfondisce": [],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "cicatrici-acne-crema",
+   "titolo": "Cicatrici da acne: quando una crema può bastare e quando serve il medico",
+   "sommario": "Un segno piatto e una cicatrice scavata si trattano in modo diverso. Che cosa può fare una crema, e perché prima si ferma l'acne.",
+   "tipo": "guida",
+   "testo": "Se il segno è piatto e colorato, una crema può aiutare. Se la pelle è scavata o in rilievo, da sola di solito non basta: serve una visita per capire che tipo di cicatrice è.\n\n## Prima guarda se è piatta\n\nMettiti con la luce di lato e passa un dito. Un segno liscio, rosso o marrone, è un cambio di colore: per quelli scuri c'è la guida alle [macchie sul viso](/rivista/macchie-scure-viso). Se senti un avvallamento o un rilievo, è cambiata la forma della pelle.\n\nLe cicatrici in rilievo si formano quando la pelle produce troppo collagene; quelle scavate chiedono il contrario, cioè di stimolarlo. Per questo si trattano in modo diverso [1].\n\n## Prima l'acne, poi la cicatrice\n\nL'American Academy of Dermatology mette al primo posto la cura dei brufoli attivi: riduce l'infiammazione e previene cicatrici nuove. Il trattamento delle cicatrici di solito comincia quando l'acne è sotto controllo [1].\n\n## Che cosa può fare un prodotto sulla pelle\n\nSecondo la stessa associazione, un retinoide o l'acido salicilico possono rendere meno visibili le cicatrici lievi [1].\n\nLa prova migliore che abbiamo letto riguarda un farmaco, il trifarotene. In 121 persone con acne e cicatrici, metà viso è stata trattata con il farmaco e metà con la stessa crema senza attivo. Dopo 24 settimane le cicatrici scavate erano calate del 55% da una parte e del 30% dall'altra [2].\n\nQuel 30% conta: una parte del miglioramento c'è stata anche senza farmaco. Lo studio era pagato dall'azienda che lo produce, e non dice che un cosmetico al retinolo faccia lo stesso.\n\n## Che cosa fa il medico\n\nPer le cicatrici scavate esistono peeling, laser, microneedling, radiofrequenza, filler e piccola chirurgia, spesso combinati. Per quelle in rilievo si usano altre strade, come le infiltrazioni di cortisone [1]. La scelta dipende dal tipo di cicatrice e dalla tua pelle.\n\n## Per chi è, e per chi no\n\nUn prodotto ha senso se le cicatrici sono lievi, l'acne è ferma e accetti di aspettare mesi. In gravidanza i retinoidi [si sospendono](/rivista/retinolo-in-gravidanza). Se hai ancora brufoli infiammati, la crema per cicatrici è il passo sbagliato: prima si cura l'acne.\n\n## Quando andare dal medico\n\n- I brufoli stanno lasciando segni adesso: prima si interviene, meno cicatrici nuove si formano.\n- La cicatrice cresce, prude o fa male.\n- Hai preso farmaci per l'acne negli ultimi due anni: dillo prima di qualsiasi trattamento, perché con alcuni può dare effetti indesiderati [1].\n\n> **Che cosa non sappiamo ancora**\n>\n> Non abbiamo trovato studi fatti bene sui cosmetici per le cicatrici scavate. Non sappiamo quanto del risultato visto col farmaco duri dopo averlo smesso: lo studio si ferma a 24 settimane.\n\n## Fonti\n\n1. American Academy of Dermatology, [Acne scars: Consultation and treatment](https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment).\n2. *Trifarotene Reduces Risk for Atrophic Acne Scars*, Dermatology and Therapy 2023, [PMC10689318](https://pmc.ncbi.nlm.nih.gov/articles/PMC10689318/). Finanziato da Galderma.\n",
+   "immagine": {
+    "file": "rivista-cicatrici-acne-profilo",
+    "autore": "Towfiqu barbhuiya",
+    "pagina": "https://www.pexels.com/photo/a-man-with-pimples-on-his-cheek-8589763/",
+    "alt": "La guancia di un uomo di profilo, con brufoli e segni di acne in luce radente"
+   },
+   "prodotti": [],
+   "biotipi": [
+    "acneica",
+    "imperfezioni"
+   ],
+   "termini": [
+    "acne",
+    "retinoidi",
+    "macchie"
+   ],
+   "approfondisce": [
+    "acne"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "occhiaie-crema-funziona",
+   "titolo": "Occhiaie: quando una crema può aiutare e quando no",
+   "sommario": "Marroni, bluastre o d'ombra: le occhiaie non sono tutte uguali. Come distinguerle allo specchio e che cosa può fare una crema.",
+   "tipo": "guida",
+   "testo": "Dipende da che cosa le fa sembrare scure. Una crema può provare ad attenuare il colore marrone. Se è l'ombra di un avvallamento, non può riempirlo.\n\n## I tipi\n\nUna classificazione usata dai medici ne distingue quattro [1]:\n\n- **marroni**, per il pigmento;\n- **blu, rosa o violacee**, per i vasi sotto una pelle sottile;\n- **d'ombra**, per la forma: avvallamento, borse, pelle meno tesa;\n- **miste**, quando le cause sono due o tre insieme.\n\nPesano anche la famiglia, una dermatite passata, il gonfiore e il sole, che può peggiorarle. Sul poco sonno e lo stress il sospetto c'è, la prova no [1].\n\n## La prova allo specchio\n\nCon luce frontale, tendi piano con un dito la pelle sotto l'occhio [1]:\n\n- se il colore resta uguale, è probabile che ci sia pigmento;\n- se si attenua, c'entra l'ombra;\n- se la zona scura si allarga senza schiarire, si vedono i vasi.\n\nÈ un'indicazione per capire da dove partire. Le forme miste confondono, e la risposta la dà una visita.\n\n## Che cosa può fare un attivo\n\nLe prove sono poche. In uno studio, una lozione con vitamina C al 10%, usata per sei mesi, ha reso la zona un po' più chiara. Il pigmento però non era cambiato in modo significativo: secondo gli autori la pelle, più spessa, copriva meglio i vasi [1]. Per altri schiarenti, come l'acido azelaico, la revisione ragiona a partire da altre macchie del viso.\n\nDiffida delle percentuali in etichetta. Uno studio del 2025 riporta quasi il 48% di pigmento in meno in sei settimane con un siero, ma non c'era un gruppo di confronto e l'autrice dirige l'azienda che lo vende [2].\n\nSulla vitamina K ossido c'è un parere europeo sfavorevole: [qui i dettagli](/rivista/contorno-occhi-vitamina-k-macchie-brufoli).\n\n## Per chi è, e per chi no\n\nProvare un cosmetico ha senso se il colore è marrone e la pelle è sana. Se le tue occhiaie sono soprattutto ombra, è onesto aspettarsi poco. Se le palpebre prudono o si squamano, non aggiungere attivi: prima va capito perché.\n\n## Quando andare dal medico\n\n- Sono comparse da poco, da un lato solo, o insieme a gonfiore, dolore o disturbi della vista.\n- C'è prurito o desquamazione.\n- Hai iniziato un farmaco o un collirio: alcuni, come il bimatoprost, possono scurire la zona [1].\n- Pensi a filler o laser. Alcune persone, dopo l'acido ialuronico, hanno visto la zona più scura [1]: i rischi vanno discussi prima.\n\n> **Che cosa non sappiamo ancora**\n>\n> La revisione che abbiamo letto non riporta studi controllati grandi sulle occhiaie, e molte indicazioni vengono dal melasma, che è un'altra cosa. Non sappiamo quale crema funzioni meglio per ciascun tipo.\n\n## Fonti\n\n1. Sarkar e altri, *Periorbital Hyperpigmentation: A Comprehensive Review*, J Clin Aesthet Dermatol 2016, [PMC4756872](https://pmc.ncbi.nlm.nih.gov/articles/PMC4756872/).\n2. *Clinical Efficacy of a Novel Topical Formulation on Periorbital Dark Circles*, J Cosmet Dermatol 2025, [PMC12235579](https://pmc.ncbi.nlm.nih.gov/articles/PMC12235579/).\n",
+   "immagine": {
+    "file": "rivista-occhiaie-specchio",
+    "autore": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/a-woman-with-manicured-nails-applying-a-cream-on-her-face-7321278/",
+    "alt": "Una donna in accappatoio si guarda allo specchio e si tocca la pelle sotto gli occhi"
+   },
+   "prodotti": [],
+   "biotipi": [
+    "matura",
+    "macchie"
+   ],
+   "termini": [
+    "macchie",
+    "melasma",
+    "spf"
+   ],
+   "approfondisce": [],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "creme-antirughe-funzionano",
+   "titolo": "Le creme antirughe funzionano davvero? Che cosa può fare un attivo e che cosa no",
+   "sommario": "Sulle rughe sottili alcuni attivi hanno prove, il retinolo più degli altri. Che cosa aspettarsi, in quanto tempo e quando una crema non basta.",
+   "tipo": "approfondimento",
+   "testo": "Alcune sì, ma poco e piano: sulle rughe sottili il retinolo ha prove migliori degli altri attivi cosmetici confrontati. Su quelle profonde i risultati sono molto più incerti.\n\n## Attivo per attivo\n\nUna meta-analisi del 2025 ha confrontato gli attivi usati da soli contro il fotoinvecchiamento, cioè i segni lasciati dal sole: 23 studi, 3.905 persone [1].\n\n| Attivo | Rughe sottili | Altro |\n|---|---|---|\n| Retinolo (cosmetico) | meglio del placebo | meglio anche sulla ruvidità |\n| Acido glicolico (cosmetico) | differenza non dimostrata | pelle meno ruvida |\n| Bakuchiol (cosmetico) | differenza non dimostrata | pochi dati |\n| Tretinoina (farmaco) | meglio del placebo | meglio anche sulle macchie |\n\nSulle rughe profonde, nel confronto diretto col placebo, l'unico risultato solido è di un farmaco, il tazarotene. Il retinolo dà un segnale favorevole solo quando si aggiungono i confronti indiretti [1].\n\nI peptidi non erano in questo confronto: ne parliamo [a parte](/rivista/peptidi-viso).\n\n## Quanto ci vuole\n\nGli studi duravano in media 8 settimane, da 4 a 36 [1]. Per la tretinoina i miglioramenti significativi arrivano dopo circa quattro mesi [2]. Se cambi crema ogni tre settimane, non puoi sapere se funzionava.\n\n## E la protezione solare?\n\nServe, con un compito diverso. Limita i nuovi danni, ma non fa tornare indietro quelli che ci sono [1].\n\n## Per chi è, e per chi no\n\nUn attivo ha senso se hai rughe sottili o pelle ruvida e puoi usarlo con costanza. Con una pelle che brucia o si squama, prima si calma quella. In gravidanza i retinoidi [si sospendono](/rivista/retinolo-in-gravidanza). Se ti dà fastidio un solco profondo o una perdita di volume, una crema ti deluderà: è una domanda da fare a un medico.\n\nPer scegliere fra le forme di vitamina A c'è [Retinolo, retinale o tretinoina](/rivista/retinolo-retinale-tretinoina).\n\n## Quando andare dal medico\n\n- Vuoi un risultato che una crema non dà, e vuoi capire quali trattamenti esistono e con quali rischi.\n- Una macchia o una zona ruvida cambia forma o colore, sanguina o non guarisce: va vista subito, prima di pensare alle rughe.\n\n> **Che cosa non sappiamo ancora**\n>\n> La meta-analisi non distingue le concentrazioni, quindi non dice quale percentuale scegliere. Più di nove partecipanti su dieci erano donne e la maggior parte degli studi era su persone bianche. Per molti attivi venduti come antirughe mancano studi fatti bene sull'attivo da solo.\n\n## Fonti\n\n1. Lin e altri, *Comparative efficacy of topical interventions for facial photoaging*, Scientific Reports 2025, [PMC12289910](https://pmc.ncbi.nlm.nih.gov/articles/PMC12289910/). Fra gli autori c'è chi lavora in un istituto di ricerca aziendale.\n2. *Topical tretinoin for treating photoaging*, 2022, [PMC9112391](https://pmc.ncbi.nlm.nih.gov/articles/PMC9112391/).\n",
+   "immagine": {
+    "file": "rivista-antirughe-collo-specchio",
+    "autore": "Ron Lach",
+    "pagina": "https://www.pexels.com/photo/portrait-of-elderly-blond-haired-woman-10222448/",
+    "alt": "Una donna matura con le rughe visibili si passa le mani sul collo, in bagno"
+   },
+   "prodotti": [],
+   "biotipi": [
+    "matura",
+    "menopausa"
+   ],
+   "termini": [
+    "retinoidi",
+    "aha-pha",
+    "bakuchiol",
+    "peptidi",
+    "spf",
+    "macchie"
+   ],
+   "approfondisce": [],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "dopo-peeling-viso-cosa-mettere",
+   "titolo": "Dopo un peeling dal medico: che cosa mettere sul viso e quando riprendere gli attivi",
+   "sommario": "Dopo un peeling servono una crema semplice e protezione dal sole. Gli attivi si riprendono quando lo dice il medico: tempi e segnali da conoscere.",
+   "tipo": "guida",
+   "testo": "Metti la crema che ti ha indicato il medico finché la pelle è guarita, poi protezione solare ogni giorno. Retinolo e acidi restano fermi finché chi ti ha fatto il peeling non ti dice di riprendere.\n\n## Quanto ci vuole a guarire\n\nDipende dalla profondità. Questi sono i tempi indicati dall'American Academy of Dermatology [1]:\n\n| Peeling | Guarigione | Che cosa si usa |\n|---|---|---|\n| Superficiale | 1-7 giorni | lozione o crema, poi solare ogni giorno |\n| Medio | 7-14 giorni | impacchi, unguento, poi crema; niente sole fino alla guarigione |\n| Profondo | 14-21 giorni | medicazioni seguite dal medico; niente sole per 3-6 mesi |\n\nLe istruzioni che hai ricevuto in studio vengono prima di questa tabella.\n\n## Che cosa fare a casa\n\n- Tieni la pelle idratata come ti hanno detto: se si secca e si spacca, può restare una cicatrice [1].\n- Non grattare e non staccare pellicine e croste: aumenta il rischio di infezione e di cicatrici [1].\n- Aspetta che la pelle sia guarita prima di truccarti, se il medico non dice altro.\n- Niente lampade abbronzanti [1].\n- Non provare prodotti nuovi in questo periodo [2].\n\n## Retinolo e acidi: quando si riprende\n\nNon abbiamo trovato un numero di giorni valido per tutti. Una revisione indica la tretinoina usata subito prima o subito dopo il peeling fra le cause di un rossore che non passa [2]. Allo stesso tempo, prima di alcuni peeling è il medico a prescrivere un retinoide per preparare la pelle [1]. Quindi non decidere da solo né di smettere né di ricominciare. Quando hai il via libera, riprendi un attivo per volta.\n\n## Per chi vale, e per chi no\n\nVale per chi ha fatto il peeling da un medico. Se hai usato a casa un prodotto comprato online e la pelle brucia, questa pagina non basta: contatta un medico. Nel 2024 l'autorità americana dei farmaci ha avvertito che i peeling ad alta concentrazione usati senza un professionista possono dare ustioni gravi, infezioni e cicatrici [3].\n\n## Quando richiamare il medico\n\n- Il rossore dura più del previsto. Di solito passa in 3-5 giorni dopo un peeling superficiale, in 15-30 dopo uno medio, in 60-90 dopo uno profondo [2].\n- Compaiono all'improvviso piccole lesioni raggruppate e dolorose: può essere herpes, e si cura prima possibile [2].\n- La pelle brucia, prude o si gonfia [1], oppure ci sono pus, croste che si allargano o febbre.\n- Vedi scurirsi la zona trattata.\n\nSe hai già avuto l'herpes sul viso, dillo prima del peeling.\n\n> **Che cosa non sappiamo ancora**\n>\n> Sul giorno giusto per riprendere retinolo e acidi non abbiamo trovato studi che confrontino tempi diversi. Le indicazioni che girano sono esperienza di chi fa i peeling, non misure.\n\n## Fonti\n\n1. American Academy of Dermatology, [Chemical peels: FAQs](https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs) e [Acne scars: Consultation and treatment](https://www.aad.org/public/diseases/acne/derm-treat/scars/treatment).\n2. Revisione sulle complicanze dei peeling, J Cutan Aesthet Surg, [PMC3560165](https://pmc.ncbi.nlm.nih.gov/articles/PMC3560165/).\n3. FDA, [avviso del 30/7/2024 sui peeling senza professionista](https://www.fda.gov/drugs/drug-alerts-and-statements/fda-warns-against-purchasing-or-using-chemical-peel-skin-products-without-professional-supervision).\n",
+   "immagine": {
+    "file": "rivista-dopo-peeling-guanti",
+    "autore": "Gustavo Fring",
+    "pagina": "https://www.pexels.com/photo/woman-getting-a-facial-treatment-7446671/",
+    "alt": "Mani con i guanti tamponano con una garza il viso di una donna sdraiata a occhi chiusi, in uno studio"
+   },
+   "prodotti": [],
+   "biotipi": [
+    "macchie",
+    "matura"
+   ],
+   "termini": [
+    "esfolianti",
+    "aha-pha",
+    "retinoidi",
+    "spf"
+   ],
+   "approfondisce": [],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "cheratosi-pilare-come-trattarla",
+   "titolo": "Cheratosi pilare: va via? Come trattare i puntini ruvidi su braccia e gambe",
+   "sommario": "I puntini ruvidi su braccia e cosce non si curano, ma si possono levigare. Quali attivi hanno prove, come usarli e quando smettere.",
+   "tipo": "guida",
+   "testo": "Non c'è una cura che la tolga per sempre, ma la pelle si può rendere più liscia con creme a base di urea, acido lattico o acido salicilico. In molte persone si attenua da sola negli anni, e trattarla non è obbligatorio.\n\n## Che cos'è\n\nSono piccoli tappi di cheratina, la proteina dello strato esterno della pelle, che chiudono lo sbocco dei peli. Si vede soprattutto sui lati delle braccia, su cosce e glutei; nei bambini anche sul viso. D'inverno di solito si nota di più. È frequente, spesso c'è qualcun altro in famiglia che ce l'ha, e il problema è soprattutto estetico [1].\n\n## Quali attivi, e con quali prove\n\n- **Acido lattico.** In uno studio del 2015 il 10%, due volte al giorno per tre mesi, ha migliorato la ruvidità; i primi effetti si vedevano dopo quattro settimane [2].\n- **Urea.** Fino al 10% soprattutto idrata, sopra comincia a sciogliere la cheratina. Nella pratica si usano creme dal 10 al 30% [2].\n- **Acido salicilico.** È stato provato al 6% la sera, in uno studio senza gruppo di confronto [2].\n\nTroppo acido, o usato troppo a lungo, può irritare e rovinare la barriera della pelle [2].\n\n## Come si usa\n\nL'American Academy of Dermatology consiglia di stendere la crema dopo ogni doccia, entro cinque minuti, sulla pelle ancora umida. Se la pelle si secca o si irrita, si sospende per qualche giorno. Se dopo 4-6 settimane non cambia niente, conviene parlarne col medico. Quando migliora serve un mantenimento, per esempio due volte a settimana, perché smettendo i puntini tornano [3].\n\nUn esempio dal catalogo: la [SA Crema Levigante di CeraVe](/catalogo/creme/crema-sa-levigante-secca-ruvida) ha nell'INCI *Urea* al secondo posto, poi *Salicylic Acid* e *Lactic Acid*. La marca dichiara l'urea al 10%; degli altri due la percentuale non la sappiamo. Le altre concentrazioni sono nella [guida all'urea](/rivista/crema-urea-percentuale).\n\n## Per chi è, e per chi no\n\nHa senso se i puntini ti danno fastidio e la pelle è integra. Non mettere acidi su pelle graffiata o arrossata. Nei bambini piccoli le creme acide vanno evitate, perché bruciano [1]. In gravidanza l'acido salicilico non va steso su superfici grandi o a lungo [4]: chiedi prima.\n\n## Quando andare dal medico\n\n- I puntini diventano pustole, fanno male o prudono molto.\n- La pelle si assottiglia, lascia cicatrici o perde i peli.\n- Il rossore del viso è forte: può essere una variante, o un'altra cosa.\n\n> **Che cosa non sappiamo ancora**\n>\n> Gli studi sono pochi, piccoli e brevi, e misurano cose diverse. Mancano confronti diretti fra urea, acido lattico e acido salicilico. Con l'acido glicolico ad alta concentrazione, dopo cinque anni non c'era più differenza rispetto all'inizio [2].\n\n## Fonti\n\n1. [Manuale MSD, Cheratosi pilare](https://www.msdmanuals.com/it/professionale/disturbi-dermatologici/disturbi-della-cheratinizzazione/cheratosi-pilare), edizione professionisti.\n2. *The Effectiveness of Topical Keratolytics in Treating Keratosis Pilaris*, Cureus 2025, [PMC12860576](https://pmc.ncbi.nlm.nih.gov/articles/PMC12860576/).\n3. American Academy of Dermatology, [Keratosis pilaris: Diagnosis and treatment](https://www.aad.org/public/diseases/a-z/keratosis-pilaris-treatment).\n4. Ly e altri, 2023, [PMC9823189](https://pmc.ncbi.nlm.nih.gov/articles/PMC9823189/).\n",
+   "immagine": {
+    "file": "rivista-cheratosi-braccio-crema",
+    "autore": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/arm-with-white-cream-7281624/",
+    "alt": "Un dito stende una striscia di crema bianca su un braccio nudo"
+   },
+   "prodotti": [
+    "lk-146965"
+   ],
+   "biotipi": [
+    "secca",
+    "atopica"
+   ],
+   "termini": [
+    "cheratosi-pilare",
+    "urea",
+    "salicilico",
+    "aha-pha",
+    "esfolianti"
+   ],
+   "approfondisce": [
+    "cheratosi-pilare"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "collagene-da-bere-funziona",
+   "titolo": "Collagene da bere: funziona per la pelle?",
+   "sommario": "Gli studi vedono un piccolo effetto su idratazione ed elasticità, non una prova solida sulle rughe. Che cosa dicono i dati e l'autorità europea.",
+   "tipo": "approfondimento",
+   "testo": "Forse un po' su idratazione ed elasticità, misurate con gli strumenti; sulle rughe le prove oggi non bastano. L'autorità europea per la sicurezza alimentare, nel parere del 2013 che abbiamo letto, non ha riconosciuto il beneficio per la pelle.\n\n## Che cosa dicono gli studi\n\nDue meta-analisi hanno messo insieme gli studi in cui una parte delle persone prendeva collagene idrolizzato e una parte un placebo.\n\n- **2023**, 26 studi e 1.721 persone, da 2 a 12 settimane: idratazione ed elasticità migliorano, in modo più chiaro dopo otto settimane [1].\n- **2026**, 35 studi e 2.534 persone: conferma idratazione ed elasticità, quest'ultima da dodici settimane in su. Su rughe, ruvidità e densità della pelle il miglioramento apparente dipendeva da pochi studi con risultati estremi [2].\n\nUn cambiamento misurato da uno strumento può non vedersi allo specchio.\n\n## Che cosa dice l'Europa\n\nNel 2013 l'EFSA ha valutato un collagene di marca. Uno dei due studi sulle persone non mostrava differenze né sull'idratazione né sulla perdita d'acqua della pelle; l'altro misurava le rughe, che per l'EFSA non sono una funzione della pelle. Conclusione: il legame di causa ed effetto non è dimostrato [3].\n\nNell'elenco europeo del 2012 delle indicazioni ammesse, la parola collagene compare per la vitamina C, che «contribuisce alla normale formazione del collagene per la normale funzione della pelle» [4]. È un'indicazione sulla vitamina C, non sul collagene che bevi.\n\n## Per chi può avere senso, e per chi no\n\nSe vuoi provarlo, datti un tempo: almeno dodici settimane, senza cambiare nel frattempo il resto della routine, altrimenti non saprai che cosa ha funzionato. Non ha senso se ti aspetti che riempia le rughe. Controlla l'origine in etichetta, perché spesso viene da pesce, bovini o maiale: conta se hai allergie o scelte alimentari precise. Un integratore non sostituisce una dieta varia.\n\n## Quando chiedere al medico\n\n- Sei incinta o allatti.\n- Hai una malattia cronica o segui una dieta decisa dal medico.\n- Prendi farmaci, o hai avuto reazioni allergiche a pesce o altri alimenti.\n- La pelle è cambiata in fretta: prima si cerca il motivo.\n\n> **Che cosa non sappiamo ancora**\n>\n> I prodotti studiati sono molto diversi per origine e quantità, e gli studi sono brevi. Molti sono pagati da chi vende collagene: secondo gli autori della meta-analisi del 2026 questo non cambia il quadro, ma gli studi indipendenti che citano a confronto sono solo due [2]. Non sappiamo se l'effetto resti dopo aver smesso.\n\n## Fonti\n\n1. *Effects of Oral Collagen for Skin Anti-Aging*, Nutrients 2023, [PMC10180699](https://pmc.ncbi.nlm.nih.gov/articles/PMC10180699/).\n2. *Oral Collagen Peptides and Skin Rejuvenation*, J Cosmet Dermatol 2026, [PMC13370842](https://pmc.ncbi.nlm.nih.gov/articles/PMC13370842/).\n3. EFSA, parere su VeriSol®P, EFSA Journal 2013;11(6):3257, [testo](https://www.e-lactancia.org/media/papers/Colllagen-EFSA2013.pdf).\n4. [Regolamento (UE) 432/2012](https://eur-lex.europa.eu/eli/reg/2012/432/oj), testo del 2012.\n",
+   "immagine": {
+    "file": "rivista-collagene-polvere-bicchiere",
+    "autore": "Towfiqu barbhuiya",
+    "pagina": "https://www.pexels.com/photo/pouring-of-white-sugar-from-spoon-in-a-clear-drinking-glass-with-water-13466248/",
+    "alt": "Un cucchiaino di polvere bianca che cade in un bicchiere d'acqua, su fondo azzurro"
+   },
+   "prodotti": [],
+   "biotipi": [
+    "tono-collagene",
+    "matura"
+   ],
+   "termini": [
+    "collagene"
+   ],
+   "approfondisce": [
+    "collagene"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
+   "slug": "skincare-12-anni",
+   "titolo": "Skincare a 10, 11, 12 anni: che cosa serve e quali attivi lasciare stare",
+   "sommario": "Per una ragazzina bastano detergente delicato, crema leggera e solare. Perché evitare retinolo e acidi, e quando i brufoli vanno visti.",
+   "tipo": "guida",
+   "testo": "Bastano un detergente delicato, una crema leggera se la pelle è secca e la protezione solare. Retinolo, acidi esfolianti e vitamina C a questa età non servono, a meno che li indichi un medico per l'acne.\n\n## Perché gli attivi da adulti no\n\nSono pensati per rughe, macchie e perdita di collagene, che a dieci o dodici anni non ci sono. L'American Academy of Pediatrics ricorda che la pelle dei ragazzi è più sottile e si irrita più facilmente. Usati troppo presto, questi prodotti possono dare rossore, desquamazione e allergie che restano nel tempo [1].\n\nI video non aiutano a scegliere. La stessa associazione cita uno studio su 100 video di skincare seguiti dai più giovani: comparivano oltre 250 prodotti, molti con attivi forti come retinolo e acido glicolico [1].\n\n## La routine\n\n- **Mattina:** protezione solare ad ampio spettro, SPF 30 o più [1, 2].\n- **Sera:** detergente delicato senza profumo, poi una crema leggera. Glicerina, ceramidi, acido ialuronico e pantenolo vanno bene [1].\n\nSe la pelle è secca o sensibile, lavare il viso una volta al giorno, la sera, può bastare [2]. I prodotti nuovi si aggiungono uno alla volta, così se qualcosa irrita si sa che cosa è stato [2].\n\n## Come leggere l'etichetta con lei\n\nCerca insieme questi nomi e rimetti il prodotto sullo scaffale se li trovi: *Retinol*, *Retinal*, *Glycolic Acid*, *Lactic Acid*, *Salicylic Acid*, *Ascorbic Acid*. Un acido in fondo alla lista può servire solo a regolare la formula: nel dubbio chiedi al farmacista.\n\nSe una crema pizzica o brucia, non «sta funzionando»: è un segnale di irritazione, e si smette [1].\n\n## Per chi vale, e per chi no\n\nVale per una pelle sana, senza disturbi. Con dermatite, allergie o una cura in corso, la routine la decide il pediatra o il dermatologo. Con la pubertà il sebo aumenta e possono comparire i brufoli: allora qualche attivo, come l'acido salicilico, può avere un posto [2]. A dodici anni conviene farsi guidare.\n\n## Quando andare dal medico\n\n- I brufoli lasciano segni scuri o cicatrici, oppure non migliorano dopo qualche mese [2].\n- Una reazione non passa dopo aver smesso il prodotto, o coinvolge le palpebre.\n- Tua figlia o tuo figlio sta male per il proprio aspetto, o la routine occupa troppo spazio nella giornata. Parlane col pediatra: qui la crema c'entra poco.\n\n> **Che cosa non sappiamo ancora**\n>\n> Non abbiamo trovato studi che seguano negli anni i ragazzi che usano attivi da adulti. Sappiamo che possono irritare; non sappiamo quanti avranno conseguenze durature. Le raccomandazioni che citiamo sono il parere di società mediche americane, e una linea guida italiana non l'abbiamo trovata.\n\n## Fonti\n\n1. American Academy of Pediatrics, HealthyChildren, [Viral Skin Care Trends for Tweens and Teens](https://healthychildren.org/English/ages-stages/teen/Pages/trendy-skin-care-for-tweens-and-teens-is-it-safe.aspx).\n2. American Academy of Dermatology, [A dermatologist's guide to skincare from growing up to glowing up](https://www.aad.org/news/dermatologist-guide-skincare), 28/10/2025.\n",
+   "immagine": {
+    "file": "rivista-scuola-zaino-felpa",
+    "autore": "Mary Taylor",
+    "pagina": "https://www.pexels.com/photo/crop-little-girl-with-backpack-near-bench-5896444/",
+    "alt": "Una ragazzina con felpa verde e zaino accanto a una panchina, il viso fuori dall'inquadratura"
+   },
+   "prodotti": [],
+   "biotipi": [],
+   "termini": [
+    "retinoidi",
+    "esfolianti",
+    "spf",
+    "acne"
+   ],
+   "approfondisce": [],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-25"
+  },
+  {
    "slug": "rosacea-rossori-viso-cosa-usare",
    "titolo": "Rossori sul viso e rosacea: cosa fare ogni giorno e quali prodotti scegliere",
    "sommario": "Il rossore sul viso non si cura con una crema, ma la cura di base conta: detergente delicato, crema che ripara la barriera, solare ogni mattina. Cosa dicono i medici, cosa scatena le vampate secondo 1.066 pazienti e quali prodotti del catalogo scegliere.",
