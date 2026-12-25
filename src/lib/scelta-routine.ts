@@ -4,43 +4,29 @@
 // economica. in questo modo tracciamo anche quali prodotti la gente preferisce skippare, ovviamente puoi anche andare
 // indietro»).
 //
-// Le regole, una per concetto:
-// - «un altro simile»: fra i candidati del passo (motore.ts, `candidati`), quelli della stessa fascia di prezzo del
-//   consigliato (tier), con la compatibilità fino a 15 punti sotto il consigliato e mai sotto 50 (come l'alternativa del
-//   motore), con la foto, mai lo
-//   stesso prodotto sotto un altro nome;
-// - l'alternativa che costa meno si ricalcola sul nuovo consigliato con le regole del motore: almeno un quinto in meno,
-//   prima una simile davvero (simili.ts), se no dello stesso passaggio, zona e forma, compatibilità non sotto 50;
+// Le regole, una per concetto (25/12/2026: sono quelle del motore, in motore-scelta.ts, così il test e la scelta a mano dicono
+// la stessa cosa):
+// - «un altro simile»: fra i candidati del passo (motore.ts, `candidati`), quelli che fanno lo stesso lavoro per la stessa
+//   pelle, con la foto, dal 40% in meno alla metà in più del prezzo del consigliato, mai lo stesso prodotto sotto un altro nome;
+// - l'alternativa che costa meno si ricalcola sul nuovo consigliato: stesso lavoro, almeno un quarto in meno, mai una copia;
 // - la persona sceglie per ogni passo: il consigliato, quello che costa meno, oppure toglie il passo.
 import type { PassaggioScelto, Scelto } from './motore';
-import { simili, menoCaro, zonaDi, formaDi, stessoProdotto } from './simili';
+import { alternative, altriSimili, type Voto } from './motore-scelta';
 
 export type Verso = 'consigliato' | 'economico';
 export type SceltaPasso = { chiave: string; ps: PassaggioScelto; top: Scelto; alt: Scelto | null; verso: Verso; tolto: boolean; storia: string[]; saltati: string[] };
 
-const stessa = (a: Scelto, b: Scelto) => a.prodotto.id === b.prodotto.id || stessoProdotto(a.prodotto, b.prodotto);
+const voto = (s: Scelto): Voto => ({ x: s.prodotto, c: s.compat });
+const scelti = (ps: PassaggioScelto, voti: Voto[]) => voti.map((v) => ps.candidati!.find((c) => c.prodotto.id === v.x.id)!);
 
 export function riserve(ps: PassaggioScelto): Scelto[] {
-  const tutti = ps.candidati || [];
-  if (!tutti.length) return [];
-  const soglia = Math.max(50, ps.consigliato.compat - 15);   // come l'alternativa del motore
-  const tier = ps.consigliato.prodotto.tier;
-  const visti: Scelto[] = [];
-  for (const c of tutti) {
-    if (c.prodotto.tier !== tier || c.compat < soglia || !c.prodotto.image || stessa(c, ps.consigliato)) continue;
-    if (visti.some((v) => stessa(v, c))) continue;
-    visti.push(c);
-  }
-  return visti;
+  if (!ps.candidati?.length || !ps.regole) return [];
+  return scelti(ps, altriSimili(voto(ps.consigliato), ps.candidati.map(voto), ps.regole));
 }
 
 export function alternativaPer(ps: PassaggioScelto, top: Scelto): Scelto | null {
-  if (!ps.candidati) return ps.alternativa;
-  const candidate = ps.candidati.filter((c) => !stessa(c, top) && menoCaro(c.prodotto, top.prodotto) && c.compat >= Math.max(50, top.compat - 15));
-  const ordine = (u: Scelto, v: Scelto) => v.compat - u.compat || u.prodotto.price - v.prodotto.price;
-  const vicina = (c: Scelto) => !!c.prodotto.scheda && !!top.prodotto.scheda && zonaDi(c.prodotto) === zonaDi(top.prodotto)
-    && formaDi(c.prodotto) === formaDi(top.prodotto) && c.prodotto.scheda.passaggio === top.prodotto.scheda.passaggio;
-  return candidate.filter((c) => simili(top.prodotto, c.prodotto)).sort(ordine)[0] || candidate.filter(vicina).sort(ordine)[0] || null;
+  if (!ps.candidati?.length || !ps.regole || top.prodotto.id === ps.consigliato.prodotto.id) return ps.alternativa;
+  return scelti(ps, alternative(voto(top), ps.candidati.map(voto), ps.regole))[0] || null;
 }
 
 export function iniziale(chiave: string, ps: PassaggioScelto): SceltaPasso {

@@ -2098,7 +2098,10 @@
      ]
     }
    ],
-   "perche": "Gli attivi più forti, come retinoidi e acidi, si usano la sera. È nella tua routine perché li usi già e il tuo obiettivo è brufoli, macchie o segni del tempo."
+   "perche": "Gli attivi più forti, come retinoidi e acidi, si usano la sera. È nella tua routine perché li usi già e il tuo obiettivo è brufoli, macchie o segni del tempo.",
+   "anche": [
+    "sieri"
+   ]
   },
   {
    "id": "cerotti",
@@ -2112,7 +2115,8 @@
      "min": 2
     }
    ],
-   "perche": "Hai indicato brufoli frequenti: il cerotto copre il brufolo, assorbe e ti evita di toccarlo."
+   "perche": "Hai indicato brufoli frequenti: il cerotto copre il brufolo, assorbe e ti evita di toccarlo.",
+   "minimo": 0
   },
   {
    "id": "barba",

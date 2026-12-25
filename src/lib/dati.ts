@@ -43,6 +43,10 @@ export type Opzione = {
   scelte?: Record<string, Valore>;
   limite?: string;
   esclusiva?: boolean;
+  // una frase da leggere nel risultato, sul passaggio a cui serve (25/12/2026): «rimettila ogni due ore» a chi sta all'aperto
+  nota?: { passaggio: string; testo: string };
+  // le risposte di prima che oggi sono questa (25/12/2026): chi ha un test salvato non deve rifarlo
+  era?: string[];
 };
 export type Domanda = {
   id: string;
@@ -69,13 +73,17 @@ export type Percorso = {
 };
 // senza_attivi (13/12/2026, S7): con questo limite i prodotti che contengono uno di questi attivi non si consigliano
 // (con una diagnosi alle ossa niente calcio né vitamina D, senza analisi niente ferro, nemmeno dentro un multivitaminico)
-export type Limite = { id: string; area: Area; titolo: string; testo: string; solo_delicati: boolean; senza_attivi?: string[] };
+// senza_bisogno (25/12/2026): con questo limite i prodotti nati per quel bisogno non si consigliano (un neo che cambia: niente
+// prodotti per le macchie), e se era l'obiettivo scelto si passa al primo bisogno del biotipo
+export type Limite = { id: string; area: Area; titolo: string; testo: string; solo_delicati: boolean; senza_attivi?: string[]; senza_bisogno?: string[] };
 export type Passaggio = {
   id: string;
   area: Area;
   nome: string;
   quando: string;
   categoria: string;
+  // altre categorie in cui cercare (25/12/2026): gli attivi della sera stanno anche fra i sieri
+  anche?: string[];
   con_bisogno?: string;
   senza_bisogno?: string;
   minimo?: number;
