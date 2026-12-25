@@ -15,6 +15,9 @@ export const RITOCCHI = {
   spazi: true,
   /** Le scritte piccole (occhielli, marche) in minuscolo, senza lettere distanziate. */
   scritte: true,
+  /** I quattro test della home nelle due mezzelune (components/blocchi/TestVivi.tsx, test-vivi.css). Scelta 109 del PO, 25/12:
+      dei quattro blocchi provati entra solo questo; apertura, scaffale e tipi di pelle restano com'erano. */
+  test: true,
 };
 export type Ritocco = keyof typeof RITOCCHI;
 

@@ -16,6 +16,8 @@ import { CHI_SIAMO } from '@/lib/dati';
 import { grafo } from '@/lib/jsonld';
 import { STANZE } from '@/lib/salone';
 import SaloneAperte from '@/components/SaloneHome';
+import { acceso } from '@/lib/ritocchi';
+import TestVivi from '@/components/blocchi/TestVivi';
 
 // ⚠️ IL NUMERO VERO DI DOMANDE (7/11/2026, audit di Jarvis): «fino a» contava tutte le domande del percorso, anche quelle
 // che nessuno riceve insieme (la barba solo agli uomini, gravidanza e menopausa solo alle donne). Ora è il massimo che
@@ -139,7 +141,7 @@ export default function Home() {
             <p className="intro">Il completo copre la pelle del viso e la cute in un giro solo. Oppure parti da quello che ti interessa: il viso, la cute e i capelli, o l’integrazione. Puoi salvare i risultati e fare gli altri quando vuoi.</p>
           </div>
           <RisultatiSalvati compatto />
-          <div className="test-griglia test-tre">
+          {acceso('test') ? <TestVivi esce={ESCE} domande={Object.fromEntries(PERCORSI_SCELTA.map((p) => [p.id, massimoDomande(p)]))} /> : <div className="test-griglia test-tre">
             {PERCORSI_SCELTA.map((p, i) => (
               <Link key={p.id} href={`/test?percorso=${p.id}`} className={`test-carta${p.id === 'completo' ? ' test-grande' : ''}`} style={{ ['--tono' as string]: `var(--f${p.id === 'completo' ? 4 : i})` }}>
                 <span className="test-foto"><Foto nome={p.immagine} sizes={p.id === 'completo' ? '(max-width: 760px) 100vw, 55vw' : '(max-width: 760px) 100vw, 33vw'} /></span>
@@ -147,13 +149,13 @@ export default function Home() {
                   <span className="test-dati"><b>{p.minuti} min</b><span>fino a {massimoDomande(p)} domande</span></span>
                   <span className="titolo-3">{p.id === 'viso' ? 'Il test della tua pelle' : p.id === 'completo' ? 'Il test completo: pelle e cute' : p.titolo}</span>
                   {/* solo la prima frase: «Ne esce» sta sotto, e la descrizione lo ripeteva */}
-                  <span className="piccolo">{p.descrizione.split(/\.\s+Ne escon?o?\b/)[0].replace(/\.?$/, '.')}</span>
+                  <span className="piccolo">{p.descrizione.split(/\.\s+Ne esc(?:e|ono)\b/)[0].replace(/\.?$/, '.')}</span>
                   <span className="test-esce"><b>Ne esce</b> {ESCE[p.id] || 'Il tuo biotipo e una routine.'}</span>
                   <span className="test-via">Inizia <span aria-hidden="true">→</span></span>
                 </span>
               </Link>
             ))}
-          </div>
+          </div>}
         </div>
       </section>
 
