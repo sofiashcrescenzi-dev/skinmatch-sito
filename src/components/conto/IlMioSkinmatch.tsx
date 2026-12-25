@@ -3,13 +3,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import { api, data, PAROLE, PROVA, fotoProfilo, iniziali, type Io, type Stato } from '@/lib/conto';
+import { api, data, PROVA, fotoProfilo, iniziali, type Io, type Stato } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { codifica, decodifica } from '@/lib/condividi';
 import { prodottoPerId } from '@/lib/catalogo';
 import { indirizzo } from '@/lib/indirizzo';
 import { leggiSalvati } from '@/lib/salvati';
-import { Pallini, SceltaPallini } from '@/components/conto/Pallini';
+import { leggiDaAgganciare, aggancia } from '@/lib/da-agganciare';
+import ConsensoRisultati from '@/components/conto/ConsensoRisultati';
+import { Pallini } from '@/components/conto/Pallini';
 import { RoutineVista, DaRecensire, biotipoDellIo } from '@/components/conto/AreaRoutine';
 import { ioEsempio } from '@/lib/conto-esempio';
 
@@ -191,7 +193,6 @@ function Entra({ aperto, entrato, esempio }: { aperto: boolean; entrato: (passwo
         <ul className="ms-vantaggi">
           <li><Icona nome="calendario" size={20} /><span><b>La routine salvata</b> mattina e sera, coi prezzi di oggi</span></li>
           <li><Icona nome="aggiorna" size={20} /><span><b>Lo storico dei test</b>: com&apos;era la pelle e com&apos;è adesso</span></li>
-          <li><Icona nome="scala" size={20} /><span><b>Com&apos;è la pelle</b>, una volta a settimana, in un grafico</span></li>
           <li><Icona nome="stella" size={20} /><span><b>Le recensioni</b> dei prodotti che usi, firmate col tuo nome pubblico</span></li>
         </ul>
         {!aperto && <p className="ms-nota"><Icona nome="lucchetto" size={16} /> Il mio Skinmatch è in prova: per ora entra solo chi prova con noi.</p>}
@@ -344,15 +345,16 @@ function Area({ io, ricarica, esempio, vediEsempio }: { io: Io; ricarica: () => 
         </div>
       )}
       <ProfiloTesta io={io} ricarica={ricarica} esempio={!!esempio} esci={esci} vediEsempio={vediEsempio} />
+      {!esempio && <AspettaUnSi io={io} />}
       <nav className="ms-indice" aria-label="Le sezioni di Il mio Skinmatch">
         <a href="#routine">Routine</a><a href="#pelle">Com&apos;è la pelle</a><a href="#da-recensire">Da recensire</a><a href="#recensioni">Recensioni</a>{!esempio && <a href="#discussioni">Discussioni</a>}<a href="#profilo">I miei test</a><a href="#dati">Dati e privacy</a>
       </nav>
       <RoutineVista io={io} ricarica={ricarica} esempio={!!esempio} />
-      <Diario io={io} ricarica={ricarica} />
+      <ComeLaPelle io={io} ricarica={ricarica} esempio={!!esempio} />
       <DaRecensire io={io} ricarica={ricarica} esempio={!!esempio} />
       <MieRecensioni io={io} />
       {!esempio && <LeMieDiscussioni />}
-      <ProfiloPelle io={io} ricarica={ricarica} />
+      <ProfiloPelle io={io} ricarica={ricarica} esempio={!!esempio} />
       {!esempio && <Dati io={io} />}
     </>
   );
@@ -382,7 +384,7 @@ function ProfiloTesta({ io, ricarica, esempio, esci, vediEsempio }: { io: Io; ri
       {bt && <p className="ms-testa-bio">{bt.b.titolo} · <span className="motto">{bt.b.motto}</span></p>}
       <dl className="ms-numeri">
         <div><dt>Prodotti in routine</dt><dd>{prodotti}</dd></div>
-        <div><dt>Settimane nel diario</dt><dd>{io.diario.length}</dd></div>
+        <div><dt>Test salvati</dt><dd>{io.risultati.length}</dd></div>
         <div><dt>Recensioni</dt><dd>{io.recensioni.length}</dd></div>
       </dl>
 
@@ -584,8 +586,39 @@ function Sezione({ id, titolo, sotto, children }: { id: string; titolo: string; 
   );
 }
 
-function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> }) {
+// ⚠️ IL CONSENSO AI TEST SALVATI (24/12/2026, Federico, scelta 98). Chi aveva già dei test nell'account, o ne porta uno appena fatto,
+// lo legge in cima all'area alla prima apertura; la scelta si fa, e si cambia, in un posto solo: I miei test. Finché non sceglie
+// non perde niente: i test restano, e non se ne aggiungono altri.
+function AspettaUnSi({ io }: { io: Io }) {
+  const [nuovo, setNuovo] = useState(false);
+  useEffect(() => setNuovo(leggiDaAgganciare().length > 0), []);
+  const n = io.risultati.length;
+  if (io.consensi.risultati || (!nuovo && (!n || io.consensi.risultati === false))) return null;
+  return (
+    <div className="carta ms-porta ms-aspetta" role="status">
+      <p><b>{nuovo ? 'Il risultato del test aspetta un tuo sì.' : n === 1 ? 'Hai un test salvato: ci serve un tuo sì per tenerlo.' : `Hai ${n} test salvati: ci serve un tuo sì per tenerli.`}</b> {n > 0 && 'Finché non scegli non perdi niente.'}</p>
+      <a className="bottone secondario" href="#profilo">Leggi e scegli</a>
+    </div>
+  );
+}
+
+function ProfiloPelle({ io, ricarica, esempio }: { io: Io; ricarica: () => Promise<void>; esempio: boolean }) {
   const [msg, setMsg] = useState('');
+  const [togli, setTogli] = useState(false);
+  const si = !!io.consensi.risultati, n = io.risultati.length;
+  const salvati = n === 1 ? 'il test salvato' : `i ${n} test salvati`;
+  // il sì: parte anche il risultato che aspettava nel telefono dopo l'iscrizione, se c'è
+  const accettato = async () => {
+    const come = await aggancia();
+    setMsg(come === 'salvato' ? 'Grazie: il risultato del test adesso è nel tuo account.' : n ? 'Grazie: i tuoi test restano nel tuo account.' : 'Grazie: da adesso i tuoi test si possono salvare qui.');
+    await ricarica();
+  };
+  const togliConsenso = async () => {
+    const r = await api('/api/conto/consenso', { cosa: 'risultati', valore: false });
+    setTogli(false);
+    setMsg(r.errore || (n ? 'Fatto: nel tuo account non ci sono più risultati dei test.' : 'Fatto: non salviamo più i risultati dei test.'));
+    if (!r.errore) await ricarica();
+  };
   const perPercorso = (id: string) => io.risultati.filter((r) => r.percorso === id);
   // i risultati salvati su questo telefono che nell'account non ci sono ancora
   const daPortare = useMemo(() => {
@@ -606,6 +639,20 @@ function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> 
   };
   return (
     <Sezione id="profilo" titolo="I miei test" sotto="Il profilo nell'account è calcolato senza le risposte sulla salute (diagnosi, gravidanza, menopausa, farmaci, caduta dei capelli): quelle restano sul telefono dove hai fatto il test.">
+      {!si && !togli && <ConsensoRisultati titolo={n > 1 ? `Vuoi che teniamo i tuoi ${n} test?` : n ? 'Vuoi che teniamo il tuo test?' : 'Vuoi salvare qui i tuoi test?'}
+        prima={n ? 'Finora non te lo chiedevamo a parte. Finché non scegli i test restano qui, e non ne aggiungiamo altri.' : undefined}
+        si={accettato} no={n ? () => setTogli(true) : undefined} testoNo={n > 1 ? 'No, cancellateli' : 'No, cancellatelo'} />}
+      {togli && (
+        <div className="ms-cambio pila" role="group" aria-label="Conferma" style={{ ['--gap' as string]: '10px' }}>
+          <p>{n ? `${si ? 'Togliendo il consenso c' : 'C'}ancelliamo ${salvati} nel tuo account. Non si torna indietro.` : 'Da adesso non salviamo più i risultati dei test nel tuo account.'} La routine resta.</p>
+          <div className="ms-riga">
+            <button type="button" className="bottone secondario" onClick={togliConsenso}>{n ? 'Cancella i test' : 'Togli il consenso'}</button>
+            {n > 0 && <a className="chip" href="/api/conto/dati" download><Icona nome="scarica" size={14} /> Prima scarica i miei dati</a>}
+            <button type="button" className="link-btn" onClick={() => setTogli(false)}>Annulla</button>
+          </div>
+        </div>
+      )}
+      {msg && <p className="piccolo" role="status">{msg}</p>}
       <div className="griglia" style={{ ['--min' as string]: '280px' }}>
         {(['viso', 'cute'] as const).map((id) => {
           const lista = perPercorso(id);
@@ -636,48 +683,72 @@ function ProfiloPelle({ io, ricarica }: { io: Io; ricarica: () => Promise<void> 
           );
         })}
       </div>
-      {daPortare.length > 0 && (
+      {si && daPortare.length > 0 && (
         <div className="carta ms-porta">
           <p>Su questo telefono {daPortare.length === 1 ? 'c\'è un risultato salvato' : `ci sono ${daPortare.length} risultati salvati`} che nell&apos;account non {daPortare.length === 1 ? 'c\'è' : 'ci sono'} ancora.</p>
           <button type="button" className="bottone secondario" onClick={porta}>Portali nell&apos;account</button>
         </div>
       )}
-      {msg && <p className="piccolo" role="status">{msg}</p>}
+      {si && !togli && !esempio && (
+        <p className="piccolo">Hai detto sì a tenere qui i risultati dei tuoi test. <button type="button" className="link-btn" onClick={() => { setMsg(''); setTogli(true); }}>Togli il consenso</button></p>
+      )}
     </Sezione>
   );
 }
 
-function Diario({ io, ricarica }: { io: Io; ricarica: () => Promise<void> }) {
-  const questa = io.diario.find((d) => d.settimana === io.settimana);
-  const [pallini, setPallini] = useState(questa?.pallini || 0);
-  const [scelte, setScelte] = useState<string[]>(questa?.parole || []);
+// ⚠️ «COM'È LA PELLE» È FERMO SUL SITO (24/12/2026, Federico, scelta 97): tornerà nell'app, sul telefono. Qui non si aggiungono
+// più settimane (lo rifiuta anche il Worker). Chi l'ha usato ritrova il suo storico, lo scarica e lo cancella da solo: noi non
+// cancelliamo niente. ⚠️ Mai una data per il ritorno.
+function ComeLaPelle({ io, ricarica, esempio }: { io: Io; ricarica: () => Promise<void>; esempio: boolean }) {
+  const [conferma, setConferma] = useState(false);
   const [msg, setMsg] = useState('');
-  const salva = async () => {
-    const r = await api('/api/conto/diario', { pallini, parole: scelte });
-    setMsg(r.errore || 'Salvato. Torna la settimana prossima: il grafico si riempie così.');
-    await ricarica();
-  };
+  const n = io.diario.length;
   const ultime = io.diario.slice(0, 12).reverse();
+  const conParole = io.diario.slice(0, 12).filter((d) => d.parole.length);
+  // il file si scrive nel telefono, dalle settimane già caricate: una riga per settimana, dalla più vecchia
+  const scarica = () => {
+    const righe = [...io.diario].reverse().map((d) => `${d.settimana};${d.pallini};${d.parole.join(', ')}`);
+    const url = URL.createObjectURL(new Blob([`\ufeffsettimana;da 1 a 5;parole\n${righe.join('\n')}\n`], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'skinmatch-com-e-la-pelle.csv'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const cancella = async () => {
+    const r = await api('/api/conto/diario/togli', {});
+    setConferma(false);
+    setMsg(r.errore || 'Fatto: lo storico è cancellato.');
+    if (!r.errore) await ricarica();
+  };
   return (
-    <Sezione id="pelle" titolo="Com'è la pelle" sotto="Una volta a settimana: come senti la pelle, da 1 a 5, e fino a quattro parole. Col tempo vedi l'andamento e cosa è cambiato con la routine.">
-      <div className="griglia" style={{ ['--min' as string]: '300px' }}>
+    <Sezione id="pelle" titolo="Com'è la pelle" sotto={n ? 'Sul sito non si aggiungono più settimane: tornerà nell\'app, sul telefono. Quelle che hai salvato restano qui finché vuoi.' : 'Sul sito è fermo: tornerà nell\'app, sul telefono.'}>
+      {n > 0 && (<div className="griglia" style={{ ['--min' as string]: '400px' }}>
         <div className="carta pila" style={{ ['--gap' as string]: '14px' }}>
-          <span className="etichetta">Questa settimana</span>
-          <SceltaPallini valore={pallini} cambia={setPallini} nome="Com'è la pelle questa settimana" />
-          <div className="ms-parole" role="group" aria-label="Le parole della settimana">
-            {PAROLE.map((p) => {
-              const si = scelte.includes(p);
-              return <button key={p} type="button" className="chip tenue-filtro" aria-pressed={si} disabled={!si && scelte.length >= 4} onClick={() => setScelte(si ? scelte.filter((x) => x !== p) : [...scelte, p])}>{p}</button>;
-            })}
+          <span className="etichetta">{n === 1 ? 'La settimana salvata' : `Le ${n} settimane salvate`}</span>
+          {n === 1 ? <p>Settimana del {data(ultime[0].settimana, true)}: {ultime[0].pallini} su 5{ultime[0].parole.length ? ` · ${ultime[0].parole.join(', ')}` : ''}</p> : <Andamento punti={ultime} />}
+          {!esempio && !conferma && (
+            <div className="ms-riga">
+              <button type="button" className="chip" onClick={scarica}><Icona nome="scarica" size={14} /> Scarica lo storico</button>
+              <button type="button" className="chip" onClick={() => setConferma(true)}><Icona nome="elimina" size={14} /> Cancella lo storico</button>
+            </div>
+          )}
+          {conferma && (
+            <div className="ms-cambio pila" role="group" aria-label="Conferma" style={{ ['--gap' as string]: '10px' }}>
+              <p>{n === 1 ? 'Cancelliamo la settimana salvata.' : `Cancelliamo tutte le ${n} settimane.`} Non si torna indietro.</p>
+              <div className="ms-riga">
+                <button type="button" className="bottone secondario" onClick={cancella}>Cancella</button>
+                <button type="button" className="link-btn" onClick={() => setConferma(false)}>Annulla</button>
+              </div>
+            </div>
+          )}
+        </div>
+        {n > 1 && conParole.length > 0 && (
+          <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
+            <span className="etichetta">Le parole che hai scelto</span>
+            <ul className="ms-settimane">{conParole.map((d) => <li key={d.settimana}><span className="piccolo">{data(d.settimana)}</span> {d.parole.join(', ')}</li>)}</ul>
           </div>
-          <div><button type="button" className="bottone" disabled={!pallini} onClick={salva}>{questa ? 'Aggiorna' : 'Salva'}</button></div>
-          {msg && <p className="piccolo" role="status">{msg}</p>}
-        </div>
-        <div className="carta pila" style={{ ['--gap' as string]: '10px' }}>
-          <span className="etichetta">Le ultime settimane</span>
-          {ultime.length < 2 ? <p className="piccolo">Il grafico compare dalla seconda settimana.</p> : <Andamento punti={ultime} />}
-        </div>
-      </div>
+        )}
+      </div>)}
+      {msg && <p className="piccolo" role="status">{msg}</p>}
     </Sezione>
   );
 }
@@ -694,7 +765,7 @@ function Andamento({ punti }: { punti: { settimana: string; pallini: number; par
         <path d={linea} className="ms-linea" />
         {punti.map((p, i) => <circle key={p.settimana} cx={x(i)} cy={y(p.pallini)} r={i === punti.length - 1 ? 6 : 4} className="ms-punto"><title>{`${data(p.settimana)}: ${p.pallini} su 5${p.parole.length ? ' · ' + p.parole.join(', ') : ''}`}</title></circle>)}
       </svg>
-      <figcaption className="piccolo">Dal {data(punti[0].settimana)} a oggi · ultima settimana: {punti[punti.length - 1].pallini} su 5</figcaption>
+      <figcaption className="piccolo">Dal {data(punti[0].settimana)} al {data(punti[punti.length - 1].settimana)} · ultima settimana: {punti[punti.length - 1].pallini} su 5</figcaption>
     </figure>
   );
 }

@@ -18,7 +18,6 @@ export const PROVA = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 export const SANITARIE = DOMANDE_SALUTE;
 // i profili medici non si salvano: nell'account resta il profilo calcolato senza le risposte sanitarie
 export const MEDICI = TIPI_SALUTE;
-export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];
 export const MAX_PAROLE = 150;
 
 export const dentro = () => typeof document !== 'undefined' && /(?:^|;\s*)sm_dentro=1/.test(document.cookie);
@@ -38,7 +37,13 @@ export async function api<T>(via: string, corpo?: unknown): Promise<T & Partial<
   }
 }
 
-export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; nome?: string | null; completo: boolean; ruolo: string; foto?: string | null } | null };
+export type Stato = { aperto: boolean; io: { nome_pubblico: string | null; nome?: string | null; completo: boolean; ruolo: string; foto?: string | null; risultati?: boolean | null } | null };
+// il consenso a tenere i risultati dei test nell'account (24/12/2026): sì, no, null se non ha ancora scelto, «fuori» senza sessione.
+// Si chiede prima di mandare un risultato: senza un sì, non parte
+export async function consensoRisultati(): Promise<boolean | null | 'fuori'> {
+  const s = await api<Stato>('/api/conto/stato');
+  return s.errore || !s.io ? 'fuori' : s.io.risultati ?? null;
+}
 export type Recensione = { id: number; pallini: number; testo: string; creata_il: string; modificata_il: string | null; nome_pubblico: string };
 export type MiaRecensione = { pallini: number; testo: string; stato: 'in_attesa' | 'pubblicata' | 'rifiutata' | 'tolta'; motivo: string | null };
 export type Io = {

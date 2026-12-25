@@ -22,7 +22,7 @@
 //   /api/conto/risultato    POST {percorso, risposte, biotipo}: solo viso e cute, mai le risposte sanitarie
 //   /api/conto/routine      POST {voci}
 //   /api/conto/saltati      POST {voci: [{prodotto, passo, come}], biotipo}: i prodotti cambiati, tolti o lasciati per l'economico
-//   /api/conto/diario       POST {pallini, parole}
+//   /api/conto/diario/togli POST cancella lo storico di «Com'è la pelle» (fermo sul sito dal 24/12/2026)
 //   /api/conto/recensione   POST {prodotto, pallini, testo} · POST {prodotto, togli: true}
 //   /api/conto/dati         GET  tutto quello che sappiamo, da scaricare (GDPR, art. 15 e 20)
 //   /api/conto/elimina      POST {conferma: 'ELIMINA'}
@@ -49,9 +49,14 @@ const PERCORSI = new Map(test.percorsi.filter((p) => p.id === 'viso' || p.id ===
 const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));
 const BIOTIPI = new Map(biotipi.biotipi.map((b) => [b.id, b]));
 const MOMENTI = new Set(['mattina', 'pranzo', 'sera', 'settimana']);
-// «Com'è la pelle»: parole cosmetiche, niente testo libero (così il diario non diventa una cartella clinica)
-export const PAROLE = ['luminosa', 'morbida', 'compatta', 'uniforme', 'idratata', 'tesa', 'secca', 'lucida', 'spenta', 'ruvida'];
 const VERSIONE_TESTI = '2026-12-05';
+// la frase del consenso ai risultati (src/components/conto/ConsensoRisultati.tsx): se cambia, cambia anche questa data
+const VERSIONE_RISULTATI = 'risultati 2026-12-24';
+// ⚠️ senza un sì i risultati dei test non si salvano (24/12/2026, Federico, scelta 98): true, false, o null se non ha ancora scelto
+const consensoRisultati = async (DB, persona) => {
+  const c = await DB.prepare("SELECT valore FROM consensi WHERE persona = ?1 AND cosa = 'risultati' ORDER BY il DESC, id DESC LIMIT 1").bind(persona).first();
+  return c ? !!c.valore : null;
+};
 const GIORNO = 864e5;
 const DURATA_SESSIONE = 60 * GIORNO;
 const DURATA_LINK = 20 * 60 * 1000;
@@ -262,7 +267,7 @@ export async function conto(req, env, url) {
 
   if (via === 'conto/stato') {
     const ha = io ? await DB.prepare('SELECT il FROM foto_profilo WHERE persona = ?1').bind(io.id).first() : null;
-    return json({ aperto: await aperto(env), io: io ? { nome_pubblico: io.nome_pubblico, nome: io.nome, completo: !!io.completata_il, ruolo: io.ruolo, foto: ha ? ha.il : null } : null });
+    return json({ aperto: await aperto(env), io: io ? { nome_pubblico: io.nome_pubblico, nome: io.nome, completo: !!io.completata_il, ruolo: io.ruolo, foto: ha ? ha.il : null, risultati: await consensoRisultati(DB, io.id) } : null });
   }
 
   if (via === 'conto/entra' && req.method === 'POST') {
@@ -501,6 +506,14 @@ export async function conto(req, env, url) {
 
   if (via === 'conto/consenso' && req.method === 'POST') {
     const cosa = String(corpo.cosa || '');
+    // i risultati dei test: il sì si scrive; il no si scrive e cancella quelli salvati, e il tipo di pelle accanto ai prodotti
+    // cambiati nella routine (lo dice la pagina prima di confermare)
+    if (cosa === 'risultati') {
+      const segno = DB.prepare('INSERT INTO consensi (persona, cosa, valore, versione) VALUES (?1, ?2, ?3, ?4)').bind(io.id, cosa, corpo.valore ? 1 : 0, VERSIONE_RISULTATI);
+      await DB.batch(corpo.valore ? [segno] : [segno, DB.prepare('DELETE FROM risultati WHERE persona = ?1').bind(io.id)]);
+      if (!corpo.valore) await DB.prepare('UPDATE saltati SET biotipo = NULL WHERE persona = ?1').bind(io.id).run().catch(() => {}); // la tabella nasce al primo uso
+      return json({ ok: true });
+    }
     // gli avvisi extra (worker/avvisi-utenti.js) si scelgono solo con l'interruttore generale acceso: spento, non esistono
     const extra = Object.values(COSE_AVVISI).includes(cosa);
     if (!['promemoria', 'foto'].includes(cosa) && !(extra && await avvisiAttivi(env))) return json({ errore: 'consenso sconosciuto' }, 400);
@@ -538,6 +551,7 @@ export async function conto(req, env, url) {
     const percorso = String(corpo.percorso || '');
     const ammesse = PERCORSI.get(percorso);
     if (!ammesse) return json({ errore: 'Nell\'account si salvano i test della pelle e della cute.' }, 400);
+    if ((await consensoRisultati(DB, io.id)) !== true) return json({ errore: 'Per tenere i risultati nel tuo account ci serve il tuo sì: lo trovi in Il mio Skinmatch, alla voce I miei test.', consenso: true }, 403);
     const risposte = {};
     for (const [d, v] of Object.entries(corpo.risposte || {})) {
       if (!ammesse.has(d) || SANITARIE.has(d)) continue; // le risposte sanitarie non entrano mai
@@ -586,7 +600,7 @@ export async function conto(req, env, url) {
     const COME = new Set(['cambiato', 'tolto', 'preferito-economico']);
     const voci = (Array.isArray(corpo.voci) ? corpo.voci : []).slice(0, 60)
       .filter((v) => v && ID_PRODOTTO.test(String(v.prodotto || '')) && COME.has(v.come));
-    const biotipo = BIOTIPI.has(String(corpo.biotipo || '')) && !MEDICI.has(String(corpo.biotipo)) ? String(corpo.biotipo) : null;
+    const biotipo = BIOTIPI.has(String(corpo.biotipo || '')) && !MEDICI.has(String(corpo.biotipo)) && (await consensoRisultati(DB, io.id)) === true ? String(corpo.biotipo) : null;
     if (!voci.length) return json({ ok: true, n: 0 });
     await DB.prepare(`CREATE TABLE IF NOT EXISTS saltati (id INTEGER PRIMARY KEY AUTOINCREMENT, persona TEXT NOT NULL, prodotto TEXT NOT NULL,
       passo TEXT, come TEXT NOT NULL, biotipo TEXT, il TEXT NOT NULL DEFAULT (datetime('now')))`).run();
@@ -595,12 +609,11 @@ export async function conto(req, env, url) {
     return json({ ok: true, n: voci.length });
   }
 
-  if (via === 'conto/diario' && req.method === 'POST') {
-    const pallini = Math.round(Number(corpo.pallini));
-    if (!(pallini >= 1 && pallini <= 5)) return json({ errore: 'Scegli da 1 a 5 pallini.' }, 400);
-    const scelte = (Array.isArray(corpo.parole) ? corpo.parole : []).filter((p) => PAROLE.includes(p)).slice(0, 4);
-    await DB.prepare("INSERT INTO diario (persona, settimana, pallini, parole) VALUES (?1, ?2, ?3, ?4) ON CONFLICT (persona, settimana) DO UPDATE SET pallini = excluded.pallini, parole = excluded.parole, il = datetime('now')")
-      .bind(io.id, lunedi(), pallini, JSON.stringify(scelte)).run();
+  // ⚠️ «COM'È LA PELLE» È FERMO SUL SITO (24/12/2026, Federico, scelta 97): tornerà nell'app. Non si aggiungono più settimane,
+  // nemmeno da una pagina vecchia rimasta aperta; quelle salvate restano finché la persona non le cancella da sola.
+  if (via === 'conto/diario' && req.method === 'POST') return json({ errore: '«Com\'è la pelle» sul sito è fermo: tornerà nell\'app, sul telefono.' }, 410);
+  if (via === 'conto/diario/togli' && req.method === 'POST') {
+    await DB.prepare('DELETE FROM diario WHERE persona = ?1').bind(io.id).run();
     return json({ ok: true });
   }
 

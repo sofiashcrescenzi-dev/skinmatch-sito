@@ -72,7 +72,7 @@ CREATE INDEX IF NOT EXISTS sessioni_persona ON sessioni (persona);
 CREATE TABLE IF NOT EXISTS consensi (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   persona TEXT NOT NULL,
-  cosa TEXT NOT NULL,                        -- termini | privacy | promemoria | foto
+  cosa TEXT NOT NULL,                        -- termini | privacy | promemoria | foto | risultati (24/12/2026)
   valore INTEGER NOT NULL,
   versione TEXT,
   il TEXT NOT NULL DEFAULT (datetime('now'))

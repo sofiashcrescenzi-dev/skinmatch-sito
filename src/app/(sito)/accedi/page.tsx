@@ -5,7 +5,7 @@ import { PaginaAccedi } from '@/components/conto/IlMioSkinmatch';
 // /il-mio-skinmatch, si apre solo con la sessione (worker/index.js).
 export const metadata: Metadata = {
   title: 'Entra in Il mio Skinmatch',
-  description: 'Entra con Google o con la tua email: la routine salvata, lo storico dei test e com’è la pelle, settimana per settimana.',
+  description: 'Entra con Google o con la tua email: la routine salvata, lo storico dei test e le tue recensioni.',
   alternates: { canonical: '/accedi' },
   robots: { index: false, follow: true },
 };

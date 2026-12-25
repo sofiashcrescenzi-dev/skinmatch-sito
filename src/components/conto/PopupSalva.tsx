@@ -3,17 +3,18 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import { api, visibile, dentro } from '@/lib/conto';
+import { api, visibile, dentro, consensoRisultati } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import { lasciaDaAgganciare, CHIAVE_CHIUSA, CHIAVE_SALVATO } from '@/lib/da-agganciare';
+import ConsensoRisultati from '@/components/conto/ConsensoRisultati';
 import type { Risposte } from '@/lib/motore';
 
 // «SALVA IL TUO RISULTATO» (7/12/2026, Federico: «una volta fatto il test bisogna far apparire un pop up per salvare il
 // risultato»). Sulla pagina del proprio risultato, dopo qualche secondo o quando la persona arriva alla routine, si apre una
 // finestra: dal basso sul telefono, al centro sul computer (la stessa del foglio di Il mio Skinmatch, <dialog> nativo: il fuoco
 // resta dentro, Esc la chiude, il resto della pagina è fermo). Si chiude con la X, Esc o toccando fuori e per quella visita
-// non torna (sessionStorage, niente cookie). Chi è già dentro non la vede: il risultato va nell'account da solo, con una
-// conferma breve. Si salvano solo il tipo di pelle e le risposte non sanitarie (lib/conto-risultato.ts).
+// non torna (sessionStorage, niente cookie). Chi è già dentro non la vede: se ha dato il consenso (24/12/2026) il risultato va
+// nell'account da solo, con una conferma breve; se no glielo si chiede qui, e finché non dice sì non parte niente. Si salvano solo il tipo di pelle e le risposte non sanitarie (lib/conto-risultato.ts).
 const ATTESA = 7000;
 const SegnoGoogle = () => (
   <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true" focusable="false">
@@ -24,6 +25,7 @@ const SegnoGoogle = () => (
   </svg>
 );
 
+export const EVENTO_CHIEDI = 'sm-chiedi-consenso';
 let inCorso = ''; // lo stesso risultato non parte due volte (nemmeno col doppio montaggio di sviluppo)
 const letto = (k: string) => { try { return sessionStorage.getItem(k); } catch { return null; } };
 const scritto = (k: string, v: string) => { try { sessionStorage.setItem(k, v); } catch { /* niente */ } };
@@ -31,14 +33,28 @@ const scritto = (k: string, v: string) => { try { sessionStorage.setItem(k, v); 
 export default function PopupSalva({ percorso, risposte }: { percorso: string; risposte: Risposte }) {
   const ref = useRef<HTMLDialogElement>(null);
   const prima = useRef<HTMLElement | null>(null);
+  const inPagina = useRef(false); // la finestra c'è ancora quando arriva la risposta del server (anche col doppio montaggio di sviluppo)
   const [msg, setMsg] = useState('');
   const [aperta, setAperta] = useState(false);
+  const [chiedi, setChiedi] = useState(false);
   const da = perConto(percorso, risposte);
   const impronta = JSON.stringify(da.map((x) => [x.percorso, x.biotipo, x.risposte]));
+  const manda = async () => {
+    for (const x of da) { const e = await api('/api/conto/risultato', x); if (e.errore) return e; }
+    scritto(CHIAVE_SALVATO, impronta);
+    return null;
+  };
+  // «Salva nel mio Skinmatch» (SalvaNelConto) senza il consenso: la domanda si apre qui, una sola in pagina
+  useEffect(() => {
+    const apri = () => { setChiedi(true); requestAnimationFrame(() => document.querySelector('.ms-consenso')?.scrollIntoView({ block: 'center' })); };
+    window.addEventListener(EVENTO_CHIEDI, apri);
+    return () => window.removeEventListener(EVENTO_CHIEDI, apri);
+  }, []);
 
   useEffect(() => {
     if (!visibile() || !da.length || letto(CHIAVE_CHIUSA)) return;
     let vivo = true;
+    inPagina.current = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let osserva: IntersectionObserver | undefined;
     const apri = () => {
@@ -61,20 +77,20 @@ export default function PopupSalva({ percorso, risposte }: { percorso: string; r
       if (letto(CHIAVE_SALVATO) === impronta || inCorso === impronta) return;
       inCorso = impronta;
       (async () => {
-        for (const x of da) {
-          const e = await api('/api/conto/risultato', x);
-          if (e.errore) {
-            inCorso = '';
-            if (e.fuori && vivo) fuoriDalSito(); // il segno c'era ma la sessione è scaduta: si comporta da fuori
-            else if (vivo) setMsg(e.completa ? 'Completa il profilo in Il mio Skinmatch per salvare il risultato.' : e.errore);
-            return;
-          }
+        const c = await consensoRisultati();
+        const e = c === true ? await manda() : null;
+        if (c !== true || e) {
+          inCorso = '';
+          if (!inPagina.current) return;
+          if (c === 'fuori' || e?.fuori) fuoriDalSito(); // il segno c'era ma la sessione è scaduta: si comporta da fuori
+          else if (e) setMsg(e.completa ? 'Completa il profilo in Il mio Skinmatch per salvare il risultato.' : e.errore || '');
+          else setChiedi(true);
+          return;
         }
-        scritto(CHIAVE_SALVATO, impronta);
-        if (vivo) setMsg('Risultato salvato nel tuo Skinmatch.');
+        if (inPagina.current) setMsg('Risultato salvato nel tuo Skinmatch.');
       })();
     } else fuoriDalSito();
-    return () => { vivo = false; clearTimeout(timer); osserva?.disconnect(); };
+    return () => { vivo = false; inPagina.current = false; clearTimeout(timer); osserva?.disconnect(); };
   }, [impronta]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chiusa = () => { setAperta(false); scritto(CHIAVE_CHIUSA, '1'); prima.current?.focus?.(); };
@@ -82,6 +98,9 @@ export default function PopupSalva({ percorso, risposte }: { percorso: string; r
 
   return (<>
     {msg && <p className="piccolo salva-conferma" role="status">{msg} <Link href="/il-mio-skinmatch" className="link">Apri Il mio Skinmatch</Link></p>}
+    {chiedi && <ConsensoRisultati titolo="Vuoi tenere questo risultato nel tuo account?"
+      si={async () => { const e = await manda(); setChiedi(false); setMsg(e ? e.errore || '' : 'Risultato salvato nel tuo Skinmatch.'); }}
+      no={() => { setChiedi(false); scritto(CHIAVE_CHIUSA, '1'); }} />}
     <dialog ref={ref} className="ms-foglio salva-foglio" aria-labelledby="salva-t" onClose={chiusa}
       onClick={(e) => { if (e.target === ref.current) ref.current?.close(); }}>
       {aperta && (
@@ -92,7 +111,7 @@ export default function PopupSalva({ percorso, risposte }: { percorso: string; r
           </div>
           <div className="pila" style={{ ['--gap' as string]: '8px' }}>
             <h2 id="salva-t" className="titolo-2" style={{ fontSize: 'clamp(24px, 6vw, 30px)' }}>Salva il tuo risultato</h2>
-            <p className="testo">Teniamo il tuo tipo di pelle e la routine che ne esce, così li ritrovi in Il mio Skinmatch e li confronti nel tempo. Le risposte sulla salute restano sul tuo telefono: non le salviamo.</p>
+            <p className="testo">Con un account ritrovi il tuo tipo di pelle e la routine che ne esce, e li confronti nel tempo. Appena entri ti chiediamo se possiamo tenere il risultato. Le risposte sulla salute restano sul tuo telefono.</p>
           </div>
           <div className="pila" style={{ ['--gap' as string]: '10px' }}>
             <a className="ms-google" href="/api/conto/google" rel="nofollow" onClick={parti}><SegnoGoogle /><span>Continua con Google</span></a>

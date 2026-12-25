@@ -46,7 +46,7 @@ export default function Iscritti() {
         <div><b>{n?.complete ?? 0}</b><span>con profilo completo</span></div>
         <div><b>{n?.attive ?? 0}</b><span>entrati negli ultimi 30 giorni</span></div>
         <div><b>{n?.con_routine ?? 0}</b><span>con una routine</span></div>
-        <div><b>{n?.con_diario ?? 0}</b><span>usano «Com&apos;è la pelle»</span></div>
+        <div><b>{n?.con_diario ?? 0}</b><span>hanno settimane di «Com&apos;è la pelle»</span></div>
         <div><b>{stato.pubblicata || 0}</b><span>recensioni pubblicate</span></div>
       </section>
 

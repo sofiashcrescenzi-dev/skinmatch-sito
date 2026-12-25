@@ -42,7 +42,7 @@ export function ioEsempio(): Io {
   return {
     persona: { email: 'giulia@esempio.it', nome: 'Giulia', cognome: 'Esempio', nome_pubblico: 'Giulia R.', ruolo: 'tester', completo: true, dal: '2026-09-02 09:14:00',
       foto: null, password: true, google: false, telefono: true, fresca: false },
-    consensi: { promemoria: true },
+    consensi: { promemoria: true, risultati: true },
     risultati: [
       { id: 3, percorso: 'viso', risposte: {}, biotipo: bio.id, titolo: bio.titolo, fatto_il: `${settimane[7]} 08:40:00` },
       ...(cute ? [{ id: 2, percorso: 'cute' as const, risposte: {}, biotipo: cute.id, titolo: cute.titolo, fatto_il: `${settimane[3]} 21:05:00` }] : []),

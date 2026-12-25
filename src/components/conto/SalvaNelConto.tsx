@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import { api, visibile } from '@/lib/conto';
+import { api, visibile, consensoRisultati } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
 import SceltaRoutine from '@/components/conto/SceltaRoutine';
+import { EVENTO_CHIEDI } from '@/components/conto/PopupSalva';
 import type { Risultato, Risposte } from '@/lib/motore';
 
 // SUL PROPRIO RISULTATO, PER CHI È DENTRO (27/11/2026): «Salva nel mio Skinmatch» porta il profilo nell'account (solo viso
@@ -23,6 +24,10 @@ export default function SalvaNelConto({ percorso, risposte, r }: { percorso: str
 
   const salvaProfilo = async () => {
     setMsg('Salvo…');
+    // senza il consenso non parte niente: la domanda si apre qui sopra (PopupSalva)
+    const c = await consensoRisultati();
+    if (c === 'fuori') { setMsg('Entra in Il mio Skinmatch per salvare.'); return; }
+    if (c !== true) { setMsg(''); window.dispatchEvent(new Event(EVENTO_CHIEDI)); return; }
     for (const x of daSalvare) {
       const e = await api('/api/conto/risultato', x);
       if (e.errore) { setMsg(e.fuori ? 'Entra di nuovo in Il mio Skinmatch per salvare.' : e.errore); return; }
