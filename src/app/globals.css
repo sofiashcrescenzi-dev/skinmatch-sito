@@ -1932,3 +1932,35 @@ a.ms-nome-prodotto:hover { text-decoration: underline; }
   .nt-uno .nt-testo > * { grid-column: 2; min-width: 0; }
   .nt-uno .nt-testo > .campione { grid-column: 1 / -1; justify-self: start; margin-top: 12px; }
 }
+
+/* GLI ARTICOLI FUORI DALLA RIVISTA (25/12/2026, components/Letture.tsx): la stessa riga della Rivista, fra i prodotti di una
+   categoria, nel risultato del test e in home; la foto un po' più grande, e i margini quelli della pagina */
+.lt-striscia, .lt-risultato, .lt-home { --tono: var(--f2); }
+.lt-righe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(24px, 3vw, 44px); }
+:is(.lt-striscia, .lt-risultato, .lt-home) .rv-riga { grid-template-columns: clamp(68px, 7.6vw, 96px) minmax(0, 1fr); gap: clamp(14px, 1.8vw, 22px); padding-inline: 0; }
+:is(.lt-striscia, .lt-risultato, .lt-home) .rv-riga:hover { background: none; }
+:is(.lt-striscia, .lt-risultato, .lt-home) .rv-riga:hover .rv-riga-titolo { text-decoration: underline; text-decoration-color: var(--f3); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.lt-sommario { max-width: 58ch; }
+:is(.lt-risultato, .lt-home) .testo-carta { color: var(--grigio); }
+
+/* La fascia sta dopo quattro prodotti sul telefono (una colonna) e dopo due righe dal tablet, quante che siano le colonne:
+   gli altri prodotti le girano intorno. reading-flow: col tasto Tab si va nell'ordine in cui si vede */
+.con-letture { reading-flow: grid-rows; }
+.lt-striscia { grid-column: 1 / -1; grid-row: 3; display: grid; gap: 4px clamp(24px, 4vw, 56px); align-items: center; padding: clamp(12px, 1.6vw, 18px) clamp(18px, 3vw, 34px); background: var(--velo); border-radius: var(--raggio); }
+.lt-striscia .titolo-3 { padding-top: 6px; }
+@media (min-width: 900px) { .lt-striscia { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); } .lt-striscia .titolo-3 { padding: 0; } }
+@media (max-width: 559px) { .lt-striscia { grid-row: 5; } .lt-striscia .lt-sommario { display: none; } }
+/* una sotto l'altra, le separa un filo */
+@media (max-width: 760px) { .lt-righe .rv-riga + .rv-riga { border-top: 1px solid var(--riga); border-radius: 0; } }
+
+/* nel risultato non ci sono foto: le due mezzelune nei toni del segno, un'altra coppia per il secondo articolo */
+.rv-mezze-vuote > span:nth-child(1) { background: var(--f2); } .rv-mezze-vuote > span:nth-child(2) { background: var(--f4); }
+.lt-risultato .rv-riga + .rv-riga .rv-mezze > span:nth-child(1) { background: var(--f3); } .lt-risultato .rv-riga + .rv-riga .rv-mezze > span:nth-child(2) { background: var(--f5); }
+.lt-risultato .rv-riga { align-items: start; }
+.lt-risultato .rv-riga-titolo { font-size: clamp(17px, 1.9vw, 20px); }
+
+/* in home l'ultimo uscito ha il posto grande */
+.lt-home .rv-grande .titolo-3 { font-size: clamp(22px, 2.7vw, 30px); line-height: 1.14; margin-top: 6px; }
+.lt-home .rv-grande .testo-carta { max-width: 56ch; }
+.lt-home .rv-righe .rv-riga { padding-block: clamp(14px, 1.5vw, 18px); }
+.lt-home .rv-righe li:first-child .rv-riga { padding-top: 0; }

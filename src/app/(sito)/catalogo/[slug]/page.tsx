@@ -11,6 +11,8 @@ import { incrociDellaCategoria, PER } from '@/lib/percorsi';
 import { indirizzo } from '@/lib/indirizzo';
 import { grafo } from '@/lib/jsonld';
 import { acceso } from '@/lib/ritocchi';
+import { perCategoria } from '@/lib/letture';
+import { letturaDi } from '@/components/Letture';
 
 // Una categoria (/catalogo/sieri) o un filtro (/catalogo/k-beauty): lo stesso indirizzo corto,
 // i guardiani controllano che una categoria e un filtro non abbiano lo stesso nome.
@@ -41,6 +43,8 @@ export default async function GruppoPage({ params }: { params: Promise<{ slug: s
   if (!g) notFound();
   const perTipo = g.tipo === 'categoria' ? incrociDellaCategoria(g.id) : [];
   const lista = nelGruppo(g.id).filter((p) => indirizzo(p));
+  // fra i prodotti (components/Catalogo.tsx); in alto, «Nella Rivista» tiene quelli che qui non ci sono già
+  const letture = perCategoria(g.id).map(letturaDi);
   return (
     <main className="contenitore sezione pila elenco" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <Link href="/catalogo" className="piccolo">← Tutto il catalogo</Link>
@@ -53,14 +57,14 @@ export default async function GruppoPage({ params }: { params: Promise<{ slug: s
         </div>
         {g.immagine && <Foto nome={g.immagine} riserva={g.tipo === 'categoria' ? `/images/cat-${g.id}.jpg` : g.id === 'k-beauty' ? '/images/kbeauty-mask.jpg' : undefined} priorita style={{ aspectRatio: 'var(--ap-foto, 3 / 2)' }} sizes="(max-width: 760px) 100vw, 45vw" />}
       </header>
-      {acceso('contesto') && <Contesto id={g.id} />}
+      {acceso('contesto') && <Contesto id={g.id} senza={letture.map((l) => l.slug)} />}
       {perTipo.length > 0 && (
         <nav className="pila per-pelle" style={{ ['--gap' as string]: '10px' }} aria-label="Per tipo di pelle">
           <span className="titolo-3">Per tipo di {['shampoo', 'capelli'].includes(g.id) ? 'cuoio capelluto' : 'pelle'}</span>
           <div className="riga-chip">{perTipo.map((x) => <Link key={x.biotipo} href={`/biotipi/${x.biotipo}/${g.id}`} className="chip">{PER[x.biotipo].replace(/^./, (c) => c.toUpperCase())}<span className="quanti"> ({x.prodotti.length})</span></Link>)}</div>
         </nav>
       )}
-      <Catalogo categoria={g.tipo === 'categoria' ? g.id : ''} tag={g.tipo === 'tag' ? g.id : ''} />
+      <Catalogo categoria={g.tipo === 'categoria' ? g.id : ''} tag={g.tipo === 'tag' ? g.id : ''} letture={{ [g.id]: letture }} />
       {/* L'ELENCO E IL PERCORSO PER GOOGLE (23/11/2026, il PO: «sì» a «dati-strutturati»): prima le liste del catalogo non
           avevano dati strutturati. ItemList coi primi 30 prodotti (il totale in numberOfItems) e BreadcrumbList. */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(grafo([{

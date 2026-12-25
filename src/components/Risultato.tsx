@@ -25,6 +25,8 @@ import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
 import { scegliNegozi, type Carrello } from '@/lib/offerte';
 import type { Offerta } from '@/lib/products';
+import { perRisultato } from '@/lib/letture';
+import { LettureRisultato } from '@/components/Letture';
 
 const SOPRA: Record<Area, string> = { pelle: 'Il tuo biotipo', cute: 'Il biotipo della tua cute', integrazione: 'Il tuo profilo' };
 const SOPRA_SUO: Record<Area, string> = { pelle: 'Il suo biotipo', cute: 'Il biotipo della sua cute', integrazione: 'Il suo profilo' };
@@ -293,6 +295,9 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
           <Stendi href={`/biotipi/${a.biotipo!.id}`} fermo>Tutto sul biotipo {a.biotipo!.titolo.toLowerCase()}</Stendi>
         </section>
       ))}
+
+      {/* gli articoli per quello che è uscito (25/12/2026, lib/letture.ts): nel proprio risultato, non in uno condiviso */}
+      {!condiviso && <LettureRisultato articoli={perRisultato(r)} />}
 
       {r.aree.map((a) => (
         <div key={`note-${a.area}`} className="pila" style={{ ['--gap' as string]: '10px' }}>

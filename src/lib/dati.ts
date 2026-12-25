@@ -250,13 +250,7 @@ export const articoliDelTermine = (id: string) => {
   const peso = (a: Articolo) => (a.approfondisce?.includes(id) ? 3 : a.termini?.includes(id) ? 2 : t && _parlaDi(a, t) ? 1 : 0);
   return ARTICOLI.map((a) => [a, peso(a)] as const).filter(([, p]) => p > 0).sort((u, v) => v[1] - u[1]).map(([a]) => a);
 };
-export function articoliPerProdotto(p: { id: string; scheda?: { attivi: { nome: string }[]; principale?: { id: string } | null; lavoro?: string[] } }, quanti = 3): Articolo[] {
-  const att = ATTIVI.filter((a) => conAttivo(p, a) && a.termine);
-  const primo = att.find((a) => a.id === p.scheda?.principale?.id)?.termine;
-  const termini = new Set([...att.map((a) => a.termine), ...(p.scheda?.lavoro || [])]);
-  const peso = (x: Articolo) => (primo && x.approfondisce?.includes(primo) ? 2 : 0) + (x.approfondisce?.some((t) => termini.has(t)) ? 1 : 0);
-  return ARTICOLI.filter((x) => x.prodotti?.includes(p.id) || x.approfondisce?.some((t) => termini.has(t))).sort((u, v) => peso(v) - peso(u)).slice(0, quanti);
-}
+// Gli articoli per una categoria, un prodotto, un risultato e la home: lib/letture.ts (25/12/2026).
 
 // I negozi (src/data/negozi.json, admin › Negozi): commissione, spedizione, codici sconto.
 export type Codice = { codice: string; descrizione: string; scade?: string };

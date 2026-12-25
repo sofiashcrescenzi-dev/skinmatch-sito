@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ARTICOLI, ATTIVI, biotipoPerId, immagine, type Articolo } from '@/lib/dati';
+import { ARTICOLI, ATTIVI, biotipoPerId, type Articolo } from '@/lib/dati';
 import { TIPO_ARTICOLO } from '@/lib/formato';
 import Foto from '@/components/Foto';
 import SchedeRivista from '@/components/SchedeRivista';
+import { Mezze, letturaDi } from '@/components/Letture';
 
 export const metadata: Metadata = {
   title: 'La Rivista: guide, novità e confronti sulla skincare',
@@ -39,20 +40,6 @@ function sezioneDi(a: Articolo): string {
 const data = (s: string) => new Date(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
 const breve = (s: string) => new Date(s).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 const TIPO = TIPO_ARTICOLO;
-
-// la foto nelle due mezzelune sfalsate, come il segno di Skinmatch
-function Mezze({ nome }: { nome: string }) {
-  const im = immagine(nome);
-  if (!im) return <span className="rv-mezze rv-mezze-vuote" aria-hidden="true"><span /><span /></span>;
-  return (
-    <span className="rv-mezze" aria-hidden="true">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <span><img src={im.piccola} alt="" loading="lazy" decoding="async" style={im.fuoco ? { objectPosition: im.fuoco } : undefined} /></span>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <span><img src={im.piccola} alt="" loading="lazy" decoding="async" style={im.fuoco ? { objectPosition: im.fuoco } : undefined} /></span>
-    </span>
-  );
-}
 
 export default function RivistaPage() {
   const [primo, ...altri] = ARTICOLI;
@@ -113,7 +100,7 @@ export default function RivistaPage() {
                     {resto.map((a) => (
                       <li key={a.slug}>
                         <Link href={`/rivista/${a.slug}`} className="rv-riga">
-                          <Mezze nome={a.immagine?.file || 'rivista'} />
+                          <Mezze foto={letturaDi(a).foto} />
                           <span className="rv-riga-testo">
                             <span className="rv-riga-titolo">{a.titolo}</span>
                             <span className="rv-meta">{TIPO[a.tipo] || a.tipo} · {breve(a.pubblicato_il)}</span>

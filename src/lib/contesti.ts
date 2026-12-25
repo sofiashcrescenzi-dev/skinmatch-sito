@@ -17,10 +17,11 @@ const corto = (a: Attivo) => a.nome.split(' (')[0];
 const prima = (t: string) => (t.match(/^.*?[.!?](?=\s|$)/)?.[0] || t).replace(/[;:].*$/, '').replace(/\.$/, '');
 const minuscola = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
 
-export function contestoDi(id: string): Contesto {
+/** `senza`: gli articoli che la pagina mostra già fra i prodotti (lib/letture.ts), per non ripeterli. */
+export function contestoDi(id: string, senza: string[] = []): Contesto {
   const v = DATI.voci[id];
   // i collegamenti agli articoli della Rivista sono già pubblicati: valgono anche quando la voce è una bozza
-  const leggi = (v?.leggi || []).map((s) => ARTICOLI.find((a) => a.slug === s)).filter((a) => !!a).map((a) => ({ href: `/rivista/${a!.slug}`, nome: a!.titolo.split(': ')[0] }));
+  const leggi = (v?.leggi || []).filter((s) => !senza.includes(s)).map((s) => ARTICOLI.find((a) => a.slug === s)).filter((a) => !!a).map((a) => ({ href: `/rivista/${a!.slug}`, nome: a!.titolo.split(': ')[0] }));
   if (v && (BOZZE || !v.bozza)) {
     const attivi = v.attivi.map((r) => {
       const a = ATTIVI.find((x) => x.id === r.attivo);

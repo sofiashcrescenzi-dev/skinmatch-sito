@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { TEST, BIOTIPI, CATALOGO, ARTICOLI, TERMINI, ATTIVI, conAttivo, fotoDi, immagine, PERCORSI_SCELTA } from '@/lib/dati';
+import { TEST, BIOTIPI, CATALOGO, TERMINI, ATTIVI, conAttivo, fotoDi, immagine, PERCORSI_SCELTA } from '@/lib/dati';
 import { RisultatiSalvati } from '@/components/RisultatiSalvati';
 import { nelGruppo, PRODOTTI } from '@/lib/catalogo';
 import Foto from '@/components/Foto';
@@ -17,6 +17,8 @@ import { grafo } from '@/lib/jsonld';
 import { STANZE } from '@/lib/salone';
 import SaloneAperte from '@/components/SaloneHome';
 import { acceso } from '@/lib/ritocchi';
+import { recenti } from '@/lib/letture';
+import { Riga, datiLettura, letturaDi } from '@/components/Letture';
 import TestVivi from '@/components/blocchi/TestVivi';
 
 // ⚠️ IL NUMERO VERO DI DOMANDE (7/11/2026, audit di Jarvis): «fino a» contava tutte le domande del percorso, anche quelle
@@ -76,6 +78,7 @@ const ALTRO = ['maschere', 'occhi', 'cerotti', 'shampoo', 'capelli', 'barba', 'i
 const IN_HOME = ['niacinamide', 'retinoidi', 'vitamina-c', 'aha-pha', 'salicilico', 'azelaico', 'ialuronico', 'ceramidi'];
 
 export default function Home() {
+  const [ultimo, ...altri] = recenti(5);
   // atopica e psoriasi (indicate dalla persona) vanno in fondo (PO, 6/12/2026): le sei voci sono le prime, sempre piene (3+3)
   const IN_FONDO = ['atopica', 'psoriasica'];
   // dal 12/12/2026 le frasi allo specchio sono tutte (nove); atopica e psoriasi restano come link sotto
@@ -209,19 +212,24 @@ export default function Home() {
         </div>
       </section>
 
-      {ARTICOLI.length > 0 && (
+      {/* DALLA RIVISTA (25/12/2026, il PO: «rendiamoli più visibili»): da tre card uguali a cinque articoli, impaginati come una
+          sezione della Rivista: l'ultimo uscito in grande, gli altri in riga con la foto nel segno */}
+      {ultimo && (
         <section id="rivista" className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(20px, 4vw, 36px)' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'end', justifyContent: 'space-between' }}>
-            <div className="pila" style={{ ['--gap' as string]: '8px' }}><span className="etichetta">La Rivista</span><h2 className="titolo-2">Dalla Rivista</h2><p className="intro">Guide brevi su pelle, attivi e routine, scritte con il medico.</p></div>
-            <Link href="/rivista" className="link">Tutti gli articoli</Link>
+            <div className="pila" style={{ ['--gap' as string]: '8px' }}><span className="etichetta">La Rivista</span><h2 className="titolo-2">Dalla Rivista</h2><p className="intro">Guide brevi su pelle, attivi e routine.</p></div>
+            <Stendi href="/rivista">Tutti gli articoli</Stendi>
           </div>
-          <div className="griglia" style={{ ['--min' as string]: '280px' }}>
-            {ARTICOLI.slice(0, 3).map((a) => (
-              <Link key={a.slug} href={`/rivista/${a.slug}`} className="carta-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
-                <Foto nome={a.immagine?.file || 'rivista'} sizes="(max-width: 760px) 100vw, 33vw" />
-                <span className="corpo"><span className="titolo-3">{a.titolo}</span><span className="piccolo">{a.sommario}</span></span>
-              </Link>
-            ))}
+          <div className="rv-corpo lt-home" style={{ ['--tono' as string]: 'var(--f2)' }}>
+            <Link href={`/rivista/${ultimo.slug}`} className="rv-grande">
+              <Foto nome={ultimo.immagine?.file || 'rivista'} sizes="(max-width: 860px) 100vw, 44vw" />
+              <span className="titolo-3">{ultimo.titolo}</span>
+              <span className="testo-carta">{ultimo.sommario}</span>
+              <span className="rv-meta">{datiLettura(letturaDi(ultimo))}</span>
+            </Link>
+            <ul className="rv-righe">
+              {altri.map((a) => <li key={a.slug}><Riga l={letturaDi(a)} /></li>)}
+            </ul>
           </div>
         </section>
       )}

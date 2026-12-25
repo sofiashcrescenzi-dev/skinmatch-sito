@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { CATALOGO, ATTIVI, conAttivo } from '@/lib/dati';
 import IconaAttivo from '@/components/IconaAttivo';
 
 import { PRODOTTI, inCategoria, type Prodotto } from '@/lib/catalogo';
 import { SENZA, type Senza } from '@/lib/products';
 import SchedaProdotto from '@/components/SchedaProdotto';
+import { StrisciaLetture, type Lettura } from '@/components/Letture';
 import Icona from '@/components/Icona';
 import FiltroPrezzo, { eur } from '@/components/FiltroPrezzo';
 import CLIC from '@/data/clic.json';
@@ -104,7 +105,7 @@ const leggiPrezzo = (s: string | null): [number | null, number | null] => {
 
 const VUOTI: Filtri = { area: '', categoria: '', tag: [], senza: [], attivo: '', pelle: '', problema: '', marca: '', q: '', ordina: 'consigliati', pmin: null, pmax: null };
 
-export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categoria?: string; tag?: string }) {
+export default function Catalogo({ categoria: c0 = '', tag: t0 = '', letture }: { categoria?: string; tag?: string; letture?: Record<string, Lettura[]> }) {
   const [f, setF] = useState<Filtri>({ ...VUOTI, area: areaDi(c0), categoria: c0, tag: t0 ? [t0] : [] });
   const [quanti, setQuanti] = useState(PASSO);
   const [aperto, setAperto] = useState<Pannello>('');
@@ -319,6 +320,10 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
   };
   const pillolaAperta = pillole.find(([k, , , si]) => k === aperto && si);
 
+  // ⚠️ GLI ARTICOLI FRA I PRODOTTI (25/12/2026): per la categoria intera. Chi cerca una parola o filtra per pelle, attivo o
+  // problema ha già ristretto il tema, e l'articolo della categoria può non c'entrare più: allora non si mostra.
+  const daLeggere = f.q || f.pelle || f.attivo || f.problema || lista.length < 6 ? [] : letture?.[c0 || t0 || f.categoria] || [];
+
   return (
     <div className="pila" style={{ ['--gap' as string]: '18px' }}>
       <div className="pila" style={{ ['--gap' as string]: '14px' }}>
@@ -388,8 +393,13 @@ export default function Catalogo({ categoria: c0 = '', tag: t0 = '' }: { categor
           <p className="piccolo attivo-nota"><IconaAttivo id={att.id} size={20} tondo /><b>{att.nome}</b>: {att.cosa} {att.attenzione}</p>
         )}
       </div>
-      <div className="griglia" style={{ ['--min' as string]: '300px' }}>
-        {lista.slice(0, quanti).map((p) => <SchedaProdotto key={p.id} p={p} da={c0 || t0 ? `catalogo-${c0 || t0}` : 'catalogo'} />)}
+      <div className={`griglia${daLeggere.length ? ' con-letture' : ''}`} style={{ ['--min' as string]: '300px' }}>
+        {lista.slice(0, quanti).map((p, i) => (
+          <Fragment key={p.id}>
+            {i === 4 && daLeggere.length > 0 && <StrisciaLetture letture={daLeggere} />}
+            <SchedaProdotto p={p} da={c0 || t0 ? `catalogo-${c0 || t0}` : 'catalogo'} />
+          </Fragment>
+        ))}
       </div>
       {lista.length > quanti && <button type="button" className="bottone secondario" style={{ justifySelf: 'center' }} onClick={() => setQuanti(quanti + PASSO)}>Mostra altri {Math.min(PASSO, lista.length - quanti)}</button>}
       {!lista.length && (

@@ -3,8 +3,8 @@ import { contestoDi } from '@/lib/contesti';
 
 // Qualche riga prima dell'elenco (ritocco «contesto»): come si sceglie, quali attivi contano, che cosa leggere.
 // Testo e collegamenti, niente riquadri: sta fra l'apertura e i filtri della pagina di oggi.
-export default function Contesto({ id }: { id: string }) {
-  const c = contestoDi(id);
+export default function Contesto({ id, senza = [] }: { id: string; senza?: string[] }) {
+  const c = contestoDi(id, senza);
   if (!c.scegli && !c.attivi.length && !c.leggi.length) return null;
   return (
     <section className="ctx" aria-label="Prima di scegliere">

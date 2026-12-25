@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { paginaMarca, ingredienti } from '@/lib/percorsi';
 import { notFound } from 'next/navigation';
-import { BIOTIPI, CATALOGO, CHI_SIAMO, articoliPerProdotto, dataLunga } from '@/lib/dati';
+import { BIOTIPI, CATALOGO, CHI_SIAMO, dataLunga } from '@/lib/dati';
+import { perProdotto } from '@/lib/letture';
 import { Ritratto } from '@/components/Persone';
 import { PRODOTTI, prodottoPerId, biotipiPer, categoriaDi, indirizzo, euro, negozio, type Prodotto } from '@/lib/catalogo';
 import { estesa, type SchedaEstesa } from '@/lib/schede';
@@ -166,7 +167,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
     .map((k) => [k === 'profumo' ? s.profumo === true : x?.[k] === true, k.replace('_', ' '), !!s.senza?.includes(k)] as const)
     .filter(([con, , senza]) => con || senza).map(([con, n]) => [con, n] as const) : [];
   const url = `https://skinmatch.it/catalogo/${slug}/${prodotto}`;
-  const letture = articoliPerProdotto(p);
+  const letture = perProdotto(p);
 
   // la recensione del medico (20/11/2026): vedi Modifica.recensione_medico in lib/dati.ts
   const rm = CATALOGO.modifiche[p.id]?.recensione_medico;
@@ -296,7 +297,8 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
       {letture.length > 0 && (
         <section className="pila p-sez" aria-labelledby="letture">
           <h2 id="letture" className="titolo-3">Da leggere</h2>
-          <div className="griglia" style={{ ['--min' as string]: '260px' }}>
+          {/* uno solo: prende metà riga, non una colonnina */}
+          <div className="griglia" style={{ ['--min' as string]: letture.length === 1 ? '420px' : '260px' }}>
             {letture.map((a) => (
               <Link key={a.slug} href={`/rivista/${a.slug}`} className="carta pila" style={{ ['--gap' as string]: '6px' }}>
                 <span className="etichetta">La Rivista</span><span className="titolo-3">{a.titolo}</span><span className="piccolo">{a.sommario}</span>
