@@ -472,7 +472,18 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .confronto { display: grid; gap: clamp(12px, 2vw, 20px); grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); align-items: start; }
 .confronto .questo { background: var(--velo); border-color: transparent; }
 .confronto .nome { color: var(--testo); }
-.apri summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+/* l'elenco che si apre: due fili come le voci qui sopra e la freccia a destra, che si gira (25/12/2026: in flex il
+   triangolo del browser sparisce e non si capiva che si apriva) */
+.apri { max-width: 860px; border-block: 1px solid var(--riga); }
+.apri summary { cursor: pointer; font-weight: 600; min-height: 52px; padding: 6px 4px 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none; }
+.apri summary::-webkit-details-marker { display: none; }
+.apri summary::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 4px; border-right: 2px solid var(--terra); border-bottom: 2px solid var(--terra); transform: translateY(-2px) rotate(45deg); transition: transform .25s var(--curva); }
+.apri[open] summary::after { transform: translateY(3px) rotate(-135deg); }
+.apri summary:focus-visible { outline: 3px solid var(--f2); outline-offset: 2px; border-radius: 6px; }
+.apri > p { margin: 0 0 14px; }
+.apri > p:first-of-type { margin-top: 4px; }
+@media (hover: hover) { .apri summary:hover { color: var(--terra); } }
+@media (prefers-reduced-motion: reduce) { .apri summary::after { transition: none; } }
 .inci { font-size: 14px; line-height: 1.7; color: var(--grigio); overflow-wrap: anywhere; max-width: 860px; }
 .p-fine { background: var(--velo); border-color: transparent; }
 
