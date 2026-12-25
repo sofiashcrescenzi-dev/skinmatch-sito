@@ -56,7 +56,7 @@ export default async function BiotipoPage({ params }: { params: Promise<{ id: st
           <ConsiglioMedico b={b} />
           {tag.length > 0 && <div className="riga-chip">{tag.map((t) => <span key={t!.id} className="chip tenue">{t!.nome}</span>)}</div>}
         </div>
-        <Foto nome={fotoDi(b)} priorita style={{ aspectRatio: '4 / 5', maxHeight: 560 }} sizes="(max-width: 760px) 100vw, 45vw" credito />
+        <Foto nome={fotoDi(b)} className="foto-accanto" priorita style={{ aspectRatio: '4 / 5', maxHeight: 560 }} sizes="(max-width: 760px) 100vw, 45vw" credito />
       </header>
 
       <section className="griglia" style={{ ['--min' as string]: '260px' }}>

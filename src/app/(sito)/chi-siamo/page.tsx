@@ -34,7 +34,7 @@ export default function ChiSiamo() {
           <h1 className="sopratitolo">«E io, che crema uso?»</h1>
           <p className="intro">È la domanda che chi fa il medico della pelle si sente fare più spesso, di solito sulla porta, a visita finita. La risposta onesta è: dipende. Dalla pelle, dal cuoio capelluto, da quello che hai già provato, da quanto vuoi spendere. Skinmatch è il tentativo di dare quella risposta a tutti, con lo stesso metodo di una visita e senza promettere quello che un cosmetico non può fare.</p>
         </div>
-        <Foto nome="test-completo" priorita style={{ aspectRatio: '4 / 5', maxHeight: 600 }} sizes="(max-width: 760px) 100vw, 45vw" credito />
+        <Foto nome="test-completo" className="foto-accanto" priorita style={{ aspectRatio: '4 / 5', maxHeight: 600 }} sizes="(max-width: 760px) 100vw, 45vw" credito />
       </header>
 
       {/* le persone in cima, a tutta pagina (13/11/2026, Federico) */}

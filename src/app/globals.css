@@ -120,6 +120,10 @@ img { max-width: 100%; }
 .testo p + p { margin-top: 0.9em; }
 .piccolo { font-size: 13.5px; color: var(--grigio); line-height: 1.5; }
 .griglia { display: grid; gap: clamp(12px, 2vw, 20px); grid-template-columns: repeat(auto-fill, minmax(min(var(--min, 260px), 100%), 1fr)); align-content: start; }
+/* due o tre blocchi soli riempiono la riga (25/12/2026): prima lasciavano a destra una colonna vuota. Le card dei prodotti
+   no: due soltanto diventerebbero enormi */
+.griglia:has(> :nth-child(2):last-child):not(:has(> .cozy)) { grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 260px), 100%), 1fr)); }
+.griglia:has(> .carta:nth-child(3):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
 /* ⚠️ LE RIGHE NON SI ALLUNGANO (19/11/2026, Federico: «risolvere questi stretch che ogni tanto capitano in giro»).
    Una griglia senza align-content, dentro un contenitore più alto di lei (l'admin è alto quanto lo schermo), divide lo
    spazio in più fra le righe: con l'elenco delle nozioni vuoto la barra «Cerca · + nozione» diventava alta 220 px e
@@ -138,6 +142,8 @@ img { max-width: 100%; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .foto figcaption, .credito { font-size: 11.5px; color: var(--grigio); margin-top: 6px; }
 .foto-scheda { aspect-ratio: 4 / 3; }
+/* la foto alta accanto al titolo finisce dove finisce la pagina: fermata in altezza, restava staccata dal margine destro */
+@media (min-width: 761px) { .foto-accanto { width: min(100%, 448px); margin-left: auto !important; } }
 
 /* le carte con foto (percorsi, categorie, biotipi) */
 .carta-foto { display: grid; grid-template-rows: auto 1fr; border-radius: var(--raggio); overflow: hidden; background: var(--foglio); border: 1px solid var(--riga); text-decoration: none; color: var(--testo); min-width: 0; transition: box-shadow 0.2s ease, transform 0.2s ease; }
