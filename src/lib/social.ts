@@ -30,7 +30,7 @@ export const LIMITI: Record<Rete, { nome: number; bio: number; handle: number }>
   youtube: { nome: 100, bio: 1000, handle: 30 },
 };
 
-// I CINQUE COLORI DEI BOTTONI, dalla palette Fototipi: stanno in lib/stili-tasti.ts (li usa anche la card dei social).
+// I CINQUE COLORI DEI BOTTONI, dalla palette Fototipi: stanno in lib/stili-tasti.ts.
 export { STILI, type Stile } from '@/lib/stili-tasti';
 
 // ⚠️ LA VETRINA E «@ultimo-video» DI /link SONO FINITE NELLA CARD (14/12/2026): skinmatch.it/link va in 301 a /card, i tasti
