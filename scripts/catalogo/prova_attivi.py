@@ -42,6 +42,17 @@ CASI = [
 ]
 
 
+# IL RETINOLO CHE NON C'È (26/12/2026): (titolo, descrizione, atteso fra gli attivi). Senza INCI, le frasi che parlano del retinolo
+# per dire che manca, per confronto o come avvertenza non lo mettono nella scheda; la regola è _SENZA_RETINOLO in inci.py.
+RETINOLO = [
+    ('Caudalie Resveratrol-Lift, siero liftante e rassodante, 30 ml', "L'alternativa al retinolo: concentrato, 3 volte più efficace del solo retinolo*. Adatto alle pelli sensibili.", False),
+    ('Avène DermAbsolu Crema 40 ml', 'Con bakuchiol, alternativa vegetale al retinolo.', False),
+    ('VT Cosmetics PDRN Essence Stick Balm', "Per i prodotti contenenti acidi, retinolo o spicole, si consiglia un'applicazione graduale.", False),
+    ('Murad crema occhi rigenerante', 'Peptidi avanzati e retinolo riducono visibilmente le linee sottili.', True),
+    ('RoC Retinol Correxion crema', 'La sua formula combina il retinolo RoC, più efficace del retinolo tradizionale.', True),   # il confronto non cancella il retinolo vero
+]
+
+
 # GLI ACIDI IN TRACCIA: (titolo, descrizione, inci, attivo, atteso fra gli attivi[, attivi dichiarati in admin]). INCI veri.
 KIEHLS = ['AQUA/WATER', 'GLYCERIN', 'DIMETHICONE', 'SQUALANE', 'SUCROSE STEARATE', 'STEARYL ALCOHOL', 'PHENOXYETHANOL', 'PERSEA GRATISSIMA OIL',
           'CETYL ALCOHOL', 'CHLORPHENESIN', 'STEARIC ACID', 'CARBOMER', 'XANTHAN GUM', 'ETHYLHEXYLGLYCERIN', 'SODIUM HYDROXIDE', 'TOCOPHEROL',
@@ -125,6 +136,12 @@ def main():
         if avuto != atteso:
             sbagli += 1
             print(f'✗ {tit!r}: «{attivo}» atteso {atteso}, avuto {avuto} ({[x["nome"] for x in s["attivi"]]})')
+    for tit, desc, atteso in RETINOLO:
+        s = traduci.scheda({'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': tit, 'descrizione': desc, 'prezzo': 10}, segmento='Dermocosmesi')
+        avuto = any(x['nome'] in I.RETINOIDI for x in s['attivi'])
+        if avuto != atteso:
+            sbagli += 1
+            print(f'✗ retinolo {tit!r}: atteso {atteso}, avuto {avuto} ({[x["nome"] for x in s["attivi"]]})')
     for caso in TRACCIA:
         tit, desc, inci_, attivo, atteso = caso[:5]
         r = {'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': tit, 'descrizione': (desc + ' Ingredienti: ' + ', '.join(inci_) + '.'), 'prezzo': 10}
@@ -145,7 +162,7 @@ def main():
     if z['fotosensibilizzante']:
         sbagli += 1
         print('✗ un integratore con vitamina A risulta fotosensibilizzante')
-    n = len(CASI) + len(INTEGRATORI) + len(TRACCIA) + 2
+    n = len(CASI) + len(INTEGRATORI) + len(TRACCIA) + len(RETINOLO) + 2
     print(f'attivi: {n - sbagli}/{n} casi giusti')
     return 1 if sbagli else 0
 

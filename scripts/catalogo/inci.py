@@ -109,7 +109,10 @@ _SENZA_RETINOLO = re.compile(
     r"alternativ\w*\s+(?:\w+\s+){0,2}(?:al|a|to|for)\s+(?:del\s+|the\s+)?retin\w*"
     r"|retin\w*\s+(?:naturale|vegetale|natural|plant-?based|alternative|vegetal)\b|retin\w*-like|simile al retin\w*|come il retin\w*"
     r"|(?:senza|without|free from)\s+(?:il\s+)?retin\w*|retin\w*[- ]free"
-    r"|non\s+(?:pu[oò]|possono|puoi|potete|tollera\w*)\s+(?:usare\s+|utilizzare\s+)?(?:il\s+)?retin\w*", re.I)
+    r"|non\s+(?:pu[oò]|possono|puoi|potete|tollera\w*)\s+(?:usare\s+|utilizzare\s+)?(?:il\s+)?retin\w*"
+    # «3 volte più efficace del solo retinolo» (Caudalie Resveratrol-Lift, 26/12/2026): è un confronto
+    r"|(?:pi[uù]|more)\s+\w+\s+(?:del|di|than|rispetto\s+al)\s+(?:solo\s+|puro\s+|pure\s+)?retin\w*", re.I)
+RETINOIDI = {'retinolo', 'retinale', 'retinoide estere'}
 
 # concentrazioni scritte nei testi: «niacinamide 10%», «10% di niacinamide», «retinolo 0,3%». Ogni
 # percentuale va all'attivo più vicino, prima dopo e poi prima, entro poche parole.
@@ -355,12 +358,16 @@ def attivi(testo, inci=None, integratore=False, titolo=None):
     inci = [x for x in inci or [] if not _BHA_ANTIOSSIDANTE.match(x)]
     testo = _senza_bha(testo)
     sorgente_inci = ' , '.join(inci)
+    # ⚠️ la regola del 18/12 era scritta qui sopra ma la usava solo tipologie.py: le schede leggevano ancora il retinolo in
+    # «alternativa al retinolo» (Caudalie Resveratrol-Lift, Avène DermAbsolu, The Cure; 26/12/2026)
+    testo_retinoidi = _SENZA_RETINOLO.sub(' ', testo) if testo else testo
     for nome, rx in _RX:
-        if (sorgente_inci and rx.search(sorgente_inci)) or (testo and nome not in SOLO_DA_INCI
-                                                          and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(testo)):
+        t = testo_retinoidi if nome in RETINOIDI else testo
+        if (sorgente_inci and rx.search(sorgente_inci)) or (t and nome not in SOLO_DA_INCI
+                                                          and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(t)):
             trovati.setdefault(nome, None)
     for nome, v in _concentrazioni(testo).items():
-        if sorgente_inci and nome in SOLO_DA_INCI_SE_C_E and nome not in trovati:
+        if nome not in trovati and (nome in RETINOIDI or (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E)):
             continue
         trovati[nome] = None if (nome in MASSIMI and v > MASSIMI[nome]) else v
     if integratore:

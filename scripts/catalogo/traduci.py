@@ -199,9 +199,10 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     else:
         mancano.append('inci')
     # le frasi che parlano d'altro non dicono cosa c'è nel prodotto: «da usare con altri prodotti: con vitamina C…»,
-    # «simile a un prodotto con lo 0,5% di retinolo» (Zeno, 15/10), «applicarlo dopo un siero con vitamina C» (P-TIOX, 26/12)
+    # «simile a un prodotto con lo 0,5% di retinolo» (Zeno, 15/10), «applicarlo dopo un siero con vitamina C» (P-TIOX, 26/12),
+    # «per i prodotti contenenti acidi, retinolo o spicole si consiglia…» (VT PDRN Essence Stick Balm, 26/12)
     desc_attivi = ' '.join(f for f in re.split(r'(?<=[.;!?])\s+|<li>|</li>|\n', desc)
-                           if not re.search(r'altri prodotti|abbina|in combinazione|combinar|insieme (?:a|con)|appli\w+ dopo (?:un|una|il|la|lo)\b|simile a un|rispetto a|al posto d|invece d', f, re.I))
+                           if not re.search(r'altri prodotti|prodotti (?:che contengono|contenenti)|abbina|in combinazione|combinar|insieme (?:a|con)|appli\w+ dopo (?:un|una|il|la|lo)\b|simile a un|rispetto a|al posto d|invece d', f, re.I))
     testo = tit + ' . ' + desc_attivi
     pas = passaggio(tit) or passaggio(desc[:200])
     # «Dercos Technique Anti-Forfora Capelli Secchi»: il titolo dice solo «capelli», la descrizione dice che è
