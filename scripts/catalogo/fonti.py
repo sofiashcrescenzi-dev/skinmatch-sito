@@ -693,15 +693,42 @@ def open_beauty_facts(gtin):
     return {'inci': x['inci'], 'fonte': f'https://world.openbeautyfacts.org/product/{gtin}'} if x else None
 
 
-def arricchimenti_approvati():
-    """Le informazioni trovate da Zeno e approvate in admin (tabella arricchimenti di D1), per id prodotto."""
-    try:
-        import sys
-        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'admin'))
-        from d1 import sql
-        righe = sql("SELECT prodotto, campo, valore, fonte FROM arricchimenti WHERE stato = 'approvato' ORDER BY id")
-    except Exception:
-        return {}
+def arricchimenti_approvati(leggi=None, copia=None, attesa=4):
+    """Le informazioni trovate da Zeno e approvate in admin (tabella arricchimenti di D1), per id prodotto.
+
+    ⚠️ MAI UN DIZIONARIO VUOTO IN SILENZIO (27/12/2026): qui un errore di D1 restituiva {} e il giro andava avanti senza gli
+    INCI approvati. In una prova è successo per due negozi su diciotto: 242 prodotti senza ingredienti, attivi spariti e la
+    risposta sulla gravidanza passata da sì o no a «non si sa». Ora si riprova tre volte, poi vale l'ultima copia buona
+    (feeds-out/arricchimenti-approvati.json), e senza nemmeno quella ci si ferma: aggiorna.py lascia il catalogo di ieri.
+    Prova: scripts/catalogo/prova_arricchimenti.py."""
+    import sys
+    import time
+    copia = copia or CACHE.parent / 'arricchimenti-approvati.json'
+    if leggi is None:
+        def leggi():
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'admin'))
+            from d1 import sql
+            return sql("SELECT prodotto, campo, valore, fonte FROM arricchimenti WHERE stato = 'approvato' ORDER BY id")
+    righe, errore = None, ''
+    for giro in range(3):
+        try:
+            righe = leggi()
+            if righe:
+                break
+            errore = 'nessuna riga'
+        except Exception as e:  # noqa: BLE001 — la rete o wrangler: si riprova
+            errore = f'{type(e).__name__}: {str(e)[:160]}'
+        righe = None
+        if giro < 2:
+            time.sleep(attesa * (giro + 1))
+    if righe:
+        copia.parent.mkdir(parents=True, exist_ok=True)
+        copia.write_text(json.dumps(righe, ensure_ascii=False))
+    elif copia.exists():
+        righe = json.loads(copia.read_text())
+        print(f"arricchimenti: D1 non risponde ({errore}), uso l'ultima copia buona: {len(righe)} righe", file=sys.stderr)
+    else:
+        raise RuntimeError(f'arricchimenti approvati non letti e nessuna copia: {errore}')
     out = {}
     for r in righe:
         out.setdefault(r['prodotto'], {})[r['campo']] = {'valore': r['valore'], 'fonte': r['fonte']}
