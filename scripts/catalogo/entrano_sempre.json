@@ -156,6 +156,18 @@
   "tf-982946699": {
    "scelta": "187",
    "prova": "solare viso per la pelle sensibile: filtri chimici con biossido di titanio, ceramide 3 e squalano, senza profumo"
+  },
+  "bc-732013301361": {
+   "scelta": "193",
+   "prova": "Neostrata Restore Ultra Moisturizing Face Cream: gluconolattone al secondo posto dell'INCI"
+  },
+  "fm-63735": {
+   "scelta": "193",
+   "prova": "Abib Heartleaf Sun Essence: solare con filtri ammessi in Europa, senza omosalato, con houttuynia e niacinamide"
+  },
+  "bc-8809598455634": {
+   "scelta": "191",
+   "prova": "COSRX Aloe 54.2 Tone-Up venduto da Beautycos (Danimarca): prende il posto della versione spedita da Hong Kong"
   }
  },
  "offerta_di": {
@@ -750,6 +762,14 @@
    ],
    "inci": "Aqua, Dibutyl Adipate, Dicaprylyl Carbonate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Dimethicone, Glycerin, Ethylhexyl Triazone, Squalane, Tapioca Starch, Tris-Biphenyl Triazine (Nano), Titanium Dioxide (Nano), Cetearyl Alcohol, Microcrystalline Cellulose, Behenyl Alcohol, Potassium Cetyl Phosphate, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Butylene Glycol, Capryloyl Glycine, Caprylyl Glycol, Carbomer, Cellulose Gum, Ceramide 3, Cetearyl Glucoside, Cholesterol, Decyl Glucoside, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Disodium Phosphate, Lauryl Glucoside, o-Cymen-5-ol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Sodium Hydroxide, Stearic Acid, Trisodium Ethylenediamine Disuccinate, Undecylenoyl Glycine, Xanthan Gum",
    "fonte": "schede di Top Farmacia (fino al carbomer) e Liki24 (lk-466558), in italiano, riportata ai nomi INCI"
+  },
+  "fm-63735": {
+   "titolo": "Abib Heartleaf Sun Essence Calming Drop, protezione solare viso SPF 50+, 50 ml",
+   "fonte": "50 ml la chiama «lozione viso protezione molto alta», cioè SPF 50+ (raccomandazione 2006/647/CE); il titolo del negozio la faceva passare per un siero (scelta 193)"
+  },
+  "bc-732013301361": {
+   "titolo": "Neostrata Restore Ultra Moisturizing Face Cream, crema viso con gluconolattone, 40 g",
+   "fonte": "INCIDecoder: gluconolattone al secondo posto dell'INCI"
   }
  }
 }

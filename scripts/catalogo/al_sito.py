@@ -523,6 +523,16 @@ def altro_prodotto(o, s):
     return None
 
 
+# i negozi che spediscono da fuori dall'Unione europea (negozi.json, campo spedizione)
+NEGOZI_FUORI_UE = {'YesStyle', 'Stylevana'}
+VERSIONE_UE = {'sv-52007': 'bc-8809598455634'}  # COSRX Aloe 54.2 Tone-Up: la vende Beautycos, danese
+
+
+def con_omosalato(s):
+    inci = s.get('inci') or []
+    return 'homosalate' in (' '.join(inci) if isinstance(inci, list) else str(inci)).lower()
+
+
 def togli_altri_prodotti(s, tutte):
     """Leva dalle offerte di `s` quelle che sono un altro prodotto. Restano gli abbinamenti fatti a mano (il gemello approvato
     in admin, «offerta_di» di entrano_sempre.json). Rende le tolte, col perché."""
@@ -532,6 +542,9 @@ def togli_altri_prodotti(s, tutte):
         a_mano = x and (x.get('gemello') == s['id'] or s.get('gemello') == x['id'] or ENTRANO['offerta_di'].get(x['id']) == s['id'])
         # deciso a mano: l'offerta è di un'altra scheda, o di nessuna (vuoto)
         altrui = x and ENTRANO['offerta_di'].get(x['id'], s['id']) != s['id']
+        if con_omosalato(s) and o['negozio'] in NEGOZI_FUORI_UE:  # anche se la scheda del negozio l'INCI non ce l'ha
+            tolte.append({'prodotto': s['id'], 'offerta': o['id'], 'negozio': o['negozio'], 'prezzo': o['prezzo'], 'perche': 'omosalato, spedito da fuori UE'})
+            continue
         perche = None if not x or a_mano else 'deciso a mano' if altrui else altro_prodotto(x, s)
         if perche:
             tolte.append({'prodotto': s['id'], 'offerta': o['id'], 'negozio': o['negozio'], 'prezzo': o['prezzo'], 'perche': perche})
@@ -842,6 +855,14 @@ def main(candidati=None):
     TUTTE = {s['id']: s for ss in [schede] + altri for s in ss}
     _pj = R / 'src' / 'data' / 'prodotti.json'
     gia_online = {p['id'] for p in json.loads(_pj.read_text())['prodotti']} if _pj.exists() else set()
+    # ⚠️ I SOLARI CON OMOSALATO SPEDITI DA FUORI UE (26/12/2026, scelta 191 del PO). In Europa l'omosalato si può usare solo
+    # nei prodotti viso non spray, fino al 7,34%; altrove le formule arrivano al 10-15%, e l'etichetta non dice la
+    # percentuale. Un negozio europeo può vendere solo la versione europea; YesStyle e Stylevana spediscono da Hong Kong:
+    # i loro restano fuori. Fragrance.com è olandese e resta.
+    fuori_ue = {s['id'] for ss in altri for s in ss if s.get('negozio') in NEGOZI_FUORI_UE and con_omosalato(s)}
+    if fuori_ue:
+        print('solari con omosalato spediti da fuori UE, tolti:', len(fuori_ue), '·', ', '.join(sorted(fuori_ue & gia_online)) or 'nessuno online')
+    altri = [[s for s in ss if s['id'] not in fuori_ue] for ss in altri]
     schede, conti = unisci(schede, altri, candidati, gia_online)
     # LE MARCHE APERTE DOPO IL 15/10 (Federico, 16/10: «studiamo bene tutti i prodotti»): non entrano per marca ma
     # prodotto per prodotto, in qualsiasi negozio, anche Liki24; le scelte stanno in decisioni_negozi.json
@@ -866,6 +887,7 @@ def main(candidati=None):
     if vietati:
         print('fermi per un ingrediente vietato:', len(vietati), '·', '; '.join(f'{i}: {", ".join(v)}' for i, v in list(vietati.items())[:5]))
     esclusi = {**esclusi, **{i: 'ingrediente vietato: ' + ', '.join(v) for i, v in vietati.items()}}
+    esclusi = {**esclusi, **{i: 'solare con omosalato spedito da fuori UE' for i in fuori_ue}}
     schede = [s for s in schede if s['id'] not in esclusi]
     # ⚠️ LE RICARICHE FUORI (24/11/2026, il PO: «se sono ricariche toglile e basta, a me serve il prodotto»). Una ricarica
     # è la vaschetta da infilare nel vasetto che hai già: senza marca nella foto (le Vinoperfect di Liki24 sembravano
@@ -925,6 +947,9 @@ def main(candidati=None):
             tolti_ean[s['id']] = s['gemello']
             if stesso_formato(s, ci_sono[s['gemello']]):  # stessa confezione in un altro negozio: la sua offerta resta (scelta 171)
                 aggiungi_offerta(ci_sono[s['gemello']], s)
+    for tolto, resta in VERSIONE_UE.items():  # la pagina della versione di fuori rinvia a quella europea
+        if tolto in fuori_ue and resta in ci_sono:
+            tolti_ean[tolto] = resta
     if tolti_ean:
         print('stesso codice a barre, una pagina sola:', len(tolti_ean), 'schede tolte')
         (R / 'feeds-out' / 'doppi-ean.json').write_text(json.dumps(tolti_ean, ensure_ascii=False, indent=0))

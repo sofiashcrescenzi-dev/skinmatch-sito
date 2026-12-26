@@ -165,4 +165,8 @@ def main():
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    esito = main()
+    # 26/12/2026 (scelta 192 del PO): subito dopo, i richiami europei dei cosmetici contro il catalogo
+    import subprocess
+    subprocess.run([sys.executable, str(QUI / 'richiami_ue.py'), *[a for a in sys.argv[1:] if a == '--senza-segnalazione']], timeout=600, check=False)
+    sys.exit(esito)
