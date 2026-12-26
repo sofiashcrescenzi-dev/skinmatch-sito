@@ -183,7 +183,14 @@
     "tempi": "",
     "nota": "La tassa UE sui piccoli pacchi la paga YesStyle."
    },
-   "codici": [],
+   "codici": [
+    {
+     "codice": "15SANTA",
+     "descrizione": "15% di sconto",
+     "scade": "2026-12-29",
+     "da": "rete"
+    }
+   ],
    "nota": "Awin, programma 25699 (YesStyle IT), 5-10% dall'API Awin (14/11/2026); approva l'86% delle vendite. K-beauty e J-beauty: secondo prezzo accanto a Stylevana, solo le marche decise e i prodotti scelti uno per uno. Metà dei titoli è in spagnolo: fonti.yesstyle() riporta in italiano le parole del tipo di prodotto. Feed bellezza 101597 (FEED_YESSTYLE). Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 4,70 € dal feed Awin; gratis sopra i 45 € (striscia del sito italiano, 14/11/2026). La tassa UE sui piccoli pacchi la paga YesStyle."
   },
   {
@@ -288,7 +295,14 @@
     "tempi": "",
     "nota": ""
    },
-   "codici": [],
+   "codici": [
+    {
+     "codice": "LAETT24",
+     "descrizione": "5% di sconto",
+     "scade": "2030-04-01",
+     "da": "rete"
+    }
+   ],
    "nota": "TradeTracker, campagna 38172, 5,6%, cookie 15 giorni (4/12/2026). In catalogo ma fuori dai test (Federico, 4/12/2026). Fuori coprimaterassi e voci di servizio. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): Non dichiarata nel feed (4/12/2026)."
   },
   {
