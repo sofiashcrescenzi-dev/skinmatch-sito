@@ -29,6 +29,7 @@ export default function Piede({ rivista }: { rivista: boolean }) {
             {rivista && <Link href="/rivista">La Rivista</Link>}
           </nav>
           <nav className="pila piccolo" style={{ ['--gap' as string]: '6px' }} aria-label="Skinmatch">
+            <Link href="/come-funziona">Come funziona</Link>
             <Link href="/chi-siamo">Chi siamo</Link>
             <Link href="/assistenti">Skinmatch in ChatGPT e Claude</Link>
             <Link href="/privacy">Privacy</Link>

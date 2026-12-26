@@ -1,0 +1,38 @@
+/* COME FUNZIONA (26/12/2026): solo questa pagina. Colori, raggi e caratteri sono quelli del sito. */
+.cf-testata { display: grid; gap: clamp(20px, 4vw, 56px); grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); align-items: center; }
+.cf-esempio { display: grid; gap: clamp(16px, 2.4vw, 28px); align-items: start; }
+.cf-risposte { list-style: none; margin: 0; padding: 0; display: grid; }
+.cf-risposte li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--riga); }
+.cf-risposte li:first-child { border-top: 1px solid var(--riga); }
+.cf-domanda { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.45; color: var(--grigio); }
+.cf-risposte strong { font-size: 17px; line-height: 1.35; }
+.cf-punti { font-size: 13.5px; font-weight: 700; color: var(--terra); background: var(--accento-tenue); border-radius: 999px; padding: 4px 11px; white-space: nowrap; }
+.cf-tipo { background: var(--foglio); border: 1px solid var(--riga); border-radius: var(--raggio); overflow: hidden; }
+.cf-tipo-testo { display: grid; gap: 14px; padding: clamp(18px, 2.6vw, 28px); }
+.cf-tipo h3 a { color: inherit; text-decoration: none; }
+.cf-tipo h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.cf-assi { display: grid; gap: 8px; }
+.cf-routine { list-style: none; margin: 0; padding: 0; display: grid; }
+.cf-routine li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--riga); }
+.cf-routine li:first-child { border-top: 1px solid var(--riga); }
+.cf-icona { width: 44px; height: 44px; border-radius: 999px; display: grid; place-items: center; background: var(--accento-tenue); color: var(--terra); }
+.cf-passo { display: grid; gap: 1px; }
+.cf-passo strong { font-size: 17px; line-height: 1.3; }
+.cf-attivi { grid-column: 2; font-size: 15px; color: var(--testo); }
+.cf-medico { display: grid; gap: clamp(20px, 3.4vw, 48px); background: var(--attenzione-tenue); border-radius: var(--raggio); padding: clamp(20px, 3.6vw, 44px); }
+.cf-segni { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 7px; }
+.cf-segni li::marker { color: var(--attenzione); }
+.cf-voci { margin: 0; display: grid; }
+.cf-voci > div { display: grid; gap: 4px; padding: 15px 0; border-top: 1px solid var(--riga); }
+.cf-voci dt { font-family: var(--font-titolo); font-weight: 700; font-size: 18px; line-height: 1.3; }
+.cf-voci dd { margin: 0; max-width: 68ch; line-height: 1.6; }
+.cf-parti { list-style: none; margin: 0; padding: 0; display: grid; }
+.cf-parti li { display: grid; gap: 3px; padding: 13px 0; border-top: 1px solid var(--riga); }
+.cf-parti a { font-weight: 700; font-size: 17px; color: var(--terra); text-decoration: underline; text-underline-offset: 4px; justify-self: start; padding: 4px 0; }
+.cf-parti span { max-width: 68ch; line-height: 1.6; }
+@media (min-width: 760px) {
+  .cf-voci > div, .cf-parti li { grid-template-columns: minmax(150px, 240px) minmax(0, 1fr); gap: 28px; align-items: baseline; }
+  .cf-routine li { grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1.2fr); }
+  .cf-attivi { grid-column: 3; }
+}
+@media (min-width: 860px) { .cf-esempio, .cf-medico { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

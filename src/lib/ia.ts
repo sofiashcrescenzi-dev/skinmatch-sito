@@ -9,6 +9,7 @@ import { BIOTIPI, ARTICOLI, TERMINI, ATTIVI, NOZIONI, CATALOGO, TEST, NOMI_AREA,
 import { PRODOTTI, nelGruppo, indirizzo, euro, negozio, prodottiPer, biotipiPer, type Prodotto } from '@/lib/catalogo';
 import { bisognoPerBiotipo, prodottiDelBisogno, BISOGNI } from '@/lib/integratori';
 import { estesa } from '@/lib/schede';
+import { CHI, DATI, INTRO, MEDICO, PAROLE, PARTI, PERCORSI, RISPOSTE_TUE, SCELTA, esempio } from '@/lib/come-funziona';
 import { INDIRIZZO_MCP, PASSI, ESEMPI, COSA_FA, STRUMENTI, PRIVACY_ASSISTENTI } from '@/lib/assistenti';
 
 export const BASE = 'https://skinmatch.it';
@@ -300,6 +301,66 @@ ${m.testo.join('\n\n')}`).join('\n\n')}
 `);
 }
 
+// Come funziona (26/12/2026, scelta 227): gli stessi testi e lo stesso esempio della pagina /come-funziona
+export function mdComeFunziona() {
+  const e = esempio();
+  const voci = (l: [string, string][]) => l.map(([t, d]) => `- **${t}.** ${d}`).join('\n');
+  return pulito(`# Come funziona Skinmatch
+
+> ${INTRO} Pagina: ${abs('/come-funziona')}
+
+Percorsi: ${PERCORSI.map((p) => `${p.nome.toLowerCase()}, circa ${p.minuti} minuti`).join('; ')}.
+
+${e ? `## Un test, dalla prima risposta alla routine
+
+Una persona di esempio, donna fra i 25 e i 34 anni, fa il percorso del viso: ${e.domande} domande, circa ${e.minuti} minuti. Le risposte che danno punti:
+
+${e.righe.map((r) => `- ${r.domanda} **${r.risposta}** (${r.punti.map((p) => `+${p.n} ${p.nome.toLowerCase()}`).join(', ')})`).join('\n')}
+
+Risultato: **${e.biotipo.titolo}** (${abs(mdDi(`/biotipi/${e.biotipo.id}`))}).${e.tendenze.length ? ` Tendenze: ${e.tendenze.map((t) => t.toLowerCase()).join('; ')}.` : ''}
+
+La routine che ne esce:
+
+${e.routine.map((p) => `- **${p.nome}**, ${p.quando}${p.attivi ? `: con ${p.attivi}` : ''}`).join('\n')}` : ''}
+
+## Chi decide che cosa consigliarti
+
+${SCELTA.join('\n\n')}
+
+Il metodo per intero: ${abs(mdDi('/rivista/metodo-skinmatch'))}
+
+## Quando ti mandiamo da un medico
+
+I segni da far vedere: ${MEDICO.segni.join('; ')}.
+
+${MEDICO.dopo}
+
+${MEDICO.gravidanza}
+
+## Da dove arrivano i dati
+
+${voci(DATI)}
+
+## Chi controlla che cosa
+
+${voci(CHI)}
+
+## Che fine fanno le tue risposte
+
+${RISPOSTE_TUE}
+
+## Che cosa trovi oltre al test
+
+${PARTI.map((p) => `- [${p.nome}](${abs(p.href)}): ${p.testo}`).join('\n')}
+
+## Le parole che usiamo
+
+${voci(PAROLE)}
+
+${NON_DIAGNOSI} ${AFFILIAZIONE}
+`);
+}
+
 // Skinmatch dentro ChatGPT e Claude (13/12/2026): gli stessi testi della pagina /assistenti
 export function mdAssistenti() {
   return pulito(`# Skinmatch dentro ChatGPT e Claude
@@ -339,7 +400,7 @@ export function pagineMd(): Record<string, () => string | null> {
   const out: Record<string, () => string | null> = {
     index: mdIndice, test: mdTest, biotipi: mdBiotipi, rivista: mdRivista, 'rivista/lo-sapevi-che': mdNozioni,
     glossario: mdGlossario, catalogo: mdCatalogo, integratori: mdIntegratori, 'chi-siamo': mdChiSiamo,
-    assistenti: mdAssistenti,
+    assistenti: mdAssistenti, 'come-funziona': mdComeFunziona,
   };
   for (const b of BIOTIPI) out[`biotipi/${b.id}`] = () => mdBiotipo(b);
   for (const a of ARTICOLI) out[`rivista/${a.slug}`] = () => mdArticolo(a);
@@ -372,6 +433,7 @@ export function llmsTxt() {
 - [Integratori per bisogno](${abs(mdDi('/integratori'))})
 - [Glossario e attivi](${abs(mdDi('/glossario'))})
 - [La rivista](${abs(mdDi('/rivista'))})
+- [Come funziona Skinmatch: il test, i dati e chi li controlla](${abs(mdDi('/come-funziona'))})
 - [Chi siamo](${abs(mdDi('/chi-siamo'))})
 - [Skinmatch dentro ChatGPT e Claude: come collegarlo](${abs(mdDi('/assistenti'))})
 

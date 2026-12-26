@@ -338,7 +338,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
       ))}
 
       {azioni}
-      <p className="piccolo">Calcolato col metodo di Skinmatch{DATA_METODO ? ` aggiornato al ${dataIt(DATA_METODO)}` : ''} (versione {improntaMetodo()}){DATA_CATALOGO ? `, con i prodotti e i prezzi del ${dataIt(DATA_CATALOGO)}` : ''}. <Link className="link" href="/chi-siamo">Come funziona</Link>.</p>
+      <p className="piccolo">Calcolato col metodo di Skinmatch{DATA_METODO ? ` aggiornato al ${dataIt(DATA_METODO)}` : ''} (versione {improntaMetodo()}){DATA_CATALOGO ? `, con i prodotti e i prezzi del ${dataIt(DATA_CATALOGO)}` : ''}. <Link className="link" href="/come-funziona">Come funziona</Link>.</p>
       <p className="piccolo">Alcuni link sono di affiliazione: se compri, Skinmatch riceve una piccola commissione, a te non costa nulla in più.</p>
     </div>
   );
