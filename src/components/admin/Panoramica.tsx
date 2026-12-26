@@ -1,6 +1,6 @@
 'use client';
 
-// LA PANORAMICA (26/12/2026). Legge le stesse vie di prima (/api/admin/traffico, google, ia, wavly, social-numeri, conto/riepilogo),
+// LA PANORAMICA (26/12/2026). Legge le stesse vie di prima (/api/admin/traffico, google, ia, wavly, social-numeri, conto/somme),
 // fa i conti in src/lib/panoramica.ts e monta il disegno di vivo/panoramica.js. In più c'è solo la stessa lettura spostata sul periodo
 // prima, per dire come va. ⚠️ Finché i dati non arrivano, e quando non arrivano, lo dice una frase: mai uno zero.
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -22,7 +22,7 @@ export default function Panoramica() {
   const traffico = useApi<Traffico & ConChiave>(`/api/admin/traffico?${per.q}`), trafficoP = useApi<Traffico & ConChiave>(`/api/admin/traffico?${pp.q}`);
   const google = useApi<Google & ConChiave>(`/api/admin/google?${per.q}`), ia = useApi<Ia & ConChiave>(`/api/admin/ia?${per.q}`), iaP = useApi<Ia & ConChiave>(`/api/admin/ia?${pp.q}`);
   const wavly = useApi<Social>('/api/admin/wavly'), proprio = useApi<{ profili: Social['profili']; video: Social['post'] }>('/api/admin/social-numeri');
-  const conto = useApi<Conto>('/api/admin/conto/riepilogo'), cruscotto = useApi<{ ultimo: { dati: { posthog?: PostHog } } | null }>('/api/admin/documento?tipo=cruscotto');
+  const conto = useApi<Conto>('/api/admin/conto/somme'), cruscotto = useApi<{ ultimo: { dati: { posthog?: PostHog } } | null }>('/api/admin/documento?tipo=cruscotto');
   // la risposta di un altro periodo non si mostra sotto il nome di questo
   const giusta = <T extends ConChiave>(d: T | null, k: string) => (d && (d.chiave == null || d.chiave === k) ? d : null);
   const T = giusta(traffico.dati, per.chiave), T0 = giusta(trafficoP.dati, pp.chiave), G = giusta(google.dati, per.chiave), A = giusta(ia.dati, per.chiave), A0 = giusta(iaP.dati, pp.chiave);

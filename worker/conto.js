@@ -27,7 +27,7 @@
 //   /api/conto/dati         GET  tutto quello che sappiamo, da scaricare (GDPR, art. 15 e 20)
 //   /api/conto/elimina      POST {conferma: 'ELIMINA'}
 //   /api/recensioni         GET  ?prodotto=: le recensioni pubblicate di un prodotto · POST {id, motivo}: segnala
-//   /api/admin/conto/*      (da worker/index.js, dietro Access) riepilogo, tester, coda delle recensioni, apertura
+//   /api/admin/conto/*      (da worker/index.js, dietro Access) somme (solo totali, per la Panoramica), riepilogo, tester, coda delle recensioni, apertura
 //
 // ⚠️ IN PROVA: finché in «impostazioni» aperto ≠ 'si', entrano solo le email di ADMIN_EMAILS e della tabella «tester».
 // L'apertura la decide Federico da admin › Iscritti (5/12/2026: aperta, «dobbiamo portare online ciò che c'è in integration»).
@@ -725,13 +725,29 @@ export async function adminConto(req, env, via, corpo, email) {
   const DB = env.UTENTI;
   const tutti = async (sql, ...v) => (await DB.prepare(sql).bind(...v).all()).results;
 
-  if (via === 'riepilogo') {
-    const [numeri, stati, coda, segnalate, tester, posta] = await Promise.all([
+  // i totali, senza una riga che riguardi una persona sola: li usano «somme» e «riepilogo»
+  const totali = async () => {
+    const [numeri, stati, extra] = await Promise.all([
       DB.prepare(`SELECT (SELECT COUNT(*) FROM persone) AS persone, (SELECT COUNT(*) FROM persone WHERE completata_il IS NOT NULL) AS complete,
         (SELECT COUNT(*) FROM persone WHERE ultimo_accesso > datetime('now', '-30 days')) AS attive,
         (SELECT COUNT(DISTINCT persona) FROM routine) AS con_routine, (SELECT COUNT(DISTINCT persona) FROM diario) AS con_diario,
         (SELECT COUNT(*) FROM risultati) AS risultati`).first(),
       tutti('SELECT stato, COUNT(*) AS n FROM recensioni GROUP BY stato'),
+      DB.prepare(`SELECT (SELECT COUNT(*) FROM persone WHERE creata_il > datetime('now', '-7 days')) AS nuove_7,
+        (SELECT COUNT(*) FROM accessi WHERE fornitore = 'google') AS con_google, (SELECT COUNT(*) FROM persone WHERE telegram_chat IS NOT NULL) AS con_telegram,
+        (SELECT COUNT(*) FROM promemoria_inviati WHERE il > datetime('now', '-30 days')) AS promemoria_30,
+        (SELECT COUNT(*) FROM persone WHERE stato = 'sospeso') AS sospese`).first().catch(() => ({})),
+    ]);
+    return { numeri, stati, extra };
+  };
+
+  // ⚠️ LA PANORAMICA RICEVE SOLO I TOTALI (26/12/2026, scelta 201 di Federico): niente nomi, email, testi o link.
+  // Chi è iscritto si vede soltanto in admin › Iscritti, che continua a leggere «riepilogo».
+  if (via === 'somme') return json(await totali());
+
+  if (via === 'riepilogo') {
+    const [{ numeri, stati, extra }, coda, segnalate, tester, posta] = await Promise.all([
+      totali(),
       tutti(`SELECT r.id, r.prodotto, r.pallini, r.testo, r.creata_il, r.modificata_il, p.nome_pubblico,
         (SELECT COUNT(*) FROM recensioni x WHERE x.persona = r.persona AND x.stato = 'pubblicata') AS pubblicate
         FROM recensioni r JOIN persone p ON p.id = r.persona WHERE r.stato = 'in_attesa' ORDER BY r.creata_il LIMIT 100`),
@@ -740,10 +756,6 @@ export async function adminConto(req, env, via, corpo, email) {
       tutti('SELECT email, aggiunto_da, il FROM tester ORDER BY il DESC'),
       tutti('SELECT id, a, oggetto, link, scade, il FROM posta_prova WHERE scade > ?1 ORDER BY id DESC LIMIT 30', Date.now()),
     ]);
-    const extra = await DB.prepare(`SELECT (SELECT COUNT(*) FROM persone WHERE creata_il > datetime('now', '-7 days')) AS nuove_7,
-      (SELECT COUNT(*) FROM accessi WHERE fornitore = 'google') AS con_google, (SELECT COUNT(*) FROM persone WHERE telegram_chat IS NOT NULL) AS con_telegram,
-      (SELECT COUNT(*) FROM promemoria_inviati WHERE il > datetime('now', '-30 days')) AS promemoria_30,
-      (SELECT COUNT(*) FROM persone WHERE stato = 'sospeso') AS sospese`).first().catch(() => ({}));
     const avvisiExtra = await avvisiAttivi(env);
     // chi ha scelto ogni avviso e quanti ne sono partiti in 30 giorni (solo numeri); le tabelle possono non esserci ancora
     const avvisi = await DB.prepare(`SELECT ${TIPI_AVVISI.map((t) => `(SELECT COUNT(*) FROM persone p WHERE (SELECT c.valore FROM consensi c WHERE c.persona = p.id AND c.cosa = '${COSE_AVVISI[t]}' ORDER BY c.il DESC, c.id DESC LIMIT 1) = 1) AS scelte_${t},

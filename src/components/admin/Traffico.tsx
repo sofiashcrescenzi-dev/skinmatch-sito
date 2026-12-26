@@ -85,7 +85,7 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
   const cruscotto = useApi<{ ultimo: { dati: Cruscotto } | null }>(vista === 'traffico' ? '/api/admin/documento?tipo=cruscotto' : null);
   // gli iscritti di Il mio Skinmatch, per la Dashboard (5/12/2026: «dentro più numeri possibili»)
   const wavly = useApi<{ aggiornato: string; profili: { piattaforma: string; follower: number | null }[]; post: { visualizzazioni: number | null }[] }>(vista === 'traffico' ? '/api/admin/wavly' : null);
-  const conto = useApi<{ numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number }; stati: { stato: string; n: number }[]; extra?: { nuove_7: number; con_google: number; con_telegram: number; promemoria_30: number } }>(vista === 'traffico' ? '/api/admin/conto/riepilogo' : null);
+  const conto = useApi<{ numeri: { persone: number; complete: number; attive: number; con_routine: number; con_diario: number; risultati: number }; stati: { stato: string; n: number }[]; extra?: { nuove_7: number; con_google: number; con_telegram: number; promemoria_30: number } }>(vista === 'traffico' ? '/api/admin/conto/somme' : null);
   const r = giusti?.righe || [];
   const vendite = giusti?.vendite || [];
   const nomeProdotto = useMemo(() => (id: string) => prodottoDi(id)?.nome || `Prodotto non più in catalogo (${id})`, []);
