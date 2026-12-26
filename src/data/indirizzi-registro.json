@@ -209,6 +209,10 @@
 "id": "sb-9636_13960",
 "primo": "2026-12-15"
 },
+"balsamo-men": {
+"id": "lk-902136",
+"primo": "2026-12-26"
+},
 "balsamo-naturia": {
 "id": "lk-238844",
 "primo": "2026-12-04"
@@ -1793,6 +1797,10 @@
 "id": "lk-549904",
 "primo": "2026-12-04"
 },
+"crema-madagascar-centella-poremizing-light-gel": {
+"id": "sb-39517_47142",
+"primo": "2026-12-26"
+},
 "crema-madeca-time-reverse-season7": {
 "id": "sv-83602",
 "primo": "2026-12-04"
@@ -1800,6 +1808,10 @@
 "crema-magra-dermatite-atopica-leggera": {
 "id": "lv-8564986282252",
 "primo": "2026-12-04"
+},
+"crema-man": {
+"id": "lk-946428",
+"primo": "2026-12-26"
 },
 "crema-man-dopo-barba": {
 "id": "tf-930585866",
@@ -1984,6 +1996,10 @@
 "crema-peonia": {
 "id": "lk-775098",
 "primo": "2026-12-22"
+},
+"crema-perfect-matt-nc-antieta": {
+"id": "lk-791658",
+"primo": "2026-12-26"
 },
 "crema-perfezionante-intensiva": {
 "id": "lk-877514",
@@ -2297,6 +2313,10 @@
 "id": "lk-886612",
 "primo": "2026-12-04"
 },
+"crema-skin-renewing": {
+"id": "lk-582627",
+"primo": "2026-12-26"
+},
 "crema-skin-renewing-contorno-peptidi": {
 "id": "tf-951064551",
 "primo": "2026-12-04"
@@ -2469,6 +2489,10 @@
 "id": "lk-242308",
 "primo": "2026-12-22"
 },
+"crema-solare-fotoultra-redness": {
+"id": "lk-941990",
+"primo": "2026-12-26"
+},
 "crema-solare-glutatione-niacinamide": {
 "id": "lk-726555",
 "primo": "2026-12-20"
@@ -2608,6 +2632,10 @@
 "crema-solare-sensifine-ar-lenitiva": {
 "id": "lk-157222",
 "primo": "2026-12-04"
+},
+"crema-solare-senza-profumo": {
+"id": "sn-190024195",
+"primo": "2026-12-26"
 },
 "crema-solare-silk-touch-color-repaskin": {
 "id": "lk-307101",
@@ -4741,6 +4769,10 @@
 "id": "af-943372843",
 "primo": "2026-12-14"
 },
+"integratore-b12-50mcg-sublinguale": {
+"id": "af-934038858",
+"primo": "2026-12-26"
+},
 "integratore-bio-selenio-zinco": {
 "id": "lk-185261",
 "primo": "2026-12-04"
@@ -4756,6 +4788,10 @@
 "integratore-bisglicinato-magnesio-stanchezza": {
 "id": "tf-950992901",
 "primo": "2026-12-14"
+},
+"integratore-cal-mag-zinc": {
+"id": "lk-922653",
+"primo": "2026-12-26"
 },
 "integratore-citrato": {
 "id": "lk-242072",
@@ -4980,6 +5016,10 @@
 "integratore-mito-ricrescita-uomo": {
 "id": "fs-986583971",
 "primo": "2026-12-05"
+},
+"integratore-msm-plus": {
+"id": "tf-935376374",
+"primo": "2026-12-26"
 },
 "integratore-natural-vita": {
 "id": "af-947414621",
@@ -5540,6 +5580,10 @@
 "lozione-prevenzione-caduta": {
 "id": "lk-908167",
 "primo": "2026-12-04"
+},
+"lozione-pro-ds": {
+"id": "tf-951372022",
+"primo": "2026-12-26"
 },
 "lozione-resurface-plus-acido-glicolico": {
 "id": "lk-935937",
@@ -7453,6 +7497,10 @@
 "id": "lk-194368",
 "primo": "2026-12-04"
 },
+"siero-aall-clear": {
+"id": "lk-913460",
+"primo": "2026-12-26"
+},
 "siero-ac-control": {
 "id": "lk-882605",
 "primo": "2026-12-04"
@@ -7640,6 +7688,10 @@
 "siero-attivatore-capillare-isfrp-1": {
 "id": "lk-771878",
 "primo": "2026-12-04"
+},
+"siero-b-bomb": {
+"id": "lk-194371",
+"primo": "2026-12-26"
 },
 "siero-balanceful-cica-equilibrante-grasse": {
 "id": "fm-66894",
@@ -8364,6 +8416,10 @@
 "siero-madagascar-centella": {
 "id": "sv-29654",
 "primo": "2026-12-04"
+},
+"siero-madagascar-centella-azelaic-acid": {
+"id": "ys-1137301407",
+"primo": "2026-12-26"
 },
 "siero-madeca-mela-capture": {
 "id": "sv-98187",

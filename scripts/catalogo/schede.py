@@ -77,6 +77,10 @@ def marca_canonica(marca, dec):
 
 
 DEC_NEGOZI = json.loads((Path(__file__).parent / 'decisioni_negozi.json').read_text())
+# ⚠️ I PRODOTTI CHE RIEMPIONO UN VUOTO MISURATO (26/12/2026, scelta 150 del PO): entrano_sempre.json. «entrano»: con quale
+# vuoto e con quale prova, e in al_sito.py passano oltre i posti per marca. «schede»: il titolo, l'INCI e il vegano letti
+# dalla fonte scritta accanto quando il feed non li dice; qui diventano la scheda, così il giro del mattino non li perde.
+ENTRANO = json.loads((Path(__file__).parent / 'entrano_sempre.json').read_text())
 PELLE_INT = r'capelli|unghie|pelle|cute|collagen|ialuronic|biotin|cheratin|cistin|astaxant|carotene|polypodium|fernblock|abbronzatura|sole|solare|hair|skin|nails|beauty|bellezza'
 NON_PELLE_INT = r'multivitamin|energia|immunitar|neuro|memoria|sonno|stanchezza|articolaz|digest|intestin|cardio|colesterol'
 
@@ -172,9 +176,24 @@ def scegli(r, dec, negozio=None):
     if x['decisione'] == 'selezione' and x['linee'] and 'solo alternativa' not in nota and not scelto:
         if not any(k(l) in k(r['titolo']) for l in x['linee']):
             return False, 'fuori dalle linee scelte', None
-    if 'con attivi' in nota and not [a for a in I.attivi(r['titolo'] + ' ' + (r['descrizione'] or '')[:800]) if a['nome'] != 'acqua termale']:
+    # il filtro solare non è fra gli attivi riconosciuti, e la nota «con attivi» fermava ogni solare di Avène, La Roche-Posay,
+    # Bioderma e CeraVe: un prodotto scelto uno per uno passa (26/12/2026, scelta 150)
+    if 'con attivi' in nota and not scelto and not [a for a in I.attivi(r['titolo'] + ' ' + (r['descrizione'] or '')[:800]) if a['nome'] != 'acqua termale']:
         return False, 'senza attivi (la marca entra solo come alternativa con attivi)', None
     return True, None, ruolo
+
+
+def a_mano(s):
+    """Quello che entrano_sempre.json dice della scheda (bisogni, vegano, misura, forma): lo dice la fonte scritta lì, il feed no."""
+    m = ENTRANO['schede'].get(s['id']) or {}
+    for c in ('vegano', 'integrazione', 'bisogni', 'forma', 'sottotitolo'):
+        if c in m:
+            s[c] = m[c]
+    if m.get('lavoro'):
+        s['lavoro_mano'] = m['lavoro']
+    if m.get('misura') and not s.get('misura'):  # il titolo del negozio non la dice, la descrizione sì
+        s['misura'] = m['misura']
+        s['al_10'] = round(s['prezzo'] / m['misura']['valore'] * 10, 2)
 
 
 def correggi(s, corr):
@@ -201,6 +220,8 @@ def main():
     schede, esclusi, grezzi = [], [], {}
     for r in getattr(fonti, a.negozio)(a.file):
         r['marca'] = marca_canonica(r['marca'], dec)
+        mio = ENTRANO['schede'].get(f"{r.get('prefisso', 'lk')}-{r['id']}") or {}
+        r['titolo'] = mio.get('titolo') or r['titolo']
         tieni, motivo, ruolo = scegli(r, dec, a.negozio)
         if not tieni:
             if motivo != 'marca non scelta':
@@ -211,6 +232,8 @@ def main():
         # gli attivi dichiarati dal produttore, approvati in admin (Zeno, 16/10)
         dich = (approvati.get(f"{r.get('prefisso', 'lk')}-{r['id']}", {}).get('attivi') or {}).get('valore') if a.arricchisci else None
         s = traduci.scheda(r, segmento=seg, dichiarati=dich)
+        if mio.get('inci'):
+            s = traduci.scheda(r, {'inci': mio['inci'], 'fonte': mio['fonte']}, segmento=seg, dichiarati=dich)
         # l'INCI approvato vale anche quando quello del negozio è troncato (serve intero per dire «senza profumo»)
         if a.arricchisci and ('inci' in s['mancano'] or 'inci intero' in s['mancano']):
             extra = None
@@ -235,6 +258,7 @@ def main():
         # (Ureadin Ultra 20 «antirughe», cioè anti-rugosità, per talloni e gomiti). La zona viene dalla scheda del
         # produttore (arricchimenti approvati): con «corpo» o «unghie» esce dalla routine del viso (ZONE in motore.ts),
         # la pagina resta, e i bisogni del viso (segni del tempo, imperfezioni, pori) cadono.
+        a_mano(s)
         correggi(s, approvati.get(s['id'], {}) if a.arricchisci else {})
         s['completezza'] = traduci.completezza(s)
         schede.append(s)
@@ -250,6 +274,7 @@ def main():
                 r = grezzi[s['id']]
                 n = traduci.scheda(r, {'inci': ', '.join(gemello['inci']), 'fonte': f"stesso prodotto, altro formato ({gemello['id']})"}, segmento=s['segmento'])
                 n['ruolo'], n['segmento'] = s['ruolo'], s['segmento']
+                a_mano(n)
                 correggi(n, approvati.get(n['id'], {}) if a.arricchisci else {})  # le correzioni restano (CeraVe SA, 28/11)
                 n['completezza'] = traduci.completezza(n)
                 schede[i] = n
