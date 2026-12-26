@@ -10,11 +10,16 @@ import { completo } from '@/lib/legale';
 import { incroci, ingredienti, marche } from '@/lib/percorsi';
 import ESAURITI from '@/data/esauriti.json';
 import { categoriaDi } from '@/lib/indirizzo';
+import MAPPE from '@/data/mappe.json';
 import type { Product } from '@/lib/products';
 
 export const BASE = 'https://skinmatch.it';
 
-type Voce = { url: string; lastmod?: string; immagini?: string[] };
+// ⚠️ La data delle schede è vera: l'ultimo cambio di prezzo, negozi, nome o descrizione nella storia del catalogo
+// (scripts/mappe.py). Dove non si sa, niente data.
+const CAMBIATI = (MAPPE as unknown as { cambiati?: Record<string, string> }).cambiati || {};
+
+export type Voce = { url: string; lastmod?: string; immagini?: string[] };
 
 export const FILE: Record<string, () => Voce[]> = {
   'pagine.xml': () => [
@@ -35,7 +40,7 @@ export const FILE: Record<string, () => Voce[]> = {
   'schede.xml': () => unici([
     ...PRODOTTI.flatMap((p) => {
       const u = indirizzo(p);
-      return u ? [{ url: `${BASE}${u}`, immagini: p.image && /^https:\/\//.test(p.image) ? [p.image] : undefined }] : [];
+      return u ? [{ url: `${BASE}${u}`, lastmod: CAMBIATI[p.id], immagini: p.image && /^https:\/\//.test(p.image) ? [p.image] : undefined }] : [];
     }),
     // le pagine esaurite restano nell'indice (4/12/2026, come sugli altri siti): la data è il giorno in cui sono uscite
     ...Object.values((ESAURITI as unknown as { esauriti: Record<string, Product & { uscito?: string }> }).esauriti || {}).flatMap((e) => {
@@ -61,9 +66,10 @@ export function urlset(voci: Voce[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${righe.join('\n')}\n</urlset>\n`;
 }
 
-export function indice(): string {
+export function indice(scelte: string[] = []): string {
   // + le discussioni del Salone aperte in lettura (S11, 5/12/2026): quella la scrive il Worker, dal database
-  const righe = [...Object.keys(FILE).filter((f) => FILE[f]().length), 'salone.xml'].map((f) => `<sitemap><loc>${BASE}/sitemaps/${f}</loc></sitemap>`);
+  const righe = [...Object.keys(FILE).filter((f) => FILE[f]().length), 'salone.xml'].map((f) => `<sitemap><loc>${BASE}/sitemaps/${f}</loc></sitemap>`)
+    .concat(scelte.map((f) => `<sitemap><loc>${BASE}/${f}</loc></sitemap>`));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${righe.join('\n')}\n</sitemapindex>\n`;
 }
 

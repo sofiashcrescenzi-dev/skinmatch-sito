@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { scelte } from '@/lib/mappe';
 
 export const dynamic = 'force-static';
 
@@ -15,7 +16,7 @@ export default function robots(): MetadataRoute.Robots {
   const regola = { allow: '/', disallow: ['/admin', '/api/', '/il-mio-skinmatch', '/promemoria/'] };
   return {
     rules: [{ userAgent: '*', ...regola }, { userAgent: IA, ...regola }],
-    sitemap: 'https://skinmatch.it/sitemap.xml',
+    sitemap: ['sitemap.xml', ...(scelte().strategia.length ? ['sitemap-strategia.xml'] : []), 'sitemap-importanti.xml'].map((f) => `https://skinmatch.it/${f}`),
     host: 'https://skinmatch.it',
   };
 }

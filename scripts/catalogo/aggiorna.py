@@ -57,7 +57,9 @@ GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.jso
             # 18/12/2026 (T4, sì del PO): le tipologie, rifatte dopo la selezione
             'src/data/tipologie.json',
             # 25/12/2026: le sostanze delle allergie accertate, per la domanda del test
-            'src/data/allergeni.json']
+            'src/data/allergeni.json',
+            # 26/12/2026: le scelte delle sitemap (scripts/mappe.py)
+            'src/data/mappe.json']
 impronta = lambda: hashlib.md5(b''.join(f.read_bytes() for f in FILE if f.exists())).hexdigest()
 prima = impronta()
 subprocess.run([sys.executable, str(Path(__file__).parent / 'clic.py')], cwd=R)
@@ -150,6 +152,9 @@ if prima != dopo or codici_nuovi:
     # Mac: il catalogo nuovo si registra e si spinge qui (solo i file che genera il catalogo, più le foto nuove), poi
     # si mette in coda e si chiama il flusso, che pubblica come per «Pubblica» dall'admin.
     git = lambda *a: subprocess.run(['git', *a], cwd=R, capture_output=True, text=True)
+    # le scelte delle sitemap e le date vere delle schede (scripts/mappe.py): se non riesce restano quelle di ieri
+    venv = Path.home() / '.venv-gsc' / 'bin' / 'python'
+    subprocess.run([str(venv) if venv.exists() else sys.executable, str(R / 'scripts' / 'mappe.py')], cwd=R, check=False, timeout=900)
     git('add', '--', *[f for f in GENERATI if (R / f).exists()], 'public/immagini', 'media')
     if (R / 'scripts' / 'catalogo' / 'foto-scontorni.json').exists():  # l'indice delle foto gia guardate dallo scontorno
         git('add', '--', 'scripts/catalogo/foto-scontorni.json')

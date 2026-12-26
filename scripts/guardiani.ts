@@ -16,7 +16,8 @@ import { NEGOZI, negozioPerNome } from '../src/lib/dati';
 import { offerteDi, scegliNegozi, spedizione, TOLLERANZA } from '../src/lib/offerte';
 import { categoriaDi } from '../src/lib/indirizzo';
 import { ritaglio } from '../src/lib/ritaglio';
-import { FILE } from '../src/lib/sitemap';
+import { FILE, urlset } from '../src/lib/sitemap';
+import { scelte } from '../src/lib/mappe';
 import { frasiNonPubblicate } from '../src/lib/contesti';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -104,6 +105,11 @@ const presi = [...PRODOTTI.map((p) => [p.slug, p.id]), ...ESAU.map((e) => [e.slu
 regola('indirizzi pubblicati passati a un altro prodotto (indirizzi congelati)', presi.map(([s, i]) => `${s}: era ${REG[s!].id}, ora ${i}`), 'BLOCCA');
 const mappa = Object.values(FILE).flatMap((f) => f().map((v) => v.url));
 regola('sitemap con indirizzi doppi', doppi(mappa), 'BLOCCA');
+const S = scelte();
+const tutte = new Set(mappa);
+const scelti = [...S.importanti, ...S.strategia].map((v) => v.url);
+regola('sitemap strategia e importanti: indirizzi ripetuti o fuori dalla completa', [...doppi(scelti), ...scelti.filter((u) => !tutte.has(u))], 'BLOCCA');
+regola('sitemap oltre 45.000 indirizzi o 45 MB, o importanti oltre 300 o vuota', [...Object.entries(FILE).filter(([, f]) => { const v = f(); return v.length > 45000 || Buffer.byteLength(urlset(v)) > 45e6; }).map(([n]) => n), ...(S.importanti.length > 300 || !S.importanti.length ? [`importanti ${S.importanti.length}`] : [])], 'BLOCCA');
 regola('negozi attivi sotto il 3,2% di commissione', NEGOZI.negozi.filter((n) => n.attivo && n.commissione != null && n.commissione < 3.2).map((n) => n.nome), 'BLOCCA');
 
 // le foto scontornate (24/12/2026): il file che la card chiede deve esserci, se no si vede un'immagine rotta. AVVISA: una
