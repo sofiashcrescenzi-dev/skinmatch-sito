@@ -530,7 +530,9 @@ def togli_altri_prodotti(s, tutte):
     for o in s.get('offerte_altre') or []:
         x = tutte.get(o['id'])
         a_mano = x and (x.get('gemello') == s['id'] or s.get('gemello') == x['id'] or ENTRANO['offerta_di'].get(x['id']) == s['id'])
-        perche = None if not x or a_mano else altro_prodotto(x, s)
+        # deciso a mano: l'offerta è di un'altra scheda, o di nessuna (vuoto)
+        altrui = x and ENTRANO['offerta_di'].get(x['id'], s['id']) != s['id']
+        perche = None if not x or a_mano else 'deciso a mano' if altrui else altro_prodotto(x, s)
         if perche:
             tolte.append({'prodotto': s['id'], 'offerta': o['id'], 'negozio': o['negozio'], 'prezzo': o['prezzo'], 'perche': perche})
         else:

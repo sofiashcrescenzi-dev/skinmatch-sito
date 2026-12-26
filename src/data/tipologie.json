@@ -360,8 +360,11 @@
 ]
 },
 "bc-732013301545":{
-"tipo":"fuori",
-"sottotipo":"corpo"
+"tipo":"creme",
+"sottotipo":"classiche",
+"attivi":[
+"aha-pha"
+]
 },
 "bc-732013302160":{
 "tipo":"creme",
@@ -530,8 +533,8 @@
 ]
 },
 "bc-850018802017":{
-"tipo":"capelli",
-"sottotipo":"maschera",
+"tipo":"maschere",
+"sottotipo":"crema-gel",
 "attivi":[
 "ialuronico",
 "ceramidi",
@@ -572,8 +575,8 @@
 "sottotipo":"crema-gel"
 },
 "bc-896364002947":{
-"tipo":"capelli",
-"sottotipo":"maschera",
+"tipo":"maschere",
+"sottotipo":"crema-gel",
 "attivi":[
 "ceramidi",
 "ialuronico",
@@ -699,8 +702,8 @@
 ]
 },
 "cf-9595":{
-"tipo":"fuori",
-"sottotipo":"corpo",
+"tipo":"detergenti",
+"sottotipo":null,
 "momento":"giorno"
 },
 "cn-41955058876581":{
@@ -743,7 +746,8 @@
 "tipo":"sieri",
 "sottotipo":"olio",
 "attivi":[
-"bakuchiol"
+"bakuchiol",
+"retinoidi"
 ]
 },
 "cn-41955149185189":{
@@ -772,6 +776,7 @@
 "tipo":"occhi",
 "sottotipo":null,
 "attivi":[
+"retinoidi",
 "bakuchiol",
 "ialuronico"
 ]
@@ -941,6 +946,13 @@
 "tipo":"capelli",
 "sottotipo":"senza-risciacquo"
 },
+"cr-780172-Leniskin-Acquisto Singolo":{
+"tipo":"capelli",
+"sottotipo":"lozione-fiale",
+"attivi":[
+"aha-pha"
+]
+},
 "cr-780176-CremaBalsamoNutriente-Acquisto Singolo":{
 "tipo":"capelli",
 "sottotipo":"balsamo"
@@ -984,6 +996,13 @@
 "cr-791027-spray-riequilibrante-Acquisto singolo":{
 "tipo":"capelli",
 "sottotipo":"lozione-fiale"
+},
+"fm-19451":{
+"tipo":"maschere",
+"sottotipo":"crema-gel",
+"attivi":[
+"ialuronico"
+]
 },
 "fm-19452":{
 "tipo":"maschere",
@@ -1811,7 +1830,7 @@
 },
 "ib-GM_214259":{
 "tipo":"detergenti",
-"sottotipo":"gel",
+"sottotipo":"balsamo",
 "attivi":[
 "ceramidi"
 ]
@@ -5875,6 +5894,10 @@
 "ialuronico"
 ]
 },
+"lk-659376":{
+"tipo":"creme",
+"sottotipo":"classiche"
+},
 "lk-660198":{
 "tipo":"detergenti",
 "sottotipo":"latte-crema"
@@ -8115,6 +8138,10 @@
 "ialuronico"
 ]
 },
+"lk-892151":{
+"tipo":"detergenti",
+"sottotipo":"latte-crema"
+},
 "lk-892245":{
 "tipo":"occhi",
 "sottotipo":"crema",
@@ -9855,10 +9882,11 @@
 },
 "sb-19547_23585":{
 "tipo":"sieri",
-"sottotipo":"alternative-retinolo",
+"sottotipo":"retinoidi",
 "attivi":[
 "bakuchiol",
-"peptidi"
+"peptidi",
+"retinoidi"
 ]
 },
 "sb-19549_23587":{
@@ -9888,8 +9916,8 @@
 "formato":"grande"
 },
 "sb-20394_24017":{
-"tipo":"capelli",
-"sottotipo":"maschera",
+"tipo":"maschere",
+"sottotipo":"crema-gel",
 "attivi":[
 "ceramidi"
 ]
@@ -13043,7 +13071,7 @@
 },
 "tf-950832978":{
 "tipo":"occhi",
-"sottotipo":"crema",
+"sottotipo":null,
 "attivi":[
 "ialuronico"
 ]
@@ -13330,8 +13358,8 @@
 "sottotipo":"vitamina-d"
 },
 "tf-987964727":{
-"tipo":"capelli",
-"sottotipo":"maschera"
+"tipo":"maschere",
+"sottotipo":"crema-gel"
 },
 "tf-988053892":{
 "tipo":"detergenti",
@@ -14077,7 +14105,7 @@
 },
 "ys-1137366183":{
 "tipo":"detergenti",
-"sottotipo":"schiuma",
+"sottotipo":null,
 "attivi":[
 "vitamina-c",
 "aha-pha",
@@ -14373,12 +14401,7 @@
 "bc-818625024581":{
 "da":"solari",
 "a":"occhi",
-"perche":"titolo: «eye» · sottotipo: descrizione: «crema» · attivi: ialuronico (17° nell'INCI, sotto l'1%)"
-},
-"bc-850018802017":{
-"da":"maschere",
-"a":"capelli",
-"perche":"descrizione: capelli · sottotipo: «mask» · attivi: ialuronico (14° nell'INCI), ceramidi (16° nell'INCI), pantenolo (23° nell'INCI)"
+"perche":"titolo: «eye» · sottotipo: texture della scheda: crema · attivi: ialuronico (17° nell'INCI, sotto l'1%)"
 },
 "bc-8809416470184":{
 "da":"sieri",
@@ -14389,11 +14412,6 @@
 "da":"sieri",
 "a":"tonici",
 "perche":"titolo: «essence» · sottotipo: «essence» · attivi: niacinamide (5° nell'INCI), pantenolo (10° nell'INCI)"
-},
-"bc-896364002947":{
-"da":"maschere",
-"a":"capelli",
-"perche":"descrizione: capelli · sottotipo: «mask» · attivi: ceramidi (15° nell'INCI), ialuronico (18° nell'INCI), pantenolo (23° nell'INCI)"
 },
 "cf-167777":{
 "da":"creme",
@@ -14865,11 +14883,6 @@
 "a":"maschere",
 "perche":"titolo: «masque» · sottotipo: «exfoli»"
 },
-"sb-20394_24017":{
-"da":"maschere",
-"a":"capelli",
-"perche":"descrizione: capelli · sottotipo: «mask» · attivi: ceramidi (nella descrizione)"
-},
 "sb-31630_36583":{
 "da":"attivi",
 "a":"maschere",
@@ -15080,11 +15093,6 @@
 "a":"creme",
 "perche":"titolo: «balsamo» · sottotipo: «repair» · attivi: ialuronico (nella descrizione)"
 },
-"tf-987964727":{
-"da":"maschere",
-"a":"capelli",
-"perche":"descrizione: capelli · sottotipo: «maschera»"
-},
 "ys-1052684694":{
 "da":"sieri",
 "a":"tonici",
@@ -15137,14 +15145,6 @@
 }
 },
 "fuori":{
-"bc-732013301545":{
-"sottotipo":"corpo",
-"perche":"categoria del negozio: «skin care - body - body butter»"
-},
-"cf-9595":{
-"sottotipo":"corpo",
-"perche":"categoria del negozio: «igiene corpo e deodoranti»"
-},
 "lk-774244":{
 "sottotipo":"trucco",
 "perche":"titolo: «foundat»"
