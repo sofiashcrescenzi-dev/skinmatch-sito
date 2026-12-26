@@ -147,6 +147,9 @@ export const daSera = (x: Prodotto, obiettivo: string | undefined) => { const a 
 export const RETINOIDI = ['retinolo', 'retinale', 'retinoide estere'];
 export const haRetinoide = (x: Prodotto) => RETINOIDI.some((a) => attiviDi(x).has(a)) || /retin(o|a)|adapa/i.test(`${x.name} ${x.subtitle || ''}`);
 export const ACIDI = ['acido glicolico', 'acido lattico', 'acido mandelico', 'acido salicilico', 'LHA', 'PHA'];
+/** Un acido che esfolia davvero: in un siero, in un esfoliante che resta sulla pelle o nel trattamento della sera; non la traccia in una crema. */
+export const acidoCheLavora = (x: Prodotto, passaggio: string) => ACIDI.some((a) => attiviDi(x).has(a)) && passaggio !== 'detergente'
+  && (passaggio === 'sera' || ['sieri', 'esfolianti'].includes(tipologiaDi(x.id)?.tipo || ''));
 
 // ——— la pelle ———
 export type Pelle = { tipi: string[]; bisogni: string[]; bisogno?: string; biotipo?: string; reattiva: boolean; giovane: boolean; attivi: string[]; leggera: boolean; ricca?: boolean; uomo?: boolean; evita?: string[] };

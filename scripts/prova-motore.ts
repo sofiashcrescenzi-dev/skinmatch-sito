@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { TEST, type Percorso } from '../src/lib/dati';
 import { PRODOTTI, prodottoPerId } from '../src/lib/catalogo';
 import { conBudget, consiglia, domandeDi, estremiBudget, percheVuoto, senzaAllergeni, type PassaggioScelto, type Risposte, type Risultato } from '../src/lib/motore';
-import { ACIDI, PAVIMENTO, SCONTO, TETTI, attiviDi, alternative, conSpicole, copia, dopobarba, fa, fuoriPosto, haRetinoide, lavoriDi, perChi, resisteAcqua, tettoDi } from '../src/lib/motore-scelta';
+import { ACIDI, acidoCheLavora, PAVIMENTO, SCONTO, TETTI, attiviDi, alternative, conSpicole, copia, dopobarba, fa, fuoriPosto, haRetinoide, lavoriDi, perChi, resisteAcqua, tettoDi } from '../src/lib/motore-scelta';
 import { zonaDi } from '../src/lib/simili';
 import { diOggi, budgetDi } from '../src/lib/risposte';
 import { perConto } from '../src/lib/conto-risultato';
@@ -139,16 +139,19 @@ ok('barba: un dopobarba a chi si rade, niente a chi non si rade, l\'esfoliante a
   for (const b of ['lame', 'elettrico']) assert.ok(dopobarba(id(con({ ...uomo, barba: b, dopobarba: 'niente' }), 'barba')!.consigliato.prodotto), b);
   assert.ok(!id(con({ ...uomo, barba: 'mai' }), 'barba'));
   const lunga = con({ ...uomo, barba: 'lunga' }), v = lunga.aree[0].vuoti.find((x) => x.id === 'barba-lunga'); assert.ok(id(lunga, 'barba-lunga') || (v && percheVuoto(v, lunga).includes('barba')));
-  // l'esfoliante per i peli è un passaggio suo, oppure lo fa un acido che la routine ha già, e allora lo dice la sua nota (motore.ts).
-  // Quale dei due tocca dipende dal catalogo del giorno (il 26/12 la crema di una persona aveva l'acido lattico): si provano tutte le età
-  let suoi = 0;
-  for (const eta of ['meno-25', '35-44', '55-piu']) for (const tzona of ['opachi', 'poco-lucidi', 'lucidi']) {
-    const peli = con({ ...uomo, eta, tzona, barba: 'lame', dopobarba: 'peli' }), suo = id(peli, 'incarniti'); if (suo) suoi++;
+  // l'esfoliante per i peli è un passaggio suo, oppure lo fa un siero, un esfoliante o il trattamento della sera che la routine ha già, e
+  // allora lo dice la sua nota. La traccia di acido in una crema non conta (26/12/2026, scelta 188 di Federico), e senza un acido adatto
+  // a quella persona il passaggio resta vuoto col suo perché: mai un siero idratante al posto dell'esfoliante. Si provano tutte le età
+  let suoi = 0, vuoti = 0;
+  for (const eta of ['meno-25', '35-44', '55-piu']) for (const tzona of ['opachi', 'poco-lucidi', 'lucidi']) for (const sole of ['sempre', 'mai']) {
+    const peli = con({ ...uomo, eta, tzona, sole, barba: 'lame', dopobarba: 'peli' }), suo = id(peli, 'incarniti'); if (suo) suoi++;
     const chi = suo || passi(peli).map(({ s }) => s).find((s) => (s.note || []).some((n) => n.includes('peli che crescono sotto la pelle')));
-    assert.ok(chi && ACIDI.some((a) => attiviDi(chi.consigliato.prodotto).has(a)), `${eta} ${tzona}`);
-    if (suo) assert.ok(giornataDi(peli).passi.find((p) => p.scelta.passaggio.id === 'incarniti')!.orario.ogni);
+    if (!chi) { const v = peli.aree[0].vuoti.find((x) => x.id === 'incarniti'); assert.ok(v && percheVuoto(v, peli).length > 40, `${eta} ${tzona} ${sole}`); if (sole === 'mai') assert.match(percheVuoto(v!, peli), /sole/); vuoti++; continue; }
+    assert.notEqual(sole, 'mai'); assert.ok(ACIDI.some((a) => attiviDi(chi.consigliato.prodotto).has(a)), `${eta} ${tzona}`);
+    if (suo) { assert.ok(giornataDi(peli).passi.find((p) => p.scelta.passaggio.id === 'incarniti')!.orario.ogni); for (const q of due(suo)) assert.ok(ACIDI.some((a) => attiviDi(q).has(a)), q.name); }
+    else assert.ok(acidoCheLavora(chi.consigliato.prodotto, chi.passaggio.id), chi.consigliato.prodotto.name);
   }
-  assert.ok(suoi >= 5, `solo ${suoi} su 9 con l'esfoliante suo`);
+  assert.ok(suoi >= 5 && vuoti >= 9, `${suoi} con l'esfoliante suo, ${vuoti} vuoti`);
 });
 // i patch, i cofanetti e il siero «per viso e contorno occhi» sono in catalogo, ma non sono il contorno occhi di ogni giorno (letto nella pagina dei risultati)
 ok('zone: principale e alternativa sono contorno occhi veri, non patch, cofanetti o sieri per il viso', () => {

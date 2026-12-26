@@ -18,7 +18,7 @@ import { TEST, BIOTIPI, cheratoliticiApprovati, type Area, type Biotipo, type Co
 import { PRODOTTI, rispetta, type Prodotto } from './catalogo';
 import { zonaDi, formaDi } from './simili';
 import { tipologiaDi } from './tipologie';
-import { ordina, alternative, menoCari, adatto, alSuoPosto, perChi, veroSolare, contornoOcchi, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, perBarba, fa, haRetinoide, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
+import { ordina, alternative, menoCari, adatto, alSuoPosto, perChi, veroSolare, contornoOcchi, daSera, resisteAcqua, lavoriDi, attiviDi, conSpicole, dopobarba, perBarba, fa, haRetinoide, acidoCheLavora, ACIDI, ATTIVI_SERA, type Voto, type Pelle, type Regole, type RegoleAlt } from './motore-scelta';
 import { serveA, indicazioneDi, NON_ESISTE, type NonEsiste } from './integratori';
 import { acceso } from './interruttori';
 import { diOggi, budgetDi } from './risposte';
@@ -428,7 +428,9 @@ function scegli(area: Area, ps: Passaggio, p: Profilo, b: Bisogni, biotipo: Biot
     if (ps.id === 'spf') { meglioSe((x) => !(x.scheda?.misura?.unita === 'ml' && x.scheda.misura.valore >= 150)); meglioSe((x) => veroSolare(x, false)); meglioSe((x) => veroSolare(x, true)); if (p.scelte.sole === 'aperto') meglioSe(resisteAcqua); }
     // il trattamento della sera ha l'attivo giusto o non c'è: un esfoliante qualsiasi non è un trattamento
     if (ps.id === 'sera') voti = voti.filter((v) => daSera(v.x, String(p.scelte.obiettivo)));
-    if (ps.id === 'incarniti') meglioSe((x) => ACIDI.some((a) => attiviDi(x).has(a)));
+    // ⚠️ PER I PELI SOTTO LA PELLE SERVE UN ESFOLIANTE O NIENTE (26/12/2026): con la pelle secca o che si arrossa gli acidi sono già
+    // stati tolti e qui restava un siero idratante qualsiasi, che per i peli non fa niente. Vuoto, e il risultato dice perché.
+    if (ps.id === 'incarniti') voti = voti.filter((v) => ACIDI.some((a) => attiviDi(v.x).has(a)));
     // «Dopo la rasatura»: un dopobarba, non la schiuma; con le lame senza alcol, se l'elenco lo dice; col rasoio elettrico prima le formule leggere (Pelle.leggera)
     if (ps.id === 'barba') {
       voti = voti.filter((v) => dopobarba(v.x));
@@ -585,8 +587,11 @@ export function consiglia(percorso: Percorso, date: Risposte): Risultato {
       if (area === 'integrazione' && passaggi.length + vuoti.length >= MASSIMO_INTEGRATORI) break;
       // il trattamento della sera è per l'obiettivo: se un limite l'ha tolto (un neo da far vedere), non c'è niente da trattare
       if (ps.id === 'sera' && tolti.has(String(p.scelte.obiettivo))) continue;
-      // per i peli sotto la pelle basta un esfoliante: se la routine ha già un acido, fa lui anche questo
-      const acido = ps.id === 'incarniti' ? passaggi.find((x) => ACIDI.some((a) => attiviDi(x.consigliato.prodotto).has(a)) && x.passaggio.id !== 'detergente') : undefined;
+      // per i peli sotto la pelle basta un esfoliante: se la routine ha già un acido, fa lui anche questo.
+      // ⚠️ L'ACIDO DEVE LAVORARE (26/12/2026, scelta 188 di Federico): contano i sieri, gli esfolianti e il trattamento della sera.
+      // In una crema da giorno, in un solare o in un dopobarba l'acido è spesso una traccia (Esthederm: acido lattico dopo il
+      // profumo), e per quella traccia restava senza esfoliante chi ha i peli sotto la pelle.
+      const acido = ps.id === 'incarniti' ? passaggi.find((x) => acidoCheLavora(x.consigliato.prodotto, x.passaggio.id)) : undefined;
       if (acido) { acido.note = [...(acido.note || []), 'Serve anche per i peli che crescono sotto la pelle: usalo nei giorni in cui non ti radi.']; continue; }
       const s = scegli(area, ps, p, b, biotipo, tratti, delicati, giro);
       const sue = note.filter((n) => n.passaggio === ps.id).map((n) => n.testo);
@@ -622,6 +627,7 @@ export function percheVuoto(ps: Passaggio, r: Risultato): string {
   const p = r.profilo;
   // una cute che sta bene non ha bisogno di un trattamento: non è una mancanza del catalogo
   if (ps.id === 'trattamento' && r.aree.find((a) => a.area === 'cute')?.biotipo?.bisogni.capelli?.[0] === 'mantenimento') return 'Alla tua cute basta lo shampoo giusto: un trattamento in più non serve.';
+  if (ps.id === 'incarniti' && p.scelte.sole === 'mai') return 'Gli esfolianti rendono la pelle più sensibile al sole: per i peli sotto la pelle li aggiungiamo quando la protezione solare è un’abitudine di ogni mattina.';
   if (ps.id === 'sera' && p.scelte.sole === 'mai') return 'Gli attivi della sera rendono la pelle più sensibile al sole: li aggiungiamo quando la protezione solare è un’abitudine di ogni mattina.';
   if ((ps.id === 'sera' || ps.id === 'incarniti') && (p.punti.idr || 0) >= 4) return 'Con la pelle così secca gli acidi la irriterebbero: prima rimettila in sesto con la crema e la protezione solare.';
   if (ps.id === 'barba-lunga') return 'Nel catalogo non abbiamo ancora un olio o un balsamo per la barba. Intanto usa il detergente del viso anche sotto la barba, e la crema dove la pelle tira.';
