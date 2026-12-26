@@ -1,6 +1,6 @@
 {
  "_nota": "L'architettura del test. Si modifica da skinmatch.it/admin/domande: questo file lo riscrive la pubblicazione dell'admin (scripts/admin/pubblica.py). Le regole del gioco sono in src/lib/motore.ts.",
- "_versione": "2026-12-25",
+ "_versione": "2026-12-26",
  "assi": [
   {
    "id": "sebo",
@@ -467,7 +467,7 @@
    "id": "viso",
    "nome": "Viso",
    "titolo": "Il test della tua pelle",
-   "descrizione": "Domande su quello che vedi allo specchio: lucidità, tensione, rossori, imperfezioni. Ne esce il tuo biotipo e una routine di tre, quattro o cinque passaggi.",
+   "descrizione": "Domande su ciò che vedi allo specchio: lucidità, tensione, rossori, imperfezioni. Ne esce il tuo biotipo e una routine da tre a cinque passaggi.",
    "immagine": "test-viso",
    "aree": [
     "pelle"
@@ -503,7 +503,7 @@
    "id": "cute",
    "nome": "Cute e capelli",
    "titolo": "Il test del cuoio capelluto",
-   "descrizione": "Quanto in fretta si ungono le radici, la forfora, la caduta, lo stato delle lunghezze. Ne esce il biotipo della tua cute con shampoo e trattamento.",
+   "descrizione": "Domande su radici, forfora, caduta e lunghezze. Ne esce il biotipo della tua cute, con shampoo e trattamento.",
    "immagine": "test-cute",
    "aree": [
     "cute"
@@ -527,8 +527,8 @@
   {
    "id": "integrazione",
    "nome": "Integrazione",
-   "titolo": "Il tuo giro integrativo",
-   "descrizione": "Sonno, energia, difese, vitamina D, omega-3 e, se vuoi, pelle e capelli: le domande su come vivi e mangi. Ne escono al massimo tre integratori, ognuno con l'indicazione autorizzata in Europa.",
+   "titolo": "Il test degli integratori",
+   "descrizione": "Domande su sonno, energia, difese, alimentazione e, se vuoi, pelle e capelli. Ne escono al massimo tre integratori, ognuno con l'indicazione autorizzata in Europa.",
    "immagine": "test-integrazione",
    "aree": [
     "integrazione"
@@ -557,7 +557,7 @@
    "id": "completo",
    "nome": "Test Completo",
    "titolo": "Il test che analizza la tua pelle e la tua cute",
-   "descrizione": "Pelle, cute e integrazione in un solo giro, senza ripetere le domande in comune. La routine intera, con un integratore solo se serve.",
+   "descrizione": "Pelle, cute e integrazione in un solo giro, senza domande ripetute. Ne esce la routine intera, con un integratore solo se serve.",
    "immagine": "test-completo-selfie",
    "aree": [
     "pelle",
@@ -1052,7 +1052,7 @@
    "id": "condizioni",
    "area": "pelle",
    "multipla": true,
-   "testo": "Un medico ti ha diagnosticato una di queste condizioni della pelle?",
+   "testo": "Ti hanno diagnosticato una di queste condizioni della pelle?",
    "aiuto": "Puoi sceglierne più di una. In questi casi ti proponiamo solo prodotti delicati, da usare insieme alle indicazioni del medico che ti segue.",
    "opzioni": [
     {
@@ -2090,7 +2090,7 @@
      }
     }
    ],
-   "aiuto": "Pensa alle ultime settimane. Se ansia o umore basso durano da tempo, il primo passo è parlarne con il medico."
+   "aiuto": "Se ansia o umore basso durano da tempo, parla prima con il medico."
   },
   {
    "id": "raffreddori",
@@ -2099,7 +2099,7 @@
    "opzioni": [
     {
      "id": "raro",
-     "testo": "Quasi mai, al massimo una volta",
+     "testo": "Mai, o una volta",
      "punti": {
       "difese": 0
      }
@@ -2113,13 +2113,13 @@
     },
     {
      "id": "spesso",
-     "testo": "Quattro o più",
+     "testo": "Quattro volte o più",
      "punti": {
       "difese": 2
      }
     }
    ],
-   "aiuto": "Ci aiuta a capire se ha senso un sostegno per le difese."
+   "aiuto": "Serve a capire se ha senso un sostegno per le difese."
   },
   {
    "id": "frutta",
@@ -2182,7 +2182,7 @@
   {
    "id": "pesce",
    "area": "integrazione",
-   "testo": "Quanto spesso mangi pesce grasso, come salmone, sgombro o sardine?",
+   "testo": "In una settimana normale, quante volte mangi pesce grasso, come salmone, sgombro o sardine?",
    "opzioni": [
     {
      "id": "spesso",
@@ -2190,7 +2190,7 @@
     },
     {
      "id": "a-volte",
-     "testo": "Ogni tanto",
+     "testo": "Qualche volta al mese",
      "punti": {
       "omega": 1
      }
@@ -2211,14 +2211,14 @@
    "id": "noduli",
    "area": "pelle",
    "titolo": "Noduli dolorosi",
-   "testo": "Noduli grossi e dolorosi possono essere acne da curare con una terapia: un medico la valuta meglio di qualsiasi prodotto.",
+   "testo": "Noduli grossi e dolorosi possono essere un'acne da trattare con una terapia. La valuta un medico: nessun prodotto la sostituisce.",
    "solo_delicati": true
   },
   {
    "id": "rossore",
    "area": "pelle",
    "titolo": "Rossore costante",
-   "testo": "Un rossore quasi costante, con capillari visibili, può essere rosacea o couperose: va visto dal vivo.",
+   "testo": "Un rossore quasi costante con capillari visibili può essere rosacea o couperose. Va visto da un medico.",
    "solo_delicati": true
   },
   {
@@ -2391,7 +2391,7 @@
    "id": "dermatite-seborroica",
    "area": "cute",
    "titolo": "Dermatite seborroica",
-   "testo": "Con una dermatite seborroica diagnosticata, lo shampoo giusto accompagna la cura che ti è stata data: non la sostituisce.",
+   "testo": "Con una dermatite seborroica diagnosticata, lo shampoo giusto accompagna la cura che ti hanno dato e non la sostituisce.",
    "solo_delicati": false
   },
   {
@@ -2405,7 +2405,7 @@
    "id": "diradamento",
    "area": "cute",
    "titolo": "Diradamento da mesi",
-   "testo": "Un diradamento lento e costante ha quasi sempre una causa precisa (ormonale, genetica, carenze): un dermatologo la riconosce e prima si interviene, più si conserva.",
+   "testo": "Un diradamento lento, che dura da mesi, ha quasi sempre una causa precisa: ormonale, genetica o una carenza. Un dermatologo la riconosce, e prima si interviene più capelli si conservano.",
    "solo_delicati": false
   },
   {
@@ -2426,7 +2426,7 @@
    "id": "gravidanza-integratori",
    "area": "integrazione",
    "titolo": "Gravidanza o allattamento",
-   "testo": "In gravidanza e in allattamento gli integratori li sceglie il medico o l'ostetrica: per questo qui non te ne consigliamo nessuno.",
+   "testo": "In gravidanza e in allattamento gli integratori li sceglie il medico o l'ostetrica, per questo qui non ne consigliamo nessuno.",
    "solo_delicati": false
   },
   {

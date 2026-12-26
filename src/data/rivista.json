@@ -2,6 +2,79 @@
  "_nota": "Gli articoli pubblicati della Rivista. Li scrive la pubblicazione dell admin dopo il sì di Federico o Sofia.",
  "articoli": [
   {
+   "slug": "mani-screpolate-cosa-fare",
+   "titolo": "Mani screpolate: cosa fare e quale crema scegliere",
+   "sommario": "Acqua, detergenti e freddo aprono la barriera: come lavare le mani secondo i dermatologi, cosa cercare nella crema, quali del catalogo scegliere e quando serve il medico.",
+   "tipo": "guida",
+   "testo": "Per le mani screpolate contano due cose insieme: lavarle senza aggredirle e rimettere la crema ogni volta, sulla pelle ancora un po' umida. Una crema densa e senza profumo usata spesso serve più di una crema ricercata messa solo la sera.\n\n## Perché le mani si screpolano\n\nLo strato esterno della pelle trattiene l'acqua grazie a un tessuto di grassi, la [barriera](/rivista/pelle-secca-inverno). Acqua ripetuta, detergenti, freddo, sfregamento e solventi portano via parte di quei grassi. DermNet, un riferimento di dermatologia neozelandese, mette tra le cose che irritano le mani anche l'acqua da sola. Per questo si screpola chi le lava di continuo: chi cucina, chi pulisce, chi ha un bambino piccolo, chi lavora in un salone o in un reparto.\n\n## Come lavarle\n\nLe indicazioni dell'[American Academy of Dermatology](https://www.aad.org/public/everyday-care/skin-care-basics/dry/coronavirus-handwashing) per chi si lava spesso le mani:\n\n- almeno 20 secondi con acqua tiepida, non calda;\n- asciugare lasciando la pelle leggermente umida;\n- subito dopo, crema o unguento, spingendolo anche sulle punte delle dita e intorno alle unghie;\n- preferire prodotti senza profumo e senza coloranti, in tubetto o in vasetto;\n- se usi il gel disinfettante (con almeno il 60% di alcol), rimetti la crema quando è asciutto.\n\nPoi ci sono i guanti. Per i piatti e le pulizie DermNet consiglia guanti adatti, meglio in vinile che in gomma perché danno meno allergie, puliti, integri e tolti prima che la mano sudi. Fuori, col freddo, un paio di guanti caldi.\n\n## Cosa cercare nella crema\n\n- **Sostanze che fanno da coperchio** (gli occlusivi): vaselina, oli minerali, burri. L'AAD segnala che le creme con vaselina o olio minerale tendono a dare meno fastidio sulla pelle secca e screpolata. Una vaselina pura di farmacia, la sera, va benissimo.\n- **Sostanze che trattengono acqua**, come la glicerina.\n- **Grassi e lenitivi per la barriera**, come [ceramidi](/rivista/ceramidi) e [pantenolo](/rivista/pantenolo-a-cosa-serve).\n- **L'urea**, ma con criterio: [alle percentuali alte](/rivista/crema-urea-percentuale) è fatta per la pelle ispessita e sui taglietti può bruciare.\n\n## Quali creme del catalogo\n\nNessuna è «la» crema per tutti. I prezzi sono quelli indicativi del catalogo.\n\n**Da portare con sé**\n- **[Kao Curel Moisture Hand](/catalogo/creme/crema-curel-intensive-moisture-care-hand)**: una crema mani in tubetto da 50 g, con ceramidi, circa 13 €. Non abbiamo l'elenco completo degli ingredienti: se reagisci al profumo, controllalo sulla confezione.\n\n**Per le zone arrossate e screpolate**\n- **[La Roche-Posay Cicaplast B5+](/catalogo/creme/crema-cicaplast-baume-b5-lenitiva-riparatrice)**: balsamo senza profumo con pantenolo al 5%, burro di karité, derivati della centella e zinco. 100 ml, circa 18 €. C'è anche il [formato da 40 ml](/catalogo/creme/crema-cicaplast-baume-b5-lenitiva-vitamina-e), circa 13 €. Sulle ferite aperte non si mette.\n\n**Da tenere vicino al lavandino, se anche il resto del corpo è secco**\n- **[Uriage Xemose Crema](/catalogo/creme/crema-xemose)**: senza profumo, con ceramidi, per pelli molto secche. 400 ml, circa 20 €.\n- **[A-Derma Exomega Control Crema](/catalogo/creme/crema-exomega-control-emolliente)**: senza profumo, con niacinamide, pensata per la pelle secca a tendenza atopica. 400 ml, circa 24 €.\n\n**Per la pelle dura, senza tagli**\n- **[ISDIN Ureadin Ultra 20](/catalogo/creme/crema-ureadin-ultra-20)**: urea al 20%, 100 ml, circa 18 €. Contiene profumo e oli essenziali: lasciala stare se le mani sono irritate, hanno taglietti o reagiscono ai profumi.\n\n## La sera, un'ora coi guanti\n\nLava le mani con acqua tiepida, tamponale, stendi uno strato abbondante di crema o di vaselina e infila un paio di guanti di cotone. Tienili almeno un'ora, o tutta la notte se non ti danno fastidio.\n\n## Quando andare dal medico\n\nVai dal medico o dal dermatologo se compaiono vescicole, croste, ragadi profonde o che sanguinano, gonfiore, pus o dolore, se il prurito non ti fa dormire, o se dopo due o tre settimane di cure le mani sono come prima. Può essere una dermatite da contatto, un'[atopia](/biotipi/atopica), una psoriasi o un'infezione. Quando l'eczema delle mani torna di continuo, il dermatologo può proporre i test epicutanei (patch test) per trovare la sostanza che lo scatena, e la cura può richiedere farmaci su ricetta.\n\nSe vuoi partire dal resto della pelle, il [test di Skinmatch](/test?percorso=viso) chiede come la senti e propone una routine adatta.",
+   "immagine": {
+    "file": "rivista-mani-screpolate",
+    "autore": "kaboompics",
+    "pagina": "https://www.pexels.com/photo/crop-woman-with-ring-applying-hand-cream-4210659/",
+    "alt": "Due mani con una goccia di crema sul dorso, stesa con le dita"
+   },
+   "prodotti": [
+    "sv-4800",
+    "lk-152147",
+    "lk-152148",
+    "lk-323944",
+    "lk-144544",
+    "lk-242328"
+   ],
+   "biotipi": [
+    "secca",
+    "atopica"
+   ],
+   "termini": [
+    "barriera",
+    "occlusivi",
+    "glicerina",
+    "ceramidi",
+    "pantenolo",
+    "urea",
+    "dermatite"
+   ],
+   "approfondisce": [
+    "occlusivi"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-26"
+  },
+  {
+   "slug": "solare-richiamato-omosalato-lisciature",
+   "titolo": "Solare richiamato per troppo omosalato: cosa controllare sul tuo",
+   "sommario": "La Francia ha richiamato una crema solare viso con più omosalato del consentito. Cosa dice la regola, cosa leggere sul tuo tubo, tre creme senza e le lisciature segnalate a dicembre.",
+   "tipo": "novita",
+   "testo": "In Francia è stata richiamata una crema solare viso di Hawaiian Tropic perché conteneva troppo omosalato, un filtro UV: l'8,8%, quando il limite europeo è il 7,34%. L'omosalato resta permesso nelle creme viso entro quel limite, quindi non c'è da buttare ogni solare che lo contiene. Nelle stesse settimane l'Europa ha segnalato anche tre lisciature per capelli.\n\n## Il solare richiamato\n\nL'avviso è sul portale europeo Safety Gate, pubblicato il 15 dicembre ([SR/03582/26](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10119998)). Il prodotto è:\n\n- **Hawaiian Tropic Silk Hydration**, lozione solare viso SPF 30 da 50 ml;\n- codice a barre 5099821001919, lotto 223009317.\n\nIn Francia il distributore l'ha ritirato dal mercato e richiamato dai clienti. Se ne hai una confezione con quel codice a barre, smetti di usarla e chiedi al negozio dove l'hai presa. L'avviso lo motiva così: l'omosalato è un interferente endocrino, cioè può disturbare gli ormoni, e può danneggiare la fertilità negli adulti o lo sviluppo del feto. Se hai dubbi, per esempio in gravidanza, parlane con il tuo medico.\n\n## Cosa dice la regola sull'omosalato\n\nDal 2022 il [regolamento (UE) 2022/2195](https://eur-lex.europa.eu/eli/reg/2022/2195/oj/ita) permette l'omosalato come filtro solare solo nei prodotti per il viso, spray con gas propellente esclusi, fino al 7,34%. Sugli scaffali europei la regola vale per tutti dal 1° luglio 2025.\n\nFuori dall'Unione i limiti possono essere diversi: negli Stati Uniti si arriva al 15% ([regole FDA sui solari, 21 CFR 352.10](https://www.govinfo.gov/content/pkg/CFR-2023-title21-vol5/pdf/CFR-2023-title21-vol5-part352.pdf)). Un tubo comprato in viaggio o spedito da un negozio extraeuropeo può quindi essere fatto per un altro mercato.\n\n## Cosa controllare sul tuo solare\n\n1. Cerca *Homosalate* nell'[INCI](/glossario), l'elenco degli ingredienti. La percentuale non è scritta: se il prodotto è per il viso ed è venduto in Europa, deve stare entro il 7,34%.\n2. Guarda se è per il viso o per il corpo. In Europa l'omosalato non è permesso come filtro nei solari per il corpo.\n3. Se parti per la neve o per il caldo e riprendi il tubo dell'estate, controlla il simbolo del barattolo aperto: il numero dice per quanti mesi si usa dopo l'apertura.\n\nLa protezione va messa comunque: rinunciare al solare per paura di un filtro lascia la pelle scoperta al sole.\n\n## Se preferisci una crema senza omosalato\n\nNel nostro catalogo, fra le creme viso con protezione di cui abbiamo l'elenco degli ingredienti, ce ne sono con omosalato e molte senza. Tre senza, con prezzi indicativi:\n\n- **[Avène, solare viso senza profumo SPF 50](/catalogo/creme/crema-solare-senza-profumo)**, circa 13 €: nell'elenco non c'è il profumo.\n- **[CeraVe, crema viso idratante SPF 30](/catalogo/creme/crema-solare-viso)**, circa 14 €: con ceramidi e niacinamide, anche questa senza profumo in elenco. SPF 30 protegge meno di 50.\n- **[Skincyclopedia, crema solare minerale SPF 50](/catalogo/creme/crema-solare-minerale)**, circa 17 €: il filtro è l'ossido di zinco. Contiene profumo.\n\nQuale scegliere dipende dalla pelle e da quanto sole prendi: il [test di Skinmatch](/test?percorso=viso) lo chiede e propone una routine adatta. Per capire che protezione ti serve c'è la guida ai [fototipi](/rivista/fototipi-pelle-sole-protezione-solare).\n\n## Lisciature: tre prodotti segnalati\n\nSono bottiglie da un litro, di quelle da salone.\n\n- La Germania ha segnalato il 9 dicembre **Naturelle Royal Power** ([SR/03593/26](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10120025)): acido gliossilico fino al 21,5% e pH 0,9. E **QOD Max Silver** ([SR/03594/26](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10120026)): pH 0,8. Un'acidità così può causare gravi ustioni a pelle e occhi; per Naturelle Royal Power l'avviso cita anche il rischio di danni gravi ai reni.\n- La Francia ha segnalato il 22 dicembre **Floractive W.one premium nanoplasty** ([SR/03958/26](https://ec.europa.eu/safety-gate-alerts/screen/webReport/alertDetail/10120425)): contiene formaldeide fino allo 0,6%. La formaldeide nei cosmetici è vietata e può dare allergie.\n\nPrima di una lisciatura chiedi al salone il nome del prodotto e l'elenco degli ingredienti. Se dopo il trattamento hai nausea, dolore ai fianchi, urini poco o hai bruciature sul cuoio capelluto, vai subito dal medico o al pronto soccorso. Dell'acido gliossilico e del parere europeo abbiamo scritto [qui](/rivista/acido-gliossilico-lisciature-capelli).",
+   "immagine": {
+    "file": "rivista-solare-richiamo",
+    "autore": "Armin  Rimoldi",
+    "pagina": "https://www.pexels.com/photo/faceless-woman-applying-lotion-on-hand-on-sunny-day-5269653/",
+    "alt": "Una persona versa crema solare da un flacone bianco sul palmo della mano"
+   },
+   "prodotti": [
+    "sn-190024195",
+    "lk-317707",
+    "lk-521243"
+   ],
+   "biotipi": [
+    "reattiva",
+    "capelli-trattati"
+   ],
+   "termini": [
+    "inci",
+    "spf",
+    "filtri-minerali",
+    "fototipo",
+    "ph-pelle"
+   ],
+   "approfondisce": [
+    "spf"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-26"
+  },
+  {
    "slug": "retinolo-in-gravidanza",
    "titolo": "Retinolo in gravidanza: si può usare? E se l'hai già usato?",
    "sommario": "Il retinolo in gravidanza si sospende per precauzione. Che cosa dicono i dati se l'hai già usato e quali attivi si possono valutare col medico.",
