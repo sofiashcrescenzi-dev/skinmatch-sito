@@ -101,7 +101,7 @@ for n in json.loads((R / 'src/data/negozi.json').read_text())['negozi']:
 # fra gli integratori (prova_passaggi.py, 13/12/2026), e i titoli doppi o lunghi (prova_titoli.py, 19/12/2026, scelta 124 del
 # PO), e le ricariche e i solari con un'altra protezione che facevano il prezzo di un altro prodotto (prova_offerte.py,
 # 26/12/2026): se uno torna sbagliato il catalogo non si rifa
-for prova in ('prova_esclusi.py', 'prova_attivi.py', 'prova_passaggi.py', 'prova_titoli.py', 'prova_offerte.py'):
+for prova in ('prova_esclusi.py', 'prova_attivi.py', 'prova_passaggi.py', 'prova_titoli.py', 'prova_offerte.py', 'prova_arricchimenti.py'):
     pe = subprocess.run([sys.executable, str(Path(__file__).parent / prova)], capture_output=True, text=True, cwd=R)
     if pe.returncode:
         sys.exit(f'{prova}: ' + (pe.stdout + pe.stderr)[-600:])
