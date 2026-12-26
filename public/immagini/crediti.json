@@ -2667,5 +2667,37 @@
     "larghezza": 1600,
     "altezza": 1067,
     "originale": "media/foto/rivista-scuola-zaino-felpa.jpg"
+  },
+  {
+    "nome": "rivista-mani-screpolate",
+    "alt": "Due mani con una goccia di crema sul dorso, stesa con le dita",
+    "autore": "kaboompics",
+    "autore_pagina": "https://www.pexels.com/@karola-g",
+    "pagina": "https://www.pexels.com/photo/crop-woman-with-ring-applying-hand-cream-4210659/",
+    "pexels_id": 4210659,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: mani screpolate"
+    ],
+    "fuoco": "50% 50%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-mani-screpolate.jpg"
+  },
+  {
+    "nome": "rivista-solare-richiamo",
+    "alt": "Una persona versa crema solare da un flacone bianco sul palmo della mano",
+    "autore": "Armin  Rimoldi",
+    "autore_pagina": "https://www.pexels.com/@armin-rimoldi",
+    "pagina": "https://www.pexels.com/photo/faceless-woman-applying-lotion-on-hand-on-sunny-day-5269653/",
+    "pexels_id": 5269653,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: solare richiamato e lisciature"
+    ],
+    "fuoco": "40% 40%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-solare-richiamo.jpg"
   }
 ]
