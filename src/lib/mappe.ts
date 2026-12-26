@@ -7,9 +7,9 @@ import { PRODOTTI, indirizzo } from '@/lib/catalogo';
 import { ARTICOLI } from '@/lib/dati';
 import DATI from '@/data/mappe.json';
 
-const MINIMO = 30;   // sotto, la strategia non si fa
-const d = DATI as unknown as { portata?: string[]; google?: string[]; negozi?: string[]; nate?: string[] };
-const STRUTTURA = [/^\/$/, /^\/chi-siamo$/, /^\/(test|catalogo|biotipi|ingredienti|marche|rivista|integratori)$/, /^\/catalogo\/[^/]+$/,
+const MINIMO = 10;   // sotto, la strategia non si fa
+const d = DATI as unknown as { portata?: string[]; google?: string[]; negozi?: string[] };
+const STRUTTURA = [/^\/$/, /^\/(chi-siamo|come-funziona)$/, /^\/(test|catalogo|biotipi|ingredienti|marche|rivista|integratori)$/, /^\/catalogo\/[^/]+$/,
   /^\/biotipi\/[^/]+$/, /^\/rivista\/[^/]+$/, /^\/ingredienti\/[^/]+$/];
 
 export function scelte(): { importanti: Voce[]; strategia: Voce[] } {
@@ -23,7 +23,8 @@ export function scelte(): { importanti: Voce[]; strategia: Voce[] } {
   (d.google || []).forEach((p) => metti(p));
   (d.negozi || []).forEach((id) => metti(scheda.get(id) || ''));
   fili.forEach((p) => metti(p));
-  const strategia = [...new Set([...(d.portata || []), ...ARTICOLI.map((a) => `/rivista/${a.slug}`), ...(d.nate || []).map((id) => scheda.get(id) || '')])]
+  // le schede nate da poco non entrano: sono centinaia al mese e stanno già nella completa
+  const strategia = [...new Set([...(d.portata || []), ...ARTICOLI.map((a) => `/rivista/${a.slug}`)])]
     .filter((p) => per.has(p) && !imp.has(p));
   const voci = (a: Iterable<string>) => [...a].map((p) => ({ url: per.get(p)!.url, lastmod: per.get(p)!.lastmod }));
   return { importanti: voci(imp), strategia: strategia.length >= MINIMO ? voci(strategia) : [] };

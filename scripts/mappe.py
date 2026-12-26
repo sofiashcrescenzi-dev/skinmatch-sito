@@ -4,7 +4,7 @@
 Senza agenti, ogni mattina dal giro del catalogo (scripts/catalogo/aggiorna.py). Tre fonti, tutte in sola lettura:
 la Search Console di Skinmatch (~/.skinmatch-gsc.json, 90 giorni: pagine fra la 4ª e la 30ª posizione e pagine coi clic),
 i clic verso i negozi sul D1 di Skinmatch (eventi_giorno), e la storia di src/data/prodotti.json in git, da cui escono
-le date VERE delle schede (l'ultimo cambio di prezzo, negozi, nome o descrizione) e quelle nate negli ultimi 30 giorni.
+le date VERE delle schede (l'ultimo cambio di prezzo, negozi, nome o descrizione).
 Se una fonte non risponde resta quello di ieri. Nessun dato di persone: solo indirizzi, id dei prodotti e conteggi.
 
 Uso: ~/.venv-gsc/bin/python scripts/mappe.py
@@ -26,7 +26,7 @@ DA = (OGGI - dt.timedelta(days=90)).isoformat()
 
 
 def storia():
-    """{id: data dell'ultimo cambio} e {id: data di nascita}: una versione al giorno del catalogo, dalla più vecchia."""
+    """{id: data dell'ultimo cambio}: una versione al giorno del catalogo, dalla più vecchia."""
     git = lambda *a: subprocess.run(['git', *a], cwd=REPO, capture_output=True, text=True, check=True).stdout
     giorni = {}
     for riga in git('log', f'--since={DA}', '--date=short', '--format=%cd %H', '--', PRODOTTI).split('\n'):
@@ -35,7 +35,7 @@ def storia():
             giorni.setdefault(g, h)      # la più recente del giorno
     firma = lambda p: json.dumps([p.get('name'), p.get('price'), p.get('description'),
                                   sorted((o.get('negozio') or '', o.get('prezzo') or 0) for o in p.get('offerte') or [])])
-    prima, cambi, nate = None, {}, {}
+    prima, cambi = None, {}
     # per ultimo il file di adesso: il giro del mattino lo ha appena riscritto e non è ancora in git
     versioni = [(g, lambda h=giorni[g]: git('show', f'{h}:{PRODOTTI}')) for g in sorted(giorni)]
     versioni.append((OGGI.isoformat(), lambda: (REPO / PRODOTTI).read_text(encoding='utf-8')))
@@ -44,14 +44,10 @@ def storia():
         ora = {p['id']: firma(p) for p in (j if isinstance(j, list) else j['prodotti'])}
         if prima is not None:
             for i, f in ora.items():
-                if i not in prima:
-                    nate[i] = g
-                    cambi[i] = g
-                elif prima[i] != f:
+                if prima.get(i) != f:
                     cambi[i] = g
         prima = ora
-    da = (OGGI - dt.timedelta(days=30)).isoformat()
-    return cambi, sorted(i for i, g in nate.items() if g >= da and i in (prima or {}))
+    return cambi
 
 
 def ricerca():
@@ -64,7 +60,9 @@ def ricerca():
     righe = sc.searchanalytics().query(siteUrl=sito, body={'startDate': DA, 'endDate': OGGI.isoformat(),
                                                           'dimensions': ['page'], 'rowLimit': 25000}).execute().get('rows', [])
     percorso = lambda u: urllib.parse.unquote(urllib.parse.urlsplit(u).path).rstrip('/') or '/'
-    portata = [percorso(r['keys'][0]) for r in sorted(righe, key=lambda r: -r['impressions']) if 4 <= r['position'] <= 30]
+    portata = [percorso(r['keys'][0]) for r in sorted(righe, key=lambda r: -r['impressions'])
+               # con una sola impressione in 90 giorni il posto è un caso
+               if 4 <= r['position'] <= 30 and r['impressions'] >= 2]
     clic = Counter()
     for r in righe:
         if r['clicks']:
@@ -89,7 +87,7 @@ def main():
         try:
             r = leggi()
             if nome == 'storia':
-                d['cambiati'], d['nate'] = r
+                d['cambiati'] = r
             elif nome == 'ricerca':
                 d['portata'], d['google'] = r
             else:
