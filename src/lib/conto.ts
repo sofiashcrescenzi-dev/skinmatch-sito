@@ -2,7 +2,7 @@
 // nel telefono. Vedi scripts/utenti/schema.sql per cosa si salva e cosa no.
 // ⚠️ Niente import del motore o del catalogo qui: questo file lo usa anche il menu, su ogni pagina. Il risultato per
 // l'account sta in conto-risultato.ts.
-import { DOMANDE_SALUTE, TIPI_SALUTE } from './salute.js';
+import { DOMANDE_SALUTE, SOLO_TELEFONO, TIPI_SALUTE } from './salute.js';
 type Risposte = Record<string, string | string[]>;
 
 // ⚠️ APERTO (5/12/2026, Federico: «dobbiamo portare online ciò che c'è in integration, contando che va attivato il
@@ -16,6 +16,12 @@ export const PROVA = process.env.NEXT_PUBLIC_AMBIENTE === 'integration';
 
 // le risposte sanitarie restano nel telefono (l'elenco è uno solo, lib/salute.js, anche per worker/conto.js)
 export const SANITARIE = DOMANDE_SALUTE;
+// e due risposte dentro domande normali (25/12/2026): le macchie a chiazze e l'allergia accertata
+export const senzaSalute = (d: string, v: string | string[]): string | string[] | undefined => {
+  if (!Array.isArray(v)) return SOLO_TELEFONO.has(`${d}:${v}`) ? undefined : v;
+  const l = v.filter((x) => !SOLO_TELEFONO.has(`${d}:${x}`));
+  return l.length ? l : undefined;
+};
 // i profili medici non si salvano: nell'account resta il profilo calcolato senza le risposte sanitarie
 export const MEDICI = TIPI_SALUTE;
 export const MAX_PAROLE = 150;

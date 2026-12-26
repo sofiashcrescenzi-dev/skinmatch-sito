@@ -17,6 +17,32 @@ R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
 import fonti
 
+# ⚠️ PRIMA IL CODICE DI OGGI (26/12/2026). La cartella del Mac resta indietro quando si pubblica da un'altra copia: il 26/12 era 31
+# commit indietro, e il giro avrebbe rifatto il catalogo senza i prodotti entrati nella notte. Si scarica GitHub (solo in avanti, mai
+# forzando) e, se qualcosa è cambiato, il giro riparte col codice nuovo. Se GitHub non risponde si va avanti con quello che c'è.
+if '--codice-fresco' not in sys.argv:
+    import os
+    testa = lambda: subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=R, capture_output=True, text=True).stdout.strip()
+    c, era = ['git', '-c', 'credential.helper=', '-c', 'credential.helper=!gh auth git-credential'], testa()
+    try:
+        subprocess.run([*c, 'fetch', '-q', 'origin', 'main'], cwd=R, timeout=120, check=True, capture_output=True)
+        m = subprocess.run(['git', 'merge', '--ff-only', 'origin/main'], cwd=R, timeout=60, capture_output=True, text=True)
+        print('codice: ' + ('già quello di oggi' if era == testa() else f'aggiornato da {era[:7]} a {testa()[:7]}') if not m.returncode else f'⚠️ codice non aggiornato: {m.stderr.strip()[-200:]}')
+    except Exception as e:  # noqa: BLE001
+        print(f'⚠️ GitHub non risponde ({type(e).__name__}): uso il codice che c\'è')
+    if testa() != era:
+        os.execv(sys.executable, [sys.executable, *sys.argv, '--codice-fresco'])
+
+# ⚠️ I CODICI SCONTO, OGNI MATTINA (26/12/2026, il PO: «abbiamo tutte le promo attive aggiornate su tutti i siti?»): codici.py li
+# legge dalle reti e li scrive in admin › Negozi; se cambiano, si pubblica anche a catalogo fermo. Se si rompe, il giro continua.
+try:
+    r = subprocess.run([sys.executable, str(Path(__file__).parent / 'codici.py'), '--scrivi'], capture_output=True, text=True, cwd=R, timeout=600)
+    codici_nuovi = not r.returncode and 'Salvato in admin' in r.stdout
+    print('codici sconto: ' + (f'non letti ({r.stderr.strip()[-200:]})' if r.returncode else 'cambiati' if codici_nuovi else 'gli stessi di ieri'))
+except subprocess.TimeoutExpired:
+    codici_nuovi = False
+    print('codici sconto: le reti non rispondono, restano quelli di ieri')
+
 feed = R / 'feeds-out' / 'liki24.csv'
 url = fonti.segreto('FEED_LIKI24')
 if url:
@@ -25,9 +51,13 @@ if url:
         print('feed Liki24 aggiornato')
     except Exception as e:
         print('feed Liki24 non scaricato, uso la copia:', type(e).__name__)
-FILE = [R / 'src/data' / n for n in ('prodotti.json', 'schede.json', 'clic.json', 'esauriti.json')]
+FILE = [R / 'src/data' / n for n in ('prodotti.json', 'schede.json', 'clic.json', 'esauriti.json', 'tipologie.json', 'allergeni.json')]
 # i file che il giro scrive e registra (4/12/2026: anche le pagine esaurite, il registro degli indirizzi e l'archivio degli usciti)
-GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json', 'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json']
+GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.json', 'src/data/indirizzi-vecchi.json', 'src/data/esauriti.json', 'src/data/indirizzi-registro.json', 'src/data/prodotti-usciti.json',
+            # 18/12/2026 (T4, sì del PO): le tipologie, rifatte dopo la selezione
+            'src/data/tipologie.json',
+            # 25/12/2026: le sostanze delle allergie accertate, per la domanda del test
+            'src/data/allergeni.json']
 impronta = lambda: hashlib.md5(b''.join(f.read_bytes() for f in FILE if f.exists())).hexdigest()
 prima = impronta()
 subprocess.run([sys.executable, str(Path(__file__).parent / 'clic.py')], cwd=R)
@@ -76,6 +106,15 @@ for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altr
     r = subprocess.run([sys.executable, str(Path(__file__).parent / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=R)
     if r.returncode:
         sys.exit(f'{cmd[0]}: {r.stderr[-800:]}')
+# ⚠️ LE TIPOLOGIE OGNI MATTINA (18/12/2026, T4, il PO: «si»): dopo la selezione, tipologie.py rilegge ogni prodotto (titolo
+# del negozio, INCI, e la descrizione dai feed di feeds-out) e riscrive src/data/tipologie.json solo se cambia qualcosa.
+# Se si rompe, il catalogo va avanti con le tipologie di ieri: un prodotto nuovo resta solo senza sottotipo.
+r = subprocess.run([sys.executable, str(Path(__file__).parent / 'tipologie.py'), '--dai-feed', str(R / 'feeds-out')], capture_output=True, text=True, cwd=R)
+print(r.stdout.splitlines()[0] if not r.returncode and r.stdout else f'tipologie non rifatte: {r.stderr[-300:]}')
+# ⚠️ LE SOSTANZE DELLE ALLERGIE (25/12/2026): dalle schede appena rifatte, per chi nel test ha un'allergia accertata. Un prodotto nuovo
+# che non c'è ancora nel file vale come «non si sa» e a quella persona non si propone.
+r = subprocess.run([sys.executable, str(Path(__file__).parent / 'allergeni.py')], capture_output=True, text=True, cwd=R)
+print(r.stdout.splitlines()[0] if not r.returncode and r.stdout else f'allergeni non rifatti: {r.stderr[-300:]}')
 # ⚠️ LE CARD «COZY» (20/12/2026, scelte 149 e 15 del PO): al_sito.py riscrive prodotti.json da capo, lo scontorno
 # rimette in ogni prodotto la tinta e il modo della card (foto_scontorni.py: guarda con Apple Vision solo le foto nuove,
 # entro 15 minuti). Se non va, il giro continua: senza tinta la card posa la foto sulla carnagione della categoria.
@@ -103,7 +142,7 @@ if prima != dopo:
         except Exception as e:  # noqa: BLE001
             print('segnalazione non scritta:', e)
         sys.exit('guardiani: catalogo fermo · ' + ' | '.join(fermi)[:600])
-if prima != dopo:
+if prima != dopo or codici_nuovi:
     sys.path.insert(0, str(R / 'scripts' / 'admin'))
     from d1 import sql
     # ⚠️ DAL 20/11/2026 LA PUBBLICAZIONE GIRA SU GITHUB (.github/workflows/redazione.yml), che non vede i file di questo
@@ -118,13 +157,13 @@ if prima != dopo:
         git('pull', '--rebase', '--autostash', '--quiet')
         p = git('push', '--quiet')
         print('catalogo spinto su GitHub' if not p.returncode else f'push non riuscito: {p.stderr[-300:]}')
-    sql("INSERT INTO pubblicazioni (chi, cosa) VALUES ('jarvis', 'catalogo aggiornato dal feed')")
+    sql(f"INSERT INTO pubblicazioni (chi, cosa) VALUES ('jarvis', '{'catalogo aggiornato dal feed' if prima != dopo else 'codici sconto aggiornati dalle reti'}')")
     # ⚠️ L'ACCOUNT GIUSTO (24/11/2026): l'account attivo di gh sul Mac è quello di PadelMate, che il repository di Sofia
     # non lo vede. Il flusso si chiama con l'account di Federico (Kalegtros, collaboratore del repository).
     import os
     tok = subprocess.run(['gh', 'auth', 'token', '-u', 'Kalegtros'], capture_output=True, text=True).stdout.strip()
     d = subprocess.run(['gh', 'api', '-X', 'POST', 'repos/sofiashcrescenzi-dev/skinmatch-sito/dispatches', '-f', 'event_type=pubblica'],
                        capture_output=True, text=True, env={**os.environ, **({'GH_TOKEN': tok} if tok else {})})
-    print('catalogo cambiato: pubblicazione in coda' + (' e flusso avviato' if not d.returncode else f' (flusso non avviato: {d.stderr[-200:]})'))
+    print(('catalogo cambiato' if prima != dopo else 'codici cambiati') + ': pubblicazione in coda' + (' e flusso avviato' if not d.returncode else f' (flusso non avviato: {d.stderr[-200:]})'))
 else:
     print('catalogo invariato')

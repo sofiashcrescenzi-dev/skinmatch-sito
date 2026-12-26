@@ -66,7 +66,9 @@ async function faiIlTest(p, percorso, scelte) {
     const d = DOMANDE.get(testo);
     assert.ok(d, `domanda sconosciuta: ${testo}`);
     const scelta = scelte[d.id] || (d.multipla ? d.opzioni.find((o) => o.esclusiva) : d.opzioni[0]).id;
-    await gruppo.locator('.opzione').filter({ hasText: d.opzioni.find((o) => o.id === scelta).testo }).first().click();
+    // dall'inizio della risposta: «Lucidi» sta anche dentro «Normali, né secchi né lucidi» (26/12/2026)
+    const inizio = d.opzioni.find((o) => o.id === scelta).testo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+    await gruppo.locator('.opzione').filter({ hasText: new RegExp(`^\\s*${inizio}`) }).first().click();
     if (d.multipla) await p.getByRole('button', { name: 'Avanti', exact: true }).click();
     await p.waitForFunction((t) => location.pathname.startsWith('/risultato') || document.querySelector('main [role=group]')?.getAttribute('aria-label')?.replace(/\s+/g, ' ').trim() !== t, testo);
   }

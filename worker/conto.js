@@ -43,7 +43,7 @@ import { inviaPosta, postaPronta } from './posta.js';
 import { avvisiAttivi, assicuraTabelle, prezziAlSalvataggio, firmaAvviso, COSE_AVVISI, TIPI_AVVISI, nomeAvviso } from './avvisi-utenti.js';
 import test from '../src/data/test.json';
 import biotipi from '../src/data/biotipi.json';
-import { DOMANDE_SALUTE as SANITARIE, TIPI_SALUTE as MEDICI } from '../src/lib/salute.js'; // l'elenco è uno solo
+import { DOMANDE_SALUTE as SANITARIE, SOLO_TELEFONO, TIPI_SALUTE as MEDICI } from '../src/lib/salute.js'; // l'elenco è uno solo
 
 const PERCORSI = new Map(test.percorsi.filter((p) => p.id === 'viso' || p.id === 'cute').map((p) => [p.id, new Set(p.domande.filter((d) => !SANITARIE.has(d)))]));
 const DOMANDE = new Map(test.domande.map((d) => [d.id, d]));
@@ -556,7 +556,7 @@ export async function conto(req, env, url) {
     for (const [d, v] of Object.entries(corpo.risposte || {})) {
       if (!ammesse.has(d) || SANITARIE.has(d)) continue; // le risposte sanitarie non entrano mai
       const ids = new Set((DOMANDE.get(d)?.opzioni || []).map((o) => o.id));
-      const vv = (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && ids.has(x)).slice(0, 12);
+      const vv = (Array.isArray(v) ? v : [v]).filter((x) => typeof x === 'string' && ids.has(x) && !SOLO_TELEFONO.has(`${d}:${x}`)).slice(0, 12);
       if (vv.length) risposte[d] = Array.isArray(v) ? vv : vv[0];
     }
     if (Object.keys(risposte).length < 3) return json({ errore: 'Il risultato non è completo.' }, 400);

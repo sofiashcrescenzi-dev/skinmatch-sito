@@ -1,0 +1,205 @@
+{
+ "_nota": "I prodotti che riempiono un vuoto misurato del test (scelta 150 del PO, 26/12/2026). «entrano»: id → il vuoto e la prova; in al_sito.py passano oltre i posti per marca e passaggio; se Liki24 ha già la scheda si scrive il suo id, e le offerte degli altri negozi si uniscono da sole. Serve anche il «si» in decisioni_negozi.json. «schede»: quello che il feed non dice o dice male (titolo, INCI, bisogni, vegano) con la fonte. «offerta_di»: un'offerta che vale per una scheda sola, quando due prodotti hanno quasi lo stesso nome. Se un prodotto finisce si toglie la riga; niente percentuali che la fonte non scrive.",
+ "entrano": {
+  "ys-1137301407": {
+   "vuoto": "siero per le imperfezioni, pelle secca o sensibile: alternativa",
+   "prova": "acido azelaico al secondo posto dell'INCI, con pantenolo e centella"
+  },
+  "lk-913460": {
+   "vuoto": "siero per le imperfezioni, pelle secca o sensibile: principale",
+   "prova": "acido azelaico 15% dichiarato, senza oli e senza profumo"
+  },
+  "sb-39517_47142": {
+   "vuoto": "crema per i pori, pelle sensibile: alternativa",
+   "prova": "centella per prima e niacinamide nell'INCI, senza profumo"
+  },
+  "lk-791658": {
+   "vuoto": "crema per i pori, pelle sensibile: principale",
+   "prova": "niacinamide al secondo posto e quattro acidi ialuronici (korff.it)"
+  },
+  "lk-582627": {
+   "vuoto": "crema per i segni del tempo, pelle sensibile",
+   "prova": "niacinamide, tre ceramidi e un tripeptide nell'INCI, senza profumo"
+  },
+  "lk-946428": {
+   "vuoto": "dopobarba: alternativa per la pelle secca",
+   "prova": "betaglucano, burro di cacao e ialuronato nell'INCI"
+  },
+  "lk-902136": {
+   "vuoto": "dopobarba: alternativa per la pelle sensibile",
+   "prova": "malva, bisabololo e zinco PCA nell'INCI"
+  },
+  "tf-951372022": {
+   "vuoto": "forfora e dermatite seborroica, senza risciacquo: alternativa",
+   "prova": "niacinamide, acido salicilico e zinco PCA nell'INCI"
+  },
+  "lk-941990": {
+   "vuoto": "solare che resiste all'acqua per pelle che si arrossa: principale",
+   "prova": "SPF50, resistente all'acqua, niacinamide e azeloil glicina, senza profumo né alcol"
+  },
+  "sn-190024195": {
+   "vuoto": "solare che resiste all'acqua per pelle che si arrossa: alternativa",
+   "prova": "SPF50+, resistente all'acqua, senza profumo né alcol"
+  },
+  "lk-194371": {
+   "vuoto": "siero per le imperfezioni, pelle secca: alternativa",
+   "prova": "niacinamide 10% dichiarata, al secondo posto, e zinco PCA; senza profumo né oli essenziali"
+  },
+  "af-934038858": {
+   "vuoto": "vitamina B12, vegana: alternativa",
+   "prova": "50 mcg a tavoletta, dichiarata vegana"
+  },
+  "lk-922653": {
+   "vuoto": "calcio e vitamina D per le ossa: principale",
+   "prova": "calcio, magnesio, zinco e vitamina D nell'etichetta"
+  },
+  "tf-935376374": {
+   "vuoto": "unghie e pelle, vegano",
+   "prova": "zinco, biotina, vitamina C e MSM, dichiarato vegano"
+  }
+ },
+ "offerta_di": {
+  "tf-930585866": "lk-939097",
+  "tf-930585878": "lk-946428",
+  "fs-930585878": "lk-946428"
+ },
+ "schede": {
+  "ys-1137301407": {
+   "forma": "siero",
+   "titolo": "SKIN1004 Madagascar Centella Azelaic Acid 10 Ampoule, 30 ml",
+   "inci": "Water, Azelaic Acid, Hydroxypropyl Cyclodextrin, Disodium Phosphate, Pentylene Glycol, Propanediol, Potassium Azeloyl Diglycinate, Maltodextrin, Azelamide MEA, Panthenol, Butylene Glycol, 1,2-Hexanediol, Glycerin, Ethylhexylglycerin, Allantoin, Centella Asiatica Extract, Melia Azadirachta Leaf Extract, Biosaccharide Gum-1, Sodium Hyaluronate, Melia Azadirachta Flower Extract, Beta-Glucan, Centella Asiatica Leaf Extract, Phellinus Linteus Extract, Tocopherol, Citric Acid, Sodium Citrate, Glycyrrhiza Glabra (Licorice) Root Extract",
+   "misura": {
+    "valore": 30.0,
+    "unita": "ml"
+   },
+   "fonte": "https://inkeedecoder.com/products/skin1004-azelaic-acid-10-ampoule"
+  },
+  "lk-913460": {
+   "inci": "Water, Azelaic Acid, Propanediol, Glycereth-26, Glycerin, Glycyrrhetinic Acid, Glycosphingolipids, Glycolipids, Beta-Glucan, Epilobium Angustifolium Flower/Leaf/Stem Extract, Triethanolamine, Sodium Polyacryloyldimethyl Taurate, Glyceryl Acrylate/Acrylic Acid Copolymer, 1,2-Hexanediol, Caprylyl Glycol, Phenoxyethanol, Ethylhexylglycerin",
+   "fonte": "https://whatsinmyjar.com/product/geek-gorgeous-101-aall-clear-serum"
+  },
+  "sb-39517_47142": {
+   "titolo": "SKIN1004 Madagascar Centella Poremizing Light Gel Cream, 75ml",
+   "sottotitolo": "Crema gel leggera per i pori dilatati e i rossori",
+   "misura": {
+    "valore": 75.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "calmare",
+    "idratazione",
+    "pori"
+   ],
+   "lavoro": [
+    "calmare",
+    "pori"
+   ],
+   "inci": "Centella Asiatica Extract, Water, Propanediol, Aloe Barbadensis Leaf Extract, 1,2-Hexanediol, Niacinamide, Glycerin, Xylitol, Butylene Glycol, Carbomer, Tromethamine, Sodium Polyacryloyldimethyl Taurate, Biosaccharide Gum-1, Betaine, PVP, Sedum Sarmentosum Extract, Hydrogenated Polydecene, Ethylhexylglycerin, Adenosine, Hydroxyethylcellulose, Coccinia Indica Fruit Extract, Eclipta Prostrata Extract, Hydrolyzed Gardenia Florida Extract, Hydrolyzed Malt Extract, Disodium EDTA, Hydrolyzed Viola Tricolor Extract, Melia Azadirachta Flower Extract, Ocimum Sanctum Leaf Extract, Melia Azadirachta Leaf Extract, Trideceth-10, Sea Water, Panthenol, Curcuma Longa (Turmeric) Root Extract, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Xylitylglucoside, Corallina Officinalis Extract, Anhydroxylitol, Oenothera Biennis (Evening Primrose) Flower Extract, Pueraria Lobata Root Extract, Pinus Palustris Leaf Extract, Ulmus Davidiana Root Extract, Castanea Crenata (Chestnut) Shell Extract, Hamamelis Virginiana (Witch Hazel) Leaf Water, Lavandula Angustifolia (Lavender) Flower Extract, Chamaecyparis Obtusa Water, Chenopodium Quinoa Seed Extract, Allantoin, Kaolin (CI 77004), Mineral Salts",
+   "fonte": "https://inkeedecoder.com/products/skin1004-madagascar-centella-poremizing-light-gel-cream"
+  },
+  "lk-946428": {
+   "inci": "Aqua, Butylene Glycol, Cetyl Alcohol, Diethylhexyl Carbonate, Glycerin, Dimethicone, Caprylic/Capric Triglyceride, Glyceryl Stearate, Theobroma Cacao Butter, Ceteareth-20, Imperata Cylindrica Extract, PEG-8, Tocopherol, Ascorbyl Palmitate, Ascorbic Acid, Citric Acid, Trisodium EDTA, Sodium Hyaluronate, Magnesium PCA, Nelumbium Speciosum Extract, Nymphaea Caerulea Flower Water, Sodium Carboxymethyl Betaglucan, Viola Tricolor Extract, Sodium Polyacrylate, Phenoxyethanol, Ethylhexylglycerin, Caprylyl Glycol, Carbomer, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Citrate, Biotin, Parfum, BHT, Dipropylene Glycol",
+   "fonte": "https://www.farmaself.it/rilastil-man-cr-d-barba-75ml.html"
+  },
+  "lk-791658": {
+   "inci": "Aqua (Water), Niacinamide, Pentylene Glycol, Butylene Glycol, Diethylhexyl Carbonate, Cetearyl Glucoside, Behenyl Alcohol, Coconut Alkanes, Polycitronellol, Hydrogenated Ethylhexyl Olivate, Sorbitan Olivate, Silica, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate Crosspolymer, Sodium Acetylated Hyaluronate, Polylysine, Hydrogenated Olive Oil Unsaponifiables, Ammonium Acryloyldimethyltaurate/VP Copolymer, Cetearyl Alcohol, Glycerin, Tocopheryl Acetate, Parfum (Fragrance)",
+   "fonte": "https://www.korff.it/products/perfect-matt-nc-crema-viso-antieta-opacizzante-anti-imperfezioni"
+  },
+  "lk-902136": {
+   "titolo": "Jonzac Men gel-balsamo dopobarba lenitivo, 50 ml",
+   "bisogni": [
+    "calmare",
+    "idratazione"
+   ],
+   "inci": "Aqua/Water/Eau, Malva Sylvestris (Mallow) Extract, Glycerin, Caprylic/Capric Triglyceride, Octyldodecanol, Propanediol, Cetearyl Olivate, Sorbitan Olivate, Acacia Decurrens/Jojoba/Sunflower Seed Wax Polyglyceryl-3 Esters, Sodium Levulinate, Bentonite, Lactobacillus Ferment, Ricinus Communis (Castor) Seed Oil, Sclerotium Gum, Olus Oil/Vegetable Oil/Huile Vegetale, Parfum (Fragrance), Sodium Benzoate, Xanthan Gum, Lactic Acid, Bisabolol, Phytic Acid, Zinc PCA, Sodium Hydroxide, Hydrogenated Castor Oil, Hydrogenated Vegetable Oil, Hydrolyzed Hyaluronic Acid, Candelilla Cera/Euphorbia Cerifera (Candelilla) Wax/Cire De Candelilla, Glyceryl Undecylenate",
+   "fonte": "https://www.greenweez.com/produit/apres-rasage-baume-en-gel-50ml/1JONZ0258"
+  },
+  "lk-941990": {
+   "titolo": "ISDIN Fotoultra Redness SPF50 crema solare viso per pelle sensibile, 50 ml",
+   "inci": "Aqua (Water), Propylene Glycol Dicaprylate/Dicaprate, Coco-Caprylate/Caprate, Ethylhexyl Salicylate, Ethylhexyl Triazone, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Niacinamide, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol, C15-19 Alkane, Potassium Azeloyl Diglycinate, Alpha-Glucan Oligosaccharide, Pentylene Glycol, Polyglyceryl-6 Stearate, 1,2-Hexanediol, Caprylyl Glycol, Tocopheryl Acetate, 4-T-Butylcyclohexanol, Polysorbate 60, Decyl Glucoside, Hydroxyacetophenone, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Hesperidin Methyl Chalcone, Sphingomonas Ferment Extract, CI 77891, Tetrasodium Glutamate Diacetate, Citric Acid, Polyglyceryl-6 Behenate, Mica, Propylene Glycol, Acrylates/Beheneth-25 Methacrylate Copolymer, Xanthan Gum, Tin Oxide, Tocopherol",
+   "fonte": "https://www.skincarisma.com/products/isdin/fotoultra-redness-spf50/ingredient_list"
+  },
+  "sn-190024195": {
+   "titolo": "Avene Crema solare viso senza profumo SPF 50+, 50 ml",
+   "inci": "Avene Thermal Spring Water (Avene Aqua), C12-15 Alkyl Benzoate, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Glycerin, Oryza Sativa (Rice) Starch, Phenylene Bis-Diphenyltriazine, Water (Aqua), Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Glyceryl Stearate, Potassium Cetyl Phosphate, Stearyl Alcohol, VP/Eicosene Copolymer, Benzoic Acid, Caprylic/Capric Triglyceride, Caprylyl Glycol, Glyceryl Behenate, Glyceryl Dibehenate, PPG-1-PEG-9 Lauryl Glycol Ether, Red 33 (CI 17200), Tocopheryl Glucoside, Tribehenin, Xanthan Gum",
+   "misura": {
+    "valore": 50.0,
+    "unita": "ml"
+   },
+   "fonte": "scheda di Liki24 con lo stesso codice a barre (3282770149494)"
+  },
+  "lk-582627": {
+   "inci": "Aqua, Glycerin, Dimethicone, Caprylic/Capric Triglyceride, Butyrospermum Parkii Butter, Niacinamide, Glyceryl Stearate SE, Dimethicone/Vinyl Dimethicone Crosspolymer, Cyclohexasiloxane, Polyglyceryl-3 Methylglucose Distearate, Stearic Acid, Palmitic Acid, Polysilicone-11, Sodium Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Polyisobutene, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Cetearyl Alcohol, Behentrimonium Methosulfate, Dimethicone Crosspolymer, Triethyl Citrate, Sodium Hydroxide, Myristic Acid, Sodium Lauroyl Lactylate, Sodium Citrate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Tocopherol, Tripeptide-1, Hydroxyacetophenone, Citric Acid, Dextran, Ethylhexylglycerin, Butylene Glycol, Benzoic Acid",
+   "fonte": "scheda di Liki24 con lo stesso codice a barre (lk-548063), nomi riportati all'INCI"
+  },
+  "lk-922653": {
+   "sottotitolo": "Integratore con calcio, magnesio, zinco e vitamina D",
+   "integrazione": [
+    "ossa"
+   ],
+   "vegano": false,
+   "fonte": "scheda di Top Farmacia: calcio, magnesio, zinco e colecalciferolo; «adatto ai vegetariani», non dichiarato vegano"
+  },
+  "tf-951372022": {
+   "titolo": "Bioclin Pro Lozione DS antiforfora cuoio capelluto, 75 ml",
+   "fonte": "scheda di Top Farmacia"
+  },
+  "tf-935376374": {
+   "titolo": "LongLife MSM Plus con zinco, biotina e vitamina C, 60 tavolette",
+   "integrazione": [
+    "capelli",
+    "pelle-secca",
+    "unghie"
+   ],
+   "vegano": true,
+   "fonte": "scheda di Top Farmacia: «adatto a vegetariani e vegani»; zinco e biotina per pelle, unghie e capelli normali"
+  },
+  "lk-924176": {
+   "forma": "schiuma",
+   "fonte": "il nome del prodotto"
+  },
+  "tf-930585841": {
+   "forma": "schiuma",
+   "fonte": "il nome del prodotto"
+  },
+  "fs-930585841": {
+   "forma": "schiuma",
+   "fonte": "il nome del prodotto"
+  },
+  "lk-194371": {
+   "bisogni": [
+    "imperfezioni",
+    "pori"
+   ],
+   "lavoro": [
+    "imperfezioni",
+    "pori"
+   ],
+   "fonte": "scheda di Liki24: «eccesso di sebo, pori dilatati, imperfezioni», niacinamide 10%, senza profumi o oli essenziali"
+  },
+  "cf-24118": {
+   "forma": "schiuma",
+   "fonte": "il nome del prodotto"
+  },
+  "tf-933633378": {
+   "vegano": true,
+   "fonte": "scheda di Astonfarma dello stesso codice ministeriale 933633378: «Adatto a vegani»"
+  },
+  "lk-308722": {
+   "vegano": true,
+   "fonte": "scheda lk-118447 dello stesso prodotto Solgar"
+  },
+  "lk-903611": {
+   "integrazione": [
+    "imperfezioni"
+   ],
+   "fonte": "scheda di Liki24: zinco e selenio, linea Sebiaclear per la pelle con imperfezioni"
+  },
+  "lk-799494": {
+   "integrazione": [
+    "pelle-secca"
+   ],
+   "fonte": "scheda di Liki24: vitamina B3 per il mantenimento di una pelle normale, linea Xerolact per la pelle secca"
+  }
+ }
+}

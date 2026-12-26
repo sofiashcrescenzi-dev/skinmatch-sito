@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { NOZIONI, percorsoPerId, PERCORSI_SCELTA, type Nozione as N } from '@/lib/dati';
 import { RisultatiSalvati } from '@/components/RisultatiSalvati';
 import { consiglia, domandeDi, type Risposte } from '@/lib/motore';
+import { diOggi } from '@/lib/risposte';
 import { ConTermini } from '@/components/Termini';
 import { useRouter } from 'next/navigation';
 import { codifica, indirizzoRisultato } from '@/lib/condividi';
@@ -25,13 +26,14 @@ const DisegnoDomanda = dynamic(() => import('@/components/test-disegni/Lettore')
 
 // LE ICONE NEL TEST (15/11/2026, Federico: «abbiamo tante icone carine ma non le usiamo mai, direi di iniziare anche sul
 // test»): una sui percorsi e una sulle risposte dove l'icona dice la stessa cosa del testo. Dove non c'è un disegno che
-// aiuta (età, budget, sì/no), niente icona: un'icona a caso confonde.
+// aiuta (età, sì/no), niente icona: un'icona a caso confonde.
 const ICONA_PERCORSO: Record<string, NomeIcona> = { viso: 'specchio', cute: 'capelli', integrazione: 'capsula', completo: 'segno' };
 const ICONA_RISPOSTA: Record<string, Record<string, NomeIcona>> = {
   tzona: { opachi: 'barriera', 'poco-lucidi': 'spunta', lucidi: 'luminosita' },
   guance: { opache: 'barriera', normali: 'spunta', lucide: 'luminosita' },
   obiettivo: { idratazione: 'goccia', imperfezioni: 'imperfezioni', pori: 'cerca', macchie: 'luminosita', tempo: 'orologio', calmare: 'sensibile' },
-  evitare: { profumo: 'flacone', alcol: 'laboratorio', oli: 'foglia', niente: 'spunta' },
+  evitare: { profumo: 'flacone', alcol: 'laboratorio', oli: 'foglia', allergia: 'attenzione', niente: 'spunta' },
+  sole: { sempre: 'sole', estate: 'calendario', mai: 'meno', aperto: 'orologio' },
   sonno: { bene: 'luna', risvegli: 'orologio', addormentarsi: 'occhio' },
   aperto: { 'ogni-giorno': 'sole', weekend: 'calendario', 'quasi-mai': 'luna' },
 };
@@ -79,6 +81,14 @@ export default function TestPage() {
   useEffect(() => {
     let st = VUOTO;
     try { const x = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (x && typeof x === 'object') st = { ...VUOTO, ...x }; } catch { /* niente */ }
+    // un test cominciato, o finito, con le domande di prima (25/12/2026, lib/risposte.ts): le risposte si traducono e si riprende
+    // dalla prima domanda senza risposta
+    const oggi = diOggi(st.risposte || {});
+    if (oggi !== st.risposte) {
+      const pc = st.percorso ? percorsoPerId(st.percorso) : null;
+      const primo = pc && !st.fine ? domandeDi(pc, oggi).findIndex((d) => oggi[d.id] === undefined) : -1;
+      st = { ...st, risposte: oggi, passo: primo < 0 ? st.passo : primo };
+    }
     const u = new URLSearchParams(window.location.search);
     const q = u.get('percorso');
     const id = q ? (q in VECCHI ? VECCHI[q] || null : q) : null;

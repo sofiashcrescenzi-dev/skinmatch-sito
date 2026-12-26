@@ -800,7 +800,11 @@ details.carta > summary::-webkit-details-marker { display: none; }
 .fascia-cerca .ricerca-centrale { max-width: 760px; }
 .fascia-cerca .cerca-tutto { color: var(--latte); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(250, 246, 244, .4); justify-self: start; }
 
-/* il budget nel risultato (7/11/2026, d-budget) */
+/* il budget nel risultato (7/11/2026, d-budget); dal 25/12 si sceglie qui, col cursore: uno solo, quindi si tocca anche il binario */
+.budget-routine { max-width: 560px; }
+.budget-cifra { font-size: 19px; }
+.prezzo-scala.uno input[type='range'] { pointer-events: auto; cursor: pointer; }
+.nota-passo { max-width: 64ch; font-size: 15.5px; border-left: 3px solid var(--terra); padding-left: 12px; }
 .nel-budget { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--bene-tenue); color: var(--bene); white-space: nowrap; }
 .budget-ok { background: var(--bene-tenue); display: block; line-height: 1.55; } /* è una frase: in griglia la cifra andava su una riga sua */
 .budget-ok strong { color: var(--bene); }

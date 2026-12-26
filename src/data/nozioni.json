@@ -4,7 +4,7 @@
   {
    "id": "sebo-palmi",
    "tipo": "lo-sapevi",
-   "dopo": "pori",
+   "dopo": "guance",
    "titolo": "Dove non c'è sebo",
    "testo": "Sui palmi delle mani e sulle piante dei piedi non ci sono ghiandole sebacee. Sono più numerose su viso e cuoio capelluto: per questo fronte, naso e radici si ungono prima del resto.",
    "fonte": "https://en.wikipedia.org/wiki/Sebaceous_gland",
@@ -14,7 +14,7 @@
   {
    "id": "comedone-mangione",
    "tipo": "storia",
-   "dopo": "pori",
+   "dopo": "brufoli",
    "titolo": "Il comedone, cioè «il mangione»",
    "testo": "Comedone viene dal latino comedo, «mangione». Nel Medioevo era il nome di vermi che si credeva mangiassero i cadaveri; il nome passò ai punti neri perché ricordano quei vermetti. In realtà sono pori chiusi da sebo e cellule morte.",
    "fonte": "https://www.treccani.it/vocabolario/comedone/",
@@ -24,7 +24,7 @@
   {
    "id": "urea-pelle",
    "tipo": "lo-sapevi",
-   "dopo": "crema",
+   "dopo": "tira",
    "titolo": "L'urea è già nella tua pelle",
    "testo": "L'urea non è solo un ingrediente da crema: la pelle la produce da sé. Fa parte del fattore naturale di idratazione, le piccole molecole che trattengono l'acqua nello strato più esterno. Le creme all'urea aggiungono quello che la pelle secca ha perso.",
    "fonte": "https://pubmed.ncbi.nlm.nih.gov/34596890/",
@@ -34,7 +34,7 @@
   {
    "id": "ceramidi-tre-parti",
    "tipo": "lo-sapevi",
-   "dopo": "crema",
+   "dopo": "tira",
    "titolo": "Il cemento della pelle",
    "testo": "Tra le cellule dello strato corneo c'è un cemento di grassi fatto di tre parti in quantità simili: ceramidi, colesterolo e acidi grassi. Quando le ceramidi calano, la barriera perde acqua: per questo le creme per pelli secche le rimettono, spesso con gli altri due.",
    "fonte": "https://pubmed.ncbi.nlm.nih.gov/12553851/",
@@ -333,7 +333,7 @@
   {
    "id": "pelle-un-mese",
    "tipo": "lo-sapevi",
-   "dopo": "spella",
+   "dopo": "tzona",
    "titolo": "Una pelle nuova al mese",
    "testo": "Le cellule nascono in profondità e salgono in superficie in circa quattro settimane, poi si staccano. Quando questo ricambio rallenta, la pelle appare ruvida e spenta.",
    "fonte": "https://en.wikipedia.org/wiki/Epidermis",
@@ -393,7 +393,7 @@
   {
    "id": "vaselina-pozzi",
    "tipo": "storia",
-   "dopo": "crema",
+   "dopo": "nuovo",
    "titolo": "La cera dei pozzi di petrolio",
    "testo": "Robert Chesebrough notò che i petrolieri della Pennsylvania si mettevano sulle ferite la cera che incrostava le trivelle. La purificò e nel 1872 brevettò la vaselina: ancora oggi è l'occlusivo di riferimento.",
    "fonte": "https://en.wikipedia.org/wiki/Petroleum_jelly",
@@ -403,7 +403,7 @@
   {
    "id": "urea-wohler-1828",
    "tipo": "storia",
-   "dopo": "spella",
+   "dopo": "tira",
    "titolo": "1828: la prima molecola «della vita» fatta in laboratorio",
    "testo": "Nel 1828 il chimico Friedrich Wöhler ottenne l'urea da sostanze minerali: fu la prova che le molecole dei viventi si potevano fabbricare. Oggi la stessa urea ammorbidisce gomiti e talloni.",
    "fonte": "https://en.wikipedia.org/wiki/W%C3%B6hler_synthesis",
@@ -543,7 +543,7 @@
   {
    "id": "lanolina-pecore",
    "tipo": "lo-sapevi",
-   "dopo": "crema",
+   "dopo": "evitare",
    "titolo": "Il grasso della lana",
    "testo": "La lanolina è il sebo delle pecore, raccolto dalla lana quando la si lava. È un ottimo emolliente, ma su alcune pelli dà allergia: per questo compare nelle liste di chi evita certi ingredienti.",
    "fonte": "https://en.wikipedia.org/wiki/Lanolin",

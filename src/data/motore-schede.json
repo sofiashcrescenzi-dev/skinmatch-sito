@@ -1,0 +1,242 @@
+{
+ "_nota": "LE SCHEDE CORRETTE PER IL TEST (25/12/2026). Le schede si rifanno ogni mattina dai feed (scripts/catalogo/al_sito.py) e il lavoro lo leggono dal titolo: dove sbagliano si corregge qui, con il perché. «fuori»: il prodotto resta in catalogo ma il test non lo propone. «lavoro»: il mestiere giusto al posto di quello letto (idratazione, imperfezioni, pori, macchie, tempo, calmare, barriera; per la cute caduta, forfora, secchi-crespi, mantenimento). «resistenti_acqua»: solari che lo dichiarano. Lo legge src/lib/motore-scelta.ts; nessuno script lo riscrive.",
+ "fuori": {
+  "tf-982951446": "È una siringa per infiltrazioni nelle articolazioni, un dispositivo medico: non è una crema",
+  "lk-507025": "È un detergente, sta fra le creme",
+  "lk-753039": "È un detergente, sta fra le creme",
+  "lk-770890": "È una crema per il collo",
+  "lk-465255": "È una lozione per schiena e décolleté",
+  "ys-1137366183": "È un tonico, sta fra i detergenti",
+  "fm-19519": "È una crema concentrata, sta fra i detergenti",
+  "fm-19458": "È un tonico, sta fra i detergenti",
+  "fm-26063": "È un campione da 3 ml",
+  "lk-946244": "Sono calze per i piedi",
+  "lk-935408": "Urea al 40%: è per mani e piedi",
+  "lk-133558": "Sono cerotti, stanno fra gli attivi",
+  "sv-112328": "È una confezione da quattro",
+  "sv-112350": "È una confezione da quattro",
+  "sv-112330": "È una confezione da quattro",
+  "lk-218246": "Sono capsule da mandare giù, stanno fra i trattamenti per capelli",
+  "tf-985592916": "È un integratore, sta fra i trattamenti per capelli",
+  "tf-984320010": "È un integratore, sta fra i trattamenti per capelli",
+  "tf-935057202": "È una crema schiarente per capelli",
+  "lk-464572": "È una crema per cicatrici e dopo un intervento, non la protezione di ogni giorno",
+  "lk-951716": "La marca è sbagliata: è il detergente Exomega di A-Derma, che nel catalogo c'è già",
+  "lk-887443": "È un tonico micellare, sta fra i detergenti",
+  "ib-GM_203476": "È uno spray che protegge i capelli dal calore, non un trattamento per la cute",
+  "lk-48616": "È un balsamo da usare dopo lo shampoo",
+  "lk-241581": "È un cerotto per il naso e i punti neri, non per il singolo brufolo",
+  "sv-106909": "È un siero all'acido azelaico, sta fra i cerotti",
+  "lk-753344": "detergente col bicarbonato: è alcalino, non è da mattina e sera finché Sofia non dice di sì"
+ },
+ "lavoro": {
+  "lk-755448": {
+   "lavoro": [
+    "macchie",
+    "tempo"
+   ],
+   "perche": "Vitamina C al 15% con peptidi: lavora su macchie e segni del tempo, non solo sull'idratazione"
+  },
+  "lk-526089": {
+   "lavoro": [
+    "imperfezioni",
+    "pori"
+   ],
+   "perche": "È una crema all'acido salicilico: lavora su brufoli e punti neri"
+  },
+  "lk-547845": {
+   "lavoro": [
+    "barriera",
+    "idratazione"
+   ],
+   "perche": "Crema nutriente con PDRN: ripara e idrata, non è per i pori né per i segni del tempo"
+  },
+  "lk-621351": {
+   "lavoro": [
+    "macchie"
+   ],
+   "perche": "È il siero Anti-Pigment: lavora sulle macchie, non sull'idratazione"
+  },
+  "ys-1137700316": {
+   "lavoro": [
+    "pori"
+   ],
+   "perche": "«Pore Clarifying»: è pensato per i pori, non per la pelle secca"
+  },
+  "kh-3605975080865": {
+   "lavoro": [
+    "imperfezioni"
+   ],
+   "perche": "«Oil-Free», per pelli da normali a grasse: non ripara la barriera"
+  },
+  "lk-886300": {
+   "lavoro": [],
+   "perche": "È un olio struccante: toglie il trucco, non lavora sulle imperfezioni"
+  },
+  "sv-33644": {
+   "lavoro": [
+    "calmare",
+    "barriera"
+   ],
+   "perche": "Crema lenitiva al loto: non è per i segni del tempo né per i brufoli"
+  },
+  "sv-106243": {
+   "lavoro": [
+    "idratazione"
+   ],
+   "perche": "Crema solare con olio dell'albero del tè: non lavora sui segni del tempo"
+  },
+  "fm-63624": {
+   "lavoro": [
+    "macchie"
+   ],
+   "perche": "«Dark Spot»: è un siero per le macchie, non per i brufoli"
+  },
+  "lk-879483": {
+   "lavoro": [
+    "tempo",
+    "macchie"
+   ],
+   "perche": "La linea Excellage è per la pelle matura; la niacinamide e la vitamina C lavorano anche sulle macchie"
+  },
+  "lk-586364": {
+   "lavoro": [
+    "forfora"
+   ],
+   "perche": "Shampoo antiforfora allo zinco: non è per le lunghezze secche"
+  },
+  "lk-760384": {
+   "lavoro": [
+    "secchi-crespi"
+   ],
+   "perche": "Siero protettivo per le lunghezze: non agisce sulla caduta"
+  },
+  "sb-27362_31900": {
+   "lavoro": [
+    "secchi-crespi"
+   ],
+   "perche": "Olio per le lunghezze: non agisce sulla caduta"
+  },
+  "sb-23544_27679": {
+   "lavoro": [
+    "caduta"
+   ],
+   "perche": "Shampoo per i capelli che si diradano: non è per le lunghezze secche"
+  },
+  "bc-768614149545": {
+   "lavoro": [
+    "tempo"
+   ],
+   "perche": "«Wrinkle Smoothing»: è per le rughe, non per i pori"
+  },
+  "bc-768614166597": {
+   "lavoro": [
+    "tempo"
+   ],
+   "perche": "«Wrinkle Resisting»: è per le rughe, non per i pori"
+  },
+  "lk-953316": {
+   "lavoro": [
+    "tempo"
+   ],
+   "perche": "Crema di rigenerazione cellulare della linea antietà, non per i pori"
+  },
+  "lk-144544": {
+   "lavoro": [
+    "barriera"
+   ],
+   "perche": "Emolliente per la pelle che si irrita, non per i pori"
+  },
+  "lk-144540": {
+   "lavoro": [
+    "barriera"
+   ],
+   "perche": "Emolliente per la pelle che si irrita, non per i pori"
+  },
+  "lk-10213": {
+   "lavoro": [
+    "barriera"
+   ],
+   "perche": "Emolliente per la pelle che si irrita, non per i pori"
+  },
+  "lk-885550": {
+   "lavoro": [
+    "barriera"
+   ],
+   "perche": "Balsamo che ripara i lipidi della pelle secca, non per i pori"
+  },
+  "ys-1137965404": {
+   "lavoro": [
+    "idratazione"
+   ],
+   "perche": "Crema nutriente, non per i pori"
+  },
+  "sv-31721": {
+   "lavoro": [
+    "calmare",
+    "barriera"
+   ],
+   "perche": "Crema lenitiva e riparatrice, non per i pori"
+  },
+  "sv-112173": {
+   "lavoro": [
+    "calmare",
+    "barriera"
+   ],
+   "perche": "Siero lenitivo e riparatore, non per i pori"
+  },
+  "lk-885582": {
+   "lavoro": [
+    "imperfezioni"
+   ],
+   "perche": "La linea Exfoliac è per la pelle con brufoli"
+  },
+  "lk-667252": {
+   "lavoro": [
+    "macchie"
+   ],
+   "perche": "«Active Unify»: uniforma il colore, è per le macchie"
+  },
+  "ib-GM_203477": {
+   "lavoro": [
+    "tempo"
+   ],
+   "perche": "«Anti-âge»: è per i segni del tempo, non per i pori"
+  }
+ },
+ "resistenti_acqua": {
+  "ys-1104896171": "«waterproof» nel nome",
+  "sn-190029615": "lo scrive il negozio nella descrizione (clubfarma, 25/12/2026)",
+  "cf-63759": "lo scrive il negozio nella descrizione (clubfarma, 25/12/2026)",
+  "sn-190029617": "lo scrive il negozio nella descrizione (clubfarma, 25/12/2026)",
+  "ib-GM_136684": "lo scrive il negozio nella descrizione (ideabellezza, 25/12/2026)",
+  "ib-GM_203477": "lo scrive il negozio nella descrizione (ideabellezza, 25/12/2026)",
+  "sb-5504_7595": "lo scrive il negozio nella descrizione (ideabellezza, 25/12/2026)",
+  "ib-GM_136687": "lo scrive il negozio nella descrizione (ideabellezza, 25/12/2026)",
+  "lk-198149": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-132455": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-211181": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-466756": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-504074": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-307101": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-667252": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-880337": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-885497": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-157501": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-901265": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-726555": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-883545": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-517161": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-254419": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-881903": "lo scrive il negozio nella descrizione (liki24, 25/12/2026)",
+  "lk-929769": "lo scrive il negozio nella descrizione (sabina, 25/12/2026)",
+  "cf-50705": "lo scrive il negozio nella descrizione (sabina, 25/12/2026)",
+  "sb-32296_37310": "lo scrive il negozio nella descrizione (sabina, 25/12/2026)",
+  "sn-190013939": "lo scrive il negozio nella descrizione (topfarmacia, 25/12/2026)",
+  "lk-493729": "lo scrive il negozio nella descrizione (topfarmacia, 25/12/2026)",
+  "lk-493730": "lo scrive il negozio nella descrizione (topfarmacia, 25/12/2026)",
+  "ys-1127965264": "lo scrive il negozio nella descrizione (yesstyle, 25/12/2026)",
+  "lk-941990": "lo scrive il negozio nella descrizione (topfarmacia, 26/12/2026)",
+  "sn-190024195": "lo scrive il negozio nella descrizione (saninforma, 26/12/2026)"
+ }
+}

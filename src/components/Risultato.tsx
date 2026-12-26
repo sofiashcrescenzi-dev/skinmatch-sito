@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import IconaAttivo from '@/components/IconaAttivo';
 import { TEST, NOMI_AREA, type Area, fotoDi } from '@/lib/dati';
-import { massimoAsse, improntaMetodo, type Risultato as R, type PassaggioScelto } from '@/lib/motore';
+import { massimoAsse, improntaMetodo, percheVuoto, type Risultato as R, type PassaggioScelto } from '@/lib/motore';
 import { TIPI_SALUTE } from '@/lib/salute.js';
 import { DATA_METODO } from '@/lib/dati';
 import prodotti from '@/data/prodotti.json';
@@ -14,6 +14,7 @@ import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import { ritaglio } from '@/lib/ritaglio';
 import Campione from '@/components/Campione';
 import Giornata from '@/components/Giornata';
+import BudgetRoutine from '@/components/BudgetRoutine';
 import { GuardaInSovrimpressione } from '@/components/GuardaRoutine';
 import { Condivisioni } from '@/components/Condividi';
 import ConsiglioMedico from '@/components/ConsiglioMedico';
@@ -85,7 +86,7 @@ function Coppia({ s, da, c }: { s: PassaggioScelto; da: string; c: Carrello | nu
           {percheSimile(t.prodotto, a.prodotto) && <p className="piccolo perche-simile"><strong>Perché è simile:</strong> {percheSimile(t.prodotto, a.prodotto)}</p>}
         </article>
       ) : (
-        <p className="piccolo coppia-nota">Per questo passaggio non c’è un prodotto che faccia lo stesso lavoro a un prezzo più basso.</p>
+        <p className="piccolo coppia-nota">Per questo passaggio non abbiamo trovato un prodotto che faccia lo stesso lavoro, per la stessa pelle, a un prezzo davvero più basso.</p>
       )}
     </div>
   );
@@ -101,6 +102,8 @@ function PassoVista({ p, da, c }: { p: Passo; da: string; c: Carrello | null }) 
         <span className="riga-chip">{quando.map((q) => <span key={q} className="chip tenue">{q}</span>)}</span>
       </div>
       {ps.perche && <p className="testo perche-passo"><strong>Perché questo passaggio.</strong> {ps.perche}</p>}
+      {/* le frasi legate a una risposta (25/12/2026, opzione.note in test.json): «rimettila ogni due ore» a chi sta all'aperto */}
+      {p.scelta.note?.map((n) => <p key={n} className="nota-passo">{n}</p>)}
       <Coppia s={p.scelta} da={da} c={c} />
     </div>
   );
@@ -138,8 +141,10 @@ const DATA_CATALOGO = (prodotti as { _aggiornato?: string })._aggiornato || null
 // quella del test appena fatto, la stessa per tutti; i link ai tipi e ai prodotti si caricano solo se la persona li tocca.
 const fotoNelRisultato = (b: { id: string; famiglia: string }, delTest: string) => (TIPI_SALUTE.has(b.id) ? delTest : fotoDi(b));
 
-export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } } }) {
+export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione, tetto, cambiaTetto }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } }; tetto?: number; cambiaTetto?: (n: number) => void }) {
   const gravidanza = r.profilo.scelte.gravidanza === true;
+  // i limiti che mandano dal medico, e le cose di cui teniamo conto (una cura in corso, un'allergia: dal medico c'è già stata)
+  const medico = r.limiti.filter((l) => !l.avviso), tenuto = r.limiti.filter((l) => l.avviso);
   const vegano = ['vegana', 'vegetariana'].includes(String(r.profilo.scelte.dieta));
   // i bisogni del giro integrativo rimasti senza prodotto (il motore li conta nel tetto di tre)
   const vuotiGiro = (a: R['aree'][number]) => (a.area === 'integrazione' ? a.vuoti.filter((ps) => ps.con_bisogno) : []);
@@ -163,7 +168,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
           <span className="etichetta">Un risultato condiviso con te</span>
           <h2 className="titolo-2">{CHIEDI[r.percorso.id] || CHIEDI.viso}</h2>
           <div className="scala-fototipi" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
-          <p className="intro">Circa {r.percorso.minuti} minuti di domande su quello che vedi allo specchio. Alla fine hai {r.percorso.id === 'integrazione' ? 'il tuo profilo' : 'il tuo biotipo'} e una routine con un’alternativa che di solito costa meno per ogni prodotto. Le risposte sulla salute restano sul tuo telefono.</p>
+          <p className="intro">Circa {r.percorso.minuti} minuti di domande su quello che vedi allo specchio. Alla fine hai {r.percorso.id === 'integrazione' ? 'il tuo profilo' : 'il tuo biotipo'} e una routine; per ogni prodotto, quando c’è, anche un’alternativa che costa meno. Le risposte sulla salute restano sul tuo telefono.</p>
           <div><Invito href={`/test?percorso=${r.percorso.id}&nuovo=1`} scuro>{r.percorso.id === 'integrazione' ? 'Scopri il tuo profilo' : 'Scopri il tuo biotipo'}</Invito></div>
         </section>
       ) : (
@@ -176,11 +181,17 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
 
       {metodoCambiato && <p className="avviso">Il metodo è stato aggiornato da quando questo risultato è stato creato: lo vedi ricalcolato con le regole di oggi, e qualche scelta può essere diversa da quella vista allora.</p>}
 
-      {r.limiti.length > 0 && (
+      {medico.length > 0 && (
         <section className="consulto" aria-label="Prima di tutto, un consulto">
           <b className="titolo-3">Prima di tutto, un consulto con un medico</b>
-          {r.limiti.map((l) => <p key={l.id} className="testo" style={{ fontSize: 15.5 }}><strong>{l.titolo}.</strong> {l.testo}</p>)}
-          {r.limiti.some((l) => l.solo_delicati) && <p className="piccolo">Nel frattempo ti mostriamo solo prodotti delicati, che non peggiorano la situazione.</p>}
+          {medico.map((l) => <p key={l.id} className="testo" style={{ fontSize: 15.5 }}><strong>{l.titolo}.</strong> {l.testo}</p>)}
+          {medico.some((l) => l.solo_delicati) && <p className="piccolo">Nel frattempo ti mostriamo solo prodotti delicati.</p>}
+        </section>
+      )}
+      {tenuto.length > 0 && (
+        <section className="consulto" aria-label="Di che cosa abbiamo tenuto conto">
+          <b className="titolo-3">Di che cosa abbiamo tenuto conto</b>
+          {tenuto.map((l) => <p key={l.id} className="testo" style={{ fontSize: 15.5 }}><strong>{l.titolo}.</strong> {l.testo}</p>)}
         </section>
       )}
 
@@ -254,8 +265,10 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
       {g.passi.length > 0 && <Giornata g={g} />}
       {/* il video della routine (15/11/2026) dal 24/11 si apre dal bottone sotto la foto del biotipo, in sovrimpressione */}
 
-      {/* IL BUDGET (7/11/2026, voto d-budget): la routine resta dentro la cifra scelta; se non ci sta, lo diciamo */}
-      {r.budget && (
+      {/* IL BUDGET (7/11/2026, voto d-budget): la routine resta dentro la cifra scelta; se non ci sta, lo diciamo. Dal 25/12 la cifra
+          si sceglie qui e non più nel test */}
+      {cambiaTetto && <BudgetRoutine r={r} tetto={tetto || 0} cambia={cambiaTetto} />}
+      {r.budget && (!cambiaTetto || !r.budget.dentro) && (
         <p className={r.budget.dentro ? 'consulto budget-ok' : 'avviso'} style={{ maxWidth: '72ch' }}>
           {r.budget.dentro
             ? <>Il tuo budget: fino a {euro(r.budget.tetto)}. La routine qui sotto costa <strong>{euro(r.budget.totale)}</strong>: in ogni passaggio, il prodotto segnato «Nel tuo budget».</>
@@ -263,7 +276,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
         </p>
       )}
       {/* come si sceglie (7/11/2026, voto l-prima): una volta, prima dei passaggi */}
-      <p className="piccolo" style={{ maxWidth: '72ch' }}>La prima scelta è la più completa fra i prodotti adatti a te. L’alternativa fa lo stesso lavoro e di solito costa meno. La commissione non entra mai nella scelta. <Link className="link" href="/chi-siamo#come-scegliamo">Come scegliamo</Link></p>
+      <p className="piccolo" style={{ maxWidth: '72ch' }}>La prima scelta è quella che fa meglio il lavoro che ti serve, per la tua pelle. L’alternativa fa lo stesso lavoro e costa almeno un quarto in meno. La commissione non entra mai nella scelta. <Link className="link" href="/chi-siamo#come-scegliamo">Come scegliamo</Link></p>
       {carrello && daComprare.length > 1 && <DoveComprare c={carrello} />}
       {gruppi.map((gr) => (
         <section key={gr.id} className="pila" style={{ ['--gap' as string]: '22px' }} aria-labelledby={`gruppo-${gr.id}`}>
@@ -313,6 +326,8 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
               </p>
             );
           })}
+          {/* i passaggi di pelle e cute rimasti senza prodotto (25/12/2026): prima sparivano in silenzio */}
+          {a.area !== 'integrazione' && a.passaggi.length > 0 && a.vuoti.map((ps) => { const p = percheVuoto(ps, r); return p && <p key={ps.id} className="avviso"><strong>{ps.nome}.</strong> {p}</p>; })}
           {a.area === 'integrazione' && gravidanza && <p className="avviso">In gravidanza e in allattamento gli integratori li sceglie il medico: per questo qui non ne trovi.</p>}
           {/* ⚠️ DOVE UN INTEGRATORE NON ESISTE (13/12/2026, S5): lo diciamo, invece di agganciarne uno a forza (lib/integratori.ts) */}
           {(a.nonEsiste || []).map((n) => <p key={`non-${n.id}`} className="avviso"><strong>{n.titolo}.</strong> {n.testo}</p>)}

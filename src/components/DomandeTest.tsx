@@ -18,7 +18,7 @@ export const DOMANDE_TEST = [
   },
   {
     domanda: 'In cosa è diverso dai test delle marche?',
-    risposta: 'I test delle marche consigliano i loro prodotti. Skinmatch non produce cosmetici: sceglie fra prodotti di molte marche, dalla farmacia alla cosmetica coreana, e per ognuno ti dà un’alternativa simile, di solito più economica, con il prezzo nei negozi.',
+    risposta: 'I test delle marche consigliano i loro prodotti. Skinmatch non produce cosmetici: sceglie fra prodotti di molte marche, dalla farmacia alla cosmetica coreana, e quando c’è ti dà anche un’alternativa che fa lo stesso lavoro e costa meno, con il prezzo nei negozi.',
   },
 ];
 

@@ -25,7 +25,7 @@ export default function ConsensoRisultati({ titolo, prima, si, no, testoNo }: {
       <h3 className="titolo-3">{titolo}</h3>
       {prima && <p>{prima}</p>}
       <blockquote>{FRASE_CONSENSO}</blockquote>
-      <p className="piccolo">Cambi idea quando vuoi, in Il mio Skinmatch, alla voce I miei test: togliendo il consenso cancelliamo i risultati salvati. Le risposte su diagnosi, gravidanza, menopausa, farmaci e caduta dei capelli restano sul telefono.</p>
+      <p className="piccolo">Cambi idea quando vuoi, in Il mio Skinmatch, alla voce I miei test: togliendo il consenso cancelliamo i risultati salvati. Le risposte su diagnosi, nei che cambiano, cure in corso, allergie, gravidanza, menopausa, farmaci e caduta dei capelli restano sul telefono.</p>
       <div className="ms-riga">
         <button type="button" className="bottone" onClick={accetta} disabled={invio}>{invio ? 'Salvo…' : 'Sì, sono d’accordo'}</button>
         {no && <button type="button" className="link-btn" onClick={no} disabled={invio}>{testoNo || 'No, grazie'}</button>}
