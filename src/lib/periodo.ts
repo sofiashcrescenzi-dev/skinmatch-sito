@@ -115,3 +115,24 @@ export const ogniQuanti = (n: number) => (n <= 7 ? 1 : n <= 31 ? 7 : n <= 92 ? 1
 
 // Il confronto a parole: «sui 7 giorni prima», «sul giorno prima».
 export const sulPrima = (n: number) => (n <= 1 ? 'sul giorno prima' : `sui ${n} giorni prima`);
+
+// IL PERIODO DI CONFRONTO (26/12/2026, la Panoramica nuova), con la stessa regola di periodoPrima in worker/index.js: i mesi
+// col mese di calendario prima (interi, o gli stessi giorni), l'anno con l'anno prima, tutto il resto con gli stessi giorni
+// subito prima. Serve per chiedere al Worker la stessa lettura di oggi, spostata indietro.
+export type Prima = { giorni: number; da: string; a: string; q: string; chiave: string; nel: string };
+export function primaDi(per: Pick<Periodo, 'k' | 'giorni' | 'da' | 'a'>): Prima {
+  const [Y, M, D] = per.a.split('-').map(Number);
+  const ultimo = (y: number, m: number) => ymd(Date.UTC(y, m, 0));
+  const g2 = (x: number) => String(x).padStart(2, '0');
+  const tieni = (y: number, m: number, d: number) => Math.min(d, Number(ultimo(y, m).slice(8, 10)));
+  let da = piuGiorni(per.da, -per.giorni), a = piuGiorni(per.da, -1), nel = per.giorni === 1 ? 'il giorno prima' : `nei ${per.giorni} giorni prima`;
+  if (per.k === 'anno') {
+    da = `${Y - 1}-01-01`; a = `${Y - 1}-${g2(M)}-${g2(tieni(Y - 1, M, D))}`; nel = `nello stesso periodo del ${Y - 1}`;
+  } else if (per.k === 'mese' || per.k === 'mesePrima') {
+    const Mp = M === 1 ? 12 : M - 1, Yp = M === 1 ? Y - 1 : Y, intero = per.a === ultimo(Y, M);
+    da = `${Yp}-${g2(Mp)}-01`; a = intero ? ultimo(Yp, Mp) : `${Yp}-${g2(Mp)}-${g2(tieni(Yp, Mp, D))}`;
+    nel = intero ? `a ${nomeMese(da)}` : `negli stessi giorni di ${nomeMese(da)}`;
+  }
+  const giorni = giorniTra(da, a);
+  return { giorni, da, a, q: `giorni=${giorni}&a=${a}`, chiave: `${giorni}@${a}`, nel };
+}
