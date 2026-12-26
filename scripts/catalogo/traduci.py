@@ -68,7 +68,7 @@ def passaggio(titolo):
     return None
 
 
-TEXTURE = [('acqua micellare', r'micellare'), ('olio', r'\bolio\b|\boil\b'), ('balsamo', r'balsamo|baume|balm'), ('gel', r'\bgel\b(?!-crema)'),
+TEXTURE = [('acqua micellare', r'micellare'), ('olio', r'\bolio\b|\boil\b(?![- ](?:control|free))'), ('balsamo', r'balsamo|baume|balm'), ('gel', r'\bgel\b(?!-crema)'),
            ('gel-crema', r'gel-crema|crema-gel|gel crema'), ('mousse', r'mousse|schiuma|foam'), ('latte', r'\blatte\b|milk'), ('fluido', r'fluido|fluid'),
            ('siero', r'siero|serum'), ('lozione', r'lozione|lotion'), ('stick', r'\bstick\b'), ('crema ricca', r'ricca|rich|nutriente|riche'), ('crema', r'crema|cream')]
 
@@ -198,9 +198,9 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     else:
         mancano.append('inci')
     # le frasi che parlano d'altro non dicono cosa c'è nel prodotto: «da usare con altri prodotti: con vitamina C…»,
-    # «simile a un prodotto con lo 0,5% di retinolo» (Zeno, 15/10)
+    # «simile a un prodotto con lo 0,5% di retinolo» (Zeno, 15/10), «applicarlo dopo un siero con vitamina C» (P-TIOX, 26/12)
     desc_attivi = ' '.join(f for f in re.split(r'(?<=[.;!?])\s+|<li>|</li>|\n', desc)
-                           if not re.search(r'altri prodotti|abbina|in combinazione|combinar|insieme (?:a|con)|simile a un|rispetto a|al posto d|invece d', f, re.I))
+                           if not re.search(r'altri prodotti|abbina|in combinazione|combinar|insieme (?:a|con)|appli\w+ dopo (?:un|una|il|la|lo)\b|simile a un|rispetto a|al posto d|invece d', f, re.I))
     testo = tit + ' . ' + desc_attivi
     pas = passaggio(tit) or passaggio(desc[:200])
     # «Dercos Technique Anti-Forfora Capelli Secchi»: il titolo dice solo «capelli», la descrizione dice che è
@@ -532,7 +532,7 @@ def pezzi(titolo):
 
 
 # i nomi con cui il negozio scrive marche e produttori dentro i titoli (anche tradotti per sbaglio)
-ALIAS = [r"bellezza di joseon", r"beauty of joseon", r"pierre fabre( it\.?( s\.?p\.?a\.?)?)?", r"l'or[ée]al( italia)?( s\.?p\.?a\.?)?", r"cantabria( labs)?",
+ALIAS = [r"bellezza di joseon", r"beauty of joseon", r"pierre fabre( it\.?( s\.?p\.?a\.?)?)?", r"l['’]or[ée]al( italia)?( s\.?p\.?a\.?)?", r"cantabria( labs)?",
          r"\blabo\b", r"galderma", r"beiersdorf", r"\bpierre\b", r"laboratoires?", r"esthederm institute", r"institut esthederm", r"istituto esthederm", r"\besthederm\b", r"\bhada(?: labo)?(?: tokyo)?\b", r"\balcuni da mi\b",
          r"\bbios line\b"]  # la società di Principium e Vitacalm (Top Farmacia, 13/12/2026)
 

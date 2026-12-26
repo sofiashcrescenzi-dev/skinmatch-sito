@@ -178,19 +178,30 @@ def scegli(r, dec, negozio=None):
             return False, 'fuori dalle linee scelte', None
     # il filtro solare non è fra gli attivi riconosciuti, e la nota «con attivi» fermava ogni solare di Avène, La Roche-Posay,
     # Bioderma e CeraVe: un prodotto scelto uno per uno passa (26/12/2026, scelta 150)
-    if 'con attivi' in nota and not scelto and not [a for a in I.attivi(r['titolo'] + ' ' + (r['descrizione'] or '')[:800]) if a['nome'] != 'acqua termale']:
+    # ⚠️ IL FILTRO SOLARE È L'ATTIVO DI UN SOLARE (26/12/2026, scelta 167 del PO). Un solare con la protezione scritta nel
+    # titolo passa e diventa una scheda: così le offerte dei negozi si uniscono anche ai solari che sono già sul sito. Per
+    # entrare nel catalogo serve ancora il «si» in decisioni_negozi.json: lo guarda al_sito.py (da_scegliere, qui sotto).
+    if 'con attivi' in nota and not scelto and not solare_senza_attivi(r, pas) and not [a for a in I.attivi(r['titolo'] + ' ' + (r['descrizione'] or '')[:800]) if a['nome'] != 'acqua termale']:
         return False, 'senza attivi (la marca entra solo come alternativa con attivi)', None
     return True, None, ruolo
+
+
+def solare_senza_attivi(r, pas):
+    """Un solare (la protezione è nel titolo) che non ha altri attivi riconosciuti."""
+    return pas == 'spf' and bool(re.search(r'\b(?:spf|fp|ip)\s?\+?\s?\d{2}', k(r['titolo']))) \
+        and not [a for a in I.attivi(r['titolo'] + ' ' + (r['descrizione'] or '')[:800]) if a['nome'] != 'acqua termale']
 
 
 def a_mano(s):
     """Quello che entrano_sempre.json dice della scheda (bisogni, vegano, misura, forma): lo dice la fonte scritta lì, il feed no."""
     m = ENTRANO['schede'].get(s['id']) or {}
-    for c in ('vegano', 'integrazione', 'bisogni', 'forma', 'sottotitolo'):
+    for c in ('vegano', 'integrazione', 'bisogni', 'forma', 'sottotitolo', 'gemello', 'gtin'):
         if c in m:
             s[c] = m[c]
     if m.get('lavoro'):
         s['lavoro_mano'] = m['lavoro']
+    if 'reattiva' in m and s.get('pelle'):  # 0: mai a chi si arrossa (l'alcol, sette acidi), anche se la regola non lo vede
+        s['pelle']['reattiva'] = m['reattiva']
     if m.get('misura') and not s.get('misura'):  # il titolo del negozio non la dice, la descrizione sì
         s['misura'] = m['misura']
         s['al_10'] = round(s['prezzo'] / m['misura']['valore'] * 10, 2)
@@ -222,6 +233,7 @@ def main():
         r['marca'] = marca_canonica(r['marca'], dec)
         mio = ENTRANO['schede'].get(f"{r.get('prefisso', 'lk')}-{r['id']}") or {}
         r['titolo'] = mio.get('titolo') or r['titolo']
+        r['marca'] = mio.get('marca') or r['marca']  # il negozio ha scritto un'altra marca (Exomega come SkinCeuticals)
         tieni, motivo, ruolo = scegli(r, dec, a.negozio)
         if not tieni:
             if motivo != 'marca non scelta':
@@ -246,6 +258,9 @@ def main():
                 s = traduci.scheda(r, extra, segmento=seg, dichiarati=dich)
         s['ruolo'] = ruolo
         s['segmento'] = dec[k(r['marca'])]['segmento']
+        # un solare di una marca «solo con attivi»: la scheda c'è, ma sul sito va solo scelto uno per uno (scelta 167)
+        if 'con attivi' in (dec[k(r['marca'])].get('nota') or '').lower() and solare_senza_attivi(r, traduci.passaggio(r['titolo'])):
+            s['da_scegliere'] = True
         # ⚠️ I BISOGNI CHE UNA MARCA NON PUÒ PROMETTERE (25/10/2026, decisione 22): Nioxin non ha prove pubblicate sulla
         # caduta, quindi i suoi shampoo non rispondono mai a «perdo capelli»
         via = set(dec[k(r['marca'])].get('senza_bisogni') or [])
@@ -274,6 +289,8 @@ def main():
                 r = grezzi[s['id']]
                 n = traduci.scheda(r, {'inci': ', '.join(gemello['inci']), 'fonte': f"stesso prodotto, altro formato ({gemello['id']})"}, segmento=s['segmento'])
                 n['ruolo'], n['segmento'] = s['ruolo'], s['segmento']
+                if s.get('da_scegliere'):
+                    n['da_scegliere'] = True
                 a_mano(n)
                 correggi(n, approvati.get(n['id'], {}) if a.arricchisci else {})  # le correzioni restano (CeraVe SA, 28/11)
                 n['completezza'] = traduci.completezza(n)
