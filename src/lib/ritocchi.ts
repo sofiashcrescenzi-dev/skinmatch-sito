@@ -18,6 +18,9 @@ export const RITOCCHI = {
   /** I quattro test della home nelle due mezzelune (components/blocchi/TestVivi.tsx, test-vivi.css). Scelta 109 del PO, 25/12:
       dei quattro blocchi provati entra solo questo; apertura, scaffale e tipi di pelle restano com'erano. */
   test: true,
+  /** La materia nuova: vetro satinato e acquerello su scheda prodotto, bottoni, barra e carte dei test (app/materia.css, public/materia).
+      Scelta 228 del PO, 27/12. Apertura e risultato restano com'erano finché non ci sono le altre persone dipinte. */
+  materia: true,
 };
 export type Ritocco = keyof typeof RITOCCHI;
 

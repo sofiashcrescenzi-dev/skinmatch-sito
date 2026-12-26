@@ -5,6 +5,7 @@ import { ARTICOLI, NOZIONI, CATALOGO, ATTIVI } from '@/lib/dati';
 import { Invito, Stendi } from '@/components/Inviti';
 import { CLASSI } from '@/lib/ritocchi';
 import './ritocchi.css';
+import './materia.css';
 
 // LA PAGINA CHE NON C'È (404), nello stile dell'apertura della home: fondo cacao, e lo zero fatto con
 // le due mezze lune del segno che si cercano senza chiudersi. Sotto, le strade per ripartire.

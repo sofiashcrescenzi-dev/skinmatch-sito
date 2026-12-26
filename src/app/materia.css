@@ -1,0 +1,93 @@
+/* LA MATERIA DI SKINMATCH: ACQUERELLO E VETRO (27/12/2026, scelta 228 del PO: «sì, il prodotto totalmente dentro il vetro,
+   un po' di ombra negli angoli, un po' di saturazione anche sui quadrati grandi»). Struttura, testi, caratteri e colori restano:
+   cambia il materiale della scheda prodotto, dei bottoni, della barra e delle quattro carte dei test. Vive sotto .r-materia
+   (lib/ritocchi.ts, «materia»): a `false` torna tutto com'era.
+   Il vetro è uguale su iPhone e su Chrome: una sfocatura piccola, un velo chiaro, luce sul bordo, ombra negli angoli. Nessuna lente. */
+.r-materia {
+  --v-filo: inset 0 1px 0 rgba(255, 252, 247, .85), inset 0 0 0 1px rgba(255, 246, 236, .38), inset 0 -10px 16px -10px rgba(255, 240, 224, .60);
+  --v-stacco: 0 18px 34px -18px rgba(74, 44, 31, .46), 0 3px 8px -2px rgba(74, 44, 31, .16);
+  /* l'ombra che si raccoglie nei quattro angoli */
+  --v-angoli: radial-gradient(40% 40% at 0 0, rgba(134, 70, 36, calc(var(--v-a, .26) * .7)), transparent 72%), radial-gradient(46% 46% at 100% 0, rgba(134, 70, 36, var(--v-a, .26)), transparent 72%),
+    radial-gradient(50% 50% at 0 100%, rgba(134, 70, 36, calc(var(--v-a, .26) * 1.25)), transparent 72%), radial-gradient(50% 50% at 100% 100%, rgba(134, 70, 36, calc(var(--v-a, .26) * 1.25)), transparent 72%);
+}
+
+/* ---- la scheda: le due mezzelune ad acquerello, davanti la teca, dentro il prodotto ---- */
+.r-materia .fp-pagina { --fp-luna-a: #f7d6bf; --fp-luna-b: #efbf9c; }
+.r-materia .fp-pagina.fp-t1 { --fp-luna-a: #fce0cd; --fp-luna-b: #f6c9aa; }
+.r-materia .fp-pagina.fp-t3 { --fp-luna-a: #f3c6a4; --fp-luna-b: #e3a57a; }
+.r-materia .fp-pagina.fp-t4 { --fp-luna-a: #e9b793; --fp-luna-b: #cf8e66; }
+.r-materia .fp-pagina.fp-t5 { --fp-luna-a: #dfa984; --fp-luna-b: #b97a53; }
+.r-materia .fp-pagina.fp-t6 { --fp-luna-a: #d39c79; --fp-luna-b: #a26a49; }
+.r-materia .fp-pagina { overflow: visible; border-radius: 0; background: var(--latte); }
+.r-materia .fp-pagina .fp-segno { width: 100%; translate: -50% -51.6%; gap: 1.8%; }
+.r-materia .fp-pagina .fp-segno > span { border-radius: 0; background-size: 100% 100%; background-blend-mode: multiply; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.r-materia .fp-pagina .fp-segno > span:first-child { background-image: url(/materia/luna-a.webp); -webkit-mask-image: url(/materia/luna-a.webp); mask-image: url(/materia/luna-a.webp); }
+.r-materia .fp-pagina .fp-segno > span:last-child { background-image: url(/materia/luna-b.webp); -webkit-mask-image: url(/materia/luna-b.webp); mask-image: url(/materia/luna-b.webp); }
+.r-materia .fp-pagina .fp-lastra {
+  inset: 11.5%; border-radius: clamp(24px, 7vw, 40px); overflow: hidden;
+  background: radial-gradient(60% 46% at 16% 6%, rgba(255, 255, 255, .62), transparent 72%), var(--v-angoli), linear-gradient(180deg, rgba(255, 250, 244, .52), rgba(255, 244, 234, .34));
+  -webkit-backdrop-filter: blur(9px) saturate(150%); backdrop-filter: blur(9px) saturate(150%);
+  box-shadow: var(--v-filo), var(--v-stacco);
+}
+/* il prodotto sta tutto dentro, con aria attorno; l'ombra è sua, non della cornice */
+.r-materia .fp-pagina .fp-lastra .fp-img { left: 15%; top: 13%; width: 70%; height: 74%; object-position: 50% 50%; }
+.r-materia .fp-pagina.fp-taglio .fp-lastra .fp-img { filter: drop-shadow(0 16px 12px rgba(74, 44, 31, .26)) drop-shadow(0 2px 2px rgba(74, 44, 31, .18)); }
+/* senza scontorno: il fondo bianco del packshot diventa vetro (la foto si moltiplica sulla lastra) */
+.r-materia .fp-pagina.fp-fuori > .fp-img { position: absolute; z-index: 2; left: 24.5%; top: 23%; width: 51%; height: 54%; object-fit: contain; object-position: 50% 50%; mix-blend-mode: multiply; }
+.r-materia .fp-pagina.fp-fuori .fp-lastra { background: radial-gradient(60% 46% at 16% 6%, rgba(255, 255, 255, .7), transparent 72%), var(--v-angoli), linear-gradient(180deg, rgba(255, 252, 248, .80), rgba(255, 248, 241, .70)); }
+/* la foto intera del negozio, col suo fondo: un quadro ad angoli tondi, sempre dentro la lastra */
+.r-materia .fp-pagina.fp-intera .fp-lastra .fp-img { inset: 0; margin: auto; width: auto; height: auto; max-width: 72%; max-height: 72%; border-radius: clamp(14px, 4vw, 22px); box-shadow: 0 12px 22px -14px rgba(74, 44, 31, .5); }
+.r-materia .fp-pagina:hover .fp-lastra, .r-materia .fp-pagina:active .fp-lastra { transform: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .r-materia .fp-pagina .fp-lastra { background: var(--v-angoli), #f6e8dd; } }
+
+/* ---- la barra in alto: lo stesso vetro, scuro ---- */
+.r-materia .sm-nav-pill, .r-materia .sm-nav.sopra .sm-nav-pill { background: rgba(46, 28, 21, .82); border-color: transparent; -webkit-backdrop-filter: blur(9px) saturate(170%); backdrop-filter: blur(9px) saturate(170%);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 232, .50), inset 0 0 0 1px rgba(255, 240, 226, .17), inset 0 -10px 14px -11px rgba(235, 195, 166, .65), 0 12px 26px -12px rgba(46, 28, 21, .55); }
+.r-materia .sm-nav-pill::before { background: radial-gradient(34% 90% at 9% 0, rgba(255, 250, 244, .24), transparent 75%), linear-gradient(rgba(255, 255, 255, .10), transparent 48%); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .r-materia .sm-nav-pill, .r-materia .sm-nav.sopra .sm-nav-pill { background: var(--cacao); } }
+
+/* ---- quello che si tocca: vetro chiaro sulle campiture scure, vetro fumé su quelle chiare ---- */
+.r-materia :is(.invito.scuro, .tv-completo .tv-via, .sm-nav-cta, .apertura-scura .bottone:not(.secondario), .cozy.aperta .cozy-compra .cn, .cozy:has(.cozy-tela:focus-visible) .cozy-compra .cn) { color: var(--cacao); border-color: transparent;
+  background: radial-gradient(56% 62% at 17% 12%, rgba(255, 255, 255, .58), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, .20), transparent 46%, rgba(255, 238, 220, .18)), #ebc3a6;
+  box-shadow: var(--v-filo), inset 0 10px 12px -10px rgba(74, 44, 31, .16), 0 10px 22px -10px rgba(46, 28, 21, .50), 0 2px 5px -1px rgba(46, 28, 21, .20); }
+.r-materia :is(.invito:not(.scuro), .tv-carta:not(.tv-completo) .tv-via, .campione .cn, .bottone:not(.secondario, .sa-testa-stanza *, .apertura-scura *)) { color: #fffaf5; border-color: transparent;
+  background: radial-gradient(60% 64% at 16% 8%, rgba(255, 240, 226, .26), transparent 72%), linear-gradient(180deg, rgba(255, 240, 226, .09), transparent 46%), #3f271c;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 226, .55), inset 0 0 0 1px rgba(255, 236, 218, .16), inset 0 -10px 14px -10px rgba(235, 195, 166, .50), 0 10px 20px -12px rgba(46, 28, 21, .60); }
+.r-materia .bottone.secondario:not(.apertura-scura *, .sa-testa-stanza *) { border-color: transparent;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 248, 240, .30)), rgba(246, 221, 204, .42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 1px rgba(123, 75, 51, .22), 0 8px 16px -12px rgba(74, 44, 31, .42); }
+.r-materia :is(.invito, .tv-via, .sm-nav-cta, .bottone) { transition: transform .32s cubic-bezier(.2, .8, .2, 1.2), filter .25s; }
+@media (hover: hover) { .r-materia :is(.invito:hover, .tv-carta:hover .tv-via, .bottone:not(:disabled):hover) { transform: translateY(-1px); filter: brightness(1.05); } }
+.r-materia :is(.invito:active, .tv-carta:active .tv-via, .sm-nav-cta:active, .bottone:not(:disabled):active) { transform: scale(.975, .96); filter: brightness(.95); }
+@media (hover: hover) { .r-materia .cozy:hover .cozy-compra .cn { color: var(--cacao); background: radial-gradient(56% 62% at 17% 12%, rgba(255, 255, 255, .58), transparent 72%), linear-gradient(180deg, rgba(255, 255, 255, .20), transparent 46%, rgba(255, 238, 220, .18)), #ebc3a6; } }
+/* il prezzo e «Acquista»: il prezzo sta sul vetro chiaro, il gesto sul fumé */
+.r-materia .campione:not(.cozy *) .cp { background: linear-gradient(180deg, rgba(255, 255, 255, .80), rgba(255, 246, 238, .40)), rgba(246, 221, 204, .55); box-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(123, 75, 51, .14); }
+.r-materia .campione:active .cn { filter: brightness(.94); }
+
+/* ---- le quattro carte dei test: lastre di vetro con dentro l'acquerello, piu' sature e con l'ombra negli angoli ---- */
+.r-materia .tv-carta { --tinta: #fadcc6; --v-a: .22; position: relative; isolation: isolate; border-radius: clamp(26px, 3vw, 34px); overflow: clip;
+  background: var(--tinta) url(/materia/acqua.webp) 50% 50% / cover; background-blend-mode: multiply;
+  box-shadow: 0 24px 40px -26px rgba(74, 44, 31, .55), 0 4px 10px -4px rgba(74, 44, 31, .16); }
+.r-materia .tv-cute { --tinta: #f3c4a0; --v-a: .26; }
+.r-materia .tv-integrazione { --tinta: #e2a77d; --v-a: .32; }
+.r-materia .tv-completo { --tinta: #8f5232; --v-a: 0; --v-angoli: radial-gradient(46% 46% at 0 0, rgba(46, 20, 8, .34), transparent 72%), radial-gradient(46% 46% at 100% 0, rgba(46, 20, 8, .34), transparent 72%), radial-gradient(52% 50% at 0 100%, rgba(46, 20, 8, .46), transparent 72%), radial-gradient(52% 50% at 100% 100%, rgba(46, 20, 8, .46), transparent 72%); }
+.r-materia .tv-carta::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(58% 40% at 12% 0, rgba(255, 249, 242, var(--v-l, .55)), transparent 74%), var(--v-angoli), linear-gradient(118deg, transparent 58%, rgba(255, 250, 244, var(--v-s, .22)) 66%, transparent 76%);
+  box-shadow: inset 0 1.5px 0 rgba(255, 253, 249, .95), inset 0 0 0 1px rgba(255, 246, 236, .55), inset 0 0 22px 2px rgba(255, 244, 232, .34), inset 0 -16px 22px -16px rgba(255, 240, 224, .72); }
+.r-materia .tv-completo::before { --v-l: .20; --v-s: .07; box-shadow: inset 0 1.5px 0 rgba(255, 240, 226, .62), inset 0 0 0 1px rgba(255, 236, 218, .22), inset 0 0 26px 2px rgba(255, 226, 202, .10), inset 0 -18px 26px -18px rgba(235, 195, 166, .60); }
+/* le mezzelune: carta con la persona dipinta a sinistra, il pigmento a destra */
+.r-materia .tv-lune > span { border-radius: 0; background: 0 0 / 100% 100% no-repeat; }
+.r-materia .tv-segno img { display: none; }
+.r-materia .tv-completo .tv-a { background-image: url(/materia/t-completo-a.webp); }
+.r-materia .tv-completo .tv-b { background-image: url(/materia/t-completo-b.webp); }
+.r-materia .tv-viso .tv-a { background-image: url(/materia/t-viso.webp); }
+.r-materia .tv-cute .tv-a { background-image: url(/materia/t-cute.webp); }
+.r-materia .tv-integrazione .tv-a { background-image: url(/materia/t-capsula.webp); }
+.r-materia .tv-viso .tv-b { background-image: url(/materia/t-lato-v.webp); }
+.r-materia .tv-cute .tv-b { background-image: url(/materia/t-lato-vi.webp); }
+.r-materia .tv-integrazione .tv-b { background-image: url(/materia/t-lato-cacao.webp); }
+
+@media (prefers-reduced-motion: reduce) {
+  .r-materia :is(.invito, .tv-via, .sm-nav-cta, .bottone) { transition: none; }
+  .r-materia :is(.invito:hover, .tv-carta:hover .tv-via, .bottone:hover) { transform: none; }
+}

@@ -11,6 +11,7 @@ import './foto-prodotto.css';
 // Senza foto: il segno vero, con l'alt come etichetta. Tutto CSS, niente immagini in più.
 
 import type { Ritaglio } from '@/lib/ritaglio';
+import { acceso } from '@/lib/ritocchi';
 
 export type Tono = 1 | 2 | 3 | 4 | 5 | 6;
 
@@ -31,9 +32,12 @@ export function tonoProdotto(categoria?: string | null): Tono {
 }
 
 export default function FotoProdotto({
-  src, alt, variante, tono = 2, priorita = false, taglio,
-}: { src?: string; alt: string; variante: 'carta' | 'pagina' | 'mini'; tono?: Tono; priorita?: boolean; taglio?: Ritaglio | null }) {
-  const classe = `fp fp-${variante} fp-t${tono}${src && taglio ? ' fp-taglio' : ''}`;
+  src, alt, variante, tono = 2, priorita = false, taglio, intera = false,
+}: { src?: string; alt: string; variante: 'carta' | 'pagina' | 'mini'; tono?: Tono; priorita?: boolean; taglio?: Ritaglio | null; intera?: boolean }) {
+  // nella teca di vetro (app/materia.css) una foto non scontornata sta fuori dalla lastra, così il suo bianco si moltiplica col vetro;
+  // `intera` è la foto col suo fondo (modo «t» dello scontorno): resta un quadro dentro la lastra
+  const fuori = variante === 'pagina' && !!src && !taglio && !intera && acceso('materia');
+  const classe = `fp fp-${variante} fp-t${tono}${src && taglio ? ' fp-taglio' : ''}${fuori ? ' fp-fuori' : ''}${variante === 'pagina' && src && !taglio && intera ? ' fp-intera' : ''}`;
   const segno = (
     <span className="fp-segno" aria-hidden="true"><span /><span /></span>
   );
@@ -58,7 +62,7 @@ export default function FotoProdotto({
   );
 
   if (variante === 'pagina') {
-    return <span className={classe}>{segno}<span className="fp-lastra">{img}</span></span>;
+    return <span className={classe}>{segno}<span className="fp-lastra">{fuori ? null : img}</span>{fuori ? img : null}</span>;
   }
   return (
     <span className={classe}>

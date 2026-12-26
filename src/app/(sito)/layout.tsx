@@ -5,8 +5,9 @@ import Arrivi from '@/components/Arrivi';
 import CarteAperte from '@/components/CarteAperte';
 import RiquadroInvito from '@/components/RiquadroInvito';
 import { ARTICOLI, NOZIONI } from '@/lib/dati';
-import { CLASSI } from '@/lib/ritocchi';
+import { acceso, CLASSI } from '@/lib/ritocchi';
 import '../ritocchi.css';
+import '../materia.css';
 import '../test-vivi.css';
 
 export default function SitoLayout({ children }: { children: React.ReactNode }) {
@@ -15,7 +16,8 @@ export default function SitoLayout({ children }: { children: React.ReactNode }) 
     <>
       {/* «Salta al contenuto» (23/11/2026, il PO: «sì» a «fuoco-tastiera»): il primo tasto Tab porta oltre il menu. */}
       <a className="salta" href="#contenuto">Salta al contenuto</a>
-      <Header rivista={rivista} />
+      {/* la barra prende il vetro della materia nuova (27/12/2026), non gli altri ritocchi */}
+      <div className={acceso('materia') ? 'r-materia' : undefined} style={{ display: 'contents' }}><Header rivista={rivista} /></div>
       {/* .sito-pagine (20/11/2026): il movimento delle pagine pubbliche (globals.css, «Luccichio») non tocca l'admin, che
           usa le stesse classi. display: contents: per l'impaginazione non c'è nessuna scatola in più. */}
       <span id="contenuto" tabIndex={-1} />
