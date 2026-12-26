@@ -3,6 +3,7 @@ import Piede from '@/components/Piede';
 import Guasti from '@/components/Guasti';
 import Arrivi from '@/components/Arrivi';
 import CarteAperte from '@/components/CarteAperte';
+import RiquadroInvito from '@/components/RiquadroInvito';
 import { ARTICOLI, NOZIONI } from '@/lib/dati';
 import { CLASSI } from '@/lib/ritocchi';
 import '../ritocchi.css';
@@ -24,6 +25,8 @@ export default function SitoLayout({ children }: { children: React.ReactNode }) 
       <Arrivi />
       {/* il bottone tondo delle card «cozy» (20/12/2026): un ascoltatore solo per la pagina */}
       <CarteAperte />
+      {/* «potremmo perderci di vista» (26/12/2026): dopo dieci secondi di visita, in basso */}
+      <RiquadroInvito />
     </>
   );
 }

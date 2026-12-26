@@ -85,11 +85,13 @@ async function finoInFondo(p) {
   await p.waitForTimeout(1500);
   await chiudiInvito(p);
 }
-// l'invito «Salva il tuo risultato» si apre da solo dopo qualche secondo e copre la pagina: si chiude con Esc, come fa una persona
+// l'invito a iscriversi compare da solo in basso dopo qualche secondo (dal 26/12/2026 un riquadro, prima una finestra): deve
+// comparire, e si chiude con Esc come fa una persona. Quello che conta parte con le altre richieste, e si guarda con loro
 async function chiudiInvito(p) {
-  if (!(await p.locator('dialog[open]').count())) return;
+  if (await p.evaluate(() => (localStorage.getItem('skinmatch-invito-test') || '') > new Date().toISOString().slice(0, 10) || (JSON.parse(sessionStorage.getItem('sm-invito') || '{}').visti || []).includes('test')) && !(await p.locator('.ri-test').count())) return;
+  await p.waitForSelector('.ri-test');
   await p.keyboard.press('Escape');
-  await p.waitForFunction(() => !document.querySelector('dialog[open]'));
+  await p.waitForFunction(() => !document.querySelector('.ri-test'));
 }
 
 // un risultato salvato prima del 24/12/2026, com'è scritto nel telefono (src/lib/salvati.ts), riaperto da «I tuoi risultati»

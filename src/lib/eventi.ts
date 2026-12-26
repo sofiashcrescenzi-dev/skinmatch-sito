@@ -18,6 +18,7 @@ export type Evento =
   | { e: 'clic'; id: string; m: string; da: string; f?: string } // f: la fonte della visita (Arrivi.tsx), dal 24/11/2026
   | { e: 'guasto'; m: string; pg: string }
   | { e: 'ricerca'; q: string; n: number } // le parole cercate nel catalogo e quanti prodotti ha trovato (18/12/2026)
+  | { e: 'invito'; k: 'social' | 'test'; a: 'visto' | 'chiuso' | 'instagram' | 'tiktok' | 'iscriviti' | 'entra' } // il riquadro dell'invito (26/12/2026): quale, e che cosa è successo. Mai la pagina né il risultato
   | { e: 'arrivo'; f: string; pg: string }; // la famiglia della fonte (chatgpt, google, instagram…) e la sezione d'ingresso // un errore JavaScript: il messaggio e il percorso, senza query né «#»
 
 // il test finito, senza niente di salute (salute.js, daContare): i tipi usciti e le risposte come coppie «domanda:opzione»,
