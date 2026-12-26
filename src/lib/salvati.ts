@@ -32,9 +32,12 @@ export function togliRisultato(percorso: string) {
 // Tutto quello che Skinmatch tiene in questo browser, con il perché: la stessa lista della pagina /cookie.
 export const MEMORIA: { chiave: string; dove: 'locale' | 'sessione'; cosa: string; quanto: string }[] = [
   { chiave: CHIAVE_SALVATI, dove: 'locale', cosa: 'I risultati dei test che hai scelto di salvare, uno per test.', quanto: 'Finché non li togli' },
-  { chiave: 'skinmatch-da-agganciare', dove: 'locale', cosa: 'Il tipo di pelle e le risposte non sanitarie del test, tenuti per qualche giorno mentre ti iscrivi dalla finestra «Salva il tuo risultato»: appena sei dentro e ci dai il consenso vanno nel tuo account e si cancellano da qui.', quanto: 'Fino all’iscrizione, al massimo tre giorni' },
-  { chiave: 'sm-salva-chiusa', dove: 'sessione', cosa: 'Un segno che hai chiuso la finestra «Salva il tuo risultato», per non riproportela in questa visita.', quanto: 'Fino alla chiusura della scheda' },
+  { chiave: 'skinmatch-da-agganciare', dove: 'locale', cosa: 'Il tipo di pelle e le risposte non sanitarie del test, tenuti per qualche giorno mentre ti iscrivi dal riquadro che compare dopo il test: appena sei dentro e ci dai il consenso vanno nel tuo account e si cancellano da qui.', quanto: 'Fino all’iscrizione, al massimo tre giorni' },
+  { chiave: 'sm-salva-chiusa', dove: 'sessione', cosa: 'Un segno che hai risposto di no alla domanda di tenere il risultato nell’account, per non rifartela in questa visita.', quanto: 'Fino alla chiusura della scheda' },
   { chiave: 'sm-salva-fatto', dove: 'sessione', cosa: 'Un segno che il risultato di questa visita è già stato mandato al tuo account, per non salvarlo due volte.', quanto: 'Fino alla chiusura della scheda' },
+  { chiave: 'skinmatch-invito', dove: 'locale', cosa: 'La data fino a cui non ti mostriamo più l’invito a seguirci sui social, se l’hai chiuso o usato.', quanto: '30 giorni, sei mesi se ci segui' },
+  { chiave: 'skinmatch-invito-test', dove: 'locale', cosa: 'La data fino a cui non ti mostriamo più l’invito a iscriverti dopo il test, se l’hai chiuso o usato.', quanto: '30 giorni' },
+  { chiave: 'sm-invito', dove: 'sessione', cosa: 'I primi dieci secondi sul sito e se l’invito è già comparso, per mostrarlo una volta sola.', quanto: 'Fino alla chiusura della scheda' },
   { chiave: 'skinmatch-test-2', dove: 'locale', cosa: 'Le risposte del test in corso o dell’ultimo fatto, per riprendere da dove eri.', quanto: 'Finché non rifai il test o lo cancelli' },
   { chiave: 'skinmatch-nozioni-viste', dove: 'locale', cosa: 'Le curiosità del test già lette, per non ripeterle.', quanto: 'Finché non lo cancelli' },
   { chiave: 'skinmatch-ricaricata', dove: 'sessione', cosa: 'L’ora dell’ultima ricarica automatica dopo un errore, per non ripeterla di continuo.', quanto: 'Fino alla chiusura della scheda' },

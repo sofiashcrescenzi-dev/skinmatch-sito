@@ -25,7 +25,9 @@ import test from '../src/data/test.json';
 import postSocial from '../src/data/social-post.json';
 import biotipi from '../src/data/biotipi.json';
 
-const TIPI_EVENTO = new Set(['test_inizio', 'test_fine', 'proposti', 'clic', 'guasto', 'arrivo', 'ricerca']);
+const TIPI_EVENTO = new Set(['test_inizio', 'test_fine', 'proposti', 'clic', 'guasto', 'arrivo', 'ricerca', 'invito']);
+// il riquadro dell'invito (26/12/2026, src/components/RiquadroInvitoVista.tsx): solo queste voci, contate per giorno
+const INVITI = new Set(['social', 'test'].flatMap((k) => ['visto', 'chiuso', 'instagram', 'tiktok', 'iscriviti', 'entra'].map((a) => `${k}:${a}`)));
 // Le parole cercate nel catalogo, senza niente che possa dire chi le ha scritte (18/12/2026): via link, indirizzi email,
 // numeri di sei cifre o più (telefoni, codici, documenti) e sigle lunghe con cifre (codice fiscale, IBAN); 8 parole, 60
 // caratteri. La stessa regola del registro delle ricerche di Agoranomos, scritta qui perché Skinmatch resta separato.
@@ -351,6 +353,7 @@ async function evento(req, env) {
     const t = ricercaPulita(e.q);
     if (t) { righe.push(['ricerca', t]); if (Math.trunc(Number(e.n)) === 0) righe.push(['ricerca_vuota', t]); }
   }
+  if (e.e === 'invito' && INVITI.has(`${e.k}:${e.a}`)) righe.push(['invito', `${e.k}:${e.a}`]);
   if (e.e === 'arrivo' && FONTI.has(e.f)) righe.push(['arrivo', e.f], ['arrivo_pagina', `${e.f}:${SEZIONI.has(e.pg) ? e.pg : 'altro'}`]);
   if (!righe.length) return new Response(null, { status: 400 });
   const st = env.DB.prepare('INSERT INTO eventi_giorno (giorno, tipo, chiave, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT (giorno, tipo, chiave) DO UPDATE SET n = n + 1');

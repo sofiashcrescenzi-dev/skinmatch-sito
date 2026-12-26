@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { visibile, api, fotoProfilo, iniziali, dentro } from '@/lib/conto';
 import { leggiDaAgganciare, aggancia } from '@/lib/da-agganciare';
 
-// Il risultato lasciato dalla finestra «Salva il tuo risultato» (components/conto/PopupSalva.tsx): appena la persona è dentro
+// Il risultato lasciato dal riquadro che compare dopo il test (components/conto/PopupSalva.tsx): appena la persona è dentro
 // lo si manda al suo account, una volta (la bandierina evita il doppio invio fra due montaggi), e si cancella dal telefono.
 let agganciando = false;
 
