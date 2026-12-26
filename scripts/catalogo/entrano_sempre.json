@@ -1,5 +1,5 @@
 {
- "_nota": "I prodotti che riempiono un vuoto misurato del test (scelta 150 del PO, 26/12/2026) e quelli approvati uno per uno (scelte 167-174). «entrano»: id → il vuoto o la scelta, e la prova; in al_sito.py passano oltre i posti per marca e passaggio e restano una scheda loro anche quando Liki24 ha lo stesso prodotto; le offerte degli altri negozi si uniscono da sole. Serve anche il «si» in decisioni_negozi.json. «schede»: quello che il feed non dice o dice male (titolo, marca, INCI, bisogni, vegano; «reattiva»: 0 = mai a chi si arrossa; «gemello»: la stessa cosa di un altro prodotto, una pagina sola) con la fonte. «offerta_di»: un'offerta che vale per una scheda sola, quando due prodotti hanno quasi lo stesso nome. Se un prodotto finisce si toglie la riga; niente percentuali che la fonte non scrive.",
+ "_nota": "I prodotti che riempiono un vuoto misurato del test (scelta 150 del PO, 26/12/2026) e quelli approvati uno per uno (scelte 167-174). «entrano»: id → il vuoto o la scelta, e la prova; in al_sito.py passano oltre i posti per marca e passaggio e restano una scheda loro anche quando Liki24 ha lo stesso prodotto; le offerte degli altri negozi si uniscono da sole. Serve anche il «si» in decisioni_negozi.json. «schede»: quello che il feed non dice o dice male (titolo, marca, INCI, bisogni, vegano; «reattiva»: 0 = mai a chi si arrossa; «tipo_indirizzo»: il tipo giusto nell'indirizzo quando il titolo inganna; «gemello»: la stessa cosa di un altro prodotto, una pagina sola) con la fonte. «offerta_di»: un'offerta che vale per una scheda sola, quando due prodotti hanno quasi lo stesso nome. Se un prodotto finisce si toglie la riga; niente percentuali che la fonte non scrive.",
  "entrano": {
   "ys-1137301407": {
    "vuoto": "siero per le imperfezioni, pelle secca o sensibile: alternativa",
@@ -567,7 +567,8 @@
    ],
    "reattiva": 0,
    "inci": "Aqua/Water, Alcohol Denat., Triethyl Citrate, Diisopropyl Sebacate, Silica, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Salicylate, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, C12-15 Alkyl Benzoate, Sodium Citrate, Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate, Perlite, Tocopherol, Caprylic/Capric Triglyceride, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Bixa Orellana Seed Extract, Caprylyl Glycol, Citric Acid, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Drometrizole Trisiloxane, Hydroxyacetophenone, Hydroxyethylcellulose, Maltodextrin, Pentylene Glycol, Silica Silylate, Terephthalylidene Dicamphor Sulfonic Acid, Triethanolamine, Trisodium Ethylenediamine Disuccinate, Zinc PCA, Parfum/Fragrance",
-   "fonte": "descrizione del negozio, stesso codice a barre (Liki24 230623) e Farmaself 985000645"
+   "fonte": "descrizione del negozio, stesso codice a barre (Liki24 230623) e Farmaself 985000645",
+   "tipo_indirizzo": "fluido-solare"
   },
   "lk-14648": {
    "titolo": "La Roche-Posay Anthelios UVMune 400 Fluido Invisibile SPF 50+ senza profumo, 50 ml",

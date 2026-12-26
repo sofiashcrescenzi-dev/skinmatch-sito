@@ -208,6 +208,9 @@ def _parole(nome):
 
 def tipo_di(s):
     nome = s['nome']
+    mano = (ENTRANO['schede'].get(s.get('id')) or {}).get('tipo_indirizzo')  # «Oil Control Fluid» è un fluido, non un olio
+    if mano:
+        return mano
     if s['passaggio'] in ('integratore', 'cerotti'):
         return RIPIEGO[s['passaggio']]
     trovati = sorted(((m.start(), t) for t, rx in TIPI for m in [re.search(rx, nome, re.I)] if m), key=lambda x: x[0])
