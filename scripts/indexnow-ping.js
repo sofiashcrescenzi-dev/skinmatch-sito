@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Notifica IndexNow (Bing, Yandex e altri motori aderenti) con l'elenco completo
-// di URL del sito, ogni volta che gira `npm run build` (quindi a ogni deploy).
+// Notifica IndexNow (Bing, Yandex e altri motori aderenti) con le pagine cambiate
+// da ieri, ogni volta che gira `npm run build` (quindi a ogni deploy).
 // Non copre Google (nessuna API pubblica equivalente per siti normali): la
 // leva per Google resta la sitemap, sempre tenuta aggiornata da sitemap.ts.
 //
@@ -22,12 +22,17 @@ function findIndexNowKey() {
   return match ? match.replace('.txt', '') : null;
 }
 
+// sitemap.xml è un indice da ottobre: si leggono i file che elenca. A IndexNow si mandano solo le pagine cambiate da
+// ieri (lastmod vero), non tutto il sito a ogni pubblicazione (26/12/2026: prima partivano i nomi dei file).
 function readSitemapUrls() {
-  const sitemapPath = path.join(OUT_DIR, 'sitemap.xml');
-  if (!fs.existsSync(sitemapPath)) return [];
-  const xml = fs.readFileSync(sitemapPath, 'utf8');
-  const matches = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)];
-  return matches.map((m) => m[1]);
+  const leggi = (nome) => { const f = path.join(OUT_DIR, nome); return fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : ''; };
+  const file = [...leggi('sitemap.xml').matchAll(/<loc>https?:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1]).filter((f) => f.endsWith('.xml'));
+  const ieri = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  const urls = new Set();
+  for (const f of file) {
+    for (const [, loc, data] of leggi(f).matchAll(/<url>\s*<loc>(.*?)<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)) if (data >= ieri) urls.add(loc);
+  }
+  return [...urls];
 }
 
 function ping(key, urls) {
@@ -66,7 +71,7 @@ function ping(key, urls) {
     const key = findIndexNowKey();
     const urls = readSitemapUrls();
     if (!key || urls.length === 0) {
-      console.log('[indexnow] chiave o sitemap non trovate, salto (non blocco la build)');
+      console.log('[indexnow] nessuna chiave o nessuna pagina cambiata, salto (non blocco la build)');
       return;
     }
     console.log(`[indexnow] notifico ${urls.length} URL...`);
