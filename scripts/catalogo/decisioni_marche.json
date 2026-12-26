@@ -2299,6 +2299,15 @@
    "decisione": "selezione",
    "nota": "Federico, 20/12/2026, scelta 33: da Sabina Store (commissione 3,5%)",
    "linee": []
+  },
+  {
+   "marca": "Ceramol",
+   "segmento": "Dermocosmesi da farmacia",
+   "proposta": "si",
+   "decisione": "si",
+   "nota": "Federico, 26/12/2026, scelta 187: cinque prodotti scelti uno per uno (Unifarco). Cerapsor e Psor no: sono per la psoriasi, decide Sofia",
+   "linee": [],
+   "prodotti_uno_per_uno": true
   }
  ],
  "_nota_segmenti_1611": "16/11/2026 (Federico: «i filtri come alta cosmesi: elimina quelli che non servono e riempi quelli che ne hanno»): le marche capelli da farmacia e Acnemy in «Dermocosmesi da farmacia»; Kérastase e Lazartigue in «Premium e lusso»; Olaplex, Moroccanoil e Nioxin in «Professionale da salone»; Kao, Rohto e Hada Labo (giapponesi) in «J-beauty», non più K-beauty; Annemarie Börlind in «Naturale e clean». «vegana»: la marca dichiara vegana tutta la linea (con la fonte e le eccezioni): vale per ogni suo prodotto (al_sito.py)."

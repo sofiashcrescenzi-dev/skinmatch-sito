@@ -45,7 +45,8 @@ PASSAGGI = [
     ('struccante occhi', r'(struccant\w*|d[ée]maquillant|make-?up remover|bifasico).{0,40}\b(occhi|yeux|eyes?|labbra)\b|\b(occhi|yeux|eyes?)\b.{0,25}(struccant|d[ée]maquillant)|palpebral'),
     ('detergente', r'detergente|struccante|micellare|latte detergente|olio detergente|mousse detergente|gel detergente|schiuma|cleanser|cleansing|syndet|pane dermatologico|balsamo detergente|saponetta'),
     ('tonico', r'\btonico\b|\btoner\b|\bessence toner\b|lozione tonica'),
-    ('esfoliante', r'peeling|esfoliant|scrub|gommage|\baha\b|\bbha\b|acido glicolico|acido salicilico|acido mandelico'),
+    # «Spot Block» di Ceramol (26/12/2026): si mette sul singolo brufolo, non è una crema per tutto il viso
+    ('esfoliante', r'peeling|esfoliant|scrub|gommage|\baha\b|\bbha\b|acido glicolico|acido salicilico|acido mandelico|\bspot block\b'),
     ('contorno occhi', r'contorno occhi|occhi|eye\b|palpebr'),
     # i cerotti idrocolloidali per i brufoli (Federico, 15/10: «Hero e cose del genere avrebbe senso inserirle»);
     # gli altri cerotti (vesciche, calli, herpes, medicazioni) non sono per il test

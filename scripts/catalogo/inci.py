@@ -54,8 +54,9 @@ def leggi(s):
 # Gli attivi che contano per il test, riconosciuti dai nomi INCI (e dai nomi italiani dei testi).
 ATTIVI = [
     ('retinale', r'\bRETINAL\b|RETINALDEHYDE|RETINALDEIDE|\bretinal[ea]?\b'),
-    ('retinolo', r'\bRETINOL\b|\bretinolo\b'),
-    ('retinoide estere', r'RETINYL (PALMITATE|PROPIONATE|RETINOATE|ACETATE)|HYDROXYPINACOLONE RETINOATE|GRANACTIVE RETINOID'),
+    # «Hydrogenated Retinol» (Ceramol Spot Block, 26/12/2026) è un derivato, non retinolo
+    ('retinolo', r'(?<!HYDROGENATED )\bRETINOL\b|\bretinolo\b(?! idrogenato)'),
+    ('retinoide estere', r'RETINYL (PALMITATE|PROPIONATE|RETINOATE|ACETATE)|HYDROGENATED RETINOL|HYDROXYPINACOLONE RETINOATE|GRANACTIVE RETINOID'),
     ('bakuchiol', r'BAKUCHIOL'),
     ('niacinamide', r'NIACINAMIDE|niacinamide|vitamina b3'),
     ('vitamina C', r'ASCORBIC ACID|ASCORBYL|ASCORBATE|vitamina c\b|vitamin c\b'),
@@ -331,12 +332,29 @@ def acidi_in_traccia(att, inci, titolo='', dichiarati=()):
     return out
 
 
+# ⚠️ «BHA» IN UN ELENCO DI INGREDIENTI NON È L'ACIDO SALICILICO (26/12/2026, col Ceramol Olio Detergente): è il nome INCI del
+# butilidrossianisolo, un antiossidante che protegge gli oli. L'acido, nell'elenco, si chiama «SALICYLIC ACID». Nei titoli e nelle
+# frasi del negozio invece BHA è l'acido («AHA BHA PHA», «BHA 2%»): lì resta. Prova: prova_attivi.py.
+_BHA_ANTIOSSIDANTE = re.compile(r'^\s*BHA\s*\.?\s*$', re.I)
+_BHA_IN_ELENCO = re.compile(r'(?<=[,;•])\s*BHA\s*(?=[,;•.])')
+
+
+def _senza_bha(testo):
+    """Il testo del negozio senza la voce «BHA» di un elenco di ingredienti; vicino ad AHA, PHA o LHA è l'acido e resta."""
+    def via(m):
+        t = m.string[max(0, m.start() - 30):m.end() + 30]
+        return m.group(0) if re.search(r'\b(?:AHA|PHA|LHA)\b', t) else ' '
+    return _BHA_IN_ELENCO.sub(via, testo) if testo else testo
+
+
 def attivi(testo, inci=None, integratore=False, titolo=None):
     """Gli attivi riconosciuti, con la concentrazione quando il testo la dice. Per un integratore anche vitamine,
     minerali, omega-3 e melatonina (attivi_integratore), e i retinoidi sono la vitamina A: per bocca non c'è il retinolo
     della pelle, che rende sensibili al sole."""
     trovati = {}
-    sorgente_inci = ' , '.join(inci or [])
+    inci = [x for x in inci or [] if not _BHA_ANTIOSSIDANTE.match(x)]
+    testo = _senza_bha(testo)
+    sorgente_inci = ' , '.join(inci)
     for nome, rx in _RX:
         if (sorgente_inci and rx.search(sorgente_inci)) or (testo and nome not in SOLO_DA_INCI
                                                           and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(testo)):

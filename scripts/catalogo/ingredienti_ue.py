@@ -100,6 +100,8 @@ def vietati(inci):
     global _VIETATI
     if _VIETATI is None:
         _VIETATI = {n: rif for rif, _, nomi, cond in allegato('II', scarica=False)[0] if not cond for n in nomi}
+        if not _VIETATI:  # 26/12/2026: senza la copia di CosIng (una cartella di lavoro nuova) tre prodotti vietati erano tornati online
+            raise SystemExit('manca feeds-out/cosing/allegato-II.csv: senza l elenco dei vietati il catalogo non si fa (ingredienti_ue.py)')
     return [f'{v} (allegato II, n. {_VIETATI[norma(v)]})' for v in (inci or []) if norma(v) in _VIETATI]
 
 

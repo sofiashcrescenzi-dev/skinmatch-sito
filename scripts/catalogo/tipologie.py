@@ -143,7 +143,7 @@ REGOLE_TIPO = [
     ('occhi', r'contorno (degli )?occhi|\beyes?\b|eye ?lift|eye ?contour|\byeux\b|occhiaie|\bborse\b|palpebr|\bocchi\b|trattamenti occhi'),
     ('solari', r'\bspf ?\d+|\bkpf\b|protezione solare|protezioni solari|\bsolar[ei]\b|\bsun ?(cream|screen|stick|serum|essence|milk|fluid|gel|block|lotion|spray|cushion|protect)|\bsun\b|\buv\b ?(defen|mune|serum|essence|shield|protect|expert|aqua|daily)|fotoprotett|anthelios|photoderm|heliocare|photo reverse|capital soleil|soleil'),
     ('maschere', r'maschera|maschere|\bmasks?\b|\bmasque\b|sheet\b|\bpack\b|sleeping|overnight (mask|pack)'),
-    ('esfolianti', r'peeling|\bpeel\b|esfolia|exfoli(?!ac\b)|\bscrub\b|gommage|gommant|\baha\b|\bbha\b|\bpha\b|glycolic|glicolic|salicyl|salicilic|mandelic|whitehead|blackhead|\bpads?\b|dischett|micro-?peel|enzym'),
+    ('esfolianti', r'peeling|\bpeel\b|esfolia|exfoli(?!ac\b)|\bscrub\b|gommage|gommant|\baha\b|\bbha\b|\bpha\b|glycolic|glicolic|salicyl|salicilic|mandelic|whitehead|blackhead|\bpads?\b|dischett|micro-?peel|enzym|\bspot block\b'),
     ('tonici', r'\btonico\b|\btoner\b|\btonic\b|lozione tonica|\bessence\b|\bessenza\b|first care|\bmist\b|\bbrume\b|nebbia|acqua termale|thermal water|skin softener|\bemulsion water'),
     ('sieri', r'\bsier[oi]\b|\bserum\b(?!-?infused)|\bampoule\b|\bampolla\b|\bfial[ae]\b|booster|concentrat|\bdrops?\b|\bgocce\b|olio viso|(face|facial) oil\b(?!-? ?free)|\boil serum\b|\bcapsule\b(?! cream)'),
     ('creme', r'\bcrem[ae]\b|\bcream\b|\bcreme\b|gel-?crema|emulsione|emulsion\b|\bfluid[oa]?\b|\bbalsamo\b|\bbalm\b|\bbaume\b|\blozione\b|\blotion\b|\blatte\b|\bgel\b|moisturi[sz]er|hydrator|\bjelly\b'),

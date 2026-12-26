@@ -136,6 +136,26 @@
   "lk-465255": {
    "vuoto": "già online: resta anche quando la quota per marca lo farebbe uscire",
    "prova": "Noreva Exfoliac Crema, venduta da Liki24 (26/12/2026)"
+  },
+  "tf-926565045": {
+   "scelta": "187",
+   "prova": "crema per la pelle secca e sensibile: karité, squalano, ceramide 3 e colesterolo, senza profumo"
+  },
+  "tf-934865421": {
+   "scelta": "187",
+   "prova": "detergente senza schiuma per la pelle secca: ceramide 3 e colesterolo, senza profumo"
+  },
+  "tf-986709210": {
+   "scelta": "187",
+   "prova": "contorno occhi e palpebre per la pelle secca e sensibile: karité, squalano, ceramide 3 e acido ialuronico, senza profumo"
+  },
+  "tf-982946687": {
+   "scelta": "187",
+   "prova": "acido azelaico 15% dichiarato, con acido glicirretico e ceramide 3, senza oli e senza profumo"
+  },
+  "tf-982946699": {
+   "scelta": "187",
+   "prova": "solare viso per la pelle sensibile: filtri chimici con biossido di titanio, ceramide 3 e squalano, senza profumo"
   }
  },
  "offerta_di": {
@@ -163,7 +183,12 @@
   "tf-970431324": "",
   "sb-15955_21030": "",
   "cf-22046": "",
-  "cf-46150": ""
+  "cf-46150": "",
+  "lk-146930": "tf-926565045",
+  "lk-32021": "",
+  "lk-146933": "tf-934865421",
+  "lk-146946": "tf-982946687",
+  "lk-466558": "tf-982946699"
  },
  "schede": {
   "ys-1137301407": {
@@ -660,6 +685,71 @@
   },
   "lk-625286": {
    "gemello": "lk-146966"
+  },
+  "tf-926565045": {
+   "titolo": "Ceramol 311 Crema Viso per pelle secca e sensibile, 50 ml",
+   "bisogni": [
+    "idratazione",
+    "barriera",
+    "calmare"
+   ],
+   "lavoro": [
+    "barriera",
+    "idratazione"
+   ],
+   "inci": "Aqua, Butyrospermum Parkii Butter, Hydrogenated Polydecene, Glycerin, Squalane, Ammonium Acryloyldimethyltaurate/VP Copolymer, Ceramide 3, Cholesterol, Palmitamide MEA, Stearic Acid, Arginine, Capryloyl Glycine, Caprylyl Glycol, Cetyl Alcohol, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Polysorbate 60, Sodium Stearoyl Lactylate, Undecylenoyl Glycine, Xanthan Gum",
+   "fonte": "scheda di Astonfarma, stesso MINSAN 926565045"
+  },
+  "tf-934865421": {
+   "titolo": "Ceramol 311 Olio Detergente viso per pelle secca, 400 ml",
+   "bisogni": [
+    "idratazione",
+    "barriera",
+    "calmare"
+   ],
+   "lavoro": [
+    "barriera"
+   ],
+   "inci": "Aqua, Octyldodecanol, Poloxamer 188, Glycerin, Ethylhexylglycerin, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Ceramide 3, Cholesterol, Stearic Acid, Arginine, Capryloyl Glycine, Caprylyl Glycol, Disodium EDTA, Hydroxyethylcellulose, PEG-120 Methyl Glucose Trioleate, Polyglyceryl-3 Caprylate, Propylene Glycol, Disodium Phosphate, Polysorbate 60, Sodium Phosphate, o-Cymen-5-ol, p-Anisic Acid, Tocopherol, Triethyl Citrate, BHA, Undecylenoyl Glycine",
+   "fonte": "schede di Farmaself e Astonfarma, stesso MINSAN 934865421"
+  },
+  "tf-986709210": {
+   "titolo": "Ceramol Crema Contorno Occhi e Palpebre per pelle sensibile, 15 ml",
+   "bisogni": [
+    "idratazione",
+    "barriera",
+    "calmare"
+   ],
+   "lavoro": [
+    "idratazione",
+    "barriera"
+   ],
+   "inci": "Aqua, Butyrospermum Parkii Butter, Caprylic/Capric Triglyceride, Tribehenin PEG-20 Esters, Glycerin, Squalane, Hydrogenated Polydecene, Methylpropanediol, Palmitamide MEA, Tapioca Starch, Xylitol, Allantoin, Ceramide 3, Cholesterol, Sodium Hyaluronate, Ammonium Acryloyldimethyltaurate/VP Copolymer",
+   "fonte": "scheda di Top Farmacia; l'elenco si ferma qui"
+  },
+  "tf-982946687": {
+   "titolo": "Ceramol Spot Block Crema con acido azelaico 15% per le imperfezioni, 20 ml",
+   "bisogni": [
+    "imperfezioni",
+    "macchie"
+   ],
+   "lavoro": [
+    "imperfezioni"
+   ],
+   "inci": "Aqua, Azelaic Acid, Glycerin, CI 77891, Polymethyl Methacrylate, Batyl Alcohol, Stearic Acid, Dicaprylyl Carbonate, Dipentaerythrityl Pentaisononanoate, Palmitamide MEA, Pentylene Glycol, Talc, Triethylhexanoin, Ammonium Acryloyldimethyltaurate/VP Copolymer, Azelamidopropyl Dimethyl Amine, Ceramide 3, Cholesterol, Glycyrrhetinic Acid, Hydrogenated Retinol, N-Isopropyl Palmitoylamide, Phytosphingosine HCl, Butylene Glycol, Caprylic/Capric Triglyceride, Caprylyl Glycol, Disodium EDTA, Lecithin, Mica, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Potassium Cetyl Phosphate, Tin Oxide, Undecylenoyl Glycine",
+   "fonte": "scheda di Liki24 (lk-146946), in italiano, riportata ai nomi INCI"
+  },
+  "tf-982946699": {
+   "titolo": "Ceramol Sun Viso SPF 50+, protezione solare per pelle sensibile, 50 ml",
+   "bisogni": [
+    "calmare",
+    "barriera"
+   ],
+   "lavoro": [
+    "calmare"
+   ],
+   "inci": "Aqua, Dibutyl Adipate, Dicaprylyl Carbonate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Dimethicone, Glycerin, Ethylhexyl Triazone, Squalane, Tapioca Starch, Tris-Biphenyl Triazine (Nano), Titanium Dioxide (Nano), Cetearyl Alcohol, Microcrystalline Cellulose, Behenyl Alcohol, Potassium Cetyl Phosphate, Trimethylpentanediol/Adipic Acid/Glycerin Crosspolymer, Butylene Glycol, Capryloyl Glycine, Caprylyl Glycol, Carbomer, Cellulose Gum, Ceramide 3, Cetearyl Glucoside, Cholesterol, Decyl Glucoside, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Disodium Phosphate, Lauryl Glucoside, o-Cymen-5-ol, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Sodium Hydroxide, Stearic Acid, Trisodium Ethylenediamine Disuccinate, Undecylenoyl Glycine, Xanthan Gum",
+   "fonte": "schede di Top Farmacia (fino al carbomer) e Liki24 (lk-466558), in italiano, riportata ai nomi INCI"
   }
  }
 }

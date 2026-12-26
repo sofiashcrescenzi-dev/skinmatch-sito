@@ -22,9 +22,15 @@ sys.path.insert(0, str(Path(__file__).parent))
 import inci as I
 import traduci
 
+# «BHA» in un elenco è il butilidrossianisolo, un antiossidante; nel titolo o vicino ad AHA e PHA è l'acido salicilico (26/12/2026)
+CON_BHA = ['AQUA', 'OCTYLDODECANOL', 'GLYCERIN', 'CERAMIDE 3', 'TOCOPHEROL', 'TRIETHYL CITRATE', 'BHA', 'UNDECYLENOYL GLYCINE']
 BIOSSIDO = ['AQUA', 'GLYCERIN', 'TITANIUM DIOXIDE', 'ZINC OXIDE', 'PANTHENOL']
 CASI = [
     # (titolo, inci, passaggio, attivo, atteso)
+    ('Ceramol 311 Olio Detergente viso 400 ml', CON_BHA, 'detergente', 'acido salicilico', False),
+    ('Detergente viso. Ingredienti: Aqua, Glycerin, Triethyl Citrate, BHA, Undecylenoyl Glycine.', None, 'detergente', 'acido salicilico', False),
+    ('Some By Mi AHA, BHA, PHA 30 Days Miracle Toner 150 ml', None, 'siero', 'acido salicilico', True),
+    ('COSRX BHA Blackhead Power Liquid 100 ml', CON_BHA, 'siero', 'acido salicilico', True),
     ('La Roche-Posay Cicaplast Baume B5+ 40 ml', BIOSSIDO, 'crema', 'filtri solari', False),
     ('Medik8 Crystal Retinal 10 Night 30 ml', ['AQUA', 'RETINAL', 'TITANIUM DIOXIDE'], 'siero', 'filtri solari', False),
     ('La Roche-Posay Anthelios UVmune 400 fluido SPF50+ 50 ml', BIOSSIDO, 'spf', 'filtri solari', True),
