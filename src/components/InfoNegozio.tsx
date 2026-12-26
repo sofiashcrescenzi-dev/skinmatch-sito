@@ -5,6 +5,13 @@ import { euro } from '@/lib/formato';
 import { negozioPerNome } from '@/lib/dati';
 import Icona from '@/components/Icona';
 
+// «fino al 29 dicembre»; se manca più di un anno si dice solo il mese e l'anno (26/12/2026: «fino al 1 aprile» era del 2030)
+const scadenza = (g: string) => {
+  const d = new Date(g + 'T12:00:00');
+  return +d - Date.now() < 330 * 864e5 ? `fino al ${d.toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}`
+    : `fino ad ${d.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' })}`.replace(/fino ad (?![ao])/, 'fino a ');
+};
+
 // Spedizione e codici sconto del negozio, vicino a «Acquista» (Federico, 15/10). Dati da admin › Negozi.
 // Un codice scaduto sparisce anche senza ripubblicare (si controlla nel browser); il codice si copia al tocco.
 export default function InfoNegozio({ negozio, prezzo, breve }: { negozio?: string | null; prezzo: number; breve?: boolean }) {
@@ -25,14 +32,14 @@ export default function InfoNegozio({ negozio, prezzo, breve }: { negozio?: stri
   ) : null;
   return (
     <div className="info-negozio">
-      {spedizione && <p><Icona nome="spedizione" size={18} /> <b>{spedizione}</b>{sp.tempi ? ` · ${sp.tempi}` : ''}{sp.nota ? ` · ${sp.nota}` : ''} <span className="piccolo">da {n.nome}</span></p>}
+      {spedizione && <p><Icona nome="spedizione" size={18} /> <b>{spedizione}</b> <span className="piccolo">da {n.nome}</span>{sp.tempi ? ` · ${sp.tempi}` : ''}{sp.nota ? ` · ${sp.nota}` : ''}</p>}
       {codici.map((c) => (
         <p key={c.codice} className="codice-sconto">
           <Icona nome="codice" size={18} />
           <button type="button" onClick={() => { navigator.clipboard?.writeText(c.codice).then(() => { setCopiato(c.codice); setTimeout(() => setCopiato(''), 1800); }).catch(() => {}); }} aria-label={`Copia il codice ${c.codice}`}>
             {copiato === c.codice ? 'Copiato' : c.codice}
           </button>
-          <span>{c.descrizione}{c.scade ? ` · fino al ${new Date(c.scade + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}` : ''}</span>
+          <span>{c.descrizione}{c.scade ? ` · ${scadenza(c.scade)}` : ''}</span>
         </p>
       ))}
     </div>
