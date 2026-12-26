@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Invito } from '@/components/Inviti';
@@ -17,9 +18,10 @@ export const metadata: Metadata = {
 export default function Assistenti() {
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(36px, 6vw, 72px)' }}>
-      <header className="pila stretto" style={{ ['--gap' as string]: '14px' }}>
+      <header className="con-dipinto lungo">
         <span className="etichetta">Skinmatch negli assistenti</span>
         <h1 className="sopratitolo">Skinmatch dentro ChatGPT e Claude</h1>
+        <Dipinto nome="assistenti" />
         <p className="intro">Se usi ChatGPT o Claude, puoi collegare Skinmatch. Quando chiedi un consiglio sulla pelle, l’assistente cerca nel nostro catalogo e ti risponde con una carta: i prodotti, gli attivi, cosa non contengono e il prezzo dei negozi, aggiornato ogni giorno. È gratis e non serve un account Skinmatch.</p>
       </header>
 
