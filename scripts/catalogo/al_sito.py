@@ -455,6 +455,90 @@ def ricarica_di_altro(s, r):
     return not s.get('gtin') or s['gtin'].lstrip('0') != (r.get('gtin') or '').lstrip('0')
 
 
+# ⚠️ DUE CODICI DIVERSI: L'OFFERTA ENTRA SOLO SE MISURA E TIPO SONO GLI STESSI (26/12/2026). Il nome che si somiglia non basta:
+# lo shampoo faceva il prezzo del balsamo, la lozione quello dello scrub, la Légère quello della Riche. Due codici sono normali
+# (europeo e coreano, confezione nuova e vecchia): l'offerta resta se dalla confezione risulta la stessa cosa. Quello che non si
+# legge non vale come «uguale». Senza uno dei due codici valgono le regole di prima.
+# La forma si legge dal titolo del negozio, non da «passaggio» (Liki24 segna «shampoo» anche i balsami); vale la prima che c'è.
+FORME = [('shampoo', r'shampoo'), ('maschera', r'maschera|\bmask\b|masque'),
+         ('detergente', r'detergent|cleans|nettoy|moussant|micell|lavante|struccant|schiumogen'), ('cerotti', r'cerott|patch'), ('scrub', r'scrub|gommage'),
+         ('balsamo', r'balsamo|baume|\bbalm|conditioner'), ('olio', r'\bolio\b|\boil\b|huile'), ('gel-crema', r'gel[ -]*cr[ea]|crema?[ -]*gel\b'),
+         ('siero', r'siero|serum|ampoule|ampolla|fiala|concentrat'), ('essenza', r'essence|essenza'), ('lozione', r'lozione|lotion|tonico|toner'),
+         ('crema', r'crema|cream|\bcreme\b'), ('gel', r'\bgel\b'), ('da ingerire', r'capsul|compress|softgel|gomm[ey]|bustin'),
+         ('scrub', r'esfoliant|peel')]
+# le versioni della stessa linea: se la parola c'è da una parte sola, sono due prodotti
+VERSIONI = {'ricca': r'\b(?:riche|ricca|rich)\b', 'leggera': r'\b(?:legere|leggera|light|fine)\b', 'notte': r'\b(?:notte|night|overnight)\b',
+            'uomo': r'\b(?:uomo|men|homme)\b', 'bambini': r'\b(?:kids|baby|junior|bambin[io])\b', 'elasticity': r'elasticit[ya]\b', 'rose': r'\brose\b',
+            'retinoide': r'retin[oa]l', 'epigenetico': r'epigenetic|epicellin', 'sebo': r'oil[ -]control|sebo[ -]?regolat'}
+OCCHI = re.compile(r'\bocchi\b|\beyes?\b|\byeux\b')
+
+
+def confezione(s):
+    """Quello che si legge di un prodotto: misure, pezzi, forma, protezione, versioni. None dove non si legge."""
+    t = _ascii(s.get('titolo') or '').lower()
+    q = [(float(n.replace(',', '.')), 'ml' if u == 'ml' else 'g') for n, u in re.findall(r'(\d+(?:[.,]\d+)?) ?(ml|gr|g)\b', t)]
+    if not q and (s.get('misura') or {}).get('valore'):
+        q = [(float(s['misura']['valore']), s['misura']['unita'])]
+    if '+' not in t:  # il formato scritto due volte nel titolo è uno solo; «30 ml + 400 ml» sono due pezzi
+        q = set(q)
+    n = re.search(r'\b(\d+) ?(?:pz\b|pezzi|pcs\b|cerott|patch|capsul|compress|cpr\b|cps\b|bustin|perle|softgel|gomm|flaconcin|fiale)', t)
+    pezzi = s.get('pezzi') or (int(n.group(1)) if n else None)
+    senza = re.sub(r'oil[ -]?(?:control|free|shield)|dopo[ -]shampoo', ' ', t)
+    forma = next((nome for nome, rx in FORME if re.search(rx, senza)), None)
+    spf = s.get('spf') or next((int(x) for x in re.findall(r'spf ?(\d+)', t)), None)
+    versioni = {v for v, rx in VERSIONI.items() if re.search(rx, t)}
+    capelli = forma in ('shampoo', 'balsamo') or (s.get('passaggio') or '') in ('shampoo', 'trattamento cute', 'balsamo e maschera capelli')
+    if not capelli and (s.get('forma') == 'colorata' or re.search(r'\b(?:colorat[oa]|tinted|teinte[e]?|bronz[eo])\b', t)):  # «capelli colorati» non è un colore
+        versioni.add('colore')
+    return {'misure': sorted(q), 'pezzi': pezzi or 1, 'letta': bool(q or pezzi), 'forma': forma, 'spf': spf, 'solare': bool(spf) or s.get('passaggio') == 'spf',
+            'occhi': bool(OCCHI.search(t)), 'ricarica': bool(RICARICA.search(t)), 'versioni': versioni}
+
+
+def altro_prodotto(o, s):
+    """Perché la scheda `o` di un negozio non è un'offerta del prodotto `s` (None: lo è). Solo con due codici diversi."""
+    go, gs = (re.sub(r'\D', '', str(x.get('gtin') or '')).lstrip('0') for x in (o, s))
+    if not go or not gs or go == gs:
+        return None
+    a, b = confezione(o), confezione(s)
+    if not a['letta'] or not b['letta']:
+        return 'misura che non si legge'
+    if (a['misure'], a['pezzi']) != (b['misure'], b['pezzi']):
+        return 'misura diversa'
+    if a['ricarica'] != b['ricarica']:
+        return 'ricarica'
+    if a['occhi'] != b['occhi']:
+        return 'contorno occhi'
+    if (a['solare'] or b['solare']) and (not a['spf'] or a['spf'] != b['spf']):
+        return 'protezione diversa o che non si legge'
+    if a['forma'] != b['forma']:
+        # «contorno occhi» e «SPF 50» dicono già che cos'è: basta che l'altro titolo non dica il contrario
+        if a['forma'] and b['forma']:
+            return 'tipo diverso'
+        if not (a['occhi'] or a['solare']):
+            return 'tipo che non si legge'
+    elif not a['forma'] and not (a['occhi'] or a['solare']):
+        return 'tipo che non si legge'
+    if a['versioni'] != b['versioni']:
+        return 'versione diversa'
+    return None
+
+
+def togli_altri_prodotti(s, tutte):
+    """Leva dalle offerte di `s` quelle che sono un altro prodotto. Restano gli abbinamenti fatti a mano (il gemello approvato
+    in admin, «offerta_di» di entrano_sempre.json). Rende le tolte, col perché."""
+    resta, tolte = [], []
+    for o in s.get('offerte_altre') or []:
+        x = tutte.get(o['id'])
+        a_mano = x and (x.get('gemello') == s['id'] or s.get('gemello') == x['id'] or ENTRANO['offerta_di'].get(x['id']) == s['id'])
+        perche = None if not x or a_mano else altro_prodotto(x, s)
+        if perche:
+            tolte.append({'prodotto': s['id'], 'offerta': o['id'], 'negozio': o['negozio'], 'prezzo': o['prezzo'], 'perche': perche})
+        else:
+            resta.append(o)
+    s['offerte_altre'] = resta
+    return tolte
+
+
 def trova(s, gia):
     """Lo stesso prodotto nel catalogo: stesso EAN, oppure stessa marca e nome quasi uguale, in qualsiasi formato
     (un'altra misura dello stesso prodotto non serve). Nel dubbio è lo stesso: meglio un prodotto in meno che un doppione.
@@ -934,6 +1018,9 @@ def main(candidati=None):
     for tolto, resta in tolti_ean.items():
         if tolto in vecchi and resta in dentro and vecchi[tolto] not in vivi:
             ALIAS[vecchi[tolto]] = resta
+    tolte = [t_ for s in scelti for t_ in togli_altri_prodotti(s, TUTTE)]
+    (R / 'feeds-out' / 'offerte-tolte.json').write_text(json.dumps(tolte, ensure_ascii=False, indent=0))
+    print('offerte di un altro prodotto, tolte:', len(tolte), dict(Counter(t_['perche'] for t_ in tolte)))
     prodotti = [prodotto(s) | {'slug': slug[s['id']]} for s in scelti]
     # lo stesso titolo per più prodotti della stessa marca (5 «Vinoperfect»): si aggiungeva il tipo (Friday, 16/10). Dal
     # 19/12/2026 (scelta 92 del PO: «sistemare i titoli doppi e troppo lunghi») ci pensa titoli.rifinisci, sul catalogo
