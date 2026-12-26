@@ -54,7 +54,7 @@ export default function SchedaProdotto({ p, da, sopra, sotto, conTag = true }: {
       <span className="cozy-fronte">
       {src
         // eslint-disable-next-line @next/next/no-img-element
-        ? <img className={amb ? 'cozy-foto' : `cozy-pezzo${posto ? ' cozy-posto' : ''}`} style={posto || undefined} src={src} srcSet={modo === 's' ? `${taglio!.src} 2x, ${taglio!.grande} 3x` : undefined} alt="" width={modo === 's' ? Math.round(400 * Math.min(1, taglio!.ar)) : 208} height={modo === 's' ? Math.round(400 / Math.max(1, taglio!.ar)) : 208} loading="lazy" decoding="async" />
+        ? <img className={amb ? 'cozy-foto' : `cozy-pezzo${posto ? ' cozy-posto' : ''}`} style={posto || undefined} src={src} srcSet={modo === 's' ? `${taglio!.src} 2x, ${taglio!.grande} 3x` : undefined} alt={misura ? `${nome}, ${misura}` : nome} width={modo === 's' ? Math.round(400 * Math.min(1, taglio!.ar)) : 208} height={modo === 's' ? Math.round(400 / Math.max(1, taglio!.ar)) : 208} loading="lazy" decoding="async" />
         : <span className="cozy-vuota" aria-hidden="true"><span /><span /></span>}
       {chip && <span className="cozy-testa"><span className="cozy-chip">{chip}</span></span>}
       <span className="cozy-piede">
