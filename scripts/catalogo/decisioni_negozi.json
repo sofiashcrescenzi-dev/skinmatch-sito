@@ -410,7 +410,8 @@
    "af-975189085": "si",
    "af-988901841": "si",
    "af-934545423": "si",
-   "af-938841879": "si"
+   "af-938841879": "si",
+   "af-934038858": "si"
   },
   "deciso_il": "2026-10-23",
   "spedizione_nel_confronto": false,
@@ -1229,7 +1230,8 @@
    "ys-1116257958": "si",
    "ys-1125409751": "si",
    "ys-1133948568": "si",
-   "ys-1137854362": "si"
+   "ys-1137854362": "si",
+   "ys-1137301407": "si"
   },
   "deciso_il": "2026-11-14",
   "spedizione_nel_confronto": true,
@@ -1562,7 +1564,8 @@
    "sn-190019305": "no",
    "sn-190021746": "si",
    "sn-190022481": "no",
-   "sn-190022475": "no"
+   "sn-190022475": "no",
+   "sn-190024195": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -1918,7 +1921,9 @@
    "tf-925386435": "si",
    "tf-942224445": "si",
    "tf-971752112": "si",
-   "tf-987867785": "si"
+   "tf-987867785": "si",
+   "tf-951372022": "si",
+   "tf-935376374": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -2400,7 +2405,8 @@
    "sb-32368_37390": "si",
    "sb-32370_37392": "si",
    "sb-34395_40928": "si",
-   "sb-34401_40935": "si"
+   "sb-34401_40935": "si",
+   "sb-39517_47142": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -2474,5 +2480,17 @@
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
   "nota": "4/12/2026, Federico: «mettili in catalogo ma per il momento non proporli con i test». Tutti i prodotti della routine; fuori dai test (fuori_test)."
+ },
+ "liki24": {
+  "prodotti": {
+   "lk-913460": "si",
+   "lk-582627": "si",
+   "lk-902136": "si",
+   "lk-791658": "si",
+   "lk-946428": "si",
+   "lk-941990": "si",
+   "lk-922653": "si",
+   "lk-194371": "si"
+  }
  }
 }

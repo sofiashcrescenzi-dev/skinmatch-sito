@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from schede import decisioni, k
+from schede import decisioni, k, ENTRANO
 import traduci
 import titoli
 import fonti
@@ -322,6 +322,8 @@ def lavoro(s):
     Prima quello che dice il titolo («crema antirughe», «shampoo antiforfora»): i bisogni letti anche nella descrizione
     sono larghi (quasi ogni crema «idrata»), e una crema antirughe e una per i pori si trovavano un lavoro in comune
     (Friday, 15/10). Se il titolo non ne dice nessuno, valgono tutti quelli della scheda."""
+    if s.get('lavoro_mano'):  # scritto a mano con la sua fonte (entrano_sempre.json, 26/12/2026)
+        return set(s['lavoro_mano'])
     t = s['titolo'].lower()
     if s['passaggio'] in ('shampoo', 'trattamento cute', 'balsamo e maschera capelli'):
         b = set((s.get('capelli') or {}).get('bisogni') or [])
@@ -487,6 +489,9 @@ def unisci(schede, altri, tutti_si=None):
                 # confezione (stesso EAN, o stessa misura e nome) diventa un'offerta della scheda che c'è già; la più
                 # conveniente, spedizione compresa, fa da prezzo della scheda (prodotto()).
                 stessi = stessi_formato(s, gia)
+                # due prodotti quasi con lo stesso nome (la crema e la gel-crema dopobarba di Rilastil Man): l'offerta è di uno solo
+                if s['id'] in ENTRANO['offerta_di']:
+                    stessi = [r for r in stessi if r['id'] == ENTRANO['offerta_di'][s['id']]]
                 for r in stessi:
                     aggiungi_offerta(r, s)
                 conti['offerte aggiunte a schede che ci sono' if stessi else 'già nel catalogo, in un altro formato'] += 1
@@ -676,6 +681,11 @@ def registra_indirizzi(prodotti, esauriti):
     REGISTRO_F.write_text(json.dumps(reg, ensure_ascii=False, indent=0) + '\n')
 
 
+def entra(s):
+    """Riempie un vuoto misurato (entrano_sempre.json): passa oltre i posti per marca e passaggio."""
+    return s['id'] in ENTRANO['entrano']
+
+
 def main(candidati=None):
     neg = sys.argv[1] if len(sys.argv) > 1 else 'liki24'
     schede = json.loads((R / 'feeds-out' / f'schede-{neg}.json').read_text())
@@ -758,7 +768,7 @@ def main(candidati=None):
         if len(ss) < 2:
             continue
         # prima quella che ha già una pagina sul sito (gli indirizzi restano), poi Liki24, i dati, il prezzo
-        resta = max(ss, key=lambda s: (s['id'] in gia_online, s.get('base', True), valore(s), -(s.get('prezzo') or 1e9)))
+        resta = max(ss, key=lambda s: (s['id'] in gia_online, entra(s), s.get('base', True), valore(s), -(s.get('prezzo') or 1e9)))
         for s in ss:
             if s is not resta:
                 tolti_ean[s['id']] = resta['id']
@@ -819,7 +829,7 @@ def main(candidati=None):
         ordinati = sorted(per_nome.values(), key=lambda s: (s.get('base', True), valore(s)), reverse=True)
         # i posti per marca e passaggio valgono per il catalogo principale; un prodotto di un altro negozio scelto
         # dal PO entra comunque (in prova, --candidati, conta solo dove c'è posto: è la proposta)
-        scelti += ordinati[:quota] + ([] if candidati else [s for s in ordinati[quota:] if not s.get('base', True)])
+        scelti += ordinati[:quota] + ([] if candidati else [s for s in ordinati[quota:] if not s.get('base', True) or any(entra(f) for f in formati[s['id']])])
     if candidati:
         dentro = {s['id'] for s in scelti}
         lista = [{'id': s['id'], 'marca': marca_bella(s['marca']), 'titolo': (tt := titoli.titolo_e_sottotitolo(s['nome'], s | {'lavoro': sorted(lavoro(s))}))[0],
