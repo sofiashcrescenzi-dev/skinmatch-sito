@@ -1,5 +1,5 @@
-import Traffico from '@/components/admin/Traffico';
+import Panoramica from '@/components/admin/Panoramica';
 
-export default function AdminTraffico() {
-  return <Traffico vista="traffico" />;
+export default function AdminPanoramica() {
+  return <Panoramica />;
 }

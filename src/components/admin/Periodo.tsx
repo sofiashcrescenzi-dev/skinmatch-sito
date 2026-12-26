@@ -1,7 +1,8 @@
 'use client';
 
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { VOCI_PERIODO, erroreMisura, oggiUtc, periodoDi, type Periodo, type SceltaPeriodo as Scelta } from '@/lib/periodo';
+import { VOCI_PERIODO, erroreMisura, oggiUtc, periodoDi, primaDi, type Periodo, type SceltaPeriodo as Scelta } from '@/lib/periodo';
+import { tratto } from './vivo/nodi.js';
 
 // IL PERIODO DELL'ADMIN (18/12/2026, il PO: «filtri di tempo strutturati come mese corrente, mese precedente, full year [...]
 // da fare anche su skinmatch, e ti direi togli i filtri 24h»). Un solo selettore per Panoramica, Traffico e ricerche, Ricerche
@@ -26,7 +27,8 @@ export function usePeriodo(): Contesto {
   return useContext(PeriodoContext) || { scelta: { k: '30' }, setScelta: () => {}, per: periodoDi({ k: '30' }) };
 }
 
-export default function SceltaPeriodo() {
+/** confronto: la vista mette i numeri accanto a quelli del periodo prima, e qui si dice quale */
+export default function SceltaPeriodo({ confronto = false }: { confronto?: boolean }) {
   const { scelta, setScelta, per } = usePeriodo();
   const [aperto, setAperto] = useState(false);
   const [da, setDa] = useState(per.da);
@@ -36,8 +38,8 @@ export default function SceltaPeriodo() {
   const oggi = oggiUtc();
   const errore = aperto ? erroreMisura(da, a, oggi) : null;
   const attivo = aperto ? 'misura' : scelta.k;
-  // le date per esteso, se non sono gli ultimi N giorni (che la linguetta dice già)
-  const detto = per.mobile ? null : per.k === 'mesePrima' ? per.etichetta : per.date;
+  // le date per esteso, sempre: dal 26/12/2026 il periodo sta nella cornice, uguale in ogni vista
+  const pp = primaDi(per);
   const mostra = (e: React.FormEvent) => {
     e.preventDefault();
     if (errore) return;
@@ -52,7 +54,7 @@ export default function SceltaPeriodo() {
             onClick={() => { if (v.k === 'misura') { setAperto(true); return; } setAperto(false); setScelta({ k: v.k }); }}>{v.nome}</button>
         ))}
       </div>
-      {detto && !aperto && <span className="periodo-date">{detto}</span>}
+      {!aperto && <p className="periodo-date"><b>{tratto(per.da, per.a)}</b>{confronto && <>, confronto con {tratto(pp.da, pp.a)}</>}</p>}
       {aperto && (
         <form className="periodo-misura" onSubmit={mostra} aria-label="Periodo su misura">
           <label className="campo-filtro"><span>Dal</span>

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Guscio from '@/components/admin/Guscio';
+import './vivo.css';
 
 export const metadata: Metadata = { title: 'Admin', robots: { index: false, follow: false } };
 

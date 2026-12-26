@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useApi } from './base';
-import { PeriodoProvider } from './Periodo';
+import { NellaCornice, useApi } from './base';
+import SceltaPeriodo, { PeriodoProvider } from './Periodo';
+import { tratto } from './vivo/icone.js';
 
 // Le schede dell'admin, nell'ordine chiesto dal PO il 15/10/2026.
 // ⚠️ 13/11/2026, Federico: «Traffico diventa Dashboard», «l'admin strutturalo con le tab in verticale». Sul telefono le
@@ -15,26 +16,33 @@ import { PeriodoProvider } from './Periodo';
 // Marche, Negozi poi Rivista Poi Salone [...] Utenti iscritti infine chi siamo»). Le voci con le sottoschede le mostrano
 // in orizzontale sopra la pagina; gli indirizzi restano quelli di prima. Revisioni (metodo e biotipi, le note di Sofia)
 // sta sotto Biotipo. «Icone» resta su /admin/icone, fuori dal menu (24/11).
-type Voce = { nome: string; href: string; area: string; sotto?: [string, string][] };
+// ⚠️ COME AGORANOMOS (6/12/2026, il PO: «la lista delle tab di skinmatch deve essere uniformata con agoranomos ma mantenere
+// solo il suo indice stilistico»): stessi nomi e stesso ordine delle schede comuni (Panoramica, Traffico e ricerche
+// organiche, Ricerche IA, Social), poi quelle che ha solo Skinmatch. Gli indirizzi non cambiano: /admin/ricerca è la scheda
+// «Traffico e ricerche organiche», /admin/ia le «Ricerche IA».
+// ⚠️ LA CORNICE VIVA (26/12/2026, Federico: «anche l'admin di skinmatch [...] dovrà seguire la stessa struttura»): le viste sui numeri
+// stanno in alto in una pillola con icona e nome, sempre in vista; tutto il resto sta dietro il tasto «Il lavoro», in un cassetto. Titolo
+// e periodo li scrive la cornice, sempre nello stesso posto. Nessuna voce si è persa e nessun indirizzo è cambiato: le sottoschede ci
+// sono ancora, sopra la pagina, e nel cassetto hanno una riga loro.
+type Voce = { nome: string; titolo?: string; href: string; area: string; sotto?: [string, string, string?][] };
 const MENU: Voce[] = [
-  // ⚠️ COME AGORANOMOS (6/12/2026, il PO: «la lista delle tab di skinmatch deve essere uniformata con agoranomos ma mantenere
-  // solo il suo indice stilistico»): stessi nomi e stesso ordine delle schede comuni (Panoramica, Traffico e ricerche
-  // organiche, Ricerche IA, Social), poi quelle che ha solo Skinmatch. Gli indirizzi non cambiano: /admin/ricerca è la scheda
-  // «Traffico e ricerche organiche», /admin/ia le «Ricerche IA».
   { nome: 'Panoramica', href: '/admin', area: 'numeri' },
   { nome: 'Traffico e ricerche organiche', href: '/admin/ricerca', area: 'numeri' },
   { nome: 'Ricerche IA', href: '/admin/ia', area: 'numeri' },
-  { nome: 'Social', href: '/admin/social', area: 'social' },
+  { nome: 'Social', titolo: 'I social', href: '/admin/social', area: 'social' },
   { nome: 'To do list', href: '/admin/squadra', area: 'todo' },
-  { nome: 'Test', href: '/admin/test', area: 'test', sotto: [['/admin/test', 'Test fatti'], ['/admin/domande', 'Lista domande']] },
-  { nome: 'Biotipo', href: '/admin/glossario', area: 'biotipo', sotto: [['/admin/glossario', 'Glossario'], ['/admin/nozioni', 'Nozioni'], ['/admin/biotipi', 'Biotipi'], ['/admin/revisioni', 'Revisioni']] },
-  { nome: 'Catalogo', href: '/admin/catalogo', area: 'catalogo', sotto: [['/admin/catalogo', 'Prodotti'], ['/admin/marche', 'Marche'], ['/admin/negozi', 'Negozi']] },
-  { nome: 'Rivista', href: '/admin/rivista', area: 'rivista' },
+  { nome: 'Test', href: '/admin/test', area: 'test', sotto: [['/admin/test', 'Test fatti'], ['/admin/domande', 'Lista domande', 'Le domande del test']] },
+  { nome: 'Biotipo', href: '/admin/glossario', area: 'biotipo', sotto: [['/admin/glossario', 'Glossario'], ['/admin/nozioni', 'Nozioni'], ['/admin/biotipi', 'Biotipi', 'I biotipi'], ['/admin/revisioni', 'Revisioni', 'Le revisioni']] },
+  { nome: 'Catalogo', href: '/admin/catalogo', area: 'catalogo', sotto: [['/admin/catalogo', 'Prodotti', 'Il catalogo'], ['/admin/marche', 'Marche'], ['/admin/negozi', 'Negozi', 'I negozi']] },
+  { nome: 'Rivista', titolo: 'La Rivista', href: '/admin/rivista', area: 'rivista' },
   { nome: 'Salone', href: '/admin/salone', area: 'salone', sotto: [['/admin/salone', 'Recensioni attive'], ['/admin/salone/post', 'Post attivi'], ['/admin/salone/coda', 'Da rivedere']] },
   { nome: 'Utenti iscritti', href: '/admin/iscritti', area: 'utenti' },
   { nome: 'Chi siamo', href: '/admin/chi-siamo', area: 'chisiamo' },
 ];
 const gruppoDi = (qui: string) => MENU.find((v) => v.href === qui || v.sotto?.some(([h]) => h === qui));
+// le viste sui numeri: stanno nella pillola e hanno il periodo in cima
+const VISTE: [string, string, string][] = [['/admin', 'Panoramica', 'panoramica'], ['/admin/ricerca', 'Traffico', 'andamento'], ['/admin/ia', 'Ricerche IA', 'assistente'], ['/admin/test', 'Test', 'prova']];
+const Segno = ({ nome }: { nome: string }) => <svg className="vv-ico" viewBox="0 0 24 24" width={20} height={20} aria-hidden="true"><path d={tratto(nome)} /></svg>;
 
 // LE FILE DI LINGUETTE SCORRONO DI LATO (6/12/2026): la linguetta scelta si porta in vista e la sfumatura sul bordo (--sx, --dx)
 // compare solo dove c'è altro da scorrere. Un solo punto per tutto l'admin: guarda le file dal DOM, anche quelle che
@@ -81,38 +89,72 @@ function useLinguetteScorrevoli() {
   }, []);
 }
 
+// IL CASSETTO DEL LAVORO: tutte le schede che non sono numeri, una riga per ognuna, sottoschede comprese
+function Cassetto({ qui, email, chiudi, menu }: { qui: string; email: string; chiudi: () => void; menu: React.RefObject<HTMLElement | null> }) {
+  return (
+    <nav className="adm-cassetto" id="adm-cassetto" aria-label="Il lavoro" ref={menu}>
+      <div className="adm-cassetto-capo"><b>Il lavoro</b><button type="button" onClick={chiudi} aria-label="Chiudi il menu"><Segno nome="chiudi" /></button></div>
+      {MENU.filter((v) => !VISTE.some(([h]) => h === v.href) || v.sotto).map((v) => (
+        <div key={v.href} style={{ ['--c' as string]: `var(--area-${v.area})` }}>
+          {v.sotto ? <><p>{v.nome}</p>{v.sotto.map(([h, n]) => <Link key={h} href={h} aria-current={qui === h ? 'page' : undefined} onClick={chiudi}>{n}</Link>)}</> : <Link className="sola" href={v.href} aria-current={qui === v.href ? 'page' : undefined} onClick={chiudi}>{v.nome}</Link>}
+        </div>
+      ))}
+      <div className="adm-cassetto-piede"><span>{email}</span><Link href="/" onClick={chiudi}>Torna al sito</Link></div>
+    </nav>
+  );
+}
+
 export default function Guscio({ children }: { children: React.ReactNode }) {
   useLinguetteScorrevoli();
   const qui = (usePathname() || '/admin').replace(/\/$/, '') || '/admin';
   const chi = useApi<{ email: string }>('/api/admin/chi');
-  const gruppo = gruppoDi(qui);
-  const attuale = gruppo?.nome || 'Admin';
-  const elenco = MENU.map((v) => <Link key={v.href} href={v.href} aria-current={gruppo === v ? 'page' : undefined} style={{ ['--c' as string]: `var(--area-${v.area})` }}>{v.nome}</Link>);
-  const sotto = gruppo?.sotto && (
-    <nav className="adm-sottoschede" aria-label={`Le schede di ${gruppo.nome}`}>
-      {gruppo.sotto.map(([h, n]) => <Link key={h} href={h} aria-current={qui === h ? 'page' : undefined}>{n}</Link>)}
-    </nav>
-  );
+  const gruppo = gruppoDi(qui), voce = gruppo?.sotto?.find(([h]) => h === qui), titolo = voce ? voce[2] || voce[1] : gruppo?.titolo || gruppo?.nome;
+  const numeri = VISTE.some(([h]) => h === qui), nomeBreve = voce?.[1] || gruppo?.nome || 'Il lavoro';
+  const [aperto, setAperto] = useState(false), menu = useRef<HTMLElement>(null), apri = useRef<HTMLButtonElement>(null);
+  // col cassetto aperto la pagina sotto non scorre, Esc lo chiude e il fuoco torna dove stava
+  useEffect(() => {
+    if (!aperto) return;
+    const prima = document.body.style.overflow, da = apri.current, tasto = (e: KeyboardEvent) => { if (e.key === 'Escape') setAperto(false); };
+    document.body.style.overflow = 'hidden'; document.addEventListener('keydown', tasto);
+    const poi = setTimeout(() => (menu.current?.querySelector<HTMLElement>("[aria-current='page']") || menu.current?.querySelector('button'))?.focus({ preventScroll: true }), 60);
+    return () => { clearTimeout(poi); document.body.style.overflow = prima; document.removeEventListener('keydown', tasto); da?.focus({ preventScroll: true }); };
+  }, [aperto]);
+  useEffect(() => { setAperto(false); }, [qui]);
+  // la vista dove sei si porta al centro della pillola, muovendo solo la pillola
+  const pillola = useRef<HTMLElement>(null);
+  useEffect(() => { const f = pillola.current, q = f?.querySelector<HTMLElement>("[aria-current='page']"); if (f && q) f.scrollTo({ left: q.offsetLeft - f.offsetLeft - (f.clientWidth - q.offsetWidth) / 2, behavior: 'auto' }); }, [qui]);
+  // finché si è in cima la barra è trasparente sulle due mezzelune del fondo; quando si scende diventa piena
+  const cima = useRef<HTMLElement>(null), [giu, setGiu] = useState(false);
+  useEffect(() => { if (!cima.current) return; const o = new IntersectionObserver(([v]) => setGiu(!v.isIntersecting)); o.observe(cima.current); return () => o.disconnect(); }, []);
+
   return (
-    <div className="adm adm-colonne-guscio" style={{ ['--area' as string]: `var(--area-${gruppo?.area || 'numeri'})` }}>
-      <header className="adm-testa">
-        <div className="contenitore" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 16px', alignItems: 'center', justifyContent: 'space-between', paddingBlock: 12 }}>
-          <Link href="/" className="titolo" style={{ fontSize: 18, fontWeight: 600, textDecoration: 'none', color: 'var(--testo)' }}>Skinmatch · admin</Link>
-          <span className="piccolo">{chi.dati?.email || (chi.errore ? 'accesso non attivo' : '…')}</span>
-        </div>
-        {/* key: cambiando scheda il menu si rimonta chiuso (prima restava aperto sopra la pagina nuova) */}
-        <details key={qui} className="contenitore adm-menu">
-          <summary>{attuale} <span aria-hidden="true">▾</span></summary>
-          <nav className="adm-schede-v" aria-label="Schede dell'admin">{elenco}</nav>
-        </details>
+    <div className="adm adm-viva" data-cassetto={aperto ? '1' : '0'} style={{ ['--area' as string]: `var(--area-${gruppo?.area || 'numeri'})` }}>
+      <i className="adm-cima" ref={cima} aria-hidden="true" />
+      <header className="adm-alto" data-giu={giu ? '1' : '0'}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <Link href="/admin" className="adm-casa" aria-label="Skinmatch, la Panoramica"><img src="/brand/logo.svg" alt="" width={140} height={20} /></Link>
+        <nav className="adm-viste" aria-label="I numeri" ref={pillola}>
+          {VISTE.map(([h, n, i]) => <Link key={h} href={h} aria-current={qui === h ? 'page' : undefined}><Segno nome={i} />{n}</Link>)}
+        </nav>
+        <button type="button" className={`adm-lavoro${numeri ? '' : ' qui'}`} ref={apri} aria-controls="adm-cassetto" aria-expanded={aperto} onClick={() => setAperto(true)}><Segno nome="menu" />{numeri ? 'Il lavoro' : nomeBreve}</button>
       </header>
-      <div className="adm-corpo">
-        <nav className="adm-lato adm-schede-v" aria-label="Schede dell'admin">{elenco}</nav>
-        <main className="pila adm-principale" style={{ ['--gap' as string]: '24px', paddingBlock: '24px 120px' }}>
-          {/* il periodo scelto (Periodo.tsx) resta cambiando scheda: lo tiene il Guscio, che non si rimonta */}
-          {chi.errore ? <div className="consulto"><b>L&apos;admin non risponde</b><span>{chi.errore}</span></div> : <PeriodoProvider>{sotto}{children}</PeriodoProvider>}
+      {aperto && <button type="button" className="adm-velo" tabIndex={-1} aria-label="Chiudi il menu" onClick={() => setAperto(false)} />}
+      <Cassetto qui={qui} email={chi.dati?.email || (chi.errore ? 'accesso non attivo' : '…')} chiudi={() => setAperto(false)} menu={menu} />
+      <PeriodoProvider>
+        <main className="adm-principale">
+          <div className="adm-testata">
+            {titolo && <h1>{titolo}</h1>}
+            {gruppo?.sotto && (
+              <nav className="adm-sottoschede" aria-label={`Le schede di ${gruppo.nome}`}>
+                {gruppo.sotto.map(([h, n]) => <Link key={h} href={h} aria-current={qui === h ? 'page' : undefined}>{n}</Link>)}
+              </nav>
+            )}
+            {/* il periodo scelto (Periodo.tsx) resta cambiando scheda: lo tiene la cornice, che non si rimonta */}
+            {numeri && !chi.errore && <SceltaPeriodo confronto={qui === '/admin'} />}
+          </div>
+          {chi.errore ? <div className="consulto"><b>L&apos;admin non risponde</b><span>{chi.errore}</span></div> : <NellaCornice.Provider value={true}><div className="pila adm-dentro" style={{ ['--gap' as string]: '24px' }}>{children}</div></NellaCornice.Provider>}
         </main>
-      </div>
+      </PeriodoProvider>
     </div>
   );
 }

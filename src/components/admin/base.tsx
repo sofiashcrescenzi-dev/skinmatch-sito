@@ -6,7 +6,7 @@
 // in coda la richiesta che il Mac esegue entro un quarto d'ora (scripts/admin/pubblica.py):
 // esporta i dati, li prova con i guardiani, fa il commit e il deploy.
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 export async function leggi<T = unknown>(url: string): Promise<T> {
   const r = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
@@ -113,7 +113,11 @@ export function Scegli({ valori, scelti, cambia, nomi }: { valori: string[]; sce
 export function Vuoto({ children }: { children: React.ReactNode }) {
   return <div className="carta piccolo" style={{ fontSize: 14.5 }}>{children}</div>;
 }
+// ⚠️ IL TITOLO LO SCRIVE LA CORNICE (26/12/2026): titolo e periodo stanno sempre nello stesso posto, in cima, e li mette
+// Guscio.tsx. Dentro la cornice `Titolo` lascia solo la spiegazione; fuori (non dovrebbe succedere) scrive anche il titolo.
+export const NellaCornice = createContext(false);
 export function Titolo({ children, sotto }: { children: React.ReactNode; sotto?: string }) {
+  if (useContext(NellaCornice)) return sotto ? <p className="piccolo adm-spiega">{sotto}</p> : null;
   return (
     <div className="pila" style={{ ['--gap' as string]: '6px' }}>
       <h1 className="titolo-2">{children}</h1>

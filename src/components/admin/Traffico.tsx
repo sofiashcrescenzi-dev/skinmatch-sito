@@ -11,7 +11,7 @@ import AssistentiIA from './AssistentiIA';
 import Percorso from './Percorso';
 import { fonteDalSubid } from '@/lib/subid';
 import { giorniDelPeriodo } from '@/lib/periodo';
-import SceltaPeriodo, { usePeriodo } from './Periodo';
+import { usePeriodo } from './Periodo';
 import { STORNO } from '@/lib/persone';
 
 // TRAFFICO E TEST FATTI (15/10/2026). I numeri vengono dai conteggi del sito (worker/index.js,
@@ -52,7 +52,7 @@ function Tabella({ titolo, righe, nome, colonna = 'Clic', link }: { titolo: stri
 // il prodotto di un clic, anche se nel frattempo è uscito dal catalogo (30/11/2026: si vedevano i codici «lk-…»):
 // il nome dal catalogo di oggi o dall'archivio dei prodotti usciti; la pagina è /catalogo/<indirizzo> (le uscite rinviano)
 const USCITI_ID = (USCITI as { usciti: Record<string, { brand?: string; name?: string; slug?: string }> }).usciti;
-const prodottoDi = (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? { nome: `${p.brand} · ${p.name}`, slug: p.slug } : USCITI_ID[id] ? { nome: `${USCITI_ID[id].brand} · ${USCITI_ID[id].name} (non più in catalogo)`, slug: USCITI_ID[id].slug } : null; };
+export const prodottoDi = (id: string) => { const p = PRODOTTI.find((x) => x.id === id); return p ? { nome: `${p.brand} · ${p.name}`, slug: p.slug } : USCITI_ID[id] ? { nome: `${USCITI_ID[id].brand} · ${USCITI_ID[id].name} (non più in catalogo)`, slug: USCITI_ID[id].slug } : null; };
 
 // I CLIC DELLE PERSONE PER NEGOZIO E PER RETE (20/12/2026), da mettere accanto a quelli che contano le reti. Le reti scrivono
 // il negozio a modo loro («Liki 24 IT», «Top Farmacia IT»), noi col nome di src/data/negozi.json («Liki24», «Top Farmacia»):
@@ -75,7 +75,8 @@ const NOMI_FONTE: Record<string, string> = { chatgpt: 'ChatGPT', perplexity: 'Pe
 // sono collegati con account di Skinmatch. Finché non c'è, la Dashboard dice cosa manca.
 type Cruscotto = { aggiornato?: string; search_console?: { clic: number; impressioni: number; posizione: number; indicizzate?: number; ricerche?: [string, number][]; pagine?: [string, number][] }; posthog?: { visitatori: number; pagine_viste: number; tempo_medio?: string } };
 export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' | 'ricerca' }) {
-  // il periodo (Periodo.tsx, dal 18/12/2026): lo stesso per Panoramica, Traffico e ricerche, Ricerche IA e Test fatti
+  // il periodo (Periodo.tsx, dal 18/12/2026): lo stesso per Panoramica, Traffico e ricerche, Ricerche IA e Test fatti; dal
+  // 26/12/2026 il selettore sta nella cornice (Guscio.tsx), sempre nello stesso posto
   const { per } = usePeriodo();
   const api = useApi<Dati>(`/api/admin/traffico?${per.q}`);
   // la risposta di un altro periodo non si mostra sotto il nome di questo (si aspetta quella giusta)
@@ -88,7 +89,6 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
   const r = giusti?.righe || [];
   const vendite = giusti?.vendite || [];
   const nomeProdotto = useMemo(() => (id: string) => prodottoDi(id)?.nome || `Prodotto non più in catalogo (${id})`, []);
-  const scelta = <SceltaPeriodo />;
   if (vista === 'test') {
     const iniziati = perChiave(r, 'test_inizio'), finiti = Object.fromEntries(perChiave(r, 'test_fine'));
     // il tempo medio misurato (la mediana, a mezzi minuti): il «circa N minuti» della scelta si corregge in admin › Domande
@@ -99,7 +99,6 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
     return (
       <div className="pila" style={{ ['--gap' as string]: '24px' }}>
         <Titolo sotto="Quanti test partono e quanti arrivano al risultato, per percorso, quanto durano e quali biotipi escono, e gli errori che qualcuno ha visto sulle pagine. Se il tempo medio si allontana dal «circa» del sito, si corregge in Domande › Percorsi › Minuti. Le risposte non lasciano il telefono di chi fa il test: qui ci sono solo i conteggi.">Test fatti</Titolo>
-        {scelta}
         <NotaSoloPersone dati={giusti} cosa="test" />
         {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
         <div className="adm-numeri">
@@ -130,7 +129,6 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
         <Titolo sotto={vista === 'ia'
           ? 'Chi arriva dalle risposte degli assistenti (ChatGPT, Perplexity, Gemini, Claude…), le pagine che aprono, e i robot delle IA che leggono il sito e chiamano il server MCP. Conteggi senza dati personali.'
           : 'Chi arriva dai motori di ricerca e come va Skinmatch su Google: impressioni, clic, posizioni e pagine, in diretta da Search Console.'}>{vista === 'ia' ? 'Ricerche IA' : 'Traffico e ricerche organiche'}</Titolo>
-        {scelta}
         <NotaSoloPersone dati={giusti} cosa={vista} />
         {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
         <div className="adm-numeri">
@@ -166,7 +164,6 @@ export default function Traffico({ vista }: { vista: 'traffico' | 'test' | 'ia' 
   return (
     <div className="pila" style={{ ['--gap' as string]: '24px' }}>
       <Titolo sotto="Chi arriva e da dove (anche dalle IA), cosa clicca verso i negozi e quanto rendono le vendite. I conteggi li fa il sito, senza dati personali; le vendite arrivano ogni mattina dalle reti di affiliazione; Google arriva in diretta da Search Console; PostHog si aggiunge quando è collegato.">Panoramica</Titolo>
-      {scelta}
       <NotaSoloPersone dati={giusti} cosa="tutto" />
       {api.errore && <Vuoto>Non riesco a leggere i numeri: {api.errore}</Vuoto>}
       {/* ci vedono → arrivano → comprano, con le cinque linguette (24/11/2026): vedi Percorso.tsx */}
