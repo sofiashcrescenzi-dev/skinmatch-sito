@@ -1,0 +1,86 @@
+/* LA CARD DEI SOCIAL DI SKINMATCH (25/12/2026): carta latte, acquerello, linee sottili, spazio.
+   Si parte da 390×664 (il telefono dentro Instagram), poi 320-1280. */
+.sm{--lato:clamp(16px,5vw,26px);--linea:rgba(46,28,21,.16);min-height:100vh;min-height:100dvh;background:#FAF6F4;color:#2E1C15;font-family:var(--font-sans),system-ui,sans-serif;line-height:1.4;-webkit-text-size-adjust:100%}
+.sm *{box-sizing:border-box}
+.sm :where(a){color:inherit;-webkit-tap-highlight-color:transparent}
+.sm a:focus-visible{outline:2.5px solid #A8714E;outline-offset:4px}
+.sm ul{list-style:none;margin:0;padding:0}
+.sm img{display:block}
+
+.sm-testata{position:relative;display:grid;grid-template-rows:auto 1fr;height:clamp(316px,91vw,396px);background:#FAF6F4;overflow:hidden;isolation:isolate}
+.sm-chi{position:relative;z-index:1;padding:14px var(--lato) 0}
+.sm-logo{display:inline-flex;align-items:center;min-height:44px}
+.sm-logo img{height:20px;width:auto}
+.sm-chi h1{margin:2px 0 0;font-family:var(--font-titoli),system-ui,sans-serif;font-weight:600;font-size:clamp(28px,8.7vw,38px);line-height:1.04;letter-spacing:-.028em;text-wrap:balance}
+/* i disegni sono su bianco: si moltiplicano sulla carta, e il foglio non si vede */
+.sm-scena{position:relative;margin-top:-6px;min-height:0;background:#FAF6F4}
+.sm-scena img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;mix-blend-mode:multiply}
+.sm-scena::after{content:'';position:absolute;inset:auto 0 0;height:26%;background:linear-gradient(transparent,#FAF6F4)}
+
+.sm-foglio{position:relative;z-index:1;padding:0 var(--lato) calc(34px + env(safe-area-inset-bottom,0px))}
+.sm-azione,.sm-porta{display:flex;align-items:center;gap:15px;text-decoration:none}
+.sm-azione{min-height:88px;margin-top:-16px;padding:10px 18px 10px 10px;background:#2E1C15;color:#FAF6F4;border-radius:20px;transition:background .25s}
+.sm-fig{flex:none;isolation:isolate;background:#FAF6F4;width:64px;height:64px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.sm-fig img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.sm-azione .sm-fig{width:68px;height:68px;padding:5px;border-radius:13px;background:#FAF6F4}
+.sm-dice{flex:1;min-width:0;display:grid;gap:3px}
+.sm-dice strong{font-family:var(--font-titoli),system-ui,sans-serif;font-weight:600;font-size:18.5px;line-height:1.14;letter-spacing:-.012em;text-wrap:balance}
+.sm-dice span{font-size:14.5px;line-height:1.32;color:#66574F;text-wrap:balance}
+.sm-azione strong{font-size:clamp(19px,5.4vw,22px)}
+.sm-azione .sm-dice span{color:#E6D5CA}
+.sm-freccia{flex:none;color:#7B4B33;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sm-azione .sm-freccia{color:#EBC3A6}
+.sm-porte{margin-top:8px!important}
+.sm-porte li+li{border-top:1px solid var(--linea)}
+.sm-porta{min-height:82px;padding:9px 6px 9px 4px}
+.sm :is(.sm-azione,.sm-porta):active .sm-fig{transform:scale(1.07)}
+.sm :is(.sm-azione,.sm-porta):active .sm-freccia{transform:translateX(5px)}
+.sm-azione:active{background:#4A2C1F}
+@media (hover:hover){
+  .sm :is(.sm-azione,.sm-porta):hover .sm-fig{transform:scale(1.05)}
+  .sm :is(.sm-azione,.sm-porta):hover .sm-freccia{transform:translateX(5px)}
+}
+
+.sm-tit2{margin:26px 0 14px;font-family:var(--font-titoli),system-ui,sans-serif;font-weight:600;font-size:23px;line-height:1.1;letter-spacing:-.02em}
+.sm-post ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.sm-post a{display:block;text-decoration:none}
+/* la copertina è intera, col suo formato */
+.sm-post img{width:100%;height:auto;border-radius:14px;background:#EFE4DD}
+.sm-post a>span{display:block;margin-top:9px;font-size:13.5px;color:#66574F}
+.sm-post strong{display:block;font-weight:600;font-size:15px;line-height:1.28;color:#2E1C15}
+.sm-social{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 14px}
+.sm-social a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid #A8714E;color:#2E1C15}
+.sm-social svg{width:20px;height:20px;fill:currentColor}
+.sm-piede{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14.5px;color:#66574F}
+.sm-piede a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline}
+.sm-piede a:first-child{font-weight:600;color:#2E1C15}
+.sm-piede p{flex:0 0 100%;margin:4px 0 0;font-size:13.5px;line-height:1.5;padding-right:max(0px,calc(100% - 58ch))}
+
+@media (max-width:349px){.sm-azione,.sm-porta{gap:11px}.sm-fig{width:56px;height:56px}.sm-azione .sm-fig{width:60px;height:60px}}
+@media (min-width:600px){
+  .sm-testata{height:440px;display:block}
+  .sm-chi{padding:26px max(var(--lato),calc(50% - 310px)) 0;max-width:none}
+  .sm-chi h1{font-size:44px;max-width:6em}
+  .sm-scena{position:absolute;z-index:0;margin:0;inset:0 0 0 auto;width:min(68%,560px)}
+  .sm-scena::before{content:'';position:absolute;z-index:1;inset:0 auto 0 0;width:16%;background:linear-gradient(90deg,#FAF6F4,transparent)}
+  .sm-foglio{padding-inline:max(var(--lato),calc(50% - 310px))}
+  .sm-azione{margin-top:0}
+}
+@media (min-width:960px){
+  .sm{display:grid;grid-template-columns:minmax(0,1fr) minmax(480px,46%)}
+  .sm-testata{position:sticky;top:0;height:100vh;height:100dvh}
+  .sm-chi{padding:40px 48px 0}
+  .sm-chi h1{font-size:clamp(44px,4.2vw,64px)}
+  .sm-scena{inset:auto 0 0 auto;width:min(92%,66vh);height:min(82%,62vw)}
+  .sm-scena::before{width:10%}
+  .sm-scena::after{height:14%}
+  .sm-foglio{padding:44px 48px 48px 40px}
+}
+
+/* una sola animazione all'apertura: l'acqua si allarga sulla carta */
+@property --sm-acqua{syntax:'<percentage>';inherits:true;initial-value:130%}
+@media (prefers-reduced-motion:no-preference){
+  .sm-scena img{-webkit-mask-image:radial-gradient(circle at 52% 34%,#000 calc(var(--sm-acqua) - 34%),transparent var(--sm-acqua));mask-image:radial-gradient(circle at 52% 34%,#000 calc(var(--sm-acqua) - 34%),transparent var(--sm-acqua));animation:sm-acqua 1.4s cubic-bezier(.25,.6,.3,1) both}
+  @keyframes sm-acqua{from{--sm-acqua:8%}to{--sm-acqua:130%}}
+}
+@media (prefers-reduced-motion:reduce){.sm *{animation:none!important;transition:none!important}}
