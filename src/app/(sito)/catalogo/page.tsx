@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import Link from 'next/link';
 import Catalogo from '@/components/Catalogo';
 import { CATALOGO } from '@/lib/dati';
@@ -9,9 +10,10 @@ export default function CatalogoPage() {
   const letture = Object.fromEntries(CATALOGO.categorie.map((c) => [c.id, perCategoria(c.id).map(letturaDi)]));
   return (
     <main className="contenitore sezione pila elenco" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
-      <header className="pila" style={{ ['--gap' as string]: '12px' }}>
+      <header className="con-dipinto">
         <span className="etichetta">Il catalogo</span>
         <h1 className="sopratitolo">I prodotti, con la loro scheda</h1>
+        <Dipinto nome="catalogo" />
         <p className="intro">Per ognuno gli attivi e le percentuali, per quale pelle, quanto è forte e quanto costa. Scegli cosa cerchi, poi filtra per prezzo, pelle, attivo e marca; se preferisci partire dalla tua pelle, <Link href="/test" className="link">fai il test</Link>.</p>
       </header>
       <Catalogo letture={letture} />

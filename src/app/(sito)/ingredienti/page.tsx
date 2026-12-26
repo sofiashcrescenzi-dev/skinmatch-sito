@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ingredienti, prodottiConAttivo } from '@/lib/percorsi';
@@ -15,9 +16,10 @@ export default function IngredientiPage() {
   const elenco = ingredienti().map((a) => { const { principali, altri } = prodottiConAttivo(a); return { a, n: principali.length + altri.length }; });
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
-      <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: '62ch' }}>
+      <header className="con-dipinto">
         <span className="etichetta">Gli ingredienti</span>
         <h1 className="sopratitolo">A cosa serve ogni attivo</h1>
+        <Dipinto nome="ingredienti" />
         <p className="intro">Gli ingredienti che lavorano davvero nella skincare: cosa fanno, per chi sono e a cosa fare attenzione. Per ognuno, tutti i prodotti del catalogo che lo hanno nell&apos;INCI, di ogni marca.</p>
       </header>
       <div className="griglia" style={{ ['--min' as string]: '260px' }}>

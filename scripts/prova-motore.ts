@@ -139,8 +139,16 @@ ok('barba: un dopobarba a chi si rade, niente a chi non si rade, l\'esfoliante a
   for (const b of ['lame', 'elettrico']) assert.ok(dopobarba(id(con({ ...uomo, barba: b, dopobarba: 'niente' }), 'barba')!.consigliato.prodotto), b);
   assert.ok(!id(con({ ...uomo, barba: 'mai' }), 'barba'));
   const lunga = con({ ...uomo, barba: 'lunga' }), v = lunga.aree[0].vuoti.find((x) => x.id === 'barba-lunga'); assert.ok(id(lunga, 'barba-lunga') || (v && percheVuoto(v, lunga).includes('barba')));
-  const peli = con({ ...uomo, barba: 'lame', dopobarba: 'peli' }); assert.ok(ACIDI.some((a) => attiviDi(id(peli, 'incarniti')!.consigliato.prodotto).has(a)));
-  assert.ok(giornataDi(peli).passi.find((p) => p.scelta.passaggio.id === 'incarniti')!.orario.ogni);
+  // l'esfoliante per i peli è un passaggio suo, oppure lo fa un acido che la routine ha già, e allora lo dice la sua nota (motore.ts).
+  // Quale dei due tocca dipende dal catalogo del giorno (il 26/12 la crema di una persona aveva l'acido lattico): si provano tutte le età
+  let suoi = 0;
+  for (const eta of ['meno-25', '35-44', '55-piu']) for (const tzona of ['opachi', 'poco-lucidi', 'lucidi']) {
+    const peli = con({ ...uomo, eta, tzona, barba: 'lame', dopobarba: 'peli' }), suo = id(peli, 'incarniti'); if (suo) suoi++;
+    const chi = suo || passi(peli).map(({ s }) => s).find((s) => (s.note || []).some((n) => n.includes('peli che crescono sotto la pelle')));
+    assert.ok(chi && ACIDI.some((a) => attiviDi(chi.consigliato.prodotto).has(a)), `${eta} ${tzona}`);
+    if (suo) assert.ok(giornataDi(peli).passi.find((p) => p.scelta.passaggio.id === 'incarniti')!.orario.ogni);
+  }
+  assert.ok(suoi >= 5, `solo ${suoi} su 9 con l'esfoliante suo`);
 });
 // i patch, i cofanetti e il siero «per viso e contorno occhi» sono in catalogo, ma non sono il contorno occhi di ogni giorno (letto nella pagina dei risultati)
 ok('zone: principale e alternativa sono contorno occhi veri, non patch, cofanetti o sieri per il viso', () => {

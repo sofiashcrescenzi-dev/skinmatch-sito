@@ -1,5 +1,5 @@
 // IL RISULTATO CHE ASPETTA L'ACCOUNT (7/12/2026, Federico: «una volta fatto il test bisogna far apparire un pop up per salvare il
-// risultato»). Chi si iscrive dalla finestra «Salva il tuo risultato» esce dal sito (Google, link via email): prima di partire
+// risultato»). Chi si iscrive dal riquadro che compare dopo il test (RiquadroInvitoVista) esce dal sito (Google, link via email): prima di partire
 // il risultato si tiene qui, nella memoria del telefono, e appena la persona è dentro il sito lo aggancia al suo account
 // (components/conto/ProfiloConto.tsx), senza rifare il test. Dentro ci sono solo le risposte non sanitarie e il tipo di pelle
 // (lib/conto-risultato.ts: mai condizioni, gravidanza, menopausa, farmaci, caduta). Dopo l'aggancio si cancella.
@@ -8,7 +8,7 @@ import type { PerConto } from './conto-risultato';
 import { api, consensoRisultati } from './conto';
 
 export const CHIAVE_DA_AGGANCIARE = 'skinmatch-da-agganciare';
-export const CHIAVE_CHIUSA = 'sm-salva-chiusa';       // sessione: la finestra chiusa non torna fino alla chiusura della scheda
+export const CHIAVE_CHIUSA = 'sm-salva-chiusa';       // sessione: chi ha detto no alla domanda sul consenso non la rivede in questa visita
 export const CHIAVE_SALVATO = 'sm-salva-fatto';        // sessione: i risultati già mandati all'account in questa visita
 
 export const lasciaDaAgganciare = (x: PerConto[]) => {

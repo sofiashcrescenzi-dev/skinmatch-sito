@@ -208,6 +208,9 @@ def _parole(nome):
 
 def tipo_di(s):
     nome = s['nome']
+    mano = (ENTRANO['schede'].get(s.get('id')) or {}).get('tipo_indirizzo')  # «Oil Control Fluid» è un fluido, non un olio
+    if mano:
+        return mano
     if s['passaggio'] in ('integratore', 'cerotti'):
         return RIPIEGO[s['passaggio']]
     trovati = sorted(((m.start(), t) for t, rx in TIPI for m in [re.search(rx, nome, re.I)] if m), key=lambda x: x[0])
@@ -429,6 +432,115 @@ DISTINGUE = {'vegan', 'vegano', 'vegana', 'vegetariano', 'arktis', 'junior', 'ki
              'men', 'women', 'forte', 'strong', 'plus', 'total', 'notte', 'night', 'giorno', 'day', 'spray', 'gocce'}
 
 
+def altro_solare(a, b):
+    """Due solari con lo stesso nome ma la protezione o il colore diversi sono due prodotti: un SPF 30 non è un'offerta
+    dell'SPF 50, il fluido colorato non lo è di quello trasparente, una crema senza filtro non lo è di una col filtro
+    (26/12/2026, scelta 167: con i solari di Avène, La Roche-Posay e Bioderma riconosciuti i casi sono diventati tanti)."""
+    sa, sb = a.get('passaggio') == 'spf', b.get('passaggio') == 'spf'
+    if not (sa or sb):
+        return False
+    if sa and sb and not (a.get('spf') and b.get('spf')):  # tutti e due solari, uno non dice quanto: non si sa, valgono i nomi
+        return (a.get('forma') == 'colorata') != (b.get('forma') == 'colorata')
+    return (a.get('spf') or 0) != (b.get('spf') or 0) or (a.get('forma') == 'colorata') != (b.get('forma') == 'colorata')
+
+
+# la vaschetta da infilare nel vasetto che hai già: non è una pagina (qui sotto) e non è l'offerta del vasetto intero
+RICARICA = re.compile(r'\b(?:ricaric[ah]e?|refill)\b', re.I)
+
+
+def ricarica_di_altro(s, r):
+    """La ricarica con un codice suo non fa il prezzo del prodotto intero (26/12/2026: diciotto prezzi sul sito erano così)."""
+    if not RICARICA.search(s.get('titolo') or '') or RICARICA.search(r.get('titolo') or ''):
+        return False
+    return not s.get('gtin') or s['gtin'].lstrip('0') != (r.get('gtin') or '').lstrip('0')
+
+
+# ⚠️ DUE CODICI DIVERSI: L'OFFERTA ENTRA SOLO SE MISURA E TIPO SONO GLI STESSI (26/12/2026). Il nome che si somiglia non basta:
+# lo shampoo faceva il prezzo del balsamo, la lozione quello dello scrub, la Légère quello della Riche. Due codici sono normali
+# (europeo e coreano, confezione nuova e vecchia): l'offerta resta se dalla confezione risulta la stessa cosa. Quello che non si
+# legge non vale come «uguale». Senza uno dei due codici valgono le regole di prima.
+# La forma si legge dal titolo del negozio, non da «passaggio» (Liki24 segna «shampoo» anche i balsami); vale la prima che c'è.
+FORME = [('shampoo', r'shampoo'), ('maschera', r'maschera|\bmask\b|masque'),
+         ('detergente', r'detergent|cleans|nettoy|moussant|micell|lavante|struccant|schiumogen'), ('cerotti', r'cerott|patch'), ('scrub', r'scrub|gommage'),
+         ('balsamo', r'balsamo|baume|\bbalm|conditioner'), ('olio', r'\bolio\b|\boil\b|huile'), ('gel-crema', r'gel[ -]*cr[ea]|crema?[ -]*gel\b'),
+         ('siero', r'siero|serum|ampoule|ampolla|fiala|concentrat'), ('essenza', r'essence|essenza'), ('lozione', r'lozione|lotion|tonico|toner'),
+         ('crema', r'crema|cream|\bcreme\b'), ('gel', r'\bgel\b'), ('da ingerire', r'capsul|compress|softgel|gomm[ey]|bustin'),
+         ('scrub', r'esfoliant|peel')]
+# le versioni della stessa linea: se la parola c'è da una parte sola, sono due prodotti
+VERSIONI = {'ricca': r'\b(?:riche|ricca|rich)\b', 'leggera': r'\b(?:legere|leggera|light|fine)\b', 'notte': r'\b(?:notte|night|overnight)\b',
+            'uomo': r'\b(?:uomo|men|homme)\b', 'bambini': r'\b(?:kids|baby|junior|bambin[io])\b', 'elasticity': r'elasticit[ya]\b', 'rose': r'\brose\b',
+            'retinoide': r'retin[oa]l', 'epigenetico': r'epigenetic|epicellin', 'sebo': r'oil[ -]control|sebo[ -]?regolat'}
+OCCHI = re.compile(r'\bocchi\b|\beyes?\b|\byeux\b')
+
+
+def confezione(s):
+    """Quello che si legge di un prodotto: misure, pezzi, forma, protezione, versioni. None dove non si legge."""
+    t = _ascii(s.get('titolo') or '').lower()
+    q = [(float(n.replace(',', '.')), 'ml' if u == 'ml' else 'g') for n, u in re.findall(r'(\d+(?:[.,]\d+)?) ?(ml|gr|g)\b', t)]
+    if not q and (s.get('misura') or {}).get('valore'):
+        q = [(float(s['misura']['valore']), s['misura']['unita'])]
+    if '+' not in t:  # il formato scritto due volte nel titolo è uno solo; «30 ml + 400 ml» sono due pezzi
+        q = set(q)
+    n = re.search(r'\b(\d+) ?(?:pz\b|pezzi|pcs\b|cerott|patch|capsul|compress|cpr\b|cps\b|bustin|perle|softgel|gomm|flaconcin|fiale)', t)
+    pezzi = s.get('pezzi') or (int(n.group(1)) if n else None)
+    senza = re.sub(r'oil[ -]?(?:control|free|shield)|dopo[ -]shampoo', ' ', t)
+    forma = next((nome for nome, rx in FORME if re.search(rx, senza)), None)
+    spf = s.get('spf') or next((int(x) for x in re.findall(r'spf ?(\d+)', t)), None)
+    versioni = {v for v, rx in VERSIONI.items() if re.search(rx, t)}
+    capelli = forma in ('shampoo', 'balsamo') or (s.get('passaggio') or '') in ('shampoo', 'trattamento cute', 'balsamo e maschera capelli')
+    if not capelli and (s.get('forma') == 'colorata' or re.search(r'\b(?:colorat[oa]|tinted|teinte[e]?|bronz[eo])\b', t)):  # «capelli colorati» non è un colore
+        versioni.add('colore')
+    return {'misure': sorted(q), 'pezzi': pezzi or 1, 'letta': bool(q or pezzi), 'forma': forma, 'spf': spf, 'solare': bool(spf) or s.get('passaggio') == 'spf',
+            'occhi': bool(OCCHI.search(t)), 'ricarica': bool(RICARICA.search(t)), 'versioni': versioni}
+
+
+def altro_prodotto(o, s):
+    """Perché la scheda `o` di un negozio non è un'offerta del prodotto `s` (None: lo è). Solo con due codici diversi."""
+    go, gs = (re.sub(r'\D', '', str(x.get('gtin') or '')).lstrip('0') for x in (o, s))
+    if not go or not gs or go == gs:
+        return None
+    a, b = confezione(o), confezione(s)
+    if not a['letta'] or not b['letta']:
+        return 'misura che non si legge'
+    if (a['misure'], a['pezzi']) != (b['misure'], b['pezzi']):
+        return 'misura diversa'
+    if a['ricarica'] != b['ricarica']:
+        return 'ricarica'
+    if a['occhi'] != b['occhi']:
+        return 'contorno occhi'
+    if (a['solare'] or b['solare']) and (not a['spf'] or a['spf'] != b['spf']):
+        return 'protezione diversa o che non si legge'
+    if a['forma'] != b['forma']:
+        # «contorno occhi» e «SPF 50» dicono già che cos'è: basta che l'altro titolo non dica il contrario
+        if a['forma'] and b['forma']:
+            return 'tipo diverso'
+        if not (a['occhi'] or a['solare']):
+            return 'tipo che non si legge'
+    elif not a['forma'] and not (a['occhi'] or a['solare']):
+        return 'tipo che non si legge'
+    if a['versioni'] != b['versioni']:
+        return 'versione diversa'
+    return None
+
+
+def togli_altri_prodotti(s, tutte):
+    """Leva dalle offerte di `s` quelle che sono un altro prodotto. Restano gli abbinamenti fatti a mano (il gemello approvato
+    in admin, «offerta_di» di entrano_sempre.json). Rende le tolte, col perché."""
+    resta, tolte = [], []
+    for o in s.get('offerte_altre') or []:
+        x = tutte.get(o['id'])
+        a_mano = x and (x.get('gemello') == s['id'] or s.get('gemello') == x['id'] or ENTRANO['offerta_di'].get(x['id']) == s['id'])
+        # deciso a mano: l'offerta è di un'altra scheda, o di nessuna (vuoto)
+        altrui = x and ENTRANO['offerta_di'].get(x['id'], s['id']) != s['id']
+        perche = None if not x or a_mano else 'deciso a mano' if altrui else altro_prodotto(x, s)
+        if perche:
+            tolte.append({'prodotto': s['id'], 'offerta': o['id'], 'negozio': o['negozio'], 'prezzo': o['prezzo'], 'perche': perche})
+        else:
+            resta.append(o)
+    s['offerte_altre'] = resta
+    return tolte
+
+
 def trova(s, gia):
     """Lo stesso prodotto nel catalogo: stesso EAN, oppure stessa marca e nome quasi uguale, in qualsiasi formato
     (un'altra misura dello stesso prodotto non serve). Nel dubbio è lo stesso: meglio un prodotto in meno che un doppione.
@@ -440,7 +552,7 @@ def trova(s, gia):
     for b, rec in gia['marca'].get(k(s['marca']), []):
         comuni = a & b
         if len(comuni) >= 2 and len(comuni) / max(1, min(len(a), len(b))) >= 0.75:
-            if (a ^ b) & DISTINGUE or (s.get('forma') and rec.get('forma') and s['forma'] != rec['forma']):
+            if (a ^ b) & DISTINGUE or (s.get('forma') and rec.get('forma') and s['forma'] != rec['forma']) or altro_solare(s, rec):
                 continue
             return rec
     return None
@@ -455,25 +567,34 @@ def stessi_formato(s, gia):
     a = _parole_nome(s)
     for b, rec in gia['marca'].get(k(s['marca']), []):
         comuni = a & b
-        if len(comuni) >= 2 and len(comuni) / max(1, min(len(a), len(b))) >= 0.75 and stesso_formato(s, rec) and rec not in out:
+        if len(comuni) >= 2 and len(comuni) / max(1, min(len(a), len(b))) >= 0.75 and stesso_formato(s, rec) and rec not in out and not altro_solare(s, rec):
             out.append(rec)
     return out
 
 
-def unisci(schede, altri, tutti_si=None):
+def unisci(schede, altri, tutti_si=None, online=frozenset()):
     """Gli altri negozi completano il catalogo, non lo sporcano (Federico, 16/10):
     - un loro prodotto entra solo se il PO l'ha scelto (decisioni_negozi.json; tutti_si: un negozio da simulare tutto «sì»);
     - se il prodotto c'è già, passa al negozio nuovo solo se lì costa almeno il 10% in meno (Federico, 16/10 sera,
       con Beautycos: prende il posto della regola della commissione più alta): l'offerta si sposta, la pagina e
       l'indirizzo restano; altrimenti non entra;
-    - se non c'è, entra nella selezione dopo i prodotti del catalogo principale."""
+    - se non c'è, entra nella selezione dopo i prodotti del catalogo principale;
+    - ⚠️ se il prodotto è scelto e il gemello di Liki24 sul sito non c'è, resta una scheda sua (26/12/2026, scelta 168):
+      prima diventava un'offerta di una scheda che nessuno vede, e 56 prodotti con il «si» sparivano senza dirlo. Vale per
+      chi è già sul sito e per chi sta in entrano_sempre.json; gli altri li scrive scelti-persi.json, da decidere."""
     for s in schede:
         s['base'] = True
-    gia = {'gtin': {s['gtin'].lstrip('0'): s for s in schede if s.get('gtin')}, 'marca': defaultdict(list)}
+    # se più schede hanno lo stesso codice, l'offerta va a quella che può stare sul sito e non al solare ancora da scegliere
+    gia = {'gtin': {s['gtin'].lstrip('0'): s for s in sorted(schede, key=lambda s: not s.get('da_scegliere')) if s.get('gtin')}, 'marca': defaultdict(list)}
     for s in schede:
         gia['marca'][k(s['marca'])].append((_parole_nome(s), s))
+    def da_trovare(s):
+        if s.get('gtin'):
+            gia['gtin'][s['gtin'].lstrip('0')] = s
+        gia['marca'][k(s['marca'])].insert(0, (_parole_nome(s), s))
     nuovi, conti = [], Counter()
-    for ss in altri:
+    # prima chi è scelto in entrano_sempre.json, poi gli altri: così trova anche le offerte dei negozi letti prima del suo
+    for ss in [[s for ss in altri for s in ss if entra(s)], [s for ss in altri for s in ss if not entra(s)]]:
         for s in ss:
             nid = (per_nome(s['negozio']) or {}).get('id', '')
             scelto = tutti_si == nid or DEC_NEGOZI.get(nid, {}).get('prodotti', {}).get(s['id']) == 'si'
@@ -482,7 +603,14 @@ def unisci(schede, altri, tutti_si=None):
                 conti['senza prezzo controllato'] += 1
                 continue
             rec = trova(s, gia)
-            if rec is not None:
+            if rec is not None and scelto and (s['id'] in online or entra(s)) and rec['id'] not in online and not entra(rec):
+                # da qui in poi le offerte degli altri negozi vanno a lei; quelle con lo stesso codice a barre, Liki24
+                # compreso, gliele passa il passo «una pagina per prodotto» (per_ean), dove vince chi è scelto
+                s['base'] = False
+                da_trovare(s)
+                nuovi.append(s)
+                conti['scelti che restano una scheda loro'] += 1
+            elif rec is not None:
                 # ⚠️ UN PRODOTTO, TUTTE LE SUE OFFERTE (4/12/2026, Federico: «nel catalogo mostra tutti come alternative dal
                 # meno costoso al più costoso nella loro scheda prodotto»). Prima l'offerta passava al negozio nuovo solo
                 # se costava almeno il 10% in meno, e le altre sparivano. Ora ogni negozio attivo che vende la stessa
@@ -490,8 +618,9 @@ def unisci(schede, altri, tutti_si=None):
                 # conveniente, spedizione compresa, fa da prezzo della scheda (prodotto()).
                 stessi = stessi_formato(s, gia)
                 # due prodotti quasi con lo stesso nome (la crema e la gel-crema dopobarba di Rilastil Man): l'offerta è di uno solo
-                if s['id'] in ENTRANO['offerta_di']:
+                if s['id'] in ENTRANO['offerta_di']:  # vuoto: il prodotto giusto sul sito non c'è
                     stessi = [r for r in stessi if r['id'] == ENTRANO['offerta_di'][s['id']]]
+                stessi = [r for r in stessi if not ricarica_di_altro(s, r)]
                 for r in stessi:
                     aggiungi_offerta(r, s)
                 conti['offerte aggiunte a schede che ci sono' if stessi else 'già nel catalogo, in un altro formato'] += 1
@@ -499,6 +628,8 @@ def unisci(schede, altri, tutti_si=None):
                 conti['da scegliere' if s['id'] not in DEC_NEGOZI.get(nid, {}).get('prodotti', {}) else 'scartati'] += 1
             else:
                 s['base'] = False
+                if entra(s):
+                    da_trovare(s)
                 nuovi.append(s)
                 conti['candidati'] += 1
     return schede + nuovi, conti
@@ -681,6 +812,21 @@ def registra_indirizzi(prodotti, esauriti):
     REGISTRO_F.write_text(json.dumps(reg, ensure_ascii=False, indent=0) + '\n')
 
 
+def scelti_persi(scelti, formati, tutte, fuori, uniti):
+    """⚠️ CHI HA IL «SÌ» E NON ARRIVA SI SCRIVE (26/12/2026, scelta 168): i prodotti scelti in decisioni_negozi.json che non
+    sono sul sito né come pagina, né come offerta o formato di una pagina, né tolti apposta. feeds-out/scelti-persi.json."""
+    dentro = {s['id'] for s in scelti} | set(uniti)
+    for s in scelti:
+        dentro |= {o['id'] for o in s.get('offerte_altre') or []} | {q['id'] for q in formati[s['id']]}
+    codici = {(s.get('gtin') or '').lstrip('0') for s in scelti} - {''}
+    si = {i for n in NEGOZI if n.get('attivo') for i, v in (DEC_NEGOZI.get(n['id'], {}).get('prodotti') or {}).items() if v == 'si'}
+    persi = [{'id': i, 'marca': s['marca'], 'titolo': s['titolo'], 'negozio': s['negozio'], 'prezzo': s.get('prezzo')} for i in sorted(si)
+             if i not in dentro and i not in fuori and (s := tutte.get(i)) and (s.get('gtin') or '').lstrip('0') not in codici]
+    (R / 'feeds-out' / 'scelti-persi.json').write_text(json.dumps(persi, ensure_ascii=False, indent=0))
+    if persi:
+        print('scelti che sul sito non arrivano:', len(persi), '(feeds-out/scelti-persi.json)')
+
+
 def entra(s):
     """Riempie un vuoto misurato (entrano_sempre.json): passa oltre i posti per marca e passaggio."""
     return s['id'] in ENTRANO['entrano']
@@ -694,13 +840,15 @@ def main(candidati=None):
     attivi = {n['id']: n for n in NEGOZI if n['id'] != neg and (n['attivo'] or n['id'] == candidati)}
     altri = [json.loads(f.read_text()) for f in (R / 'feeds-out' / f'schede-{i}.json' for i in attivi) if f.exists()]
     TUTTE = {s['id']: s for ss in [schede] + altri for s in ss}
-    schede, conti = unisci(schede, altri, candidati)
+    _pj = R / 'src' / 'data' / 'prodotti.json'
+    gia_online = {p['id'] for p in json.loads(_pj.read_text())['prodotti']} if _pj.exists() else set()
+    schede, conti = unisci(schede, altri, candidati, gia_online)
     # LE MARCHE APERTE DOPO IL 15/10 (Federico, 16/10: «studiamo bene tutti i prodotti»): non entrano per marca ma
     # prodotto per prodotto, in qualsiasi negozio, anche Liki24; le scelte stanno in decisioni_negozi.json
     dec_m = decisioni()
     def scelto_uno(s):
         x = dec_m.get(k(s['marca'])) or {}
-        if not x.get('prodotti_uno_per_uno') or candidati:
+        if candidati or not (x.get('prodotti_uno_per_uno') or s.get('da_scegliere')):
             return True
         nid = {n['nome'].lower(): n['id'] for n in NEGOZI}.get((s['negozio'] or '').lower(), '')  # (in main «per_nome» è un dizionario)
         return DEC_NEGOZI.get(nid, {}).get('prodotti', {}).get(s['id']) == 'si'
@@ -724,7 +872,6 @@ def main(candidati=None):
     # secchi) e inutile a chi il prodotto non ce l'ha. Restano i prodotti completi con la custodia («Case & Refill» di
     # Bakel) e i flaconi «ricaricabili» (la parola è un'altra). Gli indirizzi delle ricariche tolte rinviano al prodotto
     # completo quando è lo stesso (RICARICA_VERSO, in indirizzi-vecchi.json), se no alla categoria (il Worker): mai un 404.
-    RICARICA = re.compile(r'\b(?:ricaric[ah]e?|refill)\b', re.I)
     COMPLETO = re.compile(r'\bcase\b|custodia|vasetto|\bkit\b', re.I)
     ricariche = {s['id'] for s in schede if RICARICA.search(s.get('titolo') or '') and not COMPLETO.search(s.get('titolo') or '')}
     if ricariche:
@@ -743,7 +890,7 @@ def main(candidati=None):
     doppi = set()
     for g in per_inci.values():
         if len({s.get('negozio') for s in g}) > 1:
-            meglio = min(g, key=lambda s: costo(s) or 1e9)
+            meglio = min(g, key=lambda s: (not entra(s), costo(s) or 1e9))  # chi è scelto resta, gli altri sono offerte
             for s in g:
                 if s.get('negozio') != meglio.get('negozio'):
                     doppi.add(id(s))
@@ -756,8 +903,6 @@ def main(candidati=None):
     # tre, quattro volte dal feed con titoli diversi (il siero Effaclar in 4 pagine, metà «esfoliante» e metà «siero»;
     # 57 EAN su 119 pagine, edith-dati di novembre). Resta una scheda per EAN: prima Liki24, poi la più ricca di dati,
     # poi la meno cara. Le pagine tolte rinviano a quella che resta (indirizzi-vecchi.json): mai un 404.
-    _pj = R / 'src' / 'data' / 'prodotti.json'
-    gia_online = {p['id'] for p in json.loads(_pj.read_text())['prodotti']} if _pj.exists() else set()
     per_ean = defaultdict(list)
     for s in schede:
         g = re.sub(r'\D', '', str(s.get('gtin') or ''))
@@ -774,10 +919,12 @@ def main(candidati=None):
                 tolti_ean[s['id']] = resta['id']
                 aggiungi_offerta(resta, s)  # lo stesso codice in un altro negozio è un'offerta, non una pagina (4/12/2026)
     # i gemelli approvati in admin: lo stesso prodotto con un codice diverso (CeraVe SA 340 g, segnalazione 49)
-    ci_sono = {s['id'] for s in schede}
+    ci_sono = {s['id']: s for s in schede}
     for s in schede:
         if s.get('gemello') and s['gemello'] in ci_sono and s['gemello'] not in tolti_ean:
             tolti_ean[s['id']] = s['gemello']
+            if stesso_formato(s, ci_sono[s['gemello']]):  # stessa confezione in un altro negozio: la sua offerta resta (scelta 171)
+                aggiungi_offerta(ci_sono[s['gemello']], s)
     if tolti_ean:
         print('stesso codice a barre, una pagina sola:', len(tolti_ean), 'schede tolte')
         (R / 'feeds-out' / 'doppi-ean.json').write_text(json.dumps(tolti_ean, ensure_ascii=False, indent=0))
@@ -829,7 +976,18 @@ def main(candidati=None):
         ordinati = sorted(per_nome.values(), key=lambda s: (s.get('base', True), valore(s)), reverse=True)
         # i posti per marca e passaggio valgono per il catalogo principale; un prodotto di un altro negozio scelto
         # dal PO entra comunque (in prova, --candidati, conta solo dove c'è posto: è la proposta)
-        scelti += ordinati[:quota] + ([] if candidati else [s for s in ordinati[quota:] if not s.get('base', True) or any(entra(f) for f in formati[s['id']])])
+        # ⚠️ chi sta in entrano_sempre.json non manda via un prodotto che è già sul sito (26/12/2026: i solari di Bioderma
+        # della scelta 167 prendevano il posto di Photoderm Spot-Age e di Hydrabio Perfecteur)
+        entro = {s['id'] for s in ordinati[:quota]} | {s['id'] for s in [s for s in ordinati if not entra(s)][:quota] if s['id'] in gia_online}
+        scelti += ordinati[:quota] if candidati else [s for s in ordinati if s['id'] in entro or not s.get('base', True) or entra(s)]
+        # ⚠️ CHI È SCELTO NON SI PERDE FRA I FORMATI (26/12/2026, scelta 168): la Dokdo Cream di Round Lab finiva sotto la
+        # Dokdo Lotion, stesso modello e stessa forma, e spariva. Resta una scheda sua, e non è più un formato dell'altra.
+        for s in per_nome.values():
+            for f in [f for f in formati[s['id']] if entra(f) and f is not s]:
+                formati[s['id']] = [x_ for x_ in formati[s['id']] if x_ is not f]
+                formati[f['id']] = [f]
+                if not candidati:
+                    scelti.append(f)
     if candidati:
         dentro = {s['id'] for s in scelti}
         lista = [{'id': s['id'], 'marca': marca_bella(s['marca']), 'titolo': (tt := titoli.titolo_e_sottotitolo(s['nome'], s | {'lavoro': sorted(lavoro(s))}))[0],
@@ -840,6 +998,7 @@ def main(candidati=None):
         (R / 'feeds-out' / f'candidati-{candidati}.json').write_text(json.dumps(lista, ensure_ascii=False, indent=0))
         print(len(lista), 'candidati;', sum(1 for x in lista if x['proposta'] == 'si'), 'entrerebbero nei posti liberi')
         return
+    scelti_persi(scelti, formati, TUTTE, set(esclusi) | ricariche, set(tolti_ean))
     vecchio = R / 'src' / 'data' / 'prodotti.json'
     prima = json.loads(vecchio.read_text())['prodotti'] if vecchio.exists() else []
     vecchi = {p['id']: p['slug'] for p in prima if p.get('slug')}
@@ -861,6 +1020,9 @@ def main(candidati=None):
     for tolto, resta in tolti_ean.items():
         if tolto in vecchi and resta in dentro and vecchi[tolto] not in vivi:
             ALIAS[vecchi[tolto]] = resta
+    tolte = [t_ for s in scelti for t_ in togli_altri_prodotti(s, TUTTE)]
+    (R / 'feeds-out' / 'offerte-tolte.json').write_text(json.dumps(tolte, ensure_ascii=False, indent=0))
+    print('offerte di un altro prodotto, tolte:', len(tolte), dict(Counter(t_['perche'] for t_ in tolte)))
     prodotti = [prodotto(s) | {'slug': slug[s['id']]} for s in scelti]
     # lo stesso titolo per più prodotti della stessa marca (5 «Vinoperfect»): si aggiungeva il tipo (Friday, 16/10). Dal
     # 19/12/2026 (scelta 92 del PO: «sistemare i titoli doppi e troppo lunghi») ci pensa titoli.rifinisci, sul catalogo

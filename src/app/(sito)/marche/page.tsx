@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { marche } from '@/lib/percorsi';
@@ -13,9 +14,10 @@ export default function MarchePage() {
   const elenco = marche();
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
-      <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: '62ch' }}>
+      <header className="con-dipinto">
         <span className="etichetta">Le marche</span>
         <h1 className="sopratitolo">Le marche del catalogo</h1>
+        <Dipinto nome="marche" />
         <p className="intro">Dalla farmacia alla cosmetica coreana: le marche con più prodotti nel catalogo di Skinmatch. Per ognuna, i prodotti divisi per categoria e per tipo di pelle.</p>
       </header>
       <div className="griglia" style={{ ['--min' as string]: '220px' }}>

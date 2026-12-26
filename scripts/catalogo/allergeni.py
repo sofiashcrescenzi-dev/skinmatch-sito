@@ -18,10 +18,10 @@ from pathlib import Path
 
 DATI = Path(__file__).resolve().parents[2] / 'src' / 'data'
 
-# le 26 fragranze da dichiarare e le altre più comuni, il profumo e gli oli essenziali; ogni voce si confronta con UN ingrediente
+# le 26 fragranze da dichiarare e le altre più comuni, il profumo e gli oli essenziali; ogni voce si confronta con UN ingrediente; il Mexoryl SX («terephthalylidene dicamphor…») è un filtro, non canfora
 PROFUMI = r"""parfum|fragran(ce|za)|aroma|flavor|flavour|profumo|perfume|limonene|linalo+l|linalyl acetate|acetato di linalile|citronellol|geraniol|geranyl acetate|citral|eugenol|isoeugenol
 |coumarin|cumarin|cinnam(al|yl alcohol|aldehyde|ico)|amyl cinnam|(hexyl|esil) ?cinnam|citronellal|hydroxyisohexyl|benzyl (salicylate|benzoate|cinnamate|alcohol)|alcoo?l benzilico|(salicilato|benzoato) di benzile|benzil(e)? (salicilato|benzoato)|farnesol|anise alcohol
-|butylphenyl methylpropional|alpha-isomethyl ionone|methyl 2-octynoate|evernia|ment(h)?ol(o)?\b|vanill?in|pinene|terpineol|carvone|camphor|canfora
+|butylphenyl methylpropional|alpha-isomethyl ionone|methyl 2-octynoate|evernia|ment(h)?ol(o)?\b|vanill?in|pinene|terpineol|carvone|\bcamphor|\bcanfora
 |(lavandula|citrus|rosmarinus|eucalyptus|mentha|cananga|pelargonium|melaleuca|cinnamomum|eugenia|jasminum|rosa|santalum|cedrus|pogostemon|cymbopogon|juniperus|salvia|thymus|zingiber)[a-z ()/,.'-]*\b(oil|peel oil|leaf oil|flower oil|essential|olio)
 |\boli[oi] (essenzial[ei] )?di [a-z ]*(melaleuca|tea tree|salvia|pogostemon|santalum|citrus|thymus|litsea|artemisia|tanacetum|anthemis|mentha|lavandula|rosmarinus|eucalyptus|pelargonium|cananga|juniperus|cymbopogon)
 |\bolio (essenziale )?di (scorza di )?(lavanda|agrum[a-z]*|arancia|limone|bergamotto|rosmarino|eucalipto|menta|rosa damascena|geranio|tea tree|cannella|ylang|salvia|timo|cedro|sandalo)"""

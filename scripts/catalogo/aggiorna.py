@@ -97,8 +97,9 @@ for n in json.loads((R / 'src/data/negozi.json').read_text())['negozi']:
         altri.append(['schede.py', n['id'], '--file', str(file_n), '--arricchisci'])  # anche qui gli INCI approvati in admin
 # le esclusioni e gli attivi gia sbagliati una volta (prova_esclusi.py, prova_attivi.py, 5/12/2026), e i cosmetici finiti
 # fra gli integratori (prova_passaggi.py, 13/12/2026), e i titoli doppi o lunghi (prova_titoli.py, 19/12/2026, scelta 124 del
-# PO): se uno torna sbagliato il catalogo non si rifa
-for prova in ('prova_esclusi.py', 'prova_attivi.py', 'prova_passaggi.py', 'prova_titoli.py'):
+# PO), e le ricariche e i solari con un'altra protezione che facevano il prezzo di un altro prodotto (prova_offerte.py,
+# 26/12/2026): se uno torna sbagliato il catalogo non si rifa
+for prova in ('prova_esclusi.py', 'prova_attivi.py', 'prova_passaggi.py', 'prova_titoli.py', 'prova_offerte.py'):
     pe = subprocess.run([sys.executable, str(Path(__file__).parent / prova)], capture_output=True, text=True, cwd=R)
     if pe.returncode:
         sys.exit(f'{prova}: ' + (pe.stdout + pe.stderr)[-600:])

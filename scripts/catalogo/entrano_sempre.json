@@ -1,5 +1,5 @@
 {
- "_nota": "I prodotti che riempiono un vuoto misurato del test (scelta 150 del PO, 26/12/2026). «entrano»: id → il vuoto e la prova; in al_sito.py passano oltre i posti per marca e passaggio; se Liki24 ha già la scheda si scrive il suo id, e le offerte degli altri negozi si uniscono da sole. Serve anche il «si» in decisioni_negozi.json. «schede»: quello che il feed non dice o dice male (titolo, INCI, bisogni, vegano) con la fonte. «offerta_di»: un'offerta che vale per una scheda sola, quando due prodotti hanno quasi lo stesso nome. Se un prodotto finisce si toglie la riga; niente percentuali che la fonte non scrive.",
+ "_nota": "I prodotti che riempiono un vuoto misurato del test (scelta 150 del PO, 26/12/2026) e quelli approvati uno per uno (scelte 167-174). «entrano»: id → il vuoto o la scelta, e la prova; in al_sito.py passano oltre i posti per marca e passaggio e restano una scheda loro anche quando Liki24 ha lo stesso prodotto; le offerte degli altri negozi si uniscono da sole. Serve anche il «si» in decisioni_negozi.json. «schede»: quello che il feed non dice o dice male (titolo, marca, INCI, bisogni, vegano; «reattiva»: 0 = mai a chi si arrossa; «tipo_indirizzo»: il tipo giusto nell'indirizzo quando il titolo inganna; «gemello»: la stessa cosa di un altro prodotto, una pagina sola) con la fonte. «offerta_di»: un'offerta che vale per una scheda sola, quando due prodotti hanno quasi lo stesso nome. Se un prodotto finisce si toglie la riga; niente percentuali che la fonte non scrive.",
  "entrano": {
   "ys-1137301407": {
    "vuoto": "siero per le imperfezioni, pelle secca o sensibile: alternativa",
@@ -56,12 +56,114 @@
   "tf-935376374": {
    "vuoto": "unghie e pelle, vegano",
    "prova": "zinco, biotina, vitamina C e MSM, dichiarato vegano"
+  },
+  "ys-1052684694": {
+   "scelta": "168",
+   "prova": "l'INCI è quasi tutto secreto di lumaca, con betaina, ialuronico, allantoina e pantenolo; senza profumo né alcol"
+  },
+  "ys-1071622271": {
+   "scelta": "168",
+   "prova": "ceramide NP, centella per prima, pantenolo e niacinamide; senza profumo né alcol, con un olio di bergamotto in fondo"
+  },
+  "sn-190028653": {
+   "scelta": "168",
+   "prova": "niacinamide al secondo posto (5% dichiarato) con due peptidi; ha il profumo"
+  },
+  "sn-190032147": {
+   "scelta": "168",
+   "prova": "è un detergente e non un peeling da lasciare: niacinamide quarta, gluconolattone e acido glicolico; ha il profumo"
+  },
+  "ys-1074113215": {
+   "scelta": "168",
+   "prova": "cinque ceramidi, tre acidi ialuronici, burro di karité e pantenolo; senza profumo né alcol"
+  },
+  "tf-990685974": {
+   "scelta": "168",
+   "prova": "sette acidi dichiarati (glicolico 4%, mandelico 3%, salicilico 2%, altri quattro all'1%): mai a chi si arrossa"
+  },
+  "ys-1123098036": {
+   "scelta": "169",
+   "prova": "il formato intero; l'alcol è il secondo ingrediente: non per chi si arrossa né per la pelle secca"
+  },
+  "ys-1132002347": {
+   "scelta": "169",
+   "prova": "il formato intero: squalano, acqua e saponine di ginseng, cinque peptidi e una traccia di retinolo; ha il profumo"
+  },
+  "ys-1135549077": {
+   "scelta": "169",
+   "prova": "il formato intero: squalano, trealosio e adenosina; ha il profumo"
+  },
+  "tf-988803464": {
+   "scelta": "170",
+   "prova": "niacinamide seconda, gluconolattone terzo e due peptidi; c'è l'alcol: non per chi si arrossa"
+  },
+  "tf-990559864": {
+   "scelta": "171",
+   "prova": "diidromiricetina (Epicelline), ialuronico e acido glicirretico; l'alcol è il secondo ingrediente: non per chi si arrossa né per la pelle secca"
+  },
+  "ys-1132449411": {
+   "scelta": "172",
+   "prova": "acido azelaico al secondo posto (10% nel nome), con pantenolo e centella; senza profumo né alcol"
+  },
+  "ys-1128134340": {
+   "scelta": "173",
+   "prova": "ceramide NP, sfingolipidi, colesterolo e squalano; senza profumo né alcol nell'elenco"
+  },
+  "lk-431738": {
+   "scelta": "174",
+   "prova": "INCI intero nella scheda del negozio: niacinamide, ceramide NP, pantenolo e peptidi; senza profumo né alcol"
+  },
+  "lk-902070": {
+   "scelta": "167",
+   "prova": "solare per la pelle che si arrossa: acido glicirretico ed ectoina; senza profumo né alcol"
+  },
+  "lk-412239": {
+   "scelta": "167",
+   "prova": "solare per la pelle irritata o segnata: ialuronico, squalano e glabridina; senza profumo né alcol"
+  },
+  "tf-989332907": {
+   "scelta": "167",
+   "prova": "solare per la pelle con imperfezioni: gluconato di zinco e gliceril laurato; senza profumo né alcol"
+  },
+  "bc-3337875847292": {
+   "scelta": "167",
+   "prova": "solare per la pelle grassa: filtro Mexoryl 400, silice, perlite e zinco PCA; l'alcol è il secondo ingrediente: mai a chi si arrossa"
+  },
+  "lk-14648": {
+   "scelta": "167",
+   "prova": "il solare di ogni giorno col filtro Mexoryl 400, senza profumo; l'alcol è il secondo ingrediente: mai a chi si arrossa"
+  },
+  "lk-465255": {
+   "vuoto": "già online: resta anche quando la quota per marca lo farebbe uscire",
+   "prova": "Noreva Exfoliac Crema, venduta da Liki24 (26/12/2026)"
   }
  },
  "offerta_di": {
   "tf-930585866": "lk-939097",
   "tf-930585878": "lk-946428",
-  "fs-930585878": "lk-946428"
+  "fs-930585878": "lk-946428",
+  "tf-981448968": "lk-687359",
+  "tf-988783231": "lk-417256",
+  "fs-974109276": "",
+  "tf-985818994": "lk-317707",
+  "tf-983743547": "",
+  "cf-65492": "",
+  "sv-33727": "",
+  "fs-982535953": "",
+  "cf-30268": "",
+  "fs-982981666": "lk-14648",
+  "sv-52839": "",
+  "tf-951590518": "lk-953316",
+  "sb-27639_42645": "",
+  "tf-977075555": "",
+  "fm-30743": "",
+  "fr-G0007970542": "lk-920006",
+  "ys-1138065841": "",
+  "sb-35315_42424": "",
+  "tf-970431324": "",
+  "sb-15955_21030": "",
+  "cf-22046": "",
+  "cf-46150": ""
  },
  "schede": {
   "ys-1137301407": {
@@ -200,6 +302,364 @@
     "pelle-secca"
    ],
    "fonte": "scheda di Liki24: vitamina B3 per il mantenimento di una pelle normale, linea Xerolact per la pelle secca"
+  },
+  "ys-1052684694": {
+   "titolo": "COSRX Advanced Snail 96 Mucin Power Essence, 100 ml",
+   "misura": {
+    "valore": 100.0,
+    "unita": "ml"
+   },
+   "forma": "siero",
+   "bisogni": [
+    "idratazione",
+    "calmare"
+   ],
+   "lavoro": [
+    "idratazione"
+   ],
+   "inci": "Snail Secretion Filtrate, Betaine, Butylene Glycol, 1,2-Hexanediol, Sodium Polyacrylate, Phenoxyethanol, Sodium Hyaluronate, Allantoin, Ethyl Hexanediol, Carbomer, Panthenol, Arginine",
+   "fonte": "https://www.sokoglam.com/products/cosrx-advanced-snail-96-mucin-power-essence"
+  },
+  "ys-1071622271": {
+   "titolo": "COSRX Balancium Comfort Ceramide Cream, 80 g",
+   "misura": {
+    "valore": 80.0,
+    "unita": "g"
+   },
+   "bisogni": [
+    "barriera",
+    "idratazione"
+   ],
+   "lavoro": [
+    "barriera",
+    "idratazione"
+   ],
+   "inci": "Centella Asiatica Leaf Water, Butylene Glycol, Glycerin, Helianthus Annuus (Sunflower) Seed Oil, Caprylic/Capric Triglyceride, Cetearyl Alcohol, Betaine, 1,2-Hexanediol, Cetearyl Olivate, Sorbitan Olivate, Ceramide NP, Hydrogenated Lecithin, Sucrose Distearate, Glyceryl Stearate, Dipropylene Glycol, Elaeis Guineensis (Palm) Oil, Elaeis Guineensis (Palm) Kernel Oil, Beeswax, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Ethylhexylglycerin, Cyclomethicone, Dimethicone/Vinyl Dimethicone Crosspolymer, Panthenol, Niacinamide, Sodium Hyaluronate, Xanthan Gum, Asiaticoside, Asiatic Acid, Madecassic Acid, Cassia Obtusifolia Seed Extract, Citrus Aurantium Bergamia (Bergamot) Fruit Oil",
+   "fonte": "descrizione del negozio, stesso codice a barre (Liki24 187281)"
+  },
+  "sn-190028653": {
+   "titolo": "BioNike Defence My Age Gold Siero Fortificante Intensivo, 30 ml",
+   "misura": {
+    "valore": 30.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "tempo",
+    "macchie"
+   ],
+   "lavoro": [
+    "tempo",
+    "macchie"
+   ],
+   "inci": "Aqua (Water), Niacinamide, Dicaprylyl Carbonate, Glycerin, Caprylic/Capric Triglyceride, Polyglyceryl-6 Distearate, Mannitol, Butylene Glycol, 1,2-Hexanediol, Polycitronellol, Ectoin, Diglycerin, Jojoba Esters, Butyrospermum Parkii Butter (Butyrospermum Parkii (Shea) Butter), Silica, Hydroxyacetophenone, Ethylhexyl Palmitate, Ethylhexylglycerin, Xanthan Gum, Polyglyceryl-3 Beeswax, Cetyl Alcohol, Calcium Hydroxymethionine, Pentylene Glycol, Potassium Cetyl Phosphate, Acetyl Tetrapeptide-11, Acetyl Tetrapeptide-9, 3-Aminopropane Sulfonic Acid, Sodium Hyaluronate, Polysorbate 20, Pullulan, Sclerotium Gum, Citric Acid, Lecithin, Hydroxyethylcellulose, Trihydroxystearin, Glucomannan, Trisodium Ethylenediamine Disuccinate, Parfum (Fragrance)",
+   "fonte": "https://meafarma.it/defence-my-age-gold-siero-fort (stesso MINSAN 988897031)"
+  },
+  "sn-190032147": {
+   "titolo": "Vichy Liftactiv Pigment Specialist B3 Peel Wash, detergente esfoliante anti-macchie, 125 ml",
+   "misura": {
+    "valore": 125.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "macchie"
+   ],
+   "lavoro": [
+    "macchie"
+   ],
+   "inci": "Aqua / Water / Eau, Glycerin, Coco-Betaine, Niacinamide, Propanediol, Sodium Cocoyl Glycinate, Peg-120 Methyl Glucose Dioleate, Acrylates Copolymer, Gluconolactone, Sodium Hydroxide, Sodium Chloride, Glycolic Acid, Parfum / Fragrance, 2-Mercaptonicotinoyl Glycine, Tocopheryl Acetate, Caprylyl Glycol, Citric Acid, Disodium Edta, Hydroxyacetophenone, Sodium Thiosulfate, Tocopherol, Ci 16035 / Red 40",
+   "fonte": "https://www.farmacosmo.it/cura-e-igiene-viso/vichy-liftactiv-pigment-specialist-b3-anti-dark-spots-peeling-wash-gel-detergente-esfoliante-uniformante-125-ml-251222/"
+  },
+  "ys-1074113215": {
+   "titolo": "Round Lab 1025 Dokdo Cream, 80 ml",
+   "misura": {
+    "valore": 80.0,
+    "unita": "ml"
+   },
+   "forma": "crema",
+   "bisogni": [
+    "idratazione",
+    "barriera"
+   ],
+   "lavoro": [
+    "idratazione",
+    "barriera"
+   ],
+   "inci": "Water, Glycerin, Caprylic/Capric Triglyceride, Dipropylene Glycol, Hydrogenated Poly(C6-14 Olefin), Cetearyl Alcohol, Methyl Trimethicone, 1,2-Hexanediol, Caprylyl Methicone, Phenyl Trimethicone, C12-16 Alcohols, Butyrospermum Parkii (Shea) Butter, Sea Water, Chondrus Crispus Extract, Saccharum Officinarum (Sugarcane) Extract, Hyaluronic Acid, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Glyceryl Stearate SE, Ceramide AP, Ceramide AS, Ceramide EOP, Ceramide NP, Ceramide NS, Polymethylsilsesquioxane, Palmitic Acid, Cetearyl Glucoside, Cetearyl Olivate, Sorbitan Olivate, Hydrogenated Lecithin, Copernicia Cerifera (Carnauba) Wax, Stearic Acid, Ammonium Acryloyldimethyltaurate/VP Copolymer, Ethylhexylglycerin, Glyceryl Caprylate, Allantoin, Panthenol, Butylene Glycol, Beta-Glucan, Cholesterol, Phytosphingosine, Disodium EDTA",
+   "fonte": "https://roundlab.com/products/1025-dokdo-cream"
+  },
+  "tf-990685974": {
+   "titolo": "Rilastil RCube Liquid Peel 7 Esfoliante Viso, 100 ml",
+   "misura": {
+    "valore": 100.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "macchie",
+    "imperfezioni",
+    "pori"
+   ],
+   "lavoro": [
+    "macchie",
+    "imperfezioni",
+    "pori"
+   ],
+   "reattiva": 0,
+   "inci": "Aqua (Water), Propylene Glycol, Pentylene Glycol, Sodium Hydroxide, Glycolic Acid, Mandelic Acid, Salicylic Acid, Lactobacillus/Punica Granatum Fruit Ferment Extract, Gluconolactone, Lactic Acid, Lactobionic Acid, Malic Acid, Leuconostoc/Radish Root Ferment Filtrate, Madecassoside, Butylene Glycol, Centella Asiatica Leaf Extract, Asiaticoside, Lactobacillus Extracellular Vesicles",
+   "fonte": "https://meafarma.it/rilastil-rcube-liq-peel7-100ml (stesso MINSAN 990685974)"
+  },
+  "ys-1123098036": {
+   "titolo": "Sulwhasoo First Care Activating Serum VI, 90 ml",
+   "misura": {
+    "valore": 90.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "tempo",
+    "idratazione"
+   ],
+   "lavoro": [
+    "tempo"
+   ],
+   "reattiva": 0,
+   "inci": "WATER / AQUA / EAU, ALCOHOL DENAT., BUTYLENE GLYCOL, BETAINE, 1,2-HEXANEDIOL, BIS-PEG-18 METHYL ETHER DIMETHYL SILANE, GLYCERYL POLYMETHACRYLATE, PROPANEDIOL, CARBOMER, PPG-13-DECYLTETRADECETH-24, TROMETHAMINE, GLYCERYL CAPRYLATE, SCUTELLARIA BAICALENSIS ROOT EXTRACT, ETHYLHEXYLGLYCERIN, FRAGRANCE / PARFUM, ADENOSINE, LIMONENE, DEXTRIN, THEOBROMA CACAO (COCOA) EXTRACT, METHYL TRIMETHICONE, DISODIUM EDTA, XANTHAN GUM, CELLULOSE GUM, CARRAGEENAN, HONEY / MEL / MIEL, MADECASSOSIDE, REHMANNIA GLUTINOSA ROOT EXTRACT, PENTYLENE GLYCOL, DIPOTASSIUM GLYCYRRHIZATE, 3-O-ETHYL ASCORBIC ACID, TAURINE, OPHIOPOGON JAPONICUS ROOT EXTRACT, PAEONIA LACTIFLORA ROOT EXTRACT, LILIUM CANDIDUM BULB EXTRACT, LINALOOL, POLYGONATUM ODORATUM RHIZOME EXTRACT, BIOSACCHARIDE GUM-1, PROPYLENE GLYCOL, PANAX GINSENG ROOT EXTRACT, NELUMBO NUCIFERA FLOWER EXTRACT, NATTO GUM, ZIZIPHUS JUJUBA FRUIT EXTRACT, JUGLANS REGIA (WALNUT) SEED EXTRACT, PRUNUS MUME FRUIT EXTRACT, CITRONELLOL, CITRAL, GERANIOL, HYDROGENATED LECITHIN, TOCOPHEROL, CITRIC ACID",
+   "fonte": "https://int.sulwhasoo.com/products/first-care-activating-serum-vi"
+  },
+  "ys-1132002347": {
+   "titolo": "Sulwhasoo Concentrated Ginseng Rejuvenating Eye Cream, 15 ml",
+   "misura": {
+    "valore": 15.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "tempo"
+   ],
+   "lavoro": [
+    "tempo"
+   ],
+   "inci": "WATER / AQUA / EAU, SQUALANE, BUTYLENE GLYCOL, POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE, DIMETHICONE, CETYL ETHYLHEXANOATE, PROPANEDIOL, GLYCERYL STEARATE, CETEARYL ALCOHOL, PHYTOSTERYL ISOSTEARYL DIMER DILINOLEATE, BEHENYL ALCOHOL, 1,2-HEXANEDIOL, GLYCERIN, HYDROGENATED CASTOR OIL ISOSTEARATE, PANAX GINSENG ROOT WATER, POLYACRYLATE-13, SILICA, AMMONIUM ACRYLOYLDIMETHYLTAURATE/BEHENETH-25 METHACRYLATE CROSSPOLYMER, POLYISOBUTENE, FRAGRANCE / PARFUM, HYDROLYZED GINSENG SAPONINS, GLYCERYL CAPRYLATE, GLYCINE SOJA (SOYBEAN) OIL, POLYMETHYL METHACRYLATE, ETHYLHEXYLGLYCERIN, SODIUM METAPHOSPHATE, POLYSORBATE 20, THYMOL TRIMETHOXYCINNAMATE, SORBITAN ISOSTEARATE, DEXTRIN, THEOBROMA CACAO (COCOA) EXTRACT, LINALOOL, RETINOL, MANNITOL, PANAX GINSENG ROOT EXTRACT, SODIUM CHLORIDE, LIMONENE, REHMANNIA GLUTINOSA ROOT EXTRACT, PAEONIA LACTIFLORA ROOT EXTRACT, PANAX GINSENG FLOWER EXTRACT, POLYGONATUM ODORATUM RHIZOME EXTRACT, NELUMBO NUCIFERA FLOWER EXTRACT, LILIUM TIGRINUM BULB EXTRACT, CAPRYLYL GLYCOL, TOCOPHEROL, ACETYL HEPTAPEPTIDE-4, ACETYL TETRAPEPTIDE-11, HEXAPEPTIDE-9, ACETYL HEXAPEPTIDE-8, SODIUM HYDROXIDE, ACETYL OCTAPEPTIDE-3",
+   "fonte": "https://int.sulwhasoo.com/products/concentrated-ginseng-rejuvenating-eye-cream"
+  },
+  "ys-1135549077": {
+   "titolo": "Sulwhasoo Essential Firming Cream EX, 75 ml",
+   "misura": {
+    "valore": 75.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "tempo",
+    "idratazione"
+   ],
+   "lavoro": [
+    "tempo"
+   ],
+   "inci": "WATER / AQUA / EAU, GLYCERIN, BUTYLENE GLYCOL DICAPRYLATE/DICAPRATE, BUTYLENE GLYCOL, CETYL ETHYLHEXANOATE, CAPRYLIC/CAPRIC TRIGLYCERIDE, PROPANEDIOL, CAPRYLYL METHICONE, GLYCERYL STEARATE, POLYGLYCERYL-3 METHYLGLUCOSE DISTEARATE, 1,2-HEXANEDIOL, DIISOSTEARYL MALATE, DIMETHICONE, TREHALOSE, SQUALANE, C9-12 ALKANE, PEG-100 STEARATE, CETEARYL ALCOHOL, HYDROGENATED POLYISOBUTENE, HYDROXYETHYL ACRYLATE/SODIUM ACRYLOYLDIMETHYL TAURATE COPOLYMER, POLYACRYLATE-13, HYDROGENATED CASTOR OIL ISOSTEARATE, ALLANTOIN, POLYISOBUTENE, FRAGRANCE / PARFUM, LYCIUM CHINENSE FRUIT EXTRACT, AMMONIUM ACRYLOYLDIMETHYLTAURATE/BEHENETH-25 METHACRYLATE CROSSPOLYMER, ZIZIPHUS JUJUBA FRUIT EXTRACT, GLYCERYL CAPRYLATE, COCO-CAPRYLATE/CAPRATE, LIMONENE, CARNOSINE, SCUTELLARIA BAICALENSIS ROOT EXTRACT, PUERARIA LOBATA ROOT EXTRACT, SORBITAN ISOSTEARATE, PULLULAN, ETHYLHEXYLGLYCERIN, ADENOSINE, POLYSORBATE 60, POLYSORBATE 20, SODIUM METAPHOSPHATE, LINALOOL, DIMETHICONOL, CITRONELLOL, DEXTRIN, THEOBROMA CACAO (COCOA) EXTRACT, MORUS ALBA LEAF EXTRACT, CITRAL, REHMANNIA GLUTINOSA ROOT EXTRACT, GERANIOL, PAEONIA LACTIFLORA ROOT EXTRACT, POLYGONATUM ODORATUM RHIZOME EXTRACT, NELUMBO NUCIFERA FLOWER EXTRACT, BENZYL BENZOATE, LILIUM TIGRINUM BULB EXTRACT, HYDROLYZED SOYBEAN EXTRACT, TOCOPHEROL, BETA-GLUCAN",
+   "fonte": "https://int.sulwhasoo.com/products/essential-firming-cream-ex"
+  },
+  "tf-988803464": {
+   "titolo": "SkinCeuticals P-TIOX Siero Antirughe ai Peptidi, 30 ml",
+   "misura": {
+    "valore": 30.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "tempo"
+   ],
+   "lavoro": [
+    "tempo"
+   ],
+   "reattiva": 0,
+   "inci": "Aqua/water/eau, niacinamide, gluconolactone, butylene glycol, PEG/PPG/polybutylene glycol-8/5/3 glycerin, alcohol denat., pentylene glycol, methyl gluceth-20, glycerin, potassium hydroxide, hydroxyethylcellulose, salicylic acid, chlorphenesin, phytic acid, adenosine, sodium benzoate, Laminaria digitata extract, dipeptide diaminobutyroyl benzylamide diacetate, acetyl hexapeptide-8",
+   "fonte": "https://www.vidal.fr/parapharmacie/p-tiox-skinceuticals-serum-253909.html"
+  },
+  "tf-990559864": {
+   "titolo": "Eucerin Hyaluron-Filler + Longevity Siero Epigenetico, 30 ml",
+   "misura": {
+    "valore": 30.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "tempo"
+   ],
+   "lavoro": [
+    "tempo"
+   ],
+   "reattiva": 0,
+   "inci": "Aqua, Alcohol Denat., Butylene Glycol, Glycerin, Ricinus Communis Seed Oil, Octyldodecanol, Dibutyl Adipate, Glyceryl Stearate Citrate, Cetearyl Alcohol, Dihydromyricetin, Sodium Hyaluronate, Glycine Soja Germ Extract, Glycyrrhetinic Acid, Tocopherol, Propylheptyl Caprylate, Caprylic/Capric Triglyceride, Distarch Phosphate, Glyceryl Stearate, Lauroyl Lysine, Succinoglycan, Xanthan Gum, Gellan Gum, Diethylhexyl Syringylidenemalonate, Citric Acid, Trisodium Ethylenediamine Disuccinate, Sodium Hydroxide, Ethylhexylglycerin, Sodium Metabisulfite, Phenoxyethanol, Parfum",
+   "fonte": "https://www.eucerin.it/prodotti/hyaluron-filler-plus-longevity/epigenetic-serum"
+  },
+  "ys-1132449411": {
+   "titolo": "Anua Azelaic Acid 10 Hyaluron Redness Soothing Serum, 30 ml",
+   "misura": {
+    "valore": 30.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "calmare",
+    "imperfezioni",
+    "macchie"
+   ],
+   "lavoro": [
+    "calmare",
+    "imperfezioni"
+   ],
+   "inci": "Water, Azelaic Acid, Propylene Glycol, Sodium Hydroxide, Dipropylene Glycol, 1,2-Hexanediol, Panthenol, Hydroxyethylcellulose, Betaine Salicylate, Glycerin, Biosaccharide Gum-1, Ethylhexylglycerin, Allantoin, Dipotassium Glycyrrhizate, Melia Azadirachta Leaf Extract, Camellia Sinensis Leaf Water, Sodium Hyaluronate, Melia Azadirachta Flower Extract, Niacinamide, Aloe Barbadensis Leaf Juice, Beta-Glucan, Centella Asiatica Extract, Centella Asiatica Leaf Extract, Centella Asiatica Root Extract, Madecassoside, Asiaticoside, Asiatic Acid, Madecassic Acid, Squalane, Zinc PCA, Butylene Glycol, Pentylene Glycol, Caprylyl/Capryl Glucoside, Hydrogenated Lecithin, Ceramide NP",
+   "fonte": "https://anua.com/products/azelaic-acid-10-hyaluron-redness-soothing-serum"
+  },
+  "ys-1128134340": {
+   "titolo": "Aestura Atobarrier 365 Cream, 80 ml",
+   "misura": {
+    "valore": 80.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "barriera",
+    "idratazione"
+   ],
+   "lavoro": [
+    "barriera",
+    "idratazione"
+   ],
+   "inci": "WATER / AQUA / EAU, BUTYLENE GLYCOL, GLYCERIN, BUTYLENE GLYCOL DICAPRYLATE/ DICAPRATE, CETYL ETHYLHEXANOATE, SQUALANE, PENTAERYTHRITYL TETRAISOSTEARATE, DICAPRYLYL CARBONATE, BEHENYL ALCOHOL, DIMETHICONE, HYDROXYPROPYL BISPALMITAMIDE MEA, STEARIC ACID, BETAINE, MANNITOL, C14-22 ALCOHOLS, PALMITIC ACID, HYDROXYPROPYL BISLAURAMIDE MEA, ARACHIDYL ALCOHOL, CHOLESTEROL, POLYACRYLATE-13, C12-20 ALKYL GLUCOSIDE, ALLANTOIN, ARACHIDYL GLUCOSIDE, NIACINAMIDE, CERAMIDE NP, GLYCERYL CAPRYLATE, ETHYLHEXYLGLYCERIN, HYDROGENATED POLYISOBUTENE, CARBOMER, TROMETHAMINE, DIMETHICONOL, POLYGLYCERYL-10 LAURATE, HYDROGENATED LECITHIN, ETHYLHEXYL PALMITATE, ACRYLATES / AMMONIUM METHACRYLATE COPOLYMER, SORBITAN ISOSTEARATE, SILICA, PHYTOSPHINGOSINE, SPHINGOLIPIDS, ARACHIDIC ACID, TOCOPHEROL, OLEIC ACID",
+   "fonte": "https://int.aestura.com/products/atobarrier365-cream"
+  },
+  "lk-431738": {
+   "titolo": "Allies of Skin Molecular Barrier Recovery Cream Balm, 48 ml",
+   "bisogni": [
+    "barriera",
+    "calmare"
+   ],
+   "lavoro": [
+    "barriera",
+    "calmare"
+   ]
+  },
+  "lk-902070": {
+   "titolo": "Bioderma Photoderm Ultra Fluid AR+ SPF 50+, fluido solare antirossore, 40 ml",
+   "bisogni": [
+    "calmare"
+   ],
+   "lavoro": [
+    "calmare"
+   ],
+   "inci": "Aqua/Water/Eau, C12-15 Alkyl Benzoate, Silica, Glycerin, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Ethylhexyl Methoxycrylene, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Diisopropyl Sebacate, Lauroyl Lysine, Propanediol, Dicaprylyl Carbonate, 1,2-Hexanediol, Polysorbate 60, Cetyl Phosphate, Maltooligosyl Glucosides, Glycyrrhetinic Acid, Arginine, Hydrogenated Starch Hydrolysate, 1-Methylhydantoin-2-Imide, Hydroxyacetophenone, Citric Acid, Ectoin, Mannitol, Sodium Phytate, Xanthan Gum, Xylitol, Rhamnose, O-Cymen-5-Ol, Sodium Hyaluronate, Tocopherol",
+   "fonte": "descrizione del negozio, stesso codice a barre (Liki24 753229)"
+  },
+  "lk-412239": {
+   "titolo": "Bioderma Cicabio Crème+ SPF 50+, crema lenitiva riparatrice, 40 ml",
+   "bisogni": [
+    "barriera",
+    "calmare"
+   ],
+   "lavoro": [
+    "barriera",
+    "calmare"
+   ],
+   "inci": "aqua/water/eau, diethylhexyl butamido triazone, dicaprylyl carbonate, diisopropyl sebacate, propanediol, butyl methoxydibenzoylmethane, corn starch modified, bis-ethylhexyloxyphenol methoxyphenyl triazine, polyglyceryl-6 stearate, diethylamino hydroxybenzoyl hexyl benzoate, dibutyl adipate, ethylhexyl triazone, butylene glycol, pentylene glycol, xylose, C20-22 alkyl phosphate, C20-22 alcohols, microcrystalline cellulose, glyceryl caprylate, squalane, polyglyceryl-6 behenate, sodium polyglutamate, polyacrylate crosspolymer-6, sodium citrate, xanthan gum, dipalmitoyl hydroxyproline, sodium hyaluronate, o-cymen-5-ol, mannitol, rhamnose, xylitol, sodium hydroxide, acetyl dipeptide-1 cetyl ester, glabridin, tocopherol, fructo-oligosaccharides, propylheptyl caprylate",
+   "fonte": "https://www.vidal.fr/parapharmacie/bioderma-cicabio-creme-spf-50-creme-effet-pansement-250034.html"
+  },
+  "tf-989332907": {
+   "titolo": "Avène Solare Fluido Anti-imperfezioni SPF 50+, 40 ml",
+   "bisogni": [
+    "imperfezioni"
+   ],
+   "lavoro": [
+    "imperfezioni"
+   ],
+   "inci": "Avène thermal spring water (Avène aqua), C12-15 alkyl benzoate, dicaprylyl carbonate, diethylamino hydroxybenzoyl hexyl benzoate, water (aqua), diisopropyl adipate, ethylhexyl triazone, Oryza sativa (rice) starch ( Oryza sativa starch), phenylene bis-diphenyltriazine, bis-ethylhexyloxyphenol methoxyphenyl triazine, potassium cetyl phosphate, C9-12 alkane, lauryl glucoside, polyglyceryl-2 dipolyhydroxystearate, glycerin, tapioca starch, trimethylpentanediol/adipic acid/glycerin crosspolymer, benzoic acid, caprylic/capric triglyceride, caprylyl glycol, citric acid, coco-caprylate/caprate, glyceryl laurate, Helianthus annuus (sunflower) seed oil ( Helianthus annuus seed oil), Lens esculenta (lentil) seed extract ( Lens esculenta seed extract), pentylene glycol, PPG-1-PEG-9 lauryl glycol ether, RED 33 (CI 17200), sodium benzoate, sodium phytate, tocopherol, tocopheryl glucoside, xanthan gum, zinc gluconate",
+   "fonte": "https://www.vidal.fr/parapharmacie/avene-fluide-expert-anti-imperfection-spf50-257478.html"
+  },
+  "bc-3337875847292": {
+   "titolo": "La Roche-Posay Anthelios UVMune 400 Oil Control Fluid SPF 50+, fluido solare opacizzante, 50 ml",
+   "bisogni": [
+    "imperfezioni",
+    "pori"
+   ],
+   "lavoro": [
+    "imperfezioni",
+    "pori"
+   ],
+   "reattiva": 0,
+   "inci": "Aqua/Water, Alcohol Denat., Triethyl Citrate, Diisopropyl Sebacate, Silica, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Salicylate, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Glycerin, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, C12-15 Alkyl Benzoate, Sodium Citrate, Methoxypropylamino Cyclohexenylidene Ethoxyethylcyanoacetate, Perlite, Tocopherol, Caprylic/Capric Triglyceride, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Bixa Orellana Seed Extract, Caprylyl Glycol, Citric Acid, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Drometrizole Trisiloxane, Hydroxyacetophenone, Hydroxyethylcellulose, Maltodextrin, Pentylene Glycol, Silica Silylate, Terephthalylidene Dicamphor Sulfonic Acid, Triethanolamine, Trisodium Ethylenediamine Disuccinate, Zinc PCA, Parfum/Fragrance",
+   "fonte": "descrizione del negozio, stesso codice a barre (Liki24 230623) e Farmaself 985000645",
+   "tipo_indirizzo": "fluido-solare"
+  },
+  "lk-14648": {
+   "titolo": "La Roche-Posay Anthelios UVMune 400 Fluido Invisibile SPF 50+ senza profumo, 50 ml",
+   "bisogni": [
+    "macchie"
+   ],
+   "lavoro": [
+    "macchie"
+   ],
+   "reattiva": 0,
+   "inci": "Aqua/water/eau, alcohol denat., triethyl citrate, diisopropyl sebacate, silica, ethylhexyl salicylate, bis-ethylhexyloxyphenol methoxyphenyl triazine, ethylhexyl triazone, butyl methoxydibenzoylmethane, glycerin, propanediol, C12-22 alkyl acrylate/hydroxyethylacrylate copolymer, methoxypropylamino cyclohexenylidene ethoxyethylcyanoacetate, perlite, tocopherol, caprylic/capric triglyceride, acrylates/C10-30 alkyl acrylate crosspolymer, caprylyl glycol, diethylamino hydroxybenzoyl hexyl benzoate, drometrizole trisiloxane, hydroxyethylcellulose, terephthalylidene dicamphor sulfonic acid, triethanolamine, trisodium ethylenediamine disuccinate",
+   "fonte": "https://www.vidal.fr/parapharmacie/anthelios-uvmune-400-la-roche-posay-spf-50-fluide-sans-parfum-232147.html"
+  },
+  "lk-951716": {
+   "marca": "A-Derma",
+   "titolo": "A-Derma Exomega gel detergente lenitivo per il viso, 200 ml",
+   "gemello": "lk-704024",
+   "fonte": "il negozio la dà a SkinCeuticals; nella descrizione il produttore è A-Derma, stesso INCI e stessa foto di lk-704024"
+  },
+  "lk-494018": {
+   "gemello": "tf-990559864",
+   "fonte": "il Siero Epigenetico prima di «+ Longevity»: stesso elenco di ingredienti su eucerin.it"
+  },
+  "lk-494195": {
+   "gemello": "tf-990559864",
+   "fonte": "il Siero Epigenetico prima di «+ Longevity»: stesso elenco di ingredienti su eucerin.it"
+  },
+  "lk-719204": {
+   "gemello": "tf-990559864",
+   "fonte": "il Siero Epigenetico prima di «+ Longevity»: stesso elenco di ingredienti su eucerin.it"
+  },
+  "lk-411315": {
+   "gemello": "tf-990559864",
+   "fonte": "il Siero Epigenetico prima di «+ Longevity»: stesso elenco di ingredienti su eucerin.it"
+  },
+  "sv-50525": {
+   "titolo": "SkinCeuticals Phyto Corrective Gel 30ml",
+   "fonte": "stesso flacone da 30 ml di lk-509342, foto e misura"
+  },
+  "fs-912321080": {
+   "titolo": "SkinCeuticals Phyto Corrective Gel 30ml",
+   "fonte": "stesso flacone da 30 ml di lk-509342, foto, misura e INCI"
+  },
+  "tf-951316482": {
+   "titolo": "Bioderma Photoderm Ultra Fluid AR+ SPF 50+, fluido solare antirossore, 40 ml"
+  },
+  "sv-95208": {
+   "titolo": "SkinCeuticals P-TIOX Siero Antirughe ai Peptidi, 30 ml"
+  },
+  "sv-31136": {
+   "titolo": "Aestura Atobarrier 365 Cream, 80 ml"
+  },
+  "lk-509783": {
+   "titolo": "Medik8 Total Moisture Daily Facial Cream, 50 ml",
+   "misura": {
+    "valore": 50.0,
+    "unita": "ml"
+   },
+   "bisogni": [
+    "idratazione",
+    "barriera"
+   ],
+   "lavoro": [
+    "idratazione",
+    "barriera"
+   ],
+   "vegano": true,
+   "inci": "Aqua (Water), Glycerin, Dimethicone, Squalane, Caprylic/Capric Triglyceride, Bis-Peg-18 Methyl Ether Dimethyl Silane, Pentaerythrityl Tetraethylhexanoate, Propanediol, Arachidyl Alcohol, Cetearyl Alcohol, Inulin, Behenyl Alcohol, Phenoxyethanol, Arachidyl Glucoside, Tocopheryl Acetate, Caprylyl Glycol, Linoleic Acid, Saccharomyces Ferment Filtrate, Glyceryl Glucoside, Sodium Hyaluronate, Acetyl Heptapeptide-4, Linolenic Acid, Cetearyl Glucoside, Sodium Polyacryloyldimethyl Taurate, Diglycerin, Ceramide NP, Sodium PCA, Urea, Carbomer, Disodium EDTA, Hydrogenated Polydecene, Ethylhexylglycerin, Xanthan Gum, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Sodium Hydroxide, Lactic Acid, Lysine, PCA, Sorbitol, Butylene Glycol, 1,2-Hexanediol, Trideceth-10, Tocopherol, Hydrolyzed Wheat Protein, Allantoin, Oryza Sativa Lees Extract",
+   "fonte": "https://www.medik8.com/products/total-moisture-daily-facial-cream"
+  },
+  "lk-465152": {
+   "titolo": "SkinCeuticals P-TIOX Siero Antirughe ai Peptidi, 30 ml"
+  },
+  "lk-637633": {
+   "gemello": "lk-146965"
+  },
+  "lk-625286": {
+   "gemello": "lk-146966"
   }
  }
 }

@@ -1,0 +1,41 @@
+/* IL RIQUADRO DELL'INVITO (26/12/2026, RiquadroInvitoVista.tsx): i colori e i caratteri del sito, l'acquerello della card. */
+.ri{position:fixed;z-index:900;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:430px;margin-inline:auto;padding:16px 16px 14px;overflow:hidden;isolation:isolate;background:var(--latte);color:var(--cacao);border:1px solid rgba(46,28,21,.13);border-radius:24px;box-shadow:0 1px 2px rgba(46,28,21,.08),0 22px 48px -14px rgba(46,28,21,.42)}
+.ri *{box-sizing:border-box}
+.ri p{margin:0;max-width:none}
+/* la macchia esce dai bordi: il foglio è un pezzo di carta più grande */
+.ri-macchia{position:absolute;z-index:-1;left:-84px;top:-58px;width:330px;height:231px;background:url(/immagini/invito/macchia.webp) 0 0/100% 100% no-repeat;mix-blend-mode:multiply;pointer-events:none}
+.ri-capo{display:flex;align-items:center;gap:14px}
+.ri-fig{flex:none;position:relative;width:84px;height:84px;margin-left:-2px}
+.ri-fig i{position:absolute;inset:0;background:0 0/100% 100% no-repeat;mix-blend-mode:multiply}
+.ri-social .ri-fig i{background-image:url(/immagini/card/chi-siamo.webp)}
+.ri-social .ri-fig i:first-child{clip-path:inset(0 51.5% 0 0);transform:translateX(1.5px)}
+.ri-social .ri-fig i:last-child{clip-path:inset(0 0 0 48.5%);transform:translateX(-1.5px)}
+.ri-test .ri-fig i{inset:-6px;background-image:url(/immagini/card/glossario.webp)}
+.ri-dice{flex:1;min-width:0}
+.ri .ri-t{padding-right:30px;font-family:var(--font-titolo);font-weight:600;font-size:clamp(21px,6vw,25px);line-height:1.07;letter-spacing:-.022em;text-wrap:balance}
+.ri .ri-p{margin-top:6px;font-size:14.5px;line-height:1.38;color:#5a4a42;text-wrap:pretty}
+.ri-tasti{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.ri .ri-tasto{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 8px;border:1px solid var(--cacao);border-radius:999px;background:var(--cacao);color:var(--latte);font-size:15.5px;font-weight:600;line-height:1.1;text-align:center;text-decoration:none;transition:background-color .2s}
+.ri .ri-tasto+.ri-tasto{background:color-mix(in srgb,#fff 62%,transparent);color:var(--cacao);border-color:rgba(46,28,21,.3)}
+.ri-tasto svg{flex:none}
+.ri .ri-terza{display:flex;align-items:center;justify-content:center;min-height:44px;margin:4px 0 -8px;font-size:14.5px;color:#5a4a42;text-decoration:none}
+.ri-terza span{color:var(--terra);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.ri-x{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:var(--cacao);cursor:pointer}
+.ri :is(a,button):focus-visible{outline:2.5px solid var(--f4);outline-offset:2px}
+.ri-voce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (hover:hover){.ri .ri-tasto:hover{background:var(--f6)}.ri .ri-tasto+.ri-tasto:hover{background:#fff}.ri-x:hover{background:rgba(46,28,21,.07)}}
+@media (max-width:359px){.ri{padding:13px 13px 11px;left:8px;right:8px}.ri-capo{gap:10px}.ri-fig{width:62px;height:62px}.ri .ri-p{font-size:13.8px;line-height:1.34}.ri-tasti{margin-top:11px;gap:6px}.ri .ri-tasto{font-size:14px;min-height:46px;padding:0 4px;gap:6px}.ri .ri-terza{font-size:13.5px}}
+@media (min-width:700px){.ri{left:auto;right:24px;bottom:24px;width:420px;padding:20px 20px 16px}.ri-fig{width:96px;height:96px}.ri .ri-t{font-size:26px}.ri .ri-p{font-size:15px}}
+/* schermi bassi: resta la riga grande coi tasti, se no il riquadro passa il terzo dello schermo */
+@media (max-height:600px){.ri .ri-p{display:none}.ri-fig{width:56px;height:56px}}
+@media print{.ri{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  .ri{animation:ri-posa .28s ease-out both}
+  .ri-social .ri-fig i:first-child{animation:ri-luna-a 1s .15s cubic-bezier(.3,.1,.2,1) both}
+  .ri-social .ri-fig i:last-child{animation:ri-luna-b 1s .15s cubic-bezier(.3,.1,.2,1) both}
+  .ri-test .ri-fig i{animation:ri-ricorda 1.5s .25s ease-in-out both}
+  @keyframes ri-posa{from{opacity:0}}
+  @keyframes ri-luna-a{from{transform:translate(-15px,-7px)}}
+  @keyframes ri-luna-b{from{transform:translate(17px,9px)}}
+  @keyframes ri-ricorda{from{filter:grayscale(1) opacity(.28)}}
+}

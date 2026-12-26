@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BIOTIPI } from '@/lib/dati';
@@ -16,9 +17,10 @@ export const metadata: Metadata = {
 export default function Integratori() {
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
-      <header className="pila" style={{ ['--gap' as string]: '12px', maxWidth: 760 }}>
+      <header className="con-dipinto">
         <span className="etichetta">Dall&apos;interno</span>
         <h1 className="sopratitolo" style={{ fontSize: 'clamp(32px, 5.4vw, 54px)' }}>Integratori per bisogno</h1>
+        <Dipinto nome="integratori" />
         <p className="intro">
           Si parte da quello che ti serve. Per ogni bisogno trovi le sostanze che hanno un&apos;indicazione autorizzata
           in UE, quelle che non ce l&apos;hanno, e gli integratori che le contengono. Un integratore aiuta se qualcosa
@@ -34,7 +36,7 @@ export default function Integratori() {
             <Link key={b.chiave} href={`/biotipi/${b.biotipo}`} className="carta pila bisogno-carta" style={{ ['--gap' as string]: '8px' }}>
               <span className="titolo-3">{b.domanda}</span>
               {bio && <span className="piccolo">{bio.motto}</span>}
-              <span className="piccolo bisogno-attivi">{b.autorizzati.map((a) => a.nome.replace(/ \(.*\)/, '')).join(' · ')}</span>
+              <span className="piccolo bisogno-attivi">{[...new Set(b.autorizzati.map((a) => a.nome.replace(/ \(.*\)/, '')))].join(' · ')}</span>
               <span className="piccolo"><b>{quanti}</b> {quanti === 1 ? 'integratore' : 'integratori'} →</span>
             </Link>
           );

@@ -51,3 +51,13 @@
 /* 6 · scritte: occhielli e marche come si scrivono, senza maiuscole distanziate */
 .r-scritte :is(.etichetta, .marca, .cozy-marca, .passo-filtri, .campo-filtro > span:not(.vh), .gruppo-filtro > span, .nt-etichetta, .rv-meta, .test-esce b, .gi-quando, .gi-numeri dt, .pesato b, .meglio b, .giro-etichetta, .giro-quale, .prc-etichetta) { text-transform: none; letter-spacing: 0; font-size: 14px; font-weight: 600; }
 .r-scritte .cozy .cozy-marca { font-size: clamp(13px, 4.2cqi, 14.5px); }
+
+/* 7 · GLI ACQUERELLI (26/12/2026): accanto alla riga di apertura, a destra. Sul computer salgono di fianco al titolo.
+   Il bordo della macchia è già sfumato nell'immagine: niente riquadri, niente ombre. */
+.con-dipinto { display: flow-root; }
+.con-dipinto > * + *:not(.dipinto) { margin-top: 12px; }
+.con-dipinto > .intro { max-width: 62ch; }
+.dipinto { float: right; height: auto; width: clamp(116px, 13vw + 62px, 260px); margin: 6px -6px 4px clamp(10px, 3vw, 48px); }
+@media (max-width: 359px) { .dipinto { width: 96px; } }
+/* i titoli lunghi (.lungo) arrivano fin là: il dipinto resta sotto di loro */
+@media (min-width: 1240px) { .con-dipinto:not(.lungo) > .dipinto { margin-top: -84px; } }

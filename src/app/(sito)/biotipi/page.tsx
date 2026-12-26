@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BIOTIPI, NOMI_AREA, type Area, fotoDi } from '@/lib/dati';
@@ -19,9 +20,10 @@ const INTRO: Record<Area, string> = {
 export default function BiotipiPage() {
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(36px, 6vw, 64px)' }}>
-      <header className="pila" style={{ ['--gap' as string]: '12px' }}>
+      <header className="con-dipinto lungo">
         <span className="etichetta">Ogni pelle ha le sue regole</span>
         <h1 className="sopratitolo">Tipi di pelle e di cuoio capelluto</h1>
+        <Dipinto nome="biotipi" />
         <p className="intro">Come si riconosce ogni tipo, cosa cercare in un prodotto e cosa evitare. Nel metodo di Skinmatch li chiamiamo biotipi. Non sai qual è il tuo? <Link href="/test" className="link">Fai il test</Link>: sono domande su quello che vedi allo specchio.</p>
       </header>
       {(['pelle', 'cute', 'integrazione'] as Area[]).map((area) => {

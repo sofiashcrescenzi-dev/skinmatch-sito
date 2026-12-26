@@ -1,3 +1,4 @@
+import Dipinto from '@/components/Dipinto';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { NOZIONI, NOMI_AREA, domandaPerId, type Area } from '@/lib/dati';
@@ -19,9 +20,10 @@ export default function LoSapeviChe() {
   const areaDi = (dopo: string) => (domandaPerId(dopo)?.area || 'pelle') as Area | 'comune';
   return (
     <main className="contenitore sezione pila" style={{ ['--gap' as string]: 'clamp(32px, 5vw, 56px)' }}>
-      <header className="pila" style={{ ['--gap' as string]: '12px' }}>
+      <header className="con-dipinto">
         <span className="etichetta">La Rivista</span>
         <h1 className="sopratitolo">Lo sapevi che…</h1>
+        <Dipinto nome="sapevi" />
         <p className="intro">Curiosità e storie su pelle, capelli e integratori: le stesse che trovi tra una domanda e l&apos;altra del <Link className="link" href="/test">test</Link>. Ognuna ha la sua fonte.</p>
         <SchedeRivista qui="nozioni" />
       </header>

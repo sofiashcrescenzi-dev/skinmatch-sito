@@ -677,6 +677,10 @@
 "id": "ys-1137782123",
 "primo": "2026-12-04"
 },
+"contorno-occhi-concentrated-ginseng-rejuvenating": {
+"id": "ys-1132002347",
+"primo": "2026-12-26"
+},
 "contorno-occhi-contorno": {
 "id": "cn-41955100524709",
 "primo": "2026-12-04"
@@ -969,6 +973,10 @@
 "id": "lk-901166",
 "primo": "2026-12-04"
 },
+"crema-1025-dokdo-ceramidi": {
+"id": "ys-1074113215",
+"primo": "2026-12-26"
+},
 "crema-24": {
 "id": "lk-886331",
 "primo": "2026-12-04"
@@ -1129,6 +1137,10 @@
 "id": "lk-908646",
 "primo": "2026-12-13"
 },
+"crema-atobarrier-365-niacinamide": {
+"id": "ys-1128134340",
+"primo": "2026-12-26"
+},
 "crema-bain-hydra-glaze": {
 "id": "sb-40561_48142",
 "primo": "2026-12-04"
@@ -1136,6 +1148,10 @@
 "crema-balanceful-cica-equilibrante-grasse": {
 "id": "fm-66930",
 "primo": "2026-12-04"
+},
+"crema-balancium-comfort-ceramide": {
+"id": "ys-1071622271",
+"primo": "2026-12-26"
 },
 "crema-bariederm-cica-daily": {
 "id": "lk-157496",
@@ -1512,6 +1528,10 @@
 "crema-essential-firming-ex": {
 "id": "sv-89819",
 "primo": "2026-12-04"
+},
+"crema-essential-firming-ex-cream": {
+"id": "ys-1135549077",
+"primo": "2026-12-26"
 },
 "crema-estrema-leggera": {
 "id": "sv-33610",
@@ -1893,6 +1913,10 @@
 "id": "lk-759636",
 "primo": "2026-12-04"
 },
+"crema-molecular-barrier-recovery-balm": {
+"id": "lk-431738",
+"primo": "2026-12-26"
+},
 "crema-multi-correxion": {
 "id": "lk-889204",
 "primo": "2026-12-04"
@@ -2269,6 +2293,10 @@
 "id": "lk-893095",
 "primo": "2026-12-04"
 },
+"crema-sensidiane-secca": {
+"id": "lk-659376",
+"primo": "2026-12-26"
+},
 "crema-seoul-1988-retinal-liposome-cream": {
 "id": "sv-32682",
 "primo": "2026-12-20"
@@ -2400,6 +2428,10 @@
 "crema-solare-ceramidi-normale": {
 "id": "lk-334061",
 "primo": "2026-12-04"
+},
+"crema-solare-cicabio": {
+"id": "lk-412239",
+"primo": "2026-12-26"
 },
 "crema-solare-clean-tea-tree-liposome": {
 "id": "sv-106243",
@@ -4169,6 +4201,10 @@
 "id": "ib-GM_215149",
 "primo": "2026-12-04"
 },
+"essenza-advanced-snail-96-mucin": {
+"id": "ys-1052684694",
+"primo": "2026-12-26"
+},
 "essenza-aha-bha-pha-centella": {
 "id": "lk-756639",
 "primo": "2026-12-20"
@@ -4389,6 +4425,18 @@
 "id": "lk-211181",
 "primo": "2026-12-04"
 },
+"fluido-solare-anthelios-uvmune-400": {
+"id": "lk-14648",
+"primo": "2026-12-26"
+},
+"fluido-solare-anthelios-uvmune-400-oil-control": {
+"id": "bc-3337875847292",
+"primo": "2026-12-26"
+},
+"fluido-solare-anti-imperfezioni": {
+"id": "tf-989332907",
+"primo": "2026-12-26"
+},
 "fluido-solare-azelac-ru": {
 "id": "lk-188976",
 "primo": "2026-12-04"
@@ -4432,6 +4480,10 @@
 "fluido-solare-opacizzante": {
 "id": "sn-190029616",
 "primo": "2026-12-04"
+},
+"fluido-solare-photoderm-ultra-ar": {
+"id": "lk-902070",
+"primo": "2026-12-26"
 },
 "fluido-solare-protection-antimacchia": {
 "id": "lk-456298",
@@ -7693,6 +7745,10 @@
 "id": "lk-771878",
 "primo": "2026-12-04"
 },
+"siero-azelaic-acid-10-hyaluron": {
+"id": "ys-1132449411",
+"primo": "2026-12-26"
+},
 "siero-b-bomb": {
 "id": "lk-194371",
 "primo": "2026-12-26"
@@ -8109,6 +8165,10 @@
 "id": "ys-1137974962",
 "primo": "2026-12-04"
 },
+"siero-first-care-activating-vi": {
+"id": "ys-1123098036",
+"primo": "2026-12-26"
+},
 "siero-first-care-activating-vi-5ea": {
 "id": "sv-74301",
 "primo": "2026-12-04"
@@ -8216,6 +8276,10 @@
 "siero-hyaluboost-endocare": {
 "id": "lk-512916",
 "primo": "2026-12-04"
+},
+"siero-hyaluron-filler-longevity-epigenetico": {
+"id": "tf-990559864",
+"primo": "2026-12-26"
 },
 "siero-hyaluronic-acid-b5": {
 "id": "ys-1130931816",
@@ -8584,6 +8648,10 @@
 "siero-originals-proteos-hydra-plus": {
 "id": "lk-317693",
 "primo": "2026-12-04"
+},
+"siero-p-tiox": {
+"id": "tf-988803464",
+"primo": "2026-12-26"
 },
 "siero-pdnr-pink-collagen-bubble": {
 "id": "lk-913507",
