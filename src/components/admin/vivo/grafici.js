@@ -5,14 +5,14 @@ import { Segno } from './icone.js';
 
 const px = (x) => x.toFixed(1);
 /** si legge col dito, col mouse e con le frecce. quanti: numero di punti; x(j): dove sta il punto; mostra(j): scrive e dice; via(): toglie */
-function leggibile(box, carta, { quanti, x, mostra, via }) {
+export function leggibile(box, carta, { quanti, x, mostra, via }) {
   let j = -1; const ascolta = el('p', { class: 'vv-voce', 'aria-live': 'polite' }), va = (n, parla) => { j = Math.max(0, Math.min(quanti - 1, n)); const t = mostra(j); if (parla) ascolta.textContent = t; }, basta = () => { j = -1; via(); };
   const da = (e) => { const r = carta.getBoundingClientRect(), p = e.clientX - r.left; let m = 0; for (let n = 1; n < quanti; n++) if (Math.abs(x(n) - p) < Math.abs(x(m) - p)) m = n; va(m); };
   carta.addEventListener('pointerdown', da); carta.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) da(e); }); carta.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') basta(); });
   box.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); va(j < 0 ? (d > 0 ? 0 : quanti - 1) : j + d, true); } else if (e.key === 'Escape') basta(); });
   box.addEventListener('blur', basta); box.append(ascolta);
 }
-function posaDice(dice, x, W, righe) { dice.replaceChildren(...righe); dice.hidden = false; const L = dice.offsetWidth; dice.style.left = `${Math.max(0, Math.min(W - L, x - L / 2))}px`; }
+export function posaDice(dice, x, W, righe) { dice.replaceChildren(...righe); dice.hidden = false; const L = dice.offsetWidth; dice.style.left = `${Math.max(0, Math.min(W - L, x - L / 2))}px`; }
 
 
 /** ora e prima: [{ g, v }], un punto per giorno. Oltre i 92 giorni si va a settimane, oltre l'anno e mezzo a mesi: in un telefono non si distinguono */

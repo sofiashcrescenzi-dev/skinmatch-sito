@@ -1,5 +1,5 @@
-import Traffico from '@/components/admin/Traffico';
+import VistaIa from '@/components/admin/VistaIa';
 
 export default function AdminIa() {
-  return <Traffico vista="ia" />;
+  return <VistaIa />;
 }

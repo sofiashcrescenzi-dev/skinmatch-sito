@@ -1,5 +1,5 @@
-import Traffico from '@/components/admin/Traffico';
+import VistaTraffico from '@/components/admin/VistaTraffico';
 
 export default function AdminRicerca() {
-  return <Traffico vista="ricerca" />;
+  return <VistaTraffico />;
 }
