@@ -65,27 +65,36 @@
 .r-materia .campione:active .cn { filter: brightness(.94); }
 
 /* ---- le quattro carte dei test: lastre di vetro con dentro l'acquerello, piu' sature e con l'ombra negli angoli ---- */
-.r-materia .tv-carta { --tinta: #fadcc6; --v-a: .22; position: relative; isolation: isolate; border-radius: clamp(26px, 3vw, 34px); overflow: clip;
+.ct-lastra { display: none; }
+.r-materia :is(.tv-carta, .ct-lastra) { --tinta: #fadcc6; --v-a: .22; position: relative; isolation: isolate; border-radius: clamp(26px, 3vw, 34px); overflow: clip;
   background: var(--tinta) url(/materia/acqua.webp) 50% 50% / cover; background-blend-mode: multiply;
   box-shadow: 0 24px 40px -26px rgba(74, 44, 31, .55), 0 4px 10px -4px rgba(74, 44, 31, .16); }
-.r-materia .tv-cute { --tinta: #f3c4a0; --v-a: .26; }
-.r-materia .tv-integrazione { --tinta: #e2a77d; --v-a: .32; }
-.r-materia .tv-completo { --tinta: #8f5232; --v-a: 0; --v-angoli: radial-gradient(46% 46% at 0 0, rgba(46, 20, 8, .34), transparent 72%), radial-gradient(46% 46% at 100% 0, rgba(46, 20, 8, .34), transparent 72%), radial-gradient(52% 50% at 0 100%, rgba(46, 20, 8, .46), transparent 72%), radial-gradient(52% 50% at 100% 100%, rgba(46, 20, 8, .46), transparent 72%); }
-.r-materia .tv-carta::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+.r-materia :is(.tv-cute, .ct-cute .ct-lastra) { --tinta: #f3c4a0; --v-a: .26; }
+.r-materia :is(.tv-integrazione, .ct-integrazione .ct-lastra) { --tinta: #e2a77d; --v-a: .32; }
+.r-materia :is(.tv-completo, .ct-completo .ct-lastra) { --tinta: #8f5232; --v-a: 0; --v-angoli: radial-gradient(46% 46% at 0 0, rgba(46, 20, 8, .34), transparent 72%), radial-gradient(46% 46% at 100% 0, rgba(46, 20, 8, .34), transparent 72%), radial-gradient(52% 50% at 0 100%, rgba(46, 20, 8, .46), transparent 72%), radial-gradient(52% 50% at 100% 100%, rgba(46, 20, 8, .46), transparent 72%); }
+.r-materia :is(.tv-carta, .ct-lastra)::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: radial-gradient(58% 40% at 12% 0, rgba(255, 249, 242, var(--v-l, .55)), transparent 74%), var(--v-angoli), linear-gradient(118deg, transparent 58%, rgba(255, 250, 244, var(--v-s, .22)) 66%, transparent 76%);
   box-shadow: inset 0 1.5px 0 rgba(255, 253, 249, .95), inset 0 0 0 1px rgba(255, 246, 236, .55), inset 0 0 22px 2px rgba(255, 244, 232, .34), inset 0 -16px 22px -16px rgba(255, 240, 224, .72); }
-.r-materia .tv-completo::before { --v-l: .20; --v-s: .07; box-shadow: inset 0 1.5px 0 rgba(255, 240, 226, .62), inset 0 0 0 1px rgba(255, 236, 218, .22), inset 0 0 26px 2px rgba(255, 226, 202, .10), inset 0 -18px 26px -18px rgba(235, 195, 166, .60); }
+.r-materia :is(.tv-completo, .ct-completo .ct-lastra)::before { --v-l: .20; --v-s: .07; box-shadow: inset 0 1.5px 0 rgba(255, 240, 226, .62), inset 0 0 0 1px rgba(255, 236, 218, .22), inset 0 0 26px 2px rgba(255, 226, 202, .10), inset 0 -18px 26px -18px rgba(235, 195, 166, .60); }
 /* le mezzelune: carta con la persona dipinta a sinistra, il pigmento a destra */
 .r-materia .tv-lune > span { border-radius: 0; background: 0 0 / 100% 100% no-repeat; }
 .r-materia .tv-segno img { display: none; }
-.r-materia .tv-completo .tv-a { background-image: url(/materia/t-completo-a.webp); }
-.r-materia .tv-completo .tv-b { background-image: url(/materia/t-completo-b.webp); }
-.r-materia .tv-viso .tv-a { background-image: url(/materia/t-viso.webp); }
-.r-materia .tv-cute .tv-a { background-image: url(/materia/t-cute.webp); }
-.r-materia .tv-integrazione .tv-a { background-image: url(/materia/t-capsula.webp); }
-.r-materia .tv-viso .tv-b { background-image: url(/materia/t-lato-v.webp); }
-.r-materia .tv-cute .tv-b { background-image: url(/materia/t-lato-vi.webp); }
-.r-materia .tv-integrazione .tv-b { background-image: url(/materia/t-lato-cacao.webp); }
+.r-materia :is(.tv-completo .tv-a, .ct-completo .ct-lune i:nth-child(1)) { background-image: url(/materia/t-completo-a.webp); }
+.r-materia :is(.tv-completo .tv-b, .ct-completo .ct-lune i:nth-child(2)) { background-image: url(/materia/t-completo-b.webp); }
+.r-materia :is(.tv-viso .tv-a, .ct-viso .ct-lune i:nth-child(1)) { background-image: url(/materia/t-viso.webp); }
+.r-materia :is(.tv-cute .tv-a, .ct-cute .ct-lune i:nth-child(1)) { background-image: url(/materia/t-cute.webp); }
+.r-materia :is(.tv-integrazione .tv-a, .ct-integrazione .ct-lune i:nth-child(1)) { background-image: url(/materia/t-capsula.webp); }
+.r-materia :is(.tv-viso .tv-b, .ct-viso .ct-lune i:nth-child(2)) { background-image: url(/materia/t-lato-v.webp); }
+.r-materia :is(.tv-cute .tv-b, .ct-cute .ct-lune i:nth-child(2)) { background-image: url(/materia/t-lato-vi.webp); }
+.r-materia :is(.tv-integrazione .tv-b, .ct-integrazione .ct-lune i:nth-child(2)) { background-image: url(/materia/t-lato-cacao.webp); }
+
+/* le stesse quattro carte nella pagina /test: la lastra sta al posto della foto, il testo resta sul foglio */
+.r-materia .ct .foto { display: none; }
+.r-materia .ct-lastra { display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 0; box-shadow: none; }
+.r-materia .ct-lune { display: grid; grid-template-columns: 1fr 1fr; gap: 3.4%; width: 64%; padding-bottom: 5%; }
+.r-materia .ct-lune i { aspect-ratio: 1 / 2; background: 0 0 / 100% 100% no-repeat; transition: transform .5s var(--curva); }
+.r-materia .ct-lune i:nth-child(2) { transform: translateY(8%); }
+@media (hover: hover) { .r-materia .ct:hover .ct-lune i:nth-child(2) { transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .r-materia :is(.invito, .tv-via, .sm-nav-cta, .bottone) { transition: none; }

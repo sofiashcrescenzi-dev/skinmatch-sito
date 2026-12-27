@@ -139,9 +139,11 @@ export default function TestPage() {
         <h2 className="titolo-3">Cosa vuoi scoprire?</h2>
         <div className="griglia" style={{ ['--min' as string]: '250px' }}>
           {PERCORSI_SCELTA.map((p) => (
-            <button key={p.id} type="button" className="carta-foto con-luna" style={{ textAlign: 'left', font: 'inherit', cursor: 'pointer', padding: 0 }}
+            <button key={p.id} type="button" className={`carta-foto con-luna ct ct-${p.id}`} style={{ textAlign: 'left', font: 'inherit', cursor: 'pointer', padding: 0 }}
               onClick={() => setS({ ...VUOTO, percorso: p.id, inizio: Date.now() })}>
               <Foto nome={p.immagine} sizes="(max-width: 760px) 100vw, 25vw" />
+              {/* con la veste «materia» al posto della foto c'è la lastra con le mezzelune dipinte, come nella home (materia.css) */}
+              <span className="ct-lastra" aria-hidden="true"><span className="ct-lune"><i /><i /></span></span>
               <span className="corpo">
                 <span className="titolo-3 con-icona">{ICONA_PERCORSO[p.id] && <Icona nome={ICONA_PERCORSO[p.id]} size={22} />}{p.nome}</span>
                 <span className="piccolo">{p.descrizione}</span>
