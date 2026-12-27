@@ -23,7 +23,7 @@ export function Segnavia({ moto, canali, dice }) {
 export function Risultati({ moto, posizione, dice }) {
   const pagina = Math.max(1, Math.ceil(Math.round(posizione) / 10)), posto = Math.max(1, Math.min(10, posizione - (pagina - 1) * 10)), Y = (q) => 48 + (q - 1) * 16.5, noi = g({}, r(14, -8, 122, 17, 'd-c', 8.5, { style: '--c:#b8552c' }), lune(25, 0.5, 5, 'd-tenda-2', 'd-luce-2'), r(38, -2.5, 70, 6, 'd-luce', 3));
   const s = sv('svg', { class: 'vv-disegno vv-risultati', viewBox: '0 0 150 226', width: 150, height: 226, role: 'img', 'aria-label': dice }, r(4, 2, 142, 212, 'd-carta-ombra', 12), r(14, 13, 122, 18, 'd-riga', 9), c(126, 22, 4, 'd-t-petrolio'), Array.from({ length: 10 }, (_, j) => [c(20, Y(j + 1), 3.5, 'd-riga'), r(30, Y(j + 1) - 3, [92, 78, 88, 70, 84, 74, 90, 66, 80, 72][j], 6, 'd-riga', 3)]), noi);
-  if (pagina > 1) s.append(r(38, 201, 74, 24, 'd-cacao', 12), t(75, 218, `pagina ${num(pagina)}`, 'd-pagina'));
+  if (pagina > 1) s.append(r(30, 199, 90, 27, 'd-cacao', 13), t(75, 218.5, `pagina ${num(pagina)}`, 'd-pagina'));
   moto.forma(s, 'risultati', [(posto - 1) / 9], ([q]) => noi.setAttribute('transform', `translate(0 ${Y(1 + q * 9).toFixed(1)})`), 900); return s;
 }
 export const Lente = () => quadro(92, 92, 'vv-lente', p('M58 54l8-8 22 24a6 6 0 0 1-9 9z', 'd-legno-2'), c(38, 38, 34, 'd-cacao'), c(38, 38, 27, 'd-vetro-2'), lune(38, 36, 15), p('M20 32a20 20 0 0 1 12-12', 'd-riflesso'));
@@ -56,6 +56,8 @@ export const Luogo = (k) => sv('svg', { class: 'vv-disegno vv-luogo', viewBox: '
 // ── RICERCHE IA: i tre gesti. Un robot legge, un assistente risponde a qualcuno, una persona arriva ──
 const dente = (x, y, q, k) => g({ transform: `translate(${x} ${y}) scale(${q})`, class: k }, p('M-3-13h6l1 4 3 1 4-2 4 4-2 4 1 3 4 1v6l-4 1-1 3 2 4-4 4-4-2-3 1-1 4h-6l-1-4-3-1-4 2-4-4 2-4-1-3-4-1V2l4-1 1-3-2-4 4-4 4 2 3-1z', '', { transform: 'translate(0 -2)' }), c(0, 3, 5, 'd-buco'));
 export const Lettura = () => quadro(120, 120, 'vv-gesto', p('M60 46C46 36 28 36 10 41v56c18-5 36-5 50 6z', 'd-carta-ombra'), p('M60 46c14-10 32-10 50-5v56c-18-5-36-5-50 6z', 'd-nicchia-2'), p('M20 54c10-2 22-1 32 5M20 65c10-2 22-1 32 5M20 76c10-2 22-1 32 5M70 59c8-5 18-6 30-5M70 70c8-5 18-6 30-5', 'd-filo'), dente(44, 24, 1.05, 'd-p-indice'), dente(72, 16, 0.75, 'd-p-addestramento'), p('M60 46v57', 'd-filo'));
+/** un robottino che legge: sta nel riquadro delle letture, il libro con gli ingranaggi sta nella scena */
+export const Robottino = () => quadro(120, 120, 'vv-gesto', p('M60 16v12', 'd-manico-2'), c(60, 13, 5, 'd-p-addestramento'), r(28, 26, 64, 46, 'd-p-indice', 14), r(36, 36, 48, 22, 'd-luce', 11), c(49, 47, 4.6, 'd-cacao'), c(71, 47, 4.6, 'd-cacao'), r(20, 40, 8, 18, 'd-legno', 3), r(92, 40, 8, 18, 'd-legno', 3), p('M60 84C50 77 34 77 20 80v30c14-3 30-3 40 4z', 'd-carta-ombra'), p('M60 84c10-7 26-7 40-4v30c-14-3-30-3-40 4z', 'd-nicchia-2'), p('M29 89c8-1 16 0 23 3M29 98c8-1 16 0 23 3M68 92c7-3 15-4 23-3M68 101c7-3 15-4 23-3', 'd-filo'), r(24, 88, 10, 13, 'd-p-indice', 5), r(86, 88, 10, 13, 'd-p-indice', 5));
 export const Risposta = () => quadro(120, 120, 'vv-gesto', p('M20 14h80a14 14 0 0 1 14 14v42a14 14 0 0 1-14 14H58L36 106V84H20A14 14 0 0 1 6 70V28a14 14 0 0 1 14-14z', 'd-p-risposta'), r(20, 28, 80, 7, 'd-luce', 3.5), r(20, 42, 62, 7, 'd-luce', 3.5), r(20, 58, 40, 15, 'd-carta', 7.5), lune(29, 65.5, 4.5), r(38, 63, 16, 5, 'd-riga', 2.5));
 /** aperta: da 0 a 1. Chiusa se non arriva nessuno, spalancata se arriva una persona per ogni risposta */
 export function Porta({ moto, aperta }) {

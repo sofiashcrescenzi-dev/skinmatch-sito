@@ -9,7 +9,7 @@ import { creaMoto } from './moto.js';
 import { Icona, Segno } from './icone.js';
 import { Linea, Provenienze } from './grafici.js';
 import { Parti, Pile } from './forme.js';
-import { Lettura, Risposta, Porta, Cassettiera, Domanda, Indice } from './disegni-viste.js';
+import { Lettura, Robottino, Risposta, Porta, Cassettiera, Domanda, Indice } from './disegni-viste.js';
 import { Nota, Cambio, Scheda, Riquadro, Dettagli, Tabella, Fila } from './pezzi.js';
 import { PAGINA } from './parole.js';
 import { Testa, Luoghi, Capo, Valori, ChiContiamo, senzaGiorno } from './insieme.js';
@@ -57,14 +57,14 @@ export function creaVista({ S, vai }) {
   }
   function Risposte(X) {
     const A = X.ia, a = A.risposte.v, n = X.persone.v, primo = A.assistenti.find((x) => x.utente > 0), top = [...A.giorni].sort((x, y) => y.risposte - x.risposte)[0];
-    return Scheda({ nome: 'Quante volte ci usano per rispondere', icona: 'messaggio', passo: 'p7', valore: cifra('risposte', a), unita: 'pagine aperte', stato: k(A.risposte), cambio: Cambio(A.risposte, k(A.risposte)), che: CHE.risposte, disegno: Domanda(),
+    return Scheda({ nome: 'Quante volte ci usano per rispondere', icona: 'messaggio', passo: 'p7', valore: cifra('risposte', a), unita: 'pagine aperte', stato: k(A.risposte), cambio: Cambio(A.risposte, k(A.risposte)), che: CHE.risposte,
       frase: !a ? 'Nel periodo nessun assistente ha aperto una pagina per rispondere a qualcuno.' : [`${primo.utente === a ? `Tutte da ${primo.nome}` : `${num(primo.utente)} da ${primo.nome}`}. Il giorno più pieno è stato ${lunga(top.g)}, con ${num(top.risposte)}.`, a >= 30 && ` Ogni 100 pagine aperte arrivano ${num((n / a) * 100)} visite.`],
       forma: a > 0 && Linea({ moto, chiave: 'linea-risposte', nome: 'Pagine aperte per rispondere', ora: A.giorni.map((x) => ({ g: x.g, v: x.risposte })), prima: A.risposte.pari && A.primaRisposte.length === A.giorni.length ? A.primaRisposte : [], nomeOra: tratto(A.giorni[0].g, A.giorni[A.giorni.length - 1].g), nomePrima: tratto(X.pp.da, X.pp.a), nuda: true, alto: 190 }),
       coda: Dettagli('Giorno per giorno', () => Tabella('Gli assistenti giorno per giorno', [['Giorno'], ['Per una risposta', 1], ['Letture dei robot', 1]], A.giorni.map((x) => [maiusc(lunga(x.g)), num(x.risposte), num(x.letture)]).reverse())) });
   }
   function Robot(X) {
     const A = X.ia, i = A.indice.v, d = A.addestramento.v, chi = (t) => [...A.assistenti].sort((a, b) => b[t] - a[t]).filter((x) => x[t] > 0)[0], a = chi('ricerca'), b = chi('addestramento');
-    return Riquadro({ titolo: 'Quanto leggono i robot', icona: 'ingranaggio', passo: 'p5', tinta: 'velo', che: CHE.robot, disegno: Lettura(), frase: !i && !d ? 'Nel periodo nessun robot delle IA è passato.' : lista([a && `Per l’indice legge soprattutto ${a.nome}`, b && `${a ? 'per' : 'Per'} l’addestramento soprattutto ${b.nome}`].filter(Boolean)) + '.' },
+    return Riquadro({ titolo: 'Quanto leggono i robot', icona: 'robot', passo: 'p5', tinta: 'velo', che: CHE.robot, disegno: Robottino(), frase: !i && !d ? 'Nel periodo nessun robot delle IA è passato.' : lista([a && `Per l’indice legge soprattutto ${a.nome}`, b && `${a ? 'per' : 'Per'} l’addestramento soprattutto ${b.nome}`].filter(Boolean)) + '.' },
       el('div', { class: 'vv-forma' }, Valori([['Per l’indice', cifra('indice', i), Cambio(A.indice, k(A.indice))], ['Per l’addestramento', cifra('addestramento', d), Cambio(A.addestramento, k(A.addestramento))]])), i + d > 0 && Pile({ moto, chiave: 'pile-robot', nome: 'Letture dei robot', giorni: A.giorni.map((x) => ({ g: x.g, letture: x.letture })), parti: [['letture', 'letture, indice e addestramento insieme']] }));
   }
   function Chi(X) {
@@ -83,7 +83,7 @@ export function creaVista({ S, vai }) {
   }
   function Strumenti(X) {
     const A = X.ia, c = A.chiamate.v, s = A.strumenti;
-    return Scheda({ nome: 'Gli strumenti che usano', icona: 'ingranaggio', passo: 'p7', valore: cifra('chiamate', c), unita: c === 1 ? 'chiamata al server MCP' : 'chiamate al server MCP', stato: k(A.chiamate), cambio: Cambio(A.chiamate, k(A.chiamate)), che: CHE.mcp, disegno: Cassettiera(),
+    return Scheda({ nome: 'Gli strumenti che usano', icona: 'ingranaggio', passo: 'p7', valore: cifra('chiamate', c), unita: c === 1 ? 'chiamata' : 'chiamate', stato: k(A.chiamate), cambio: Cambio(A.chiamate, k(A.chiamate)), che: CHE.mcp, disegno: Cassettiera(),
       frase: `${A.collegamenti ? `Le app si sono presentate al server ${A.collegamenti === 1 ? 'una volta' : `${num(A.collegamenti)} volte`}` : 'Nessuna app si è presentata al server'}${c ? `. Lo strumento più usato è «${STRUMENTI[s[0].strumento] || s[0].strumento}», ${num(s[0].n)} volte.` : ', e nessuno strumento è stato usato.'}`,
       forma: c > 0 && Provenienze({ moto, chiave: 'strumenti', righe: s.map((x) => ({ nome: STRUMENTI[x.strumento] || x.strumento, v: x.n })) }),
       coda: c + A.collegamenti > 0 && Dettagli('Giorno per giorno', () => [Pile({ moto, chiave: 'pile-mcp', nome: 'Chiamate al server MCP', giorni: A.giorni, parti: [['chiamate', 'chiamate agli strumenti']] }), Tabella('Il server MCP giorno per giorno', [['Giorno'], ['Chiamate', 1], ['Collegamenti', 1]], A.giorni.map((x) => [maiusc(lunga(x.g)), num(x.chiamate), num(x.collegamenti)]).reverse())]) });
@@ -107,9 +107,9 @@ export function creaVista({ S, vai }) {
 
   return (X) => {
     const A = X.ia, solo = (frase, ...altro) => Riquadro({ titolo: 'Gli assistenti', icona: 'assistente', passo: 'p7', disegno: Risposta(), frase }, altro);
-    if (!A) return [Cima(X), el('div', { class: 'vv-schede' }, Persone(X), solo(X.muto || 'Sto leggendo quali assistenti sono passati…')), ChiContiamo(X, 'ia')].filter(Boolean);
+    if (!A) return [Cima(X), el('div', { class: 'vv-schede vv-ferme' }, Persone(X), solo(X.muto || 'Sto leggendo quali assistenti sono passati…')), ChiContiamo(X, 'ia')].filter(Boolean);
     const vuota = !A.risposte.v && !A.robot.v && !A.chiamate.v;
-    return [Cima(X), Capo('messaggio', 'Le persone e le risposte', 'Un assistente apre una pagina mentre risponde, e a volte chi legge arriva fin qui.'), el('div', { class: 'vv-schede' }, Persone(X), vuota ? solo('Ancora nessun assistente, in questo periodo.', Nota('Il conteggio è partito il 19 novembre, quando sono andati online la guida per le IA, le pagine in testo e il server MCP.')) : [Risposte(X), Chi(X), Pagine(X)]),
-      Capo('ingranaggio', 'Le macchine', 'Robot e programmi che leggono o usano il sito da soli. Qui non c’è nessuna persona.'), el('div', { class: 'vv-schede' }, !vuota && [Robot(X), Strumenti(X), Chiedono(X)], Motori(X)), Piede(X), ChiContiamo(X, 'ia')].filter(Boolean);
+    return [Cima(X), Capo('messaggio', 'Le persone e le risposte', 'Un assistente apre una pagina mentre risponde, e a volte chi legge arriva fin qui.'), el('div', { class: 'vv-schede vv-ferme' }, Persone(X), vuota ? solo('Ancora nessun assistente, in questo periodo.', Nota('Il conteggio è partito il 19 novembre, quando sono andati online la guida per le IA, le pagine in testo e il server MCP.')) : [Risposte(X), Chi(X), Pagine(X)]),
+      Capo('ingranaggio', 'Le macchine', 'Robot e programmi che leggono o usano il sito da soli. Qui non c’è nessuna persona.'), el('div', { class: 'vv-schede vv-ferme' }, !vuota && [Robot(X), Strumenti(X), Chiedono(X)], Motori(X)), Piede(X), ChiContiamo(X, 'ia')].filter(Boolean);
   };
 }

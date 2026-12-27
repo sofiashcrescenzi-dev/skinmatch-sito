@@ -63,7 +63,7 @@ export function creaVista({ S, vai, azioni }) {
   }
   function Fermano(X) {
     const v = X.visite.v, i = X.iniziati.v, f = X.finiti.v, c = X.clic.v, n = X.vendite, a = pct(i, v), b = pct(c, v);
-    return Riquadro({ titolo: 'Dove si fermano', icona: 'traguardo', passo: 'p5', che: CHE.fermano, disegno: Bivio(), frase: v < 30 ? 'Le visite sono ancora poche per dire dove si ferma la gente.' : `Su 100 visite, ${num(100 - Math.min(100, a))} non cominciano il test e ${num(100 - Math.min(100, b))} non toccano un negozio.` },
+    return Riquadro({ titolo: 'Dove si fermano', icona: 'traguardo', passo: 'p5', che: CHE.fermano, disegno: Bivio(), frase: v < 30 ? 'Le visite sono ancora poche per dire dove si ferma la gente.' : `Su 100 visite, circa ${num(100 - Math.min(100, a))} non cominciano il test e circa ${num(100 - Math.min(100, b))} non toccano un negozio.` },
       v > 0 && el('div', { class: 'vv-forma' }, Rami({ moto, chiave: 'rami', Icona, dice: 'Che cosa fa chi entra', tronco: { nome: 'Visite', v, icona: 'porta' }, rami: [
         { k: 'cute', nome: 'Verso il test', icona: 'prova', passi: [{ nome: 'Test cominciati', v: i, quota: `${suCento(a)} lo cominciano` }, { nome: 'Test finiti', v: f, quota: i > 0 && `${suCento(pct(f, i))} di chi comincia` }] },
         { k: 'viso', nome: 'Verso un negozio', icona: 'borsa', passi: [{ nome: 'Clic', v: c, quota: ogniCento(b) }, { nome: 'Vendite', v: n, quota: c > 0 && (n ? `da ${num(c)} clic` : 'nessuna, finora') }] }] })));
@@ -79,7 +79,7 @@ export function creaVista({ S, vai, azioni }) {
   function Google(X) {
     const G = X.google, tasto = el('button', { type: 'button', class: 'vv-tasto', 'data-f': 'aggiorna', disabled: X.leggo, on: { click: () => azioni.aggiorna() } }, Icona('aggiorna', { width: 18, height: 18 }), X.leggo ? 'Sto leggendo…' : 'Aggiorna');
     const capo = Capo('cerca', 'Su Google', G?.aggiornato ? `Da Search Console, in diretta. Numeri letti il ${ora(G.aggiornato)}.` : 'Da Search Console, in diretta.', tasto);
-    const solo = (frase, ...altro) => [capo, el('div', { class: 'vv-schede' }, Riquadro({ titolo: 'Come ci mostra Google', icona: 'occhio', passo: 'p12', che: CHE.impressioni, disegno: Lente(), frase }, altro))];
+    const solo = (frase, ...altro) => [capo, el('div', { class: 'vv-schede vv-ferme' }, Riquadro({ titolo: 'Come ci mostra Google', icona: 'occhio', passo: 'p12', che: CHE.impressioni, disegno: Lente(), frase }, altro))];
     if (!G) return solo(X.muto || 'Sto leggendo Search Console…');
     if (G.stato === 'presto') return solo('Search Console non ha ancora nessun giorno di questo periodo: conta i giorni in ora del Pacifico, e in California è ancora ieri.');
     if (G.stato === 'muto') return solo('Google non mostra ancora Skinmatch nelle ricerche.', Nota('La sitemap è stata inviata e le pagine entrano nell’indice un po’ alla volta: di solito le prime impressioni arrivano nel giro di qualche giorno, poi qui si vedono giorno per giorno.'), Sitemap(G));
@@ -96,13 +96,13 @@ export function creaVista({ S, vai, azioni }) {
       Fila({ nome: 'Parole o pagine', scelta: chi, scegli: (q) => { S.google = q; vai(); }, voci: [{ k: 'ricerche', nome: 'Parole cercate', icona: 'cerca' }, { k: 'pagine', nome: 'Pagine mostrate', icona: 'pagina' }] }),
       righe.length > 0 && el('div', { class: 'vv-colonne' }, Provenienze({ moto, chiave: `google-${chi}`, righe: righe.slice(0, 8).map((r) => ({ nome: nome(r), v: r.impressioni, coda: `${num(r.clic)} clic${r.posizione == null ? '' : `, posto ${dec(r.posizione)}`}` })) })),
       righe.length > 0 && Dettagli(chi === 'pagine' ? 'Tutti i numeri delle prime 15 pagine' : 'Tutti i numeri delle prime 15 ricerche', () => Tabella(chi === 'pagine' ? 'Pagine su Google' : 'Ricerche su Google', [[chi === 'pagine' ? 'Pagina' : 'Ricerca'], ['Impressioni', 1], ['Clic', 1], ['CTR', 1], ['Posizione', 1]], righe.slice(0, 15).map((r) => [nome(r), num(r.impressioni), num(r.clic), percento(r.ctr), r.posizione == null ? '—' : dec(r.posizione)]))), Sitemap(G));
-    return [capo, el('div', { class: 'vv-schede' }, vedi, tocca, parole)];
+    return [capo, el('div', { class: 'vv-schede vv-ferme' }, vedi, tocca, parole)];
   }
   function Catalogo(X) {
     const meta = (titolo, righe, pieno, vuoto, chiave) => el('div', { class: 'vv-meta' }, el('div', { class: 'vv-apre' }, el('div', {}, el('h3', {}, titolo), el('p', { class: 'vv-nota' }, righe.length ? `${quanti(righe.reduce((t, x) => t + x.v, 0), 'volta', 'volte')} in tutto.` : vuoto)), Scaffale(pieno)),
       righe.length > 0 && Provenienze({ moto, chiave, righe: righe.slice(0, 6).map((x) => ({ nome: x.k, v: x.v })) }), righe.length > 6 && Dettagli(righe.length === 7 ? 'Un’altra' : `Altre ${num(Math.min(15, righe.length) - 6)}`, () => Provenienze({ moto, chiave: `${chiave}-altre`, righe: righe.slice(6, 15).map((x) => ({ nome: x.k, v: x.v })) })));
-    return Riquadro({ titolo: 'Che cosa cercano nel catalogo', icona: 'cerca', passo: 'p12', tinta: 'velo', che: CHE.catalogo, frase: !X.ricerche.length ? 'Nel periodo nessuno ha usato la ricerca del catalogo.' : X.aVuoto.length ? `La parola più cercata è «${X.ricerche[0].k}». Quella che manca di più è «${X.aVuoto[0].k}».` : `La parola più cercata è «${X.ricerche[0].k}», e tutti hanno trovato qualcosa.` },
+    return Riquadro({ titolo: 'Che cosa cercano nel catalogo', icona: 'cerca', passo: 'p12', tinta: 'velo', che: CHE.catalogo, frase: !X.ricerche.length ? 'Nel periodo nessuno ha usato la ricerca del catalogo.' : X.aVuoto.length ? `La parola più cercata è «${X.ricerche[0].k}»${X.ricerche[0].k === X.aVuoto[0].k ? ', ed è anche quella che manca di più.' : `. Quella che manca di più è «${X.aVuoto[0].k}».`}` : `La parola più cercata è «${X.ricerche[0].k}», e tutti hanno trovato qualcosa.` },
       el('div', { class: 'vv-due' }, meta('Tutte le ricerche', X.ricerche, true, 'Nessuna ricerca.', 'cercate'), meta('Senza risultati: che cosa manca', X.aVuoto, false, 'Nessuna ricerca a vuoto.', 'vuote')));
   }
-  return (X) => [Cima(X), el('div', { class: 'vv-schede' }, Motori(X), Quando(X), Entrano(X), Fermano(X)), Google(X), el('div', { class: 'vv-schede' }, Catalogo(X)), ChiContiamo(X, 'ricerca')].flat(3).filter(Boolean);
+  return (X) => [Cima(X), el('div', { class: 'vv-schede vv-ferme' }, Motori(X), Quando(X), Entrano(X), Fermano(X)), Google(X), el('div', { class: 'vv-schede vv-ferme' }, Catalogo(X)), ChiContiamo(X, 'ricerca')].flat(3).filter(Boolean);
 }

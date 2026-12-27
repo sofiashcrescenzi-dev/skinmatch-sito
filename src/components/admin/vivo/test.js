@@ -58,7 +58,7 @@ export function creaVista({ S }) {
   function Durano(X) {
     const v = X.percorsi.filter((x) => x.tempo), lontano = [...v].filter((x) => x.tempo.su >= 5).sort((a, b) => Math.abs(b.tempo.minuti - b.minuti) - Math.abs(a.tempo.minuti - a.minuti))[0], d = lontano && lontano.tempo.minuti - lontano.minuti;
     return Riquadro({ titolo: 'Quanto ci mettono', icona: 'orologio', passo: 'p5', che: CHE.tempo, disegno: Clessidra(), frase: !v.length ? 'Nel periodo non abbiamo ancora misurato nessun tempo.' : !lontano ? 'I tempi misurati sono ancora pochi per dire se il «circa» del sito è giusto.' : Math.abs(d) < 1 ? 'I tempi veri sono vicini a quelli scritti sul sito.' : `Il più lontano dal «circa» del sito è «${lontano.nome}»: ci mettono ${minuti(lontano.tempo.minuti)}, e il sito dice circa ${num(lontano.minuti)}.` },
-      v.length > 0 && Provenienze({ moto, chiave: 'tempi', righe: X.percorsi.map((x) => ({ nome: x.nome, v: x.tempo?.minuti || 0, testo: x.tempo ? minuti(x.tempo.minuti) : '—', prima: x.minuti, coda: x.tempo ? `il sito dice circa ${num(x.minuti)}, misurati ${num(x.tempo.su)}` : `il sito dice circa ${num(x.minuti)}, nessuno misurato` })), nomePrima: 'il «circa» scritto sul sito' }),
+      v.length > 0 && el('div', { class: 'vv-misure' }, Provenienze({ moto, chiave: 'tempi', righe: X.percorsi.map((x) => ({ nome: x.nome, v: x.tempo?.minuti || 0, testo: x.tempo ? minuti(x.tempo.minuti) : '—', prima: x.minuti, coda: x.tempo ? `il sito dice circa ${num(x.minuti)}, misurati ${num(x.tempo.su)}` : `il sito dice circa ${num(x.minuti)}, nessuno misurato` })), nomePrima: 'il «circa» scritto sul sito' })),
       Nota('Si corregge in ', el('a', { href: '/admin/domande' }, 'Lista domande'), ', sotto Percorsi, alla voce Minuti.'));
   }
   function Esce(X) {
@@ -75,8 +75,8 @@ export function creaVista({ S }) {
   }
   function Guasti(X) {
     const g = X.guasti, tot = g.reduce((t, x) => t + x.v, 0);
-    return Riquadro({ titolo: 'Errori nelle pagine', icona: 'attenzione', passo: 'p12', tinta: 'velo', che: CHE.guasti, disegno: Cerotto(), frase: !g.length ? 'Nel periodo nessuno ha visto un errore sulle pagine del sito.' : `${tot === 1 ? 'Un errore visto' : `${num(tot)} errori visti`}, ${g.length === 1 ? 'sempre lo stesso' : `di ${num(g.length)} tipi diversi`}.` },
+    return Riquadro({ titolo: 'Errori nelle pagine', icona: 'attenzione', passo: 'p12', tinta: 'velo', che: CHE.guasti, disegno: Cerotto(), frase: !g.length ? 'Nel periodo nessuno ha visto un errore sulle pagine del sito.' : tot === 1 ? 'Un errore visto, una volta sola.' : `${num(tot)} errori visti, ${g.length === 1 ? 'sempre lo stesso' : `di ${num(g.length)} tipi diversi`}.` },
       g.length > 0 && Dettagli('Quali errori', () => Provenienze({ moto, chiave: 'guasti', righe: g.slice(0, 15).map((x) => ({ nome: x.k, v: x.v })) })));
   }
-  return (X) => [Cima(X), el('div', { class: 'vv-schede' }, Iniziano(X), Finiscono(X), Smettono(X), Durano(X), Esce(X), Toccano(X), Guasti(X)), ChiContiamo(X, 'test')].filter(Boolean);
+  return (X) => [Cima(X), el('div', { class: 'vv-schede vv-ferme' }, Iniziano(X), Finiscono(X), Smettono(X), Durano(X), Esce(X), Toccano(X), Guasti(X)), ChiContiamo(X, 'test')].filter(Boolean);
 }
