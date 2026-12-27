@@ -15,7 +15,7 @@ import { PRODUCTS } from '../src/lib/products';
 import { NEGOZI, negozioPerNome } from '../src/lib/dati';
 import { offerteDi, scegliNegozi, spedizione, TOLLERANZA } from '../src/lib/offerte';
 import { categoriaDi } from '../src/lib/indirizzo';
-import { ritaglio } from '../src/lib/ritaglio';
+import { cz, ritaglio } from '../src/lib/ritaglio';
 import { FILE, urlset } from '../src/lib/sitemap';
 import { scelte } from '../src/lib/mappe';
 import { frasiNonPubblicate } from '../src/lib/contesti';
@@ -77,6 +77,8 @@ regola('categorie e filtri con lo stesso indirizzo', doppi(slug), 'BLOCCA');
 regola('correzioni su prodotti che non ci sono più', Object.keys(CATALOGO.modifiche).filter((id) => !PRODUCTS.some((p) => p.id === id)), 'AVVISA');
 regola('categorie vuote', CATALOGO.categorie.filter((c) => !PRODOTTI.some((p) => p.category === c.regola.categoria)).map((c) => c.id), 'AVVISA');
 regola('prodotti senza immagine', PRODOTTI.filter((p) => !p.image).map((p) => p.id), 'AVVISA');
+// il prodotto sta sempre da solo (27/12/2026, Federico: «foto con il suo sfondo non le voglio vedere»): si sistema in scripts/catalogo/foto-a-occhio.json
+regola('foto con uno sfondo che non si è riusciti a togliere', PRODOTTI.filter((p) => { const c = cz(p); return c && (c[3] === 't' || c[4] === 2); }).map((p) => p.id), 'AVVISA');
 // le pagine prodotto: ognuno ha il suo indirizzo, e due prodotti non hanno mai lo stesso
 regola('prodotti senza pagina (manca l\'indirizzo o la categoria)', PRODOTTI.filter((p) => !indirizzo(p)).map((p) => p.id), 'BLOCCA');
 regola('due prodotti con lo stesso indirizzo', Object.entries(PRODOTTI.reduce((m, p) => { const u = indirizzo(p); if (u) m[u] = (m[u] || 0) + 1; return m; }, {} as Record<string, number>)).filter(([, n]) => n > 1).map(([u]) => u), 'BLOCCA');

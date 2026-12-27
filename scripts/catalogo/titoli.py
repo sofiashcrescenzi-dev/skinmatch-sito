@@ -214,6 +214,31 @@ LAVORO_IT = {'idratazione': "l'idratazione", 'imperfezioni': 'le imperfezioni', 
              'secchi-crespi': 'i capelli secchi', 'capelli': 'capelli e unghie', 'tono': 'il tono della pelle', 'sole': 'la preparazione al sole'}
 
 
+# ⚠️ I PRODOTTI PER CAPELLI DESCRITTI COME PER LA PELLE (27/12/2026, visto dal vivo: il balsamo Klorane alla chinina diceva
+# «Crema con acido lattico e pantenolo per i rossori», una maschera Olaplex «per i segni del tempo»). Il sottotitolo nasce
+# dagli attivi e dal passaggio, prima che tipologie.py dica che il prodotto è per capelli: qui perde i bisogni della pelle
+# e dice che cos'è. Lo chiama tipologie.py, ogni mattina, dopo la classificazione.
+_PELLE = r"(?:l'idratazione|le imperfezioni|le macchie|i segni del tempo|i rossori|la barriera della pelle|i pori dilatati|il tono della pelle)"
+_RX_PELLE = re.compile(rf",?\s*\b(?:per|e)\s+{_PELLE}(?:\s+e\s+(?:{_PELLE}))*", re.I)
+CAPELLI_IT = {'balsamo': 'Balsamo per capelli', 'maschera': 'Maschera per capelli', 'lozione-fiale': 'Trattamento per la cute e i capelli',
+              'siero-olio': 'Siero per capelli', 'senza-risciacquo': 'Crema per capelli senza risciacquo', 'styling': 'Per lo styling dei capelli',
+              'scrub': 'Scrub per la cute', 'sole': 'Protezione solare per capelli', 'shampoo': 'Shampoo'}
+
+
+def sottotitolo_capelli(sotto, sottotipo, titolo=''):
+    """Il sottotitolo di un prodotto per capelli, senza i bisogni della pelle. Quello che il negozio dice di suo resta."""
+    base = CAPELLI_IT.get(sottotipo)
+    if not base or (not sotto and re.search(r'capell|shampoo|hair|cute|scalp', titolo, re.I)):
+        return sotto   # senza sottotitolo perché il titolo dice già tutto («Balsamo Pure per capelli»)
+    pulito = _RX_PELLE.sub('', sotto or '').strip(' ,·')
+    m = re.fullmatch(r'(?:crema|siero|maschera|lozione|balsamo(?: per capelli)?|trattamento(?: per la cute)?|shampoo|prodotto|detergente)?(?:\s+(con .+))?', pulito, re.I)
+    if m and re.search(r'capell|cute', pulito, re.I) and pulito == (sotto or '').strip():
+        return sotto   # «Trattamento per la cute con caffeina»: dice già tutto
+    if m:
+        return base + (f' {m.group(1)}' if m.group(1) else '')
+    return pulito
+
+
 def _bisogni(s):
     return [*(s.get('lavoro') or []), *(s.get('bisogni') or []), *((s.get('capelli') or {}).get('bisogni') or []), *(s.get('integrazione') or [])]
 

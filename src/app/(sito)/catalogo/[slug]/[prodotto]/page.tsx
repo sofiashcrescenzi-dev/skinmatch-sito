@@ -415,7 +415,7 @@ function PaginaEsaurita({ e, slug }: { e: Esaurito; slug: string }) {
         <Link href="/catalogo">Catalogo</Link><span aria-hidden="true">/</span><Link href={`/catalogo/${cat.id}`}>{cat.nome}</Link>
       </nav>
       <header className="p-testa">
-        <div className="p-foto esaurita-foto"><FotoProdotto src={e.image} alt={`${e.brand} ${e.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
+        <div className="p-foto esaurita-foto"><FotoProdotto src={e.image} taglio={ritaglio(e)} alt={`${e.brand} ${e.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
           <span className="etichetta">{paginaMarca(e.brand) ? <Link href={paginaMarca(e.brand)!}>{e.brand}</Link> : e.brand}{pas ? ` · ${pas[0]}` : ''}</span>
           <h1 className="titolo-2" style={{ fontSize: 'clamp(28px, 4.4vw, 44px)' }}>{e.name}</h1>

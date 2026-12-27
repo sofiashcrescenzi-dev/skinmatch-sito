@@ -506,3 +506,65 @@ def scontorna(foto, maschera, vision, neutro_lab, luce=90.0, negozi=(), uscita=N
             j.thumbnail((lato, lato), Image.LANCZOS)
             j.save(Path(uscita) / f'{nome}-{lato}.webp', 'WEBP', quality=86, alpha_quality=90, method=6)
     return r
+
+
+def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, nome=None):
+    """IL RITAGLIO DECISO (27/12/2026, Federico: «foto con il suo sfondo non le voglio vedere»). Solo la sagoma, senza i dubbi
+    di scontorna() e senza ombra: serve alle foto con una scena dietro, dove il fondo non e uniforme e quei controlli dicono
+    sempre di no, e alle foto guardate una per una (foto-a-occhio.json). `come`:
+      vision  la maschera di Apple Vision              primo  solo il pezzo piu grande (via la vetreria, l'altro prodotto del set)
+      intero  la foto e gia tutta prodotto (una scatola che la riempie): si toglie il margine uniforme
+      nero    il prodotto su bande nere: via il nero che tocca il bordo
+    Torna lo stesso dizionario di scontorna()."""
+    I = carica_rgb(foto, LATO_LAVORO)
+    h, w, _ = I.shape
+    r = {'esito': 'intera', 'uniforme': 0, 'fondo': '#FFFFFF', 'motivo': 'nessun soggetto'}
+    if come == 'intero':
+        bg, _u = fondo_della_foto(I)
+        pieno = np.abs(I - bg).max(axis=2) > NETTO
+        ys, xs = np.nonzero(pieno)
+        a = np.zeros((h, w), np.float32)
+        if len(ys):
+            a[ys.min():ys.max() + 1, xs.min():xs.max() + 1] = 1
+    elif come == 'nero':
+        scuro = I.max(axis=2) < 26
+        bordo = np.zeros((h, w), bool)
+        bordo[0], bordo[-1], bordo[:, 0], bordo[:, -1] = True, True, True, True
+        a = 1 - (collegati(scuro, bordo & scuro, k=2) | (bordo & scuro)).astype(np.float32)
+        a = _sfoca(a * _minimo(a > 0.5, 1), 0.8).astype(np.float32)
+    else:
+        if not maschera or not Path(maschera).exists():
+            return r
+        m = Image.open(maschera).convert('L')
+        if m.size != (w, h):
+            m = m.resize((w, h), Image.BILINEAR)
+        a = np.asarray(m, dtype=np.float32) / 255
+    duro = a > 0.5
+    if float(duro.mean()) < COPERTURA_MIN:
+        r['motivo'] = 'maschera quasi vuota'
+        return r
+    lab_, aree = etichette(_riduci(duro, 3))
+    if len(aree) > 2:
+        grande = max(aree[1:])
+        tieni = [i for i, x in enumerate(aree) if i and (x == grande if come == 'primo' else x >= 0.02 * grande)]
+        duro = duro & _allarga(np.isin(lab_, tieni), 3, duro.shape)
+        a = a * _massimo(duro, 2)
+    if come in ('vision', 'primo'):
+        a = np.clip((a - 0.3) / 0.5, 0, 1).astype(np.float32)
+        a = np.clip(np.minimum(a, _sfoca(a, 0.6) * 1.1), 0, 1).astype(np.float32)
+    px = lab(I)[a > 0.9]
+    t, tipo = tinta(px, neutro_lab, luce)
+    ys, xs = np.nonzero(a > 0.02)
+    y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+    mg = int(0.015 * max(h, w))
+    y0, x0, y1, x1 = max(0, y0 - mg), max(0, x0 - mg), min(h, y1 + mg), min(w, x1 + mg)
+    im = Image.fromarray(np.dstack([np.where(a[..., None] > 0, I, 0), a * 255]).round().clip(0, 255).astype(np.uint8)[y0:y1, x0:x1], 'RGBA')
+    r.update(esito='scontorno', motivo='', tinta=esadecimale(t), tinta_tipo=tipo, ar=round(im.width / im.height, 4),
+             copertura=round(float(duro.mean()), 4), luce_pezzo=round(float(np.median(px[:, 0])), 1) if len(px) else None)
+    if uscita and nome:
+        Path(uscita).mkdir(parents=True, exist_ok=True)
+        for lato in (LATO, LATO // 2):
+            j = im.copy()
+            j.thumbnail((lato, lato), Image.LANCZOS)
+            j.save(Path(uscita) / f'{nome}-{lato}.webp', 'WEBP', quality=86, alpha_quality=90, method=6)
+    return r
