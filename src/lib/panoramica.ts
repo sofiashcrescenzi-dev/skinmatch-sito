@@ -33,7 +33,7 @@ export type Letture = {
 export type Confronto = { v: number | null; prima: number | null; pari: boolean };       // pari: i due periodi sono contati allo stesso modo
 export type StatoK = 'su' | 'giu' | 'pari' | 'pochi' | 'nuovo' | 'fermo' | 'manca';
 
-const PIENA = 30;       // sotto i 30 un numero può raddoppiare per caso: non si dice né «cresce» né «cala»
+export const PIENA = 30;       // sotto i 30 un numero può raddoppiare per caso: non si dice né «cresce» né «cala»
 /** Come va un numero, in una parola. Due conteggi vicini possono differire per caso: due volte la radice della somma. */
 export function statoDi({ v, prima, pari }: Confronto): StatoK {
   if (v == null) return 'manca';
@@ -66,21 +66,21 @@ export const CANALI: Canale[] = [
   { k: 'avvisi', nome: 'Promemoria', famiglie: ['avviso'], spiega: 'Chi torna da un nostro promemoria o da un avviso.' },
   { k: 'altro', nome: 'Altri siti', famiglie: ['facebook', 'threads', 'pinterest', 'link_in_bio', 'linkedin', 'snapchat', 'altro_sito'], spiega: 'Facebook, Pinterest, LinkedIn, Threads e i link da altre pagine web.' },
 ];
-const canaleDi = (famiglia: string) => CANALI.find((c) => c.famiglie.includes(famiglia))?.k || 'altro';
+export const canaleDi = (famiglia: string) => CANALI.find((c) => c.famiglie.includes(famiglia))?.k || 'altro';
 export const NOME_FONTE: Record<string, string> = {
   chatgpt: 'ChatGPT', perplexity: 'Perplexity', gemini: 'Gemini', claude: 'Claude', copilot: 'Copilot', altra_ia: 'Altre IA', mcp_testo: 'Server MCP, dal testo', mcp_widget: 'Server MCP, dalla carta',
   google: 'Google', bing: 'Bing', altro_motore: 'Altri motori', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', youtube: 'YouTube', threads: 'Threads', pinterest: 'Pinterest', link_in_bio: 'Link in bio',
   altro_sito: 'Link da altri siti', diretto: 'Diretto', app_installata: 'Schermata Home', whatsapp: 'WhatsApp', telegram: 'Telegram', condiviso: 'Link copiato o condiviso', email: 'Email', avviso: 'Promemoria e avvisi', linkedin: 'LinkedIn', snapchat: 'Snapchat',
 };
 
-const somma = (r: Riga[], tipo: string) => r.reduce((t, x) => (x.tipo === tipo ? t + x.n : t), 0);
+export const somma = (r: Riga[], tipo: string) => r.reduce((t, x) => (x.tipo === tipo ? t + x.n : t), 0);
 /** Le classifiche: lo storno dei robot sta nei totali e non qui, perché non dice quale voce era (persone.js). */
-const perChiave = (r: Riga[], tipo: string): [string, number][] => {
+export const perChiave = (r: Riga[], tipo: string): [string, number][] => {
   const o: Record<string, number> = {};
   for (const x of r) if (x.tipo === tipo && x.chiave !== STORNO) o[x.chiave] = (o[x.chiave] || 0) + x.n;
   return Object.entries(o).filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
 };
-const giornaliera = (r: Riga[], giorni: string[], tieni: (x: Riga) => boolean) => {
+export const giornaliera = (r: Riga[], giorni: string[], tieni: (x: Riga) => boolean) => {
   const o: Record<string, number> = {}; for (const x of r) if (tieni(x)) o[x.giorno] = (o[x.giorno] || 0) + x.n;
   return giorni.map((g) => ({ g, v: o[g] || 0 }));
 };
