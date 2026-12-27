@@ -7,6 +7,7 @@
 import dynamic from 'next/dynamic';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Giornata, Passo } from '@/lib/giornata';
+import { ritaglio } from '@/lib/ritaglio';
 import type { DatiVideo, PassoVideo } from './routine-video/Routine';
 
 const Lettore = dynamic(() => import('./routine-video/Lettore'), {
@@ -20,7 +21,7 @@ export function datiVideo(g: Giornata, biotipo?: string, nome?: string): DatiVid
   let k = 0;
   const passo = (p: Passo): PassoVideo => {
     const x = p.scelta.consigliato.prodotto;
-    return { n: ++k, passaggio: p.scelta.passaggio.nome, prodotto: x.name, marca: x.brand, foto: x.image || undefined, ogni: p.orario.ogni };
+    return { n: ++k, passaggio: p.scelta.passaggio.nome, prodotto: x.name, marca: x.brand, foto: ritaglio(x)?.grande || x.image || undefined, ogni: p.orario.ogni };
   };
   const momenti = (due ? g.momenti.filter((m) => m.id !== 'pranzo') : g.momenti)
     .filter((m) => m.passi.length)

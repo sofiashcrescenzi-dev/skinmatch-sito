@@ -125,6 +125,8 @@ r = subprocess.run([sys.executable, str(Path(__file__).parent / 'foto_scontorni.
                     '--base', '/immagini/sc/', '--copia-in', 'public/immagini/sc'], capture_output=True, text=True, cwd=R)
 if r.returncode:
     print('card cozy, scontorno non fatto:', (r.stdout + r.stderr)[-300:])
+else:
+    print('\n'.join(l for l in r.stdout.splitlines() if l.startswith(('ATTENZIONE', 'nel catalogo'))))
 dopo = impronta()
 # ⚠️ IL GUARDIANO FERMA IL GIRO (4/12/2026, Federico: «il guardiano deve fermare il giro se qualcosa sfugge»). Prima di
 # registrare il catalogo nuovo girano i guardiani (scripts/guardiani.ts): se una regola del catalogo blocca (codici a

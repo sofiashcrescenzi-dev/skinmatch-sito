@@ -1,5 +1,5 @@
-import Traffico from '@/components/admin/Traffico';
+import VistaTest from '@/components/admin/VistaTest';
 
 export default function AdminTest() {
-  return <Traffico vista="test" />;
+  return <VistaTest />;
 }

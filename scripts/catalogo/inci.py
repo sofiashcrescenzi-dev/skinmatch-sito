@@ -111,20 +111,26 @@ _SENZA_RETINOLO = re.compile(
     r"|(?:senza|without|free from)\s+(?:il\s+)?retin\w*|retin\w*[- ]free"
     r"|non\s+(?:pu[oò]|possono|puoi|potete|tollera\w*)\s+(?:usare\s+|utilizzare\s+)?(?:il\s+)?retin\w*"
     # «3 volte più efficace del solo retinolo» (Caudalie Resveratrol-Lift, 26/12/2026): è un confronto
-    r"|(?:pi[uù]|more)\s+\w+\s+(?:del|di|than|rispetto\s+al)\s+(?:solo\s+|puro\s+|pure\s+)?retin\w*", re.I)
+    r"|(?:pi[uù]|more)\s+\w+\s+(?:del|di|than|rispetto\s+al)\s+(?:solo\s+|puro\s+|pure\s+)?retin\w*"
+    # «Sensitive to retinol? Meet Bakuchiol» (Dr.Jart+ Prejuvenation, 27/12/2026): è per chi il retinolo non lo tollera
+    r"|(?:sensitive|intolerant|sensibil\w+|intollerant\w+)\s+(?:to|al|ai)\s+(?:the\s+)?retin\w*", re.I)
 RETINOIDI = {'retinolo', 'retinale', 'retinoide estere'}
 
 # concentrazioni scritte nei testi: «niacinamide 10%», «10% di niacinamide», «retinolo 0,3%». Ogni
 # percentuale va all'attivo più vicino, prima dopo e poi prima, entro poche parole.
 # «0,005%» è 0,005, non 5 (A-Game 5, Zeno 15/10): i decimali si leggono tutti, e il numero non è la coda di un altro
 _PERC = re.compile(r'(?<![\d.,])(\d{1,2}(?:[.,]\d{1,4})?)\s*%')
+# «una concentrazione inferiore al 2% di niacinamide» (Avène Hyaluron Activ B3 notte, 27/12/2026): è un tetto, non quanto ce
+# n'è. L'attivo resta, senza percentuale, anche se altrove il testo ne scrive un'altra (il 6% era della crema da giorno).
+# ⚠️ «almeno il 22% di caffeina» invece è una quantità vera: il \b davanti a «meno» serve a questo.
+_TETTO = re.compile(r"(?:(?:inferior[ei]|minor[ei]|less|lower)\s+(?:a|al|all['’]|allo|di|del|dell['’]|than)|\b(?:meno|sotto)\s+(?:di|del|dell['’]|il|l['’])|\bbelow|\bunder)\s*$", re.I)
 
 
 def _concentrazioni(testo):
     """La percentuale va all'attivo che le sta attaccato: «retinolo 1%», «1% di retinolo», «niacinamide al 10%»,
     «retinale (0,05%)». Mai a un attivo lontano: «Crema 20% complesso rassodante, con retinolo» non è retinolo
     al 20% (Zeno, 15/10)."""
-    out = {}
+    out, tetti = {}, set()
     for m in _PERC.finditer(testo or ''):
         v = float(m.group(1).replace(',', '.'))
         if v > 40:
@@ -156,9 +162,11 @@ def _concentrazioni(testo):
                 if ultimi:
                     migliore = nome
                     break
-        if migliore:
+        if migliore and _TETTO.search(testo[max(0, m.start() - 30):m.start()]):
+            tetti.add(migliore)
+        elif migliore:
             out.setdefault(migliore, v)
-    return out
+    return {**out, **{nome: None for nome in tetti}}
 
 
 # I massimi del Regolamento (CE) 1223/2009 (allegato III) per gli attivi che hanno un limite: oltre, la percentuale è
@@ -369,7 +377,7 @@ def attivi(testo, inci=None, integratore=False, titolo=None):
     for nome, v in _concentrazioni(testo).items():
         if nome not in trovati and (nome in RETINOIDI or (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E)):
             continue
-        trovati[nome] = None if (nome in MASSIMI and v > MASSIMI[nome]) else v
+        trovati[nome] = None if (v and nome in MASSIMI and v > MASSIMI[nome]) else v
     if integratore:
         # il retinolo di una capsula è la vitamina A; lo zinco e il collagene si cercano con le regole degli integratori
         for r in ('retinolo', 'retinale', 'retinoide estere', 'zinco', 'collagene', 'vitamina E'):

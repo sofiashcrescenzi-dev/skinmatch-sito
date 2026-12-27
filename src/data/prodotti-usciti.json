@@ -79,6 +79,12 @@
    "slug": "detergente-liquido",
    "uscito": "2026-12-11"
   },
+  "cf-167777": {
+   "brand": "Biokap",
+   "name": "Anticad Cap 8f",
+   "slug": "lozione-anticad-cap-8f",
+   "uscito": "2026-12-27"
+  },
   "cf-172208": {
    "brand": "Biokap",
    "name": "Rinf 12f",
@@ -829,11 +835,23 @@
    "slug": "shampoo-4p",
    "uscito": "2026-12-03"
   },
+  "lk-417256": {
+   "brand": "Avène",
+   "name": "DermAbsolu Contorno occhi",
+   "slug": "crema-dermabsolu-mature",
+   "uscito": "2026-12-27"
+  },
   "lk-429927": {
    "brand": "Avène",
    "name": "Dermabsolu Siero",
    "slug": "siero-dermabsolu",
    "uscito": "2026-12-03"
+  },
+  "lk-430612": {
+   "brand": "Avène",
+   "name": "DermAbsolu Crema",
+   "slug": "crema-dermabsolu",
+   "uscito": "2026-12-27"
   },
   "lk-43625": {
    "brand": "Vichy",
@@ -1116,6 +1134,12 @@
    "name": "Sa crema lisciante",
    "slug": "crema-sa",
    "uscito": "2026-12-22"
+  },
+  "lk-655105": {
+   "brand": "NeoStrata",
+   "name": "Restore Detergente",
+   "slug": "detergente-restore",
+   "uscito": "2026-12-27"
   },
   "lk-660043": {
    "brand": "NeoStrata",
@@ -1891,6 +1915,12 @@
    "slug": "contorno-occhi-ceramidin-skin-barrier",
    "uscito": "2026-12-26"
   },
+  "sv-103160": {
+   "brand": "Medicube",
+   "name": "Glow Sunscreen",
+   "slug": "protezione-solare-collagen-glow-sunscreen",
+   "uscito": "2026-12-27"
+  },
   "sv-103529": {
    "brand": "Centellian 24",
    "name": "Shot PDRN Glowing",
@@ -2065,6 +2095,12 @@
    "slug": "crema-essential-firming-ex",
    "uscito": "2026-12-26"
   },
+  "sv-96537": {
+   "brand": "Beplain",
+   "name": "Lemon C Glutathione Tone Up Sunscreen",
+   "slug": "protezione-solare-lemon-glutathione-tone-up-sunscreen",
+   "uscito": "2026-12-27"
+  },
   "tf-028441018": {
    "brand": "IBSA",
    "name": "Altergen",
@@ -2184,6 +2220,12 @@
    "name": "Power Bright Dark Spot",
    "slug": "siero-power-bright-dark-spot",
    "uscito": "2026-12-07"
+  },
+  "tf-982946699": {
+   "brand": "Ceramol",
+   "name": "Sun Viso SPF 50+",
+   "slug": "protezione-solare-sensibile",
+   "uscito": "2026-12-27"
   },
   "tf-984852855": {
    "brand": "Rilastil",

@@ -6,8 +6,10 @@ import type { Prodotto } from './catalogo';
 export type Cz = [string | null, string | null, number | null, string, number?];
 export type Ritaglio = { src: string; grande: string; ar: number };
 
-export const cz = (p: Prodotto) => (p as Prodotto & { cz?: Cz }).cz;
-export function ritaglio(p: Prodotto): Ritaglio | null {
+// anche i prodotti esauriti (src/data/esauriti.json) hanno la loro foto ritagliata: basta che ci sia l'immagine
+type ConFoto = Pick<Prodotto, 'image'>;
+export const cz = (p: ConFoto) => (p as ConFoto & { cz?: Cz }).cz;
+export function ritaglio(p: ConFoto): Ritaglio | null {
   const c = cz(p);
   return p.image && c && c[3] === 's' && c[1] ? { src: c[1], grande: c[1].replace('-400.webp', '-800.webp'), ar: c[2] || 1 } : null;
 }

@@ -942,6 +942,10 @@ def main(candidati=None):
                 aggiungi_offerta(resta, s)  # lo stesso codice in un altro negozio è un'offerta, non una pagina (4/12/2026)
     # i gemelli approvati in admin: lo stesso prodotto con un codice diverso (CeraVe SA 340 g, segnalazione 49)
     ci_sono = {s['id']: s for s in schede}
+    # i doppioni visti a occhio, con un nome che nessuna regola riconosce («CHIN CRES200ML»): entrano_sempre.json, «gemelli»
+    for s in schede:
+        if ENTRANO.get('gemelli', {}).get(s['id']) in ci_sono:
+            s['gemello'] = ENTRANO['gemelli'][s['id']]
     for s in schede:
         if s.get('gemello') and s['gemello'] in ci_sono and s['gemello'] not in tolti_ean:
             tolti_ean[s['id']] = s['gemello']

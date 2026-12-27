@@ -50,6 +50,17 @@ RETINOLO = [
     ('VT Cosmetics PDRN Essence Stick Balm', "Per i prodotti contenenti acidi, retinolo o spicole, si consiglia un'applicazione graduale.", False),
     ('Murad crema occhi rigenerante', 'Peptidi avanzati e retinolo riducono visibilmente le linee sottili.', True),
     ('RoC Retinol Correxion crema', 'La sua formula combina il retinolo RoC, più efficace del retinolo tradizionale.', True),   # il confronto non cancella il retinolo vero
+    ('Dr.Jart+ Prejuvenation Firming Bakuchiol Serum 50 ml', "Sensitive to retinol? Meet Bakuchiol. It's gentle enough to use twice a day.", False),
+    ('Siero notte rinnovatore 30 ml', 'Con retinolo puro. Se la tua pelle è sensibile al retinolo, usalo a giorni alterni.', True),
+]
+# LE PERCENTUALI: (testo, attivo, percentuale attesa). «Inferiore al 2%» è un tetto: l'attivo resta, senza percentuale.
+PERCENTUALI = [
+    ('Contiene una concentrazione inferiore al 2% di niacinamide, che ripristina la barriera.', 'niacinamide', None),
+    ('Acido ialuronico con il 6% di niacinamide. La crema notte contiene una concentrazione inferiore al 2% di niacinamide.', 'niacinamide', None),
+    ('Con niacinamide meno del 5%', 'niacinamide', None),
+    ('Siero con niacinamide al 10%', 'niacinamide', 10.0),
+    ('Siero con almeno il 5% di niacinamide', 'niacinamide', 5.0),
+    ('Crema con 0,05% di retinale', 'retinale', 0.05),
 ]
 
 
@@ -142,6 +153,11 @@ def main():
         if avuto != atteso:
             sbagli += 1
             print(f'✗ retinolo {tit!r}: atteso {atteso}, avuto {avuto} ({[x["nome"] for x in s["attivi"]]})')
+    for testo, attivo, atteso in PERCENTUALI:
+        avuto = next((x['perc'] for x in I.attivi(testo) if x['nome'] == attivo), 'manca')
+        if avuto != atteso:
+            sbagli += 1
+            print(f'✗ percentuale {testo!r}: attesa {atteso}, avuta {avuto}')
     for caso in TRACCIA:
         tit, desc, inci_, attivo, atteso = caso[:5]
         r = {'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': tit, 'descrizione': (desc + ' Ingredienti: ' + ', '.join(inci_) + '.'), 'prezzo': 10}
@@ -162,7 +178,7 @@ def main():
     if z['fotosensibilizzante']:
         sbagli += 1
         print('✗ un integratore con vitamina A risulta fotosensibilizzante')
-    n = len(CASI) + len(INTEGRATORI) + len(TRACCIA) + len(RETINOLO) + 2
+    n = len(CASI) + len(INTEGRATORI) + len(TRACCIA) + len(RETINOLO) + len(PERCENTUALI) + 2
     print(f'attivi: {n - sbagli}/{n} casi giusti')
     return 1 if sbagli else 0
 

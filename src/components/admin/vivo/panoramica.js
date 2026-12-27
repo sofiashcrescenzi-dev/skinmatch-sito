@@ -11,6 +11,7 @@ import { Icona, Segno } from './icone.js';
 import { Linea, Striscia, Gocce, Gradini, Provenienze } from './grafici.js';
 import { Mensola, Siero, Scontrino, Vetrina, Oggetto, Armadietto, Telefono, Setaccio, Specchio, Ingresso, Borsa, Pagine } from './disegni.js';
 import { Stato, Tessera, Frase, Nota, Cambio, Scheda, Riquadro, Dettagli, Tabella, Fila, Passaggi, Pannello } from './pezzi.js';
+import { DA_CANALE, PAGINA, EVENTO, quota, pct, suCento, parte, ogniCento } from './parole.js';
 
 // che cosa conta ogni numero, e da dove arriva: due righe, dietro la «i»
 const CHE = {
@@ -25,16 +26,10 @@ const CHE = {
   mio: 'Gli account di «Il mio Skinmatch». Qui arrivano solo i conteggi: mai nomi, mai dati sanitari.', social: 'I follower dei nostri profili e le visualizzazioni degli ultimi post, dall’uscita a oggi.',
   fuori: 'Programmi automatici e visite da fuori Italia, riconosciuti e contati a parte. Il paese sconosciuto resta fra le persone: non si sa, e non si butta.',
 };
-const DA_CANALE = { ricerca: 'dai motori di ricerca', tiktok: 'da TikTok', youtube: 'da YouTube', instagram: 'da Instagram', ia: 'dagli assistenti IA', diretto: 'senza dire da dove', app: 'dalla schermata Home', passaparola: 'dai link passati fra persone', avvisi: 'dai nostri promemoria', altro: 'da altri siti' };
-const PAGINA = { home: 'Home', catalogo: 'Catalogo e schede', rivista: 'Rivista', test: 'Test', risultato: 'Risultato del test', biotipi: 'Biotipi', 'chi-siamo': 'Chi siamo', altro: 'Altre pagine' };
-const EVENTO = { arrivo: 'Visite', test_inizio: 'Test cominciati', test_fine: 'Test finiti', clic: 'Clic verso i negozi', proposti: 'Routine proposte', ricerca: 'Ricerche nel catalogo', guasto: 'Errori nelle pagine' };
 const PERCHE = { nome: 'dal nome del programma', browser: 'dal browser automatico', verificato: 'da Cloudflare', punteggio: 'dal punteggio di Cloudflare', vuoto: 'perché senza nome' };
 const TENDE = ['ia', 'ricerca', 'tiktok', 'instagram', 'youtube', 'passaparola'], tenda = (s) => TENDE[[...s].reduce((t, x) => t + x.charCodeAt(0), 0) % TENDE.length],
   // più oggetti vicini: ognuno la sua tinta; chi la trova già presa passa alla seguente
   tende = (nomi) => { const prese = []; return nomi.map((s) => { let j = TENDE.indexOf(tenda(s)); for (let q = 0; q < TENDE.length && prese.includes(TENDE[j]); q++) j = (j + 1) % TENDE.length; prese.push(TENDE[j]); return TENDE[j]; }); };
-const quota = (q) => (q >= 0.95 ? 'Quasi tutte le visite arrivano' : q > 0.53 ? 'Più della metà delle visite arriva' : q >= 0.47 ? 'Metà delle visite arriva' : q >= 0.38 ? 'Quasi metà delle visite arriva' : q >= 0.3 ? 'Circa una visita su tre arriva' : q >= 0.22 ? 'Circa una visita su quattro arriva' : null);
-const pct = (a, b) => (b ? (a / b) * 100 : null), suCento = (q) => (q == null ? '' : q > 0 && q < 1 ? 'meno di 1 su 100' : `${num(q)} su 100`),
-  parte = (q) => (q > 0 && q < 1 ? 'meno di 1 visita su 100' : Math.round(q) === 1 ? '1 visita su 100' : `${num(q)} visite su 100`), ogniCento = (q) => (q == null ? '' : q > 0 && q < 1 ? 'meno di 1 ogni 100 visite' : `${num(q)} ogni 100 visite`);
 
 /** S: la memoria della vista (da dov'era ogni forma, quale canale è aperto); vai(): ridisegna */
 export function creaVista({ S, vai }) {

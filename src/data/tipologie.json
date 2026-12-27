@@ -367,11 +367,8 @@
 ]
 },
 "bc-732013301545":{
-"tipo":"creme",
-"sottotipo":"classiche",
-"attivi":[
-"aha-pha"
-]
+"tipo":"fuori",
+"sottotipo":"corpo"
 },
 "bc-732013302160":{
 "tipo":"creme",
@@ -540,8 +537,8 @@
 ]
 },
 "bc-850018802017":{
-"tipo":"maschere",
-"sottotipo":"crema-gel",
+"tipo":"capelli",
+"sottotipo":"maschera",
 "attivi":[
 "ialuronico",
 "ceramidi",
@@ -592,8 +589,8 @@
 "sottotipo":"crema-gel"
 },
 "bc-896364002947":{
-"tipo":"maschere",
-"sottotipo":"crema-gel",
+"tipo":"capelli",
+"sottotipo":"maschera",
 "attivi":[
 "ceramidi",
 "ialuronico",
@@ -631,11 +628,6 @@
 "cf-166750":{
 "tipo":"creme",
 "sottotipo":"leggere"
-},
-"cf-167777":{
-"tipo":"capelli",
-"sottotipo":"lozione-fiale",
-"formato":"mini"
 },
 "cf-167801":{
 "tipo":"capelli",
@@ -719,8 +711,8 @@
 ]
 },
 "cf-9595":{
-"tipo":"detergenti",
-"sottotipo":null,
+"tipo":"fuori",
+"sottotipo":"corpo",
 "momento":"giorno"
 },
 "cn-41955058876581":{
@@ -763,8 +755,7 @@
 "tipo":"sieri",
 "sottotipo":"olio",
 "attivi":[
-"bakuchiol",
-"retinoidi"
+"bakuchiol"
 ]
 },
 "cn-41955149185189":{
@@ -793,7 +784,6 @@
 "tipo":"occhi",
 "sottotipo":null,
 "attivi":[
-"retinoidi",
 "bakuchiol",
 "ialuronico"
 ]
@@ -1844,7 +1834,7 @@
 },
 "ib-GM_214259":{
 "tipo":"detergenti",
-"sottotipo":"balsamo",
+"sottotipo":"gel",
 "attivi":[
 "ceramidi"
 ]
@@ -3896,6 +3886,14 @@
 "vitamina-c"
 ]
 },
+"lk-380303":{
+"tipo":"creme",
+"sottotipo":"classiche",
+"attivi":[
+"niacinamide",
+"ialuronico"
+]
+},
 "lk-387738":{
 "tipo":"occhi",
 "sottotipo":"crema",
@@ -4035,14 +4033,6 @@
 "urea"
 ]
 },
-"lk-417256":{
-"tipo":"occhi",
-"sottotipo":"crema",
-"attivi":[
-"bakuchiol",
-"ialuronico"
-]
-},
 "lk-426166":{
 "tipo":"occhi",
 "sottotipo":"crema",
@@ -4099,16 +4089,6 @@
 "niacinamide",
 "ceramidi"
 ]
-},
-"lk-430612":{
-"tipo":"creme",
-"sottotipo":"notte",
-"attivi":[
-"bakuchiol",
-"niacinamide",
-"ceramidi"
-],
-"momento":"sera"
 },
 "lk-431676":{
 "tipo":"creme",
@@ -4211,10 +4191,7 @@
 },
 "lk-436407":{
 "tipo":"creme",
-"sottotipo":"leggere",
-"attivi":[
-"peptidi"
-]
+"sottotipo":"leggere"
 },
 "lk-441693":{
 "tipo":"creme",
@@ -5065,9 +5042,8 @@
 },
 "lk-512749":{
 "tipo":"sieri",
-"sottotipo":"retinoidi",
+"sottotipo":"ialuronico",
 "attivi":[
-"retinoidi",
 "ialuronico"
 ]
 },
@@ -5598,6 +5574,14 @@
 "ceramidi"
 ]
 },
+"lk-579439":{
+"tipo":"occhi",
+"sottotipo":"crema",
+"attivi":[
+"ialuronico",
+"retinoidi"
+]
+},
 "lk-579677":{
 "tipo":"shampoo",
 "sottotipo":"forfora"
@@ -5880,10 +5864,6 @@
 "niacinamide"
 ]
 },
-"lk-655105":{
-"tipo":"detergenti",
-"sottotipo":"gel"
-},
 "lk-655645":{
 "tipo":"creme",
 "sottotipo":"emollienti",
@@ -5991,7 +5971,12 @@
 },
 "lk-674139":{
 "tipo":"sieri",
-"sottotipo":"altri"
+"sottotipo":"acidi",
+"attivi":[
+"aha-pha",
+"vitamina-c",
+"retinoidi"
+]
 },
 "lk-676048":{
 "tipo":"detergenti",
@@ -6918,10 +6903,7 @@
 "tipo":"creme",
 "sottotipo":"classiche",
 "attivi":[
-"niacinamide",
-"ceramidi",
-"ialuronico",
-"pantenolo"
+"niacinamide"
 ]
 },
 "lk-759284":{
@@ -6994,8 +6976,8 @@
 "sottotipo":"vitamina-c",
 "attivi":[
 "vitamina-c",
-"peptidi",
-"centella"
+"centella",
+"peptidi"
 ]
 },
 "lk-760956":{
@@ -8062,7 +8044,8 @@
 "tipo":"esfolianti",
 "sottotipo":"siero",
 "attivi":[
-"aha-pha"
+"aha-pha",
+"pantenolo"
 ]
 },
 "lk-890122":{
@@ -8142,6 +8125,10 @@
 "vitamina-c",
 "ialuronico"
 ]
+},
+"lk-892088":{
+"tipo":"detergenti",
+"sottotipo":"latte-crema"
 },
 "lk-892104":{
 "tipo":"creme",
@@ -9894,16 +9881,18 @@
 },
 "sb-19547_23585":{
 "tipo":"sieri",
-"sottotipo":"retinoidi",
+"sottotipo":"alternative-retinolo",
 "attivi":[
 "bakuchiol",
-"peptidi",
-"retinoidi"
+"peptidi"
 ]
 },
 "sb-19549_23587":{
 "tipo":"maschere",
-"sottotipo":"crema-gel"
+"sottotipo":"crema-gel",
+"attivi":[
+"ialuronico"
+]
 },
 "sb-19558_23596":{
 "tipo":"detergenti",
@@ -9928,8 +9917,8 @@
 "formato":"grande"
 },
 "sb-20394_24017":{
-"tipo":"maschere",
-"sottotipo":"crema-gel",
+"tipo":"capelli",
+"sottotipo":"maschera",
 "attivi":[
 "ceramidi"
 ]
@@ -10713,19 +10702,6 @@
 "tipo":"solari",
 "sottotipo":"creme",
 "attivi":[
-"ialuronico"
-],
-"spf":"50+",
-"momento":"giorno"
-},
-"sv-103160":{
-"tipo":"solari",
-"sottotipo":null,
-"attivi":[
-"niacinamide",
-"peptidi",
-"centella",
-"ceramidi",
 "ialuronico"
 ],
 "spf":"50+",
@@ -11580,14 +11556,18 @@
 "tipo":"creme",
 "sottotipo":"barriera",
 "attivi":[
-"centella"
+"centella",
+"niacinamide"
 ]
 },
 "sv-31526":{
 "tipo":"creme",
 "sottotipo":"barriera",
 "attivi":[
-"ceramidi"
+"pantenolo",
+"ceramidi",
+"ialuronico",
+"peptidi"
 ]
 },
 "sv-31603":{
@@ -12069,9 +12049,9 @@
 "tipo":"tonici",
 "sottotipo":"mist",
 "attivi":[
-"centella",
-"ialuronico",
-"pantenolo"
+"pantenolo",
+"niacinamide",
+"centella"
 ]
 },
 "sv-47300":{
@@ -12305,15 +12285,18 @@
 "centella"
 ],
 "spf":"50+",
+"filtri":"chimici",
 "momento":"giorno"
 },
 "sv-51766":{
 "tipo":"solari",
 "sottotipo":"creme",
 "attivi":[
-"zinco"
+"zinco",
+"pantenolo"
 ],
 "spf":"50+",
+"filtri":"minerali",
 "momento":"giorno"
 },
 "sv-51879":{
@@ -12329,13 +12312,24 @@
 "sv-51957":{
 "tipo":"solari",
 "sottotipo":null,
+"attivi":[
+"niacinamide",
+"antimacchia",
+"pantenolo"
+],
 "spf":"50+",
+"filtri":"chimici",
 "momento":"giorno"
 },
 "sv-51963":{
 "tipo":"solari",
 "sottotipo":"fluidi",
+"attivi":[
+"niacinamide",
+"ialuronico"
+],
 "spf":"50+",
+"filtri":"misti",
 "momento":"giorno"
 },
 "sv-52009":{
@@ -12747,10 +12741,13 @@
 },
 "sv-92348":{
 "tipo":"sieri",
-"sottotipo":"retinoidi",
+"sottotipo":"niacinamide",
 "attivi":[
+"niacinamide",
+"ialuronico",
+"pantenolo",
 "retinoidi",
-"ceramidi"
+"bakuchiol"
 ]
 },
 "sv-92580":{
@@ -12925,18 +12922,6 @@
 "ialuronico"
 ]
 },
-"sv-96537":{
-"tipo":"solari",
-"sottotipo":"colorate",
-"attivi":[
-"vitamina-c",
-"ceramidi",
-"ialuronico",
-"pantenolo"
-],
-"spf":"50+",
-"momento":"giorno"
-},
 "sv-96941":{
 "tipo":"occhi",
 "sottotipo":"siero"
@@ -12958,9 +12943,7 @@
 "sottotipo":"lenitivi",
 "attivi":[
 "centella",
-"niacinamide",
-"peptidi",
-"ialuronico"
+"niacinamide"
 ]
 },
 "sv-98188":{
@@ -13088,7 +13071,7 @@
 },
 "tf-950832978":{
 "tipo":"occhi",
-"sottotipo":null,
+"sottotipo":"crema",
 "attivi":[
 "ialuronico"
 ]
@@ -13165,9 +13148,8 @@
 "tipo":"detergenti",
 "sottotipo":"schiuma",
 "attivi":[
-"aha-pha",
-"salicilico",
-"niacinamide"
+"niacinamide",
+"aha-pha"
 ]
 },
 "tf-951363338":{
@@ -13279,16 +13261,6 @@
 "ceramidi",
 "retinoidi"
 ]
-},
-"tf-982946699":{
-"tipo":"solari",
-"sottotipo":null,
-"attivi":[
-"ceramidi"
-],
-"spf":"50+",
-"filtri":"misti",
-"momento":"giorno"
 },
 "tf-982951446":{
 "tipo":"fuori",
@@ -13402,8 +13374,8 @@
 "sottotipo":"vitamina-d"
 },
 "tf-987964727":{
-"tipo":"maschere",
-"sottotipo":"crema-gel"
+"tipo":"capelli",
+"sottotipo":"maschera"
 },
 "tf-988053892":{
 "tipo":"detergenti",
@@ -13529,7 +13501,11 @@
 "ys-1104896171":{
 "tipo":"solari",
 "sottotipo":"fluidi",
+"attivi":[
+"niacinamide"
+],
 "spf":"50+",
+"filtri":"chimici",
 "momento":"giorno"
 },
 "ys-1105260527":{
@@ -13696,8 +13672,8 @@
 "attivi":[
 "salicilico",
 "antimacchia",
-"retinoidi",
-"centella"
+"centella",
+"ialuronico"
 ]
 },
 "ys-1126449039":{
@@ -13737,9 +13713,9 @@
 "tipo":"detergenti",
 "sottotipo":"micellare",
 "attivi":[
-"ceramidi",
 "ialuronico",
-"pantenolo"
+"pantenolo",
+"ceramidi"
 ],
 "formato":"grande"
 },
@@ -13750,6 +13726,7 @@
 "niacinamide"
 ],
 "spf":"50+",
+"filtri":"misti",
 "momento":"giorno"
 },
 "ys-1128134340":{
@@ -13848,7 +13825,10 @@
 },
 "ys-1133087433":{
 "tipo":"detergenti",
-"sottotipo":"olio"
+"sottotipo":"olio",
+"attivi":[
+"aha-pha"
+]
 },
 "ys-1133226108":{
 "tipo":"cerotti",
@@ -13922,8 +13902,8 @@
 "tipo":"detergenti",
 "sottotipo":"balsamo",
 "attivi":[
-"aha-pha",
 "salicilico",
+"aha-pha",
 "ceramidi"
 ]
 },
@@ -13939,7 +13919,7 @@
 "tipo":"maschere",
 "sottotipo":"crema-gel",
 "attivi":[
-"aha-pha",
+"niacinamide",
 "ialuronico"
 ]
 },
@@ -14063,9 +14043,12 @@
 "tipo":"solari",
 "sottotipo":"fluidi",
 "attivi":[
+"niacinamide",
+"centella",
 "ialuronico"
 ],
 "spf":"50+",
+"filtri":"misti",
 "momento":"giorno"
 },
 "ys-1137151331":{
@@ -14130,13 +14113,9 @@
 },
 "ys-1137366183":{
 "tipo":"detergenti",
-"sottotipo":null,
+"sottotipo":"schiuma",
 "attivi":[
-"vitamina-c",
-"aha-pha",
-"salicilico",
-"niacinamide",
-"ialuronico"
+"niacinamide"
 ]
 },
 "ys-1137393226":{
@@ -14209,14 +14188,7 @@
 },
 "ys-1137700316":{
 "tipo":"detergenti",
-"sottotipo":null,
-"attivi":[
-"aha-pha",
-"niacinamide",
-"ceramidi",
-"ialuronico",
-"pantenolo"
-]
+"sottotipo":null
 },
 "ys-1137752896":{
 "tipo":"solari",
@@ -14277,15 +14249,18 @@
 "tipo":"solari",
 "sottotipo":"fluidi",
 "attivi":[
-"centella",
-"ialuronico"
+"niacinamide"
 ],
 "spf":"50+",
+"filtri":"misti",
 "momento":"giorno"
 },
 "ys-1137854362":{
 "tipo":"detergenti",
-"sottotipo":"micellare"
+"sottotipo":"micellare",
+"attivi":[
+"centella"
+]
 },
 "ys-1137924448":{
 "tipo":"occhi",
@@ -14336,7 +14311,6 @@
 "tipo":"creme",
 "sottotipo":"classiche",
 "attivi":[
-"ceramidi",
 "pantenolo"
 ]
 },
@@ -14402,8 +14376,7 @@
 "tipo":"maschere",
 "sottotipo":"tessuto",
 "attivi":[
-"peptidi",
-"centella"
+"pantenolo"
 ]
 }
 },
@@ -14426,7 +14399,12 @@
 "bc-818625024581":{
 "da":"solari",
 "a":"occhi",
-"perche":"titolo: «eye» · sottotipo: texture della scheda: crema · attivi: ialuronico (17° nell'INCI, sotto l'1%)"
+"perche":"titolo: «eye» · sottotipo: descrizione: «crema» · attivi: ialuronico (17° nell'INCI, sotto l'1%)"
+},
+"bc-850018802017":{
+"da":"maschere",
+"a":"capelli",
+"perche":"descrizione: capelli · sottotipo: «mask» · attivi: ialuronico (14° nell'INCI), ceramidi (16° nell'INCI), pantenolo (23° nell'INCI)"
 },
 "bc-8809416470184":{
 "da":"sieri",
@@ -14438,10 +14416,10 @@
 "a":"tonici",
 "perche":"titolo: «essence» · sottotipo: «essence» · attivi: niacinamide (5° nell'INCI), pantenolo (10° nell'INCI)"
 },
-"cf-167777":{
-"da":"creme",
+"bc-896364002947":{
+"da":"maschere",
 "a":"capelli",
-"perche":"marca per capelli · sottotipo: «lozione»"
+"perche":"descrizione: capelli · sottotipo: «mask» · attivi: ceramidi (15° nell'INCI), ialuronico (18° nell'INCI), pantenolo (23° nell'INCI)"
 },
 "cf-167801":{
 "da":"sieri",
@@ -14751,7 +14729,7 @@
 "lk-759230":{
 "da":"sieri",
 "a":"creme",
-"perche":"titolo: «cream» · sottotipo: «cream» · attivi: niacinamide (nella descrizione), ceramidi (nella descrizione), ialuronico (nella descrizione)"
+"perche":"titolo: «cream» · sottotipo: «cream» · attivi: niacinamide (6° nell'INCI)"
 },
 "lk-800513":{
 "da":"sieri",
@@ -14908,6 +14886,11 @@
 "a":"maschere",
 "perche":"titolo: «masque» · sottotipo: «exfoli»"
 },
+"sb-20394_24017":{
+"da":"maschere",
+"a":"capelli",
+"perche":"descrizione: capelli · sottotipo: «mask» · attivi: ceramidi (nella descrizione)"
+},
 "sb-31630_36583":{
 "da":"attivi",
 "a":"maschere",
@@ -15026,7 +15009,7 @@
 "sv-47173":{
 "da":"sieri",
 "a":"tonici",
-"perche":"titolo: «essence» · sottotipo: «mist» · attivi: centella (nella descrizione), ialuronico (nella descrizione), pantenolo (nella descrizione)"
+"perche":"titolo: «essence» · sottotipo: «mist» · attivi: pantenolo (4° nell'INCI), niacinamide (5° nell'INCI), centella (14° nell'INCI)"
 },
 "sv-51536":{
 "da":"maschere",
@@ -15118,6 +15101,11 @@
 "a":"creme",
 "perche":"titolo: «balsamo» · sottotipo: «repair» · attivi: ialuronico (nella descrizione)"
 },
+"tf-987964727":{
+"da":"maschere",
+"a":"capelli",
+"perche":"descrizione: capelli · sottotipo: «maschera»"
+},
 "ys-1052684694":{
 "da":"sieri",
 "a":"tonici",
@@ -15131,7 +15119,7 @@
 "ys-1125409751":{
 "da":"attivi",
 "a":"creme",
-"perche":"titolo: «crema» · sottotipo: «crema» · attivi: salicilico (nel titolo), antimacchia (nel titolo), retinoidi (nella descrizione)"
+"perche":"titolo: «crema» · sottotipo: «crema» · attivi: salicilico (nel titolo), antimacchia (nel titolo), centella (2° nell'INCI)"
 },
 "ys-1133226108":{
 "da":"maschere",
@@ -15151,7 +15139,7 @@
 "ys-1136986631":{
 "da":"creme",
 "a":"solari",
-"perche":"titolo: «sun cream» · sottotipo: «water» · attivi: ialuronico (nella descrizione)"
+"perche":"titolo: «sun cream» · sottotipo: «water» · attivi: niacinamide (10° nell'INCI), centella (14° nell'INCI), ialuronico (30° nell'INCI)"
 },
 "ys-1137393226":{
 "da":"sieri",
@@ -15170,6 +15158,14 @@
 }
 },
 "fuori":{
+"bc-732013301545":{
+"sottotipo":"corpo",
+"perche":"categoria del negozio: «skin care - body - body butter»"
+},
+"cf-9595":{
+"sottotipo":"corpo",
+"perche":"categoria del negozio: «igiene corpo e deodoranti»"
+},
 "lk-774244":{
 "sottotipo":"trucco",
 "perche":"titolo: «foundat»"

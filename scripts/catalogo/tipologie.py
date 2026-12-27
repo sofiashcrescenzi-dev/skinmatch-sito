@@ -33,6 +33,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).parent))
+import titoli  # noqa: E402  i sottotitoli dei prodotti per capelli
 from inci import _SENZA_RETINOLO  # noqa: E402  la stessa regola delle schede
 DATI = R / 'src' / 'data'
 
@@ -630,6 +631,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dai-feed', help='cartella dei feed (feeds-out) da cui leggere descrizioni e categorie dei negozi')
     ap.add_argument('--cache', default=str(R / 'feeds-out' / 'tipologie-feed.json'), help='dove tenere descrizioni e categorie lette dai feed')
+    ap.add_argument('--sottotitoli', action='store_true', help='rimette a posto i sottotitoli dei capelli in prodotti.json (con --dai-feed lo fa sempre)')
     ap.add_argument('--campione', type=int, default=0, help='stampa N prodotti a caso (seme fisso) da rivedere a mano')
     ap.add_argument('--seme', type=int, default=1812)
     ap.add_argument('--uscita', default=str(DATI / 'tipologie.json'))
@@ -672,6 +674,20 @@ def main():
     uscita = Path(a.uscita)
     if not uscita.exists() or uscita.read_text() != testo:
         uscita.write_text(testo)
+    # i sottotitoli dei prodotti per capelli nati come se fossero per la pelle (27/12/2026, titoli.sottotitolo_capelli)
+    if a.dai_feed or a.sottotitoli:
+        intero = json.loads((DATI / 'prodotti.json').read_text())
+        mano, cambiati = titoli.titoli_a_mano(), []
+        for p in intero['prodotti']:
+            r = cl.get(p['id']) or {}
+            if r.get('tipo') in ('capelli', 'shampoo') and not (mano.get(p['id']) or [None, None])[1]:
+                nuovo = titoli.sottotitolo_capelli(p.get('subtitle') or '', 'shampoo' if r['tipo'] == 'shampoo' else r.get('sottotipo'), p['name'])
+                if nuovo != (p.get('subtitle') or ''):
+                    p['subtitle'] = nuovo
+                    cambiati.append(p['id'])
+        if cambiati:
+            (DATI / 'prodotti.json').write_text(json.dumps(intero, ensure_ascii=False, separators=(',', ':')))
+        print('sottotitoli dei capelli rimessi a posto:', len(cambiati))
     perche = R / 'feeds-out' / 'tipologie-perche.json'
     if perche.parent.exists():
         perche.write_text(json.dumps({'_aggiornato': str(date.today()), 'prodotti': dict(sorted(cl.items()))}, ensure_ascii=False, indent=0))

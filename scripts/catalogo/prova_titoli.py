@@ -142,5 +142,21 @@ for caso in CATALOGO:
     if [t for t, _ in fuori] != attesi or (sotto is not None and [s for _, s in fuori] != sotto):
         sbagli += 1
         print(f'✗ catalogo: {[v["nome"] for v in voci]}\n    → {fuori}\n    atteso {attesi} {sotto or ""}')
+# i prodotti per capelli non sono per la pelle (27/12/2026): (sottotitolo, sottotipo, titolo) → atteso
+CAPELLI = [
+    (('Crema con acido lattico e pantenolo per i rossori', 'balsamo', 'Chin Cres'), 'Balsamo per capelli con acido lattico e pantenolo'),
+    (('Per i segni del tempo', 'maschera', 'Maschera rinforzante'), 'Maschera per capelli'),
+    (("Maschera con acido ialuronico e vitamina E per la barriera della pelle e l'idratazione", 'maschera', 'N.8 Moisture'), 'Maschera per capelli con acido ialuronico e vitamina E'),
+    (('Balsamo fortificante', 'balsamo', 'Bond Maintenance N.5'), 'Balsamo fortificante'),
+    (('Lozione di mantenimento stimolazione follicolare donna', 'lozione-fiale', 'Ri-crescita 1300'), 'Lozione di mantenimento stimolazione follicolare donna'),
+    (('Trattamento per la cute con caffeina, per la caduta dei capelli', 'lozione-fiale', 'Serum'), 'Trattamento per la cute con caffeina, per la caduta dei capelli'),
+    (('', 'balsamo', 'Balsamo Pure per capelli'), ''),
+    (('', 'maschera', 'Maschera nutriente leggera'), 'Maschera per capelli'),
+]
+for arg, atteso in CAPELLI:
+    n += 1
+    if titoli.sottotitolo_capelli(*arg) != atteso:
+        sbagli += 1
+        print(f'✗ capelli: {arg} → «{titoli.sottotitolo_capelli(*arg)}», atteso «{atteso}»')
 print(f'titoli: {n - sbagli}/{n} casi giusti')
 sys.exit(1 if sbagli else 0)
