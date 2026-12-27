@@ -13,8 +13,8 @@ import { giorniDelPeriodo, sulPrima, type Periodo, type Prima } from './periodo'
 // ── quello che le tre viste hanno in comune: il periodo, le persone, il confronto ──
 type Base = { per: Periodo; pp: Prima; traffico: Traffico; trafficoPrima?: Traffico | null };
 const MOTORI = new Set(['google', 'bing', 'altro_motore']);
-/** ⚠️ gli stessi assistenti contati prima in «Ricerche IA». La Panoramica mette nel canale delle IA anche gli arrivi dal server MCP. */
-const ASSISTENTI = new Set(['chatgpt', 'perplexity', 'gemini', 'claude', 'copilot', 'altra_ia']);
+/** Una regola sola (27/12/2026): chi arriva dalle IA è il canale «ia» della Panoramica, arrivi dal nostro server MCP compresi. */
+const ASSISTENTI = new Set(CANALI.find((c) => c.k === 'ia')!.famiglie);
 const quota = (a: number, b: number) => (b ? Math.round((a / b) * 100) : null);
 
 function base({ per, pp, traffico, trafficoPrima }: Base) {
