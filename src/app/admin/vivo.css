@@ -146,7 +146,7 @@
 @media (prefers-reduced-motion: reduce) { .vv, .vv * { animation: none !important; transition: none !important; } }
 
 /* ── TRAFFICO, RICERCHE IA E TEST (27/12/2026): le forme nuove e i disegni, coi colori di sopra ── */
-.adm-viva { --p-risposta: #b8552c; --p-indice: #8e4a86; --p-addestramento: #cf9222; --p-google: #1280a3; --p-bing: #cf9222; --p-chiamate: #7b4b33; --p-viso: #b8552c; --p-cute: #1280a3; }
+.adm-viva { --p-risposta: #b8552c; --p-indice: #8e4a86; --p-addestramento: #cf9222; --p-google: #1280a3; --p-bing: #cf9222; --p-chiamate: #7b4b33; --p-letture: #7b4b33; --p-viso: #b8552c; --p-cute: #1280a3; }
 .vv-chiave i.parte { width: 12px; height: 12px; border-radius: 4px; background: var(--c); } .vv-chiave i.parte.tutti { background: #ebc3a6; } .vv-chiave i.parte.restano { background: var(--vv-linea); }
 /* un gruppo dentro la pagina, e in fondo le parole su chi viene contato */
 .vv-capo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px 14px; margin-top: clamp(12px, 2vw, 24px); } .vv-capo h2 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; } .vv-capo p { font-size: 15px; line-height: 1.45; color: var(--vv-tenue); max-width: 68ch; } .vv-capo .vv-tessera { background: var(--vv-carta); }

@@ -48,10 +48,12 @@ export function creaVista({ S }) {
       coda: i + f > 0 && Dettagli('Giorno per giorno', () => Tabella('Test giorno per giorno', [['Giorno'], ['Cominciati', 1], ['Finiti', 1]], s.map((x, j) => [maiusc(lunga(x.g)), num(X.serieIniziati.ora[j].v), num(x.v)]).reverse())) });
   }
   function Smettono(X) {
-    const p = X.percorsi, tanti = p.filter((x) => x.iniziati >= 10).sort((a, b) => a.finiti / a.iniziati - b.finiti / b.iniziati), g = tanti[0], persi = Math.max(0, X.iniziati.v - X.finiti.v);
+    const p = X.percorsi, tanti = p.filter((x) => x.iniziati >= 10).sort((a, b) => a.finiti / a.iniziati - b.finiti / b.iniziati), g = tanti[0], persi = Math.max(0, X.iniziati.v - X.finiti.v), si = p.reduce((t, x) => t + x.iniziati, 0), sf = p.reduce((t, x) => t + x.finiti, 0);
     return Riquadro({ titolo: 'Dove smettono', icona: 'fermo', passo: 'p7', che: CHE.smettono, frase: !X.iniziati.v ? 'Nel periodo nessun test da raccontare.' : [`${persi ? `${quanti(persi, 'test si è fermato', 'test si sono fermati')} prima della fine.` : 'Nessun test si è fermato per strada.'}`, g && g.finiti < g.iniziati && ` Il percorso che perde di più è «${g.nome}»: lo finiscono in ${suCento(pct(g.finiti, g.iniziati))}.`] },
       Restano({ moto, chiave: 'restano', righe: p.map((x) => ({ nome: x.nome, tutti: x.iniziati, restano: x.finiti, testo: x.iniziati ? `${num(x.finiti)} su ${num(x.iniziati)}` : num(x.finiti), coda: x.iniziati ? (x.finiti < x.iniziati ? `${num(x.iniziati - x.finiti)} non ${x.iniziati - x.finiti === 1 ? 'arriva' : 'arrivano'} al risultato` : 'arrivano tutti al risultato') : 'nessuno lo ha cominciato' })), nomi: ['cominciati', 'finiti'] }),
-      Dettagli('Tutti i numeri dei percorsi', () => Tabella('I percorsi', [['Percorso'], ['Iniziati', 1], ['Finiti', 1], ['Completati', 1], ['Tempo medio', 1], ['Sul sito', 1]], p.map((x) => [x.nome, num(x.iniziati), num(x.finiti), `${num(x.quota)}%`, x.tempo ? `${minuti(x.tempo.minuti)} (${num(x.tempo.su)})` : '—', `circa ${num(x.minuti)} min`]))));
+      // il totale toglie i robot riconosciuti prima del 21 dicembre, i percorsi no: si dice qui, dove le due somme si vedono insieme
+      (si > X.iniziati.v || sf > X.finiti.v) && Nota(`Sommando i percorsi vengono ${num(si)} cominciati e ${num(sf)} finiti, più del totale: dentro ci sono ancora i test dei robot di prima del 21 dicembre, che il totale toglie.`),
+      Dettagli('Tutti i numeri dei percorsi', () => Tabella('I percorsi', [['Percorso'], ['Iniziati', 1], ['Finiti', 1], ['Completati', 1], ['Tempo tipico', 1], ['Sul sito', 1]], p.map((x) => [x.nome, num(x.iniziati), num(x.finiti), `${num(x.quota)}%`, x.tempo ? `${minuti(x.tempo.minuti)} (${num(x.tempo.su)})` : '—', `circa ${num(x.minuti)} min`]))));
   }
   function Durano(X) {
     const v = X.percorsi.filter((x) => x.tempo), lontano = [...v].filter((x) => x.tempo.su >= 5).sort((a, b) => Math.abs(b.tempo.minuti - b.minuti) - Math.abs(a.tempo.minuti - a.minuti))[0], d = lontano && lontano.tempo.minuti - lontano.minuti;
@@ -61,14 +63,14 @@ export function creaVista({ S }) {
   }
   function Esce(X) {
     const b = X.biotipi, tot = b.reduce((t, x) => t + x.v, 0), riga = (x) => ({ segno: Luna(x.area), nome: x.nome, v: x.v, coda: AREA[x.area] });
-    return Riquadro({ titolo: 'Che cosa esce', icona: 'luna', passo: 'p7', che: CHE.esce, frase: !b.length ? 'Nel periodo nessun biotipo è uscito.' : b.length === 1 ? `È uscito un biotipo solo: ${b[0].nome}.` : `Il più uscito è «${b[0].nome}», ${num(b[0].v)} volte su ${num(tot)}.` },
+    return Riquadro({ titolo: 'Che cosa esce', icona: 'luna', passo: 'p7', che: CHE.esce, frase: !b.length ? 'Nel periodo nessun biotipo è uscito.' : b.length === 1 ? `È uscito un biotipo solo: ${b[0].nome}.` : `Quello che esce più spesso è «${b[0].nome}», ${num(b[0].v)} volte su ${num(tot)}.` },
       b.length > 0 && el('div', { class: 'vv-luoghi vv-lune' }, Provenienze({ moto, chiave: 'biotipi', righe: b.slice(0, 6).map(riga) })), b.length > 6 && Dettagli(b.length === 7 ? 'L’altro biotipo' : `Gli altri ${num(b.length - 6)} biotipi`, () => Tabella('Biotipi usciti', [['Biotipo'], ['Area'], ['Volte', 1]], b.slice(6).map((x) => [x.nome, AREA[x.area] || 'non più sul sito', num(x.v)]))));
   }
   function Toccano(X) {
-    const n = X.tocchi, f = X.finiti.v, tanti = f >= 10, q = tanti ? (n / f) * 10 : Math.min(10, n), nome = (c) => { const [, id = '', altro] = c.split('-'), p = X.percorsi.find((x) => x.id === id); return `${p ? p.nome : 'Risultato'}${altro ? ', fra le alternative' : ', dalla routine'}`; };
+    const n = X.tocchi, f = X.finiti.v, tanti = f >= 10 && n > 0, ogni = tanti ? [10, 20, 50, 100].find((b) => (n / f) * b >= 1) || 100 : 0, q = tanti ? (n / f) * ogni : Math.min(10, n), nome = (c) => { const [, id = '', altro] = c.split('-'), p = X.percorsi.find((x) => x.id === id); return `${p ? p.nome : 'Risultato'}${altro ? ', fra le alternative' : ', dalla routine'}`; };
     return Scheda({ nome: 'Quanti toccano un prodotto', icona: 'borsa', passo: 'p5', valore: cifra('tocchi', n), unita: n === 1 ? 'tocco dal risultato' : 'tocchi dal risultato', che: CHE.tocca,
-      frase: !f ? 'Nel periodo nessun risultato da cui toccare un prodotto.' : !n ? `Dopo ${quanti(f, 'test finito', 'test finiti')}, nessuno ha toccato un prodotto.` : tanti ? `Sono ${num(n)} su ${num(f)} test finiti${n / f < 0.05 ? ': meno di uno ogni venti' : `, circa ${Math.round(q) <= 1 ? 'uno' : num(q)} ogni dieci`}.` : `Sono ${num(n)} su ${num(f)} test finiti: troppo pochi per una media.`,
-      forma: el('div', { class: 'vv-centro' }, Vassoio({ moto, quanti: q, dice: tanti ? `${dec(q)} tocchi ogni 10 test finiti` : `${num(n)} tocchi` }), el('p', { class: 'vv-chiave' }, tanti ? 'colorati quelli toccati ogni dieci test finiti' : 'un flacone colorato per ogni tocco')),
+      frase: !f ? 'Nel periodo nessun risultato da cui toccare un prodotto.' : !n ? `Dopo ${quanti(f, 'test finito', 'test finiti')}, nessuno ha toccato un prodotto.` : tanti ? `Sono ${num(n)} su ${num(f)} test finiti, ${n >= f ? 'almeno uno a testa' : n / f >= 0.3 ? `circa ${num(q)} ogni dieci` : `circa uno ogni ${num(f / n)}`}.` : `Sono ${num(n)} su ${num(f)} test finiti: troppo pochi per una media.`,
+      forma: el('div', { class: 'vv-centro' }, Vassoio({ moto, quanti: q, dice: tanti ? `${dec(q)} tocchi ogni ${ogni} test finiti` : `${num(n)} tocchi` }), el('p', { class: 'vv-chiave' }, tanti ? `colorati i tocchi ogni ${ogni} test finiti` : 'un flacone colorato per ogni tocco')),
       coda: X.daTest.length > 0 && Dettagli('Da quale risultato', () => Provenienze({ moto, chiave: 'da-test', righe: X.daTest.map((x) => ({ nome: nome(x.k), v: x.v })) })) });
   }
   function Guasti(X) {

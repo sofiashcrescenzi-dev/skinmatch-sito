@@ -46,7 +46,7 @@ export function creaVista({ S, vai }) {
       prima: X.persone.prima != null && `${quanti(X.persone.prima, 'visita', 'visite')} dagli assistenti${A?.risposte.prima != null ? ` e ${quanti(A.risposte.prima, 'pagina aperta', 'pagine aperte')} per rispondere` : ''}.`,
       oggi: X.oggiPersone != null && `Oggi, finora: ${A?.oggi != null ? `${A.oggi ? quanti(A.oggi, 'pagina aperta', 'pagine aperte') : 'nessuna pagina aperta'} per rispondere, ` : ''}${X.oggiPersone ? quanti(X.oggiPersone, 'visita', 'visite') : 'nessuna visita'} dagli assistenti.`,
       scena: A && el('ul', { class: 'vv-gesti', 'aria-label': 'Tre cose diverse' }, gesto(Lettura(), num(A.robot.v), 'pagine lette dai robot'), gesto(Risposta(), num(a), 'aperte per rispondere', 'risposta'), gesto(Porta({ moto, aperta: a ? n / a : n ? 1 : 0 }), num(n), 'visite di persone', 'persone')),
-      didascalia: 'Tre cose diverse, mai sommate. La porta è aperta quanto le visite per ogni risposta.' });
+      didascalia: 'Tre cose diverse, mai sommate. La porta si apre di più quando, a parità di risposte, arrivano più visite.' });
   }
   function Persone(X) {
     const n = X.persone.v, f = X.entrate.fonti, c = X.entrate.coppie, p = X.entrate.pagine;
@@ -65,7 +65,7 @@ export function creaVista({ S, vai }) {
   function Robot(X) {
     const A = X.ia, i = A.indice.v, d = A.addestramento.v, chi = (t) => [...A.assistenti].sort((a, b) => b[t] - a[t]).filter((x) => x[t] > 0)[0], a = chi('ricerca'), b = chi('addestramento');
     return Riquadro({ titolo: 'Quanto leggono i robot', icona: 'ingranaggio', passo: 'p5', tinta: 'velo', che: CHE.robot, disegno: Lettura(), frase: !i && !d ? 'Nel periodo nessun robot delle IA è passato.' : lista([a && `Per l’indice legge soprattutto ${a.nome}`, b && `${a ? 'per' : 'Per'} l’addestramento soprattutto ${b.nome}`].filter(Boolean)) + '.' },
-      el('div', { class: 'vv-forma' }, Valori([['Per l’indice', cifra('indice', i), Cambio(A.indice, k(A.indice))], ['Per l’addestramento', cifra('addestramento', d), Cambio(A.addestramento, k(A.addestramento))]])), i + d > 0 && Pile({ moto, chiave: 'pile-robot', nome: 'Letture dei robot', giorni: A.giorni.map((x) => ({ g: x.g, letture: x.letture })), parti: [['indice', 'letture, indice e addestramento insieme']] }));
+      el('div', { class: 'vv-forma' }, Valori([['Per l’indice', cifra('indice', i), Cambio(A.indice, k(A.indice))], ['Per l’addestramento', cifra('addestramento', d), Cambio(A.addestramento, k(A.addestramento))]])), i + d > 0 && Pile({ moto, chiave: 'pile-robot', nome: 'Letture dei robot', giorni: A.giorni.map((x) => ({ g: x.g, letture: x.letture })), parti: [['letture', 'letture, indice e addestramento insieme']] }));
   }
   function Chi(X) {
     const A = X.ia, v = A.assistenti, chi = S.chi === 'tutte' ? 'tutte' : 'risposta', utili = v.filter((x) => x.utente > 0), tot = v.reduce((t, x) => t + x.tutte, 0);
