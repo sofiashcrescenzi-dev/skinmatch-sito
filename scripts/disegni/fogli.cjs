@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('/Users/greeko/Agoranomos/squadra/lavoro/pw/node_modules/playwright');
 const EXE = '/Users/greeko/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-x64/chrome-headless-shell';
 const Q = __dirname, leggi = f => fs.readFileSync(path.join(Q, f), 'utf8');
-const FILE = ['motore/motore.js', 'motore/volti-dati.js', 'motore/volti.js', 'motore/mani2.js', 'motore/nuca.js', 'pelle.js', 'cute.js', 'cose.js', 'scene.js', 'scene-cose.js'].filter(f => fs.existsSync(path.join(Q, f)));
+const FILE = ['motore/motore.js', 'motore/volti-dati.js', 'motore/volti-dati2.js', 'motore/volti.js', 'motore/mani2.js', 'motore/nuca.js', 'pelle.js', 'cute.js', 'cose.js', 'cose2.js', 'scene.js', 'scene-cose.js', 'scene-rivista.js'].filter(f => fs.existsSync(path.join(Q, f)));
 (async () => {
   const [uscita, scala = '.18', ...nomi] = process.argv.slice(2), s = +scala;
   const html = `<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#FAF6F4;font:15px sans-serif;color:#2E1C15}#g{display:flex;flex-wrap:wrap;gap:14px;padding:14px;width:1500px}figure{margin:0;text-align:center}svg{display:block}</style><div id="g"></div>${FILE.map(f => `<script>${leggi(f)}</script>`).join('')}`;

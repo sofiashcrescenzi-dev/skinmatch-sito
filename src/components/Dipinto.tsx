@@ -4,7 +4,7 @@ import Lune, { haLune } from '@/components/Lune';
 // acquerelli del 26/12. Il testo gli gira intorno e non ci passa mai sotto. Con «materia» spenta tornano gli acquerelli.
 const MISURE = { biotipi: [480, 479], ingredienti: [480, 479], catalogo: [480, 480], marche: [479, 480], integratori: [480, 480], assistenti: [480, 480], sapevi: [480, 479] } as const;
 const SCENE: Record<keyof typeof MISURE, string> = {
-  biotipi: 'normale', ingredienti: 'cat-sieri', catalogo: 'cat-creme', marche: 'fam-farmacia', integratori: 'cat-integratori', assistenti: 'test-viso', sapevi: 'macchie',
+  biotipi: 'normale', ingredienti: 'cat-sieri', catalogo: 'cat-creme', marche: 'fam-farmacia', integratori: 'cat-integratori', assistenti: 'test-viso', sapevi: 'riv-metodo',
 };
 
 export default function Dipinto({ nome }: { nome: keyof typeof MISURE }) {

@@ -1,6 +1,7 @@
 import Foto from '@/components/Foto';
 import NOMI from '@/data/lune.json';
 import ARTICOLI from '@/data/lune-articoli.json';
+import CURIOSITA from '@/data/lune-nozioni.json';
 import { acceso } from '@/lib/ritocchi';
 import '@/app/lune.css';
 
@@ -11,6 +12,8 @@ import '@/app/lune.css';
 type PropsFoto = React.ComponentProps<typeof Foto>;
 /** La scena di un articolo della Rivista (src/data/lune-articoli.json). Un articolo nuovo senza scena tiene la sua fotografia. */
 export const luneArticolo = (slug: string): string | undefined => (ARTICOLI as Record<string, string>)[slug];
+/** La scena di una curiosità (src/data/lune-nozioni.json). Chi non ne ha una giusta resta di solo testo: mai un disegno che c'entra poco. */
+export const luneNozione = (id: string): string | undefined => (CURIOSITA as Record<string, string>)[id];
 export const haLune = (nome?: string | null): nome is string => !!nome && acceso('materia') && (NOMI as string[]).includes(nome);
 
 export default function Lune({ nome, foto, modo = 'carta', priorita = false, alt = '', classe = '', larga = '(max-width: 760px) 40vw, 200px' }: {

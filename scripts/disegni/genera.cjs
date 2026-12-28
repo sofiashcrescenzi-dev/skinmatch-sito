@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
 const { chromium } = require('/Users/greeko/Agoranomos/squadra/lavoro/pw/node_modules/playwright');
 const EXE = '/Users/greeko/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-x64/chrome-headless-shell';
 const Q = __dirname, leggi = f => fs.readFileSync(path.join(Q, f), 'utf8'), DOVE = path.join(Q, '../../public/lune'), TMP = path.join(Q, 'tmp-' + process.pid);
-const FILE = ['motore/motore.js', 'motore/volti-dati.js', 'motore/volti.js', 'motore/mani2.js', 'motore/nuca.js', 'pelle.js', 'cute.js', 'cose.js', 'scene.js', 'scene-cose.js'].filter(f => fs.existsSync(path.join(Q, f)));
+const FILE = ['motore/motore.js', 'motore/volti-dati.js', 'motore/volti-dati2.js', 'motore/volti.js', 'motore/mani2.js', 'motore/nuca.js', 'pelle.js', 'cute.js', 'cose.js', 'cose2.js', 'scene.js', 'scene-cose.js', 'scene-rivista.js'].filter(f => fs.existsSync(path.join(Q, f)));
 (async () => {
   fs.mkdirSync(DOVE, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
   const b = await chromium.launch({ executablePath: EXE });

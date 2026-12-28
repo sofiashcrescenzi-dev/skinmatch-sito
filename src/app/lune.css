@@ -27,6 +27,8 @@
 .lune-solo .lune-segno { height: 94%; }
 /* nelle carte dei bisogni (/integratori): piccolo, in alto a destra; le parole gli stanno accanto */
 .bisogno-carta:has(> .lune) { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(56px, 104px); column-gap: 14px; align-content: start; grid-auto-flow: dense; }
+/* testo e disegno affiancati vogliono carte larghe: tre colonne al computer, non quattro */
+.griglia:has(> .bisogno-carta > .lune) { grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); }
 .bisogno-carta > .lune { grid-column: 2; grid-row: 1 / span 4; align-self: start; width: 100%; margin: -2px -4px 0 0; }
 .bisogno-carta:has(> .lune) > :not(.lune) { grid-column: 1; margin-top: 0; }
 
