@@ -3,6 +3,7 @@ import { TEST, BIOTIPI, CATALOGO, TERMINI, ATTIVI, conAttivo, fotoDi, immagine, 
 import { RisultatiSalvati } from '@/components/RisultatiSalvati';
 import { nelGruppo, PRODOTTI } from '@/lib/catalogo';
 import Foto from '@/components/Foto';
+import Lune, { haLune, luneArticolo } from '@/components/Lune';
 import { Invito, Stendi } from '@/components/Inviti';
 import { ConTermini } from '@/components/Termini';
 import RicercaCentrale from '@/components/RicercaCentrale';
@@ -190,13 +191,13 @@ export default function Home() {
             {pelle.map((b, i) => (
               <li key={b.id}>
                 <Link href={`/biotipi/${b.id}`} className="specchio-riga" style={{ ['--tono' as string]: `var(--f${(i % 6) + 1})` }}>
-                  <span className="specchio-mezze" aria-hidden="true">
+                  {haLune(b.id) ? <Lune nome={b.id} modo="solo" larga="44px" /> : <span className="specchio-mezze" aria-hidden="true">
                     {[0, 1].map((k) => {
                       const im = immagine(fotoDi(b));
                       // eslint-disable-next-line @next/next/no-img-element
                       return <span key={k}>{im && <img src={im.piccola} alt="" loading="lazy" decoding="async" style={im.fuoco ? { objectPosition: im.fuoco } : undefined} />}</span>;
                     })}
-                  </span>
+                  </span>}
                   <span className="specchio-testo">
                     <span className="specchio-frase">«{ALLO_SPECCHIO[b.id] || b.motto}»</span>
                     <span className="specchio-nome">{b.titolo} <span aria-hidden="true">→</span></span>
@@ -222,7 +223,7 @@ export default function Home() {
           </div>
           <div className="rv-corpo lt-home" style={{ ['--tono' as string]: 'var(--f2)' }}>
             <Link href={`/rivista/${ultimo.slug}`} className="rv-grande">
-              <Foto nome={ultimo.immagine?.file || 'rivista'} sizes="(max-width: 860px) 100vw, 44vw" />
+              <Lune nome={luneArticolo(ultimo.slug)} larga="(max-width: 860px) 40vw, 220px" foto={{ nome: ultimo.immagine?.file || 'rivista', sizes: '(max-width: 860px) 100vw, 44vw' }} />
               <span className="titolo-3">{ultimo.titolo}</span>
               <span className="testo-carta">{ultimo.sommario}</span>
               <span className="rv-meta">{datiLettura(letturaDi(ultimo))}</span>
@@ -294,7 +295,7 @@ export default function Home() {
             const marche = Object.entries(conta).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([m]) => m);
             return (
               <Link key={x.id} href={`/catalogo/${x.id}`} className="carta-foto famiglia-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
-                <Foto nome={x.immagine || 'glossario'} sizes="(max-width: 760px) 100vw, 25vw" />
+                <Lune nome={`fam-${x.id}`} foto={{ nome: x.immagine || 'glossario', sizes: '(max-width: 760px) 100vw, 25vw' }} />
                 <span className="corpo">
                   <span className="titolo-3">{x.nome}</span>
                   <span className="testo-carta">{x.descrizione}</span>
@@ -321,7 +322,7 @@ export default function Home() {
               return (
                 <li key={id}>
                   <Link href={`/catalogo/${id}`} className="carta-foto" style={{ ['--rapporto' as string]: '3 / 2' }}>
-                    <Foto nome={c.immagine} riserva={`/images/cat-${c.id}.jpg`} sizes="(max-width: 760px) 100vw, 20vw" />
+                    <Lune nome={`cat-${c.id}`} foto={{ nome: c.immagine, riserva: `/images/cat-${c.id}.jpg`, sizes: '(max-width: 760px) 100vw, 20vw' }} />
                     <span className="corpo">
                       <span className="etichetta">{i + 1} · {quando}</span>
                       <span className="titolo-3">{nome}</span>

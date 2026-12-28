@@ -5,6 +5,7 @@ import { TIPO_ARTICOLO } from '@/lib/formato';
 import Foto from '@/components/Foto';
 import SchedeRivista from '@/components/SchedeRivista';
 import { Mezze, letturaDi } from '@/components/Letture';
+import Lune, { luneArticolo } from '@/components/Lune';
 
 export const metadata: Metadata = {
   title: 'La Rivista: guide, novità e confronti sulla skincare',
@@ -90,7 +91,7 @@ export default function RivistaPage() {
               </header>
               <div className="rv-corpo">
                 <Link href={`/rivista/${testa.slug}`} className="rv-grande">
-                  <Foto nome={testa.immagine?.file || 'rivista'} sizes="(max-width: 860px) 100vw, 44vw" />
+                  <Lune nome={luneArticolo(testa.slug)} larga="(max-width: 860px) 40vw, 220px" foto={{ nome: testa.immagine?.file || 'rivista', sizes: '(max-width: 860px) 100vw, 44vw' }} />
                   <span className="rv-meta">{TIPO[testa.tipo] || testa.tipo} · {data(testa.pubblicato_il)}</span>
                   <span className="titolo-3">{testa.titolo}</span>
                   <span className="piccolo">{testa.sommario}</span>
@@ -100,7 +101,7 @@ export default function RivistaPage() {
                     {resto.map((a) => (
                       <li key={a.slug}>
                         <Link href={`/rivista/${a.slug}`} className="rv-riga">
-                          <Mezze foto={letturaDi(a).foto} />
+                          <Mezze foto={letturaDi(a).foto} lune={letturaDi(a).lune} />
                           <span className="rv-riga-testo">
                             <span className="rv-riga-titolo">{a.titolo}</span>
                             <span className="rv-meta">{TIPO[a.tipo] || a.tipo} · {breve(a.pubblicato_il)}</span>

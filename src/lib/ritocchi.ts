@@ -18,8 +18,9 @@ export const RITOCCHI = {
   /** I quattro test della home nelle due mezzelune (components/blocchi/TestVivi.tsx, test-vivi.css). Scelta 109 del PO, 25/12:
       dei quattro blocchi provati entra solo questo; apertura, scaffale e tipi di pelle restano com'erano. */
   test: true,
-  /** La materia nuova: vetro satinato e acquerello su scheda prodotto, bottoni, barra e carte dei test (app/materia.css, public/materia).
-      Scelta 228 del PO, 27/12. Apertura e risultato restano com'erano finché non ci sono le altre persone dipinte. */
+  /** La materia nuova: vetro satinato e mezzelune disegnate (app/materia.css, app/lune.css, components/Lune.tsx, public/lune,
+      scripts/disegni). Scelta 228 del PO, 27/12, poi il 28/12 «puoi sviluppare il nuovo skinmatch con lo stile che abbiamo fatto». Le due facce
+      dell'apertura restano fotografie. */
   materia: true,
 };
 export type Ritocco = keyof typeof RITOCCHI;

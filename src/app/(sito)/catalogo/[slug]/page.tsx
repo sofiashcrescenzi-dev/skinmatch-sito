@@ -5,7 +5,7 @@ import { CATALOGO } from '@/lib/dati';
 import { nelGruppo } from '@/lib/catalogo';
 import Catalogo from '@/components/Catalogo';
 import Contesto from '@/components/Contesto';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import { Stendi } from '@/components/Inviti';
 import { incrociDellaCategoria, PER } from '@/lib/percorsi';
 import { indirizzo } from '@/lib/indirizzo';
@@ -55,7 +55,7 @@ export default async function GruppoPage({ params }: { params: Promise<{ slug: s
           <p className="intro">{g.descrizione}</p>
           <Stendi href="/test">Quali vanno bene per te? Fai il test</Stendi>
         </div>
-        {g.immagine && <Foto nome={g.immagine} riserva={g.tipo === 'categoria' ? `/images/cat-${g.id}.jpg` : g.id === 'k-beauty' ? '/images/kbeauty-mask.jpg' : undefined} priorita style={{ aspectRatio: 'var(--ap-foto, 3 / 2)' }} sizes="(max-width: 760px) 100vw, 45vw" />}
+        {g.immagine && <Lune nome={g.id === 'qualita-prezzo' ? 'cat-creme' : `${g.tipo === 'categoria' ? 'cat' : 'fam'}-${g.id}`} modo="testa" priorita larga="(max-width: 760px) 42vw, 200px" foto={{ nome: g.immagine, riserva: g.tipo === 'categoria' ? `/images/cat-${g.id}.jpg` : g.id === 'k-beauty' ? '/images/kbeauty-mask.jpg' : undefined, priorita: true, style: { aspectRatio: 'var(--ap-foto, 3 / 2)' }, sizes: '(max-width: 760px) 100vw, 45vw' }} />}
       </header>
       {acceso('contesto') && <Contesto id={g.id} senza={letture.map((l) => l.slug)} />}
       {perTipo.length > 0 && (

@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import FotoProdotto from '@/components/FotoProdotto';
 import { ritaglio } from '@/lib/ritaglio';
 import SceltaRoutine from '@/components/conto/SceltaRoutine';
@@ -51,7 +51,7 @@ export function RoutineVista({ io, ricarica, esempio }: { io: Io; ricarica: () =
     <section id="routine" className="pila ms-sez" aria-labelledby="routine-t" style={{ ['--gap' as string]: '18px' }}>
       {bt && (
         <article className="ms-biotipo">
-          <Foto nome={fotoDi(bt.b)} className="ms-biotipo-foto" sizes="(max-width: 760px) 100vw, 38vw" />
+          <Lune nome={bt.b.id} classe="ms-lune" foto={{ nome: fotoDi(bt.b), className: 'ms-biotipo-foto', sizes: '(max-width: 760px) 100vw, 38vw' }} />
           <div className="ms-biotipo-testo pila" style={{ ['--gap' as string]: '10px' }}>
             <span className="etichetta">Il tuo biotipo</span>
             <h2 id="routine-t" className="titolo-2">{bt.b.titolo}</h2>

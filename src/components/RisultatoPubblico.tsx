@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Icona from '@/components/Icona';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import { Invito } from '@/components/Inviti';
 import { BIOTIPI, PERCORSI_SCELTA, fotoDi } from '@/lib/dati';
 import { testoCarta, percorsoDelBiotipo } from '@/lib/condividi';
@@ -18,7 +18,7 @@ export default function RisultatoPubblico({ biotipo }: { biotipo?: string }) {
   return (
     <main className="contenitore sezione pila rp" style={{ ['--gap' as string]: 'clamp(28px, 5vw, 48px)' }}>
       <section className="rp-testa">
-        {b && <Foto nome={fotoDi(b)} className="rp-foto" sizes="(max-width: 760px) 80vw, 420px" priorita />}
+        {b && <Lune nome={b.id} modo="testa" priorita larga="(max-width: 760px) 42vw, 200px" foto={{ nome: fotoDi(b), className: 'rp-foto', sizes: '(max-width: 760px) 80vw, 420px', priorita: true }} />}
         <div className="pila rp-testo" style={{ ['--gap' as string]: '14px' }}>
           <span className="etichetta">{b ? `Un risultato del test · ${b.titolo}` : 'Il test di Skinmatch'}</span>
           <h1 className="sopratitolo rp-titolo">{t.card}</h1>

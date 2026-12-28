@@ -9,7 +9,7 @@ import { DATA_METODO } from '@/lib/dati';
 import prodotti from '@/data/prodotti.json';
 import { ConTermini } from '@/components/Termini';
 import { Invito, Stendi } from '@/components/Inviti';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import { ritaglio } from '@/lib/ritaglio';
 import Campione from '@/components/Campione';
@@ -139,6 +139,8 @@ const DATA_CATALOGO = (prodotti as { _aggiornato?: string })._aggiornato || null
 // sito le sue foto e, per andare veloce, le pagine dei link che entrano nello schermo: «biotipo-psoriasica-800.webp» e
 // /biotipi/psoriasica dicevano al server il tipo senza che nessuno toccasse niente. Per i tipi che parlano di salute la foto è
 // quella del test appena fatto, la stessa per tutti; i link ai tipi e ai prodotti si caricano solo se la persona li tocca.
+// ⚠️ stessa regola per le mezzelune: il nome dell'immagine non deve dire al sito che pelle ha chi legge
+const luneNelRisultato = (b: { id: string; area: string }) => (TIPI_SALUTE.has(b.id) ? `test-${b.area === 'pelle' ? 'viso' : b.area}` : b.id);
 const fotoNelRisultato = (b: { id: string; famiglia: string }, delTest: string) => (TIPI_SALUTE.has(b.id) ? delTest : fotoDi(b));
 
 export default function Risultato({ r, azioni, condiviso, metodoCambiato, condivisione, tetto, cambiaTetto }: { r: R; azioni: React.ReactNode; condiviso?: boolean; metodoCambiato?: boolean; condivisione?: { titolo: string; messaggio?: string; indirizzo?: string; storia?: { src: string; nome: string } }; tetto?: number; cambiaTetto?: (n: number) => void }) {
@@ -212,7 +214,7 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
             {/* ⚠️ 24/11/2026: sotto la foto restava uno spazio vuoto accanto al consiglio del medico; ora c'è il video della
                 routine, in sovrimpressione, e sotto tutti i modi di condividere (solo nel primo biotipo) */}
             <div className="pila ris-foto" style={{ ['--gap' as string]: '14px' }}>
-              <Foto nome={fotoNelRisultato(a.biotipo, r.percorso.immagine)} className="foto-biotipo" sizes="(max-width: 760px) 100vw, 40vw" />
+              <Lune nome={luneNelRisultato(a.biotipo)} classe="lune-riquadro" foto={{ nome: fotoNelRisultato(a.biotipo, r.percorso.immagine), className: 'foto-biotipo', sizes: '(max-width: 760px) 100vw, 40vw' }} />
               {ia === 0 && g.passi.length > 0 && (
                 <GuardaInSovrimpressione g={g} biotipo={a.biotipo.titolo} nome={a.area === 'pelle' ? 'Skin routine' : 'Routine'}
                   testo={condiviso ? 'Guarda la sua routine' : 'Guarda la mia routine'} />

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TERMINI, articoliDelTermine } from '@/lib/dati';
 import { ConTermini } from '@/components/Termini';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import Cerca from './Cerca';
 import IconaAttivo from '@/components/IconaAttivo';
 import { chiaveIcona } from '@/components/IconaAttivo';
@@ -27,7 +27,7 @@ export default function GlossarioPage() {
           <h1 className="sopratitolo">Le parole della pelle, in due righe</h1>
           <p className="intro">Ogni termine che trovi sottolineato sul sito, con la sua piccola «i», si spiega qui. Toccalo dove lo incontri, o cercalo.</p>
         </div>
-        <Foto nome="glossario" priorita style={{ aspectRatio: '3 / 2' }} sizes="(max-width: 760px) 100vw, 45vw" credito />
+        <Lune nome="normale-disidratata" modo="testa" priorita larga="(max-width: 760px) 42vw, 200px" foto={{ nome: 'glossario', priorita: true, style: { aspectRatio: '3 / 2' }, sizes: '(max-width: 760px) 100vw, 45vw', credito: true }} />
       </header>
       <Cerca termini={TERMINI.map((t) => ({ id: t.id, nome: t.nome, parole: t.parole }))} />
       {GRUPPI.map(([k, nome]) => {

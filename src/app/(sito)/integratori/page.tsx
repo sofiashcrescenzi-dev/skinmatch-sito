@@ -1,4 +1,5 @@
 import Dipinto from '@/components/Dipinto';
+import Lune from '@/components/Lune';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BIOTIPI } from '@/lib/dati';
@@ -34,6 +35,7 @@ export default function Integratori() {
           const quanti = prodottiDelBisogno(b.chiave, 99).length;
           return (
             <Link key={b.chiave} href={`/biotipi/${b.biotipo}`} className="carta pila bisogno-carta" style={{ ['--gap' as string]: '8px' }}>
+              <Lune nome={b.biotipo} modo="solo" larga="70px" />
               <span className="titolo-3">{b.domanda}</span>
               {bio && <span className="piccolo">{bio.motto}</span>}
               <span className="piccolo bisogno-attivi">{[...new Set(b.autorizzati.map((a) => a.nome.replace(/ \(.*\)/, '')))].join(' · ')}</span>

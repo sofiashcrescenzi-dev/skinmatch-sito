@@ -10,7 +10,7 @@ import { estesa, type SchedaEstesa } from '@/lib/schede';
 import { ConTermini } from '@/components/Termini';
 import Campione from '@/components/Campione';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
-import { cz, ritaglio } from '@/lib/ritaglio';
+import { ritaglio } from '@/lib/ritaglio';
 import InfoNegozio from '@/components/InfoNegozio';
 import { Invito, Stendi } from '@/components/Inviti';
 import { LAVORO, percheSimile } from '@/lib/simili';
@@ -179,7 +179,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
       </nav>
 
       <header className="p-testa">
-        <div className="p-foto"><FotoProdotto src={p.image} taglio={ritaglio(p)} intera={cz(p)?.[3] === 't'} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
+        <div className="p-foto"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
           {/* la marca porta alla sua pagina e gli attivi alla loro (19/11/2026, voti r-marche e r-ingredienti) */}
           <span className="etichetta">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{pas ? ` · ${pas[0]}` : ''}</span>

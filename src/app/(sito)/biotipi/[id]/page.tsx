@@ -6,7 +6,7 @@ import ConsiglioMedico from '@/components/ConsiglioMedico';
 import { prodottiPer } from '@/lib/catalogo';
 import { ConTermini } from '@/components/Termini';
 import SchedaProdotto from '@/components/SchedaProdotto';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import { Invito } from '@/components/Inviti';
 import { bisognoPerBiotipo, prodottiDelBisogno } from '@/lib/integratori';
 import { incrociDelBiotipo, PER } from '@/lib/percorsi';
@@ -56,7 +56,7 @@ export default async function BiotipoPage({ params }: { params: Promise<{ id: st
           <ConsiglioMedico b={b} />
           {tag.length > 0 && <div className="riga-chip">{tag.map((t) => <span key={t!.id} className="chip tenue">{t!.nome}</span>)}</div>}
         </div>
-        <Foto nome={fotoDi(b)} className="foto-accanto" priorita style={{ aspectRatio: '4 / 5', maxHeight: 560 }} sizes="(max-width: 760px) 100vw, 45vw" credito />
+        <Lune nome={b.id} modo="testa" priorita larga="(max-width: 760px) 42vw, 200px" foto={{ nome: fotoDi(b), className: 'foto-accanto', priorita: true, style: { aspectRatio: '4 / 5', maxHeight: 560 }, sizes: '(max-width: 760px) 100vw, 45vw', credito: true }} />
       </header>
 
       <section className="griglia" style={{ ['--min' as string]: '260px' }}>

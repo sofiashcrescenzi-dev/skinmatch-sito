@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import Icona from '@/components/Icona';
 import { Invito, Stendi } from '@/components/Inviti';
 import { grafo } from '@/lib/jsonld';
@@ -34,7 +35,7 @@ export default function ComeFunzionaPagina() {
           <p className="intro">{INTRO}</p>
           <p className="piccolo">Puoi scegliere fra {PERCORSI.length} percorsi: {PERCORSI.map((p) => `${p.nome.toLowerCase()}, circa ${p.minuti} minuti`).join('; ')}.</p>
         </div>
-        <Foto nome="test-viso" className="foto-accanto" priorita style={{ aspectRatio: '4 / 3' }} sizes="(max-width: 760px) 100vw, 45vw" credito />
+        <Lune nome="test-completo" modo="testa" priorita larga="(max-width: 760px) 42vw, 200px" foto={{ nome: 'test-viso', className: 'foto-accanto', priorita: true, style: { aspectRatio: '4 / 3' }, sizes: '(max-width: 760px) 100vw, 45vw', credito: true }} />
       </header>
 
       {e && (
@@ -54,7 +55,7 @@ export default function ComeFunzionaPagina() {
               ))}
             </ol>
             <div className="cf-tipo">
-              <Foto nome={fotoDi(e.biotipo)} style={{ aspectRatio: '16 / 8', borderRadius: 0 }} sizes="(max-width: 860px) 100vw, 45vw" />
+              <Lune nome={e.biotipo.id} foto={{ nome: fotoDi(e.biotipo), style: { aspectRatio: '16 / 8', borderRadius: 0 }, sizes: '(max-width: 860px) 100vw, 45vw' }} />
               <div className="cf-tipo-testo">
                 <span className="etichetta">Il risultato</span>
                 <h3 className="titolo-2"><Link href={`/biotipi/${e.biotipo.id}`}>{e.biotipo.titolo}</Link></h3>

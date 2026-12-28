@@ -1,4 +1,5 @@
 import Dipinto from '@/components/Dipinto';
+import Lune, { haLune } from '@/components/Lune';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ingredienti, prodottiConAttivo } from '@/lib/percorsi';
@@ -24,8 +25,9 @@ export default function IngredientiPage() {
       </header>
       <div className="griglia" style={{ ['--min' as string]: '260px' }}>
         {elenco.map(({ a, n }) => (
-          <Link key={a.id} href={`/ingredienti/${a.id}`} className="carta pila" style={{ ['--gap' as string]: '6px', textDecoration: 'none', color: 'inherit' }}>
-            <span className="attivo-testa"><IconaAttivo id={a.id} size={24} tondo /><span className="titolo-3">{a.nome}</span></span>
+          <Link key={a.id} href={`/ingredienti/${a.id}`} className="carta pila bisogno-carta" style={{ ['--gap' as string]: '6px', textDecoration: 'none', color: 'inherit' }}>
+            <Lune nome={`att-${a.id}`} modo="solo" larga="54px" />
+            <span className="attivo-testa">{!haLune(`att-${a.id}`) && <IconaAttivo id={a.id} size={24} tondo />}<span className="titolo-3">{a.nome}</span></span>
             <span className="piccolo">{a.cosa}</span>
             <span className="piccolo"><b>{n} prodotti</b></span>
           </Link>

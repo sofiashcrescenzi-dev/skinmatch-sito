@@ -32,12 +32,11 @@ export function tonoProdotto(categoria?: string | null): Tono {
 }
 
 export default function FotoProdotto({
-  src, alt, variante, tono = 2, priorita = false, taglio, intera = false,
-}: { src?: string; alt: string; variante: 'carta' | 'pagina' | 'mini'; tono?: Tono; priorita?: boolean; taglio?: Ritaglio | null; intera?: boolean }) {
-  // nella teca di vetro (app/materia.css) una foto non scontornata sta fuori dalla lastra, così il suo bianco si moltiplica col vetro;
-  // `intera` è la foto col suo fondo (modo «t» dello scontorno): resta un quadro dentro la lastra
-  const fuori = variante === 'pagina' && !!src && !taglio && !intera && acceso('materia');
-  const classe = `fp fp-${variante} fp-t${tono}${src && taglio ? ' fp-taglio' : ''}${fuori ? ' fp-fuori' : ''}${variante === 'pagina' && src && !taglio && intera ? ' fp-intera' : ''}`;
+  src, alt, variante, tono = 2, priorita = false, taglio,
+}: { src?: string; alt: string; variante: 'carta' | 'pagina' | 'mini'; tono?: Tono; priorita?: boolean; taglio?: Ritaglio | null }) {
+  // nella teca di vetro (app/materia.css) una foto non scontornata sta fuori dalla lastra, così il suo bianco si moltiplica col vetro
+  const fuori = variante === 'pagina' && !!src && !taglio && acceso('materia');
+  const classe = `fp fp-${variante} fp-t${tono}${src && taglio ? ' fp-taglio' : ''}${fuori ? ' fp-fuori' : ''}`;
   const segno = (
     <span className="fp-segno" aria-hidden="true"><span /><span /></span>
   );

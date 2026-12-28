@@ -9,7 +9,7 @@ import { diOggi } from '@/lib/risposte';
 import { ConTermini } from '@/components/Termini';
 import { useRouter } from 'next/navigation';
 import { codifica, indirizzoRisultato } from '@/lib/condividi';
-import Foto from '@/components/Foto';
+import Lune from '@/components/Lune';
 import { segna, testDaContare } from '@/lib/eventi';
 import { Luna } from '@/components/Inviti';
 import Nozione from '@/components/Nozione';
@@ -141,9 +141,7 @@ export default function TestPage() {
           {PERCORSI_SCELTA.map((p) => (
             <button key={p.id} type="button" className={`carta-foto con-luna ct ct-${p.id}`} style={{ textAlign: 'left', font: 'inherit', cursor: 'pointer', padding: 0 }}
               onClick={() => setS({ ...VUOTO, percorso: p.id, inizio: Date.now() })}>
-              <Foto nome={p.immagine} sizes="(max-width: 760px) 100vw, 25vw" />
-              {/* con la veste «materia» al posto della foto c'è la lastra con le mezzelune dipinte, come nella home (materia.css) */}
-              <span className="ct-lastra" aria-hidden="true"><span className="ct-lune"><i /><i /></span></span>
+              <Lune nome={`test-${p.id}`} foto={{ nome: p.immagine || '', sizes: '(max-width: 760px) 100vw, 25vw' }} />
               <span className="corpo">
                 <span className="titolo-3 con-icona">{ICONA_PERCORSO[p.id] && <Icona nome={ICONA_PERCORSO[p.id]} size={22} />}{p.nome}</span>
                 <span className="piccolo">{p.descrizione}</span>

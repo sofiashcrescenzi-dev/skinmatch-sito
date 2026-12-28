@@ -1,0 +1,24 @@
+// Le mezzelune del sito: per ogni scena due immagini rettangolari (la forma tonda, il bordo e l'ombra li mette il CSS).
+// node genera.cjs [nome …]   → public/lune/<nome>-{a,b}.webp (480x960) e <nome>-{a,b}-p.webp (240x480)
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
+const { chromium } = require('/Users/greeko/Agoranomos/squadra/lavoro/pw/node_modules/playwright');
+const EXE = '/Users/greeko/Library/Caches/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-mac-x64/chrome-headless-shell';
+const Q = __dirname, leggi = f => fs.readFileSync(path.join(Q, f), 'utf8'), DOVE = path.join(Q, '../../public/lune'), TMP = path.join(Q, 'tmp-' + process.pid);
+const FILE = ['motore/motore.js', 'motore/volti-dati.js', 'motore/volti.js', 'motore/mani2.js', 'motore/nuca.js', 'pelle.js', 'cute.js', 'cose.js', 'scene.js', 'scene-cose.js'].filter(f => fs.existsSync(path.join(Q, f)));
+(async () => {
+  fs.mkdirSync(DOVE, { recursive: true }); fs.mkdirSync(TMP, { recursive: true });
+  const b = await chromium.launch({ executablePath: EXE });
+  try {
+    const p = await b.newPage({ viewport: { width: 960, height: 1920 } });
+    p.on('pageerror', e => { console.log('ERRORE', e.message.slice(0, 300)); process.exitCode = 1 });
+    await p.setContent(`<!doctype html><meta charset="utf-8"><style>body{margin:0}svg{display:block}</style><div id="g"></div>${FILE.map(f => `<script>${leggi(f)}</script>`).join('')}`, { waitUntil: 'domcontentloaded' });
+    const nomi = process.argv.slice(2).length ? process.argv.slice(2) : await p.evaluate(() => Object.keys(Scene.TUTTE));
+    for (const n of nomi) for (const l of [0, 1]) {
+      await p.evaluate(([n, l]) => { document.getElementById('g').innerHTML = `<svg width="960" height="1920" viewBox="${l ? 0 : -600} -600 600 1200">${Scene.meta(n, l)}</svg>` }, [n, l]);
+      await p.screenshot({ path: path.join(TMP, `${n}-${l ? 'b' : 'a'}.png`) });
+    }
+    console.log(nomi.length, 'scene');
+  } finally { await b.close() }
+  execFileSync('python3', [path.join(Q, 'webp.py'), TMP, DOVE], { stdio: 'inherit' });
+  process.exit(process.exitCode || 0);
+})();
