@@ -1,6 +1,6 @@
 {
  "_nota": "Scritto da scripts/catalogo/allergeni.py: non si modifica a mano. Per ogni prodotto con l'elenco intero degli ingredienti, le famiglie che contiene. Un prodotto che manca non ha l'elenco: per chi ha un'allergia non si propone.",
- "_aggiornato": "2026-12-27",
+ "_aggiornato": "2026-12-28",
  "famiglie": {
   "profumi": "p",
   "isotiazolinoni": "i",
@@ -819,7 +819,6 @@
   "tf-986709210": "",
   "tf-988803464": "",
   "tf-989332907": "",
-  "tf-990559864": "p",
   "tf-990685974": "g",
   "ys-1035285684": "",
   "ys-1052684694": "",

@@ -629,6 +629,11 @@
 "tipo":"creme",
 "sottotipo":"leggere"
 },
+"cf-167777":{
+"tipo":"capelli",
+"sottotipo":"lozione-fiale",
+"formato":"mini"
+},
 "cf-167801":{
 "tipo":"capelli",
 "sottotipo":"lozione-fiale"
@@ -3886,14 +3891,6 @@
 "vitamina-c"
 ]
 },
-"lk-380303":{
-"tipo":"creme",
-"sottotipo":"classiche",
-"attivi":[
-"niacinamide",
-"ialuronico"
-]
-},
 "lk-387738":{
 "tipo":"occhi",
 "sottotipo":"crema",
@@ -4090,6 +4087,16 @@
 "ceramidi"
 ]
 },
+"lk-430612":{
+"tipo":"creme",
+"sottotipo":"notte",
+"attivi":[
+"bakuchiol",
+"niacinamide",
+"ceramidi"
+],
+"momento":"sera"
+},
 "lk-431676":{
 "tipo":"creme",
 "sottotipo":"classiche",
@@ -4147,12 +4154,6 @@
 "attivi":[
 "peptidi"
 ]
-},
-"lk-433466":{
-"tipo":"solari",
-"sottotipo":"fluidi",
-"spf":"30",
-"momento":"giorno"
 },
 "lk-43623":{
 "tipo":"shampoo",
@@ -7170,10 +7171,6 @@
 "tipo":"capelli",
 "sottotipo":"maschera"
 },
-"lk-774244":{
-"tipo":"fuori",
-"sottotipo":"trucco"
-},
 "lk-775438":{
 "tipo":"solari",
 "sottotipo":"creme",
@@ -7275,14 +7272,6 @@
 "lk-804421":{
 "tipo":"maschere",
 "sottotipo":"crema-gel"
-},
-"lk-805935":{
-"tipo":"maschere",
-"sottotipo":"crema-gel",
-"attivi":[
-"ceramidi",
-"pantenolo"
-]
 },
 "lk-806720":{
 "tipo":"shampoo",
@@ -7412,6 +7401,14 @@
 "zinco"
 ],
 "momento":"sera"
+},
+"lk-878332":{
+"tipo":"maschere",
+"sottotipo":"argilla",
+"attivi":[
+"aha-pha"
+],
+"formato":"mini"
 },
 "lk-878373":{
 "tipo":"creme",
@@ -7836,6 +7833,13 @@
 "lk-886300":{
 "tipo":"detergenti",
 "sottotipo":"olio"
+},
+"lk-886331":{
+"tipo":"creme",
+"sottotipo":"leggere",
+"attivi":[
+"ialuronico"
+]
 },
 "lk-886612":{
 "tipo":"esfolianti",
@@ -9524,14 +9528,6 @@
 "sottotipo":"crema-gel",
 "attivi":[
 "niacinamide",
-"aha-pha",
-"pantenolo"
-]
-},
-"lk-949429":{
-"tipo":"capelli",
-"sottotipo":"balsamo",
-"attivi":[
 "aha-pha",
 "pantenolo"
 ]
@@ -11248,10 +11244,9 @@
 },
 "sv-117853":{
 "tipo":"sieri",
-"sottotipo":"retinoidi",
+"sottotipo":"alternative-retinolo",
 "attivi":[
 "bakuchiol",
-"retinoidi",
 "peptidi"
 ]
 },
@@ -12987,10 +12982,6 @@
 "tipo":"maschere",
 "sottotipo":"tessuto"
 },
-"tf-028441018":{
-"tipo":"fuori",
-"sottotipo":"presidio"
-},
 "tf-924846494":{
 "tipo":"integratori",
 "sottotipo":"sonno"
@@ -13110,14 +13101,6 @@
 "tipo":"integratori",
 "sottotipo":"magnesio"
 },
-"tf-951064551":{
-"tipo":"occhi",
-"sottotipo":"crema",
-"attivi":[
-"peptidi",
-"ceramidi"
-]
-},
 "tf-951138472":{
 "tipo":"capelli",
 "sottotipo":"lozione-fiale"
@@ -13194,10 +13177,6 @@
 "tipo":"integratori",
 "sottotipo":"vitamina-d"
 },
-"tf-973916517":{
-"tipo":"capelli",
-"sottotipo":"sole"
-},
 "tf-973985955":{
 "tipo":"capelli",
 "sottotipo":"sole"
@@ -13245,13 +13224,6 @@
 "pantenolo"
 ],
 "formato":"grande"
-},
-"tf-981982426":{
-"tipo":"sieri",
-"sottotipo":"niacinamide",
-"attivi":[
-"niacinamide"
-]
 },
 "tf-982946687":{
 "tipo":"esfolianti",
@@ -13329,16 +13301,6 @@
 "tipo":"creme",
 "sottotipo":"leggere"
 },
-"tf-987425550":{
-"tipo":"solari",
-"sottotipo":"creme",
-"attivi":[
-"niacinamide",
-"ialuronico"
-],
-"spf":"50+",
-"momento":"giorno"
-},
 "tf-987425600":{
 "tipo":"sieri",
 "sottotipo":"ialuronico",
@@ -13408,13 +13370,6 @@
 "spf":"50+",
 "filtri":"chimici",
 "momento":"giorno"
-},
-"tf-990559864":{
-"tipo":"sieri",
-"sottotipo":"ialuronico",
-"attivi":[
-"ialuronico"
-]
 },
 "tf-990685974":{
 "tipo":"esfolianti",
@@ -14851,11 +14806,6 @@
 "a":"capelli",
 "perche":"descrizione: capelli · sottotipo: «maschera»"
 },
-"lk-949429":{
-"da":"creme",
-"a":"capelli",
-"perche":"descrizione: capelli · sottotipo: «balsamo» · attivi: aha-pha (nella descrizione), pantenolo (nella descrizione)"
-},
 "lk-950219":{
 "da":"solari",
 "a":"creme",
@@ -15066,11 +15016,6 @@
 "a":"capelli",
 "perche":"titolo: «capell» · sottotipo: «mask»"
 },
-"tf-973916517":{
-"da":"solari",
-"a":"capelli",
-"perche":"titolo: «capell» · sottotipo: «sole»"
-},
 "tf-983542832":{
 "da":"creme",
 "a":"capelli",
@@ -15166,10 +15111,6 @@
 "sottotipo":"corpo",
 "perche":"categoria del negozio: «igiene corpo e deodoranti»"
 },
-"lk-774244":{
-"sottotipo":"trucco",
-"perche":"titolo: «foundat»"
-},
 "lk-889087":{
 "sottotipo":"cofanetto",
 "perche":"titolo: «50 ml + m»"
@@ -15209,10 +15150,6 @@
 "sv-91042":{
 "sottotipo":"cofanetto",
 "perche":"titolo: «30ml (1ea) + a»"
-},
-"tf-028441018":{
-"sottotipo":"presidio",
-"perche":"titolo: «piaghe»"
 },
 "tf-935057202":{
 "sottotipo":"trucco",

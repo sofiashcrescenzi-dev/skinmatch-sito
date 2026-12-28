@@ -853,6 +853,12 @@
    "slug": "crema-dermabsolu",
    "uscito": "2026-12-27"
   },
+  "lk-433466": {
+   "brand": "Murad",
+   "name": "Siero viso illuminante SPF45",
+   "slug": "siero-solare-illuminante",
+   "uscito": "2026-12-28"
+  },
   "lk-43625": {
    "brand": "Vichy",
    "name": "Dercos Technique Shampoo",
@@ -1327,6 +1333,12 @@
    "slug": "siero-tricoage-50",
    "uscito": "2026-12-01"
   },
+  "lk-774244": {
+   "brand": "Clarins",
+   "name": "Clar Double Foundat M5C",
+   "slug": "siero-clar-double-foundat-m5c",
+   "uscito": "2026-12-28"
+  },
   "lk-775098": {
    "brand": "Klorane",
    "name": "Gel Crema Idratante Alla Peonia",
@@ -1362,6 +1374,12 @@
    "name": "Aqua Sensitive Contorno occhi",
    "slug": "contorno-occhi-aqua-sensitive-contorno",
    "uscito": "2026-12-11"
+  },
+  "lk-805935": {
+   "brand": "Dr.Jart+",
+   "name": "Cer SK Bar Moist",
+   "slug": "maschera-cer-sk-bar-moist",
+   "uscito": "2026-12-28"
   },
   "lk-876775": {
    "brand": "Ducray",
@@ -1758,6 +1776,12 @@
    "name": "Effaclar Supramolecular",
    "slug": "detergente-effaclar-supramolecular",
    "uscito": "2026-12-19"
+  },
+  "lk-949429": {
+   "brand": "Klorane",
+   "name": "Chin Cres",
+   "slug": "balsamo-chin-cres",
+   "uscito": "2026-12-28"
   },
   "lk-951716": {
    "brand": "SkinCeuticals",
@@ -2292,6 +2316,12 @@
    "name": "Aknet Aza17 Anti",
    "slug": "siero-aknet-aza17-concentrato-anti",
    "uscito": "2026-12-11"
+  },
+  "tf-990559864": {
+   "brand": "Eucerin",
+   "name": "Hyaluron-Filler + Longevity Siero Epigenetico",
+   "slug": "siero-hyaluron-filler-longevity-epigenetico",
+   "uscito": "2026-12-28"
   },
   "tf-990685974": {
    "brand": "Rilastil",

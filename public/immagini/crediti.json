@@ -2699,5 +2699,21 @@
     "larghezza": 1600,
     "altezza": 1067,
     "originale": "media/foto/rivista-solare-richiamo.jpg"
+  },
+  {
+    "nome": "rivista-doppia-detersione",
+    "alt": "Una donna di profilo, coi capelli raccolti, si massaggia il viso davanti allo specchio del bagno",
+    "autore": "Miriam Alonso",
+    "autore_pagina": "https://www.pexels.com/@miriam-alonso",
+    "pagina": "https://www.pexels.com/photo/side-view-of-woman-washing-her-face-7623581/",
+    "pexels_id": 7623581,
+    "licenza": "Licenza Pexels (uso libero, citazione gradita)",
+    "uso": [
+      "rivista: doppia detersione"
+    ],
+    "fuoco": "60% 40%",
+    "larghezza": 1600,
+    "altezza": 1067,
+    "originale": "media/foto/rivista-doppia-detersione.jpg"
   }
 ]
