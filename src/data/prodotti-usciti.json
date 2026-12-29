@@ -337,6 +337,12 @@
    "slug": "siero-benefiance-wrinkle-smoothing-contour",
    "uscito": "2026-12-12"
   },
+  "ib-GM_958604": {
+   "brand": "Biotherm",
+   "name": "Homme Anti-feu",
+   "slug": "balsamo-homme-anti-feu-du-rasoir",
+   "uscito": "2026-12-29"
+  },
   "kh-3605972330383": {
    "brand": "Kiehl's",
    "name": "Petal-Infused Calming",
@@ -2083,6 +2089,12 @@
    "slug": "crema-solare-heartleaf-calming-mineral",
    "uscito": "2026-12-20"
   },
+  "sv-53344": {
+   "brand": "Pyunkang Yul",
+   "name": "Calming Sun Cream",
+   "slug": "crema-calming",
+   "uscito": "2026-12-29"
+  },
   "sv-66330": {
    "brand": "Round Lab",
    "name": "Dokdo Esfoliante",
@@ -2118,6 +2130,18 @@
    "name": "Essential Firming EX",
    "slug": "crema-essential-firming-ex",
    "uscito": "2026-12-26"
+  },
+  "sv-94883": {
+   "brand": "d'Alba",
+   "name": "White Truffle Maschera",
+   "slug": "siero-white-truffle-modeling-calming",
+   "uscito": "2026-12-29"
+  },
+  "sv-94885": {
+   "brand": "d'Alba",
+   "name": "White Truffle Double Pack",
+   "slug": "maschera-white-truffle-double-pack",
+   "uscito": "2026-12-29"
   },
   "sv-96537": {
    "brand": "Beplain",
@@ -2203,6 +2227,12 @@
    "slug": "crema-skin-renewing-contorno-peptidi",
    "uscito": "2026-12-07"
   },
+  "tf-951150390": {
+   "brand": "Olaplex",
+   "name": "N.0.5 Scalp Longevity",
+   "slug": "siero-n0-5-scalp-longevity-treatment",
+   "uscito": "2026-12-29"
+  },
   "tf-951385362": {
    "brand": "Kos",
    "name": "Zinco Bisglicinato Integratore Sistema Immunitario 60 Compresse",
@@ -2286,6 +2316,12 @@
    "name": "Cell Cycle Catalyst Soft",
    "slug": "esfoliante-cell-cycle-catalyst-soft",
    "uscito": "2026-12-11"
+  },
+  "tf-988803464": {
+   "brand": "SkinCeuticals",
+   "name": "P-TIOX",
+   "slug": "siero-p-tiox",
+   "uscito": "2026-12-29"
   },
   "tf-988837771": {
    "brand": "Arkopharma",
