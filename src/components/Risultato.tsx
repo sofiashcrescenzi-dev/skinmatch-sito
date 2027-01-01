@@ -12,7 +12,7 @@ import { Invito, Stendi } from '@/components/Inviti';
 import Lune from '@/components/Lune';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
 import { ritaglio } from '@/lib/ritaglio';
-import Campione from '@/components/Campione';
+import Campione, { notaAmazon } from '@/components/Campione';
 import Giornata from '@/components/Giornata';
 import BudgetRoutine from '@/components/BudgetRoutine';
 import { GuardaInSovrimpressione } from '@/components/GuardaRoutine';
@@ -24,7 +24,8 @@ import { giornataDi, MOMENTI, type Passo } from '@/lib/giornata';
 import { negozio, euro } from '@/lib/formato';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import type { Prodotto } from '@/lib/catalogo';
-import { scegliNegozi, type Carrello } from '@/lib/offerte';
+import { scegliNegozi, primaDi, type Carrello } from '@/lib/offerte';
+import { useAmazon, offertaAmazon, usePrima } from '@/lib/amazon';
 import type { Offerta } from '@/lib/products';
 import { perRisultato } from '@/lib/letture';
 import { LettureRisultato } from '@/components/Letture';
@@ -37,7 +38,9 @@ const CHIEDI: Record<string, string> = { viso: 'E la tua pelle, che biotipo è?'
 // poi i passaggi una volta sola, raggruppati per momento, ognuno con la scelta top e l'alternativa affiancate e scritto
 // dove la top è migliore (motore.ts, doveMeglio).
 
-function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
+function Breve({ p, da, o: scelta }: { p: Prodotto; da: string; o?: Offerta }) {
+  const prima = usePrima(p.id, primaDi(p));
+  const o = scelta || prima;   // il negozio del carrello; per un'alternativa fuori dal carrello, il più conveniente
   const href = indirizzo(p);
   const misura = p.scheda?.misura ? `${String(p.scheda.misura.valore).replace('.', ',')} ${p.scheda.misura.unita}` : null;
   const foto = <FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="mini" tono={tonoProdotto(categoriaDi(p)?.id)} />;
@@ -52,8 +55,8 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
         )}
         <div className="riga-compra">
           {/* il negozio scelto dal carrello (lib/offerte.ts): il prodotto è lo stesso, cambia solo dove comprarlo */}
-          <Campione href={o?.link || p.affiliateUrl} prezzo={o?.prezzo ?? p.price} dove={o?.negozio || negozio(p)} id={p.id} da={da} />
-          {misura && <span className="piccolo">{misura}</span>}
+          <Campione href={o?.link || p.affiliateUrl} prezzo={o?.prezzo ?? null} dove={o?.negozio || negozio(p)} id={p.id} da={da} />
+          {(misura || o?.preso) && <span className="piccolo">{[misura, o?.preso ? notaAmazon(o) : null].filter(Boolean).join(' · ')}</span>}
         </div>
       </div>
     </div>
@@ -62,7 +65,7 @@ function Breve({ p, da, o }: { p: Prodotto; da: string; o?: Offerta }) {
 
 function Coppia({ s, da, c }: { s: PassaggioScelto; da: string; c: Carrello | null }) {
   const t = s.consigliato, a = s.alternativa;
-  const risparmi = a ? t.prodotto.price - a.prodotto.price : 0;
+  const risparmi = a && !t.prodotto.soloAmazon && !a.prodotto.soloAmazon ? t.prodotto.price - a.prodotto.price : 0;
   return (
     <div className={a ? 'coppia' : 'coppia sola'}>
       <article className="carta coppia-top">
@@ -121,7 +124,7 @@ function DoveComprare({ c }: { c: Carrello }) {
         {c.gruppi.map((g) => (
           <li key={g.negozio}>
             <b>{g.negozio}</b>: {g.prodotti.length === 1 ? '1 prodotto' : `${g.prodotti.length} prodotti`}, {euro(g.subtotale)}
-            {g.dichiarata ? (g.spedizione ? ` più ${euro(g.spedizione)} di spedizione` : ', spedizione gratuita') : ', la spedizione la dice il negozio'}
+            {g.prime ? ', gratis con Prime' : g.dichiarata ? (g.spedizione ? ` più ${euro(g.spedizione)} di spedizione` : ', spedizione gratuita') : ', la spedizione la dice il negozio'}
           </li>
         ))}
       </ul>
@@ -155,7 +158,9 @@ export default function Risultato({ r, azioni, condiviso, metodoCambiato, condiv
   // ⚠️ IL CARRELLO (4/12/2026, Federico: «deve esser fatto in modo che un utente debba selezionare meno merchant possibili»):
   // i prodotti della routine (nel budget, se c'è) restano quelli del motore; qui si sceglie solo il negozio di ognuno
   const daComprare = r.aree.flatMap((a) => a.passaggi.map((ps) => (ps.nelBudget === 'alternativa' && ps.alternativa ? ps.alternativa : ps.consigliato).prodotto));
-  const carrello = scegliNegozi(daComprare);
+  // Amazon entra nel conto solo quando vende Amazon (la consegna si sa: gratis con Prime) o se quel prodotto lo vende solo lei
+  const amazon = useAmazon();
+  const carrello = scegliNegozi(daComprare, (id) => { const o = offertaAmazon(amazon, id); return o && (o.prime || daComprare.some((p) => p.id === id && p.soloAmazon)) ? o : null; });
   // i gruppi della lista: ogni passaggio una volta, nel primo momento in cui si usa; poi quelli non quotidiani
   const gruppi = [
     ...MOMENTI.map((m) => ({ id: m.id, nome: m.nome, passi: g.passi.filter((p) => p.orario.momenti[0] === m.id) })),

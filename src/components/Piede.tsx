@@ -48,7 +48,7 @@ export default function Piede({ rivista }: { rivista: boolean }) {
         </nav>
         <div className="pila piccolo" style={{ ['--gap' as string]: '6px', maxWidth: '78ch' }}>
           <p>Skinmatch non fa diagnosi: il test aiuta a scegliere i cosmetici, non sostituisce il parere di un medico. Se qualcosa ti preoccupa, parlane con un dermatologo.</p>
-          <p>Alcuni link verso i negozi sono di affiliazione: se compri, Skinmatch riceve una piccola commissione, a te non costa nulla in più.</p>
+          <p>Alcuni link verso i negozi sono di affiliazione: se compri, Skinmatch riceve una piccola commissione, a te non costa nulla in più. In qualità di Affiliato Amazon riceviamo un guadagno dagli acquisti idonei.</p>
         </div>
       </div>
     </footer>

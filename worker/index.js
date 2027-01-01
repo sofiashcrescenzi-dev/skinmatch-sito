@@ -15,6 +15,7 @@
 import { mcp, schedaServer } from './mcp.js';
 import { conto, adminConto, googleRitorno, chiE, telegramWebhook, giroPromemoria, paginaDisiscrizione } from './conto.js';
 import { giroAvvisiExtra } from './avvisi-utenti.js';
+import { prezziAmazon } from './amazon.js';
 import { salone, discussionePubblica, sitemapSalone } from './salone.js';
 import { paginaPubblica } from './avvisi.js';
 import { reti as retiSocial, pubblica as pubblicaSocial, coda as codaSocial, giro as giroSocial, annulla as annullaSocial, preferenze as preferenzeSocial, programmaTutto as programmaTuttoSocial, segnaAdmin as segnaSocial, collegaTiktok, ritornoTiktok, collegaYoutube, ritornoYoutube, collegaThreads, ritornoThreads, collegaFacebook, ritornoFacebook } from './pubblica.js';
@@ -62,6 +63,9 @@ const PERCORSI = new Set(test.percorsi.map((p) => p.id));
 const BIOTIPI = new Set(biotipi.biotipi.map((b) => b.id));
 // chisiamo (7/11/2026, d-nome): le persone della pagina Chi siamo, con le foto caricate dall'admin
 // social (8/11/2026): i profili e la nota in fondo alla card dei social, da admin › Social (i tasti della card, dal 14/12, in Wavly)
+// ⚠️ gli id portano le maiuscole, i trattini bassi e gli spazi dei negozi (fr-G…, ib-GM_…, «cr-…-Acquisto Singolo»): fino al
+// 1/1/2027 la regola voleva solo minuscole e 165 prodotti non contavano né i clic né le proposte
+const ID_PRODOTTO = /^[\w -]{2,80}$/;
 const DOCUMENTI = new Set(['test', 'biotipi', 'glossario', 'catalogo', 'negozi', 'nozioni', 'chisiamo', 'social', 'cruscotto']);
 const STATI_ARTICOLO = new Set(['in_approvazione', 'da_correggere', 'approvato', 'online', 'scartato']);
 const STATI_SEGNALAZIONE = new Set(['aperta', 'in_lavoro', 'dopo', 'fatta', 'scartata', 'vista']);
@@ -185,6 +189,7 @@ async function servi(req, env, ctx) {
   // la chiave pubblica sta nella variabile MCP_REGISTRY_AUTH di wrangler.jsonc, la privata solo sul Mac
   if (p === '/.well-known/mcp-registry-auth' && env.MCP_REGISTRY_AUTH) return new Response(env.MCP_REGISTRY_AUTH, { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   if (p === '/api/evento') return evento(req, env);
+  if (p === '/api/amazon') return prezziAmazon(req, env, ctx);
   // Il mio Skinmatch: iscrizione, area riservata, recensioni (worker/conto.js, 27/11/2026)
   if (p.startsWith('/api/conto/') || p === '/api/recensioni') {
     try { return await conto(req, env, url); } catch (e) { return e && e.sospeso ? json({ errore: 'Questo account è sospeso. Per sapere perché, o per riattivarlo, scrivi a info@skinmatch.it.' }, 403) : json({ errore: 'Qualcosa non ha funzionato: riprova fra poco.' }, 500); }
@@ -330,10 +335,10 @@ async function evento(req, env) {
   if (e.e === 'proposti' && PERCORSI.has(e.p)) {
     for (const x of [...new Set(Array.isArray(e.ids) ? e.ids : [])].slice(0, 24)) {
       const [b, id] = String(x).split('|');
-      if (BIOTIPI.has(b) && !TIPI_SALUTE.has(b) && /^[a-z0-9-]{2,80}$/.test(String(id))) righe.push(['proposto', `${b}|${id}`]);
+      if (BIOTIPI.has(b) && !TIPI_SALUTE.has(b) && ID_PRODOTTO.test(String(id))) righe.push(['proposto', `${b}|${id}`]);
     }
   }
-  if (e.e === 'clic' && /^[a-z0-9-]{2,80}$/.test(String(e.id))) {
+  if (e.e === 'clic' && ID_PRODOTTO.test(String(e.id))) {
     righe.push(['clic', e.id], ['clic_negozio', breve(e.m, 40)], ['clic_da', breve(e.da)]);
     // dal 24/11/2026 il clic dice anche la fonte della visita (src/components/Arrivi.tsx): i clic di ogni fonte, per
     // il percorso «arrivano → cliccano → comprano» della Dashboard; senza fonte nota si contano come «ignota»

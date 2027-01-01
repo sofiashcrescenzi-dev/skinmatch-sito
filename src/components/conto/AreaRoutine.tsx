@@ -11,7 +11,8 @@ import { SceltaPallini } from '@/components/conto/Pallini';
 import { api, contaParole, MAX_PAROLE, type Io } from '@/lib/conto';
 import { BIOTIPI, TEST, fotoDi } from '@/lib/dati';
 import { PRODOTTI, prodottoPerId } from '@/lib/catalogo';
-import { euro, negozio } from '@/lib/formato';
+import { euro, prezzoDi, negozio } from '@/lib/formato';
+import { useAmazon, offertaAmazon } from '@/lib/amazon';
 import { indirizzo } from '@/lib/indirizzo';
 import { consiglia, type Risposte } from '@/lib/motore';
 
@@ -29,10 +30,11 @@ export function biotipoDellIo(io: Io) {
 
 export function RoutineVista({ io, ricarica, esempio }: { io: Io; ricarica: () => Promise<void>; esempio?: boolean }) {
   const [scegli, setScegli] = useState(false);
+  const amazon = useAmazon();
   const bt = biotipoDellIo(io);
   const voci = io.routine.map((v) => ({ ...v, p: prodottoPerId(v.prodotto) })).filter((v) => v.p);
   const unici = new Map(voci.map((v) => [v.prodotto, v.p!]));
-  const somma = [...unici.values()].reduce((t, p) => t + p.price, 0);
+  const somma = [...unici.values()].reduce((t, p) => t + (p.soloAmazon ? offertaAmazon(amazon, p.id)?.prezzo ?? 0 : p.price), 0);
   const negozi = new Set([...unici.values()].map((p) => negozio(p)).filter(Boolean));
   const recensiti = new Set(io.recensioni.map((r) => r.prodotto));
   // la scelta si riapre dal profilo salvato (senza risposte sanitarie): il motore ricalcola i passi e i candidati
@@ -97,7 +99,7 @@ export function RoutineVista({ io, ricarica, esempio }: { io: Io; ricarica: () =
                         <div className="pila" style={{ ['--gap' as string]: '2px', minWidth: 0 }}>
                           <span className="piccolo">{v.p!.brand}{v.ogni ? ` · ${v.ogni}` : ''}</span>
                           {href ? <Link href={href} className="ms-nome-prodotto">{v.p!.name}</Link> : <span className="ms-nome-prodotto">{v.p!.name}</span>}
-                          <span className="piccolo">{euro(v.p!.price)}{negozio(v.p!) ? ` · ${negozio(v.p!)}` : ''}</span>
+                          <span className="piccolo">{prezzoDi(v.p!)}{!v.p!.soloAmazon && negozio(v.p!) ? ` · ${negozio(v.p!)}` : ''}</span>
                           <span className="ms-riga" style={{ gap: 10 }}>
                             {!recensiti.has(v.prodotto) && <a className="link-btn" href={`#recensisci-${v.prodotto}`}>Recensiscilo</a>}
                             {!esempio && <button type="button" className="link-btn" onClick={() => togli(v.momento, v.prodotto)} aria-label={`Togli ${v.p!.name}`}>Togli</button>}

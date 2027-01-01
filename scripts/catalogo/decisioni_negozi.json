@@ -372,7 +372,10 @@
    "bc-882381111038": "no",
    "bc-896364002428": "si",
    "bc-896364002947": "si",
-   "bc-3337875847292": "si"
+   "bc-3337875847292": "si",
+   "bc-3605972256249": "si",
+   "bc-3605975053920": "si",
+   "bc-8809928133812": "si"
   },
   "deciso_il": "2026-10-16",
   "spedizione_nel_confronto": false
@@ -500,7 +503,10 @@
    "kh-3605972900241": "si",
    "kh-3605972966025": "si",
    "kh-3605973079632": "si",
-   "kh-3605975080865": "si"
+   "kh-3605975080865": "si",
+   "kh-3605972256249": "si",
+   "kh-3605972333667": "si",
+   "kh-3605975053920": "si"
   },
   "deciso_il": "2026-11-14",
   "spedizione_nel_confronto": true,
@@ -605,7 +611,9 @@
    "fm-67293": "si",
    "fm-74070": "si",
    "fm-80520": "si",
-   "fm-98264": "si"
+   "fm-98264": "si",
+   "fm-57315": "si",
+   "fm-62148": "si"
   },
   "deciso_il": "2026-11-14",
   "spedizione_nel_confronto": true,
@@ -1030,7 +1038,11 @@
    "sv-113911": "si",
    "sv-117853": "si",
    "sv-95208": "si",
-   "sv-78114": "si"
+   "sv-78114": "si",
+   "sv-119095": "si",
+   "sv-37621": "si",
+   "sv-37718": "si",
+   "sv-55477": "si"
   },
   "deciso_il": "2026-11-14",
   "spedizione_nel_confronto": true,
@@ -1239,7 +1251,19 @@
    "ys-1132002347": "si",
    "ys-1135549077": "si",
    "ys-1132449411": "si",
-   "ys-1128134340": "si"
+   "ys-1128134340": "si",
+   "ys-1064226856": "si",
+   "ys-1119514912": "si",
+   "ys-1121443182": "si",
+   "ys-1128058905": "si",
+   "ys-1128134341": "si",
+   "ys-1128164792": "si",
+   "ys-1129886159": "si",
+   "ys-1130811737": "si",
+   "ys-1131506971": "si",
+   "ys-1137539853": "si",
+   "ys-1138062949": "si",
+   "ys-1138064755": "si"
   },
   "deciso_il": "2026-11-14",
   "spedizione_nel_confronto": true,
@@ -1461,7 +1485,8 @@
    "cf-175302": "no",
    "cf-175396": "no",
    "cf-175449": "si",
-   "cf-176850": "no"
+   "cf-176850": "no",
+   "cf-63502": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -1939,7 +1964,9 @@
    "tf-934865421": "si",
    "tf-986709210": "si",
    "tf-982946687": "si",
-   "tf-982946699": "si"
+   "tf-982946699": "si",
+   "tf-940372105": "si",
+   "tf-990882209": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -2101,7 +2128,9 @@
    "ib-GM_131350": "no",
    "ib-GM_161146": "no",
    "ib-GM_172235": "si",
-   "ib-GM_138231": "no"
+   "ib-GM_138231": "no",
+   "ib-GM_193774": "si",
+   "ib-GM_211142": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -2422,7 +2451,14 @@
    "sb-32370_37392": "si",
    "sb-34395_40928": "si",
    "sb-34401_40935": "si",
-   "sb-39517_47142": "si"
+   "sb-39517_47142": "si",
+   "sb-10152_14707": "si",
+   "sb-22900_27177": "si",
+   "sb-30701_38255": "si",
+   "sb-37819_45432": "si",
+   "sb-40164_47777": "si",
+   "sb-40460_48014": "si",
+   "sb-67537_58229": "si"
   },
   "deciso_il": "2026-12-04",
   "spedizione_nel_confronto": true,
@@ -2512,7 +2548,75 @@
    "lk-412239": "si",
    "lk-14648": "si",
    "lk-465152": "si",
-   "lk-928166": "si"
+   "lk-928166": "si",
+   "lk-124842": "si",
+   "lk-256091": "si",
+   "lk-431720": "si",
+   "lk-431891": "si",
+   "lk-436254": "si",
+   "lk-448083": "si",
+   "lk-508012": "si",
+   "lk-511869": "si",
+   "lk-581817": "si",
+   "lk-725258": "si",
+   "lk-758309": "si",
+   "lk-878886": "si",
+   "lk-881616": "si",
+   "lk-890492": "si",
+   "lk-908847": "si",
+   "lk-944758": "si"
+  }
+ },
+ "amazon": {
+  "nota": "1/1/2027: i 36 prodotti scelti uno per uno; gli altri prodotti di Amazon diventano offerte dal codice a barre (amazon.py)",
+  "prodotti": {
+   "az-b003chj3y2": "si",
+   "az-b00ivc50v8": "si",
+   "az-b079rm7cyq": "si",
+   "az-b07kpph9r9": "si",
+   "az-b08k3n72s5": "si",
+   "az-b08kj5f26d": "si",
+   "az-b08lkhwpsq": "si",
+   "az-b0bd9dk6sc": "si",
+   "az-b0bqbpf179": "si",
+   "az-b0bthqwdxz": "si",
+   "az-b0c8tv88ft": "si",
+   "az-b0cphjgsqx": "si",
+   "az-b0cw4n7y6l": "si",
+   "az-b0d57nvrgw": "si",
+   "az-b0db97jrwc": "si",
+   "az-b0dbf65jyy": "si",
+   "az-b0dbl9jcf8": "si",
+   "az-b0ddxzb2bj": "si",
+   "az-b0dhvytmvj": "si",
+   "az-b0djdc71xl": "si",
+   "az-b0dlkglbpg": "si",
+   "az-b0dn1l3vd2": "si",
+   "az-b0dv8dcdph": "si",
+   "az-b0dwn14ry3": "si",
+   "az-b0dx1kq5vm": "si",
+   "az-b0fblg6yr4": "si",
+   "az-b0ffjyszb5": "si",
+   "az-b0fr8l5w9f": "si",
+   "az-b0ft7tkn36": "si",
+   "az-b0gfxth78v": "si",
+   "az-b0gr1491kv": "si",
+   "az-b0h1x938yg": "si",
+   "az-b0h3kj25gn": "si",
+   "az-b0h6f8fqvs": "si",
+   "az-b0hddf1wd7": "si",
+   "az-b0hmx17xy2": "si"
+  }
+ },
+ "fragrance": {
+  "prodotti": {
+   "fr-G0004167457": "si",
+   "fr-G0004372059": "si",
+   "fr-G0020542344": "si",
+   "fr-G0023944336": "si",
+   "fr-G0026311821": "si",
+   "fr-G0028248071": "si",
+   "fr-G0030886643": "si"
   }
  }
 }

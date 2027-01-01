@@ -6,7 +6,7 @@ import FotoProdotto from '@/components/FotoProdotto';
 import { ritaglio } from '@/lib/ritaglio';
 import { api, MEDICI, consensoRisultati } from '@/lib/conto';
 import { perConto } from '@/lib/conto-risultato';
-import { euro, negozio } from '@/lib/formato';
+import { euro, prezzoDi, negozio } from '@/lib/formato';
 import { giornataDi } from '@/lib/giornata';
 import type { Risultato, Risposte } from '@/lib/motore';
 import { iniziale, ricarica, indietro, quanteRiserve, prodottoDi, type SceltaPasso } from '@/lib/scelta-routine';
@@ -90,17 +90,17 @@ export default function SceltaRoutine({ r, percorso, risposte, chiudi, salvaProf
           <div className="pila" style={{ ['--gap' as string]: '2px', minWidth: 0 }}>
             <span className="piccolo">{sc.prodotto.brand}</span>
             <b className="sr-nome">{sc.prodotto.name}</b>
-            <span className="piccolo">{euro(sc.prodotto.price)}{negozio(sc.prodotto) ? ` · ${negozio(sc.prodotto)}` : ''}</span>
+            <span className="piccolo">{prezzoDi(sc.prodotto)}{!sc.prodotto.soloAmazon && negozio(sc.prodotto) ? ` · ${negozio(sc.prodotto)}` : ''}</span>
             {sc.perche[0] && <span className="sr-perche">{sc.perche[0]}</span>}
           </div>
         </div>
         {!s.tolto && s.alt && (
           <div className="sr-due" role="radiogroup" aria-label={`Quale ${p.scelta.passaggio.nome.toLowerCase()}`}>
             <button type="button" role="radio" aria-checked={s.verso === 'consigliato'} onClick={() => cambia(i, (x) => ({ ...x, verso: 'consigliato' }))}>
-              <span>Consigliato</span><b>{euro(s.top.prodotto.price)}</b>
+              <span>Consigliato</span><b>{prezzoDi(s.top.prodotto)}</b>
             </button>
             <button type="button" role="radio" aria-checked={s.verso === 'economico'} onClick={() => cambia(i, (x) => ({ ...x, verso: 'economico' }))}>
-              <span>Costa meno</span><b>{euro(s.alt.prodotto.price)}</b>
+              <span>Costa meno</span><b>{prezzoDi(s.alt.prodotto)}</b>
             </button>
           </div>
         )}

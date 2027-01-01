@@ -15,7 +15,7 @@ from pathlib import Path
 csv.field_size_limit(10 ** 8)
 CANALE_ADTRACTION = '2119692688'
 # il prefisso degli id dei prodotti per negozio (lk-188565, cf-…): gli id non si toccano più, sono le pagine
-PREFISSO = {'Liki24': 'lk', 'Farmaself': 'fs', 'Beautycos': 'bc', 'Stylevana': 'sv', 'Clubfarma': 'cf'}
+PREFISSO = {'Liki24': 'lk', 'Farmaself': 'fs', 'Beautycos': 'bc', 'Stylevana': 'sv', 'Clubfarma': 'cf', 'Amazon': 'az'}
 CACHE = Path(__file__).resolve().parents[2] / 'feeds-out' / 'cache'
 UA = 'Mozilla/5.0 (SkinmatchBot; +https://skinmatch.it)'
 
@@ -733,3 +733,18 @@ def arricchimenti_approvati(leggi=None, copia=None, attesa=4):
     for r in righe:
         out.setdefault(r['prodotto'], {})[r['campo']] = {'valore': r['valore'], 'fonte': r['fonte']}
     return out
+
+
+def amazon(file=None):
+    """I prodotti presi da Amazon, scelti uno per uno dal PO (amazon-scelti.json, 1/1/2027). Nome, misura, ingredienti e prezzo
+    di listino vengono dal sito della marca, con la fonte scritta accanto: da Amazon si tiene solo il codice (l'ASIN). Il prezzo
+    di oggi lo mette la pagina (scripts/catalogo/amazon.py e src/lib/amazon.ts); qui il listino serve a dire la fascia."""
+    dati = json.loads(Path(file or Path(__file__).parent / 'amazon-scelti.json').read_text())
+    for x in dati['prodotti']:
+        if x.get('aspetta'):  # manca qualcosa (ingredienti non trovati, non in vendita): non entra, e si legge perché
+            continue
+        yield {
+            'negozio': 'Amazon', 'id': x['asin'].lower(), 'titolo': x['titolo'], 'marca': x['marca'], 'descrizione': x.get('descrizione') or '',
+            'prezzo': x['listino'], 'prezzo_pieno': None, 'gtin': x['ean'], 'immagine': x.get('immagine') or '',
+            'link': f"https://www.amazon.it/dp/{x['asin']}?tag=skinmatchit-21", 'misura_feed': None, 'prefisso': 'az',
+        }

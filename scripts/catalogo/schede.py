@@ -222,7 +222,7 @@ def correggi(s, corr):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('negozio', choices=['liki24', 'farmaself', 'beautycos', 'astonfarma', 'stylevana', 'clubfarma', 'nahrin', 'cocunat', 'kiehls', 'yesstyle', 'cinquantaml',
-                                        'saninforma', 'topfarmacia', 'ideabellezza', 'sabina', 'crlab', 'laevia', 'fragrance'])
+                                        'saninforma', 'topfarmacia', 'ideabellezza', 'sabina', 'crlab', 'laevia', 'fragrance', 'amazon'])
     ap.add_argument('--file')
     ap.add_argument('--arricchisci', action='store_true')
     a = ap.parse_args()

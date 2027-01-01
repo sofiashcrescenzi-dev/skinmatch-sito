@@ -278,7 +278,7 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
         fonti['in_traccia'] = 'regola: acido dopo il primo conservante (' + ', '.join(traccia) + ')'
     seg = I.segnali(lista)
     s = {'id': f"{r.get('prefisso', 'lk')}-{r['id']}", 'negozio': r['negozio'], 'id_negozio': r['id'], 'marca': r['marca'], 'titolo': tit,
-         'nome': _corregge(nome_pulito(tit, r['marca']), pas, r['marca']), 'gtin': r.get('gtin'), 'immagine': r.get('immagine'), 'link': r.get('link'), 'url_negozio': r.get('url_negozio'),
+         'nome': _corregge(nome_pulito(tit, r['marca'], intera=r['negozio'] == 'Amazon'), pas, r['marca']), 'nome_vero': _corregge(nome_pulito(tit, r['marca']), pas, r['marca']), 'gtin': r.get('gtin'), 'immagine': r.get('immagine'), 'link': r.get('link'), 'url_negozio': r.get('url_negozio'),
          'prezzo': r.get('prezzo'), 'prezzo_pieno': r.get('prezzo_pieno'), 'passaggio': pas, 'categoria_test': PASSAGGIO_TEST.get(pas),
          'attivi': att, 'inci': lista or None, **({'in_traccia': traccia} if traccia else {})}
     # misura e prezzo ogni 10 ml (o 10 g)
@@ -560,8 +560,11 @@ def _corregge(nome, pas, marca=''):
     return nome
 
 
-def nome_pulito(titolo, marca):
-    """Il nome senza la marca, la misura e il maiuscolo urlato (regola dei titoli di tutti i siti)."""
+def nome_pulito(titolo, marca, intera=True):
+    """Il nome senza la marca, la misura e il maiuscolo urlato (regola dei titoli di tutti i siti).
+    ⚠️ «intera» (1/1/2027): la marca si toglie solo come parola intera. Senza, «Isdinceutics» diventava «Ceutics», «Phytocyane»
+    «Cyane» e «Sisleÿum» spariva. Il nome di prima (intera=False) resta la chiave con cui si uniscono i doppioni e si fanno gli
+    indirizzi: cambiarlo avrebbe spostato delle pagine. Quello che si legge sul sito è «nome_vero»."""
     t = titolo
     # la marca anche tradotta dal negozio («Grazie Farmer», «Mary e May»)
     forme = [re.escape(m_) for m_ in {marca, marca.replace(' and ', ' e '), marca.replace(' & ', ' e '), marca.replace('-', ' '), re.sub(r'(?i)^thank you', 'Grazie', marca)}] if marca else []
@@ -577,7 +580,8 @@ def nome_pulito(titolo, marca):
     if marca:
         t2 = _senza_accenti(t)
         if len(t2) == len(t):  # la marca scritta con gli accenti («Avène»): si toglie sulla versione senza
-            for m in re.finditer(re.escape(_senza_accenti(marca)), t2, flags=re.I):
+            bordi = (r'(?<!\w)', r'(?!\w)') if intera else ('', '')
+            for m in re.finditer(bordi[0] + re.escape(_senza_accenti(marca)) + bordi[1], t2, flags=re.I):
                 t = t[:m.start()] + ' ' * (m.end() - m.start()) + t[m.end():]
     for a in ALIAS:
         t = re.sub(a, ' ', t, flags=re.I)

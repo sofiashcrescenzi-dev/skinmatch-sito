@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import FotoProdotto, { tonoProdotto } from '@/components/FotoProdotto';
-import Campione from '@/components/Campione';
+import { CampioneMigliore } from '@/components/Campione';
+import { primaDi } from '@/lib/offerte';
 import { negozio } from '@/lib/formato';
 import { indirizzo, categoriaDi } from '@/lib/indirizzo';
 import { ritaglio } from '@/lib/ritaglio';
@@ -27,7 +28,7 @@ export default function ProdottiNelTesto({ prodotti, da, citati = true }: { prod
               <span className="marca">{p.brand}</span>
               {href ? <Link href={href} className="nt-nome">{p.name}</Link> : <span className="nt-nome">{p.name}</span>}
               {attivi.length > 0 && <span className="nt-attivi">{attivi.join(' · ')}</span>}
-              <Campione href={p.affiliateUrl} prezzo={p.price} dove={negozio(p)} id={p.id} da={da} />
+              <CampioneMigliore base={primaDi(p)} riserva={{ link: p.affiliateUrl, negozio: negozio(p) }} id={p.id} da={da} />
             </figcaption>
           </figure>
         );

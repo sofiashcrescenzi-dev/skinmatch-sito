@@ -21,10 +21,19 @@ import { negozioPerNome } from './dati';
 export const STIMA_SPEDIZIONE = 4.9;
 export const TOLLERANZA = (minimo: number) => Math.max(2, minimo * 0.03);
 
-export function offerteDi(p: Product): Offerta[] {
-  if (p.offerte?.length) return p.offerte;
-  return p.merchant ? [{ negozio: p.merchant, prezzo: p.price, link: p.affiliateUrl }] : [];
+/** Quanto costa davvero un pezzo solo: il prezzo più la spedizione, quando il negozio la dichiara (come costo() in al_sito.py). */
+export function costoOfferta(o: Offerta): number {
+  const sp = negozioPerNome(o.negozio)?.spedizione;
+  return o.prezzo + (sp?.costo && !(sp.gratis_da != null && o.prezzo >= sp.gratis_da) ? sp.costo : 0);
 }
+
+/** Le offerte di un prodotto, dalla più conveniente. `amazon` è l'offerta di oggi (lib/amazon.ts), che non sta nei dati del sito. */
+export function offerteDi(p: Product, amazon?: Offerta | null): Offerta[] {
+  const sue = p.soloAmazon ? [] : p.offerte?.length ? p.offerte : p.merchant ? [{ negozio: p.merchant, prezzo: p.price, link: p.affiliateUrl }] : [];
+  return amazon ? [...sue, amazon].sort((a, b) => costoOfferta(a) - costoOfferta(b)) : sue;
+}
+/** La prima offerta dei negozi, senza Amazon; null se lo vende solo Amazon. */
+export const primaDi = (p: Product): Offerta | null => offerteDi(p)[0] || null;
 
 /** La spedizione di un negozio per un ordine di quel valore: il numero, e se è dichiarata o stimata. */
 export function spedizione(negozio: string, subtotale: number): { costo: number; dichiarata: boolean } {
@@ -34,7 +43,7 @@ export function spedizione(negozio: string, subtotale: number): { costo: number;
   return { costo: STIMA_SPEDIZIONE, dichiarata: false };
 }
 
-export type Gruppo = { negozio: string; prodotti: { id: string; offerta: Offerta }[]; subtotale: number; spedizione: number; dichiarata: boolean };
+export type Gruppo = { negozio: string; prodotti: { id: string; offerta: Offerta }[]; subtotale: number; spedizione: number; dichiarata: boolean; prime?: boolean };
 export type Carrello = { perProdotto: Record<string, Offerta>; gruppi: Gruppo[]; totale: number; minimo: number };
 
 function costoCombinazione(scelte: { id: string; offerta: Offerta }[]): { totale: number; gruppi: Gruppo[] } {
@@ -47,7 +56,9 @@ function costoCombinazione(scelte: { id: string; offerta: Offerta }[]): { totale
   }
   let totale = 0;
   for (const g of per.values()) {
-    const sp = spedizione(g.negozio, g.subtotale);
+    // Amazon: la consegna è gratis con Prime se vende Amazon; se vende la marca la spedizione non si sa (stima, mai scritta)
+    g.prime = g.negozio === 'Amazon' && g.prodotti.every((x) => x.offerta.prime);
+    const sp = g.prime ? { costo: 0, dichiarata: true } : spedizione(g.negozio, g.subtotale);
     g.spedizione = sp.costo;
     g.dichiarata = sp.dichiarata;
     totale += g.subtotale + sp.costo;
@@ -56,9 +67,9 @@ function costoCombinazione(scelte: { id: string; offerta: Offerta }[]): { totale
 }
 
 /** Il negozio di ogni prodotto della routine: il totale più basso con la spedizione, e a quasi parità meno negozi. */
-export function scegliNegozi(prodotti: Product[]): Carrello | null {
+export function scegliNegozi(prodotti: Product[], amazon?: (id: string) => Offerta | null): Carrello | null {
   const unici = prodotti.filter((p, i) => prodotti.findIndex((q) => q.id === p.id) === i);
-  const opzioni = unici.map((p) => ({ id: p.id, offerte: [...offerteDi(p)].sort((a, b) => a.prezzo - b.prezzo).slice(0, 4) })).filter((x) => x.offerte.length);
+  const opzioni = unici.map((p) => ({ id: p.id, offerte: [...offerteDi(p, amazon?.(p.id))].sort((a, b) => a.prezzo - b.prezzo).slice(0, 4) })).filter((x) => x.offerte.length);
   if (!opzioni.length) return null;
   const tutte: { totale: number; gruppi: Gruppo[]; scelte: { id: string; offerta: Offerta }[] }[] = [];
   const giro = (i: number, prese: { id: string; offerta: Offerta }[]) => {

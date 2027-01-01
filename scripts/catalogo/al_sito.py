@@ -32,6 +32,15 @@ CATEGORIA = {'detergente': 'detergenti', 'siero': 'sieri', 'esfoliante': 'attivi
              'shampoo': 'shampoo', 'trattamento cute': 'capelli', 'balsamo e maschera capelli': 'capelli', 'barba': 'barba', 'integratore': 'integratori', 'cerotti': 'cerotti',
              # 14/11/2026: le maschere e il contorno occhi (con le patch) entrano nel catalogo, non nella routine del test
              'maschera': 'maschere', 'contorno occhi': 'occhi'}
+
+
+def posto(s):
+    """La categoria della scheda. I tonici non fanno parte della routine del test e non hanno una categoria: entrano fra i sieri,
+    con le essenze, solo quelli scelti uno per uno (1/1/2027, i prodotti nuovi di Amazon). Il passaggio resta «tonico», quindi il
+    test non li propone al posto di un siero."""
+    return CATEGORIA.get(s['passaggio']) or ('sieri' if s['passaggio'] == 'tonico' and entra(s) else None)
+
+
 BISOGNO = {'idratazione': 'idratazione', 'imperfezioni': 'acne-sebo', 'macchie': 'macchie-luminosita', 'tempo': 'anti-age',
            'calmare': 'rossori-sensibilita', 'barriera': 'barriera-cutanea', 'pori': 'pori-dilatati'}
 # i nomi delle marche come le scrive la marca, non come arrivano dal feed
@@ -62,7 +71,7 @@ def valore(s):
 
 def prodotto(s):
     # titolo (la linea o il modello) e sottotitolo (che cos'è e cosa fa), uguali per ogni feed: titoli.py
-    tit = titoli.titolo_e_sottotitolo(s['nome'], s | {'lavoro': sorted(lavoro(s))})
+    tit = titoli.titolo_e_sottotitolo(s.get('nome_vero') or s['nome'], s | {'nome': s.get('nome_vero') or s['nome'], 'lavoro': sorted(lavoro(s))})
     if s.get('sottotitolo'):  # corretto a mano dalla scheda del produttore (arricchimenti approvati, 28/11/2026)
         tit = (tit[0], s['sottotitolo'])
     p = s.get('pelle') or {}
@@ -82,7 +91,7 @@ def prodotto(s):
         concerns += [c for c in traduci.BENESSERE if c in integ]
     uomo = bool(re.search(r'\b(uomo|men|homme|man)\b', s['titolo'], re.I))
     out = {
-        'id': s['id'], 'name': tit[0], 'subtitle': tit[1], 'brand': marca_bella(s['marca']), 'gender': 'uomo' if uomo else 'unisex', 'category': CATEGORIA[s['passaggio']],
+        'id': s['id'], 'name': tit[0], 'subtitle': tit[1], 'brand': marca_bella(s['marca']), 'gender': 'uomo' if uomo else 'unisex', 'category': posto(s),
         'tier': s['fascia'], 'korean': s['segmento'] == 'K-beauty', 'price': s['prezzo'],
         'description': descrizione(s), 'affiliateUrl': s['link'], 'image': s['immagine'], 'merchant': s['negozio'], 'feedId': f"{(per_nome(s['negozio']) or {}).get('rete', '').lower()}:{s['negozio'].lower()}:{s['id_negozio']}",
         'scheda': {k_: s.get(k_) for k_ in ('passaggio', 'momento', 'forza', 'fotosensibilizzante', 'texture', 'profumo', 'spf', 'al_10', 'misura', 'ruolo', 'zona', 'forma', 'pezzi')}
@@ -108,6 +117,9 @@ def prodotto(s):
         if m_ and m_.get('valore') and s.get('al_10') and s.get('prezzo'):
             vicini_ = [o['prezzo'] for o in oo if 0.5 * s['prezzo'] <= o['prezzo'] <= 2.0 * s['prezzo']] + [s['prezzo']]
             out['scheda']['al_10'] = round(min(vicini_) / m_['valore'] * 10, 2)
+    elif s['negozio'] == 'Amazon':
+        out['soloAmazon'] = True  # `price` è il listino della marca: ordina e dà la fascia, non si mostra mai
+        out['fuoriTest'] = True  # il test non consiglia ciò che domani Amazon può non avere: nessun altro negozio lo vende
     g = re.sub(r'\D', '', str(s.get('gtin') or '')).lstrip('0')
     if len(g) >= 7:
         out['gtin'] = g
@@ -223,6 +235,9 @@ def tipo_di(s):
 
 def oggetto(s):
     """Le parole dell'indirizzo: [tipo, modello…] e, a parte, le parole di riserva per distinguere i doppioni."""
+    mano = (ENTRANO['schede'].get(s.get('id')) or {}).get('indirizzo')  # 1/1/2027: «Milk Skin Toner» diventava latte-skin-light
+    if mano:
+        return [mano], [], frozenset()
     tipo = tipo_di(s)
     rx_tipi = re.compile('|'.join(rx for _, rx in TIPI), re.I)
     modello, descrittive, riserva, generiche = [], [], [], []
@@ -416,7 +431,8 @@ def offerte_di(s):
     commissione (regola del PO del 27/11) non entra."""
     per = {}
     for o in [offerta(s)] + list(s.get('offerte_altre') or []):
-        if not o:
+        # Amazon non sta nei file del sito: il suo prezzo vale 24 ore e lo mette la pagina (src/lib/amazon.ts, 1/1/2027)
+        if not o or o['negozio'] == 'Amazon':
             continue
         n = per_nome(o['negozio'])
         if not n or not n.get('attivo') or (n.get('commissione') is not None and n['commissione'] < 3.2):
@@ -616,6 +632,10 @@ def unisci(schede, altri, tutti_si=None, online=frozenset()):
                 conti['senza prezzo controllato'] += 1
                 continue
             rec = trova(s, gia)
+            # un prodotto di Amazon è scelto uno per uno: con un altro codice a barre è un altro prodotto, anche se il nome somiglia
+            # (la Cool Gel Cream di La Mer finiva fra i formati della Soft Cream, 1/1/2027)
+            if rec is not None and s['negozio'] == 'Amazon' and entra(rec) and (rec.get('gtin') or '').lstrip('0') != (s.get('gtin') or '').lstrip('0'):
+                rec = None
             if rec is not None and scelto and (s['id'] in online or entra(s)) and rec['id'] not in online and not entra(rec):
                 # da qui in poi le offerte degli altri negozi vanno a lei; quelle con lo stesso codice a barre, Liki24
                 # compreso, gliele passa il passo «una pagina per prodotto» (per_ean), dove vince chi è scelto
@@ -752,7 +772,8 @@ def confronti(scelti):
         pari = [q for q in scelti if q['id'] != s['id'] and q['nome'] != s['nome'] and q.get('prezzo') and simili(s, q)
                 and not ingredienti_ue.sotto_esame(q.get('inci'))]
         ricchi = [q for q in pari if valore(q) >= v + 12]
-        economici = [q for q in pari if valore(q) <= v and meno_caro(q, s)]
+        # chi è venduto solo da Amazon ha qui il listino, non il prezzo di oggi: non si dice chi costa meno (1/1/2027)
+        economici = [] if s['negozio'] == 'Amazon' else [q for q in pari if q['negozio'] != 'Amazon' and valore(q) <= v and meno_caro(q, s)]
         c = {}
         if ricchi:
             c['ricco'] = max(ricchi, key=lambda q: (valore(q), len(lavoro(q) & l), -q['prezzo']))['id']
@@ -928,7 +949,7 @@ def main(candidati=None):
     per_ean = defaultdict(list)
     for s in schede:
         g = re.sub(r'\D', '', str(s.get('gtin') or ''))
-        if len(g) >= 8 and s['passaggio'] in CATEGORIA and s.get('prezzo') and s.get('link'):
+        if len(g) >= 8 and posto(s) and s.get('prezzo') and s.get('link'):
             per_ean[g.lstrip('0')].append(s)
     tolti_ean = {}
     for g, ss in per_ean.items():
@@ -966,7 +987,8 @@ def main(candidati=None):
     dec = decisioni()
     gruppi, formati = defaultdict(list), {}
     for s in schede:
-        if s['passaggio'] not in CATEGORIA or not s.get('immagine') or not s.get('prezzo') or not s.get('link'):
+        # chi è venduto solo da Amazon non ha una foto nostra: la pagina mostra quella di Amazon, dal suo indirizzo di oggi
+        if not posto(s) or not (s.get('immagine') or s['negozio'] == 'Amazon') or not s.get('prezzo') or not s.get('link'):
             continue
         gruppi[(k(s['marca']), s['passaggio'])].append(s)
     scelti = []
@@ -1059,7 +1081,7 @@ def main(candidati=None):
     # variante, la confezione…); senza niente di meglio resta il tipo di prima. Gli indirizzi sono già fatti qui sopra
     # dal nome, e il titolo non li tocca.
     rifiniti = titoli.rifinisci([{'marca': p['brand'], 'titolo': p['name'], 'sottotitolo': p['subtitle'], 'a_mano': bool(s.get('sottotitolo')) or s['id'].startswith('sb-'),
-                                  'passaggio': s['passaggio'], 'nome': s['nome']} for p, s in zip(prodotti, scelti)])
+                                  'passaggio': s['passaggio'], 'nome': s.get('nome_vero') or s['nome']} for p, s in zip(prodotti, scelti)])
     for p, (tit, sotto) in zip(prodotti, rifiniti):
         p['name'], p['subtitle'] = tit, sotto
     a_mano = titoli.titoli_a_mano()  # i titoli scritti dalla confezione (titoli_a_mano.json, 24/12/2026)

@@ -17,6 +17,7 @@ import { LAVORO, percheSimile } from '@/lib/simili';
 import RecensioniProdotto from '@/components/conto/RecensioniProdotto';
 import { grafo } from '@/lib/jsonld';
 import { offerteDi } from '@/lib/offerte';
+import { CompraInTesta, DoveSiCompra, FotoAmazon } from '@/components/OfferteProdotto';
 import ESAURITI from '@/data/esauriti.json';
 import { categoriaDi as categoriaDiEsaurito } from '@/lib/indirizzo';
 import type { Product } from '@/lib/products';
@@ -53,11 +54,12 @@ function alternativeDi(e: Esaurito): Prodotto[] {
   const lav = new Set(e.scheda?.lavoro || []);
   const voto = (p: Prodotto) => (p.scheda?.passaggio === e.scheda?.passaggio ? 10 : 0) + (p.brand === e.brand ? 3 : 0)
     + (p.scheda?.attivi || []).filter((a) => att.has(a.nome)).length * 2 + (p.scheda?.lavoro || []).filter((l) => lav.has(l)).length + (p.scheda?.valore || 0) / 100;
-  return PRODOTTI.filter((p) => p.category === e.category && !p.fuoriTest).map((p) => ({ p, v: voto(p) })).sort((a, b) => b.v - a.v).slice(0, 8).map((x) => x.p);
+  return PRODOTTI.filter((p) => p.category === e.category && !p.fuoriTest && !p.soloAmazon).map((p) => ({ p, v: voto(p) })).sort((a, b) => b.v - a.v).slice(0, 8).map((x) => x.p);
 }
 
 const PASSAGGIO: Record<string, [string, string]> = {
   detergente: ['Detersione', 'sulla pelle bagnata, poi si risciacqua'],
+  tonico: ['Tonico', 'dopo la detersione, prima del siero; si preme con le mani o con un dischetto'],
   siero: ['Siero', 'dopo la detersione, prima della crema'],
   crema: ['Crema', 'dopo il siero'],
   spf: ['Protezione solare', 'per ultima, ogni mattina; si rimette ogni due ore se stai al sole'],
@@ -71,7 +73,7 @@ const PASSAGGIO: Record<string, [string, string]> = {
   maschera: ['Maschera', 'sulla pelle pulita, una o due volte a settimana, per il tempo indicato sulla confezione'],
   'contorno occhi': ['Contorno occhi', 'una piccola quantità picchiettata intorno all’occhio, dopo il siero; le patch sulla pelle pulita, per il tempo indicato'],
 };
-const SU_PELLE = new Set(['detergente', 'siero', 'crema', 'spf', 'esfoliante', 'barba', 'cerotti', 'maschera', 'contorno occhi']);
+const SU_PELLE = new Set(['detergente', 'tonico', 'siero', 'crema', 'spf', 'esfoliante', 'barba', 'cerotti', 'maschera', 'contorno occhi']);
 const CUTE: Record<string, string> = { normale: 'normale', grasso: 'grassa', secco: 'secca', sensibile: 'sensibile' };
 const FORZA = ['', 'delicato', 'medio', 'forte'];
 const FORZA_NOTA = ['', 'va bene anche se non hai mai usato prodotti con attivi', 'meglio se la pelle è già abituata a qualche attivo', 'da introdurre piano, solo se usi già attivi'];
@@ -124,7 +126,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const x = estesa(p.id);
   const pas = PASSAGGIO[p.scheda?.passaggio || '']?.[0] || categoriaDi(p)?.nome || '';
   const att = (p.scheda?.attivi || []).slice(0, 3).map((a) => a.nome + perc(a.perc)).join(', ');
-  const descr = [`${pas} di ${p.brand}${att ? ` con ${att}` : ''}.`, x?.pelle ? pelleTesto(x.pelle) + '.' : '', `${euro(p.price)}.`, 'Attivi, forza, gravidanza e INCI nella scheda di Skinmatch.'].filter(Boolean).join(' ');
+  const descr = [`${pas} di ${p.brand}${att ? ` con ${att}` : ''}.`, x?.pelle ? pelleTesto(x.pelle) + '.' : '', p.soloAmazon ? '' : `${euro(p.price)}.`, 'Attivi, forza, gravidanza e INCI nella scheda di Skinmatch.'].filter(Boolean).join(' ');
   return {
     title: titoloDi(p),
     description: descr.slice(0, 158),
@@ -152,6 +154,8 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
   }
   const x = estesa(p.id);
   const offerte = offerteDi(p);
+  // solo quello che serve ai pezzi che nel telefono aggiungono Amazon (components/OfferteProdotto.tsx)
+  const perOfferte = { id: p.id, merchant: p.merchant, price: p.price, affiliateUrl: p.affiliateUrl, offerte: p.offerte, soloAmazon: p.soloAmazon };
   const s = p.scheda;
   const cat = CATALOGO.categorie.find((c) => c.id === slug)!;
   const dove = negozio(p);
@@ -179,7 +183,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
       </nav>
 
       <header className="p-testa">
-        <div className="p-foto"><FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita /></div>
+        <div className="p-foto">{p.soloAmazon && !p.image ? <FotoAmazon id={p.id} alt={`${p.brand} ${p.name}`} tono={tonoProdotto(cat.id)} /> : <FotoProdotto src={p.image} taglio={ritaglio(p)} alt={`${p.brand} ${p.name}`} variante="pagina" tono={tonoProdotto(cat.id)} priorita />}</div>
         <div className="pila" style={{ ['--gap' as string]: '14px' }}>
           {/* la marca porta alla sua pagina e gli attivi alla loro (19/11/2026, voti r-marche e r-ingredienti) */}
           <span className="etichetta">{paginaMarca(p.brand) ? <Link href={paginaMarca(p.brand)!}>{p.brand}</Link> : p.brand}{pas ? ` · ${pas[0]}` : ''}</span>
@@ -189,35 +193,18 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
           {s?.attivi.length ? (
             <div className="riga-chip">{s.attivi.slice(0, 6).map((a) => { const g = ingredienti().find((x) => x.nomi.includes(a.nome)); const dentro = <>{a.nome}{a.perc ? <b>{perc(a.perc)}</b> : null}</>; return g ? <Link key={a.nome} href={`/ingredienti/${g.id}`} className="chip tenue">{dentro}</Link> : <span key={a.nome} className="chip tenue">{dentro}</span>; })}</div>
           ) : null}
-          <div><Campione href={p.affiliateUrl} prezzo={minimo} da_prezzo={!!x?.formati.length} dove={dove} id={p.id} da={`prodotto-${p.slug}`} /></div>
-          <InfoNegozio negozio={dove} prezzo={minimo} />
+          <CompraInTesta p={perOfferte} da={`prodotto-${p.slug}`} minimo={x?.formati.length ? minimo : undefined} />
           <p className="p-prezzo">
             {misura(p) ? <span>{x?.formati.length ? `${x.formati.length} misure` : misura(p)}</span> : null}
             <span>{FASCIA[p.tier]}</span>
           </p>
-          <p className="piccolo" style={{ maxWidth: '52ch' }}>{dove ? `Si compra su ${dove}. ` : ''}Il link è di affiliazione: se compri, Skinmatch riceve una piccola commissione. Il prezzo per te non cambia e non decide cosa consigliamo.</p>
+          <p className="piccolo" style={{ maxWidth: '52ch' }}>{dove && !p.soloAmazon && offerte.length < 2 ? `Si compra su ${dove}. ` : p.soloAmazon ? 'Si compra su Amazon. ' : ''}Il link è di affiliazione: se compri, Skinmatch riceve una piccola commissione. Il prezzo per te non cambia e non decide cosa consigliamo.</p>
         </div>
       </header>
 
       {/* ⚠️ TUTTE LE OFFERTE (4/12/2026, Federico: «mostra tutti come alternative dal meno costoso al più costoso nella loro
           scheda prodotto come avviene anche sugli altri»): l'ordine lo dà al_sito.py (prezzo più la spedizione di un pezzo) */}
-      {offerte.length > 1 && (
-        <section className="pila p-sez" aria-labelledby="offerte">
-          <h2 id="offerte" className="titolo-3">Dove si compra · {offerte.length} negozi</h2>
-          <ol className="misure offerte">
-            {offerte.map((o, i) => (
-              <li key={o.negozio}>
-                <span className="pila" style={{ ['--gap' as string]: '4px' }}>
-                  <span><b>{o.negozio}</b>{i === 0 ? <span className="chip tenue offerta-prima">il più conveniente</span> : null}</span>
-                  <InfoNegozio negozio={o.negozio} prezzo={o.prezzo} breve />
-                </span>
-                <Campione href={o.link} prezzo={o.prezzo} dove={o.negozio} id={p.id} da={`prodotto-${p.slug}-offerta`} />
-              </li>
-            ))}
-          </ol>
-          <p className="piccolo">Dal più conveniente al più caro: il prezzo, più la spedizione di un pezzo quando il negozio la dichiara. Prezzi dei negozi all’ultimo aggiornamento.</p>
-        </section>
-      )}
+      <DoveSiCompra p={perOfferte} da={`prodotto-${p.slug}-offerta`} />
 
       {rm?.prodotto && sofia && (
         <section className="recensione-medico pila" aria-labelledby="recensione" style={{ ['--gap' as string]: '10px' }}>
@@ -261,7 +248,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
           {sensibili.length > 0 && (
             <div><dt>{elenca(sensibili.map(([, n]) => n))}</dt><dd>{sensibili.map(([c, n], i) => `${i ? (c ? 'con' : 'senza') : c ? 'Con' : 'Senza'} ${n}`).join(' · ')}</dd></div>
           )}
-          <div><dt>Prezzo</dt><dd>{euro(p.price)}{misura(p) ? ` per ${misura(p)}` : ''}<span className="piccolo">{FASCIA[p.tier][0].toUpperCase() + FASCIA[p.tier].slice(1)}, rispetto agli altri prodotti dello stesso passaggio. Prezzo del negozio all’ultimo aggiornamento.</span></dd></div>
+          {!p.soloAmazon && <div><dt>Prezzo</dt><dd>{euro(p.price)}{misura(p) ? ` per ${misura(p)}` : ''}<span className="piccolo">{FASCIA[p.tier][0].toUpperCase() + FASCIA[p.tier].slice(1)}, rispetto agli altri prodotti dello stesso passaggio. Prezzo del negozio all’ultimo aggiornamento.</span></dd></div>}
         </dl>
       </section>
 
@@ -350,7 +337,7 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
         '@context': 'https://schema.org', '@type': 'Product', name: p.name, brand: { '@type': 'Brand', name: p.brand }, url,
         ...(rm?.prodotto ? { review: { '@type': 'Review', author: { '@type': 'Person', name: 'Sofia Crescenzi', jobTitle: 'Medico estetico', url: 'https://sofiacrescenzi.it' }, reviewBody: rm.prodotto, ...(rm.data ? { datePublished: rm.data } : {}) } } : {}),
         ...(p.image ? { image: p.image } : {}), description: p.description,
-        offers: offerte.length > 1
+        offers: p.soloAmazon ? undefined : offerte.length > 1
           ? { '@type': 'AggregateOffer', lowPrice: Math.min(...offerte.map((o) => o.prezzo)).toFixed(2), highPrice: Math.max(...offerte.map((o) => o.prezzo)).toFixed(2), offerCount: offerte.length, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url }
           : { '@type': 'Offer', price: minimo.toFixed(2), priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url },
       }, {
@@ -371,7 +358,7 @@ function Confronto({ p, etichetta, questo, rispetto }: { p: Prodotto; etichetta:
   const nomi = (q?: Prodotto) => new Set((q?.scheda?.attivi || []).map((a) => a.nome));
   const inPiu = rispetto ? [...nomi(p)].filter((n) => !nomi(rispetto).has(n)) : [];
   const inMeno = rispetto ? [...nomi(rispetto)].filter((n) => !nomi(p).has(n)) : [];
-  const diff = rispetto ? Math.round((1 - p.price / rispetto.price) * 100) : 0;
+  const diff = rispetto && !p.soloAmazon && !rispetto.soloAmazon ? Math.round((1 - p.price / rispetto.price) * 100) : 0;
   return (
     <div className={`carta pila${questo ? ' questo' : ''}`} style={{ ['--gap' as string]: '10px' }}>
       <span className="etichetta">{etichetta}</span>
@@ -388,14 +375,14 @@ function Confronto({ p, etichetta, questo, rispetto }: { p: Prodotto; etichetta:
         <div><dt>Attivi</dt><dd>{s.attivi.length ? s.attivi.slice(0, 5).map((a) => a.nome + perc(a.perc)).join(', ') : 'non riconosciuti'}</dd></div>
         <div><dt>Forza</dt><dd><span className="pallini" aria-hidden="true">{[1, 2, 3].map((i) => <i key={i} className={i <= s.forza ? 'on' : ''} />)}</span>{FORZA[s.forza]}</dd></div>
         <div><dt>INCI</dt><dd>{s.inci ? 'nella scheda' : 'non ancora'}</dd></div>
-        <div><dt>Prezzo</dt><dd><b>{euro(p.price)}</b>{misura(p) ? ` · ${misura(p)}` : ''}</dd></div>
+        <div><dt>Prezzo</dt><dd>{p.soloAmazon ? 'su Amazon' : <b>{euro(p.price)}</b>}{misura(p) ? ` · ${misura(p)}` : ''}</dd></div>
       </dl>
       {rispetto && percheSimile(rispetto, p) && <p className="piccolo perche-simile"><strong>Perché è simile:</strong> {percheSimile(rispetto, p)}</p>}
       {rispetto && (
         <p className="piccolo">
           {etichetta === 'Più ricco'
             ? <>{inPiu.length ? `In più: ${inPiu.slice(0, 4).join(', ')}. ` : 'Più attivi con la percentuale dichiarata. '}{diff > 0 ? `E costa il ${diff}% in meno.` : diff < 0 ? `Costa il ${-diff}% in più.` : ''}</>
-            : <>{`Costa il ${diff}% in meno.`}{inMeno.length ? ` In meno: ${inMeno.slice(0, 4).join(', ')}.` : ''}</>}
+            : <>{diff > 0 ? `Costa il ${diff}% in meno.` : ''}{inMeno.length ? ` In meno: ${inMeno.slice(0, 4).join(', ')}.` : ''}</>}
         </p>
       )}
     </div>

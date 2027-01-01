@@ -319,6 +319,21 @@
    },
    "codici": [],
    "nota": "TradeTracker, campagna 40327, 7% (12/12/2026). Solo la cura della pelle, con le marche già decise (Federico, 12/12/2026: «solo la cura della pelle, scelta a mano»); profumi, trucco e capelli fuori. Negozio olandese. Spedizione, fonte (19/12/2026, tolta dalla nota visibile): 6,95 € sotto i 60 €, gratis sopra (feed del negozio, 12/12/2026)."
+  },
+  {
+   "id": "amazon",
+   "nome": "Amazon",
+   "rete": "Amazon Associates",
+   "commissione": 4,
+   "attivo": true,
+   "spedizione": {
+    "costo": null,
+    "gratis_da": null,
+    "tempi": "",
+    "nota": ""
+   },
+   "codici": [],
+   "nota": "Dal 1/1/2027. 4% sulla bellezza (Associates Central, 27/12/2026), codice skinmatchit-21. I prezzi arrivano dall'API e valgono 24 ore (scripts/catalogo/amazon.py): non stanno in nessun file. La consegna è gratis con Prime solo se vende Amazon."
   }
  ]
 }

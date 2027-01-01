@@ -60,5 +60,7 @@ const Scene = (() => {
   const segno = (nome, o = {}) => { const [a, b] = TUTTE[nome], g = o.giu ?? 60; return DEFS() + Z.mezza('s', { x: -12, y: -g / 2, r: 560 }, a()) + Z.mezza('d', { x: 12, y: g / 2, r: 560 }, b()) };
   // una metà da sola, piena: la forma la dà il CSS. Sopra, lo stesso riflesso del vetro
   const meta = (nome, l) => { const lx = l ? 300 : -300; return DEFS() + TUTTE[nome][l]() + `<path d="M${lx - 420} -700L${lx - 210} -700L${lx - 610} 700L${lx - 820} 700ZM${lx + 200} -700L${lx + 262} -700L${lx - 138} 700L${lx - 200} 700Z" fill="#FFF9F2" opacity=".1"/><rect x="-700" y="-700" width="1400" height="520" fill="url(#velo)"/>` };
-  return { TUTTE, DEFS, segno, meta };
+  // la testa di spalle da sola, senza fondo: per le immagini intere (intere.js)
+  const spalle = (tipo, pelle, cap, abito) => N(tipo, pelle, cap, abito, ['#fff', '#fff'], 0, 1, 0)().replace(/<rect x="-660"[^>]*>/, '');
+  return { TUTTE, DEFS, segno, meta, spalle, ciocche };
 })();

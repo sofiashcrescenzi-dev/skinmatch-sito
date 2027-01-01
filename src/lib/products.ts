@@ -126,13 +126,16 @@ export type Product = {
   // ⚠️ LE OFFERTE (4/12/2026, Federico): tutti i negozi che vendono la stessa confezione, dalla più conveniente (spedizione
   // di un pezzo compresa, quando il negozio la dichiara). price, affiliateUrl e merchant sono quelli della prima.
   offerte?: Offerta[];
+  /** lo vende solo Amazon: `price` è il listino della marca, serve a ordinare e non si mostra mai; il prezzo vero arriva da lib/amazon.ts */
+  soloAmazon?: boolean;
   gtin?: string; // il codice a barre: due pagine non lo hanno mai uguale (guardiani)
   fuoriTest?: boolean; // in catalogo ma mai nei risultati del test (CRLAB e Laevia, 4/12/2026)
   // un ingrediente col parere preliminare negativo dello SCCS (5/12/2026, segnalazione 58): la scheda resta con la riga
   // dell'avviso, il prodotto esce da test, confronti, liste e ricerca (scripts/catalogo/ingredienti-sotto-esame.json)
   sottoEsame?: { nome: string; testo: string; fonte: string };
 };
-export type Offerta = { negozio: string; prezzo: number; prezzo_pieno?: number; link: string };
+// «prime», «preso» e «usato» ci sono solo nelle offerte di Amazon (src/lib/amazon.ts): chi vende, quando il prezzo è stato letto
+export type Offerta = { negozio: string; prezzo: number; prezzo_pieno?: number; link: string; prime?: boolean; preso?: number; usato?: number };
 
 export type Scheda = {
   passaggio: string;

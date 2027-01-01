@@ -59,10 +59,18 @@ GENERATI = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data/clic.jso
             # 25/12/2026: le sostanze delle allergie accertate, per la domanda del test
             'src/data/allergeni.json',
             # 26/12/2026: le scelte delle sitemap (scripts/mappe.py)
-            'src/data/mappe.json']
+            'src/data/mappe.json',
+            # 1/1/2027: id del prodotto → codice Amazon (solo il codice, mai il prezzo)
+            'src/data/amazon.json']
 impronta = lambda: hashlib.md5(b''.join(f.read_bytes() for f in FILE if f.exists())).hexdigest()
 prima = impronta()
 subprocess.run([sys.executable, str(Path(__file__).parent / 'clic.py')], cwd=R)
+# ⚠️ I PREZZI DI AMAZON PRIMA DI TUTTO (1/1/2027): valgono 24 ore e questo giro dura due ore. Riletti solo in fondo, ogni giorno
+# sarebbero spariti dal sito per un pezzo. In fondo si cercano i codici nuovi.
+try:
+    subprocess.run([sys.executable, str(Path(__file__).parent / 'amazon.py'), '--solo-rinfresco'], cwd=R, timeout=900)
+except subprocess.TimeoutExpired:
+    print('amazon: rinfresco troppo lungo, si riprende in fondo al giro')
 # ⚠️ I PREZZI LETTI SULLE PAGINE, DENTRO QUESTO GIRO (7/11/2026, il PO: «si attiva il giro e tutti gli altri lavori per
 # rendere il catalogo sempre aggiornato»). Il turno a parte per Farmaself non è mai esistito (niente launchd nuovi):
 # i prezzi letti il 2/11 scadevano il 10/11 e il sito tornava ai prezzi del feed, sbagliati del 13-15%. Ora, se l'ultima
@@ -88,6 +96,9 @@ altri = []
 for n in json.loads((R / 'src/data/negozi.json').read_text())['negozi']:
     if n['id'] == 'liki24' or not n['attivo']:
         continue
+    if n['id'] == 'amazon':  # non ha un feed: i prodotti scelti stanno in amazon-scelti.json
+        altri.append(['schede.py', 'amazon', '--arricchisci'])
+        continue
     url_n, file_n = fonti.segreto(f"FEED_{n['id'].upper()}"), R / 'feeds-out' / f"{n['id']}.raw"
     if url_n:
         try:
@@ -109,6 +120,13 @@ for cmd in (['schede.py', 'liki24', '--file', str(feed), '--arricchisci'], *altr
     r = subprocess.run([sys.executable, str(Path(__file__).parent / cmd[0]), *cmd[1:]], capture_output=True, text=True, cwd=R)
     if r.returncode:
         sys.exit(f'{cmd[0]}: {r.stderr[-800:]}')
+# ⚠️ AMAZON (1/1/2027, il PO: «Integra amazon»): i prezzi di oggi in D1, al massimo 24 ore, e i codici nuovi cercati per codice a
+# barre. Mai in un file del repository. Se l'API si chiude il giro va avanti: i prezzi scadono da soli e restano gli altri negozi.
+try:
+    r = subprocess.run([sys.executable, str(Path(__file__).parent / 'amazon.py'), '--chiamate', '500'], capture_output=True, text=True, cwd=R, timeout=1500)
+    print((r.stdout.strip().splitlines() or [r.stderr[-300:]])[-1])
+except subprocess.TimeoutExpired:
+    print('amazon: il giro dura troppo, si riprende domani')
 # ⚠️ LE TIPOLOGIE OGNI MATTINA (18/12/2026, T4, il PO: «si»): dopo la selezione, tipologie.py rilegge ogni prodotto (titolo
 # del negozio, INCI, e la descrizione dai feed di feeds-out) e riscrive src/data/tipologie.json solo se cambia qualcosa.
 # Se si rompe, il catalogo va avanti con le tipologie di ieri: un prodotto nuovo resta solo senza sottotipo.

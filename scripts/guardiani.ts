@@ -91,7 +91,10 @@ console.log('Offerte, esauriti e indirizzi');
 const leggi = (f: string) => { try { return JSON.parse(fs.readFileSync(new URL(`../src/data/${f}`, import.meta.url), 'utf8')); } catch { return {}; } };
 const gtin = PRODOTTI.filter((p) => p.gtin).map((p) => p.gtin!);
 regola('due prodotti con lo stesso codice a barre (un prodotto = una scheda)', doppi(gtin).map((g) => `${g}: ${PRODOTTI.filter((p) => p.gtin === g).map((p) => p.id).join(' e ')}`), 'BLOCCA');
-regola('prodotti senza offerte', PRODOTTI.filter((p) => !offerteDi(p).length).map((p) => p.id), 'BLOCCA');
+// 1/1/2027: chi si compra solo su Amazon non ha offerte nel file (il prezzo arriva dal Worker e vale 24 ore): deve avere il suo codice Amazon
+regola('prodotti senza offerte', PRODOTTI.filter((p) => !p.soloAmazon && !offerteDi(p).length).map((p) => p.id), 'BLOCCA');
+const asinDi: Record<string, string> = leggi('amazon.json').asin || {};
+regola('prodotti solo su Amazon senza codice Amazon, o con un\'offerta nel file', PRODOTTI.filter((p) => p.soloAmazon && (!/^[A-Z0-9]{10}$/.test(asinDi[p.id] || '') || p.offerte?.length || p.merchant !== 'Amazon')).map((p) => p.id), 'BLOCCA');
 const costoUno = (o: { negozio: string; prezzo: number }) => { const s = spedizione(o.negozio, o.prezzo); return o.prezzo + (s.dichiarata ? s.costo : 0); };
 regola('offerte non in ordine dal più conveniente', PRODOTTI.filter((p) => offerteDi(p).some((o, i, oo) => i > 0 && costoUno(o) + 0.005 < costoUno(oo[i - 1]))).map((p) => p.id), 'BLOCCA');
 regola('offerte da negozi spenti, sconosciuti o sotto il 3,2%', PRODOTTI.flatMap((p) => offerteDi(p).filter((o) => { const n = negozioPerNome(o.negozio); return !n || !n.attivo || (n.commissione != null && n.commissione < 3.2); }).map((o) => `${p.id}: ${o.negozio}`)), 'BLOCCA');

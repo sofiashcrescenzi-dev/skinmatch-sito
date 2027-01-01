@@ -1,0 +1,365 @@
+{
+ "_nota": "I prodotti presi da Amazon, scelti uno per uno da Federico (1/1/2027: «Integra amazon e i prodotti nuovi»). Titolo e descrizione sono nostri; «listino» ordina e dà la fascia, non si mostra mai, e non viene da Amazon (la fonte è scritta accanto). Ingredienti e misura stanno in entrano_sempre.json. Il prezzo di oggi, chi vende e la foto li prende scripts/catalogo/amazon.py e valgono 24 ore: qui non si scrivono. «aspetta»: il motivo per cui non entra ancora.",
+ "prodotti": [
+  {
+   "asin": "B003CHJ3Y2",
+   "marca": "Kiehl's",
+   "titolo": "Kiehl's Midnight Recovery Concentrate, olio viso notte, 30 ml",
+   "ean": "3605975053920",
+   "listino": 59.0,
+   "fonte_listino": "kiehls.it, feed dell’1/1/2027",
+   "immagine": "https://www.kiehls.it/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-kie-master-catalog/default/dwecdc5642/convergence-packshots/skincare/serums/819/mrc-30ml-packshot.png?sw=400&sh=400&sm=fit&bgcolor=FFFFFF",
+   "descrizione": "Olio da notte con squalano, oli di rosa canina e di enotera: nutre la pelle secca e disidratata mentre dormi."
+  },
+  {
+   "asin": "B00IVC50V8",
+   "marca": "La Mer",
+   "titolo": "La Mer The Moisturizing Soft Cream, crema viso idratante, 15 ml",
+   "ean": "0747930061007",
+   "listino": 87.66,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.shopify.com/s/files/1/0955/7819/4305/files/2eca884317aa9163693cc50d8c1909bbcdefbc0a_G0026311821_9.png?v=1790700175",
+   "descrizione": "Crema viso idratante e lenitiva, più leggera della Crème de la Mer, per la pelle secca."
+  },
+  {
+   "asin": "B079RM7CYQ",
+   "marca": "La Mer",
+   "titolo": "La Mer The Moisturizing Cool Gel Cream, gel-crema viso idratante, 30 ml",
+   "ean": "0747930096467",
+   "listino": 190,
+   "fonte_listino": "165 £ su sephora.co.uk, 1/1/2027, in euro",
+   "immagine": "",
+   "descrizione": "Gel-crema viso idratante e fresco, per la pelle mista o grassa."
+  },
+  {
+   "asin": "B07KPPH9R9",
+   "marca": "Pyunkang Yul",
+   "titolo": "Pyunkang Yul Essence Toner, tonico viso idratante, 100 ml",
+   "ean": "8809486680353",
+   "listino": 11.62,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/18/094/l_p0207209418.jpg",
+   "descrizione": "Tonico denso con pochissimi ingredienti, radice di astragalo al primo posto: idrata la pelle secca e sensibile."
+  },
+  {
+   "asin": "B08K3N72S5",
+   "marca": "Kiehl's",
+   "titolo": "Kiehl's Vital Skin-Strengthening Super Serum, siero viso con acido ialuronico, 50 ml",
+   "ean": "3605972256249",
+   "listino": 99.0,
+   "fonte_listino": "kiehls.it, feed dell’1/1/2027",
+   "immagine": "https://www.kiehls.it/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-kie-master-catalog/default/dw488c8d28/nextgen/skin-care/face-serums-and-oils/vital-skin-strengthening-super-serum/kiehls-face-serum-vital-skin-strengthening-super-serum-50ml-3605972256249-front.png?sw=400&sh=400&sm=fit&bgcolor=FFFFFF",
+   "descrizione": "Siero viso con acido ialuronico: idrata, rinforza la barriera e riduce le linee sottili."
+  },
+  {
+   "asin": "B08KJ5F26D",
+   "marca": "Kiehl's",
+   "titolo": "Kiehl's Super Multi-Corrective Cream, crema viso antirughe, 50 ml",
+   "ean": "3605972333667",
+   "listino": 83.0,
+   "fonte_listino": "kiehls.it, feed dell’1/1/2027",
+   "immagine": "https://www.kiehls.it/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-kie-master-catalog/default/dwb0e2f3af/convergence-packshots/skincare/creams/495/kiehls-face-cream-super-multi-corrective-cream-50ml-3605972333667-whip.png?sw=400&sh=400&sm=fit&bgcolor=FFFFFF",
+   "descrizione": "Crema viso antirughe: rassoda, ridà elasticità e idrata."
+  },
+  {
+   "asin": "B08LKHWPSQ",
+   "marca": "mixsoon",
+   "titolo": "Mixsoon Galactomyces Ferment Essence, essenza viso illuminante, 100 ml",
+   "ean": "8809268158452",
+   "listino": 26.0,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.50-ml.media/media/catalog/product/m/i/mixsoon_galactomyces_ferment_essence_1.jpg",
+   "descrizione": "Essenza viso con il filtrato di lievito Galactomyces: luminosità e idratazione."
+  },
+  {
+   "asin": "B0BD9DK6SC",
+   "marca": "Isdin",
+   "titolo": "Isdin Isdinceutics Retinal Intense, siero viso notte antirughe al retinale, 50 ml",
+   "ean": "8429420236912",
+   "listino": 76.5,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://images.ctfassets.net/i5oh5hzamkwo/spEd4U9bEBDaRWKSsm6NW/7d98047c524c339ad77e5188c53c56d2/productImage-940372105-4744098_3.jpg",
+   "descrizione": "Siero viso da notte in due fasi con retinale, niacinamide e bakuchiol: rughe ed elasticità."
+  },
+  {
+   "asin": "B0BQBPF179",
+   "marca": "Isntree",
+   "titolo": "Isntree Ultra-Low Molecular Hyaluronic Acid Toner, tonico viso all'acido ialuronico, 300 ml",
+   "ean": "8809800940637",
+   "listino": 14.66,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/12/182/l_p0188218212.jpg",
+   "descrizione": "Tonico viso idratante con acido ialuronico di peso molecolare basso."
+  },
+  {
+   "asin": "B0BTHQWDXZ",
+   "marca": "VT Cosmetics",
+   "titolo": "VT Cosmetics Cica Reti-A Essence 0.1, essenza viso antirughe con retinoide estere, 30 ml",
+   "ean": "8809695677663",
+   "listino": 26.58,
+   "fonte_listino": "prezzo pieno di stylevana.com, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/75/537/l_p0193053775.jpg",
+   "descrizione": "Essenza viso con un retinoide estere (HPR) e centella: rughe, pelle sensibile."
+  },
+  {
+   "asin": "B0C8TV88FT",
+   "marca": "Allies of Skin",
+   "titolo": "Allies of Skin Multi Peptides & GF Advanced Lifting Serum, siero viso ai peptidi, 30 ml",
+   "ean": "8885014073309",
+   "listino": 197.5,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://liki24.it/image/catalog/product/newupload/122745-133591257088958075.jpg",
+   "descrizione": "Siero viso rassodante ai peptidi e fattori di crescita: elasticità e rughe."
+  },
+  {
+   "asin": "B0CPHJGSQX",
+   "marca": "Dermalogica",
+   "titolo": "Dermalogica Pro-Collagen Banking Serum, siero viso rimpolpante, 30 ml",
+   "ean": "0666151113800",
+   "listino": 83.46,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.shopify.com/s/files/1/0955/7819/4305/files/d38cfec281d60b3fdf878ace9f2282b3c0c0cd32_G0030886643_9.png?v=1790699166",
+   "descrizione": "Siero viso con peptidi: elasticità e idratazione, per le prime linee."
+  },
+  {
+   "asin": "B0CW4N7Y6L",
+   "marca": "TirTir",
+   "titolo": "TirTir Milk Skin Toner Light, tonico viso idratante, 150 ml",
+   "ean": "8809928133812",
+   "listino": 22.17,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://www.beautycos.it/media/catalog/product/3/f/3f0caf04ba3aee336f5a37dd64a08719e8f9ddb4_tirtir_milk_skin_toner_light__3f0c_1792760780.jpeg",
+   "descrizione": "Tonico lattiginoso leggero con niacinamide e ceramidi: idrata e sostiene la barriera, anche per la pelle mista."
+  },
+  {
+   "asin": "B0D57NVRGW",
+   "marca": "Estee Lauder",
+   "titolo": "Estee Lauder Revitalizing Supreme+ Night Power Bounce Creme, crema viso notte antirughe, 75 ml",
+   "ean": "0887167727823",
+   "listino": 149,
+   "fonte_listino": "prezzo consigliato su farmacosmo.it, 1/1/2027",
+   "immagine": "",
+   "descrizione": "Crema viso da notte: rassoda, ridà elasticità e idrata."
+  },
+  {
+   "asin": "B0DB97JRWC",
+   "marca": "Estee Lauder",
+   "titolo": "Estee Lauder Perfectionist Pro Rapid Brightening Treatment, siero viso illuminante con vitamina C, 50 ml",
+   "ean": "0887167558496",
+   "listino": 167.9,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://static2.sabinacdn.com/52594/perfectionist-pro-rapid-brightening-treatment-estee-lauder.jpg",
+   "descrizione": "Siero viso con vitamina C: macchie, luminosità e incarnato uniforme."
+  },
+  {
+   "asin": "B0DBF65JYY",
+   "marca": "medicube",
+   "titolo": "Medicube PDRN Pink Peptide Serum, siero viso ai peptidi, 30 ml",
+   "ean": "8800256108053",
+   "listino": 27.6,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/54/143/l_p0210614354.jpg",
+   "descrizione": "Siero viso con peptidi, niacinamide e PDRN: elasticità, luminosità e idratazione."
+  },
+  {
+   "asin": "B0DBL9JCF8",
+   "marca": "Clinique",
+   "titolo": "Clinique Smart Clinical Repair AM/PM Retinoid Balm, balsamo viso in stick antirughe, 3 g",
+   "ean": "0192333232323",
+   "listino": 32.2,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://liki24.it/image/catalog/product/newupload/881616-134276364937411325.jpg",
+   "descrizione": "Balsamo viso in stick con un retinoide, da passare sulle rughe, mattina e sera."
+  },
+  {
+   "asin": "B0DDXZB2BJ",
+   "marca": "Allies of Skin",
+   "titolo": "Allies of Skin Copper Tripeptide & Ectoin Advanced Repair Serum, siero viso riparatore, 30 ml",
+   "ean": "8885014070421",
+   "listino": 220.5,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://liki24.it/image/catalog/product/newupload/431891-134394965907459228.jpg",
+   "descrizione": "Siero viso riparatore con peptidi di rame ed ectoina: barriera, elasticità e pelle irritata."
+  },
+  {
+   "asin": "B0DHVYTMVJ",
+   "marca": "Allies of Skin",
+   "titolo": "Allies of Skin Retinal 0.1% & Peptides Repair Night Cream, crema viso notte al retinale, 48 ml",
+   "ean": "8885014073941",
+   "listino": 145.4,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://liki24.it/image/catalog/product/newupload/431720-133872895355537877.jpg",
+   "descrizione": "Crema viso da notte antirughe con retinale 0,1%, peptidi e ceramidi."
+  },
+  {
+   "asin": "B0DJDC71XL",
+   "marca": "Beauty Of Joseon",
+   "titolo": "Beauty Of Joseon Green Plum Refreshing Toner AHA + BHA, tonico viso esfoliante, 150 ml",
+   "ean": "8809968130123",
+   "listino": 19.0,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.50-ml.media/media/catalog/product/b/e/beauty_of_joseon_green_plum_refreshing_toner_aha_bha_1.jpg",
+   "descrizione": "Tonico viso esfoliante con acido glicolico e acido salicilico: pori, punti neri e pelle grassa."
+  },
+  {
+   "asin": "B0DLKGLBPG",
+   "marca": "numbuzin",
+   "titolo": "Numbuzin No.9 NAD+ 50 Peptides Firming Essence, essenza viso rassodante ai peptidi, 50 ml",
+   "ean": "8809652587639",
+   "listino": 26.3,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://liki24.it/image/catalog/product/newupload/908847-134340395336803590.jpg",
+   "descrizione": "Essenza viso rassodante ai peptidi: elasticità e rughe."
+  },
+  {
+   "asin": "B0DN1L3VD2",
+   "marca": "Anua",
+   "titolo": "Anua Peach 77% Niacin Enriched Cream, crema viso illuminante alla niacinamide, 50 ml",
+   "ean": "8809640735653",
+   "listino": 30.7,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://static3.sabinacdn.com/165355/peach-77-niacin-enriched-cream-anua.jpg",
+   "descrizione": "Crema viso con estratto di pesca e niacinamide: luminosità, incarnato uniforme e idratazione."
+  },
+  {
+   "asin": "B0DV8DCDPH",
+   "marca": "Dermalogica",
+   "titolo": "Dermalogica BioLumin-C Heat Aging Protector SPF 50, crema viso giorno con vitamina C, 50 ml",
+   "ean": "0666151115101",
+   "listino": 91,
+   "fonte_listino": "79 £ su harrods.com, 1/1/2027, in euro",
+   "immagine": "",
+   "descrizione": "Crema viso da giorno con protezione solare SPF 50 e vitamina C: macchie, luminosità e rughe."
+  },
+  {
+   "asin": "B0DWN14RY3",
+   "marca": "Medik8",
+   "titolo": "Medik8 r-Retinoate Day & Night Eye Serum, siero contorno occhi antirughe, 15 ml",
+   "ean": "0818625027766",
+   "listino": 129,
+   "fonte_listino": "prezzo consigliato su cultbeauty.com, 1/1/2027",
+   "immagine": "",
+   "descrizione": "Siero per il contorno occhi con un retinoide estere, da usare anche di giorno: rughe ed elasticità."
+  },
+  {
+   "asin": "B0DX1KQ5VM",
+   "marca": "Anua",
+   "titolo": "Anua 3 Ceramide Panthenol Moisture Barrier Cream, crema viso idratante alle ceramidi, 100 ml",
+   "ean": "8809640739002",
+   "listino": 22,
+   "fonte_listino": "sephora.fr, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/96/017/l_p0214401796.jpg",
+   "descrizione": "Crema viso idratante con ceramidi e pantenolo: barriera e pelle secca."
+  },
+  {
+   "asin": "B0FBLG6YR4",
+   "marca": "Laneige",
+   "titolo": "Laneige Bouncy & Firm Eye Sleeping Mask, maschera notte contorno occhi rassodante, 20 g",
+   "ean": "8809925148062",
+   "listino": 33,
+   "fonte_listino": "sephora.fr, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/51/944/l_p0212894451.jpg",
+   "descrizione": "Maschera da notte per il contorno occhi: rassoda e idrata."
+  },
+  {
+   "asin": "B0FFJYSZB5",
+   "marca": "Shiseido",
+   "titolo": "Shiseido Vital Perfection Intensive WrinkleSpot Treatment A+, crema viso antirughe e antimacchie, 20 ml",
+   "ean": "0729238222946",
+   "listino": 88.3,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.shopify.com/s/files/1/0955/7819/4305/files/7624aa57f34487e0e01b2099ee2bbd27bf0b95c9_G0004167457_9.png?v=1790700935",
+   "descrizione": "Trattamento mirato in crema con retinolo: rughe profonde e macchie."
+  },
+  {
+   "asin": "B0FR8L5W9F",
+   "marca": "Anua",
+   "titolo": "Anua Azelaic Acid Cica Skin Soothing Moisturizer, crema viso lenitiva all'acido azelaico, 100 ml",
+   "ean": "8800307373157",
+   "listino": 15.52,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/75/414/l_p0225341475.jpg",
+   "descrizione": "Crema viso lenitiva con acido azelaico e centella: rossori, imperfezioni e pelle sensibile."
+  },
+  {
+   "asin": "B0FT7TKN36",
+   "marca": "medicube",
+   "titolo": "Medicube Azelaic Acid 10 Soothing Serum, siero viso lenitivo all'acido azelaico, 30 ml",
+   "ean": "8800289479106",
+   "listino": 21.95,
+   "fonte_listino": "peachesandcremeshop.com, 1/1/2027",
+   "immagine": "",
+   "descrizione": "Siero viso lenitivo con acido azelaico, niacinamide e pantenolo: imperfezioni, rossori e pelle grassa."
+  },
+  {
+   "asin": "B0GFXTH78V",
+   "marca": "I'm From",
+   "titolo": "I'm From Mugwort Mask, maschera viso lenitiva all'artemisia, 70 g",
+   "ean": "8809525934669",
+   "listino": 13.53,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.shopify.com/s/files/1/0955/7819/4305/files/162c3e2483541f14dc7930404de54019f487d795_G0020542344_9.png?v=1790698725",
+   "descrizione": "Maschera viso da sciacquare con estratto di artemisia: calma i rossori della pelle sensibile."
+  },
+  {
+   "asin": "B0GR1491KV",
+   "marca": "numbuzin",
+   "titolo": "Numbuzin No.9 NAD+ Retinal Volumetox Eye Cream, crema contorno occhi antirughe al retinale, 20 ml",
+   "ean": "8800312065351",
+   "listino": 12.0,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/71/166/l_p0224416671.jpg",
+   "descrizione": "Crema per il contorno occhi con retinale e peptidi: rughe ed elasticità."
+  },
+  {
+   "asin": "B0H1X938YG",
+   "marca": "Isdin",
+   "titolo": "Isdin Isdinceutics Flavo-C Intense, siero viso antiossidante con vitamina C 15%, 50 ml",
+   "ean": "8429420309883",
+   "listino": 63.96,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://images.ctfassets.net/i5oh5hzamkwo/3sVb39c067XQS5GIWCBPdX/a1d6e35460918988aaa9f27dc98a76e1/productImage-990882209-0010031_2.jpg",
+   "descrizione": "Siero viso antiossidante in due fasi con vitamina C al 15%: luminosità, macchie e rughe."
+  },
+  {
+   "asin": "B0H3KJ25GN",
+   "marca": "medicube",
+   "titolo": "Medicube Vita A Retinal Volume Booster Serum, siero viso antirughe al retinale, 15 ml",
+   "ean": "8800366243057",
+   "listino": 23.39,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/06/477/l_p0225347706.jpg",
+   "descrizione": "Siero viso con retinale: rughe, elasticità e grana della pelle."
+  },
+  {
+   "asin": "B0H6F8FQVS",
+   "marca": "Aestura",
+   "titolo": "Aestura Atobarrier 365 Lotion, lozione viso idratante alle ceramidi, 150 ml",
+   "ean": "8809013342488",
+   "listino": 32.28,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "http://aff.ysi.bz/assets/51/436/l_p0177743651.jpg",
+   "descrizione": "Lozione viso idratante con ceramidi per la pelle secca e sensibile: barriera."
+  },
+  {
+   "asin": "B0HDDF1WD7",
+   "marca": "Beauty Of Joseon",
+   "titolo": "Beauty Of Joseon Revive Under Eye Patch Ginseng + Retinal, cerotti idrogel contorno occhi, 60 pezzi",
+   "ean": "8809968132516",
+   "listino": 23.1,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://static2.sabinacdn.com/123320/beauty-of-joseon-ginseng-retinal-revive-under-eye-patch.jpg",
+   "descrizione": "Cerotti in idrogel per il contorno occhi con ginseng e retinale: rughe e idratazione."
+  },
+  {
+   "asin": "B0HMX17XY2",
+   "marca": "Skin1004",
+   "titolo": "Skin1004 Retinol 0.2 Boosting Shot Ampoule, siero viso antirughe al retinolo, 30 ml",
+   "ean": "8809913834908",
+   "listino": 17.1,
+   "fonte_listino": "il prezzo di mezzo dei nostri negozi, 1/1/2027",
+   "immagine": "https://cdn.shopify.com/s/files/1/0955/7819/4305/files/290bb6179f8e86cbe05d94b5dac953026d71616b_G0004372059_9.png?v=1790702033",
+   "descrizione": "Siero viso da notte con retinolo e retinale: rughe, elasticità e grana della pelle."
+  }
+ ]
+}

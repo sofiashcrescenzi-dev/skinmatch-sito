@@ -14,6 +14,10 @@
 .lune-a { border-radius: 100% 0 0 100% / 50% 0 0 50%; transform: translateY(-2.6%); }
 .lune-b { border-radius: 0 100% 100% 0 / 0 50% 50% 0; transform: translateY(4%); }
 
+/* i tipi di pelle e di cute: una sola immagine, la luna piena */
+.lune-segno > .lune-piena { aspect-ratio: 1 / 1; border-radius: 50%; }
+.lune-segno:has(> .lune-piena) { aspect-ratio: 1 / 1; height: 86%; }
+
 /* nelle carte: al posto della foto */
 .lune-carta { aspect-ratio: var(--rapporto, 4 / 3); }
 /* nella testata di una pagina: grande, accanto al titolo */
@@ -44,14 +48,17 @@
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .lune-segno > span { transition: transform .5s var(--curva); }
   :is(a:hover, .lune-testa:hover) .lune-segno > span { transform: none; }
+  a:hover .lune-segno > .lune-piena { transform: scale(1.035); }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .lune-carta { view-timeline: --lu block; }
     .lune-carta .lune-a { animation: lu-a linear both; animation-timeline: --lu; animation-range: entry 10% cover 42%; }
     .lune-carta .lune-b { animation: lu-b linear both; animation-timeline: --lu; animation-range: entry 10% cover 42%; }
+    .lune-carta .lune-piena { animation: lu-i linear both; animation-timeline: --lu; animation-range: entry 10% cover 42%; }
     :is(a:hover) .lune-carta .lune-segno > span { animation: none; }
   }
 }
 @keyframes lu-a { from { transform: translateY(-15%); } to { transform: translateY(-2.6%); } }
 @keyframes lu-b { from { transform: translateY(17%); } to { transform: translateY(4%); } }
+@keyframes lu-i { from { transform: translateY(7%) scale(.95); } to { transform: none; } }

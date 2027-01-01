@@ -42,7 +42,9 @@ CATALOGO_GENERATO = ['src/data/prodotti.json', 'src/data/schede.json', 'src/data
                      # 18/12/2026: le tipologie dei prodotti (scripts/catalogo/tipologie.py, nel giro del mattino)
                      'src/data/tipologie.json',
                      # 25/12/2026: le sostanze delle allergie accertate (scripts/catalogo/allergeni.py, nel giro del mattino)
-                     'src/data/allergeni.json']
+                     'src/data/allergeni.json',
+                     # 1/1/2027: id del prodotto → codice Amazon (scripts/catalogo/amazon.py, nel giro del mattino)
+                     'src/data/amazon.json']
 
 
 def run(*cmd, ok=True, **kw):

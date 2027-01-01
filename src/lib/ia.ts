@@ -5,6 +5,7 @@
 //  · /dati-ia/*.json: i dati compatti che legge il server MCP (worker/mcp.js, su /mcp).
 // ⚠️ Le stesse regole del sito: il consiglio del medico solo con la revisione di Sofia, «chi siamo» solo se è
 // pubblicato, nessun dato inventato (dove la scheda non sa, non si dice). I prezzi sono quelli dei negozi al build.
+import { prezzoDi } from './formato';
 import { BIOTIPI, ARTICOLI, TERMINI, ATTIVI, NOZIONI, CATALOGO, TEST, NOMI_AREA, CHI_SIAMO, revisione, dataLunga, type Biotipo, type Articolo } from '@/lib/dati';
 import { PRODOTTI, nelGruppo, indirizzo, euro, negozio, prodottiPer, biotipiPer, type Prodotto } from '@/lib/catalogo';
 import { bisognoPerBiotipo, prodottiDelBisogno, BISOGNI } from '@/lib/integratori';
@@ -34,7 +35,7 @@ const firmaDi = (a: Articolo) => (a.firma === 'sofia' ? 'Sofia Crescenzi, medico
 function rigaProdotto(p: Prodotto) {
   const u = indirizzo(p);
   const n = negozio(p);
-  return `- [${p.brand} ${p.name}](${u ? abs(u) : BASE})${p.subtitle ? ` — ${p.subtitle}` : ''} · ${euro(p.price)}${n ? ` da ${n}` : ''}`;
+  return `- [${p.brand} ${p.name}](${u ? abs(u) : BASE})${p.subtitle ? ` — ${p.subtitle}` : ''} · ${p.soloAmazon ? prezzoDi(p) : `${euro(p.price)}${n ? ` da ${n}` : ''}`}`;
 }
 
 // ── LE PAGINE IN MARKDOWN ─────────────────────────────────────────────────────────────────────────────────────────
@@ -246,7 +247,7 @@ export function mdProdotto(p: Prodotto) {
 
 > ${p.subtitle || p.description || ''}
 ${p.sottoEsame ? `\n**Avviso.** ${p.sottoEsame.testo} Il parere: ${p.sottoEsame.fonte}\n` : ''}
-${euro(p.price)}${n ? ` da ${n}` : ''}${sc?.al_10 ? ` · ${euro(sc.al_10)} ogni 10 ml` : ''} · Pagina: ${u ? abs(u) : BASE}
+${p.soloAmazon ? prezzoDi(p) : `${euro(p.price)}${n ? ` da ${n}` : ''}${sc?.al_10 ? ` · ${euro(sc.al_10)} ogni 10 ml` : ''}`} · Pagina: ${u ? abs(u) : BASE}
 ${formati.length > 1 ? `
 ## Formati
 
@@ -478,14 +479,14 @@ export function datiIa(): Record<string, () => unknown> {
       if (!u) return [];
       const sc = p.scheda;
       return [{
-        id: p.id, nome: `${p.brand} ${p.name}`, marca: p.brand, sottotitolo: p.subtitle || null, categoria: p.category, prezzo: p.price,
-        al_10ml: sc?.al_10 ?? null, negozio: negozio(p), url: abs(u), valore: sc?.valore ?? 0,
+        id: p.id, nome: `${p.brand} ${p.name}`, marca: p.brand, sottotitolo: p.subtitle || null, categoria: p.category, prezzo: p.soloAmazon ? null : p.price,
+        al_10ml: p.soloAmazon ? null : sc?.al_10 ?? null, negozio: negozio(p), url: abs(u), valore: sc?.valore ?? 0,
         attivi: (sc?.attivi || []).map((a) => (a.perc ? `${a.nome} ${a.perc}%` : a.nome)), senza: sc?.senza || [],
         biotipi: biotipiPer(p, BIOTIPI).slice(0, 8).map((b) => b.id),
       }];
     }),
     // i prezzi di oggi, solo id → euro: li legge il Worker per gli avvisi sui cali di prezzo (worker/avvisi-utenti.js)
-    'prezzi.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => (indirizzo(p) && typeof p.price === 'number' ? [[p.id, p.price]] : []))),
+    'prezzi.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => (indirizzo(p) && !p.soloAmazon && typeof p.price === 'number' ? [[p.id, p.price]] : []))),
     'inci.json': () => Object.fromEntries(PRODOTTI.flatMap((p) => { const i = estesa(p.id)?.inci; return i?.length ? [[p.id, i.join(', ')]] : []; })),
     'termini.json': () => [
       ...ATTIVI.map((a) => ({ id: a.id, nome: a.nome, nomi: a.nomi, tipo: 'attivo', testo: a.cosa, per_chi: a.per_chi || null, attenzione: a.attenzione || null, url: abs('/glossario') })),
