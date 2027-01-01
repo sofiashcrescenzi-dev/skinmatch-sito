@@ -50,6 +50,8 @@ OMBRA_MAX = 0.6         # velo d'ombra piu grande di cosi rispetto al pezzo: la 
 RIQUADRO = 0.975        # maschera che riempie il suo rettangolo: e una foto nella foto (collage), non un pezzo
 BUCO_MORBIDO = 18       # un buco della maschera col bordo cosi poco staccato dal fondo e un pezzo chiaro: si riempie
 BUCO_NETTO = 60         # una zona di fondo puro dentro la maschera, chiusa da un bordo cosi netto, e un vuoto: si apre
+STAMPE = 0.01           # quota di una zona di fondo puro occupata da isole chiuse dentro (le scritte): oltre, e un'etichetta
+APRI_NETTI = False      # le confezioni hanno facce bianche dal bordo netto (il tappo, l'etichetta, lo stick): qui non sono vuoti
 LATO_LAVORO = 1000      # la misura massima a cui si lavora: la maschera di Vision si riduce con la foto
 LATO = 800              # la misura grande del file scontornato (la card al massimo ne mostra ~550 px reali)
 SEGNAPOSTO = re.compile(r'no image|image not available|immagine non disponibile|nessuna immagine|foto non disponibile|coming soon', re.I)
@@ -185,6 +187,23 @@ def _massimo(b, n=1):
 def _minimo(b, n=1):
     """erosione 3x3 ripetuta n volte; fuori dall'immagine conta come pieno, come MinFilter"""
     return ~_massimo(~np.asarray(b, bool), n)
+
+
+def stampe_dentro(zona):
+    """UN VUOTO NON HA NIENTE STAMPATO DENTRO (1/1/2027). Una zona di fondo puro dentro il pezzo puo essere un vuoto vero (il
+    manico, il triangolo fra il cordino e la cornice) o la faccia bianca di un'etichetta: il bianco e lo stesso del fondo e il
+    bordo e netto in tutti e due i casi. La differenza sono le scritte: isole che non sono fondo, chiuse tutt'intorno dalla
+    zona. Torna vero se le isole chiuse occupano almeno STAMPE della zona. Visto sui vasetti Lierac e Beplain: l'etichetta
+    bianca veniva aperta e sulla card restavano le lettere sospese sul colore."""
+    ys, xs = np.nonzero(zona)
+    if not len(ys):
+        return False
+    z = zona[max(0, ys.min() - 2):ys.max() + 3, max(0, xs.min() - 2):xs.max() + 3]
+    fuori = np.pad(~z, 2, constant_values=True)   # una cornice di «fuori»: quello che la tocca non e chiuso dentro
+    lab_, aree = etichette(fuori)
+    aperte = set(np.unique(np.concatenate([lab_[0], lab_[-1], lab_[:, 0], lab_[:, -1]])).tolist())
+    chiuse = sum(a for i, a in enumerate(aree) if i and i not in aperte)
+    return chiuse >= max(12, STAMPE * int(z.sum()))
 
 
 # ── la tinta ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -393,7 +412,7 @@ def scontorna(foto, maschera, vision, neutro_lab, luce=90.0, negozi=(), uscita=N
         buco = _allarga(lab_b == i, k2, duro.shape) & ~duro
         if buco.sum() < 12:
             continue
-        if float((diff[buco] <= 4).mean()) >= 0.6:
+        if float((diff[buco] <= 4).mean()) >= 0.6 and not stampe_dentro(buco & (diff <= 4)):
             vuoti |= buco
         else:
             duro = duro | buco
@@ -402,6 +421,9 @@ def scontorna(foto, maschera, vision, neutro_lab, luce=90.0, negozi=(), uscita=N
     # le zone di fondo puro DENTRO la maschera che confinano con un vuoto (Vision ha riempito solo meta del triangolo)
     # o chiuse da un bordo netto: sono vuoti anche loro e si aprono. I riflessi del cromo e il bianco di un pezzo
     # bianco hanno un bordo sfumato e non toccano vuoti: restano.
+    # ⚠️ SU SKINMATCH IL BORDO NETTO DA SOLO NON BASTA (1/1/2027, APRI_NETTI): la regola nasce per i mobili, dove una zona di
+    # fondo chiusa da un bordo netto e il vuoto fra le gambe di una sedia. In una confezione e il tappo bianco, lo stick
+    # bianco, il riflesso sul coperchio dorato: aprendola la card si vedeva attraverso (Clinique, RoC, Goodal).
     puro = (diff <= 4) & duro
     lab_p, aree_p = etichette(_riduci(puro, k2))
     for i, ar_ in enumerate(aree_p):
@@ -412,8 +434,8 @@ def scontorna(foto, maschera, vision, neutro_lab, luce=90.0, negozi=(), uscita=N
         if not anello.any():
             continue
         sul_vuoto = float(vuoti[anello].mean())
-        netto = ar_ * k2 * k2 >= 0.004 * area_pezzo and float(np.median(diff[anello])) >= BUCO_NETTO
-        if sul_vuoto >= 0.25 or netto:
+        netto = APRI_NETTI and ar_ * k2 * k2 >= 0.004 * area_pezzo and float(np.median(diff[anello])) >= BUCO_NETTO
+        if (sul_vuoto >= 0.25 or netto) and not stampe_dentro(zona):   # con le scritte dentro e un'etichetta, non un vuoto
             duro = duro & ~zona
             a0 = np.where(zona, 0.0, a0)
             aperti += 1
@@ -459,6 +481,9 @@ def scontorna(foto, maschera, vision, neutro_lab, luce=90.0, negozi=(), uscita=N
     alpha = np.clip((alpha - 0.18) / 0.64, 0, 1)
     alpha = np.minimum(alpha, _sfoca(alpha, 0.6) * 1.15)
     alpha = np.where(_minimo(alpha > 0.98, 1), 1.0, alpha).astype(np.float32)
+    # DENTRO IL PEZZO LA MASCHERA E PIENA (1/1/2027): dove Vision era incerta (le facce bianche, le etichette chiare) restava
+    # un velo mezzo trasparente, e li la confezione prendeva il colore della card. La trasparenza serve solo al bordo.
+    alpha = np.where(_minimo(duro, 3), 1.0, alpha).astype(np.float32)
 
     luce_pezzo = float(np.median(L_all[alpha > 0.9][:, 0])) if (alpha > 0.9).sum() else 100.0
     if incerto > INCERTO_MAX and luce_pezzo > 80:
@@ -547,6 +572,35 @@ def _riempi(duro, sempre=False, margine=0.03):
     return _massimo(dentro, max(2, int(margine * max(ys.max() - ys.min(), xs.max() - xs.min())))).astype(np.float32)
 
 
+FRASTAGLIATO = 1.25   # bordo del pezzo / bordo del suo contorno teso, misurati a 400 px: oltre, il fondo e entrato nel pezzo
+
+
+def _ricuci(duro):
+    """IL BORDO FRASTAGLIATO (1/1/2027). Togliendo il fondo che tocca il bordo, una scatola bianca su fondo bianco perde i
+    pezzi di faccia che hanno lo stesso bianco: il fondo entra fino alle scritte e lascia un bordo a morsi, e da li sulla
+    card si vede il colore attraverso la confezione. Un pezzo ritagliato bene ha il bordo liscio, lungo quanto il suo
+    contorno teso o poco piu (misurato: da 0,99 a 1,12 sui ritagli buoni, da 1,25 a 3,2 su quelli a morsi). Ogni pezzo col
+    bordo piu lungo di FRASTAGLIATO volte il contorno teso torna il suo contorno teso, pieno. Torna None se non cambia niente."""
+    h, w = duro.shape
+    passi = max(3, int(0.04 * max(h, w)))
+    lab_, aree = etichette(_minimo(_massimo(duro, passi), passi) | duro)
+    grande = max(aree[1:]) if len(aree) > 1 else 0
+    k = max(1, round(max(h, w) / 400))   # la misura si fa sempre alla stessa grana: a 1000 px le scritte allungano il bordo
+    out, fatto = duro.astype(np.float32), 0
+    for i, x in enumerate(aree):
+        if not i or x < 0.02 * grande:
+            continue
+        pezzo = duro & (lab_ == i)
+        teso = _riempi(pezzo, sempre=True, margine=0.0)
+        if teso is None:
+            continue
+        p, q = _riduci(pezzo, k), _riduci(teso > 0.5, k)
+        if int((p & ~_minimo(p, 1)).sum()) >= FRASTAGLIATO * max(1, int((q & ~_minimo(q, 1)).sum())):
+            out = np.maximum(out, teso)
+            fatto += 1
+    return out if fatto else None
+
+
 def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, nome=None):
     """IL RITAGLIO DECISO (27/12/2026, Federico: «foto con il suo sfondo non le voglio vedere»). Solo la sagoma, senza i dubbi
     di scontorna() e senza ombra: serve alle foto con una scena dietro, dove il fondo non e uniforme e quei controlli dicono
@@ -557,6 +611,8 @@ def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, 
       fondo   via solo il fondo uniforme che tocca il bordo: tutto il resto e prodotto, coi suoi colori (1/1/2027). Serve
               alle confezioni bianche su fondo bianco, dove la sagoma di Vision perde le scritte e le facce chiare; quello
               che Vision vede come prodotto resta comunque, cosi il fondo non entra da un bordo che non si distingue
+              Un pezzo che resta col bordo a morsi torna il suo contorno teso (_ricuci); «solo-fondo» e lo stesso senza
+              questa ricucitura, per il pezzo che e frastagliato davvero (la pennellata di crema accanto al vasetto)
       pieno   come «fondo», ma il contorno teso intorno a quello che resta si riempie sempre: per la scatola bianca su fondo
               bianco che «fondo» da solo non riconosce come svuotata (guardata a occhio)
       pieni   come «pieno», ma un pezzo alla volta: la scatola e la bustina accanto, il flacone e il bollino staccato
@@ -577,7 +633,7 @@ def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, 
         bordo[0], bordo[-1], bordo[:, 0], bordo[:, -1] = True, True, True, True
         a = 1 - (collegati(scuro, bordo & scuro, k=2) | (bordo & scuro)).astype(np.float32)
         a = _sfoca(a * _minimo(a > 0.5, 1), 0.8).astype(np.float32)
-    elif come in ('fondo', 'pieno', 'pieni'):
+    elif come in ('fondo', 'solo-fondo', 'pieno', 'pieni'):
         bg, u = fondo_della_foto(I)
         r.update(uniforme=round(float(u), 3), fondo=esadecimale(bg.round().astype(int)))
         vicino = np.abs(I - bg).max(axis=2) < OMBRA_MIN
@@ -609,6 +665,8 @@ def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, 
             pieno = pieno if pieno.any() else None
         else:
             pieno = _riempi(a > 0.5, sempre=come == 'pieno')
+            if pieno is None and come == 'fondo':
+                pieno = _ricuci(a > 0.5)
         if pieno is not None:
             a = pieno
             r['pieno'] = 1
@@ -633,6 +691,7 @@ def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, 
     if come in ('vision', 'primo'):
         a = np.clip((a - 0.3) / 0.5, 0, 1).astype(np.float32)
         a = np.clip(np.minimum(a, _sfoca(a, 0.6) * 1.1), 0, 1).astype(np.float32)
+        a = np.where(_minimo(duro, 3), 1.0, a).astype(np.float32)   # dentro il pezzo la maschera e piena, come in scontorna()
     px = lab(I)[a > 0.9]
     t, tipo = tinta(px, neutro_lab, luce)
     ys, xs = np.nonzero(a > 0.02)

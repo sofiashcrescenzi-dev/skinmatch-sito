@@ -14,8 +14,9 @@ foto intera in multiply resta per le poche dove nemmeno questo regge, e solo se 
 ⚠️ IL PRODOTTO STA SEMPRE DA SOLO (27/12/2026, Federico: «foto con il suo sfondo non le voglio vedere»). La tessera con
 la foto intera e il suo fondo (modo t) non esiste piu, e nemmeno la card A con la scena. Una foto con una scena dietro si
 ritaglia sempre con la sola sagoma (S.a_occhio) e il giro la stampa fra quelle da guardare. Se non viene bene si scrive in
-foto-a-occhio.json {impronta: {"come": vision|primo|intero|nero|fondo|pieno|pieni|intera, "foto": un'altra foto dello stesso prodotto,
-"n": il nome, per chi legge}}: "intera" = su fondo bianco, resta in multiply. Vale piu di
+foto-a-occhio.json {impronta: {"come": vision|primo|intero|nero|fondo|solo-fondo|pieno|pieni|intera|segnaposto, "foto": un'altra foto dello stesso prodotto,
+"n": il nome, per chi legge}}: "intera" = su fondo bianco, resta in multiply; "segnaposto" = non e una foto del prodotto
+(il logo del negozio al posto dell'immagine): niente ritaglio, come le foto segnaposto riconosciute da sole. Vale piu di
 ogni controllo, e la foto si rifa da sola quando la voce cambia. Anche i prodotti esauriti hanno la loro foto ritagliata.
 Via anche la regola «tagliato dal bordo», nata per i vestiti indossati: qui fermava 134 flaconi interi che toccano il bordo.
 
@@ -133,6 +134,8 @@ def giudica(compito):
     """un processo per foto: la parte in Python e la piu lenta, Vision fa la sua in fila nello Swift"""
     k, p, maschera, v, negozi, occhio = compito
     try:
+        if occhio and occhio.get('come') == 'segnaposto':   # il disegno del negozio al posto della foto, visto a occhio
+            return k, {'e': 'i', 'm': 'segnaposto: a occhio', 'modo': 'm', 'o': firma(occhio), 'b': 0}
         if occhio and occhio.get('come') == 'intera':   # il fondo e bianco e la sagoma non si prende: multiply, visto a occhio
             r = S.scontorna(p, maschera, v, NEUTRO, LUCE, negozi=negozi)
             return k, {'e': 'i', 't': r.get('tinta'), 'm': 'a occhio: fondo bianco', 'modo': 'm', 'o': firma(occhio), 'b': 0}
@@ -155,7 +158,8 @@ def giudica(compito):
         # Non vale se il fondo tolto e poco o se la foto resta quasi tutta: allora e una scena, e si va avanti come prima.
         if r.get('uniforme', 0) >= S.FONDO_UNIFORME:
             r3 = S.a_occhio(p, maschera, NEUTRO, LUCE, come='fondo', uscita=str(FILE), nome=k)
-            if r3['esito'] == 'scontorno' and r3.get('tolto', 0) >= FONDO_TOLTO_MIN and r3.get('copertura', 1) <= S.COPERTURA_MAX:
+            # la bustina che riempie la foto: ricucita copre quasi tutto, ma il fondo intorno c'era ed e stato tolto
+            if r3['esito'] == 'scontorno' and r3.get('tolto', 0) >= FONDO_TOLTO_MIN and (r3.get('pieno') or r3.get('copertura', 1) <= S.COPERTURA_MAX):
                 return k, {'e': 's', 't': r3['tinta'], 'm': voce['m'], 'ar': r3['ar'], 'b': 1}
         # la foto intera in multiply, solo se il fondo e bianco: se no si vedrebbe lo sfondo, e allora si ritaglia e basta
         fondo = r.get('fondo') or '#FFFFFF'
