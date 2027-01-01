@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ARTICOLI, ATTIVI, biotipoPerId, type Articolo } from '@/lib/dati';
+import { ARTICOLI, ATTIVI, biotipoPerId, fotoArticolo, type Articolo } from '@/lib/dati';
 import { TIPO_ARTICOLO } from '@/lib/formato';
 import Foto from '@/components/Foto';
 import SchedeRivista from '@/components/SchedeRivista';
@@ -60,7 +60,7 @@ export default function RivistaPage() {
           {!primo && <p className="avviso">Il primo articolo arriva a giorni. Intanto leggi <Link className="link" href="/rivista/lo-sapevi-che">Lo sapevi che</Link>: curiosità e storie su pelle, capelli e integratori.</p>}
           {primo && (
             <Link href={`/rivista/${primo.slug}`} className="rv-primo">
-              <span className="rv-primo-foto"><Foto nome={primo.immagine?.file || 'rivista'} priorita sizes="(max-width: 860px) 100vw, 60vw" /></span>
+              <span className="rv-primo-foto"><Foto nome={fotoArticolo(primo) || 'rivista'} priorita sizes="(max-width: 860px) 100vw, 60vw" /></span>
               <span className="rv-primo-testo">
                 <span className="rv-meta"><b>In copertina</b> · {TIPO[primo.tipo] || primo.tipo} · {data(primo.pubblicato_il)}</span>
                 <span className="rv-primo-titolo">{primo.titolo}</span>
@@ -91,7 +91,7 @@ export default function RivistaPage() {
               </header>
               <div className="rv-corpo">
                 <Link href={`/rivista/${testa.slug}`} className="rv-grande">
-                  <Lune nome={luneArticolo(testa.slug)} larga="(max-width: 860px) 40vw, 220px" foto={{ nome: testa.immagine?.file || 'rivista', sizes: '(max-width: 860px) 100vw, 44vw' }} />
+                  <Lune nome={luneArticolo(testa.slug)} larga="(max-width: 860px) 40vw, 220px" foto={{ nome: fotoArticolo(testa) || 'rivista', sizes: '(max-width: 860px) 100vw, 44vw' }} />
                   <span className="rv-meta">{TIPO[testa.tipo] || testa.tipo} · {data(testa.pubblicato_il)}</span>
                   <span className="titolo-3">{testa.titolo}</span>
                   <span className="piccolo">{testa.sommario}</span>

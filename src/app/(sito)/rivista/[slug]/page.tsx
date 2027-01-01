@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ARTICOLI, biotipoPerId, revisione } from '@/lib/dati';
+import { ARTICOLI, biotipoPerId, fotoArticolo, revisione } from '@/lib/dati';
 import { TIPO_ARTICOLO } from '@/lib/formato';
 import Firma from '@/components/Firma';
 import { prodottoPerId } from '@/lib/catalogo';
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const a = ARTICOLI.find((x) => x.slug === slug);
   if (!a) return { robots: { index: false } };
-  return { title: a.titolo, description: a.sommario, alternates: { canonical: `/rivista/${a.slug}`, types: { 'text/markdown': `/md/rivista/${a.slug}.md` } }, openGraph: { type: 'article', title: a.titolo, description: a.sommario, images: a.immagine?.file ? [`/immagini/${a.immagine.file}-1600.webp`] : undefined } };
+  return { title: a.titolo, description: a.sommario, alternates: { canonical: `/rivista/${a.slug}`, types: { 'text/markdown': `/md/rivista/${a.slug}.md` } }, openGraph: { type: 'article', title: a.titolo, description: a.sommario, images: fotoArticolo(a) ? [`/immagini/${fotoArticolo(a)}-1600.webp`] : undefined } };
 }
 
 export default async function ArticoloPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -46,7 +46,7 @@ export default async function ArticoloPage({ params }: { params: Promise<{ slug:
         <p className="intro">{a.sommario}</p>
         <Firma firma={a.firma} rev={revisione(`articolo:${a.slug}`)} pubblicato={a.pubblicato_il} />
       </header>
-      {a.immagine?.file && <div className="apre-foto"><Foto nome={a.immagine.file} priorita style={{ aspectRatio: '16 / 9' }} sizes="(max-width: 1180px) 100vw, 1180px" credito /></div>}
+      {fotoArticolo(a) && <div className="apre-foto"><Foto nome={fotoArticolo(a)!} priorita style={{ aspectRatio: '16 / 9' }} sizes="(max-width: 1180px) 100vw, 1180px" credito /></div>}
       <div className="stretto"><Markdown testo={a.testo} inserti={inserti} /></div>
       <svg className="segno-fine" viewBox="0 -74.79 84 81" aria-hidden="true"><path d="M37.23,-74.79A37.23,37.23 0 0 0 37.23,-0.34Z" fill="var(--f5)" /><path className="meta-b" d="M41.54,-68.91A37.23,37.23 0 0 1 41.54,5.54Z" fill="var(--f4)" /></svg>
       {prodotti.length > 0 && (
@@ -69,7 +69,7 @@ export default async function ArticoloPage({ params }: { params: Promise<{ slug:
         ...(a.firma === 'redazione' ? { contributor: { '@type': 'Person', name: 'Sofia Crescenzi', jobTitle: 'Medico estetico', url: 'https://sofiacrescenzi.it' } } : {}),
         ...(revisione(`articolo:${a.slug}`) ? { reviewedBy: { '@type': 'Person', name: 'Sofia Crescenzi', jobTitle: 'Medico estetico' }, lastReviewed: revisione(`articolo:${a.slug}`)!.data } : {}),
         publisher: { '@type': 'Organization', name: 'Skinmatch', url: 'https://skinmatch.it' }, inLanguage: 'it',
-        image: a.immagine?.file ? `https://skinmatch.it/immagini/${a.immagine.file}-1600.webp` : undefined, mainEntityOfPage: `https://skinmatch.it/rivista/${a.slug}`,
+        image: fotoArticolo(a) ? `https://skinmatch.it/immagini/${fotoArticolo(a)}-1600.webp` : undefined, mainEntityOfPage: `https://skinmatch.it/rivista/${a.slug}`,
       }, {
         // il percorso (23/11/2026, «dati-strutturati»)
         '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [

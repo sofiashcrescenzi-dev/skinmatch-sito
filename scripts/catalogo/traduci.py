@@ -44,6 +44,11 @@ PASSAGGI = [
     # gli struccanti per gli occhi non sono la detersione del viso (il test consigliava Palpebral di SVR, 15/10)
     ('struccante occhi', r'(struccant\w*|d[ée]maquillant|make-?up remover|bifasico).{0,40}\b(occhi|yeux|eyes?|labbra)\b|\b(occhi|yeux|eyes?)\b.{0,25}(struccant|d[ée]maquillant)|palpebral'),
     ('detergente', r'detergente|struccante|micellare|latte detergente|olio detergente|mousse detergente|gel detergente|schiuma|cleanser|cleansing|syndet|pane dermatologico|balsamo detergente|saponetta'),
+    # ⚠️ «GEL SCHIUMOGENO» E «GEL MOUSSANT» (1/1/2027, sì di Federico): chi lo fa di mestiere è un detergente anche senza la parola
+    # «detergente» (Sebium di Bioderma, Effaclar, Exomega, Sebiaclear: 36 schede stavano fra le creme per la parola «gel»). Non
+    # le confezioni doppie con un siero o una fiala («Sebiaclear Ampoule Flash + Gel Moussant»), che restano sieri, né le
+    # maschere; e il plurale non conta («senza tensioattivi schiumogeni» nelle descrizioni). Prova: prova_passaggi.py.
+    ('detergente', r'^(?!.*\b(?:siero|serum|sérum|ampoul\w*|ampoll\w*|fial[ae]|maschera|mask|masque)\b).*\b(?:schiumogen[oa]|moussante?)\b'),
     ('tonico', r'\btonico\b|\btoner\b|\bessence toner\b|lozione tonica'),
     # «Spot Block» di Ceramol (26/12/2026): si mette sul singolo brufolo, non è una crema per tutto il viso
     ('esfoliante', r'peeling|esfoliant|scrub|gommage|\baha\b|\bbha\b|acido glicolico|acido salicilico|acido mandelico|\bspot block\b'),

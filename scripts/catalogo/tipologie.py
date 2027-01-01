@@ -147,6 +147,9 @@ REGOLE_TIPO = [
     ('esfolianti', r'peeling|\bpeel\b|esfolia|exfoli(?!ac\b)|\bscrub\b|gommage|gommant|\baha\b|\bbha\b|\bpha\b|glycolic|glicolic|salicyl|salicilic|mandelic|whitehead|blackhead|\bpads?\b|dischett|micro-?peel|enzym|\bspot block\b'),
     ('tonici', r'\btonico\b|\btoner\b|\btonic\b|lozione tonica|\bessence\b|\bessenza\b|first care|\bmist\b|\bbrume\b|nebbia|acqua termale|thermal water|skin softener|\bemulsion water'),
     ('sieri', r'\bsier[oi]\b|\bserum\b(?!-?infused)|\bampoule\b|\bampolla\b|\bfial[ae]\b|booster|concentrat|\bdrops?\b|\bgocce\b|olio viso|(face|facial) oil\b(?!-? ?free)|\boil serum\b|\bcapsule\b(?! cream)'),
+    # «gel schiumogeno», «gel moussant» (1/1/2027, sì del PO; la stessa regola sta in traduci.PASSAGGI): dopo i sieri, così una confezione
+    # doppia con una fiala («Ampoule Flash + Gel Moussant») resta un siero
+    ('detergenti', r'\bschiumogen[oa]\b|\bmoussante?\b'),
     ('creme', r'\bcrem[ae]\b|\bcream\b|\bcreme\b|gel-?crema|emulsione|emulsion\b|\bfluid[oa]?\b|\bbalsamo\b|\bbalm\b|\bbaume\b|\blozione\b|\blotion\b|\blatte\b|\bgel\b|moisturi[sz]er|hydrator|\bjelly\b'),
 ]
 # un integratore finito altrove («Gel Forcapil 60 pezzi», «Anacaps … 30 Capsule Gel»): capsule e compresse da bere

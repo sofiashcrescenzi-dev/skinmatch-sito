@@ -59,6 +59,20 @@ CASI = [
     ('Vita Act Calcio+vitamina D 60 Compresse', '', 'Integrazione', 'integratore', ['ossa']),
     ('Metagenics Caldyn Integratore Alimentare Con Calcio Magnesio Vitamine K2 E D Ed Edulcorante 21 Bustine', '', 'Integrazione', 'integratore', ['ossa']),
     ('Nutriva Vegan D3 2000 Ui Integratore Ossa 60 Compresse Masticabili', '', 'Integrazione', 'integratore', ['vitamina-d']),
+    # i gel e le creme schiumogeni sono detergenti anche senza la parola «detergente» (1/1/2027: stavano fra le creme)
+    ('Gel schiumogeno attivo per pelle mista, grassa e acneica Sebium, 400 ml, Bioderma', '', 'Dermocosmesi da farmacia', 'detergente', None),
+    ('Bioderma Sebium Gel moussant 200ml', '', 'Dermocosmesi da farmacia', 'detergente', None),
+    ('La Roche Posay Effaclar Gel Schiumogeno Purificante 200ml', '', 'Dermocosmesi da farmacia', 'detergente', None),
+    ('Sesderma Salises, crema schiumogena per la pulizia del viso, senza sapone, 250 ml', '', 'Medicale premium', 'detergente', None),
+    # le confezioni doppie col siero restano sieri, le maschere maschere, lo shampoo shampoo, la barba barba
+    ('SVR Sebiaclear Ampoule Flash 30 ml + Gel Moussant 400 ml con sconto 80%, 30 ml + 400 ml, SVR', '', 'Dermocosmesi da farmacia', 'siero', None),
+    ('Gel schiumogeno anti-imperfezioni CeraVe 236 ml + Siero anti-segni al retinolo 30 ml', '', 'Dermocosmesi da farmacia', 'siero', None),
+    ('Maschera schiumogena purificante viso 75 ml', '', 'Dermocosmesi da farmacia', 'maschera', None),
+    ('Shampoo schiumogeno delicato 200 ml', '', 'Dermocosmesi da farmacia', 'shampoo', None),
+    ('Crema da barba schiumogena 150 ml', '', 'Dermocosmesi da farmacia', 'barba', None),
+    # un gel e una crema qualunque restano creme, anche se la descrizione nomina gli schiumogeni
+    ('Effaclar Gel idratante opacizzante 40 ml', '', 'Dermocosmesi da farmacia', 'crema', None),
+    ('Cicaplast 40 ml', 'Crema lenitiva per pelli sensibili, senza tensioattivi schiumogeni.', 'Dermocosmesi da farmacia', 'crema', None),
 ]
 
 

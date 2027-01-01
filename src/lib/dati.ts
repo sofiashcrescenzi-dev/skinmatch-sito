@@ -293,6 +293,9 @@ export function immagine(nome: string): { src: string; piccola: string; alt: str
   if (!c) return null;
   return { src: `/immagini/${nome}-1600.webp`, piccola: `/immagini/${nome}-800.webp`, alt: c.alt || '', autore: c.autore, pagina: c.pagina, fuoco: c.fuoco };
 }
+/** La foto di un articolo della Rivista, solo se è preparata (sta in crediti.json). Se no null: la lista mette quella della Rivista,
+ * la pagina non mette niente, mai un riquadro vuoto (1/1/2027: gli articoli arrivano dall'admin e i guardiani non li fermano). */
+export const fotoArticolo = (a: Pick<Articolo, 'immagine'>): string | null => (a.immagine?.file && immagine(a.immagine.file) ? a.immagine.file : null);
 
 // La foto di un biotipo: la sua (biotipo-<id>, una per biotipo, così le pagine non ripetono la
 // stessa immagine — il PO, 15/10/2026), altrimenti quella della sua famiglia.

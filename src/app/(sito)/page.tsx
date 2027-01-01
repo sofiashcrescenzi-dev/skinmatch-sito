@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { TEST, BIOTIPI, CATALOGO, TERMINI, ATTIVI, conAttivo, fotoDi, immagine, PERCORSI_SCELTA } from '@/lib/dati';
+import { TEST, BIOTIPI, CATALOGO, TERMINI, ATTIVI, conAttivo, fotoDi, immagine, fotoArticolo, PERCORSI_SCELTA } from '@/lib/dati';
 import { RisultatiSalvati } from '@/components/RisultatiSalvati';
 import { nelGruppo, PRODOTTI } from '@/lib/catalogo';
 import Foto from '@/components/Foto';
@@ -223,7 +223,7 @@ export default function Home() {
           </div>
           <div className="rv-corpo lt-home" style={{ ['--tono' as string]: 'var(--f2)' }}>
             <Link href={`/rivista/${ultimo.slug}`} className="rv-grande">
-              <Lune nome={luneArticolo(ultimo.slug)} larga="(max-width: 860px) 40vw, 220px" foto={{ nome: ultimo.immagine?.file || 'rivista', sizes: '(max-width: 860px) 100vw, 44vw' }} />
+              <Lune nome={luneArticolo(ultimo.slug)} larga="(max-width: 860px) 40vw, 220px" foto={{ nome: fotoArticolo(ultimo) || 'rivista', sizes: '(max-width: 860px) 100vw, 44vw' }} />
               <span className="titolo-3">{ultimo.titolo}</span>
               <span className="testo-carta">{ultimo.sommario}</span>
               <span className="rv-meta">{datiLettura(letturaDi(ultimo))}</span>

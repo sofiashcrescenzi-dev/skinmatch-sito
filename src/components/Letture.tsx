@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { immagine, type Articolo } from '@/lib/dati';
+import { fotoArticolo, immagine, type Articolo } from '@/lib/dati';
 import { TIPO_ARTICOLO } from '@/lib/formato';
 import Lune, { haLune, luneArticolo } from '@/components/Lune';
 
@@ -9,7 +9,7 @@ export type Lettura = { slug: string; titolo: string; sommario: string; tipo: st
 
 /** Solo quello che serve a mostrarlo: i testi interi non passano alle pagine che girano nel telefono. */
 export function letturaDi(a: Articolo): Lettura {
-  const im = immagine(a.immagine?.file || 'rivista');
+  const im = immagine(fotoArticolo(a) || 'rivista');
   // 200 parole al minuto, senza gli indirizzi dei collegamenti
   const minuti = Math.max(1, Math.round(a.testo.replace(/\]\([^)]*\)/g, ']').split(/\s+/).length / 200));
   return { slug: a.slug, titolo: a.titolo, sommario: a.sommario, tipo: TIPO_ARTICOLO[a.tipo] || a.tipo, minuti, ...(haLune(luneArticolo(a.slug)) ? { lune: luneArticolo(a.slug) } : {}), ...(im ? { foto: { src: im.piccola, ...(im.fuoco ? { fuoco: im.fuoco } : {}) } } : {}) };

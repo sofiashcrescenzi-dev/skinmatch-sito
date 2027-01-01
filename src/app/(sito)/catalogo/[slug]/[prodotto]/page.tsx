@@ -19,6 +19,7 @@ import { grafo } from '@/lib/jsonld';
 import { offerteDi } from '@/lib/offerte';
 import { CompraInTesta, DoveSiCompra, FotoAmazon } from '@/components/OfferteProdotto';
 import ESAURITI from '@/data/esauriti.json';
+import AMAZON from '@/data/amazon.json';
 import { categoriaDi as categoriaDiEsaurito } from '@/lib/indirizzo';
 import type { Product } from '@/lib/products';
 
@@ -198,7 +199,8 @@ export default async function ProdottoPage({ params }: { params: Promise<{ slug:
             {misura(p) ? <span>{x?.formati.length ? `${x.formati.length} misure` : misura(p)}</span> : null}
             <span>{FASCIA[p.tier]}</span>
           </p>
-          <p className="piccolo" style={{ maxWidth: '52ch' }}>{dove && !p.soloAmazon && offerte.length < 2 ? `Si compra su ${dove}. ` : p.soloAmazon ? 'Si compra su Amazon. ' : ''}Il link è di affiliazione: se compri, Skinmatch riceve una piccola commissione. Il prezzo per te non cambia e non decide cosa consigliamo.</p>
+          {/* chi sta anche su Amazon non ha un negozio solo: il bottone qui sopra può portare lì (1/1/2027, «Si compra su YesStyle» sotto il prezzo di Amazon) */}
+          <p className="piccolo" style={{ maxWidth: '52ch' }}>{dove && !p.soloAmazon && offerte.length < 2 && !(p.id in AMAZON.asin) ? `Si compra su ${dove}. ` : p.soloAmazon ? 'Si compra su Amazon. ' : ''}Il link è di affiliazione: se compri, Skinmatch riceve una piccola commissione. Il prezzo per te non cambia e non decide cosa consigliamo.</p>
         </div>
       </header>
 
