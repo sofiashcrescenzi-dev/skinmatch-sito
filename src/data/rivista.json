@@ -2,6 +2,42 @@
  "_nota": "Gli articoli pubblicati della Rivista. Li scrive la pubblicazione dell admin dopo il sì di Federico o Sofia.",
  "articoli": [
   {
+   "slug": "doppia-detersione-viso",
+   "titolo": "Doppia detersione: serve davvero? Come si fa e quali prodotti scegliere",
+   "sommario": "Olio o balsamo, poi il detergente: quando la doppia detersione serve, quando puoi saltarla, che cosa dice uno studio sul solare e quali prodotti del catalogo scegliere.",
+   "tipo": "guida",
+   "testo": "La doppia detersione serve la sera in cui hai messo un solare resistente all'acqua o un trucco che il detergente da solo non porta via. Prima passi un olio o un balsamo sul viso asciutto, poi un detergente con l'acqua. Nelle altre sere, e la mattina, di solito basta un lavaggio solo.\n\n## Come si fa\n\n1. Con le mani e il viso asciutti, massaggia l'olio o il balsamo per circa un minuto.\n2. Aggiungi un po' d'acqua tiepida: il prodotto diventa lattiginoso. Sciacqua.\n3. Lava con un gel o una crema detergente, con la punta delle dita, senza strofinare.\n4. Tampona e metti i prodotti della sera, [nell'ordine giusto](/rivista/ordine-prodotti-skincare).\n\nAcqua tiepida, niente spugne ruvide e un detergente senza alcol sono anche le indicazioni dell'[American Academy of Dermatology](https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101) per lavare il viso.\n\n## Che cosa dice lo studio\n\nUno [studio pubblicato nel 2020](https://pubmed.ncbi.nlm.nih.gov/31157512/) sul Journal of Cosmetic Dermatology ha confrontato su 20 persone acqua, detergente schiumogeno e olio detergente, ognuno usato da solo.\n\n- Del solare resistente all'acqua è rimasto il 59% dopo la sola acqua, il 37% dopo il detergente schiumogeno e il 6% dopo l'olio.\n- Il solare non resistente all'acqua veniva via bene sia col detergente sia con l'olio.\n\nLo studio è piccolo e non ha provato i due passaggi uno dopo l'altro. Dice che per un solare resistente all'acqua conta avere un olio. Il secondo lavaggio serve a togliere quello che resta dell'olio e il sudore.\n\n## Il primo passaggio: olio, balsamo o acqua micellare\n\n- **[Haruharu Wonder, olio detergente al riso nero](/catalogo/detergenti/olio-base-riso)**: olio coreano con oli di riso, girasole, oliva e jojoba, e un emulsionante che lo fa sciacquare con l'acqua. Nell'elenco degli ingredienti non compare profumo.\n- **[Geek & Gorgeous Mighty Melt](/catalogo/detergenti/detergente-mighty-melt)**: balsamo dalla formula corta, senza profumo nell'elenco, per chi preferisce una texture che non cola.\n- **[SVR Sensifine AR, acqua micellare](/catalogo/detergenti/acqua-micellare-sensifine-ar-eau-micellaire)**: con niacinamide, per chi arrossa e non vuole massaggiare. Va sciacquata o seguita dal detergente. Lo studio qui sopra non ha provato le acque micellari.\n\nGli oli vegetali profumati con oli essenziali sono diffusi in questa categoria. Se la pelle reagisce, cerca nell'INCI *Parfum*, *Limonene*, *Linalool* e i nomi degli oli di agrumi e lavanda.\n\n## Il secondo passaggio: il detergente con l'acqua\n\n- **Pelle grassa o mista:** il [gel Torriden Balanceful Cica](/catalogo/detergenti/detergente-balanceful-cica-grasse), con pantenolo e acido ialuronico, senza profumo nell'elenco.\n- **Pelle secca o che tira:** [Ceramol 311](/catalogo/detergenti/olio-311), che si chiama olio detergente ma è a base d'acqua, con glicerina, ceramide e colesterolo. Senza profumo e senza alcol.\n\nSe il viso tira dieci minuti dopo il lavaggio, il secondo detergente è troppo forte per te. Qui trovi [come scegliere il detergente](/rivista/detergente-viso-come-scegliere).\n\n## Quando puoi saltarla\n\n- La mattina.\n- Le sere senza trucco e senza solare resistente all'acqua.\n- Se dopo due lavaggi la pelle brucia o si arrossa: torna a uno solo, delicato.\n\nSe con un olio nuovo compaiono brufoletti, sospendilo per qualche settimana e guarda se passano.\n\n## Quando andare dal medico\n\nAcne che lascia segni, rossori che durano, chiazze che si squamano o bruciore a ogni lavaggio vanno visti dal dermatologo: cambiare detergente non basta.\n\nNon sai se la tua pelle è grassa, mista o secca? Il [test di Skinmatch](/test?percorso=viso) te lo chiede con poche domande e sceglie anche il detergente.",
+   "immagine": {
+    "file": "rivista-doppia-detersione",
+    "autore": "Miriam Alonso",
+    "pagina": "https://www.pexels.com/photo/side-view-of-woman-washing-her-face-7623581/",
+    "alt": "Una donna di profilo, coi capelli raccolti, si massaggia il viso davanti allo specchio del bagno"
+   },
+   "prodotti": [
+    "lk-727662",
+    "lk-908613",
+    "lk-157226",
+    "fm-66933",
+    "tf-934865421"
+   ],
+   "biotipi": [
+    "pelle-mista",
+    "secca",
+    "rosacea"
+   ],
+   "termini": [
+    "tensioattivi",
+    "micellare",
+    "emollienti",
+    "inci"
+   ],
+   "approfondisce": [
+    "tensioattivi"
+   ],
+   "firma": "redazione",
+   "pubblicato_il": "2026-12-31"
+  },
+  {
    "slug": "mani-screpolate-cosa-fare",
    "titolo": "Mani screpolate: cosa fare e quale crema scegliere",
    "sommario": "Acqua, detergenti e freddo aprono la barriera: come lavare le mani secondo i dermatologi, cosa cercare nella crema, quali del catalogo scegliere e quando serve il medico.",

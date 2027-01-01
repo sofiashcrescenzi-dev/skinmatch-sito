@@ -337,6 +337,12 @@
    "slug": "siero-benefiance-wrinkle-smoothing-contour",
    "uscito": "2026-12-12"
   },
+  "ib-GM_958604": {
+   "brand": "Biotherm",
+   "name": "Homme Anti-feu",
+   "slug": "balsamo-homme-anti-feu-du-rasoir",
+   "uscito": "2026-12-29"
+  },
   "kh-3605972330383": {
    "brand": "Kiehl's",
    "name": "Petal-Infused Calming",
@@ -853,6 +859,12 @@
    "slug": "crema-dermabsolu",
    "uscito": "2026-12-27"
   },
+  "lk-433466": {
+   "brand": "Murad",
+   "name": "Siero viso illuminante SPF45",
+   "slug": "siero-solare-illuminante",
+   "uscito": "2026-12-28"
+  },
   "lk-43625": {
    "brand": "Vichy",
    "name": "Dercos Technique Shampoo",
@@ -1327,6 +1339,12 @@
    "slug": "siero-tricoage-50",
    "uscito": "2026-12-01"
   },
+  "lk-774244": {
+   "brand": "Clarins",
+   "name": "Clar Double Foundat M5C",
+   "slug": "siero-clar-double-foundat-m5c",
+   "uscito": "2026-12-28"
+  },
   "lk-775098": {
    "brand": "Klorane",
    "name": "Gel Crema Idratante Alla Peonia",
@@ -1362,6 +1380,12 @@
    "name": "Aqua Sensitive Contorno occhi",
    "slug": "contorno-occhi-aqua-sensitive-contorno",
    "uscito": "2026-12-11"
+  },
+  "lk-805935": {
+   "brand": "Dr.Jart+",
+   "name": "Cer SK Bar Moist",
+   "slug": "maschera-cer-sk-bar-moist",
+   "uscito": "2026-12-28"
   },
   "lk-876775": {
    "brand": "Ducray",
@@ -1759,6 +1783,12 @@
    "slug": "detergente-effaclar-supramolecular",
    "uscito": "2026-12-19"
   },
+  "lk-949429": {
+   "brand": "Klorane",
+   "name": "Chin Cres",
+   "slug": "balsamo-chin-cres",
+   "uscito": "2026-12-28"
+  },
   "lk-951716": {
    "brand": "SkinCeuticals",
    "name": "Exomega",
@@ -2059,6 +2089,12 @@
    "slug": "crema-solare-heartleaf-calming-mineral",
    "uscito": "2026-12-20"
   },
+  "sv-53344": {
+   "brand": "Pyunkang Yul",
+   "name": "Calming Sun Cream",
+   "slug": "crema-calming",
+   "uscito": "2026-12-29"
+  },
   "sv-66330": {
    "brand": "Round Lab",
    "name": "Dokdo Esfoliante",
@@ -2094,6 +2130,18 @@
    "name": "Essential Firming EX",
    "slug": "crema-essential-firming-ex",
    "uscito": "2026-12-26"
+  },
+  "sv-94883": {
+   "brand": "d'Alba",
+   "name": "White Truffle Maschera",
+   "slug": "siero-white-truffle-modeling-calming",
+   "uscito": "2026-12-29"
+  },
+  "sv-94885": {
+   "brand": "d'Alba",
+   "name": "White Truffle Double Pack",
+   "slug": "maschera-white-truffle-double-pack",
+   "uscito": "2026-12-29"
   },
   "sv-96537": {
    "brand": "Beplain",
@@ -2179,6 +2227,12 @@
    "slug": "crema-skin-renewing-contorno-peptidi",
    "uscito": "2026-12-07"
   },
+  "tf-951150390": {
+   "brand": "Olaplex",
+   "name": "N.0.5 Scalp Longevity",
+   "slug": "siero-n0-5-scalp-longevity-treatment",
+   "uscito": "2026-12-29"
+  },
   "tf-951385362": {
    "brand": "Kos",
    "name": "Zinco Bisglicinato Integratore Sistema Immunitario 60 Compresse",
@@ -2263,6 +2317,12 @@
    "slug": "esfoliante-cell-cycle-catalyst-soft",
    "uscito": "2026-12-11"
   },
+  "tf-988803464": {
+   "brand": "SkinCeuticals",
+   "name": "P-TIOX",
+   "slug": "siero-p-tiox",
+   "uscito": "2026-12-29"
+  },
   "tf-988837771": {
    "brand": "Arkopharma",
    "name": "Forcapil Elixir",
@@ -2292,6 +2352,12 @@
    "name": "Aknet Aza17 Anti",
    "slug": "siero-aknet-aza17-concentrato-anti",
    "uscito": "2026-12-11"
+  },
+  "tf-990559864": {
+   "brand": "Eucerin",
+   "name": "Hyaluron-Filler + Longevity Siero Epigenetico",
+   "slug": "siero-hyaluron-filler-longevity-epigenetico",
+   "uscito": "2026-12-28"
   },
   "tf-990685974": {
    "brand": "Rilastil",
