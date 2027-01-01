@@ -12,7 +12,7 @@ di D1, che si sovrascrive, e la pagina li chiede a /api/amazon. Mai in un file d
 tutto. L'ASIN si può tenere. Niente testi di Amazon, niente storico, niente avvisi di prezzo, la foto mai copiata.
 ⚠️ IL PRODOTTO PRECISO (il PO, 27/12): codice a barre identico, niente confezioni doppie, e un prezzo che sta in piedi
 accanto al nostro. ⚠️ CHI VENDE: Amazon, oppure il negozio ufficiale della marca (il nome della marca nel venditore). Un
-venditore qualunque su una crema è un rischio di falso: si tiene solo nei prodotti scelti uno per uno (amazon-scelti.json).
+venditore qualunque su una crema è un rischio di falso: mai, nemmeno per i prodotti scelti uno per uno.
 ⚠️ L'API resta aperta con almeno 10 vendite in 30 giorni: se si chiude, il giro si ferma, i prezzi scadono da soli e il sito
 torna ai soli negozi. Le chiavi stanno in ~/.amazon-creators.env e non si stampano mai.
 
@@ -118,12 +118,12 @@ def fidato(venditore, marca):
     return venditore == 'Amazon' or (len(piano(marca)) > 2 and piano(marca) in piano(venditore))
 
 
-def offerta(item, marca, scelto=False):
+def offerta(item, marca):
     """(prezzo nuovo più basso, usato più basso, venditore) fra i venditori ammessi."""
     nuovi, usati = [], []
     for l in (item.get('offersV2') or {}).get('listings') or []:
         p, chi = ((l.get('price') or {}).get('money') or {}).get('amount'), (l.get('merchantInfo') or {}).get('name') or ''
-        if not p or (l.get('availability') or {}).get('type') in ('OUT_OF_STOCK', 'UNAVAILABLE') or not (scelto or fidato(chi, marca)):
+        if not p or (l.get('availability') or {}).get('type') in ('OUT_OF_STOCK', 'UNAVAILABLE') or not fidato(chi, marca):
             continue
         (nuovi if (l.get('condition') or {}).get('value', 'New') == 'New' else usati).append((float(p), chi))
     n = min(nuovi) if nuovi else (None, None)
@@ -197,7 +197,7 @@ def main():
             chi = (l.get('merchantInfo') or {}).get('name') or ''
             if chi and not fidato(chi, prodotti[i]['brand']):
                 esterni[chi] = esterni.get(chi, 0) + 1
-        p, u, chi = offerta(item, prodotti[i]['brand'], i in scelti) if item else (None, None, None)
+        p, u, chi = offerta(item, prodotti[i]['brand']) if item else (None, None, None)
         # la foto serve solo dove non ce n'è un'altra: i prodotti che vende soltanto Amazon
         foto = ((((item or {}).get('images') or {}).get('primary') or {}).get('large') or {}).get('url') if prodotti[i].get('soloAmazon') else None
         righe.append((i, x, p, u, chi, foto, int(time.time())))
