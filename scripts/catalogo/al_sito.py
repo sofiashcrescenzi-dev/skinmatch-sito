@@ -930,7 +930,7 @@ def main(candidati=None):
         inci = re.sub(r'[^a-z0-9]', '', (','.join(inci) if isinstance(inci, list) else (inci or '')).lower())
         if len(inci) >= 120:
             per_inci[(k(s['marca']), inci)].append(s)
-    doppi = set()
+    doppi, doppi_verso = set(), {}
     for g in per_inci.values():
         if len({s.get('negozio') for s in g}) > 1:
             meglio = min(g, key=lambda s: (not entra(s), costo(s) or 1e9))  # chi è scelto resta, gli altri sono offerte
@@ -939,6 +939,7 @@ def main(candidati=None):
                     doppi.add(id(s))
                     if stesso_formato(s, meglio):  # la stessa confezione resta come offerta (4/12/2026)
                         aggiungi_offerta(meglio, s)
+                        doppi_verso[s['id']] = meglio['id']
     if doppi:
         print('stesso INCI in due negozi, tolti i più cari:', len(doppi))
     schede = [s for s in schede if id(s) not in doppi]
@@ -1019,6 +1020,12 @@ def main(candidati=None):
                     per_nome[n0] = s
             else:
                 per_modello[mod] = n
+        # ⚠️ LA MISURA GIÀ SUL SITO RESTA LA PAGINA (1/1/2027), come per i doppioni per codice a barre: se la più
+        # conveniente ogni 10 ml diventa un'altra, la pagina non cambia prodotto e indirizzo (il gel Sebium di Bioderma
+        # da 400 ml usciva come «Esaurito» perché il 500 ml costava meno al millilitro). Le altre misure restano in pagina.
+        for n, s in list(per_nome.items()):
+            if s['id'] not in gia_online and (gia := [q for q in tutti[n] if q['id'] in gia_online]):
+                per_nome[n] = min(gia, key=lambda q: q['al_10'] or 999)
         for n, s in per_nome.items():
             formati[s['id']] = tutti[n]
         x = dec[marca]
@@ -1029,7 +1036,13 @@ def main(candidati=None):
         # dal PO entra comunque (in prova, --candidati, conta solo dove c'è posto: è la proposta)
         # ⚠️ chi sta in entrano_sempre.json non manda via un prodotto che è già sul sito (26/12/2026: i solari di Bioderma
         # della scelta 167 prendevano il posto di Photoderm Spot-Age e di Hydrabio Perfecteur)
-        entro = {s['id'] for s in ordinati[:quota]} | {s['id'] for s in [s for s in ordinati if not entra(s)][:quota] if s['id'] in gia_online}
+        # ⚠️ CHI È GIÀ SUL SITO E SI VENDE ANCORA NON PERDE IL POSTO PER UN PUNTEGGIO (1/1/2027). Leggendo anche i nomi
+        # italiani degli ingredienti i punteggi si sono mossi, e quindici prodotti in vendita (Cicaplast di La Roche-Posay, la
+        # crema detergente schiumogena di CeraVe, il gel di Pyunkang Yul a cui avevamo appena corretto gli ingredienti)
+        # cedevano il posto e diventavano pagine «Esaurito». I posti sono prima di chi c'è; un prodotto nuovo entra in quelli
+        # liberi, e ne libera uno solo chi non si vende più o viene escluso.
+        chi_ce_prima = sorted(ordinati, key=lambda s: s['id'] not in gia_online)
+        entro = {s['id'] for s in chi_ce_prima[:quota]} | {s['id'] for s in [s for s in ordinati if not entra(s)][:quota] if s['id'] in gia_online}
         scelti += ordinati[:quota] if candidati else [s for s in ordinati if s['id'] in entro or not s.get('base', True) or entra(s)]
         # ⚠️ CHI È SCELTO NON SI PERDE FRA I FORMATI (26/12/2026, scelta 168): la Dokdo Cream di Round Lab finiva sotto la
         # Dokdo Lotion, stesso modello e stessa forma, e spariva. Resta una scheda sua, e non è più un formato dell'altra.
@@ -1068,7 +1081,10 @@ def main(candidati=None):
     slug = indirizzi(scelti, vecchi, riservati)
     # le pagine dei doppioni per codice a barre rinviano al prodotto che resta (se è nel sito; se no alla categoria)
     dentro, vivi = {s['id'] for s in scelti}, set(slug.values())
-    for tolto, resta in tolti_ean.items():
+    # ⚠️ ANCHE I DOPPIONI PER INCI (1/1/2027): il gel esfoliante di Pyunkang Yul aveva due pagine, quella di Liki24 e
+    # quella di Stylevana; corretti gli ingredienti sono risultati lo stesso prodotto, e la pagina tolta diventava
+    # «Esaurito» con il prodotto in vendita nell'altra. Un doppione non diventa mai esaurito: 301 alla pagina che resta.
+    for tolto, resta in list(tolti_ean.items()) + list(doppi_verso.items()):
         if tolto in vecchi and resta in dentro and vecchi[tolto] not in vivi:
             ALIAS[vecchi[tolto]] = resta
     tolte = [t_ for s in scelti for t_ in togli_altri_prodotti(s, TUTTE)]

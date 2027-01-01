@@ -29,7 +29,7 @@ import re
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 # ── le soglie (spiegate nel README) ─────────────────────────────────────────────────────────────────────────────────
 BORDO_PX = 3            # spessore dell'anello di bordo da cui si legge il fondo
@@ -508,6 +508,45 @@ def scontorna(foto, maschera, vision, neutro_lab, luce=90.0, negozi=(), uscita=N
     return r
 
 
+VUOTO = 0.5   # quota del contorno teso (inviluppo convesso) sotto cui una confezione e «svuotata»: la faccia bianca e andata col fondo
+
+
+def _riempi(duro, sempre=False, margine=0.03):
+    """Il contorno teso intorno a quello che resta, pieno, se quello che resta e meno di VUOTO del contorno; se no None."""
+    h, w = duro.shape
+    lab_, aree = etichette(duro)
+    if len(aree) > 1:   # via i granelli: un punto lontano allargherebbe il contorno
+        duro = np.isin(lab_, [i for i, x in enumerate(aree) if i and x >= max(12, 0.0002 * h * w)])
+    righe = np.flatnonzero(duro.any(axis=1))
+    if len(righe) < 8:
+        return None
+    sx = duro.argmax(axis=1)[righe]
+    dx = w - 1 - duro[:, ::-1].argmax(axis=1)[righe]
+    punti = sorted(set([(int(x), int(y)) for x, y in zip(sx, righe)] + [(int(x), int(y)) for x, y in zip(dx, righe)]))
+
+    def giro(o, p, q):
+        return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+    sotto, sopra = [], []
+    for q in punti:
+        while len(sotto) >= 2 and giro(sotto[-2], sotto[-1], q) <= 0:
+            sotto.pop()
+        sotto.append(q)
+    for q in reversed(punti):
+        while len(sopra) >= 2 and giro(sopra[-2], sopra[-1], q) <= 0:
+            sopra.pop()
+        sopra.append(q)
+    contorno = sotto[:-1] + sopra[:-1]
+    if len(contorno) < 3:
+        return None
+    m = Image.new('L', (w, h), 0)
+    ImageDraw.Draw(m).polygon(contorno, fill=255)
+    dentro = np.asarray(m) > 0
+    if not sempre and duro.sum() >= VUOTO * max(1, dentro.sum()):
+        return None
+    ys, xs = np.nonzero(dentro)
+    return _massimo(dentro, max(2, int(margine * max(ys.max() - ys.min(), xs.max() - xs.min())))).astype(np.float32)
+
+
 def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, nome=None):
     """IL RITAGLIO DECISO (27/12/2026, Federico: «foto con il suo sfondo non le voglio vedere»). Solo la sagoma, senza i dubbi
     di scontorna() e senza ombra: serve alle foto con una scena dietro, dove il fondo non e uniforme e quei controlli dicono
@@ -515,6 +554,12 @@ def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, 
       vision  la maschera di Apple Vision              primo  solo il pezzo piu grande (via la vetreria, l'altro prodotto del set)
       intero  la foto e gia tutta prodotto (una scatola che la riempie): si toglie il margine uniforme
       nero    il prodotto su bande nere: via il nero che tocca il bordo
+      fondo   via solo il fondo uniforme che tocca il bordo: tutto il resto e prodotto, coi suoi colori (1/1/2027). Serve
+              alle confezioni bianche su fondo bianco, dove la sagoma di Vision perde le scritte e le facce chiare; quello
+              che Vision vede come prodotto resta comunque, cosi il fondo non entra da un bordo che non si distingue
+      pieno   come «fondo», ma il contorno teso intorno a quello che resta si riempie sempre: per la scatola bianca su fondo
+              bianco che «fondo» da solo non riconosce come svuotata (guardata a occhio)
+      pieni   come «pieno», ma un pezzo alla volta: la scatola e la bustina accanto, il flacone e il bollino staccato
     Torna lo stesso dizionario di scontorna()."""
     I = carica_rgb(foto, LATO_LAVORO)
     h, w, _ = I.shape
@@ -531,6 +576,42 @@ def a_occhio(foto, maschera, neutro_lab, luce=90.0, come='vision', uscita=None, 
         bordo = np.zeros((h, w), bool)
         bordo[0], bordo[-1], bordo[:, 0], bordo[:, -1] = True, True, True, True
         a = 1 - (collegati(scuro, bordo & scuro, k=2) | (bordo & scuro)).astype(np.float32)
+        a = _sfoca(a * _minimo(a > 0.5, 1), 0.8).astype(np.float32)
+    elif come in ('fondo', 'pieno', 'pieni'):
+        bg, u = fondo_della_foto(I)
+        r.update(uniforme=round(float(u), 3), fondo=esadecimale(bg.round().astype(int)))
+        vicino = np.abs(I - bg).max(axis=2) < OMBRA_MIN
+        if maschera and Path(maschera).exists():
+            m = Image.open(maschera).convert('L')
+            if m.size != (w, h):
+                m = m.resize((w, h), Image.BILINEAR)
+            vicino &= ~_minimo(np.asarray(m) > 127, 2)   # dentro la sagoma di Vision il fondo non entra
+        bordo = np.zeros((h, w), bool)
+        bordo[:2], bordo[-2:], bordo[:, :2], bordo[:, -2:] = True, True, True, True
+        via = collegati(vicino, bordo & vicino, k=2) | (bordo & vicino)
+        r['tolto'] = round(float(via.mean()), 4)
+        a = 1 - via.astype(np.float32)
+        # ⚠️ LA SCATOLA BIANCA SU FONDO BIANCO: nella foto la sua faccia ha lo stesso bianco del fondo e nessun bordo, quindi
+        # restano solo le stampe (il nome, il logo) sospese sulla card. Se di quello che sta dentro il contorno teso intorno
+        # alle stampe resta meno di VUOTO, la faccia e andata via col fondo: si rimette tutto il contorno, con un poco di margine.
+        if come == 'pieni':
+            # ogni pezzo per conto suo: i pezzi vicini (le stampe di una faccia) si uniscono, quelli lontani restano divisi
+            duro = a > 0.5
+            passi = max(3, int(0.04 * max(h, w)))
+            lab_, aree = etichette(_minimo(_massimo(duro, passi), passi) | duro)
+            grande = max(aree[1:]) if len(aree) > 1 else 0
+            pieno = np.zeros((h, w), np.float32)
+            for i, x in enumerate(aree):
+                if i and x >= 0.02 * grande:
+                    pezzo = duro & (lab_ == i)
+                    p = _riempi(pezzo, sempre=True, margine=0.015)
+                    pieno = np.maximum(pieno, p if p is not None else pezzo.astype(np.float32))
+            pieno = pieno if pieno.any() else None
+        else:
+            pieno = _riempi(a > 0.5, sempre=come == 'pieno')
+        if pieno is not None:
+            a = pieno
+            r['pieno'] = 1
         a = _sfoca(a * _minimo(a > 0.5, 1), 0.8).astype(np.float32)
     else:
         if not maschera or not Path(maschera).exists():

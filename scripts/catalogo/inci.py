@@ -46,6 +46,7 @@ def leggi(s):
         p = _FUNZIONE.sub('', re.sub(r'\s+', ' ', p).strip(' .*-–:').upper()).strip(' .*-–:')
         # «757-AO - INGREDIENTI: AQUA», «2 COMPRESSE CONTENGONO: MSM»: conta quello che viene dopo i due punti (non «5:1»)
         p = re.split(r'(?<!\d):(?!\d)', p)[-1].strip(' .*-–(')
+        p = 'RETINAL' if p == 'RETINA' else p  # «Retinal» tradotto a macchina (Sesderma Factor G, Some By Mi, 1/1/2027)
         if 2 <= len(p) <= 90 and not re.search(r'\b(PUÒ CONTENERE|MAY CONTAIN|\+/-)\b', p) and not _FRASE.search(p):
             out.append(p)
     return out
@@ -56,40 +57,43 @@ ATTIVI = [
     ('retinale', r'\bRETINAL\b|RETINALDEHYDE|RETINALDEIDE|\bretinal[ea]?\b'),
     # «Hydrogenated Retinol» (Ceramol Spot Block, 26/12/2026) è un derivato, non retinolo
     ('retinolo', r'(?<!HYDROGENATED )\bRETINOL\b|\bretinolo\b(?! idrogenato)'),
-    ('retinoide estere', r'RETINYL (PALMITATE|PROPIONATE|RETINOATE|ACETATE)|HYDROGENATED RETINOL|HYDROXYPINACOLONE RETINOATE|GRANACTIVE RETINOID'),
+    ('retinoide estere', r'RETINYL (PALMITATE|PROPIONATE|RETINOATE|ACETATE)|HYDROGENATED RETINOL|HYDROXYPINACOLONE RETINOATE|GRANACTIVE RETINOID'
+     # i nomi tradotti in italiano (1/1/2027), i retinoili, e l'adapalenato, che è un retinoide anche lui
+     r'|RETIN[IY]LE?(?: A)? (?:PALMITATO|PROPIONATO|RETINOATO|ACETATO)|(?:PALMITATO|PROPIONATO|RETINOATO|ACETATO) DI RETIN[IY]LE|RETINOLO IDROGENATO'
+     r'|IDROSSIPINACOL\w* RETINOATO|RETINOATO DI IDROSSIPINACOL\w*|\bRETINO[IY]L\b|RETINSPHERE|ADAPALENAT'),
     ('bakuchiol', r'BAKUCHIOL'),
     ('niacinamide', r'NIACINAMIDE|niacinamide|vitamina b3'),
-    ('vitamina C', r'ASCORBIC ACID|ASCORBYL|ASCORBATE|vitamina c\b|vitamin c\b'),
-    ('acido ialuronico', r'HYALURON|ialuronic'),
+    ('vitamina C', r'ASCORBIC ACID|ASCORBYL|ASCORBATE|ASCORBICO|ASCORBATO|ASCORBIL|vitamina c\b|vitamin c\b'),
+    ('acido ialuronico', r'HYALURON|ialuronic|ialuronat'),
     ('acido salicilico', r'SALICYLIC ACID|salicilic|\bBHA\b'),
-    ('LHA', r'CAPRYLOYL SALICYLIC ACID|\bLHA\b'),
+    ('LHA', r'CAPRYLOYL SALICYLIC ACID|CAPRILOIL SALICILICO|\bLHA\b'),
     ('acido glicolico', r'(?<!POLY)GLYCOLIC ACID|(?<!poli)glicolic'),  # non l'acido poliglicolico (Mineral 89)
     ('acido lattico', r'LACTIC ACID|acido lattico'),
     ('acido mandelico', r'MANDELIC ACID|mandelic'),
-    ('PHA', r'GLUCONOLACTONE|LACTOBIONIC ACID|\bPHA\b'),
-    ('acido azelaico', r'AZELAIC ACID|AZELOYL|azelaic'),
+    ('PHA', r'GLUCONOLACTONE|LACTOBIONIC ACID|GLUCONOLATTONE|LATTOBIONICO|\bPHA\b'),
+    ('acido azelaico', r'AZELAIC ACID|AZELOYL|AZELOIL|azelaic'),
     ('acido tranexamico', r'TRANEXAMIC|tranexamic|\bTXA\b'),
-    ('thiamidol', r'ISOBUTYLAMIDO THIAZOLYL RESORCINOL|thiamidol|tiamidolo'),
+    ('thiamidol', r'ISOBUTYLAMIDO THIAZOLYL RESORCINOL|ISOBUTIL\w* TIAZOLIL RESORCINOL|thiamidol|tiamidolo'),
     ('arbutina', r'ARBUTIN|arbutin'),
     ('acido ferulico', r'FERULIC ACID|ferulic'),
-    ('vitamina E', r'TOCOPHEROL|vitamina e\b'),
+    ('vitamina E', r'TOCOPHEROL|TOCOFER|vitamina e\b'),
     ('ceramidi', r'CERAMIDE|ceramid'),
     ('peptidi', r'PEPTIDE|PALMITOYL (TRI|TETRA|PENTA|HEXA|OLIGO)|peptid'),
     ('pantenolo', r'PANTHENOL|pantenolo|vitamina b5|\bB5\b'),
     ('centella', r'CENTELLA|MADECASSOSIDE|ASIATICOSIDE|\bcica\b'),
     ('urea', r'\bUREA\b'),
-    ('zinco', r'ZINC (PCA|GLUCONATE|SULFATE)|zinco pca'),
+    ('zinco', r'ZINC (PCA|GLUCONATE|SULFATE)|zinco (pca|gluconato|solfato)|(pca|gluconato|solfato) di zinco'),
     ('acido azelaico', r'acido azelaico'),
     ('caffeina', r'CAFFEINE|caffeina'),
     ('squalano', r'SQUALANE|squalano'),
-    ('mucina di lumaca', r'SNAIL SECRETION|mucin'),
+    ('mucina di lumaca', r'SNAIL SECRETION|mucin|SECREZIONE DI LUMACA|SECRETO DI LUMACA|BAVA DI LUMACA'),
     ('allantoina', r'ALLANTOIN'),
     ('bisabololo', r'BISABOLOL'),
     ('propoli', r'PROPOLIS|propoli'),
     ('acqua termale', r'THERMAL SPRING WATER|AVENE THERMAL|acqua termale'),
     ('biotina', r'\bBIOTIN|biotina'),
     ('collagene', r'COLLAGEN|collagene'),
-    ('filtri solari', r'ETHYLHEXYL TRIAZONE|BIS-ETHYLHEXYLOXYPHENOL|DROMETRIZOLE|BUTYL METHOXYDIBENZOYLMETHANE|TINOSORB|MEXORYL|DIETHYLAMINO HYDROXYBENZOYL|OCTOCRYLENE|TITANIUM DIOXIDE|ZINC OXIDE'),
+    ('filtri solari', r'ETHYLHEXYL TRIAZONE|BIS-ETHYLHEXYLOXYPHENOL|DROMETRIZOLE|BUTYL METHOXYDIBENZOYLMETHANE|TINOSORB|MEXORYL|DIETHYLAMINO HYDROXYBENZOYL|O[CT]TOCR[IY]LENE|TITANIUM DIOXIDE|ZINC OXIDE|[BD]IOSSIDO DI TITANIO|OSSIDO DI ZINCO'),
 ]
 _RX = [(n, re.compile(r, re.I)) for n, r in ATTIVI]
 # questi si contano solo se sono nell'INCI: nei testi sono quasi sempre promesse («stimola il collagene»)
@@ -307,8 +311,17 @@ VOCE_ACIDO = {
     'acido mandelico': re.compile(r'^(?:MANDELIC ACID|ACIDO MANDELICO)\b'),
     'PHA': re.compile(r'^(?:GLUCONOLACTONE|GLUCONOLATTONE|LACTOBIONIC ACID|ACIDO LATTOBIONICO)\b'),
 }
+# ⚠️ LA VITAMINA C IN TRACCIA (1/1/2027; da far leggere a Sofia). Leggendo anche i nomi tradotti degli elenchi («ACIDO ASCORBICO»,
+# «ASCORBIL PALMITATO») la vitamina C diventava l'attivo principale di prodotti dove protegge solo la formula dall'ossidazione: Uriage
+# Hyseac 3 Regul+, Rilastil Acnestil, le creme di Dermovitamina. Lo sbaglio c'era già con i nomi inglesi (Kiehl's Ultra Facial
+# Detergente, la fiala anticaduta di CRLAB). È la stessa regola degli acidi: se nell'elenco ogni sua voce viene DOPO il primo
+# conservante, è in traccia. In più il palmitato (ascorbyl palmitate e dipalmitate) è l'antiossidante degli oli: quando la
+# vitamina C c'è solo così, è in traccia ovunque stia. Resta attivo vero con il titolo, la percentuale o l'arricchimento approvato.
+VOCE_ACIDO['vitamina C'] = re.compile(r'ASCORB')
+_SOLO_ANTIOSSIDANTE = re.compile(r'ASCORB[IY]L (?:DI)?PALMITAT|(?:DI)?PALMITATO DI ASCORBILE')
 # il titolo che dichiara l'acido: allora è un attivo voluto anche se l'INCI lo mette in fondo
 DICHIARATO_NEL_TITOLO = {
+    'vitamina C': r'vitamin[ae]?[ -]?c\b|\bvit\.?[ -]?c\b|\bvita[ -]?c\b|ascorb|flavo-?c|\bc e ferulic',
     'acido salicilico': r'salicil|salicyl|\bbha\b|\bsa\b',
     'acido glicolico': r'glicolic|glycolic|\baha\b',
     'acido lattico': r'lattic|lactic|\baha\b',
@@ -326,19 +339,20 @@ def primo_conservante(inci):
 
 
 def acidi_in_traccia(att, inci, titolo='', dichiarati=()):
-    """Gli acidi della scheda che sono in traccia (vedi sopra): nell'INCI dopo il primo conservante, senza percentuale,
-    senza il titolo che li dichiara e senza un arricchimento approvato che li elenca. Restituisce i loro nomi."""
+    """Gli acidi della scheda che sono in traccia (vedi sopra), e la vitamina C: nell'INCI dopo il primo conservante, senza
+    percentuale, senza il titolo che li dichiara e senza un arricchimento approvato che li elenca. Restituisce i loro nomi."""
     c = primo_conservante(inci)
-    if c is None:
-        return []
-    voci = [re.sub(r'\s+', ' ', v.upper()).strip(' .*') for v in inci]
+    voci = [re.sub(r'\s+', ' ', v.upper()).strip(' .*') for v in inci or []]
     out = []
     for a in att:
         rx = VOCE_ACIDO.get(a['nome'])
         if not rx or a.get('perc') or a['nome'] in dichiarati or re.search(DICHIARATO_NEL_TITOLO[a['nome']], titolo or '', re.I):
             continue
-        pos = next((i for i, v in enumerate(voci) if rx.search(v)), None)
-        if pos is not None and pos > c:
+        dove = [i for i, v in enumerate(voci) if rx.search(v)]
+        if not dove:
+            continue
+        # la vitamina C che c'è solo come palmitato è l'antiossidante della formula, anche senza un conservante nell'elenco
+        if (c is not None and dove[0] > c) or (a['nome'] == 'vitamina C' and all(_SOLO_ANTIOSSIDANTE.search(voci[i]) for i in dove)):
             out.append(a['nome'])
     return out
 
@@ -348,6 +362,18 @@ def acidi_in_traccia(att, inci, titolo='', dichiarati=()):
 # frasi del negozio invece BHA è l'acido («AHA BHA PHA», «BHA 2%»): lì resta. Prova: prova_attivi.py.
 _BHA_ANTIOSSIDANTE = re.compile(r'^\s*BHA\s*\.?\s*$', re.I)
 _BHA_IN_ELENCO = re.compile(r'(?<=[,;•])\s*BHA\s*(?=[,;•.])')
+
+
+# ⚠️ L'ACIDO ASCORBICO MESSO COME ADDITIVO (1/1/2027). «Antiossidanti: acido ascorbico (E 300), alfatocoferolo (E 307)» negli
+# ingredienti di un integratore protegge il prodotto, non è la vitamina C che si prende: i film di vitamina D3 di IBSA, il D3 di
+# Nutriva e il magnesio di Principium diventavano prodotti alla vitamina C. Dal testo si toglie l'elenco che segue
+# «antiossidante:» fino al punto e virgola, e l'ascorbato con la sua sigla di additivo (da E 300 a E 304).
+_ADDITIVO_C = re.compile(r"antiossidant[ei]\s*:\s*[^;.]*|[\w' -]{0,24}ascorb\w*(?:\s+di\s+\w+)?\s*\(\s*E\s?30[0-4]\s*\)", re.I)
+# ⚠️ IL PALMITATO ANCHE NEL TESTO (1/1/2027). Quando il negozio scrive gli ingredienti nella descrizione e l'elenco che ne leggiamo
+# è tronco, il «palmitato di ascorbile» in fondo restava l'unica prova della vitamina C (il fluido Sun System di Rilastil, Hyseac 3
+# Regul+ di Uriage): è la stessa voce che acidi_in_traccia toglie dall'elenco, e si toglie anche dal testo. La vitamina C resta se
+# il testo la nomina («vitamina C») o cita un altro ascorbato.
+_PALMITATO_C = re.compile(r"ascorb[iy]le?\s+(?:di)?palmitat\w*|(?:di)?palmitato\s+di\s+ascorbile", re.I)
 
 
 def _senza_bha(testo):
@@ -369,8 +395,9 @@ def attivi(testo, inci=None, integratore=False, titolo=None):
     # ⚠️ la regola del 18/12 era scritta qui sopra ma la usava solo tipologie.py: le schede leggevano ancora il retinolo in
     # «alternativa al retinolo» (Caudalie Resveratrol-Lift, Avène DermAbsolu, The Cure; 26/12/2026)
     testo_retinoidi = _SENZA_RETINOLO.sub(' ', testo) if testo else testo
+    testo_c = _PALMITATO_C.sub(' ', _ADDITIVO_C.sub(' ', testo)) if testo else testo
     for nome, rx in _RX:
-        t = testo_retinoidi if nome in RETINOIDI else testo
+        t = testo_retinoidi if nome in RETINOIDI else testo_c if nome == 'vitamina C' else testo
         if (sorgente_inci and rx.search(sorgente_inci)) or (t and nome not in SOLO_DA_INCI
                                                           and not (sorgente_inci and nome in SOLO_DA_INCI_SE_C_E) and rx.search(t)):
             trovati.setdefault(nome, None)

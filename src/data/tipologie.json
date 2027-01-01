@@ -2529,7 +2529,10 @@
 },
 "lk-146613":{
 "tipo":"maschere",
-"sottotipo":"crema-gel"
+"sottotipo":"crema-gel",
+"attivi":[
+"retinoidi"
+]
 },
 "lk-146614":{
 "tipo":"creme",
@@ -3001,7 +3004,8 @@
 "tipo":"occhi",
 "sottotipo":"crema",
 "attivi":[
-"peptidi"
+"peptidi",
+"retinoidi"
 ]
 },
 "lk-187267":{
@@ -4012,6 +4016,10 @@
 ],
 "formato":"grande"
 },
+"lk-314536":{
+"tipo":"detergenti",
+"sottotipo":"gel"
+},
 "lk-314774":{
 "tipo":"integratori",
 "sottotipo":"capelli-unghie"
@@ -4324,8 +4332,8 @@
 "tipo":"detergenti",
 "sottotipo":"schiuma",
 "attivi":[
-"salicilico",
-"aha-pha"
+"aha-pha",
+"salicilico"
 ]
 },
 "lk-394604":{
@@ -5108,8 +5116,9 @@
 },
 "lk-503617":{
 "tipo":"sieri",
-"sottotipo":"niacinamide",
+"sottotipo":"acidi",
 "attivi":[
+"aha-pha",
 "niacinamide"
 ]
 },
@@ -5170,6 +5179,7 @@
 "tipo":"shampoo",
 "sottotipo":"forfora",
 "attivi":[
+"vitamina-c",
 "aha-pha"
 ],
 "formato":"grande"
@@ -5216,6 +5226,7 @@
 "tipo":"creme",
 "sottotipo":"leggere",
 "attivi":[
+"aha-pha",
 "niacinamide"
 ]
 },
@@ -5353,7 +5364,10 @@
 },
 "lk-509603":{
 "tipo":"capelli",
-"sottotipo":"lozione-fiale"
+"sottotipo":"lozione-fiale",
+"attivi":[
+"ialuronico"
+]
 },
 "lk-509611":{
 "tipo":"sieri",
@@ -5893,7 +5907,9 @@
 "tipo":"creme",
 "sottotipo":"classiche",
 "attivi":[
-"peptidi"
+"peptidi",
+"vitamina-c",
+"ialuronico"
 ]
 },
 "lk-554136":{
@@ -5922,7 +5938,8 @@
 "sottotipo":"barriera",
 "attivi":[
 "ceramidi",
-"pantenolo"
+"pantenolo",
+"ialuronico"
 ],
 "momento":"giorno"
 },
@@ -6122,6 +6139,7 @@
 "attivi":[
 "peptidi",
 "niacinamide",
+"ialuronico",
 "pantenolo"
 ]
 },
@@ -6171,8 +6189,9 @@
 },
 "lk-621126":{
 "tipo":"sieri",
-"sottotipo":"niacinamide",
+"sottotipo":"acidi",
 "attivi":[
+"aha-pha",
 "niacinamide",
 "peptidi",
 "ceramidi",
@@ -6196,6 +6215,7 @@
 "sottotipo":"crema",
 "attivi":[
 "retinoidi",
+"zinco",
 "pantenolo"
 ]
 },
@@ -6237,6 +6257,7 @@
 "tipo":"detergenti",
 "sottotipo":"schiuma",
 "attivi":[
+"zinco",
 "pantenolo"
 ]
 },
@@ -6245,6 +6266,7 @@
 "sottotipo":"caduta",
 "attivi":[
 "zinco",
+"ialuronico",
 "pantenolo"
 ],
 "formato":"grande"
@@ -6274,6 +6296,7 @@
 "sottotipo":"risciacquo",
 "attivi":[
 "aha-pha",
+"azelaico",
 "salicilico",
 "niacinamide"
 ]
@@ -6411,6 +6434,7 @@
 "sottotipo":"crema",
 "attivi":[
 "vitamina-c",
+"aha-pha",
 "peptidi"
 ]
 },
@@ -6599,8 +6623,9 @@
 },
 "lk-726095":{
 "tipo":"sieri",
-"sottotipo":"acidi",
+"sottotipo":"vitamina-c",
 "attivi":[
+"vitamina-c",
 "aha-pha",
 "bakuchiol"
 ]
@@ -7034,7 +7059,8 @@
 "sottotipo":"crema",
 "attivi":[
 "aha-pha",
-"peptidi"
+"peptidi",
+"ialuronico"
 ]
 },
 "lk-755117":{
@@ -7240,7 +7266,8 @@
 "sottotipo":"olio",
 "attivi":[
 "niacinamide",
-"centella"
+"centella",
+"ialuronico"
 ]
 },
 "lk-758113":{
@@ -7495,6 +7522,7 @@
 "tipo":"solari",
 "sottotipo":"creme",
 "attivi":[
+"vitamina-c",
 "niacinamide",
 "ialuronico"
 ],
@@ -8070,7 +8098,10 @@
 },
 "lk-882605":{
 "tipo":"sieri",
-"sottotipo":"altri"
+"sottotipo":"altri",
+"attivi":[
+"zinco"
+]
 },
 "lk-882737":{
 "tipo":"integratori",
@@ -8621,6 +8652,7 @@
 "tipo":"maschere",
 "sottotipo":"crema-gel",
 "attivi":[
+"aha-pha",
 "niacinamide"
 ]
 },
@@ -8667,7 +8699,10 @@
 },
 "lk-897863":{
 "tipo":"capelli",
-"sottotipo":"siero-olio"
+"sottotipo":"siero-olio",
+"attivi":[
+"ialuronico"
+]
 },
 "lk-897941":{
 "tipo":"sieri",
@@ -8839,7 +8874,8 @@
 "tipo":"esfolianti",
 "sottotipo":"scrub",
 "attivi":[
-"vitamina-c"
+"vitamina-c",
+"aha-pha"
 ]
 },
 "lk-902086":{
@@ -8917,7 +8953,8 @@
 "tipo":"detergenti",
 "sottotipo":"esfoliante",
 "attivi":[
-"salicilico"
+"salicilico",
+"zinco"
 ],
 "formato":"grande"
 },
@@ -9336,10 +9373,7 @@
 "attivi":[
 "bakuchiol",
 "peptidi",
-"niacinamide",
-"ialuronico",
-"pantenolo",
-"ceramidi"
+"niacinamide"
 ]
 },
 "lk-914446":{
@@ -9553,6 +9587,7 @@
 "tipo":"esfolianti",
 "sottotipo":"crema-gel",
 "attivi":[
+"retinoidi",
 "salicilico"
 ]
 },
@@ -9562,7 +9597,10 @@
 },
 "lk-925600":{
 "tipo":"creme",
-"sottotipo":null
+"sottotipo":null,
+"attivi":[
+"retinoidi"
+]
 },
 "lk-926686":{
 "tipo":"detergenti",
@@ -9698,6 +9736,7 @@
 "sottotipo":"risciacquo",
 "attivi":[
 "niacinamide",
+"aha-pha",
 "salicilico"
 ]
 },
@@ -10010,13 +10049,6 @@
 "sottotipo":"micellare",
 "attivi":[
 "aha-pha"
-]
-},
-"lk-952718":{
-"tipo":"esfolianti",
-"sottotipo":"crema-gel",
-"attivi":[
-"salicilico"
 ]
 },
 "lk-953316":{
@@ -10517,7 +10549,8 @@
 "sottotipo":"acidi",
 "attivi":[
 "aha-pha",
-"salicilico"
+"salicilico",
+"ialuronico"
 ],
 "momento":"sera"
 },
@@ -12262,7 +12295,10 @@
 },
 "sv-37115":{
 "tipo":"tonici",
-"sottotipo":"essenza"
+"sottotipo":"essenza",
+"attivi":[
+"vitamina-c"
+]
 },
 "sv-37222":{
 "tipo":"tonici",
@@ -15405,7 +15441,7 @@
 "sv-37115":{
 "da":"sieri",
 "a":"tonici",
-"perche":"titolo: «essence» · sottotipo: «essence»"
+"perche":"titolo: «essence» · sottotipo: «essence» · attivi: vitamina-c (nella descrizione)"
 },
 "sv-37222":{
 "da":"sieri",

@@ -7,13 +7,14 @@ adattatore per Skinmatch, che resta un progetto a se: lo scontorno e COPIATO qui
 stanno in ~/.skinmatch-scontorni e lo Swift si compila in ~/.cache/skinmatch-scontorna. Niente altro di Agoranomos.
 
 La card B: la foto del negozio scontornata da Apple Vision, posata su una tinta presa dal colore del prodotto (la card
-la mescola con la carnagione della categoria, src/components/carta-cozy.css). Se lo scontorno non regge, la foto intera
-in multiply, e solo se il suo fondo e bianco: cosi il fondo sparisce.
+la mescola con la carnagione della categoria, src/components/carta-cozy.css). Se lo scontorno non regge si toglie solo il
+fondo uniforme che tocca il bordo (dall'1/1/2027: in multiply le confezioni bianche prendevano il colore della card); la
+foto intera in multiply resta per le poche dove nemmeno questo regge, e solo se il fondo e bianco.
 
 ⚠️ IL PRODOTTO STA SEMPRE DA SOLO (27/12/2026, Federico: «foto con il suo sfondo non le voglio vedere»). La tessera con
 la foto intera e il suo fondo (modo t) non esiste piu, e nemmeno la card A con la scena. Una foto con una scena dietro si
 ritaglia sempre con la sola sagoma (S.a_occhio) e il giro la stampa fra quelle da guardare. Se non viene bene si scrive in
-foto-a-occhio.json {impronta: {"come": vision|primo|intero|nero|intera, "foto": un'altra foto dello stesso prodotto,
+foto-a-occhio.json {impronta: {"come": vision|primo|intero|nero|fondo|pieno|pieni|intera, "foto": un'altra foto dello stesso prodotto,
 "n": il nome, per chi legge}}: "intera" = su fondo bianco, resta in multiply. Vale piu di
 ogni controllo, e la foto si rifa da sola quando la voce cambia. Anche i prodotti esauriti hanno la loro foto ritagliata.
 Via anche la regola «tagliato dal bordo», nata per i vestiti indossati: qui fermava 134 flaconi interi che toccano il bordo.
@@ -125,6 +126,7 @@ def firma(voce):
 
 
 PROCESSI = max(1, min(4, (os.cpu_count() or 2) // 2))
+FONDO_TOLTO_MIN = 0.08   # sotto questa quota di foto tolta come fondo, il fondo non c'e: e una scena o una foto tutta prodotto
 
 
 def giudica(compito):
@@ -133,22 +135,32 @@ def giudica(compito):
     try:
         if occhio and occhio.get('come') == 'intera':   # il fondo e bianco e la sagoma non si prende: multiply, visto a occhio
             r = S.scontorna(p, maschera, v, NEUTRO, LUCE, negozi=negozi)
-            return k, {'e': 'i', 't': r.get('tinta'), 'm': 'a occhio: fondo bianco', 'modo': 'm', 'o': firma(occhio)}
+            return k, {'e': 'i', 't': r.get('tinta'), 'm': 'a occhio: fondo bianco', 'modo': 'm', 'o': firma(occhio), 'b': 0}
         if occhio:
             r = S.a_occhio(p, maschera, NEUTRO, LUCE, come=occhio.get('come', 'vision'), uscita=str(FILE), nome=k)
             if r['esito'] != 'scontorno':
-                return k, {'e': 'i', 'm': 'a occhio: ' + r['motivo'], 'modo': 'm', 'w': 1, 'o': firma(occhio)}
+                return k, {'e': 'i', 'm': 'a occhio: ' + r['motivo'], 'modo': 'm', 'w': 1, 'o': firma(occhio), 'b': 0}
             return k, {'e': 's', 't': r['tinta'], 'm': '', 'ar': r['ar'], 'o': firma(occhio)}
         r = S.scontorna(p, maschera, v, NEUTRO, LUCE, negozi=negozi, uscita=str(FILE), nome=k)
         voce = {'e': 's' if r['esito'] == 'scontorno' else 'i', 't': r.get('tinta'), 'm': r.get('motivo', '')}
         if r['esito'] == 'scontorno':
             voce['ar'] = r.get('ar')
             return k, voce
+        voce.update(modo='m', b=0)   # «b»: il ritaglio dal fondo e stato provato (chi non ce l'ha si riguarda una volta)
+        if r.get('segnaposto'):
+            return k, voce
+        # ⚠️ PRIMA DEL MULTIPLY, VIA SOLO IL FONDO (1/1/2027, Federico: «le immagini di alcuni prodotti prendono il colore del
+        # background, come fu su aedes»). In multiply una confezione bianca diventa del colore della card: erano 225 prodotti.
+        # Se il fondo e uniforme si toglie quello che tocca il bordo e il resto resta coi suoi colori (S.a_occhio, «fondo»).
+        # Non vale se il fondo tolto e poco o se la foto resta quasi tutta: allora e una scena, e si va avanti come prima.
+        if r.get('uniforme', 0) >= S.FONDO_UNIFORME:
+            r3 = S.a_occhio(p, maschera, NEUTRO, LUCE, come='fondo', uscita=str(FILE), nome=k)
+            if r3['esito'] == 'scontorno' and r3.get('tolto', 0) >= FONDO_TOLTO_MIN and r3.get('copertura', 1) <= S.COPERTURA_MAX:
+                return k, {'e': 's', 't': r3['tinta'], 'm': voce['m'], 'ar': r3['ar'], 'b': 1}
         # la foto intera in multiply, solo se il fondo e bianco: se no si vedrebbe lo sfondo, e allora si ritaglia e basta
         fondo = r.get('fondo') or '#FFFFFF'
         bianco = all(int(fondo[j:j + 2], 16) >= 0xF0 for j in (1, 3, 5))
-        voce['modo'] = 'm'
-        if r.get('segnaposto') or (bianco and r.get('uniforme', 0) >= S.FONDO_UNIFORME):
+        if bianco and r.get('uniforme', 0) >= S.FONDO_UNIFORME:
             return k, voce
         r2 = S.a_occhio(p, maschera, NEUTRO, LUCE, uscita=str(FILE), nome=k)
         if r2['esito'] == 'scontorno':
@@ -180,6 +192,8 @@ def main():
         v = indice.get(k)
         if not v or v.get('modo') == 't' or (v.get('e') == 'x' and time.time() - v.get('q', 0) > 86400):
             return True   # mai vista, vista con la vecchia tessera, o non scaricata: si riprova il giorno dopo
+        if v.get('e') == 'i' and 'b' not in v:
+            return True   # rimasta in multiply prima del ritaglio dal fondo (1/1/2027): si riguarda una volta
         return v.get('o') != (firma(occhio[k]) if k in occhio else None)
     scelti = None
     if a.percorsi:
@@ -257,7 +271,8 @@ def main():
     for k, v in indice.items():
         if v.get('h'):
             stessi[v['h']] = stessi.get(v['h'], 0) + 1
-    segnaposto = lambda k: k in finte or stessi.get((indice.get(k) or {}).get('h'), 0) >= 3
+    # anche quello che scontorna() riconosce dalle scritte («No image available», Biokap, 1/1/2027)
+    segnaposto = lambda k: k in finte or stessi.get((indice.get(k) or {}).get('h'), 0) >= 3 or str((indice.get(k) or {}).get('m') or '').startswith('segnaposto')
     no = json.loads(NO.read_text()) if NO.exists() else {}
     usati, guarda = set(), []
     for o in dati:

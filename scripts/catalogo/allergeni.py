@@ -29,15 +29,15 @@ FAMIGLIE = {
     'profumi': ('p', re.compile(PROFUMI.replace('\n', ''), re.I)),
     'isotiazolinoni': ('i', re.compile(r'is(o|ot)t?h?iazolin', re.I)),
     # i conservanti che liberano formaldeide
-    'formaldeide': ('f', re.compile(r'formald(e|)h?(y|e|)[di]|formalin|dmdm (h|)[iy]dantoin|(imidazolidin|diazolidin)[iy]l urea|quaternium-15|bronopol|2-bromo-2-nitropropane|(hydroxymethyl ?glycinate|idrossimetil ?glicinato)|methenamine', re.I)),
+    'formaldeide': ('f', re.compile(r'formald(e|)h?(y|e|)[di]|formalin|dmdm (h|)[iy]dantoin|(imidazolidin|diazolidin)[iy]l urea|quaterni(um|o)-15|bronopol|2-bromo-2-nitropropane|(hydroxymethyl ?glycinate|idrossimetil ?glicinato)|methenamine', re.I)),
     'parabeni': ('b', re.compile(r'paraben', re.I)),
     'lanolina': ('l', re.compile(r'\blanolin|laneth|cera lanae|adeps lanae|wool (wax|fat)', re.I)),
     'propoli': ('o', re.compile(r'propolis|propoli\b', re.I)),
     # il dipropylene glycol è un'altra sostanza
-    'glicole': ('g', re.compile(r'(^|[^a-z])(propylene glycol|glicole propilenico)(?! (di|laur|stear|isostear|capryl))', re.I)),
+    'glicole': ('g', re.compile(r'(?<![a-z])(?<!ato di )(propylene glycol|glicole propilenico|propilene? ?glicole)(?! (di|laur|stear|isostear|capryl))', re.I)),
     # con lei le parenti che portano la stessa impurezza (hydroxysultaine, amine oxide): nel dubbio fuori
     'betaina': ('c', re.compile(r'cocamidoprop[yi]l', re.I)),
-    'filtri': ('s', re.compile(r'octocr[yi]lene|benzo(ph|f)enone-?[1-5]\b|oxybenzone|sulisobenzone', re.I)),
+    'filtri': ('s', re.compile(r'o[ct]tocr[yi]lene|benzo(ph|f)enone-?[1-5]\b|oxybenzone|sulisobenzone', re.I)),
 }
 NON = re.compile(r'\b(zero|senza|free|no|privo di|without)\b', re.I)
 

@@ -49,7 +49,7 @@ export function DoveSiCompra({ p, da }: { p: PerOfferte; da: string }) {
           </li>
         ))}
       </ol>
-      <p className="piccolo">Dal più conveniente al più caro: il prezzo, più la spedizione di un pezzo quando il negozio la dichiara{amazon?.prime ? ' (per Amazon, la consegna con Prime)' : ''}. Prezzi dei negozi all’ultimo aggiornamento.</p>
+      <p className="piccolo">Dal più conveniente al più caro: il prezzo, più la spedizione di un pezzo quando il negozio la dichiara{amazon?.prime ? ' (per Amazon, la consegna con Prime)' : ''}. Tutti i prezzi sono IVA inclusa; quelli dei negozi sono all’ultimo aggiornamento.</p>
       {amazon && <p className="piccolo">Il prezzo e la disponibilità su Amazon sono quelli dell’ora indicata e possono cambiare: vale quello che vedi su Amazon quando compri.{amazon.usato ? ` Su Amazon c’è anche usato, da ${amazon.usato.toLocaleString('it-IT', { minimumFractionDigits: 2 })} €.` : ''}</p>}
     </section>
   );

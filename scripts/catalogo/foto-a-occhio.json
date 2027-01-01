@@ -136,7 +136,7 @@
   "n": "Medik8 C-Tetra Vitamin C"
  },
  "644e2b18dc164cea": {
-  "come": "intera",
+  "come": "fondo",
   "n": "Dr.Jart+ Cicapair Crema"
  },
  "70fcff134210b553": {
@@ -148,8 +148,8 @@
   "n": "Elizabeth Arden Daily Youth Restoring Siero, 90 capsule"
  },
  "775847a1db6b012d": {
-  "come": "intera",
-  "n": "Dr.Jart+ Ceramidin Ceramidin Skin Barrier Lozione idratante "
+  "come": "fondo",
+  "n": "Dr.Jart+ Ceramidin Ceramidin Skin Barrier Lozione idratante da giorno per il viso con pantenolo"
  },
  "77b3b7d8648a689d": {
   "come": "vision",
@@ -271,7 +271,7 @@
   "n": "Laevia DS Shampoo Intensivo Dermatite Seborroica Antiprurito"
  },
  "c5f58e2fcfa51cf7": {
-  "come": "intera",
+  "come": "fondo",
   "n": "Pyunkang Yul Gel Esfoliante"
  },
  "cb52e4eaae896feb": {
@@ -296,7 +296,7 @@
   "n": "Cocunat Acqua micellare 3 in 1"
  },
  "f842899e0770276f": {
-  "come": "intera",
+  "come": "fondo",
   "n": "Uriage Xémose C8+ 1°"
  },
  "f8b5dabeaa35574c": {
@@ -1705,5 +1705,133 @@
   "come": "vision",
   "foto": "https://liki24.it/image/catalog/product/newupload/739559-134227030680448468.webp",
   "n": "COSRX Peptide-132 Ultra Perfect Hair Bonding"
+ },
+ "ac69a688e384ef95": {
+  "come": "fondo",
+  "n": "Hero Mighty Duo Cer A/AC"
+ },
+ "b269575bda2cf220": {
+  "come": "fondo",
+  "n": "Hero Mighty The"
+ },
+ "a04275d2b47df739": {
+  "come": "fondo",
+  "n": "VT Cosmetics Spot Cica Care"
+ },
+ "4e8e6bd162fa2a75": {
+  "come": "fondo",
+  "n": "CeraVe SA Crema Levigante"
+ },
+ "f85a3174458b2333": {
+  "come": "fondo",
+  "n": "SVR Densitium Solare"
+ },
+ "118058c3c59779af": {
+  "come": "fondo",
+  "n": "Erbamea Vitamina b12 90 compresse Masticabili"
+ },
+ "abecbf8e28e64066": {
+  "come": "fondo",
+  "n": "New Nordic Skin-Care Pigment"
+ },
+ "33cbb4a166beb5c6": {
+  "come": "fondo",
+  "n": "Cosmetici Magistrali C20 System"
+ },
+ "0b56745b0faa4fef": {
+  "come": "fondo",
+  "n": "Dr.Althea Maschera viso 345 Relief Cream Mask"
+ },
+ "0a28abbac73989f5": {
+  "come": "fondo",
+  "n": "Dr.Jart+ Cicapair Maschera"
+ },
+ "8a23b032582da31c": {
+  "come": "fondo",
+  "n": "Klorane Maschera in polvere trattante"
+ },
+ "f679e4f0d1c0aa58": {
+  "come": "fondo",
+  "n": "Some By Mi Maschera viso riattivante intensa"
+ },
+ "d15b06743d4dbeed": {
+  "come": "fondo",
+  "n": "Elizabeth Arden Firm Day"
+ },
+ "280adb38ef89d206": {
+  "come": "fondo",
+  "n": "Shiseido Benefiance Overnight Wrinkle Resisting"
+ },
+ "58463b1a6bdc14d4": {
+  "come": "fondo",
+  "n": "Shiseido Benefiance Wrinkle Smoothing Enriched"
+ },
+ "6a4581cd337f4f2f": {
+  "come": "fondo",
+  "n": "Eucerin Hyaluron Filler Solare"
+ },
+ "c198e6ffa9a4a5b4": {
+  "come": "fondo",
+  "n": "Klorane Crema gel risvegliante biologica"
+ },
+ "d1959e169bf297aa": {
+  "come": "fondo",
+  "n": "Centellian 24 Shot PDRN Glowing, 6 paia"
+ },
+ "92ca403cd2c2fe09": {
+  "come": "fondo",
+  "n": "Eucerin Siero anti-pigmento a doppia azione"
+ },
+ "df79eae86e8742f0": {
+  "come": "fondo",
+  "n": "Noreva Sensidiane Contorno occhi"
+ },
+ "25e151322902914b": {
+  "come": "pieno",
+  "n": "Uriage Xemose C8"
+ },
+ "da818e43c6ceb572": {
+  "come": "pieno",
+  "n": "Bioscalin Total Care Integratore, 30 compresse"
+ },
+ "b4d469313a4610d7": {
+  "come": "pieno",
+  "n": "Bioscalin Pro density man shampoo rinforzante"
+ },
+ "81526888002dc5a4": {
+  "come": "pieno",
+  "n": "BioNike Defence Anagenix K Lozione"
+ },
+ "97e0d467d439e8c6": {
+  "come": "pieno",
+  "n": "Bioderma Matricium"
+ },
+ "d458c30ac407c3af": {
+  "come": "pieno",
+  "n": "IBSA Vitamina d3 2000 Ui 30 Film Orodispersibili"
+ },
+ "7cfde022a4ca5025": {
+  "come": "pieni",
+  "n": "IBSA Vitamina b12 30 Film Orali"
+ },
+ "5948de24e2e8fc99": {
+  "come": "pieni",
+  "n": "IBSA Vitamina d3 1000ui 30 Film Orodispersibili"
+ },
+ "35c9ddb4776297ef": {
+  "come": "pieni",
+  "n": "IBSA Melatonina 30"
+ },
+ "4abea03466a20af6": {
+  "come": "pieni",
+  "n": "Vichy Dercos Ultra-Sensibile"
+ },
+ "3707f67f2847418f": {
+  "come": "vision",
+  "n": "Eucerin Hyaluron Filler Siero"
+ },
+ "87e8209e406687c8": {
+  "come": "vision",
+  "n": "Kiehl's Better Screen™"
  }
 }

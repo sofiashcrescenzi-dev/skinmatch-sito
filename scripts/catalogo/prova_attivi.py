@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import inci as I
+import allergeni
 import traduci
 
 # «BHA» in un elenco è il butilidrossianisolo, un antiossidante; nel titolo o vicino ad AHA e PHA è l'acido salicilico (26/12/2026)
@@ -73,6 +74,8 @@ CERAVE_SA = ['AQUA / WATER', 'UREA', 'CETYL ALCOHOL', 'NIACINAMIDE', 'GLYCERIN',
 UREADIN = ['AQUA (WATER)', 'UREA', 'PARAFFINUM LIQUIDUM (MINERAL OIL)', 'ISOPROPYL PALMITATE', 'GLYCERYL STEARATE', 'CETYL ALCOHOL', 'DIMETHICONE',
            'ARGININE', 'PHENOXYETHANOL', 'LACTIC ACID', 'ALLANTOIN', 'PARFUM (FRAGRANCE)', 'STEARIC ACID', 'DISODIUM EDTA', 'ETHYLHEXYLGLYCERIN']
 TONICO = ['AQUA', 'GLYCOLIC ACID', 'SODIUM HYDROXIDE', 'GLYCERIN', 'PHENOXYETHANOL', 'ETHYLHEXYLGLYCERIN']
+VITC_CODA = ['AQUA', 'GLYCERIN', 'NIACINAMIDE', 'BUTYLENE GLYCOL', 'CETEARYL ALCOHOL', 'DIMETHICONE', 'CARBOMER', 'XANTHAN GUM', 'ALLANTOIN', 'SODIUM HYDROXIDE',
+             'TOCOPHEROL', 'PHENOXYETHANOL', 'CITRIC ACID']
 TRACCIA = [
     ("Kiehl's Ultra Facial Cream Crema Viso Idratante Con Effetto 72h", '', KIEHLS, 'acido salicilico', False),
     ("Kiehl's Ultra Facial Cream Crema Viso Idratante Con Effetto 72h", '', KIEHLS, 'squalano', True),   # gli altri attivi restano
@@ -84,11 +87,35 @@ TRACCIA = [
     ('Isdin Ureadin Ultra30 Crema esfoliante 50 ml', '', UREADIN, 'urea', True),
     ('Tonico esfoliante al 7% di acido glicolico 100 ml', '', TONICO, 'acido glicolico', True),              # prima dei conservanti
     ('Lozione tonica AHA 100 ml', '', ['AQUA', 'GLYCERIN', 'PHENOXYETHANOL', 'LACTIC ACID'], 'acido lattico', True),  # «AHA» nel titolo
+    # la vitamina C in traccia (1/1/2027): dopo il primo conservante, o solo come palmitato, protegge la formula e basta
+    ('Prova Detergente Viso 200 ml', '', VITC_CODA + ['ASCORBYL GLUCOSIDE'], 'vitamina C', False),
+    ('Prova Detergente Viso 200 ml', '', VITC_CODA + ['ACIDO ASCORBICO'], 'vitamina C', False),               # il nome tradotto
+    ('Prova Detergente Viso 200 ml', '', VITC_CODA + ['ASCORBYL GLUCOSIDE'], 'niacinamide', True),           # gli altri attivi restano
+    ('Prova Siero Vitamina C 30 ml', '', VITC_CODA + ['ASCORBYL GLUCOSIDE'], 'vitamina C', True),            # il titolo la dichiara
+    ('Prova Siero Vita-C Dark Spot 30 ml', '', VITC_CODA + ['SODIUM ASCORBYL PHOSPHATE'], 'vitamina C', True),
+    ('Prova Siero Viso 30 ml', 'Con vitamina C al 10%.', VITC_CODA + ['ASCORBIC ACID'], 'vitamina C', True),  # la percentuale
+    ('Prova Siero Viso 30 ml', '', VITC_CODA[:3] + ['3-O-ETHYL ASCORBIC ACID'] + VITC_CODA[3:], 'vitamina C', True),  # prima dei conservanti
+    ('Prova Crema Viso 50 ml', '', VITC_CODA[:3] + ['ASCORBYL PALMITATE'] + VITC_CODA[3:], 'vitamina C', False),     # il palmitato, ovunque stia
+    ('Prova Crema Viso 50 ml', '', [x for x in VITC_CODA if x != 'PHENOXYETHANOL'] + ['ASCORBIL PALMITATO'], 'vitamina C', False),  # anche senza conservante
+    ('Prova Crema Viso 50 ml', '', VITC_CODA[:3] + ['ASCORBYL TETRAISOPALMITATE'] + VITC_CODA[3:], 'vitamina C', True),  # un derivato vero
+    # il palmitato scritto solo nella descrizione, con l'elenco tronco o senza elenco
+    ('Prova Fluido Solare SPF30 50 ml', 'Contiene tocoferolo e palmitato di ascorbile.', ['ACQUA', 'DIBUTIL ADIPATO', 'SILICE'], 'vitamina C', False),
+    ('Prova Fluido Solare SPF30 50 ml', 'With tocopherol and ascorbyl palmitate.', [], 'vitamina C', False),
+    ('Prova Fluido Solare SPF30 50 ml', 'Con vitamina C. Contiene tocoferolo e ascorbil palmitato.', [], 'vitamina C', True),
+    ('Prova Fluido Solare SPF30 50 ml', 'Contiene palmitato di ascorbile e ascorbil glucoside.', [], 'vitamina C', True),
 ]
 
 
 # (titolo, descrizione, attivo, atteso[, attivi dichiarati in admin]): la scheda intera, come la fa il catalogo
 INTEGRATORI = [
+    # l'acido ascorbico messo come antiossidante non è la vitamina C che si prende (1/1/2027)
+    ('IBSA Vitamina D3 1000 UI 30 film orodispersibili', 'Ingredienti: maltodestrine; antiossidanti: acido ascorbico (E 300), alfatocoferolo (E 307); '
+     'emulsionanti: mono e digliceridi degli acidi grassi. Vitamina D3 25 mcg (500% VNR)', 'vitamina C', False),
+    ('IBSA Vitamina D3 1000 UI 30 film orodispersibili', 'Ingredienti: maltodestrine; antiossidanti: acido ascorbico (E 300), alfatocoferolo (E 307); '
+     'emulsionanti: mono e digliceridi degli acidi grassi. Vitamina D3 25 mcg (500% VNR)', 'vitamina D', True),
+    ('Principium Magnesio 90 compresse', 'Ingredienti Acidificante: acido citrico; magnesio carbonato; antiossidante: acido ascorbico; aroma agrumi. '
+     'Magnesio 375 mg', 'vitamina C', False),
+    ('Prova Collagene 20 bustine', 'Ingredienti: collagene idrolizzato 5000 mg; vitamina C (acido L-ascorbico) 80 mg; aroma.', 'vitamina C', True),
     # il minerale vero e gli eccipienti dello stesso minerale
     ('Principium Magnesio Completo 90 compresse', 'Ingredienti: magnesio pidolato; agente di carica: cellulosa; antiagglomerante: sali di magnesio degli '
      'acidi grassi; colecalciferolo. Contenuti per 4 compresse: Magnesio 400 mg 107%', 'magnesio', True),
@@ -128,6 +155,28 @@ INTEGRATORI = [
     # gli attivi dichiarati in admin (S10): la voce vale come un titolo
     ('Metagenics Metagenetics Zincodyn 112 Compresse', '', 'selenio', True, 'zinco 15 mg; selenio 83 mcg'),
     ('Arkorelax Melatonyl 120 compresse', '', 'melatonina', True, 'melatonina 1 mg (per compressa)'),
+]
+
+
+# I NOMI TRADOTTI IN ITALIANO (1/1/2027). 270 schede su 441 prese da Liki24 hanno l'elenco tradotto a macchina: «PALMITATO DI
+# RETINILE» non era letto come retinoide e 8 prodotti dicevano «adatto in gravidanza». (ingrediente, attivo atteso). Nomi veri.
+TRADOTTI = [
+    ('PALMITATO DI RETINILE', 'retinoide estere'), ('ACETATO DI RETINILE', 'retinoide estere'), ('RETINIL PALMITATO', 'retinoide estere'),
+    ('RETINIL ACETATO', 'retinoide estere'), ('RETINILE A PALMITATO', 'retinoide estere'), ('IDROSSIPINACOLONE RETINOATO', 'retinoide estere'),
+    ('RETINOATO DI IDROSSIPINACOLONE', 'retinoide estere'), ('SODIO RETINOIL IALURONATO', 'retinoide estere'), ('OLEYL ADAPALENATE', 'retinoide estere'),
+    ('RETINSPHERE', 'retinoide estere'), ('RETINALE', 'retinale'), ('RETINA', 'retinale'), ('RETINOLO (VITAMINA A)', 'retinolo'),
+    ('ACIDO ASCORBICO', 'vitamina C'), ('ACIDO 3-O-ETILASCORBICO', 'vitamina C'), ('ASCORBIL GLUCOSIDE', 'vitamina C'),
+    ('TETRAESILDECIL ASCORBATO', 'vitamina C'), ('ASCORBIL FOSFATO DI SODIO', 'vitamina C'), ('IALURONATO DI SODIO', 'acido ialuronico'),
+    ('SODIO IALURONATO', 'acido ialuronico'), ('ACIDO CAPRILOIL SALICILICO', 'LHA'), ('GLUCONOLATTONE', 'PHA'), ('ACIDO LATTOBIONICO', 'PHA'),
+    ('POTASSIO AZELOIL DIGLICINATO', 'acido azelaico'), ('ISOBUTILAMMIDO TIAZOLIL RESORCINOLO', 'thiamidol'), ('TOCOFEROLO', 'vitamina E'),
+    ('TOCOFERIL ACETATO', 'vitamina E'), ('GLUCONATO DI ZINCO', 'zinco'), ('PCA DI ZINCO', 'zinco'), ('FILTRATO DI SECREZIONE DI LUMACA', 'mucina di lumaca'),
+]
+# (ingrediente, lettera della famiglia in allergeni.py, atteso)
+TRADOTTI_ALLERGENI = [
+    ('GLICOLE PROPILENICO', 'g', True), ('PROPILENGLICOLE', 'g', True), ('PROPILENE GLICOLE', 'g', True), ('PROPILEN GLICOLE', 'g', True),
+    ('DIPROPILENGLICOLE', 'g', False), ('DIPROPILENE GLICOLE', 'g', False), ('DICAPRILATO/DICAPRATO DI PROPILENE GLICOLE', 'g', False),
+    ('DIBENZOATO DI GLICOLE PROPILENICO', 'g', False), ('PROPYLENE GLYCOL DICAPRYLATE', 'g', False), ('CARBONATO DI PROPILENE', 'g', False),
+    ('OTTOCRYLENE', 's', True), ('OCTOCRILENE', 's', True), ('OTTOCRILENE', 's', True), ('QUATERNIO-15', 'f', True), ('METILPARABENE', 'b', True),
 ]
 
 
@@ -178,7 +227,22 @@ def main():
     if z['fotosensibilizzante']:
         sbagli += 1
         print('✗ un integratore con vitamina A risulta fotosensibilizzante')
-    n = len(CASI) + len(INTEGRATORI) + len(TRACCIA) + len(RETINOLO) + len(PERCENTUALI) + 2
+    BASE = ['ACQUA', 'GLICERINA', 'GLICOLE BUTILENICO', 'SQUALANO', 'ALCOL CETEARILICO', 'GLICERIL STEARATO', 'DIMETICONE', 'CARBOMER', 'GOMMA XANTANA', 'ALLANTOINA', 'ACIDO CITRICO']
+    for voce, attivo in TRADOTTI:
+        s = traduci.scheda({'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': 'Prova Crema Viso 50 ml', 'descrizione': 'Ingredienti: ' + ', '.join(BASE[:3] + [voce] + BASE[3:]) + '.', 'prezzo': 10}, segmento='Dermocosmesi')
+        nomi = [x['nome'] for x in s['attivi']]
+        if attivo not in nomi or (attivo in I.RETINOIDI and s['gravidanza'] is not False):
+            sbagli += 1
+            print(f"✗ tradotto {voce!r}: atteso «{attivo}», avuti {nomi}, gravidanza {s['gravidanza']}")
+    idro = traduci.scheda({'id': 'prova', 'negozio': 'prova', 'marca': 'Prova', 'titolo': 'Prova Crema Viso 50 ml', 'descrizione': 'Ingredienti: ' + ', '.join(BASE + ['IDROCHINONE', 'FENOSSIETANOLO']) + '.', 'prezzo': 10}, segmento='Dermocosmesi')
+    if idro['gravidanza'] is not False:
+        sbagli += 1
+        print(f"✗ idrochinone: gravidanza {idro['gravidanza']}")
+    for voce, lettera, atteso in TRADOTTI_ALLERGENI:
+        if (lettera in allergeni.codici(['ACQUA', voce])) != atteso:
+            sbagli += 1
+            print(f'✗ allergene {voce!r}: famiglia «{lettera}» attesa {atteso}')
+    n = len(TRADOTTI) + len(TRADOTTI_ALLERGENI) + 1 + len(CASI) + len(INTEGRATORI) + len(TRACCIA) + len(RETINOLO) + len(PERCENTUALI) + 2
     print(f'attivi: {n - sbagli}/{n} casi giusti')
     return 1 if sbagli else 0
 

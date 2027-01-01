@@ -321,7 +321,7 @@ def scheda(r, extra_inci=None, segmento=None, dichiarati=None):
     # gli avvisi prudenti contano anche gli acidi in traccia (19/12/2026): cambiarli lo decide Sofia
     prudenti = nomi | set(traccia)
     s['fotosensibilizzante'] = bool(lascia and (nomi & RETINOIDI or prudenti & {'acido glicolico', 'acido lattico', 'acido mandelico'}))
-    if nomi & RETINOIDI or re.search(r'HYDROQUINONE', ' '.join(lista)):
+    if nomi & RETINOIDI or re.search(r'HYDROQUINONE|IDROCHINONE', ' '.join(lista)):
         s['gravidanza'] = False; fonti['gravidanza'] = 'regola: retinoidi'
     elif lascia and 'acido salicilico' in prudenti:
         s['gravidanza'] = None; fonti['gravidanza'] = 'da verificare: acido salicilico da lasciare sulla pelle'
