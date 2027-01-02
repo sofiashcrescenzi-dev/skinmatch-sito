@@ -746,5 +746,5 @@ def amazon(file=None):
         yield {
             'negozio': 'Amazon', 'id': x['asin'].lower(), 'titolo': x['titolo'], 'marca': x['marca'], 'descrizione': x.get('descrizione') or '',
             'prezzo': x['listino'], 'prezzo_pieno': None, 'gtin': x['ean'], 'immagine': x.get('immagine') or '',
-            'link': f"https://www.amazon.it/dp/{x['asin']}?tag=skinmatchit-21", 'misura_feed': None, 'prefisso': 'az',
+            'link': f"https://www.amazon.it/dp/{x['asin']}", 'misura_feed': None, 'prefisso': 'az',
         }

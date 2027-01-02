@@ -6,7 +6,8 @@
 // pagina lo chiede a /api/amazon (worker/amazon.js) una volta sola, per tutto il catalogo, quando ha finito il resto. Senza
 // risposta, o con un prezzo scaduto, resta tutto com'è: gli altri negozi, e per chi lo vende solo Amazon un link senza prezzo.
 // ⚠️ «Gratis con Prime» solo se vende Amazon. Se vende la marca su Amazon la spedizione non si sa e non si scrive. Mai «spedizione
-// gratis». Il link è quello pulito, col codice di Skinmatch, mai da un nostro rinvio.
+// gratis». Il link è quello pulito, mai da un nostro rinvio; il codice di Skinmatch lo
+// aggiunge CodiceAmazon.tsx quando arriva una persona (qui mai «tag=»).
 import { useEffect, useSyncExternalStore } from 'react';
 import type { Offerta } from './products';
 import { costoOfferta } from './offerte';
@@ -14,9 +15,8 @@ import { costoOfferta } from './offerte';
 type Riga = [asin: string, prezzo: number | null, diAmazon: 0 | 1, preso: number, usato?: number, foto?: string];
 type Tutti = Record<string, Riga>;
 
-const CODICE = 'skinmatchit-21';
-export const linkAmazon = (asin: string) => `https://www.amazon.it/dp/${asin}?tag=${CODICE}`;
-export const LINK_PRIME = `https://www.amazon.it/provaprime?tag=${CODICE}`;
+export const linkAmazon = (asin: string) => `https://www.amazon.it/dp/${asin}`;
+export const LINK_PRIME = `https://www.amazon.it/provaprime`;
 
 let tutti: Tutti | null = null;
 let chiesto = false;

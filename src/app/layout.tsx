@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
+import CodiceAmazon from '@/components/CodiceAmazon';
 import { TerminiProvider } from '@/components/Termini';
 
 export const metadata: Metadata = {
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="it" className={`${titoli.variable} ${sans.variable}`}>
       <body>
+        <CodiceAmazon />
         <TerminiProvider>{children}</TerminiProvider>
       </body>
     </html>
