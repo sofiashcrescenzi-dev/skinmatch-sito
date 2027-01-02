@@ -185,9 +185,9 @@
    },
    "codici": [
     {
-     "codice": "FAREWELL26",
+     "codice": "HELLO2027",
      "descrizione": "15% di sconto",
-     "scade": "2026-12-31",
+     "scade": "2027-01-04",
      "da": "rete"
     }
    ],
