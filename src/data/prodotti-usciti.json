@@ -55,6 +55,12 @@
    "slug": "protezione-solare-ginza-tokyo-sports-bb-very",
    "uscito": "2026-12-20"
   },
+  "bc-767332800523": {
+   "brand": "Murad",
+   "name": "Hydration Revitalixir Recovery",
+   "slug": "siero-hydration-revitalixir-recovery",
+   "uscito": "2027-01-02"
+  },
   "bc-768614103202": {
    "brand": "Shiseido",
    "name": "Perfomance Advanced Super Revializing",
@@ -883,6 +889,12 @@
    "slug": "detergente-toleriane",
    "uscito": "2026-12-13"
   },
+  "lk-456785": {
+   "brand": "Eucerin",
+   "name": "Anti-Pigment Contorno occhi",
+   "slug": "contorno-occhi-anti-pigment",
+   "uscito": "2027-01-02"
+  },
   "lk-463370": {
    "brand": "Klorane",
    "name": "Menta Acquatica Crema di purezza Bio",
@@ -954,6 +966,12 @@
    "name": "Age-Purify",
    "slug": "siero-age-purify",
    "uscito": "2026-12-23"
+  },
+  "lk-504074": {
+   "brand": "Bioderma",
+   "name": "Photoderm Spot-Age",
+   "slug": "protezione-solare-photoderm-spot-age",
+   "uscito": "2027-01-02"
   },
   "lk-505502": {
    "brand": "Cetaphil",
@@ -1045,6 +1063,12 @@
    "slug": "siero-resveratrol-lift",
    "uscito": "2026-12-03"
   },
+  "lk-512916": {
+   "brand": "Cantabria Labs",
+   "name": "Hyaluboost Endocare",
+   "slug": "siero-hyaluboost-endocare",
+   "uscito": "2027-01-02"
+  },
   "lk-514369": {
    "brand": "Caudalie",
    "name": "Resveratrol-Lift",
@@ -1087,6 +1111,12 @@
    "slug": "gel-sebologie",
    "uscito": "2026-12-13"
   },
+  "lk-553443": {
+   "brand": "Bioderma",
+   "name": "Sebium Crema",
+   "slug": "gel-sebium",
+   "uscito": "2027-01-02"
+  },
   "lk-554109": {
    "brand": "Rilastil",
    "name": "Acnestil Micropeeling",
@@ -1104,6 +1134,24 @@
    "name": "Maschera esfoliante per il viso",
    "slug": "maschera-esfoliante",
    "uscito": "2026-12-20"
+  },
+  "lk-580775": {
+   "brand": "Sesderma",
+   "name": "Hidraderm Hyal 5",
+   "slug": "siero-hidraderm-hyal-5",
+   "uscito": "2027-01-02"
+  },
+  "lk-580971": {
+   "brand": "COSRX",
+   "name": "Exosoma",
+   "slug": "maschera-pdrn-exosoma",
+   "uscito": "2027-01-02"
+  },
+  "lk-581298": {
+   "brand": "Sesderma",
+   "name": "Reti Age 5",
+   "slug": "siero-reti-age-5",
+   "uscito": "2027-01-02"
   },
   "lk-595751": {
    "brand": "Heliocare",
@@ -1152,6 +1200,12 @@
    "name": "Restore Detergente",
    "slug": "detergente-restore",
    "uscito": "2026-12-27"
+  },
+  "lk-659376": {
+   "brand": "Noreva",
+   "name": "Sensidiane Crema",
+   "slug": "crema-sensidiane-secca",
+   "uscito": "2027-01-02"
   },
   "lk-660043": {
    "brand": "NeoStrata",
@@ -1225,6 +1279,12 @@
    "slug": "shampoo-bellezza",
    "uscito": "2026-12-04"
   },
+  "lk-727257": {
+   "brand": "Olaplex",
+   "name": "Volume N.5",
+   "slug": "balsamo-volume-no-5",
+   "uscito": "2027-01-02"
+  },
   "lk-730601": {
    "brand": "Beauty of Joseon",
    "name": "Revive Ginseng & Snail Mucin",
@@ -1273,11 +1333,41 @@
    "slug": "siero-fagioli-fermento",
    "uscito": "2026-12-23"
   },
+  "lk-746997": {
+   "brand": "Caudalie",
+   "name": "Vinopure Gel detergente",
+   "slug": "detergente-vinopure",
+   "uscito": "2027-01-02"
+  },
   "lk-747205": {
    "brand": "Caudalie",
    "name": "Vinoperfect Crema",
    "slug": "crema-vinoperfect-ricarica",
    "uscito": "2026-11-30"
+  },
+  "lk-747330": {
+   "brand": "Caudalie",
+   "name": "Vinopure Tonico",
+   "slug": "tonico-vinopure",
+   "uscito": "2027-01-02"
+  },
+  "lk-748444": {
+   "brand": "Thank You Farmer",
+   "name": "Sun Project",
+   "slug": "crema-solare-project-skin-relief",
+   "uscito": "2027-01-02"
+  },
+  "lk-748468": {
+   "brand": "Klorane",
+   "name": "Siero Anticaduta Siero rinforzante contro la caduta dei capelli con chinino",
+   "slug": "siero-anticaduta",
+   "uscito": "2027-01-02"
+  },
+  "lk-748486": {
+   "brand": "Lierac",
+   "name": "Lift Integral Anti-aging",
+   "slug": "crema-lift-integral-anti-aging",
+   "uscito": "2027-01-02"
   },
   "lk-748741": {
    "brand": "Avène",
@@ -1297,11 +1387,23 @@
    "slug": "crema-hydragenist-rehydrating-eye-care",
    "uscito": "2026-12-14"
   },
+  "lk-748915": {
+   "brand": "Caudalie",
+   "name": "Vinoperfect Crema notte",
+   "slug": "crema-vinoperfect",
+   "uscito": "2027-01-02"
+  },
   "lk-748928": {
    "brand": "Lierac",
    "name": "Lift Integral Crema",
    "slug": "crema-lift-integral",
    "uscito": "2026-12-11"
+  },
+  "lk-749064": {
+   "brand": "Caudalie",
+   "name": "Vinoperfect Peel",
+   "slug": "maschera-vinoperfect-glicolico-tono",
+   "uscito": "2027-01-02"
   },
   "lk-749569": {
    "brand": "Bioderma",
@@ -1326,6 +1428,30 @@
    "name": "Extreme Maschera",
    "slug": "maschera-extreme",
    "uscito": "2026-12-23"
+  },
+  "lk-759230": {
+   "brand": "Biodance",
+   "name": "Skin Glow Essence Cream",
+   "slug": "essenza-skin-glow",
+   "uscito": "2027-01-02"
+  },
+  "lk-759691": {
+   "brand": "Real Barrier",
+   "name": "Aqua Maschera",
+   "slug": "maschera-aqua-lenitiva",
+   "uscito": "2027-01-02"
+  },
+  "lk-761131": {
+   "brand": "Atopalm",
+   "name": "MLE",
+   "slug": "crema-mle",
+   "uscito": "2027-01-02"
+  },
+  "lk-762980": {
+   "brand": "Round Lab",
+   "name": "Birch Juice Moisturizing Sunscreen",
+   "slug": "protezione-solare-birch-juice-moisturizing",
+   "uscito": "2027-01-02"
   },
   "lk-768443": {
    "brand": "Vichy",
@@ -1422,6 +1548,12 @@
    "name": "Acniben 2",
    "slug": "siero-acniben-2",
    "uscito": "2026-12-22"
+  },
+  "lk-878513": {
+   "brand": "Darphin",
+   "name": "Prédermine",
+   "slug": "crema-predermine-antirughe",
+   "uscito": "2027-01-02"
   },
   "lk-879404": {
    "brand": "Institut Esthederm",
@@ -1596,6 +1728,36 @@
    "name": "Crema antietà intensiva al NAD+",
    "slug": "crema-nad",
    "uscito": "2026-12-06"
+  },
+  "lk-900763": {
+   "brand": "Some By Mi",
+   "name": "Siero viso antietà riattivante intenso",
+   "slug": "siero-antieta-riattivante",
+   "uscito": "2027-01-02"
+  },
+  "lk-900958": {
+   "brand": "VT Cosmetics",
+   "name": "Reedle Shot 300",
+   "slug": "essenza-reedle-shot-300",
+   "uscito": "2027-01-02"
+  },
+  "lk-900999": {
+   "brand": "Round Lab",
+   "name": "Crema idratante al succo di betulla",
+   "slug": "crema-succo-betulla",
+   "uscito": "2027-01-02"
+  },
+  "lk-901166": {
+   "brand": "Round Lab",
+   "name": "Dokdo Contorno occhi",
+   "slug": "crema-1025-dokdo",
+   "uscito": "2027-01-02"
+  },
+  "lk-901265": {
+   "brand": "Ducray",
+   "name": "Melascreen Crema",
+   "slug": "crema-solare-melascreen",
+   "uscito": "2027-01-02"
   },
   "lk-901570": {
    "brand": "Noreva",
@@ -1777,6 +1939,12 @@
    "slug": "booster-mixage-lift-fill-rimodellante",
    "uscito": "2026-12-19"
   },
+  "lk-948129": {
+   "brand": "Biokap",
+   "name": "Shampoo uso frequente tricobiotic",
+   "slug": "shampoo-frequente-tricobiotic",
+   "uscito": "2027-01-02"
+  },
   "lk-948685": {
    "brand": "La Roche-Posay",
    "name": "Effaclar Supramolecular",
@@ -1908,6 +2076,12 @@
    "name": "Prurito Shampoo Lenitivo",
    "slug": "shampoo-prurito-lenitivo",
    "uscito": "2026-12-23"
+  },
+  "sn-190027917": {
+   "brand": "Dermovitamina",
+   "name": "Aloe",
+   "slug": "gel-calmilene-aloe-lenitivo",
+   "uscito": "2027-01-02"
   },
   "sn-190028197": {
    "brand": "Rilastil",
@@ -2466,6 +2640,12 @@
    "name": "Crema idratante Milk Ceramide",
    "slug": "crema-ceramide",
    "uscito": "2026-12-20"
+  },
+  "ys-1136986631": {
+   "brand": "d'Alba",
+   "name": "Waterfull Green Correcting Tone-Up",
+   "slug": "crema-waterfull-green-correcting-tone-up",
+   "uscito": "2027-01-02"
   },
   "ys-1137070774": {
    "brand": "Rovectin",
